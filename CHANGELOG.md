@@ -24,6 +24,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Specification 005 RA-002: Code consumption atomicity** — Fixed replay test by preserving code records after consumption. The consume marker (atomic write with `onlyIfNew`) is the security-critical component that prevents reuse; code deletion is optional cleanup. Second attempts to redeem a code now correctly return 410 `code-used` instead of 400 `code-invalid`, enabling proper error classification on replay attacks. Updated 4 test assertions across 3 test files to verify code preservation.
 
+### Fixed
+
+- **Session renewal test race condition** — Fixed intermittent failure in `tests/session/session.test.ts` where `renewSession` test failed unpredictably due to timing race with the renewal coalesce window (1 second). Root cause: test immediately called `renewSession` after `createSession` in `beforeEach`, landing within the coalesce window so renewal was skipped. Solution: Use `vi.useFakeTimers()` to control time flow, advance time 2 seconds past creation before renewal call, ensuring deterministic exercise of real renewal logic. Test now passes 100% consistently across repeated runs. Also improved coalesce test to validate that renewals within the window return unchanged session.
+
 ### Added
 
 - **Specification 004 owner decisions** — Recorded the menu, canonical-domain, `/ebook` and AAA contrast decisions; design tokens v2.1.0. Documentation only; see `PHASE_2_EXECUTION_LOG.md`.

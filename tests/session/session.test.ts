@@ -60,6 +60,10 @@ describe('Session Service - Core Operations', () => {
 
   afterEach(() => {
     vi.clearAllMocks();
+    // Ensure timers are restored to real timers
+    if (vi.isFakeTimers()) {
+      vi.useRealTimers();
+    }
   });
 
   describe('createSession', () => {
@@ -180,25 +184,27 @@ describe('Session Service - Core Operations', () => {
     let testSession: any;
 
     beforeEach(async () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
       testSession = await createSession(testEmail, '123456', fingerprintInput);
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
     });
 
     it('should extend expiry to 30 days from renewal time', async () => {
       // Advance past the coalesce window so renewSession writes a new timestamp
       // instead of returning the still-recent creation timestamp unchanged.
-      vi.useFakeTimers();
       vi.setSystemTime(Date.now() + RENEWAL_COALESCE_WINDOW_MS + 1000);
 
       const beforeRenewal = new Date();
       const renewed = await renewSession(testEmail, testSession.deviceId);
       const afterRenewal = new Date();
 
-      vi.useRealTimers();
-
       const renewedAt = new Date(renewed.renewedAt);
       const expiresAt = new Date(renewed.expiresAt);
 
-      // Renewed at should be close to current time
+      // Renewed at should be close to current time (after coalesce window)
       expect(renewedAt.getTime()).toBeGreaterThanOrEqual(beforeRenewal.getTime());
       expect(renewedAt.getTime()).toBeLessThanOrEqual(afterRenewal.getTime());
 
@@ -209,16 +215,28 @@ describe('Session Service - Core Operations', () => {
     });
 
     it('should coalesce rapid renewals (prevent thundering herd)', async () => {
-      // First renewal
+      // Store the creation renewal time
+      const createdRenewedAt = new Date(testSession.renewedAt).getTime();
+      const createdExpiresAt = new Date(testSession.expiresAt).getTime();
+
+      // First renewal (should be coalesced, within 1 second of creation)
       const first = await renewSession(testEmail, testSession.deviceId);
 
-      // Immediate second renewal (within 1 second)
+      // Should return existing session without updating renewedAt
+      expect(first.sessionId).toBe(testSession.sessionId);
+      expect(new Date(first.renewedAt).getTime()).toBe(createdRenewedAt);
+      expect(new Date(first.expiresAt).getTime()).toBe(createdExpiresAt);
+
+      // Immediate second renewal (still within 1 second)
       const second = await renewSession(testEmail, testSession.deviceId);
 
-      // Should return same session without updating renewedAt
-      expect(first.sessionId).toBe(second.sessionId);
-      expect(new Date(first.expiresAt).getTime()).toBe(
-        new Date(second.expiresAt).getTime()
+      // Should still be coalesced
+      expect(second.sessionId).toBe(first.sessionId);
+      expect(new Date(second.renewedAt).getTime()).toBe(
+        new Date(first.renewedAt).getTime()
+      );
+      expect(new Date(second.expiresAt).getTime()).toBe(
+        new Date(first.expiresAt).getTime()
       );
     });
 
