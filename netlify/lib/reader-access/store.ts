@@ -568,3 +568,179 @@ export async function updateRecoverySession(
 export async function deleteRecoveryAttempt(recoveryId: string): Promise<void> {
   await getStore().delete(buildRecoveryKey(recoveryId));
 }
+
+// ---------------------------------------------------------------------------
+// ReaderAccessRecord (RA-006, RA-T034): Purpose-limited verification record
+// ---------------------------------------------------------------------------
+
+/** Purpose-limited record of a verified reader (RA-006) */
+export interface ReaderAccessRecord {
+  reader_id: string; // Internal identifier; never sent to browser
+  email_normalised: string; // Necessary for sending codes
+  verification_status: 'verified'; // Set once any code has been consumed
+  first_verified_at: string; // ISO 8601 timestamp
+  last_authenticated_at: string; // ISO 8601; updated on each verification/session use
+  delete_after: string; // ISO 8601; last_authenticated_at + 12 months (RA-006)
+}
+
+/**
+ * Store or update a ReaderAccessRecord in Netlify Blobs.
+ * Creates a new record on first verification; updates last_authenticated_at on renewals.
+ * Implements RA-006 (12-month retention TTL) and RA-T034 (record creation on verification).
+ *
+ * @param email Verified reader email (normalised to lowercase)
+ * @param readerId Opaque internal identifier for this reader
+ * @returns Created or updated ReaderAccessRecord
+ * @throws Error if storage operation fails
+ *
+ * @example
+ * await storeReaderRecord('reader@example.com', 'reader-id-123');
+ * // => { reader_id: 'reader-id-123', email_normalised: 'reader@example.com',
+ * //      verification_status: 'verified', first_verified_at: '2026-11-20T...',
+ * //      last_authenticated_at: '2026-11-20T...', delete_after: '2027-11-20T...' }
+ */
+export async function storeReaderRecord(
+  email: string,
+  readerId: string
+): Promise<ReaderAccessRecord> {
+  const store = getStore();
+  const key = buildReaderRecordKey(email);
+  const now = new Date();
+  const deleteAfter = new Date(now.getTime() + 365 * 24 * 60 * 60 * 1000); // 12 months
+
+  try {
+    // Check if record exists
+    const existing = await store.get(key);
+    const record: ReaderAccessRecord = existing
+      ? {
+          ...(JSON.parse(existing) as ReaderAccessRecord),
+          last_authenticated_at: now.toISOString(),
+          delete_after: deleteAfter.toISOString(),
+        }
+      : {
+          reader_id: readerId,
+          email_normalised: email.toLowerCase().trim(),
+          verification_status: 'verified',
+          first_verified_at: now.toISOString(),
+          last_authenticated_at: now.toISOString(),
+          delete_after: deleteAfter.toISOString(),
+        };
+
+    // Store with strong consistency guarantee
+    await store.set(key, JSON.stringify(record));
+
+    return record;
+  } catch (error) {
+    throw new Error(
+      `Failed to store reader access record for ${email}: ${error}`
+    );
+  }
+}
+
+/**
+ * Retrieve a ReaderAccessRecord from Netlify Blobs by email.
+ *
+ * @param email Reader's email address (normalised)
+ * @returns ReaderAccessRecord if found, null otherwise
+ *
+ * @example
+ * const record = await getReaderRecord('reader@example.com');
+ * if (record) {
+ *   console.log(`Reader verified at ${record.first_verified_at}`);
+ * }
+ */
+export async function getReaderRecord(email: string): Promise<ReaderAccessRecord | null> {
+  const store = getStore();
+  const key = buildReaderRecordKey(email);
+
+  try {
+    const data = await store.get(key);
+    return data ? (JSON.parse(data) as ReaderAccessRecord) : null;
+  } catch (error) {
+    throw new Error(
+      `Failed to retrieve reader access record for ${email}: ${error}`
+    );
+  }
+}
+
+/**
+ * Update last_authenticated_at and delete_after on session renewal.
+ * Extends the deletion deadline by another 12 months from the renewal time.
+ *
+ * @param email Reader's email address
+ * @returns Updated ReaderAccessRecord if found, null if record does not exist
+ * @throws Error if update fails
+ *
+ * @example
+ * const updated = await updateReaderRecordOnRenewal('reader@example.com');
+ * // => { ..., last_authenticated_at: '2026-11-21T...', delete_after: '2027-11-21T...' }
+ */
+export async function updateReaderRecordOnRenewal(
+  email: string
+): Promise<ReaderAccessRecord | null> {
+  const store = getStore();
+  const key = buildReaderRecordKey(email);
+
+  try {
+    const existing = await store.get(key);
+    if (!existing) {
+      return null;
+    }
+
+    const record = JSON.parse(existing) as ReaderAccessRecord;
+    const now = new Date();
+    const deleteAfter = new Date(now.getTime() + 365 * 24 * 60 * 60 * 1000); // 12 months
+
+    const updated: ReaderAccessRecord = {
+      ...record,
+      last_authenticated_at: now.toISOString(),
+      delete_after: deleteAfter.toISOString(),
+    };
+
+    await store.set(key, JSON.stringify(updated));
+
+    return updated;
+  } catch (error) {
+    throw new Error(
+      `Failed to update reader access record for ${email}: ${error}`
+    );
+  }
+}
+
+/**
+ * Delete a ReaderAccessRecord (used by retention cleanup in RA-T050).
+ * Implements the 12-month inactivity TTL per RA-006.
+ *
+ * @param email Reader's email address
+ * @throws Error if deletion fails (but doesn't throw if already deleted)
+ *
+ * @example
+ * await deleteReaderRecord('reader@example.com');
+ */
+export async function deleteReaderRecord(email: string): Promise<void> {
+  const store = getStore();
+  const key = buildReaderRecordKey(email);
+
+  try {
+    await store.delete(key);
+  } catch (error) {
+    throw new Error(
+      `Failed to delete reader access record for ${email}: ${error}`
+    );
+  }
+}
+
+/**
+ * Build a Blobs key for a ReaderAccessRecord.
+ * Format: reader:${email_normalised}
+ *
+ * @param email Reader's email
+ * @returns Key for Blobs storage
+ */
+function buildReaderRecordKey(email: string): string {
+  const sanitized = email
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9.+-]/g, '_');
+  return `reader:${sanitized}`;
+}
