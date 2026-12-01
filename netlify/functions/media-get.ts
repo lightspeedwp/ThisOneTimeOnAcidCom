@@ -1,12 +1,10 @@
 import type { Context } from "@netlify/functions";
-import { getStore } from "@netlify/blobs";
+import { initMediaStore, getAsset } from "../../lib/media/blobs-adapter";
+import type { ErrorResponse, SuccessResponse } from "../../lib/media/types";
 
 /**
  * GET /api/media/{assetId}
  * Retrieve an asset from the media library
- *
- * Phase 1: Return asset from Blobs with metadata
- * Validate authentication, check cache headers, stream response
  *
  * URL parameters:
  *   - assetId: UUID of the asset
@@ -16,51 +14,110 @@ import { getStore } from "@netlify/blobs";
  *
  * Response:
  *   200 OK: asset binary with Cache-Control headers
- *   304 Not Modified: ETag match
- *   401 Unauthorized: auth failure
+ *   304 Not Modified: ETag match (if-none-match header)
+ *   400 Bad Request: missing asset ID
  *   404 Not Found: asset not found
  *   500 Internal Server Error: storage failure
  */
 export default async (req: Request, context: Context) => {
   if (req.method !== "GET") {
-    return new Response("Method not allowed", { status: 405 });
-  }
-
-  // Extract assetId from URL path: /api/media/{assetId}
-  const url = new URL(req.url);
-  const pathSegments = url.pathname.split("/");
-  const assetId = pathSegments[pathSegments.length - 1];
-
-  if (!assetId) {
-    return new Response(
-      JSON.stringify({ error: "Asset ID required" }),
-      { status: 400, headers: { "Content-Type": "application/json" } }
-    );
+    const err: ErrorResponse = { error: "Method not allowed", message: "" };
+    return new Response(JSON.stringify(err), {
+      status: 405,
+      headers: { "Content-Type": "application/json" },
+    });
   }
 
   try {
-    // TODO: T002 - Implement Blobs adapter initialization
-    // TODO: T005 - Implement authentication check
-    // TODO: T004 - Retrieve asset and metadata from Blobs
-    // TODO: T006 - Validate catalogue entry and lifecycle status
-    // TODO: T007 - Write contract test for this endpoint
+    // Extract assetId from URL path: /api/media/{assetId}
+    const url = new URL(req.url);
+    const pathSegments = url.pathname.split("/");
+    const assetId = pathSegments[pathSegments.length - 1];
 
-    return new Response(
-      JSON.stringify({
-        error: "Phase 1 implementation in progress",
-        task: "T004: Implement asset retrieval endpoint",
-        assetId,
-      }),
-      { status: 501, headers: { "Content-Type": "application/json" } }
-    );
+    if (!assetId || assetId === "media") {
+      const err: ErrorResponse = {
+        error: "Bad Request",
+        message: "Asset ID required in path: /api/media/{assetId}",
+      };
+      return new Response(JSON.stringify(err), {
+        status: 400,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
+    // Parse query parameters
+    const responseFormat = url.searchParams.get("format") || "binary"; // "binary" or "metadata"
+    const ifNoneMatch = req.headers.get("if-none-match");
+
+    // Retrieve asset from Blobs (T002 adapter)
+    const store = initMediaStore();
+    const result = await getAsset(store, assetId);
+
+    if (!result) {
+      const err: ErrorResponse = {
+        error: "Not Found",
+        message: `Asset ${assetId} not found`,
+      };
+      return new Response(JSON.stringify(err), {
+        status: 404,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
+    // ETag check for conditional requests
+    if (ifNoneMatch && ifNoneMatch === result.etag) {
+      return new Response(null, {
+        status: 304,
+        headers: { ETag: result.etag },
+      });
+    }
+
+    // Return based on requested format
+    if (responseFormat === "metadata") {
+      // Return metadata only (JSON)
+      const response: SuccessResponse = {
+        success: true,
+        data: {
+          asset_id: assetId,
+          metadata: result.metadata,
+          etag: result.etag,
+        },
+        timestamp: new Date().toISOString(),
+      };
+
+      return new Response(JSON.stringify(response), {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json",
+          ETag: result.etag,
+          "Cache-Control": "public, max-age=86400", // 1 day
+        },
+      });
+    }
+
+    // Default: return binary asset
+    const contentType =
+      (result.metadata?.format as string) || "application/octet-stream";
+
+    return new Response(result.data, {
+      status: 200,
+      headers: {
+        "Content-Type": contentType,
+        "Content-Length": result.data.byteLength.toString(),
+        ETag: result.etag,
+        "Cache-Control": "public, max-age=31536000", // 1 year (immutable by content hash)
+        "Access-Control-Allow-Origin": "*",
+      },
+    });
   } catch (error) {
     console.error("Media get error:", error);
-    return new Response(
-      JSON.stringify({
-        error: "Internal server error",
-        message: error instanceof Error ? error.message : String(error),
-      }),
-      { status: 500, headers: { "Content-Type": "application/json" } }
-    );
+    const err: ErrorResponse = {
+      error: "Internal Server Error",
+      message: error instanceof Error ? error.message : String(error),
+    };
+    return new Response(JSON.stringify(err), {
+      status: 500,
+      headers: { "Content-Type": "application/json" },
+    });
   }
 };
