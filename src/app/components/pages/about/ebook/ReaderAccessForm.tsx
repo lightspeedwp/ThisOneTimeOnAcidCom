@@ -69,10 +69,10 @@ export function ReaderAccessForm({ onVerified, onError }: ReaderAccessFormProps)
         body: JSON.stringify({ email, code }),
       });
 
-      const data = (await res.json()) as { state?: string; expiresAt?: string };
+      const data = (await res.json()) as { state?: string; action?: string; expiresAt?: string };
 
       // The session token is set as an HttpOnly cookie and never returned in
-      // the body, so success is the 201 status plus the verified state.
+      // the body, so success is the 200 status plus the verified state.
       if (res.ok && data.state === 'verified') {
         setStep('verified');
         onVerified?.(data.expiresAt ?? 'verified');
@@ -84,12 +84,18 @@ export function ReaderAccessForm({ onVerified, onError }: ReaderAccessFormProps)
         setError('Code already used. Please request a new one.');
         setStep('email');
         setCode('');
-      } else if (data.state === 'code-limited') {
+      } else if (data.state === 'code-invalid') {
+        setError('Invalid code. Please try again.');
+      } else if (data.state === 'limited') {
         setError('Too many attempts. Please request a new code.');
         setStep('email');
         setCode('');
+      } else if (data.state === 'device-limit-exceeded') {
+        setError('Maximum devices reached. Please use an existing device or contact support.');
+        setStep('email');
+        setCode('');
       } else {
-        setError('Invalid code. Please try again.');
+        setError('Verification failed. Please try again.');
       }
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Verification failed';

@@ -96,12 +96,19 @@ export default async function handler(req: Request): Promise<Response> {
       };
 
       const body: Record<string, unknown> = { state: stateMap[error.errorCode] };
+      const extraHeaders: Record<string, string> = {};
 
       if (error.errorCode === 'device_limit_exceeded') {
         body.action = 'select_device_to_terminate_or_reverify';
       }
 
-      return json(body, error.statusCode);
+      // Add Retry-After header for rate-limited responses to match endpoint rate-limit semantics
+      if (error.statusCode === 429 && error.errorCode === 'limited') {
+        // Code attempt limit: retry after a reasonable backoff (10 seconds)
+        extraHeaders['Retry-After'] = '10';
+      }
+
+      return json(body, error.statusCode, extraHeaders);
     }
 
     console.error('SESSION_CREATE_ERROR', {
