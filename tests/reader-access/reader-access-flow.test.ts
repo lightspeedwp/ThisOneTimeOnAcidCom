@@ -33,7 +33,7 @@ import chapterHandler from '../../netlify/functions/reader-chapter';
 import { memoryBlobs, uniqueEmail, jsonRequest, getRequest, cookieFrom } from './us1-test-helpers';
 
 const BASE = 'https://example.test';
-const CHAPTER_URL = `${BASE}/api/reader/chapters/ch-01-beginning`;
+const CHAPTER_URL = `${BASE}/api/reader/chapters/ch-01-part-1`;
 
 /** Steps 1–2 of the journey: request a code, then verify the emailed code. */
 async function verifyReader(email: string): Promise<string> {
@@ -60,7 +60,7 @@ describe('US1 journey: seamless chapter access after email verification', () => 
     const res = await chapterHandler(getRequest(CHAPTER_URL, cookie));
 
     expect(res.status).toBe(200);
-    expect(await res.json()).toMatchObject({ state: 'verified', title: 'The Beginning' });
+    expect(await res.json()).toMatchObject({ state: 'verified', title: 'Part 1: Early Life' });
   });
 
   it('T014: the emailed code is the one that verifies (regression)', async () => {
@@ -78,10 +78,10 @@ describe('US1 journey: seamless chapter access after email verification', () => 
     await chapterHandler(getRequest(CHAPTER_URL, cookie));
 
     // New tab: independent request, same browser cookie jar
-    const otherChapter = await chapterHandler(getRequest(`${BASE}/api/reader/chapters/ch-02-journey`, cookie));
+    const otherChapter = await chapterHandler(getRequest(`${BASE}/api/reader/chapters/ch-02-part-2`, cookie));
 
     expect(otherChapter.status).toBe(200);
-    expect(await otherChapter.json()).toMatchObject({ chapterId: 'ch-02-journey' });
+    expect(await otherChapter.json()).toMatchObject({ chapterId: 'ch-02-part-2' });
   });
 
   it('T016: refreshing the page keeps the session and the chapter visible', async () => {
@@ -94,7 +94,7 @@ describe('US1 journey: seamless chapter access after email verification', () => 
 
     expect(refreshedCookie).toBe(cookie);
     expect(reload.status).toBe(200);
-    expect((await reload.json()).content).toContain('The Beginning');
+    expect((await reload.json()).content).toContain('Part 1: Early Life');
   });
 
   it('without verifying, the chapter asks the reader to verify', async () => {
