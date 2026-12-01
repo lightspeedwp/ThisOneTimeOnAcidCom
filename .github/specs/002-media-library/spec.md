@@ -466,38 +466,61 @@ the schema in CI), delivered through a function with long-lived cache headers.
   site has no media; the Figma Make images belong to ashshaw.makeup. Figma
   importer scripts and tests deleted; US5, FR-001, FR-005, SC-001 and SC-005
   retired.
+- Q4: Storage option for asset binaries? → A: **Netlify Blobs** (Option A).
+  Already a project dependency; deploy-preview isolation via `getDeployStore()`
+  protects production; no vendor lock-in. Bitwise storage in Blobs, catalogue
+  in Git JSON (Q5).
+- Q5: Where does the catalogue live? → A: **Git-tracked JSON** (Option A).
+  Catalogue is governance metadata, not volatile state; portable, auditable,
+  reviewable in PRs; enables content governance via git history.
+- Q6: Does the print baseline still apply? → A: **Web-only for now** (Option B).
+  TOA is digital-first; no current print requirement. Defer print spec to a
+  separate issue (P2 future work) if publishing becomes a requirement.
+- Q7: Who adds assets, and how? → A: **Content owner (Ash) adds assets**. Phase
+  1: CLI via `netlify blobs:set` for testing. Phase 2+: authenticated upload form
+  in private `/admin` dashboard. Workflow: add asset → Blobs → update
+  catalogue.json → PR review → merge → production sync. Access control: Blobs
+  private; delivery through `/api/assets/{assetId}` endpoint.
 
 ### Open Questions (owner decision required)
 
 #### Q4: Storage option for asset binaries
 
+**✅ RESOLVED: Option A — Netlify Blobs**
+
 | Option | Decision                                                     | Implications                                                                                          |
 | ------ | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| A      | **Netlify Blobs** (recommended working assumption)           | Already a dependency; needs an upload function, access gating, preview isolation and a backup routine |
-| B      | Git-tracked files + Netlify Image CDN                        | Simplest; repository grows with each original; weak for large print masters                           |
-| C      | Evaluate A and B (and Cloudinary as control) before choosing | TOA-284 waits for evaluation results                                                                  |
+| A      | **✅ Netlify Blobs** (approved 2026-12-01)                   | Already a dependency; needs an upload function, access gating, preview isolation and a backup routine |
+| B      | ~~Git-tracked files + Netlify Image CDN~~                    | ~~Simplest; repository grows with each original; weak for large print masters~~                       |
+| C      | ~~Evaluate A and B (and Cloudinary as control) before choosing~~ | ~~TOA-284 waits for evaluation results~~                                                              |
 
 #### Q5: Where does the catalogue live?
 
+**✅ RESOLVED: Option A — Git-tracked JSON**
+
 | Option | Decision                                           | Implications                                                           |
 | ------ | -------------------------------------------------- | ---------------------------------------------------------------------- |
-| A      | **Git-tracked JSON** validated in CI (recommended) | Reviewable in pull requests; versioned; fits current Spec Kit workflow |
-| B      | JSON index stored in Netlify Blobs                 | Editable at runtime; no review trail; last write wins                  |
-| C      | Netlify DB                                         | Queryable; adds a database for a small catalogue                       |
+| A      | **✅ Git-tracked JSON** validated in CI (approved 2026-12-01) | Reviewable in pull requests; versioned; fits current Spec Kit workflow |
+| B      | ~~JSON index stored in Netlify Blobs~~                 | ~~Editable at runtime; no review trail; last write wins~~                  |
+| C      | ~~Netlify DB~~                                         | ~~Queryable; adds a database for a small catalogue~~                       |
 
 #### Q6: Does the print baseline still apply?
 
+**✅ RESOLVED: Option B — Web-only for now**
+
 | Option | Decision                                         | Implications                                                             |
 | ------ | ------------------------------------------------ | ------------------------------------------------------------------------ |
-| A      | Yes — 300 DPI, RGB/CMYK, PNG/PDF for book assets | Storage must hold large originals; Blobs' 5 GB limit is fine; Git is not |
-| B      | Web-only for now; print later                    | Smaller files; Git option becomes viable                                 |
+| A      | ~~Yes — 300 DPI, RGB/CMYK, PNG/PDF for book assets~~ | ~~Storage must hold large originals; Blobs' 5 GB limit is fine; Git is not~~ |
+| B      | **✅ Web-only for now** (approved 2026-12-01); print later (P2) | Smaller files; reduces scope; Blobs is efficient for web                       |
 
 #### Q7: Who adds assets, and how?
 
+**✅ RESOLVED: Content Owner via Phased Approach**
+
 | Option | Decision                                     | Implications                                 |
 | ------ | -------------------------------------------- | -------------------------------------------- |
-| A      | Developers only, via Netlify CLI or a script | No UI to build; slower for the content owner |
-| B      | Content owner via a protected upload page    | Needs authentication and an upload function  |
+| A      | ~~Developers only, via Netlify CLI or a script~~ | ~~No UI to build; slower for the content owner~~ |
+| B+     | **✅ Content owner (Ash) with phased tooling** (approved 2026-12-01) | Phase 1: CLI (`netlify blobs:set`); Phase 2+: authenticated `/admin` upload form |
 
 ---
 
