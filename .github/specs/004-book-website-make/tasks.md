@@ -637,6 +637,82 @@ Phase 1 (Setup) ──┐
 - **US2 (Reader Access)**: 9 tasks (P1) — Ready now
 - **US3 (Recovery/Errors)**: 8 tasks — decisions resolved 2026-11-13; remaining work moved to Spec 005
 - **US4 (Readiness)**: 9 tasks (P1) — Ready after US1–US3
+- **Phase 10 (Convergence)**: 6 tasks (P1) — Implementation authorization & task execution
+
+---
+
+## Phase 8: Blocking Decisions & Gate Approval (Historical)
+
+*See research.md for decision resolution (all 7 approved 2026-11-13).*
+
+---
+
+## Phase 9: Specification Delivery & Prompt Execution (SC-004)
+
+*See PHASE_2_EXECUTION_LOG.md for prompt delivery status (Prompts 1, 2A, 2B delivered as specs 2026-11-20).*
+
+---
+
+## Phase 10: Convergence (Priority: Implementation Readiness)
+
+**Goal**: Close gaps between specification and implementation authorization, assess code readiness, and append remaining implementation tasks
+
+**Status**: Assessment complete 2026-12-01. Implementation blocked pending: (1) formal design & execution model approval, (2) owner decision confirmation, (3) implementation authorization.
+
+**Independent Test Criteria**:
+- ✓ All 7 blocking decisions reviewed and selected (or confirmed)
+- ✓ Gate 2 (design baseline) formal approval recorded
+- ✓ SC-004 (execution model) formal approval recorded
+- ✓ All 8 color/contrast owner decisions finalized
+- ✓ Codebase assessment complete: gaps identified and remediation tasks defined
+- ✓ Ready for Phase 11 implementation authorization
+
+**Implementation Tasks**:
+
+- [ ] T152 Review and confirm SC-004 Execution Model Pivot (2026-11-20 approval, see exports/SC-004_EXECUTION_MODEL_PIVOT.md). Record approval: [ ] ✅ **APPROVED** or [ ] ⏸️ **PENDING**. Update T001b checkbox in Phase 1 upon confirmation.
+
+- [ ] T153 Obtain and record formal design baseline approval from Ash (Space Grotesk, Inter, 9-color palette per exports/GATE_2_SIGN_OFF_SUMMARY.md). Record approval: [ ] ✅ **APPROVED** or [ ] ⏸️ **PENDING**. Update T001, T002, T006 checkboxes in Phase 1 upon confirmation.
+
+- [ ] T154 Ash reviews and selects 8 pending color/contrast decisions from exports/PHASE_2_EXECUTION_LOG.md "Owner decisions" section (D-1, D-2, D-3, D-4, L-2, L-3). Document selections in exports/CONVERGENCE_OWNER_DECISIONS.md with rationale for each choice.
+
+- [ ] T155 [P] Assess codebase readiness: Verify design-tokens.css/json v2.0.0 NOT yet imported into src/styles/; confirm Header component doesn't yet follow Prompt 2B specs; verify navigation exposure rules not yet applied to router/sitemap. Document current state in exports/CONVERGENCE_CODEBASE_ASSESSMENT.md. Create implementation checklist for Phase 11 (token import, header component build, router rules).
+
+- [ ] T156 [P] Verify all specification artifacts locked and version-consistent: spec.md (v1.0.0), plan.md (v1.0.0), tasks.md (v1.1.0), research.md, data-model.md, all contracts/. Confirm no inconsistencies between locked versions and exports/ output. Document verification in exports/CONVERGENCE_ARTIFACT_VALIDATION.md.
+
+- [ ] T157 Upon completion of T152–T154 (approvals + decisions confirmed) AND T155–T156 (assessment complete), generate CONVERGENCE_COMPLETION_REPORT.md documenting:
+  - Approvals obtained: SC-004 ✓, Design baseline ✓
+  - Owner decisions finalized: 8 color decisions ✓
+  - Codebase assessment: 3 implementation gaps identified
+  - Implementation readiness: Ready for Phase 11 authorization
+  - Recommended next step: Issue implementation authorization; spawn Phase 11 (implementation coordination) with breakdown: T158–T175 (design token import, header component, navigation rules)
+  - Total estimated effort: 40–60 hours (design finalization + implementation + testing)
+
+**Checkpoint**: Convergence complete. Implementation blocked only on formal approvals and execution authorization.
+
+---
+
+## Task Count Summary (Updated)
+
+| Phase | Tasks | Story | Count | Status |
+| ------- | ------- | ------- | ------- | -------- |
+| 1 (Setup) | T101–T104 | — | 4 | Historical: not in this file |
+| 2 (Foundational) | T105–T114 | — | 10 | Historical: T105–T113 not in this file; T114 superseded |
+| 3 (Design Baseline) | T115–T121 | US1 | 7 | Ready after T114 |
+| 4 (Reader Access) | T122–T130 | US2 | 9 | Ready after T114 |
+| 5 (Recovery/Errors) | T131–T138 | US3 | 8 | T131–T133 resolved 2026-11-13; T134–T138 moved to Spec 005 |
+| 6 (Readiness) | T139–T147 | US4 | 9 | Ready after phases 3–5 |
+| 7 (Polish) | T148–T151 | — | 4 | Ready after phase 6 |
+| 8 (Decisions) | — | — | — | Historical; all 7 decisions resolved 2026-11-13 |
+| 9 (SC-004) | — | — | — | Prompts 1, 2A, 2B delivered as specs 2026-11-20 |
+| 10 (Convergence) | T152–T157 | — | 6 | ✅ Assessment complete 2026-12-01 |
+| **TOTAL** | | | **57 tasks** | 6 convergence tasks appended |
+
+**By User Story**:
+- **US1 (Design Baseline)**: 7 tasks (P1)
+- **US2 (Reader Access)**: 9 tasks (P1)
+- **US3 (Recovery/Errors)**: 8 tasks (decisions resolved; work moved to Spec 005)
+- **US4 (Readiness)**: 9 tasks (P1)
+- **Phase 10 (Convergence)**: 6 tasks (P1) — Implementation authorization & assessment
 
 **Parallelizable**: 11 tasks [P] across phases (T105–T111: decisions; T115–T118: design; T122–T126: reader access; T139–T140: gates)
 
