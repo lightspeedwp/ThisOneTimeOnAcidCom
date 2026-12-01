@@ -10,7 +10,7 @@
  * - Link back to home
  */
 
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import './NewsletterThankYouPage.css';
 
 export default function NewsletterThankYouPage() {

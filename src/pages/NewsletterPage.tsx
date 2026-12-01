@@ -13,7 +13,7 @@
  */
 
 import { useEffect, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router';
 import NewsletterForm from '../components/NewsletterForm';
 import './NewsletterPage.css';
 
