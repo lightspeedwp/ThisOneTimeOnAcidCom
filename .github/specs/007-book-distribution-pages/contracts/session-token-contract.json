@@ -1,0 +1,312 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Reader Session Token Contract",
+  "description": "Format and validation rules for reader authentication session tokens",
+  "type": "object",
+  "definitions": {
+    "sessionToken": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 128,
+      "pattern": "^[a-f0-9]+$",
+      "title": "Session Token",
+      "description": "Cryptographically secure hex string for reader authentication"
+    },
+    "sessionRecord": {
+      "type": "object",
+      "title": "Reader Session Record",
+      "description": "Session record stored in Netlify Blobs (server-side) and localStorage (client-side)",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Unique session ID"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 255,
+          "description": "Email address of authenticated reader"
+        },
+        "session_token": {
+          "$ref": "#/definitions/sessionToken",
+          "description": "Authentication token (stored securely server-side)"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When session was created (UTC ISO 8601)"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When session will expire (exactly 30 days after created_at, UTC ISO 8601)"
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When email verification was completed (UTC ISO 8601)"
+        },
+        "last_activity_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last time reader interacted with app (optional, can be null)"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["read-the-draft", "newsletter", "waitlist"],
+          "description": "Which signup flow created this session"
+        },
+        "browser_fingerprint": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Optional hash of User-Agent for security tracking"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "session_token",
+        "created_at",
+        "expires_at",
+        "verified_at"
+      ],
+      "additionalProperties": false
+    },
+    "sessionValidationRequest": {
+      "type": "object",
+      "title": "Session Validation Check",
+      "description": "Request to validate a session token (called by protected routes)",
+      "properties": {
+        "session_token": {
+          "$ref": "#/definitions/sessionToken",
+          "description": "Token from localStorage to validate"
+        }
+      },
+      "required": ["session_token"],
+      "additionalProperties": false
+    },
+    "sessionValidationResponse": {
+      "type": "object",
+      "title": "Session Validation Response",
+      "description": "Whether session token is valid and active",
+      "properties": {
+        "valid": {
+          "type": "boolean",
+          "description": "Whether token is active and not expired"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email for valid session"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Session expiry time (UTC ISO 8601)"
+        },
+        "time_until_expiry_hours": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 720,
+          "description": "Hours until session expires"
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "valid",
+            "token_not_found",
+            "token_expired",
+            "token_invalid_format"
+          ],
+          "description": "Reason for validity status"
+        }
+      },
+      "required": ["valid", "reason"],
+      "additionalProperties": false
+    },
+    "sessionRefreshRequest": {
+      "type": "object",
+      "title": "Session Refresh Request",
+      "description": "Request to extend session by 30 more days (optional feature)",
+      "properties": {
+        "session_token": {
+          "$ref": "#/definitions/sessionToken",
+          "description": "Current session token to refresh"
+        }
+      },
+      "required": ["session_token"],
+      "additionalProperties": false
+    },
+    "sessionRefreshResponse": {
+      "type": "object",
+      "title": "Session Refresh Response",
+      "description": "Response after attempting to refresh session",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "description": "Whether refresh succeeded"
+        },
+        "new_session_token": {
+          "$ref": "#/definitions/sessionToken",
+          "description": "New token (if refresh succeeded)"
+        },
+        "new_expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "New expiry time (UTC ISO 8601)"
+        },
+        "error": {
+          "type": "string",
+          "enum": [
+            "session_not_found",
+            "session_expired",
+            "refresh_too_soon"
+          ],
+          "description": "Error reason if refresh failed"
+        }
+      },
+      "required": ["success"]
+    }
+  },
+  "properties": {
+    "token_generation": {
+      "type": "object",
+      "title": "Token Generation Rules",
+      "properties": {
+        "length": {
+          "type": "integer",
+          "const": 64,
+          "description": "Token length (64 hexadecimal characters = 32 bytes)"
+        },
+        "encoding": {
+          "type": "string",
+          "const": "hex",
+          "description": "Tokens are hex-encoded"
+        },
+        "randomness_source": {
+          "type": "string",
+          "const": "crypto.randomBytes(32)",
+          "description": "Must use cryptographically secure random"
+        },
+        "generation_method": {
+          "type": "string",
+          "description": "Node.js: crypto.randomBytes(32).toString('hex')"
+        }
+      }
+    },
+    "token_lifetime": {
+      "type": "object",
+      "title": "Token Lifetime Rules",
+      "properties": {
+        "lifetime_days": {
+          "type": "integer",
+          "const": 30,
+          "description": "Session valid for 30 days from creation"
+        },
+        "exact_expiry": {
+          "type": "boolean",
+          "const": true,
+          "description": "expires_at must be exactly 30 days after created_at"
+        },
+        "no_refresh_on_activity": {
+          "type": "boolean",
+          "const": false,
+          "description": "Session does NOT auto-extend on activity (MVP: no sliding window)"
+        },
+        "time_zone": {
+          "type": "string",
+          "const": "UTC",
+          "description": "All timestamps in UTC (ISO 8601)"
+        }
+      }
+    },
+    "token_storage_server": {
+      "type": "object",
+      "title": "Server-Side Token Storage",
+      "properties": {
+        "location": {
+          "type": "string",
+          "const": "Netlify Blobs",
+          "description": "Sessions stored in Netlify Blobs key-value store"
+        },
+        "key_format": {
+          "type": "string",
+          "pattern": "^session:\\{token\\}$",
+          "description": "Blob key format: 'session:{token}'"
+        },
+        "ttl_support": {
+          "type": "boolean",
+          "const": true,
+          "description": "Netlify Blobs supports TTL metadata"
+        },
+        "ttl_seconds": {
+          "type": "integer",
+          "const": 2592000,
+          "description": "TTL in seconds (30 days = 2,592,000 seconds)"
+        },
+        "value_encrypted": {
+          "type": "boolean",
+          "description": "Netlify Blobs encrypts values at rest"
+        }
+      }
+    },
+    "token_storage_client": {
+      "type": "object",
+      "title": "Client-Side Token Storage",
+      "properties": {
+        "location": {
+          "type": "string",
+          "const": "localStorage",
+          "description": "Session token stored in browser localStorage"
+        },
+        "key": {
+          "type": "string",
+          "const": "toa_session_token",
+          "description": "localStorage key name"
+        },
+        "lifetime": {
+          "type": "string",
+          "const": "indefinite",
+          "description": "localStorage persists until user clears data"
+        },
+        "lifetime_note": {
+          "type": "string",
+          "description": "Server-side TTL (30 days) is authoritative; localStorage copy may be stale"
+        },
+        "access": {
+          "type": "string",
+          "const": "javascript",
+          "description": "Accessible only via JavaScript (localStorage API)"
+        }
+      }
+    },
+    "token_validation": {
+      "type": "object",
+      "title": "Token Validation Rules",
+      "properties": {
+        "format_validation": {
+          "type": "string",
+          "description": "Token must be 32-128 hex characters"
+        },
+        "existence_check": {
+          "type": "string",
+          "description": "Token must exist in Netlify Blobs"
+        },
+        "expiry_check": {
+          "type": "string",
+          "description": "current_time < expires_at"
+        },
+        "single_use": {
+          "type": "boolean",
+          "const": false,
+          "description": "Session tokens are reusable (not single-use)"
+        },
+        "revocation_support": {
+          "type": "boolean",
+          "description": "Tokens cannot be manually revoked (only via expiry)"
+        }
+      }
+    }
+  }
+}
