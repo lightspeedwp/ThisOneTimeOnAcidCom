@@ -1,9 +1,9 @@
 import type { Context } from "@netlify/functions";
 import { v4 as uuidv4 } from "uuid";
 import { createHash } from "crypto";
-import { initMediaStore, storeAsset, validateAsset } from "../../lib/media/blobs-adapter";
-import { validateRequest, hasPermission } from "../../lib/media/auth";
-import type { Asset, ErrorResponse, SuccessResponse } from "../../lib/media/types";
+import { initMediaStore, storeAsset, validateAsset } from "../lib/media/blobs-adapter";
+import { validateRequest, hasPermission } from "../lib/media/auth";
+import type { Asset, ErrorResponse, SuccessResponse } from "../lib/media/types";
 
 /**
  * POST /api/media/upload

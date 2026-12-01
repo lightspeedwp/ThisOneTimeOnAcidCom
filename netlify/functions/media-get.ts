@@ -1,7 +1,7 @@
 import type { Context } from "@netlify/functions";
-import { initMediaStore, getAsset } from "../../lib/media/blobs-adapter";
-import { validateRequest, hasPermission } from "../../lib/media/auth";
-import type { ErrorResponse, SuccessResponse } from "../../lib/media/types";
+import { initMediaStore, getAsset } from "../lib/media/blobs-adapter";
+import { validateRequest, hasPermission } from "../lib/media/auth";
+import type { ErrorResponse, SuccessResponse } from "../lib/media/types";
 
 /**
  * GET /api/media/{assetId}
