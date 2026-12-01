@@ -15,6 +15,24 @@ export interface ReaderAccessFormProps {
 
 type FormStep = 'email' | 'code' | 'verified' | 'error';
 
+/** Map verification state to user-facing error message */
+function getErrorMessage(state?: string): string {
+  switch (state) {
+    case 'code-expired':
+      return 'Code expired. Please request a new one.';
+    case 'code-used':
+      return 'Code already used. Please request a new one.';
+    case 'code-invalid':
+      return 'Invalid code. Please try again.';
+    case 'limited':
+      return 'Too many attempts. Please request a new code.';
+    case 'device-limit-exceeded':
+      return 'Maximum devices reached. Please use an existing device or contact support.';
+    default:
+      return 'Verification failed. Please try again.';
+  }
+}
+
 export function ReaderAccessForm({ onVerified, onError }: ReaderAccessFormProps) {
   const [step, setStep] = useState<FormStep>('email');
   const [email, setEmail] = useState('');
@@ -69,27 +87,22 @@ export function ReaderAccessForm({ onVerified, onError }: ReaderAccessFormProps)
         body: JSON.stringify({ email, code }),
       });
 
-      const data = (await res.json()) as { state?: string; expiresAt?: string };
+      const data = (await res.json()) as { state?: string; action?: string; expiresAt?: string };
 
       // The session token is set as an HttpOnly cookie and never returned in
-      // the body, so success is the 201 status plus the verified state.
+      // the body, so success is the 200 status plus the verified state.
       if (res.ok && data.state === 'verified') {
         setStep('verified');
         onVerified?.(data.expiresAt ?? 'verified');
-      } else if (data.state === 'code-expired') {
-        setError('Code expired. Please request a new one.');
-        setStep('email');
-        setCode('');
-      } else if (data.state === 'code-used') {
-        setError('Code already used. Please request a new one.');
-        setStep('email');
-        setCode('');
-      } else if (data.state === 'code-limited') {
-        setError('Too many attempts. Please request a new code.');
-        setStep('email');
-        setCode('');
       } else {
-        setError('Invalid code. Please try again.');
+        const errorMessage = getErrorMessage(data.state);
+        setError(errorMessage);
+
+        // Reset form for certain error states
+        if (data.state !== 'code-invalid') {
+          setStep('email');
+          setCode('');
+        }
       }
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Verification failed';
