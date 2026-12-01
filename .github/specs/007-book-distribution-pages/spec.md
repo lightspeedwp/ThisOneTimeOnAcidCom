@@ -12,6 +12,16 @@
 
 ---
 
+## Clarifications
+
+### Session 2026-12-01
+
+- Q: How long should email verification links remain valid? → A: 24 hours
+- Q: How long should reader sessions persist after verification? → A: 30 days
+- Q: Should there be a limit on bookmarks readers can save? → A: Unlimited (no limit)
+
+---
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Visitor Signs Up for Writing Updates via Newsletter (Priority: P1)
@@ -111,9 +121,9 @@ After signing up on `/newsletter`, subscriber receives verification email, click
 ### Edge Cases
 
 - What happens when subscriber clicks verification link multiple times? (Should be idempotent - no errors, just confirmation)
-- How does system handle verification link expiry? (Links expire after 7 days [NEEDS CLARIFICATION: confirm expiry period])
-- What happens when reader bookmarks > 50 chapters? (Should handle gracefully in localStorage - confirm max limit if any)
-- How are shared chapter links formatted to prevent direct ebook access bypass?
+- How does system handle verification link expiry? (Links expire after 24 hours; users must request new link if missed)
+- What happens when reader bookmarks many chapters? (No limit enforced; localStorage should handle unlimited bookmarks gracefully)
+- How are shared chapter links formatted to prevent direct ebook access bypass? (Shared links redirect to landing page, not direct chapter access)
 - What if email platform subscription fails during signup? (Should show user-friendly error and retry capability)
 
 ---
@@ -142,9 +152,9 @@ After signing up on `/newsletter`, subscriber receives verification email, click
 
 ### Key Entities *(feature involves data)*
 
-- **Subscriber**: Email subscriber with status (pending verification, active, unsubscribed). Attributes: email, first_name (optional), source (Newsletter vs. Waitlist vs. Read the Draft), subscription_date, verification_token (expires after 7 days)
-- **Reader Session**: Authenticated reader session. Attributes: email, verification_token, session_created_at, session_expires_at (define expiry period)
-- **Bookmark**: Saved chapter marker per reader. Attributes: email, chapter_id, created_at (stored in localStorage)
+- **Subscriber**: Email subscriber with status (pending verification, active, unsubscribed). Attributes: email, first_name (optional), source (Newsletter vs. Waitlist vs. Read the Draft), subscription_date, verification_token (expires after 24 hours)
+- **Reader Session**: Authenticated reader session. Attributes: email, verification_token, session_created_at, session_expires_at (expires after 30 days of creation)
+- **Bookmark**: Saved chapter marker per reader. Attributes: email, chapter_id, created_at (stored in localStorage, unlimited bookmarks per reader)
 - **Reading Progress**: Track current chapter position. Attributes: email, current_chapter_id, last_visit_timestamp (stored in localStorage)
 
 ---
@@ -169,15 +179,16 @@ After signing up on `/newsletter`, subscriber receives verification email, click
 ## Assumptions
 
 - Newsletter and Waitlist subscribers are on the same email platform list with segmentation (not separate lists)
-- Email verification links expire after 7 days (define if different)
+- Email verification links expire after 24 hours (users must request new link if missed)
 - Email verification is single opt-in (not double opt-in) for Read the Draft; email platform handles double opt-in for Newsletter
 - Bookmarks and reading progress stored only on current device in localStorage (no cross-device sync for MVP)
+- Readers can bookmark unlimited chapters without enforcement of maximum limits
 - Shared chapter links can be public (do not require email verification to load landing page)
 - Book content (all chapters) exists and is available to load at `/ebook`
 - Email platform API is accessible and authenticated for subscription creation
 - No login/password required - email verification only (session-based, no user accounts)
 - Light/Dark theme toggle applies to entire page (all text, backgrounds, UI elements)
-- Reading session persists for [NEEDS CLARIFICATION: session duration - 7 days? 30 days? Until browser closes?]
+- Reading session persists for 30 days after verification; users must re-verify after session expires
 - Newsletter cadence is monthly or quarterly (not weekly) based on author's time constraints
 
 ---

@@ -34,9 +34,9 @@
 ## Requirement Completeness
 
 - [x] No [NEEDS CLARIFICATION] markers remain after resolution
-  - ✓ 3 clarifications marked (session duration, verification link expiry, max bookmarks)
+  - ✓ 3 clarifications marked and NOW RESOLVED (session duration, verification link expiry, max bookmarks)
   - ✓ Within acceptable limit (max 3)
-  - ✓ Clarifications are for details that don't block MVP (edge cases and backend config)
+  - ✓ Clarifications resolved in `/speckit-clarify` session (2026-12-01)
 
 - [x] Requirements are testable and unambiguous
   - ✓ FR-001 through FR-017 are all specific, measurable, and independently testable
@@ -101,15 +101,17 @@
 ## Notes
 
 - **Status**: ✅ COMPLETE - All items pass
-- **Clarifications Remaining**: 3 (within acceptable limit, all marked [NEEDS CLARIFICATION])
-  1. Session duration (7 days? 30 days? Until browser closes?)
-  2. Email verification link expiry (assumed 7 days, confirm)
-  3. Maximum bookmarks limit in localStorage (if any)
-- **Next Phase**: Ready for `/speckit-clarify` to resolve clarifications, then `/speckit-plan` for implementation planning
+- **Clarifications Resolved**: 3/3 clarifications addressed in `/speckit-clarify` session
+  1. ✅ Session duration → **30 days** (readers re-verify after 30 days)
+  2. ✅ Email verification link expiry → **24 hours** (users must request new link if missed)
+  3. ✅ Maximum bookmarks limit → **Unlimited** (no limit enforced)
+- **Spec Updates**: Clarifications integrated into Clarifications section, Assumptions, Edge Cases, and Key Entities
+- **Next Phase**: Ready for `/speckit-plan` to create implementation plan
 - **Handoff Ready**: Specification is complete, testable, and ready for design/development teams
 
 ---
 
+**Last Clarified**: 2026-12-01 (3 questions resolved)  
 **Validation Date**: 2026-12-01  
 **Validated By**: Claude Haiku 4.5  
 **Status**: ✅ READY FOR PLANNING
