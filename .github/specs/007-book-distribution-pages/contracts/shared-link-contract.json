@@ -1,0 +1,279 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Shared Chapter Link Contract",
+  "description": "Format and behavior for shared chapter links with referral tracking",
+  "type": "object",
+  "definitions": {
+    "shareSource": {
+      "type": "string",
+      "enum": ["share_email", "share_copy", "share_social", "unknown"],
+      "title": "Share Source",
+      "description": "How the link was shared"
+    },
+    "chapterId": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 999,
+      "title": "Chapter ID",
+      "description": "Chapter number being shared"
+    }
+  },
+  "properties": {
+    "shared_link_format": {
+      "type": "object",
+      "title": "Shared Link URL Format",
+      "properties": {
+        "base_url": {
+          "type": "string",
+          "const": "https://thisonetimeroadmap.com",
+          "description": "Base domain"
+        },
+        "path": {
+          "type": "string",
+          "const": "/ebook",
+          "description": "Always route to /ebook"
+        },
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "chapter": {
+              "$ref": "#/definitions/chapterId",
+              "description": "Query parameter: chapter number"
+            },
+            "ref": {
+              "$ref": "#/definitions/shareSource",
+              "description": "Query parameter: source of share (optional)"
+            }
+          },
+          "required": ["chapter"],
+          "additionalProperties": false
+        },
+        "examples": [
+          "https://thisonetimeroadmap.com/ebook?chapter=3",
+          "https://thisonetimeroadmap.com/ebook?chapter=5&ref=share_email",
+          "https://thisonetimeroadmap.com/ebook?chapter=1&ref=share_social"
+        ]
+      }
+    },
+    "redirect_behavior": {
+      "type": "object",
+      "title": "Link Redirect Logic",
+      "properties": {
+        "if_authenticated": {
+          "type": "object",
+          "description": "What happens when link is clicked by authenticated reader",
+          "properties": {
+            "condition": "Reader has valid session token in localStorage",
+            "action": "Load requested chapter directly",
+            "redirect": "No redirect; display chapter normally",
+            "analytics_event": "chapter_shared_link_clicked (authenticated)"
+          }
+        },
+        "if_unauthenticated": {
+          "type": "object",
+          "description": "What happens when link is clicked by non-authenticated visitor",
+          "properties": {
+            "condition": "No session token or token expired",
+            "action": "Redirect to /read-the-draft landing page",
+            "redirect": "Yes - /read-the-draft?ref={ref_source}",
+            "preserve_chapter": "Chapter ID is NOT preserved in redirect",
+            "landing_page_behavior": "Show book preview and email signup form with CTA",
+            "analytics_event": "shared_link_redirect (unauthenticated)",
+            "note": "After email verification, reader gets full access to all chapters, not just the shared one"
+          }
+        }
+      }
+    },
+    "redirect_url_generation": {
+      "type": "object",
+      "title": "Redirect URL Examples",
+      "properties": {
+        "example_1": {
+          "description": "Share via email without tracking",
+          "shared_link": "https://thisonetimeroadmap.com/ebook?chapter=3",
+          "redirect_target": "https://thisonetimeroadmap.com/read-the-draft",
+          "includes_ref": false
+        },
+        "example_2": {
+          "description": "Share via email with tracking",
+          "shared_link": "https://thisonetimeroadmap.com/ebook?chapter=5&ref=share_email",
+          "redirect_target": "https://thisonetimeroadmap.com/read-the-draft?ref=share_email",
+          "includes_ref": true
+        },
+        "example_3": {
+          "description": "Share via social with tracking",
+          "shared_link": "https://thisonetimeroadmap.com/ebook?chapter=1&ref=share_social",
+          "redirect_target": "https://thisonetimeroadmap.com/read-the-draft?ref=share_social",
+          "includes_ref": true
+        }
+      }
+    },
+    "share_button_implementation": {
+      "type": "object",
+      "title": "Share Button on Reader",
+      "properties": {
+        "location": "Top-right of chapter or in floating action bar",
+        "label": "Share Chapter",
+        "icon": "share-2 or share-external",
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": ["share_email", "share_copy", "share_social"]
+              },
+              "label": "String",
+              "icon": "String",
+              "implementation": "String"
+            }
+          },
+          "examples": [
+            {
+              "action": "share_email",
+              "label": "Share via Email",
+              "icon": "mail",
+              "implementation": "mailto:?subject=...&body=... (with shared link)"
+            },
+            {
+              "action": "share_copy",
+              "label": "Copy Link",
+              "icon": "copy",
+              "implementation": "navigator.clipboard.writeText(shared_link)"
+            },
+            {
+              "action": "share_social",
+              "label": "Share on Twitter/Facebook",
+              "icon": "share-2",
+              "implementation": "navigator.share() or social media intent links"
+            }
+          ]
+        }
+      }
+    },
+    "link_construction": {
+      "type": "object",
+      "title": "How to Construct Shared Links",
+      "properties": {
+        "current_chapter": {
+          "type": "string",
+          "description": "Get from reading_progress or current route state"
+        },
+        "base_link": {
+          "type": "string",
+          "template": "https://thisonetimeroadmap.com/ebook?chapter={chapter_id}",
+          "description": "Basic link without tracking"
+        },
+        "tracked_link": {
+          "type": "string",
+          "template": "https://thisonetimeroadmap.com/ebook?chapter={chapter_id}&ref={ref_source}",
+          "description": "Link with referral tracking"
+        },
+        "javascript_implementation": {
+          "type": "string",
+          "code": "const currentChapter = readingProgress.current_chapter_id; const sharedLink = `https://thisonetimeroadmap.com/ebook?chapter=${currentChapter}&ref=share_email`; console.log(sharedLink);"
+        }
+      }
+    },
+    "analytics_tracking": {
+      "type": "object",
+      "title": "Analytics Events for Shared Links",
+      "properties": {
+        "share_initiated": {
+          "event_name": "chapter_share_initiated",
+          "properties": {
+            "chapter_id": "Chapter being shared",
+            "action": "share_email | share_copy | share_social"
+          },
+          "trigger": "User clicks share button"
+        },
+        "link_clicked": {
+          "event_name": "shared_link_clicked",
+          "properties": {
+            "chapter_id": "Chapter referenced in link",
+            "ref_source": "share_email | share_copy | share_social | unknown",
+            "authenticated": "boolean (reader was/wasn't authenticated)",
+            "redirect": "boolean (was/wasn't redirected)"
+          },
+          "trigger": "User clicks shared link in browser"
+        },
+        "redirect_happened": {
+          "event_name": "shared_link_redirect",
+          "properties": {
+            "chapter_id": "Original chapter in shared link",
+            "ref_source": "share_email | share_copy | share_social",
+            "landing_page": "/read-the-draft"
+          },
+          "trigger": "Unauthenticated visitor clicks link"
+        },
+        "post_verification_attribution": {
+          "event_name": "signup_from_shared_link",
+          "properties": {
+            "original_chapter_id": "Chapter from shared link",
+            "ref_source": "share_email | share_copy | share_social",
+            "email": "New subscriber email",
+            "time_to_verify_minutes": "Time from click to email verification"
+          },
+          "trigger": "User who clicked shared link verifies email and gains access"
+        }
+      }
+    },
+    "security_considerations": {
+      "type": "object",
+      "title": "Security & Anti-Abuse Measures",
+      "properties": {
+        "chapter_id_validation": {
+          "rule": "Validate chapter_id is positive integer and exists",
+          "implementation": "Server-side validation on /ebook route"
+        },
+        "ref_parameter_sanitization": {
+          "rule": "Only allow known ref values",
+          "allowed_values": ["share_email", "share_copy", "share_social"],
+          "default": "unknown",
+          "implementation": "Whitelist in URL parsing"
+        },
+        "no_account_enumeration": {
+          "rule": "Shared links don't reveal which chapters are gated",
+          "implementation": "Same redirect to /read-the-draft for all unauthenticated clicks"
+        },
+        "no_rate_limiting_bypass": {
+          "rule": "Shared links must follow same verification email sending rules",
+          "implementation": "Rate limit per email address, not per link"
+        },
+        "note": "Shared links are intentionally public (no access control)"
+      }
+    },
+    "error_scenarios": {
+      "type": "object",
+      "title": "Error Handling for Shared Links",
+      "properties": {
+        "invalid_chapter_id": {
+          "condition": "chapter param missing or invalid",
+          "action": "Treat as link to /ebook homepage or redirect to /read-the-draft"
+        },
+        "expired_session": {
+          "condition": "Reader has expired session token",
+          "action": "Redirect to /read-the-draft?ref=share_email (preserve ref source)"
+        },
+        "corrupt_query_string": {
+          "condition": "Malformed URL query string",
+          "action": "Normalize and proceed; fallback to defaults if necessary"
+        }
+      }
+    },
+    "reporting_metrics": {
+      "type": "object",
+      "title": "Metrics to Track for Shared Links",
+      "properties": {
+        "total_shares": "Number of times share button was used",
+        "shares_by_source": "Breakdown: email, copy, social",
+        "shared_chapters": "Which chapters are most shared",
+        "share_clicks": "How many people clicked shared links",
+        "click_to_landing_page_rate": "% of non-authenticated share clicks",
+        "referral_conversions": "% of share clicks that converted to email verification",
+        "referral_to_active_reader": "% of referral signups that became active readers"
+      }
+    }
+  }
+}
