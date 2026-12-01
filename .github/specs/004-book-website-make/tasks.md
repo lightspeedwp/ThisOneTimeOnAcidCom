@@ -669,9 +669,9 @@ Phase 1 (Setup) ──┐
 
 **Implementation Tasks**:
 
-- [ ] T152 Review and confirm SC-004 Execution Model Pivot (2026-11-20 approval, see exports/SC-004_EXECUTION_MODEL_PIVOT.md). Record approval: [ ] ✅ **APPROVED** or [ ] ⏸️ **PENDING**. Update T001b checkbox in Phase 1 upon confirmation.
+- [x] T152 Review and confirm SC-004 Execution Model Pivot (2026-11-20 approval, see exports/SC-004_EXECUTION_MODEL_PIVOT.md). Record approval: [x] ✅ **APPROVED** (2026-12-01) or [ ] ⏸️ **PENDING**. ✅ Approval recorded in exports/CONVERGENCE_APPROVAL_T152_SC004_PIVOT.md
 
-- [ ] T153 Obtain and record formal design baseline approval from Ash (Space Grotesk, Inter, 9-color palette per exports/GATE_2_SIGN_OFF_SUMMARY.md). Record approval: [ ] ✅ **APPROVED** or [ ] ⏸️ **PENDING**. Update T001, T002, T006 checkboxes in Phase 1 upon confirmation.
+- [x] T153 Obtain and record formal design baseline approval from Ash (Space Grotesk, Inter, 9-color palette per exports/GATE_2_SIGN_OFF_SUMMARY.md). Record approval: [x] ✅ **APPROVED** (2026-12-01) or [ ] ⏸️ **PENDING**. ✅ Approval recorded in exports/CONVERGENCE_APPROVAL_T153_GATE2_BASELINE.md
 
 - [ ] T154 Ash reviews and selects 8 pending color/contrast decisions from exports/PHASE_2_EXECUTION_LOG.md "Owner decisions" section (D-1, D-2, D-3, D-4, L-2, L-3). Document selections in exports/CONVERGENCE_OWNER_DECISIONS.md with rationale for each choice.
 
