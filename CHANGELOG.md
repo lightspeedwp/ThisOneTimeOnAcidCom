@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Specification 005 RA-T034: ReaderAccessRecord storage for data retention (RA-006)** — Implemented reader access record creation and management with 12-month retention TTL. Records created on email verification, updated on session renewal (extending TTL by another 12 months), and deleted on expiry. Stores purpose-limited data: email, verification status, reader ID, and lifecycle timestamps (first_verified_at, last_authenticated_at, delete_after). Enables RA-T050 retention cleanup function. Implemented `storeReaderRecord()`, `getReaderRecord()`, `updateReaderRecordOnRenewal()`, and `deleteReaderRecord()` storage functions in `netlify/lib/reader-access/store.ts`; integrated into session-service.ts for creation and renewal flows. Added 18 comprehensive unit tests covering record lifecycle, 12-month TTL calculation, email normalization, renewal, deletion, and multi-reader independence. All 246 reader-access tests passing (228 existing + 18 new).
+
 ### Changed
 
 - **Specification 002: Media Library Rescoped (TOA-284, TOA-269, TOA-282)** — The original spec assumed 56 Figma assets needed recovery from ashshaw.makeup. Investigation confirmed the live TOA site has zero media files. Spec 002 rescoped to build a new media library for original TOA assets. Retired US5, FR-001/FR-005, SC-001/SC-005. Rewritten as v2.0-draft with open questions on storage (Netlify Blobs recommended), catalogue location, print baseline, and asset ownership. Marked downstream artefacts (plan.md, tasks.md, contracts/) as superseded.
