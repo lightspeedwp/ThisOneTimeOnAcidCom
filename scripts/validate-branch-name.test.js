@@ -108,6 +108,20 @@ describe('Branch Name Validation', () => {
     });
   });
 
+  describe('Valid Branches - Allowed Exemptions', () => {
+    test.each([
+      'claude/my-feature',
+      'dependabot/npm-dependencies',
+      'renovate/package-updates',
+      'release/v1.2.3',
+      'release/2026-12-01'
+    ])('should accept "%s" as allowed exemption', (branch) => {
+      const result = validateBranch(branch);
+      expect(result.isValid).toBe(true);
+      expect(result.type).toBe('exemption');
+    });
+  });
+
   describe('Invalid Branches - Pattern Violations', () => {
     test.each([
       'my-feature', // Missing type
