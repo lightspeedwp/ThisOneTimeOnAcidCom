@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Specification 002: Media Library Rescoped (TOA-284, TOA-269, TOA-282)** — The original spec assumed 56 Figma assets needed recovery from ashshaw.makeup. Investigation confirmed the live TOA site has zero media files. Spec 002 rescoped to build a new media library for original TOA assets. Retired US5, FR-001/FR-005, SC-001/SC-005. Rewritten as v2.0-draft with open questions on storage (Netlify Blobs recommended), catalogue location, print baseline, and asset ownership. Marked downstream artefacts (plan.md, tasks.md, contracts/) as superseded.
+
+### Removed
+
+- **Figma extraction scripts and test fixtures** — Deleted `scripts/extract-figma-assets.js`, `validate-extracted-assets.js`, `update-catalogue-recovery.js`, `test-figma-access.js`, and their tests. Build-time Figma loader/resolver retained for export-to-markdown. Pilot recovery data (`recovered-assets/`) removed. Spec 002 recovery analysis issues TOA-8 and TOA-280 withdrawn.
+
 ### Fixed
 
 - **Spec 006 cross-instance device-limit race** — Implemented atomic device creation lock using Netlify Blobs conditional writes to prevent concurrent instances from overflowing the 2-device limit (FR-006, SC-004). See RACE_CONDITION_ANALYSIS.md for implementation details.
