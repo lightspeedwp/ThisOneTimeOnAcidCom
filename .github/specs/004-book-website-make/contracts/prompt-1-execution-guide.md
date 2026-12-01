@@ -146,6 +146,156 @@ All of these must be true when complete:
 
 ---
 
+## Claude Code Execution Specification
+
+### Input Format
+
+Claude receives the current navigation component specification and applies Decision 7 (Option A) to generate updated navigation with route enforcement.
+
+**Input Expectations**:
+- Current navigation menu structure (7 items: Home, About, Book, Speaking, Events, Media, Contact)
+- Responsive breakpoints (768px, 1024px)
+- Current route configuration (all 7 routes currently visible)
+- Design baseline applied (Space Grotesk, Inter; color palette from approved 9-color baseline)
+
+**Example Input Prompt**:
+```
+# Update Navigation Component — Prompt 1
+
+Based on Spec 004 decision 7 (Option A):
+- Restrict visibility to 4 items (Home, About, Book, Contact)
+- Remove: Speaking, Events, Media from visible menu
+- Apply route enforcement:
+  1. Meta tags: <meta name="robots" content="noindex, nofollow"> on /speaking, /events, /media
+  2. Sitemap.xml: Exclude /speaking, /events, /media entries
+  3. Robots.txt: No Disallow rules for these routes
+- Preserve responsive states (desktop/tablet/mobile)
+- Include before/after component specifications
+```
+
+### Output Format
+
+Claude produces a Markdown specification with:
+
+1. **Updated Navigation Structure** (Markdown/pseudo-code)
+   ```
+   Navigation Menu (4 items):
+   - Home (/) [link, active state, hover state]
+   - About (/about) [link, active state, hover state]
+   - Book (/book) [link, active state, hover state]
+   - Contact (/contact) [link, active state, hover state]
+   
+   Hidden Routes (not in menu, but accessible):
+   - Speaking (/speaking) [internal access only, noindex applied]
+   - Events (/events) [internal access only, noindex applied]
+   - Media (/media) [internal access only, noindex applied]
+   ```
+
+2. **Route Enforcement Specification**
+   ```markdown
+   ### Meta Tag Implementation
+   Add to each hidden route page header:
+   <meta name="robots" content="noindex, nofollow">
+   
+   ### Robots.txt Specification
+   No changes required. No Disallow rules for /speaking, /events, /media.
+   
+   ### Sitemap.xml Specification
+   Remove these entries:
+   - <loc>https://thisonetimeonacid.com/speaking</loc>
+   - <loc>https://thisonetimeonacid.com/events</loc>
+   - <loc>https://thisonetimeonacid.com/media</loc>
+   ```
+
+3. **Responsive States Specification**
+   ```markdown
+   ### Desktop Navigation (≥1024px)
+   - Display: Horizontal menu
+   - Layout: Flexbox flex-direction: row, justify-content: space-between
+   - Items: 4 items in one row
+   - Spacing: gap: 2rem
+   
+   ### Tablet Navigation (768–1023px)
+   - Display: Horizontal menu with wrapping
+   - Items: May wrap to 2 rows if viewport narrows
+   - Spacing: Adjusted for tablet viewport (gap: 1.5rem)
+   
+   ### Mobile Navigation (<768px)
+   - Display: Hamburger button + drawer menu
+   - Drawer: Overlay menu with 4 items stacked vertically
+   - Animation: Slide-in from left (0.3s ease)
+   ```
+
+4. **Before/After Comparison**
+   ```markdown
+   ### Before (Current State)
+   Navigation shows 7 items:
+   Home | About | Book | Speaking | Events | Media | Contact
+   
+   ### After (Updated State)
+   Navigation shows 4 items:
+   Home | About | Book | Contact
+   
+   Changes:
+   - ✅ Removed: Speaking (/speaking)
+   - ✅ Removed: Events (/events)
+   - ✅ Removed: Media (/media)
+   - ✅ Applied meta noindex tags to hidden routes
+   - ✅ Sitemap.xml updated to exclude 3 hidden routes
+   - ✅ Responsive states preserved
+   ```
+
+5. **Component Definition** (Markdown format)
+   ```markdown
+   ### Navigation Component Specification
+   
+   **Component Name**: Navigation
+   
+   **Props**:
+   - items: MenuItem[] (4 items for public menu)
+   - currentRoute: string
+   - onNavigate: (route: string) => void
+   - isOpen: boolean (mobile drawer state)
+   
+   **States**:
+   - default: Normal appearance
+   - hover: Item background changes on hover
+   - active: Current route highlighted with pink accent
+   - focus: Keyboard focus indicator (2px outline)
+   
+   **Responsive Behavior**:
+   - Desktop: Horizontal flex layout (≥1024px)
+   - Tablet: Horizontal with wrap (768–1023px)
+   - Mobile: Hamburger + drawer (<768px)
+   ```
+
+### Validation Criteria
+
+Claude output is VALID when:
+- ✅ All 6 acceptance criteria (CR-1.1–CR-1.6) can be verified from output
+- ✅ Meta tag specification includes all 3 hidden routes (/speaking, /events, /media)
+- ✅ Sitemap.xml shows 3 entries removed
+- ✅ Robots.txt confirmed free of Disallow rules for hidden routes
+- ✅ Responsive states documented for all 3 breakpoints
+- ✅ Before/after comparison clearly shows the 3 removed items
+- ✅ Component definition includes all required props, states, and responsive behavior
+
+### Error Handling
+
+**If navigation component name is unknown**:
+- Use generic "Navigation" or "Header.Navigation" as the component name
+- Document assumption: "Component location to be confirmed in implementation phase"
+
+**If responsive breakpoints differ from spec**:
+- Use the specified breakpoints (768px, 1024px)
+- Document any conflicts with existing design system
+
+**If sitemap.xml format unknown**:
+- Provide generic XML format example
+- Document: "Exact sitemap.xml implementation by development team"
+
+---
+
 ## Error Handling
 
 **Issue: Hidden routes still appear in navigation menu**
