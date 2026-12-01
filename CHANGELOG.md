@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Specification 005 RA-T034: ReaderAccessRecord storage for data retention (RA-006)** — Implemented reader access record creation and management with 12-month retention TTL. Records created on email verification, updated on session renewal (extending TTL by another 12 months), and deleted on expiry. Stores purpose-limited data: email, verification status, reader ID, and lifecycle timestamps (first_verified_at, last_authenticated_at, delete_after). Enables RA-T050 retention cleanup function. Implemented `storeReaderRecord()`, `getReaderRecord()`, `updateReaderRecordOnRenewal()`, and `deleteReaderRecord()` storage functions in `netlify/lib/reader-access/store.ts`; integrated into session-service.ts for creation and renewal flows. Added 18 comprehensive unit tests covering record lifecycle, 12-month TTL calculation, email normalization, renewal, deletion, and multi-reader independence. All 246 reader-access tests passing (228 existing + 18 new).
+
 ### Changed
 
 - **Specification 002: Media Library Rescoped (TOA-284, TOA-269, TOA-282)** — The original spec assumed 56 Figma assets needed recovery from ashshaw.makeup. Investigation confirmed the live TOA site has zero media files. Spec 002 rescoped to build a new media library for original TOA assets. Retired US5, FR-001/FR-005, SC-001/SC-005. Rewritten as v2.0-draft with open questions on storage (Netlify Blobs recommended), catalogue location, print baseline, and asset ownership. Marked downstream artefacts (plan.md, tasks.md, contracts/) as superseded.
@@ -17,12 +21,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Session renewal test race condition** — Fixed intermittent failure in `tests/session/session.test.ts` where the `renewSession` test failed unpredictably due to timing race with the renewal coalesce window (1 second). Root cause: test immediately called `renewSession` after `createSession` in `beforeEach`, landing within the coalesce window so renewal was skipped. Solution: Use `vi.useFakeTimers()` to control time flow, advance time 2 seconds past creation before renewal call, ensuring deterministic exercise of real renewal logic. Test now passes 100% consistently across repeated runs. Also improved coalesce test to validate that renewals within the window return unchanged session.
 - **Spec 006 cross-instance device-limit race** — Implemented atomic device creation lock using Netlify Blobs conditional writes to prevent concurrent instances from overflowing the 2-device limit (FR-006, SC-004). See RACE_CONDITION_ANALYSIS.md for implementation details.
 - **Spec 006 session tests (T099–T102)** — Fixed two pre-existing test failures in `tests/session/`: (1) `renewSession › should extend expiry to 30 days from renewal time` now uses `vi.useFakeTimers` / `vi.setSystemTime` to advance the clock past the 1-second renewal coalesce window before asserting the new timestamp, eliminating the flaky millisecond race; (2) `Expired sessions › should not count expired sessions against the device limit` — corrected `createSessionUnserialised` to use the existing `isSessionActive` helper (which checks both `status` and `expiresAt`) when counting occupied device slots, so an expired session with `status: 'active'` in storage no longer blocks a new session from being created.
 
 ### Fixed
 
 - **Specification 005 RA-002: Code consumption atomicity** — Fixed replay test by preserving code records after consumption. The consume marker (atomic write with `onlyIfNew`) is the security-critical component that prevents reuse; code deletion is optional cleanup. Second attempts to redeem a code now correctly return 410 `code-used` instead of 400 `code-invalid`, enabling proper error classification on replay attacks. Updated 4 test assertions across 3 test files to verify code preservation.
+
+### Fixed
+
+- **Session renewal test race condition** — Fixed intermittent failure in `tests/session/session.test.ts` where `renewSession` test failed unpredictably due to timing race with the renewal coalesce window (1 second). Root cause: test immediately called `renewSession` after `createSession` in `beforeEach`, landing within the coalesce window so renewal was skipped. Solution: Use `vi.useFakeTimers()` to control time flow, advance time 2 seconds past creation before renewal call, ensuring deterministic exercise of real renewal logic. Test now passes 100% consistently across repeated runs. Also improved coalesce test to validate that renewals within the window return unchanged session.
 
 ### Added
 

@@ -181,6 +181,18 @@ describe('Branch Name Validation', () => {
     });
   });
 
+  describe('Valid Exemptions - Claude Code Sessions', () => {
+    test.each([
+      'claude/my-feature',
+      'claude/fix-bug',
+      'claude/test-session'
+    ])('should allow "%s" as Claude Code session branch', (branch) => {
+      const result = validateBranch(branch);
+      expect(result.isValid).toBe(true);
+      expect(result.type).toBe('exemption');
+    });
+  });
+
   describe('Valid Exemptions - Release Branches (Semantic Versioning)', () => {
     test.each([
       'release/v1.0.0',
