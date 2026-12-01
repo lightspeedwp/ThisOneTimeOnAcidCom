@@ -1,0 +1,232 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Email Subscription Contract",
+  "description": "Request and response format for email platform subscription API (Mailgun)",
+  "type": "object",
+  "definitions": {
+    "subscriptionRequest": {
+      "type": "object",
+      "title": "POST /api/subscribe",
+      "description": "Subscribe email to newsletter or read-the-draft list",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address to subscribe",
+          "maxLength": 255
+        },
+        "first_name": {
+          "type": "string",
+          "description": "Optional first name",
+          "maxLength": 100
+        },
+        "source": {
+          "type": "string",
+          "enum": ["newsletter", "read-the-draft", "waitlist"],
+          "description": "Subscription source indicating which form/page"
+        }
+      },
+      "required": ["email", "source"],
+      "additionalProperties": false
+    },
+    "subscriptionResponse": {
+      "type": "object",
+      "title": "POST /api/subscribe Response",
+      "description": "Response after subscription attempt",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "description": "Whether subscription was created"
+        },
+        "message": {
+          "type": "string",
+          "description": "User-friendly message"
+        },
+        "subscriber_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "ID of created subscriber record (if success)"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address subscribed"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["newsletter", "read-the-draft", "waitlist"],
+          "description": "Subscription source"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "active"],
+          "description": "Current subscription status (always 'pending' on creation)"
+        },
+        "verification_email_sent": {
+          "type": "boolean",
+          "description": "Whether verification email was successfully sent"
+        },
+        "error": {
+          "type": "string",
+          "description": "Error message if success=false",
+          "enum": [
+            "invalid_email",
+            "already_subscribed",
+            "email_already_pending",
+            "mailgun_error",
+            "internal_error"
+          ]
+        }
+      },
+      "required": ["success", "message"],
+      "additionalProperties": false
+    },
+    "verificationRequest": {
+      "type": "object",
+      "title": "GET /api/verify?token=...",
+      "description": "Verify email and create reader session",
+      "properties": {
+        "token": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 128,
+          "pattern": "^[a-f0-9]+$",
+          "description": "Email verification token from email link"
+        }
+      },
+      "required": ["token"],
+      "additionalProperties": false
+    },
+    "verificationResponse": {
+      "type": "object",
+      "title": "GET /api/verify Response",
+      "description": "Response after verification",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "description": "Whether verification succeeded"
+        },
+        "message": {
+          "type": "string",
+          "description": "User-friendly message"
+        },
+        "session_token": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 128,
+          "pattern": "^[a-f0-9]+$",
+          "description": "Session token to store in localStorage (if success)"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email that was verified"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["newsletter", "read-the-draft", "waitlist"],
+          "description": "Original subscription source"
+        },
+        "redirect_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Where to redirect after verification"
+        },
+        "session_expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When session will expire (UTC ISO 8601)"
+        },
+        "error": {
+          "type": "string",
+          "description": "Error message if success=false",
+          "enum": [
+            "token_not_found",
+            "token_expired",
+            "token_already_used",
+            "subscriber_not_found",
+            "internal_error"
+          ]
+        }
+      },
+      "required": ["success", "message"],
+      "additionalProperties": false
+    },
+    "mailgunMember": {
+      "type": "object",
+      "title": "Mailgun Mailing List Member",
+      "description": "Member record in Mailgun mailing list",
+      "properties": {
+        "address": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name (optional)"
+        },
+        "subscribed": {
+          "type": "boolean",
+          "description": "Whether actively subscribed"
+        },
+        "vars": {
+          "type": "object",
+          "description": "Custom variables (source, signup_page, etc.)",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": ["newsletter", "read-the-draft", "waitlist"],
+              "description": "Which form/source"
+            },
+            "signup_page": {
+              "type": "string",
+              "description": "URL of signup page"
+            },
+            "signup_date": {
+              "type": "string",
+              "format": "date-time",
+              "description": "When subscribed"
+            }
+          }
+        }
+      },
+      "required": ["address", "subscribed"]
+    }
+  },
+  "examples": {
+    "subscriptionRequest": {
+      "email": "alice@example.com",
+      "first_name": "Alice",
+      "source": "newsletter"
+    },
+    "subscriptionResponse_success": {
+      "success": true,
+      "message": "Verification email sent! Check your inbox for confirmation link.",
+      "subscriber_id": "550e8400-e29b-41d4-a716-446655440001",
+      "email": "alice@example.com",
+      "source": "newsletter",
+      "status": "pending",
+      "verification_email_sent": true
+    },
+    "subscriptionResponse_error": {
+      "success": false,
+      "message": "This email is already subscribed to our newsletter.",
+      "error": "already_subscribed"
+    },
+    "verificationResponse_success": {
+      "success": true,
+      "message": "Email verified! Enjoy reading.",
+      "session_token": "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6",
+      "email": "alice@example.com",
+      "source": "read-the-draft",
+      "redirect_url": "/ebook",
+      "session_expires_at": "2027-01-01T14:00:00Z"
+    },
+    "verificationResponse_error": {
+      "success": false,
+      "message": "Verification link expired. Please sign up again.",
+      "error": "token_expired"
+    }
+  }
+}

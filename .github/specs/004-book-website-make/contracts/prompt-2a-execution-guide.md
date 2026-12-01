@@ -237,6 +237,139 @@ All of these must be true when complete:
 
 ---
 
+## Light-Theme Mapping Status
+
+⚠️ **IMPORTANT**: The light-theme role mapping is **PENDING_APPROVAL**.
+
+**What This Means**:
+- Dark theme and color primitives (all 9 colors) are APPROVED
+- Light-theme role mapping (which color fills which role in light mode) is PENDING user approval
+- Output includes light-theme values with explicit "PENDING_APPROVAL" status flag
+- Implementation team MUST wait for Ash approval before applying light-theme values to production
+
+**Next Steps**:
+1. Ash reviews and approves light-theme mapping (or selects Option A/B/C)
+2. Once approved, development team applies light-theme role mapping
+3. Update design-tokens.json with final approval status
+
+---
+
+## Claude Code Execution Specification
+
+### Input Format
+
+Claude receives the design baseline specification and exports to both CSS and JSON formats.
+
+**Input Expectations**:
+- Approved typography (Space Grotesk: weights 600, 700; Inter: weights 400, 500, 600)
+- Approved color palette (9 colors × 2 themes = 18 color variables)
+- Component style requirements (Button, Card, Navigation, Form states)
+- Existing CSS variable naming conventions (--color-*, --font-*, etc.)
+
+**Example Input Prompt**:
+```markdown
+# Export Design System Baseline — Prompt 2A
+
+Export the approved design baseline into two formats:
+
+## 1. CSS Custom Properties (.css)
+Create variables with:
+- Typography (Space Grotesk + Inter with weights/sizes)
+- 18 color variables (9 × 2 themes)
+- Component tokens (Button, Card, Navigation, Form)
+- Naming: --{category}-{name}-{theme}
+
+## 2. JSON Design Tokens (.json)
+Structure with:
+- version, themes, status flags
+- Same info as CSS, hierarchical format
+- Light theme marked PENDING_APPROVAL
+
+Output specifications with:
+- Exact variable names (ready for copy/paste)
+- All 18 color variables
+- All typography variables
+- Validation count (expected: 18 colors + 12+ typography)
+- Status flag: Light-theme PENDING_APPROVAL
+```
+
+### Output Format
+
+Claude produces:
+
+1. **CSS Variables File** (Markdown code block)
+   - Exact `.css` syntax, ready to save as `design-tokens.css`
+   - All 18 color variables organized by theme (dark + light)
+   - All typography variables (fonts, weights, sizes)
+   - Component token variables (Button states, Card styles, Navigation, Form)
+   - Comment: Light-theme values marked as "PENDING_APPROVAL"
+
+2. **JSON Design Tokens File** (Markdown code block)
+   - Exact `.json` syntax, ready to save as `design-tokens.json`
+   - Structured with version, themes, and status flags
+   - All 18 color variables in hierarchical structure
+   - All typography definitions
+   - Status: Mark light-theme as "PENDING_APPROVAL"
+
+3. **Validation Summary**
+   ```markdown
+   ### Design Token Export Validation
+   
+   **Dark Theme - Complete ✅**:
+   - 9 color variables exported ✅
+   - Typography variables complete ✅
+   - Component tokens included ✅
+   
+   **Light Theme - PENDING_APPROVAL ⚠️**:
+   - 9 color variables exported ✅
+   - Status: Mapping pending user approval (Ash)
+   - Variables included with explicit status flag
+   
+   **Export Totals**:
+   - Color variables: 18 (9 dark + 9 light)
+   - Typography variables: 12+ (fonts, weights, sizes)
+   - Component tokens: 4+ (Button, Card, Navigation, Form)
+   - Files generated: design-tokens.css + design-tokens.json
+   
+   **Verification Checklist**:
+   - [ ] CSS file has valid custom-properties syntax
+   - [ ] JSON file has valid structure (parseable)
+   - [ ] All 9 dark-theme colors present
+   - [ ] All 9 light-theme colors present (marked PENDING_APPROVAL)
+   - [ ] Typography variables complete (fonts, weights, sizes)
+   - [ ] Component tokens include all required styles
+   - [ ] Variable naming consistent (--category-name-theme)
+   - [ ] No duplicate variables
+   ```
+
+### Validation Criteria
+
+Claude output is VALID when:
+- ✅ CSS file is syntactically valid (can be parsed as valid CSS)
+- ✅ JSON file is syntactically valid (can be parsed as valid JSON)
+- ✅ All 18 color variables present (9 dark + 9 light)
+- ✅ All typography variables present (fonts, weights, sizes)
+- ✅ Light-theme values explicitly marked as "PENDING_APPROVAL"
+- ✅ Both files have matching color/typography definitions
+- ✅ Variable naming convention consistent throughout
+- ✅ All acceptance criteria (CR-2A.1–CR-2A.6) verifiable from output
+
+### Error Handling
+
+**If color palette mapping conflicts with existing design**:
+- Use the specified 9-color palette from spec
+- Document assumption: "Integration with existing design system by development team"
+
+**If component styles undefined**:
+- Provide baseline component token structure
+- Document: "Component-specific tokens to be defined in implementation phase"
+
+**If light-theme approval timeline unknown**:
+- Mark all light-theme values as "PENDING_APPROVAL"
+- Document: "Light-theme mapping to be approved separately by project owner (Ash)"
+
+---
+
 ## Step-by-Step Execution
 
 ### Phase 1: Locate Design Components in Figma
