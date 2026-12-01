@@ -17,6 +17,8 @@ import {
   getCode,
   consumeCode,
   incrementCodeAttempts,
+  acquireDeviceLock,
+  releaseDeviceLock,
 } from './store';
 import { verifyCode, isCodeExpired, isCodeLimited } from './codes';
 import {
@@ -120,47 +122,64 @@ async function createSessionUnserialised(
   // Generate device fingerprint hash
   const deviceId = generateDeviceFingerprint(deviceFingerprint);
 
-  // Check concurrent device limit (T006b).
-  // A session for this same device is stored under the same key and is
-  // replaced by the new one, so it must not count towards the limit:
-  // re-verifying on a device the reader already uses is not a new device.
-  // Expired sessions keep status 'active' in storage but must not occupy a
-  // slot — isSessionActive checks both status and expiry.
-  const activeSessions = await listSessionsByEmail(email);
-  const now = new Date();
-  const activeCount = activeSessions.filter(
-    (s) => isSessionActive(s, now) && s.deviceId !== deviceId
-  ).length;
-
-  if (activeCount >= MAX_CONCURRENT_DEVICES) {
-    // Device limit exceeded
-    const error = new Error('Device limit exceeded');
+  // Acquire atomic device creation lock (cross-instance coordination).
+  // This prevents the check-then-act race where two instances both see
+  // activeCount < limit and both create sessions, overflowing the device
+  // limit. Only one instance can hold the lock and proceed at a time.
+  const lockAcquired = await acquireDeviceLock(email, deviceId);
+  if (!lockAcquired) {
+    // Another instance is creating a session for this device.
+    // Return 409 so client can retry or select another device.
+    const error = new Error('Device creation in progress (lock contention)');
     (error as any).statusCode = 409;
     (error as any).errorCode = 'device_limit_exceeded';
     throw error;
   }
 
-  // Generate cryptographically secure session token
-  const sessionId = generateSessionToken();
+  try {
+    // Lock held: re-check device count (may have changed while waiting).
+    // This is critical: between the lock acquisition and this check,
+    // other instances could have completed their device creations.
+    const activeSessions = await listSessionsByEmail(email);
+    const now = new Date();
+    const activeCount = activeSessions.filter(
+      (s) => isSessionActive(s, now) && s.deviceId !== deviceId
+    ).length;
 
-  // Create session record with 30-day expiry
-  const expiresAt = new Date(now.getTime() + SESSION_LIFETIME_DAYS * 24 * 60 * 60 * 1000);
+    if (activeCount >= MAX_CONCURRENT_DEVICES) {
+      // Device limit exceeded (T006b)
+      const error = new Error('Device limit exceeded');
+      (error as any).statusCode = 409;
+      (error as any).errorCode = 'device_limit_exceeded';
+      throw error;
+    }
 
-  const session: Session = {
-    sessionId,
-    email,
-    deviceId,
-    createdAt: now.toISOString(),
-    expiresAt: expiresAt.toISOString(),
-    renewedAt: now.toISOString(),
-    terminatedAt: null,
-    status: 'active',
-  };
+    // Generate cryptographically secure session token
+    const sessionId = generateSessionToken();
 
-  // Store in Blobs (strong consistency)
-  await storeSession(session);
+    // Create session record with 30-day expiry
+    const expiresAt = new Date(now.getTime() + SESSION_LIFETIME_DAYS * 24 * 60 * 60 * 1000);
 
-  return session;
+    const session: Session = {
+      sessionId,
+      email,
+      deviceId,
+      createdAt: now.toISOString(),
+      expiresAt: expiresAt.toISOString(),
+      renewedAt: now.toISOString(),
+      terminatedAt: null,
+      status: 'active',
+    };
+
+    // Store in Blobs (strong consistency)
+    await storeSession(session);
+
+    return session;
+  } finally {
+    // Always release the lock, even on error.
+    // This ensures other instances can proceed if this one fails.
+    await releaseDeviceLock(email, deviceId);
+  }
 }
 
 /**
@@ -529,10 +548,12 @@ export function getSessionProperties(session: Session) {
 // User Story 1: seamless chapter access after email verification
 // ---------------------------------------------------------------------------
 
-/** Error codes from the session-api contract for session creation. */
+/** Error codes from spec 005 (reader-access-functions.md) verification contract. */
 export type SessionCreationErrorCode =
-  | 'invalid_verification'
-  | 'verification_failed'
+  | 'code_invalid'
+  | 'code_expired'
+  | 'code_used'
+  | 'limited'
   | 'device_limit_exceeded';
 
 /** Typed failure from createSessionFromVerification, carrying its HTTP status. */
@@ -549,11 +570,11 @@ export class SessionCreationError extends Error {
 /**
  * T017: Verify an emailed code and open a session for this device.
  *
- * 1. Look up the stored code; missing, expired or locked → 401
- * 2. Compare the code hash; a wrong code records an attempt → 401
+ * 1. Look up the stored code; missing → code_invalid; expired → code_expired; attempt-limited → limited
+ * 2. Compare the code hash; a wrong code records an attempt → code_invalid
  * 3. Consume the code atomically before any session is written: a
  *    conditional (onlyIfNew) marker write lets exactly one of several
- *    concurrent requests for the same code through; the rest get 401
+ *    concurrent requests for the same code through; the rest get code_used
  * 4. If this device already has a session, rotate it: new token, old
  *    token index removed, fresh 30-day window (no device slot consumed)
  * 5. Otherwise create a new session, enforcing the device limit (409)
@@ -562,7 +583,7 @@ export class SessionCreationError extends Error {
  * @param code Six-digit verification code
  * @param fingerprint Request fingerprint inputs
  * @returns The active session to set in the cookie
- * @throws SessionCreationError for verification or device-limit failures
+ * @throws SessionCreationError for verification or device-limit failures (spec 005 contract)
  */
 export async function createSessionFromVerification(
   email: string,
@@ -572,17 +593,29 @@ export async function createSessionFromVerification(
   const normalisedEmail = email.trim().toLowerCase();
 
   const stored = await getCode(normalisedEmail);
-  if (!stored || isCodeExpired(stored.expiresAt) || isCodeLimited(stored.attemptCount, stored.maxAttempts)) {
-    throw new SessionCreationError('verification_failed', 401);
+
+  // Step 1: Check if code exists and its state
+  if (!stored) {
+    throw new SessionCreationError('code_invalid', 400);
   }
 
+  if (isCodeExpired(stored.expiresAt)) {
+    throw new SessionCreationError('code_expired', 410);
+  }
+
+  if (isCodeLimited(stored.attemptCount, stored.maxAttempts)) {
+    throw new SessionCreationError('limited', 429);
+  }
+
+  // Step 2: Verify code hash (wrong code)
   if (!verifyCode(code, stored.codeHash, stored.salt)) {
     await incrementCodeAttempts(normalisedEmail);
-    throw new SessionCreationError('verification_failed', 401);
+    throw new SessionCreationError('code_invalid', 400);
   }
 
+  // Step 3: Consume code atomically (onlyIfNew prevents replay)
   if (!(await consumeCode(normalisedEmail, stored.codeHash))) {
-    throw new SessionCreationError('verification_failed', 401);
+    throw new SessionCreationError('code_used', 410);
   }
 
   const deviceId = generateDeviceFingerprint(fingerprint);

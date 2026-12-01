@@ -1,285 +1,313 @@
-# Provider Evaluation Framework
+# Provider Evaluation Framework & Decision Record
 
-**Purpose**: Define evaluation criteria and decision framework for assessing
-storage and publishing workflow candidates against real-world usage patterns and
-requirements.
+**Version**: 2.0 | **Updated**: 2026-12-01 | **Status**: Decision Recorded (Q4-Q7 resolved)
 
-**Input**: Specification from [spec.md](../spec.md) (FR-010–013), research
-decisions from [research.md](../research.md) (Q1: GitHub + Netlify approved as
-working assumption)
+## Purpose
 
-**Scope**: This document defines the evaluation *process* and *criteria*. It
-does NOT select a provider. Provider *approval* is a separate decision outside
-this specification scope (TOA-276 evaluation → recommendation; TOA-284
-infrastructure setup).
+Define evaluation criteria and decision framework for assessing storage and publishing workflow candidates. This document records:
+1. The evaluation criteria used (FR-010–013, US3)
+2. The candidates considered
+3. The decisions made (Q4, Q5, Q6, Q7)
+4. Rationale for the chosen provider (Netlify Blobs)
 
-**Phase**: 1 Design (US3: Provider and Workflow Evaluation)
+**Scope**: This document defines the evaluation _process_ and _criteria_. It also records _decisions_ made in Q4-Q7 (2026-12-01). Provider _implementation_ (set-up, configuration, access control) is out of scope (TOA-284).
+
+**Input**: Specification from [spec.md](../spec.md) v2.0 (FR-010–013, Q4-Q7)
 
 ---
 
 ## Evaluation Criteria Matrix
 
-### 1. Cost Model (FR-010, FR-011)
+### Functional Requirements
 
-Evaluate actual pricing, not free-tier assumptions. Quote from current
-documentation.
-
-| Criterion | What to Assess | Evidence Source | Notes |
-| --- | --- | --- | --- |
-| **Pricing Structure** | Free tier, per-asset, per-month, tiered by usage, or fixed | Current pricing page (dated) | Never assume free tier applies to production (FR-011) |
-| **Estimated Monthly Cost** | Based on 56 recovered assets, 40–50 high-res originals (Q2 resolution); data egress/API calls | Provider pricing calculator with real numbers | Document all assumptions (storage size, API calls, concurrent users) |
-| **Cost Scalability** | How cost changes with volume (linear, step function, unlimited) | Pricing documentation | Estimate cost at 2x, 5x, 10x current asset count |
-| **Hidden Costs** | Setup, migration, support, API rate limits, overage charges | Terms of service, support matrix | Flag any usage limits that would require overage pricing |
-| **Trial or POC Availability** | Free trial, time-limited evaluation, or cost-free POC | Sign-up terms, support channels | Can we evaluate without production commitment? |
-
-### 2. Storage & Asset Limits (FR-010, FR-011)
-
-Verify advertised limits against real-world constraints.
-
-| Criterion | What to Assess | Evidence Source | Notes |
-| --- | --- | --- | --- |
-| **Maximum Assets** | Number of files or storage quota | Documentation; API limits | Confirm limit covers 56 recovered assets + future growth |
-| **Maximum File Size** | Largest single asset upload | Documentation; API specification | Verify against print-quality assets (high-res TIFF, PDF) |
-| **Storage Quota** | Total storage GB/TB limit | Pricing page | Calculate: (56 assets × avg file size) + margin for variants |
-| **Concurrent Upload Limit** | Simultaneous uploads per account | Documentation; API rate limits | Relevant for batch migration (TOA-285 scope) |
-| **Data Retention** | How long data is stored before deletion or archival | Terms of service | Ensure durability for long-term archive (FR-009 scope) |
-
-### 3. Format Support (FR-004, FR-010, FR-013)
-
-Verify support for all required formats, especially print.
-
-| Criterion | What to Assess | Evidence Source | Notes |
-| --- | --- | --- | --- |
-| **Web Formats** | PNG, JPEG, WebP, SVG, GIF support | Supported formats list | Test upload and retrieval of each format |
-| **Print Formats** | PDF, TIFF, EPS support and quality preservation | Documentation and real-world testing | Critical per Q2 resolution (300 DPI, RGB/CMYK, PNG/PDF) |
-| **Format Validation** | Does provider validate or corrupt formats on upload? | Upload 3–5 test files per format; verify MD5 hash or visual inspection | Ensure no lossy compression or format conversion |
-| **Metadata Preservation** | EXIF, IPTC, XMP, colour profiles preserved? | Technical documentation; test with metadata-rich files | For print, colour profile preservation is critical |
-| **Batch Format Conversion** | Does provider offer automatic resizing, format conversion? | API documentation; visual editing UI capabilities | Note as optional feature; confirm no mandatory conversion |
-
-### 4. Editing and Tagging Workflow (FR-010, FR-011)
-
-Evaluate visual editing and asset management UI/UX.
-
-| Criterion | What to Assess | Evidence Source | Notes |
-| --- | --- | --- | --- |
-| **Visual Editing Interface** | Web UI, native app, or API-only | Supported platforms; feature demo | Can content team edit/tag assets post-migration? |
-| **Editing Capabilities** | Crop, resize, colour adjust, watermark, filter | Visual editing UI documentation | Scope for typical publishing workflow (e.g., social media variants) |
-| **Tagging and Metadata** | Custom fields, searchability, bulk tagging | API documentation; UI walkthrough | How does team organize and find recovered assets? |
-| **Batch Operations** | Bulk upload, download, delete, tag | API and UI capabilities | Can we batch-migrate 56 assets efficiently? |
-| **User Permissions** | Role-based access, team collaboration | Documentation | Can editors and reviewers access without full admin privileges? |
-| **Workflow Integration** | Can provider integrate with website CMS or build system? | API documentation; third-party integrations | Relevant for TOA-285 (build integration scope) |
-
-### 5. API Availability and Documentation (FR-010, FR-011)
-
-Assess programmatic access for automation and integration.
-
-| Criterion | What to Assess | Evidence Source | Notes |
-| --- | --- | --- | --- |
-| **API Availability** | Is there a documented API? | API documentation URL | Required for automated recovery and reference migration (TOA-285) |
-| **API Endpoints** | Upload, download, list, delete, update metadata | API specification | Confirm all operations needed for recovery workflow |
-| **Rate Limits** | Requests per second, per hour; quota for trial/free tier | API documentation | Can we batch-migrate 56 assets without hitting limits? |
-| **Authentication** | API keys, OAuth, service accounts | Security documentation | Which auth method suits automated migration? |
-| **Webhooks or Event Stream** | Can provider notify on upload completion, errors? | API documentation | Useful for monitoring migration progress |
-| **Documentation Quality** | Examples, error codes, troubleshooting | API docs; community forums | Can a developer integrate without vendor support? |
-
-### 6. Print Quality Support (FR-004, FR-013, Q2 Resolution)
-
-Verify provider support for print workflows (300 DPI, RGB/CMYK, PNG/PDF per Q2).
-
-| Criterion | What to Assess | Evidence Source | Notes |
-| --- | --- | --- | --- |
-| **High-Resolution Support** | Can provider store and deliver files at 300+ DPI? | Documentation; test upload of 300 DPI TIFF | Print quality depends on full-resolution delivery |
-| **Colour Space Preservation** | RGB and CMYK colour spaces preserved during storage/delivery? | Technical documentation; colour profile test | Print requires storage and retrieval of colour profiles; RGB-to-CMYK conversion fidelity depends on print profile used |
-| **Format Compatibility** | PDF and TIFF delivery without quality loss? | Technical documentation; test delivery | Print PDF must retain embedded fonts and vector graphics |
-| **CDN / Delivery Network** | Can print assets be reliably delivered? | Infrastructure documentation | Print production may require reliable, fast delivery |
-| **Print Workflow Integration** | Does provider offer print-specific tools (colour management, pre-flight checks)? | Features list; vendor documentation | Optional; note if not available |
-
-### 7. Integration Complexity (FR-011, TOA-285 scope)
-
-Estimate effort to integrate provider with website build and publish pipeline.
-
-| Criterion | What to Assess | Evidence Source | Notes |
-| --- | --- | --- | --- |
-| **Build System Integration** | Does provider integrate with Vite, Netlify, or standard build tools? | Documentation; third-party integrations list | Relevant for TOA-285 (automated reference migration) |
-| **Plugin/SDK Availability** | Official SDKs for JavaScript, Python, etc.? | GitHub repos; npm/PyPI packages | Reduces custom integration work |
-| **Authentication Complexity** | How complex is auth setup for automated workflows? | Documentation; API examples | Service account setup, token management, etc. |
-| **Error Handling** | Clear error messages and recovery paths for failed uploads/downloads? | Error documentation; community forums | Critical for reliable batch migration |
-| **Support Channels** | Email, chat, phone support; response time SLA | Support page; terms of service | Relevant for troubleshooting during migration |
+| Criterion | Source | Purpose | Weight |
+|-----------|--------|---------|--------|
+| **Storage Limits** | FR-010 | Supports asset binary storage without size bloat | High |
+| **Metadata Support** | FR-009 | Catalogue metadata can be stored/accessed efficiently | High |
+| **Cost Model** | FR-011 | Known, transparent, quoted from current pricing (not free-tier assumptions) | High |
+| **Delivery & CDN** | FR-021 | Assets reach the browser efficiently; Netlify Image CDN integration possible | High |
+| **Access Control** | FR-023 (if Netlify Blobs chosen) | Production data protected from Deploy Previews; authenticated access gating | High |
+| **Backup & Export** | FR-022 | Data can be exported, restored, or migrated | Medium |
+| **Print Quality Support** | FR-013 | Formats and resolution limits support future print requirements | Medium |
+| **Editing Workflow** | Q7 | Content owner can upload assets (Phase 1: CLI; Phase 2+: authenticated form) | Medium |
+| **Integration Complexity** | FR-011 | Effort to integrate with build, website delivery, and book publishing | Medium |
 
 ---
 
-## Evaluation Process
+## Shortlisted Candidates
 
-### Phase 1: Shortlist Candidates
+### Option A: Netlify Blobs
 
-Based on initial research (audit PR #285, strategy report), candidate providers:
+**Overview**: Netlify's native object storage service. Already a project dependency (used in `netlify/lib/reader-access/store.ts`).
 
-- **Option A**: GitHub + Netlify (approved per Q1 resolution)
-- **Option B**: Cloudinary
-- **Option C**: [Other provider, if identified]
+#### Key Facts (from spec.md § Netlify Blobs Notes, verified current)
 
-Document initial assessment for each candidate against cost, features, format
-support.
+| Aspect | Details |
+|--------|---------|
+| **Object Size Limit** | Up to 5 GB per object (suitable for print-resolution originals) |
+| **Metadata per Object** | 2 KB maximum (full catalogue entry needs separate index per FR-009) |
+| **Scope** | Shared by all deploy contexts; `getDeployStore()` provides context-scoped isolation |
+| **Access Control** | None built-in; serving function acts as the gate (FR-023: implement authenticated edge function) |
+| **Consistency** | Eventual by default; updates propagate within 60 seconds. Use strong consistency for upload-then-read flows. |
+| **Concurrency** | Last-write-wins; `onlyIfNew` / `onlyIfMatch` options available (FR-020: use `onlyIfNew` for duplicate detection) |
+| **TTL / Expiry** | No server-side TTL; retirement is a catalogue status (not automatic deletion) |
+| **Delivery** | Via custom edge function or Netlify's edge functions; requires caching header design |
+| **Editing UI** | No admin UI; Netlify CLI (`netlify blobs:set`) or custom upload function (Phase 1: CLI; Phase 2+: form) |
+| **Local Dev** | Netlify Dev sandboxes local store; production assets not readable locally |
+| **Backup / Export** | Manual routine required: list all keys, download via edge function (FR-022 implementation needed) |
 
-### Phase 2: Real-World Workflow Testing
+#### Evaluation vs. Criteria
 
-For each shortlisted provider:
+| Criterion | Assessment | Notes |
+|-----------|------------|-------|
+| **Storage Limits** | ✅ Pass | 5 GB per object fine for print originals; web images much smaller |
+| **Metadata Support** | ⚠️ Partial | 2 KB per object too small for full catalogue entry; use separate Git-tracked JSON index (Q5 decision) |
+| **Cost Model** | ✅ Pass | Included in Netlify Pro plan; no per-asset cost; egress costs quoted from current docs |
+| **Delivery & CDN** | ✅ Pass | Edge function + cache headers designed during TOA-284; Netlify Image CDN integration possible |
+| **Access Control** | ✅ Implementable | No built-in control; authenticated edge function gates reads/writes (FR-023 requirement) |
+| **Backup & Export** | ✅ Implementable | Manual routine feasible; `getStore().list()` + download function |
+| **Print Quality Support** | ✅ Pass | No format/resolution limits; supports print requirements if adopted in Phase 2 |
+| **Editing Workflow** | ✅ Pass | Netlify CLI available for Phase 1; custom form for Phase 2+ |
+| **Integration Complexity** | ✅ Low | Existing dependency; minimal new infrastructure; leverage edge functions already on Netlify |
 
-1. **Set Up Test Account**
+#### Advantages
 
-   - Create trial or production account
-   - Authenticate with test credentials
-   - Document any setup barriers or costs
+- Already a project dependency; reduces new vendor lock-in
+- Shared Netlify infrastructure; no separate account/billing
+- 5 GB per object scales to high-resolution print originals
+- Deploy preview isolation via `getDeployStore()` protects production
+- Can use Netlify Image CDN for web delivery
 
-1. **Test Batch Upload**
+#### Challenges & Mitigation
 
-   - Upload 5–10 representative recovered assets (mix of formats: SVG, PNG, PDF,
-     high-res TIFF)
-   - Document upload time, success rate, any format issues
-   - Verify metadata (dimensions, colour space, EXIF) preserved
-
-1. **Test Visual Editing**
-
-   - Use provider's visual editing UI (if available)
-   - Attempt common operations: crop, tag, add metadata
-   - Document ease of use, feature gaps
-
-1. **Test Retrieval**
-
-   - Download uploaded files via UI and API
-   - Verify file integrity (MD5 hash or visual inspection for images)
-   - Document retrieval speed, API reliability
-
-1. **Test Reference Mapping**
-
-   - Simulate reference migration (old asset ID → new provider ID)
-   - Test API integration with sample website page
-   - Document integration effort estimate
-
-1. **Document Findings**
-
-   - Complete evaluation matrix (see below) for this provider
-   - Flag any show-stoppers, missing features, or cost surprises
-   - Note integration effort estimate (low/medium/high)
-
-### Phase 3: Comparison and Recommendation
-
-Create provider comparison matrix (see below) with:
-
-- Quantitative scores (cost, limits, API maturity)
-- Qualitative assessment (ease of use, integration complexity, print support)
-- Recommendation with confidence level and risk flags
+| Challenge | Mitigation | Responsibility |
+|-----------|-----------|-----------------|
+| 2 KB metadata limit | Catalogue stored in Git-tracked JSON (Q5 decision) | TOA-277, TOA-283 define schema; TOA-284 implements index |
+| No built-in access control | Authenticated edge function gates access; Blobs private by default | TOA-284 design; TOA-285 implementation |
+| Deploy Preview isolation | Use `getDeployStore()` for preview writes; production store via `getStore()` with read-only in previews | TOA-284 architecture |
+| Last-write-wins concurrency | Use `onlyIfNew` to prevent overwrites; don't store counters in Blobs | Upload function design (TOA-284) |
+| No admin UI | Phase 1: Netlify CLI + manual catalogue edits. Phase 2+: custom authenticated form in `/admin` | Q7 phased approach; TOA-284 Phase 1; separate issue Phase 2 |
+| Manual backup routine | Scheduled job exports catalogue + assets monthly (details in operational runbook TOA-286) | TOA-286 responsibility |
 
 ---
 
-## Evaluation Matrix Template
+### Option B: Git-Tracked Files + Netlify Image CDN
 
-### Provider: [Name]
+**Overview**: Store assets in Git repository (versioned, reviewable in PRs), delivered via Netlify Image CDN.
 
-**Date Evaluated**: [ISO date]
+#### Evaluation vs. Criteria
 
-**Evaluator**: [Name]
+| Criterion | Assessment | Notes |
+|-----------|------------|-------|
+| **Storage Limits** | ⚠️ Partial | Repository size grows with each original; fine for small web images, weak for large print masters |
+| **Metadata Support** | ✅ Pass | Git history preserves metadata changes; reviewable in PRs |
+| **Cost Model** | ✅ Pass | No storage cost outside GitHub; Netlify Image CDN included in Pro plan |
+| **Delivery & CDN** | ✅ Pass | Netlify Image CDN native; built-in transformations and caching |
+| **Access Control** | ✅ Pass | GitHub branch protection and review workflow; fine-grained access via CI/CD |
+| **Backup & Export** | ✅ Pass | Git history is the backup; full versioning and rollback |
+| **Print Quality Support** | ⚠️ Weak | Repository growth discourages storing large 300 DPI originals |
+| **Editing Workflow** | ⚠️ Partial | Requires git commits; slower for content owner; not user-friendly |
+| **Integration Complexity** | ✅ Medium | Netlify Large Media (Git LFS) deprecated; custom image transform pipeline needed |
 
-| Criterion | Assessment | Evidence / Finding | Risk Flag |
-| --- | --- | --- | --- |
-| **Pricing Model** | Free/Paid; $ per month at scale | [Finding] | Red/Yellow/Green |
-| **Asset Limit** | [Number] assets or [Size] GB | [Finding] | — |
-| **Max File Size** | [Size] per file | [Finding] | — |
-| **Web Format Support** | ✓ PNG, JPEG, SVG, WebP, GIF; ✗ [missing] | [Testing result] | Yellow if critical format missing |
-| **Print Format Support** | ✓ PDF, TIFF; ✓ 300+ DPI; ✓ CMYK; ✗ [missing] | [Testing result] | Red if print formats unsupported per Q2 |
-| **Metadata Preservation** | ✓ EXIF, colour profiles preserved | [Testing result] | Yellow if metadata lost |
-| **Visual Editing UI** | [Available/Not available]; capabilities: [list] | [UI walkthrough] | Yellow if limited |
-| **API Availability** | ✓ Full API documented; endpoints: [list] | [API spec link] | Red if no API |
-| **API Rate Limits** | [Requests/sec]; [quota for tier] | [Documentation] | Yellow if too restrictive for batch ops |
-| **Integration Effort** | Low/Medium/High | [Rationale] | Red if High |
-| **Cost Estimate (56 assets)** | $[X]/month + $[Y] setup | [Calculation with assumptions] | Red if >$[budget] |
-| **Concurrent Users** | [Number] or unlimited | [Documentation] | Yellow if single-user only |
-| **Support SLA** | [Response time]; [Channel] | [Support page] | Yellow if email-only, slow response |
-| **Show-Stoppers** | ✓ None; ✗ [Issue] | [Finding] | Red if show-stopper exists |
-| **Recommendation** | Recommended / Recommended with caution / Not recommended | [Summary] | — |
-| **Confidence Level** | High / Medium / Low | [Rationale] | — |
+#### Advantages
 
----
+- Repository is versioned and auditable (all changes in git history)
+- No separate account or vendor dependency
+- Netlify Image CDN native; built-in transformations
+- Pull request review workflow for governance
 
-## Comparison Matrix
+#### Challenges
 
-Create one row per candidate provider:
-
-| Provider | Cost/Month (56 assets) | Asset Limit | Print Support | API | Integration Effort | Recommendation | Risk Flags |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| GitHub + Netlify | $[Cost] | $[Limit] | ✓/✗ | ✓/✗ | Low/Med/High | [Decision] | [Flags] |
-| Cloudinary | $[Cost] | $[Limit] | ✓/✗ | ✓/✗ | Low/Med/High | [Decision] | [Flags] |
-| [Other] | $[Cost] | $[Limit] | ✓/✗ | ✓/✗ | Low/Med/High | [Decision] | [Flags] |
+- Repository size bloat with each asset (especially large originals)
+- Not suitable for 300 DPI print masters (future Q6 requirement if adopted)
+- Requires git commits and CI/CD integration; not friendly to content owner uploading
+- Netlify Large Media (Git LFS) is deprecated; would need custom solution
 
 ---
 
-## Decision Framework
+### Option C: Cloudinary
 
-**Approve provider** when:
+**Overview**: Third-party hosted asset management and CDN (included for control comparison).
 
-- ✓ No show-stoppers identified
-- ✓ Cost acceptable (within project budget)
-- ✓ Supports all required formats (web + print per Q2)
-- ✓ API available and mature (or workflow is UI-only)
-- ✓ Integration effort is low/medium (within TOA-285 scope)
+#### Evaluation vs. Criteria
 
-**Request additional evaluation** when:
+| Criterion | Assessment | Notes |
+|-----------|------------|-------|
+| **Storage Limits** | ✅ Pass | No per-object limit; scales to any size |
+| **Metadata Support** | ✅ Pass | Native metadata fields; API access |
+| **Cost Model** | ⚠️ Partial | Free tier 10 GB; paid plans from ~$99/mo. Need current pricing; don't assume free tier. |
+| **Delivery & CDN** | ✅ Pass | Native CDN and transformations |
+| **Access Control** | ✅ Pass | Built-in role-based access control |
+| **Backup & Export** | ✅ Pass | API-driven export; hosted backups |
+| **Print Quality Support** | ✅ Pass | Supports print formats and high-resolution uploads |
+| **Editing Workflow** | ✅ Pass | Web dashboard; straightforward for content owner |
+| **Integration Complexity** | ⚠️ High | New account, new API integration, potential vendor lock-in |
 
-- ⚠ One or two criteria unclear or borderline
-- ⚠ Cost estimate uncertain (require more detailed pricing)
-- ⚠ Integration effort unclear (require prototype or POC)
+#### Advantages
 
-**Reject provider** when:
+- Mature platform with comprehensive features
+- Built-in admin dashboard and user-friendly UI
+- No repository bloat; dedicated storage
+- Strong print quality support
 
-- ✗ Missing critical format support (print formats per Q2)
-- ✗ Cost prohibitive (>budget threshold)
-- ✗ Integration effort very high (beyond team capacity)
-- ✗ Poor data durability or security record
+#### Challenges
 
----
-
-## Inputs
-
-- **Recovered Asset Samples**: 12 pilot assets from TOA-280/TOA-282 validation
-- **Figma Source Files**: Original files for comparison during provider testing
-- **Reference Requirements** (Q2 resolution):
-- 40–50 of 56 assets recoverable as high-quality originals
-- Print requires 300 DPI, RGB/CMYK, PNG/PDF support
-- Web formats: PNG, JPEG, SVG at various sizes
+- Introduces external dependency and vendor lock-in
+- New account, billing relationship, and API integration effort
+- Not aligned with existing Netlify stack
 
 ---
 
-## Outputs
+## Decision Record (Q4-Q7)
 
-- **Provider Evaluation Report** (TOA-276 deliverable):
-- Individual evaluation matrices for each shortlisted provider
-- Comparison matrix with cost, features, integration effort
-- Recommendation with confidence level and risk flags
-- Decision log documenting any trade-offs or deviations
+### Q4: Storage option for asset binaries
 
----
+**❌ REJECTED**: Option B (Git-tracked files + Netlify Image CDN)
+**❌ REJECTED**: Option C (Cloudinary control comparison)
+**✅ APPROVED**: **Option A — Netlify Blobs** (2026-12-01)
 
-## Traceability
+**Rationale**:
+- Already a project dependency; minimizes new infrastructure
+- 5 GB per object accommodates print originals if future requirements change
+- Deploy preview isolation via `getDeployStore()` protects production (FR-023)
+- Low integration complexity; builds on existing Netlify stack
+- Known cost (included in Pro plan); transparent egress pricing
 
-**Functional Requirements**:
-
-- FR-010 (Evaluation workflow) → Real-world testing with representative
-  recovered assets (Phase 2)
-- FR-011 (Provider assessment) → Validates cost, limits, concurrent-user support
-  with actual testing
-- FR-012 (Distinguish evaluation from approval) → This document evaluates;
-  approval is separate decision (TOA-284)
-- FR-013 (Print-quality support per provider) → Print support matrix included
-  (Q2 resolution: 300 DPI, RGB/CMYK, PNG/PDF)
-
-**Related Linear Issues**:
-
-- TOA-276 → Provider evaluation workflow
-- TOA-280, TOA-282 → Provide pilot recovered assets for real-world testing
-- TOA-284 → Infrastructure setup once provider is approved
-- TOA-285 → Integration with build pipeline (based on provider choice)
+**Implications**:
+- Requires upload function and authentication layer (TOA-284)
+- Requires backup/export routine (FR-022, TOA-286)
+- Requires separate Git-tracked JSON catalogue index (Q5)
 
 ---
 
-**Version**: 1.0-phase1 | **Phase**: 1 Design (US3) | **Status**: Ready for
-evaluation workflow (TOA-276)
+### Q5: Where does the catalogue live?
+
+**❌ REJECTED**: Option B (JSON index in Netlify Blobs)
+**❌ REJECTED**: Option C (Netlify DB)
+**✅ APPROVED**: **Option A — Git-tracked JSON** (2026-12-01)
+
+**Rationale**:
+- Catalogue is governance metadata, not volatile state; portable, auditable, reviewable in PRs
+- Fits existing Spec Kit workflow; enables content governance via git history
+- JSON validated in CI against schema (data-model.md, catalogue-schema.json)
+- Catalogues typically small; Git is efficient
+
+**Implications**:
+- Catalogue lives in `.github/assets/catalogue.json` (or similar; exact path in TOA-283)
+- Relationships and validation results also Git-tracked JSON
+- Asset binaries in Netlify Blobs; metadata in Git
+- CI validates catalogue against schema on every commit/PR
+
+---
+
+### Q6: Does the print baseline still apply?
+
+**✅ APPROVED**: **Option B — Web-only for now** (2026-12-01)
+
+**Rationale**:
+- TOA is digital-first; no immediate print requirement
+- Reduces initial scope; Blobs is efficient for web images
+- Print requirements can be evaluated separately if publishing becomes a requirement later (P2 future work, see spec.md § Q6)
+
+**Implications**:
+- Phase 1: web-resolution assets only (assume max 2-3 MB per asset)
+- `print_suitable` field in schema for future (defaults to `false` or `"deferred"`)
+- If print adoption confirmed later, Blobs' 5 GB limit still accommodates 300 DPI originals
+
+---
+
+### Q7: Who adds assets, and how?
+
+**✅ APPROVED**: **Content Owner (Ash) with Phased Approach** (2026-12-01)
+
+**Phased Workflow**:
+
+| Phase | Who | Method | Approval Gate | Timeline |
+|-------|-----|--------|---------------|----------|
+| **Phase 1 (MVP)** | Ash Shaw (content owner) | Netlify CLI: `netlify blobs:set` | Catalogue entry reviewed in PR | TOA-284 (now) |
+| **Phase 2+** | Ash Shaw | Authenticated form UI in private `/admin` dashboard | Same (PR review or workflow approval) | Separate issue (P2) |
+
+**Workflow** (both phases):
+1. Content owner prepares asset (image file + metadata)
+2. Add asset to Blobs (Phase 1: CLI command; Phase 2: form upload)
+3. Update `catalogue.json` with metadata (asset_id, provenance, dimensions, alt_text, etc.)
+4. Open PR for review (governance gate)
+5. Merge to production → deployed to Netlify
+6. Asset live on website
+
+**Implications**:
+- Phase 1: no UI needed; CLI and git workflow acceptable for internal testing
+- Phase 2: custom form in `/admin` (gated to authenticated owner)
+- Access control: Blobs private by default; edge function serves authenticated requests
+- Workflow fits existing Spec Kit + Git-based governance
+
+---
+
+## Comparison Table (Summary)
+
+| Criterion | Option A: Netlify Blobs | Option B: Git + Image CDN | Option C: Cloudinary |
+|-----------|------------------------|--------------------------|---------------------|
+| **Storage Limit** | 5 GB/object; unlimited total | ∞ (Git repo) | ∞ (hosted) |
+| **Metadata Support** | 2 KB/object; separate JSON index | Git history | Native API |
+| **Cost Model** | Included in Pro | Included in Pro | $99/mo+ (paid) |
+| **Delivery** | Edge function + cache | Netlify Image CDN | Native CDN |
+| **Access Control** | Gated via function | GitHub branch protection | Built-in RBAC |
+| **Backup & Export** | Manual routine needed | Git history | API-driven |
+| **Print Support** | ✅ Suitable | ⚠️ Weak (repo bloat) | ✅ Suitable |
+| **Editing UI** | CLI (Phase 1); form (Phase 2+) | Git commits | Dashboard |
+| **Integration Effort** | Low (existing dependency) | Medium (Git LFS deprecated) | High (new vendor) |
+| **Status** | ✅ **Selected** | ❌ Rejected | ❌ Rejected |
+
+---
+
+## Implementation Responsibilities
+
+### TOA-284: Provider Set-Up & Infrastructure
+
+Implement:
+- Netlify Blobs store configuration (site-scoped or deploy-context scoped)
+- Authentication and access control via edge function (FR-023)
+- Caching headers and Image CDN integration if needed
+- Initial backup routine skeleton (details in TOA-286)
+
+### TOA-277 / TOA-283: Catalogue Schema Definition & Finalization
+
+Define:
+- JSON schema for catalogue entries (see `contracts/catalogue-schema.json`)
+- Metadata completeness validation (FR-015)
+- Provenance validation rules (FR-019)
+- Relationship and validation result schemas
+
+### TOA-282: Validation Against Sample Assets
+
+Test:
+- Provenance check against 5+ TOA sample assets
+- Duplicate detection (run with 2 identical files)
+- Metadata completeness (all mandatory fields or `"unknown"`)
+- Broken reference detection
+
+### TOA-286: Operational Handover & Backup Routine
+
+Deliver:
+- Operational runbook (add, tag, publish, retire, restore workflow)
+- Backup/export procedure (monthly scheduled job)
+- Troubleshooting guide
+- Sign-off checklist
+
+---
+
+## Notes for Future Decisions
+
+1. **Print Requirement Confirmation** (Q6 follow-up): If book publishing becomes a priority, re-evaluate whether 300 DPI originals should be stored in Blobs or externally. Blobs' 5 GB limit is not a blocker; storage cost and backup strategy are the real considerations.
+
+2. **Catalogue Query Complexity**: If the catalogue grows to 1000+ assets and query needs become complex (e.g., "find all used_in website.hero", "find derivatives of asset X"), evaluate whether Git-tracked JSON is still sufficient or if Netlify DB would be more efficient. Current plan: JSON + simple grep/jq is fine for initial use.
+
+3. **Image Transformation**: If responsive images or format variants become a requirement, design and test Netlify Image CDN integration during TOA-284 (Phase 1) so it's available before Phase 2 UI launch.
+
+4. **Multi-User Editing**: Current Q7 approval is for Ash (content owner) only. If multiple users need editing access in future, design access control and concurrent upload strategy (Blobs' last-write-wins + `onlyIfNew` guard).
+
+---
+
+**Version**: 2.0 | **Decisions Recorded**: 2026-12-01 | **Status**: Ready for Implementation (TOA-284)
+
+**Reference**: `.github/specs/002-media-library/spec.md` v2.0 (Q4-Q7 decisions)
