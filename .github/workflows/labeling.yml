@@ -74,11 +74,11 @@ jobs:
           CANONICAL_LABELS_PATH: .canonical-github/.github/labels.yml
         run: node scripts/validation/validate-labeling-configs.cjs
       - name: Label governance contracts (#3545)
-        # Jest contract suite proving canonical emitters, branch-mapping
+        # Vitest contract suite proving canonical emitters, branch-mapping
         # parity, labeler schema, one-type reconciliation, idempotence and
         # router/agent convergence. Blocking: this job gates every other
         # job in the workflow.
-        run: npx jest --config jest.config.js scripts/agents/__tests__/label-contracts.test.js --coverage=false --forceExit
+        run: npx vitest run scripts/agents/__tests__/label-contracts.test.js
       - name: Guardrail — unknown labels in templates
         # Scans PR template frontmatter against .github/labels.yml. Known
         # LOCKED-template violations are grandfathered with warnings (see
