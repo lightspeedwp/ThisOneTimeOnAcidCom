@@ -1,0 +1,242 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "localStorage Schema for Book Distribution Pages",
+  "description": "Complete schema for all client-side data stored in localStorage",
+  "type": "object",
+  "definitions": {
+    "sessionToken": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 128,
+      "pattern": "^[a-f0-9]+$",
+      "description": "Cryptographically secure hex string for authentication"
+    },
+    "bookmarkRecord": {
+      "type": "object",
+      "title": "Bookmark Record",
+      "properties": {
+        "chapter_id": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Chapter number"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 255,
+          "description": "Chapter title for reference"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When bookmark was created (UTC ISO 8601)"
+        }
+      },
+      "required": ["chapter_id", "created_at"],
+      "additionalProperties": false
+    },
+    "readingProgressRecord": {
+      "type": "object",
+      "title": "Reading Progress Record",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 255,
+          "description": "Email of reader (for reference)"
+        },
+        "current_chapter_id": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Chapter currently being read"
+        },
+        "last_visit_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of last visit (UTC ISO 8601)"
+        },
+        "scroll_position": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Scroll position in pixels (optional, for future enhancement)"
+        }
+      },
+      "required": ["current_chapter_id", "last_visit_at"],
+      "additionalProperties": false
+    },
+    "themePreference": {
+      "type": "string",
+      "enum": ["light", "dark"],
+      "title": "Theme Preference",
+      "description": "Current theme preference"
+    }
+  },
+  "properties": {
+    "toa_session_token": {
+      "$ref": "#/definitions/sessionToken",
+      "description": "Reader session token for authentication (optional if not verified)"
+    },
+    "toa_bookmarks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/bookmarkRecord"
+      },
+      "minItems": 0,
+      "maxItems": 10000,
+      "title": "Bookmarks Array",
+      "description": "Array of bookmarked chapters (unlimited, stored in JSON format)"
+    },
+    "toa_reading_progress": {
+      "$ref": "#/definitions/readingProgressRecord",
+      "title": "Reading Progress",
+      "description": "Current reading position and last visit timestamp"
+    },
+    "toa_theme": {
+      "$ref": "#/definitions/themePreference",
+      "title": "Theme Preference",
+      "description": "User's chosen theme (light or dark)"
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "toa_session_token": "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6",
+      "toa_bookmarks": [
+        {
+          "chapter_id": 1,
+          "title": "Introduction",
+          "created_at": "2026-12-01T14:00:00Z"
+        },
+        {
+          "chapter_id": 3,
+          "title": "Act One",
+          "created_at": "2026-12-01T14:15:00Z"
+        },
+        {
+          "chapter_id": 5,
+          "title": "Act Two",
+          "created_at": "2026-12-01T14:30:00Z"
+        }
+      ],
+      "toa_reading_progress": {
+        "email": "bob@example.com",
+        "current_chapter_id": 5,
+        "last_visit_at": "2026-12-01T14:35:00Z",
+        "scroll_position": 450
+      },
+      "toa_theme": "dark"
+    }
+  ],
+  "metadata": {
+    "storage_location": "Browser localStorage",
+    "namespace_prefix": "toa_",
+    "rationale": "Client-side only; no cross-device sync for MVP",
+    "lifetime": "Indefinite (persists until user clears browser data)",
+    "size_limit": "~5-10MB per domain (sufficient for unlimited bookmarks)",
+    "sync_strategy": "One-way: server can suggest initial state, but client is source of truth",
+    "conflict_resolution": "Client localStorage takes precedence (most recent user action)",
+    "privacy_considerations": "No sensitive data stored (session token for auth only)",
+    "backwards_compatibility": "Schema versioning optional for MVP (no migration needed)",
+    "examples": {
+      "initial_state_new_user": {
+        "toa_theme": "light",
+        "toa_bookmarks": [],
+        "toa_reading_progress": {
+          "current_chapter_id": 1,
+          "last_visit_at": "2026-12-01T14:00:00Z"
+        }
+      },
+      "after_verification": {
+        "toa_session_token": "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6",
+        "toa_theme": "light",
+        "toa_bookmarks": [],
+        "toa_reading_progress": {
+          "email": "bob@example.com",
+          "current_chapter_id": 1,
+          "last_visit_at": "2026-12-01T14:00:00Z"
+        }
+      },
+      "after_reading_and_bookmarking": {
+        "toa_session_token": "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6",
+        "toa_theme": "dark",
+        "toa_bookmarks": [
+          {
+            "chapter_id": 1,
+            "title": "Introduction",
+            "created_at": "2026-12-01T14:00:00Z"
+          },
+          {
+            "chapter_id": 3,
+            "title": "Act One",
+            "created_at": "2026-12-01T14:15:00Z"
+          }
+        ],
+        "toa_reading_progress": {
+          "email": "bob@example.com",
+          "current_chapter_id": 3,
+          "last_visit_at": "2026-12-01T14:20:00Z",
+          "scroll_position": 1200
+        }
+      }
+    }
+  },
+  "operations": {
+    "read_session_token": {
+      "description": "Check if reader is authenticated",
+      "code": "const token = localStorage.getItem('toa_session_token'); if (token) { /* authenticated */ }"
+    },
+    "read_bookmarks": {
+      "description": "Get all bookmarked chapters",
+      "code": "const bookmarks = JSON.parse(localStorage.getItem('toa_bookmarks') || '[]'); console.log(bookmarks);"
+    },
+    "add_bookmark": {
+      "description": "Add a new bookmark for current chapter",
+      "code": "const bookmarks = JSON.parse(localStorage.getItem('toa_bookmarks') || '[]'); if (!bookmarks.find(b => b.chapter_id === 3)) { bookmarks.push({ chapter_id: 3, title: 'Act One', created_at: new Date().toISOString() }); localStorage.setItem('toa_bookmarks', JSON.stringify(bookmarks)); }"
+    },
+    "remove_bookmark": {
+      "description": "Remove a bookmark",
+      "code": "const bookmarks = JSON.parse(localStorage.getItem('toa_bookmarks') || '[]'); const updated = bookmarks.filter(b => b.chapter_id !== 3); localStorage.setItem('toa_bookmarks', JSON.stringify(updated));"
+    },
+    "read_progress": {
+      "description": "Get current reading position",
+      "code": "const progress = JSON.parse(localStorage.getItem('toa_reading_progress') || '{}'); const chapterToLoad = progress.current_chapter_id || 1;"
+    },
+    "update_progress": {
+      "description": "Update chapter position after navigation",
+      "code": "let progress = JSON.parse(localStorage.getItem('toa_reading_progress') || '{}'); progress.current_chapter_id = 5; progress.last_visit_at = new Date().toISOString(); localStorage.setItem('toa_reading_progress', JSON.stringify(progress));"
+    },
+    "read_theme": {
+      "description": "Get current theme preference",
+      "code": "const theme = localStorage.getItem('toa_theme') || 'light'; document.documentElement.classList.toggle('dark', theme === 'dark');"
+    },
+    "set_theme": {
+      "description": "Update theme preference",
+      "code": "const newTheme = theme === 'light' ? 'dark' : 'light'; localStorage.setItem('toa_theme', newTheme); document.documentElement.classList.toggle('dark');"
+    },
+    "clear_all": {
+      "description": "Clear all data (logout scenario)",
+      "code": "localStorage.removeItem('toa_session_token'); localStorage.removeItem('toa_bookmarks'); localStorage.removeItem('toa_reading_progress');"
+    },
+    "export_data": {
+      "description": "Export all reader data as JSON (for backup or analytics)",
+      "code": "const data = { session_token: localStorage.getItem('toa_session_token'), bookmarks: JSON.parse(localStorage.getItem('toa_bookmarks') || '[]'), reading_progress: JSON.parse(localStorage.getItem('toa_reading_progress') || '{}'), theme: localStorage.getItem('toa_theme') }; console.log(JSON.stringify(data));"
+    }
+  },
+  "error_scenarios": {
+    "localStorage_unavailable": {
+      "cause": "Safari private browsing or storage disabled",
+      "handling": "Fall back to in-memory state (non-persistent) and show notification to user"
+    },
+    "quota_exceeded": {
+      "cause": "localStorage full (~5-10MB exceeded)",
+      "handling": "Remove oldest bookmarks, show warning to user, suggest clearing old sessions"
+    },
+    "corrupted_json": {
+      "cause": "localStorage data not valid JSON",
+      "handling": "Log error, reset key to empty state, continue with defaults"
+    },
+    "missing_field": {
+      "cause": "Schema evolved and field missing from stored data",
+      "handling": "Use defaults: bookmarks = [], reading_progress.current_chapter_id = 1, theme = 'light'"
+    }
+  }
+}
