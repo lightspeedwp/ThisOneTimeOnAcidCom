@@ -22,7 +22,7 @@ Spec 004 specifications (Prompts 1, 2A, 2B) were delivered as documentation 2026
 
 **Gap Type**: `missing`  
 **Severity**: CRITICAL  
-**Evidence**: 
+**Evidence**:
 - Grep for "design-tokens" in src/ returns only mock data references, no actual imports
 - `default-shadcn-theme.css` lacks: Space Grotesk font family, Inter font family, 9-color palette (uses generic shadcn/ui palette instead)
 
