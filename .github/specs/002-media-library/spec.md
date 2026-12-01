@@ -1,66 +1,113 @@
-# Feature Specification: TOA Media Library Strategy and Asset Recovery
+# Feature Specification: TOA Media Library
 
 **Feature Branch**: `002-media-library`
 
 **Created**: 2026-10-17
 
-**Status**: Clarified — Ready for Planning (2026-11-09)
+**Revised**: 2026-12-01 (rescoped — Figma recovery withdrawn)
+
+**Status**: Draft — Clarification Required (storage provider reopened)
 
 **Input**: User request: "Draft the TOA media-library specification using GitHub
 Spec Kit. Repository: lightspeedwp/ThisOneTimeOnAcidCom. Requested feature
 prefix: 002. Proposed feature name: 002-media-library"
 
+**Revision input (2026-12-01)**: "Update the spec to remove the Figma importer
+scripts. I am considering Netlify Blobs or other Netlify data storage. There
+are in fact no media files on the live site; nothing needs to be imported from
+Figma Make. The images were from the site thisonetimeonacid.com was duplicated
+from (ashshaw.makeup)."
+
+---
+
+## Revision Summary (2026-12-01)
+
+The first version of this specification assumed 56 original TOA assets could be
+recovered from Figma Make. The owner has confirmed that assumption is wrong:
+
+- The live site has **no media files**.
+- The 56 `figma:asset/…` references found in `src/` were inherited from
+  **ashshaw.makeup** when this site was duplicated. They are not TOA assets and
+  must not be imported, catalogued or published as TOA content.
+- There is **nothing to recover**. The media library is a new (greenfield)
+  library for original TOA assets that will be added from now on.
+
+What changed as a result:
+
+| Area                               | Before                                    | After                                                |
+| ---------------------------------- | ----------------------------------------- | ---------------------------------------------------- |
+| Goal                               | Recover and catalogue 56 Figma assets     | Define a media library for new TOA assets            |
+| User Story 1                       | Asset recovery from Figma Make            | Add and catalogue a new asset                        |
+| User Story 5                       | Figma extraction capability               | **Removed**                                          |
+| FR-001, FR-005                     | Figma extraction, unrecoverable-asset log | **Removed** (IDs retired, not reused)                |
+| SC-001, SC-005                     | 40–50 of 56 recovered; Figma assessment   | **Removed**; replaced by SC-008, SC-009              |
+| Storage provider                   | GitHub + Netlify (Git LFS) approved       | **Reopened**; Netlify Blobs is the leading candidate |
+| Inherited `figma:asset` references | "Preserve until replaced"                 | Treat as placeholders to remove (see FR-019)         |
+
+Code removed in the same change: `scripts/extract-figma-assets.js`,
+`scripts/test-figma-access.js`, `scripts/validate-extracted-assets.js`,
+`scripts/update-catalogue-recovery.js`, their tests
+(`scripts/__tests__/test-figma-access.test.js`,
+`tests/extract-figma-assets.test.mjs`), the T011 test report and the
+`recovered-assets/` pilot data.
+
+Kept on purpose: `scripts/figma-asset-register.mjs` and
+`scripts/figma-asset-loader.mjs` (a Node loader that lets
+`scripts/export-to-markdown.ts` resolve `figma:asset/…` import specifiers), the
+`figma-asset-resolver` plugin in `vite.config.ts` and
+`src/app/components/figma/ImageWithFallback.tsx`. These are not importers; they
+keep the build working while inherited references still exist. Their removal
+belongs to FR-019.
+
+> **Downstream artefacts are out of date.** `plan.md`, `tasks.md`,
+> `research.md`, `data-model.md`, `quickstart.md`, `contracts/` and
+> `checklists/` were generated from version 1.1 and still describe Figma
+> recovery. Regenerate them with `/speckit-clarify` → `/speckit-plan` →
+> `/speckit-tasks` once the questions below are answered.
+
 ---
 
 ## Overview
 
-This specification defines the strategy for recovering, cataloguing and managing
-website assets (images, vectors, branded materials) to support both website
-delivery and future book publishing pipelines. The feature encompasses asset
-discovery, metadata capture, provider evaluation and operational handoff — but
-explicitly excludes implementation details such as responsive-image processing,
-build integration or deployment.
+This specification defines a media library for original ThisOneTimeOnAcid
+assets (images, vectors, branded materials, book artwork). It covers how an
+asset is added, identified, described, stored, served and retired, and how the
+library supports both the website and future book publishing.
 
-**Scope Boundary**: This specification covers the *definition phase*
-(requirements, catalogue schema, evaluation criteria, validation approach).
-*Implementation* (provider selection approval, infrastructure setup, migration
-pipelines, operational runbooks) follows in separate Linear issues.
+**Scope Boundary**: This specification covers the _definition phase_
+(requirements, catalogue schema, storage evaluation, validation approach).
+_Implementation_ (provider set-up, upload tooling, build integration,
+operational runbooks) follows in separate Linear issues.
 
 ---
 
-## User Scenarios & Testing *(mandatory)*
+## User Scenarios & Testing _(mandatory)_
 
-### User Story 1 — Asset Recovery and Catalogue (Priority: P1)
+### User Story 1 — Add and Catalogue a New Asset (Priority: P1)
 
-As a website maintainer, I need to discover, recover and document all original
-website assets (Figma artwork, images, brand materials) with stable identifiers,
-provenance and usage metadata so that I can understand what exists, track
-print-suitability and plan recovery before committing to a provider or migration
-approach.
+As a content owner, I need to add an original TOA asset to the library with a
+stable identifier, provenance and usage metadata so that it can be referenced
+from the website or book without depending on a file path or storage provider.
 
-**Why this priority**: Asset discovery is the foundation. Without recovered
-originals and verified metadata, downstream decisions about storage, provider,
-format support and migration strategy cannot be made reliably.
+**Why this priority**: The library starts empty. The first useful outcome is
+being able to add one real asset correctly.
 
-**Independent Test**: Can be fully tested by running the Figma Make extraction
-pilot (TOA-280 scope) and validating recovered asset quality and metadata
-against the catalogue schema (TOA-282, TOA-283 scope). Delivers: a verified
-sample of recovered assets with catalogue entries, proving extraction fidelity
-and schema coverage.
+**Independent Test**: Add one sample asset through the agreed workflow, then
+confirm its catalogue entry validates against the schema and the asset can be
+retrieved by its ID.
 
 **Acceptance Scenarios**:
 
-1. **Given** original Figma artwork exists and Figma Make extraction is
-   authenticated, **When** the pilot extraction runs, **Then** sample assets are
-   recovered with dimensions, format, provenance and verified-complete metadata.
+1. **Given** an original TOA asset and its known metadata, **When** it is added
+   to the library, **Then** it receives a unique, stable asset ID and a
+   catalogue entry with dimensions, format, provenance and rights status.
 
-1. **Given** recovered assets exist, **When** manual export gaps are identified,
-   **Then** limitations are documented for handoff to later migration planning.
+1. **Given** some metadata is unknown (credits, rights), **When** the entry is
+   created, **Then** the field is marked `unknown` and nothing is invented.
 
-1. **Given** recovered assets exist, **When** the catalogue schema is applied,
-   **Then** all fields required by TOA-277 (asset ID, provenance,
-   original/derivative flag, usage rights, print suitability) are populated or
-   marked as unknown/unrecoverable.
+1. **Given** an asset with the same content already exists, **When** it is
+   added again, **Then** the duplicate is detected and the owner decides
+   whether to keep it as a variant or reject it.
 
 ---
 
@@ -69,201 +116,180 @@ and schema coverage.
 As a content owner, I need a clearly defined schema describing what metadata is
 captured for each asset (asset ID, provenance, format, dimensions, original vs.
 derivative status, usage rights, alt text, captions, print-quality assessment)
-so that I can apply it consistently, track recovery completeness and hand off to
-a storage provider with confidence.
+so that metadata is captured consistently and can move between providers.
 
-**Why this priority**: The catalogue schema *defines the contract* between
-recovery, storage and publishing workflows. Without it, metadata capture is
-inconsistent and later reference migration becomes unreliable.
+**Why this priority**: The schema is the contract between upload, storage,
+website and book publishing. Without it, metadata is inconsistent from the
+first asset onwards.
 
-**Independent Test**: Can be fully tested by applying the finalised schema to a
-batch of recovered assets (from the pilot, or manually exported assets) and
-verifying all fields are populated or marked as unknown. Delivers: a validated
-schema that works with recovered asset samples.
+**Independent Test**: Apply the schema to a small set of sample TOA assets
+(minimum 5) and confirm every mandatory field is populated or explicitly marked
+`unknown`.
 
 **Acceptance Scenarios**:
 
-1. **Given** TOA-277 defines catalogue fields, **When** the schema is applied to
-   12 pilot assets, **Then** all mandatory fields are populated or marked as
-   unrecoverable/unknown without data invention.
+1. **Given** the schema, **When** it is applied to the sample assets, **Then**
+   all mandatory fields are populated or marked `unknown` without data
+   invention.
 
-1. **Given** the schema includes provenance tracking, **When** asset
-   relationships (original → derivative, asset → usage) are mapped, **Then**
-   dependencies are clear and no circular references exist.
+1. **Given** the schema includes relationships, **When** original → derivative
+   and asset → usage links are recorded, **Then** there are no circular
+   references.
 
-1. **Given** the schema includes rights and credits, **When** incomplete
-   metadata is identified, **Then** gaps are flagged and no missing information
-   is fabricated.
+1. **Given** an asset whose provenance points to ashshaw.makeup or another
+   non-TOA source, **When** validation runs, **Then** the entry is rejected.
 
 ---
 
-### User Story 3 — Provider and Workflow Evaluation (Priority: P2)
+### User Story 3 — Storage and Delivery Evaluation (Priority: P1)
 
-As a project planner, I need to evaluate media storage providers (GitHub +
-Netlify, Cloudinary, or alternatives) against defined criteria (cost, asset
-limits, integration complexity, editing workflows, print-quality support) using
-representative recovery findings so that I can recommend a provider and
-publishing workflow with evidence, not assumptions.
+As a project planner, I need to compare storage options on Netlify (Netlify
+Blobs, Git-tracked files with the Netlify Image CDN, and an external provider
+such as Cloudinary as a control) against defined criteria so that I can choose
+a provider with evidence, not assumptions.
 
-**Why this priority**: Provider choice has long-term consequences for cost,
-maintenance and capability. Evaluation must be based on real recovery findings
-and workflow testing, not free-tier assumptions or vendor marketing.
+**Why this priority**: The previous approval (Git LFS via Netlify) is no
+longer a safe assumption (see Contradictions §1). Storage now has to be chosen
+before upload tooling can be planned. Raised from P2 to P1.
 
-**Independent Test**: Can be fully tested by documenting criteria, running
-representative workflows against 2–3 shortlisted providers, and generating a
-comparison matrix. Delivers: a provider evaluation report with recommendations.
+**Independent Test**: Run the same workflow (upload, tag, retrieve, resize,
+delete, restore) against each shortlisted option with 3–5 sample assets and
+record results in a comparison matrix.
 
 **Acceptance Scenarios**:
 
-1. **Given** TOA-276 defines evaluation criteria, **When** representative
-   recovered assets are tested against shortlisted providers, **Then**
-   real-world upload, tagging, retrieval and visual-editing workflows are
+1. **Given** shortlisted options, **When** the sample workflow runs, **Then**
+   upload, retrieval, image transformation and deletion results are recorded
+   per option.
+
+1. **Given** each option's pricing and limits, **When** they are checked
+   against current documentation (not free-tier assumptions), **Then** hidden
+   costs or limits are listed.
+
+1. **Given** print use is in scope, **When** print requirements are assessed,
+   **Then** each option's support for 300 DPI originals, PDF and CMYK files is
    documented.
 
-1. **Given** providers are evaluated, **When** cost, storage limits and
-   concurrent-user support are verified against actual pricing (not free-tier
-   assumptions), **Then** hidden costs or limitations are surfaced.
-
-1. **Given** providers support different formats, **When** print-quality
-   requirements are assessed, **Then** provider suitability for print workflows
-   is documented (not assumed).
+1. **Given** Netlify Blobs is shortlisted, **When** it is evaluated, **Then**
+   the evaluation covers deploy-context isolation, access control, consistency,
+   backup/export and the lack of an editing UI (see Netlify Blobs Notes).
 
 ---
 
 ### User Story 4 — Validation and Handoff (Priority: P2)
 
-As a project lead, I need a defined validation approach (visual comparison,
-broken-reference detection, metadata completeness checks) and operational
-publishing guidance so that recovered assets are verified before migration, and
-the team has a runbook for ongoing maintenance after go-live.
+As a project lead, I need a defined validation approach (broken-reference
+detection, metadata completeness, format checks) and an operational runbook so
+that bad assets do not reach the website or book pipeline and the team can
+maintain the library after go-live.
 
-**Why this priority**: Validation confirms recovery quality. Without it, bad
-data propagates into the live site or book pipeline.
+**Why this priority**: Validation keeps the library trustworthy as it grows.
 
-**Independent Test**: Can be fully tested by running validation checks on
-recovered assets and generating sample operational runbooks. Delivers: a
-validation checklist and draft operational guide.
+**Independent Test**: Run the validation checks against the sample assets and
+walk through the draft runbook.
 
 **Acceptance Scenarios**:
 
-1. **Given** recovered assets and their metadata exist, **When** visual
-   comparison is performed against the original website and original Figma
-   files, **Then** missing or degraded assets are identified.
+1. **Given** catalogue entries exist, **When** broken-reference detection runs,
+   **Then** every asset ID referenced by the website resolves to a stored asset.
 
-1. **Given** reference mappings are defined (old → new asset IDs), **When**
-   broken-reference detection runs, **Then** all internal website links point to
-   valid new asset IDs.
+1. **Given** the inherited `figma:asset/…` references, **When** the reference
+   scan runs, **Then** each one is reported as a placeholder to remove, not as
+   a missing TOA asset.
 
-1. **Given** the migration is complete, **When** the operational runbook is
-   executed, **Then** the team can perform common tasks (add asset, tag,
-   publish, recover from backup) without ambiguity.
-
----
-
-### User Story 5 — Figma Extraction Capability and Limitations (Priority: P3)
-
-As a technical lead, I need to understand Figma Make's asset-extraction
-capabilities and limitations (authenticated access, extraction fidelity,
-supported formats, performance at scale) so that I can plan recovery workflows
-and estimate manual-export effort.
-
-**Why this priority**: Figma Make automation reduces manual effort, but
-understanding its constraints is essential for realistic planning.
-
-**Independent Test**: Can be fully tested by running the pilot extraction
-(TOA-280), documenting what was recovered successfully and what required manual
-export, and validating the reusability of extraction skills/agents for wider
-deployment.
-
-**Acceptance Scenarios**:
-
-1. **Given** authenticated Figma Make access is available, **When** the
-   extraction pilot runs, **Then** extraction succeeds and fidelity is verified
-   (no corruption, formats preserved, metadata intact).
-
-1. **Given** extraction completes, **When** manual gaps are identified (e.g.,
-   assets that Figma Make cannot extract), **Then** manual-export approach and
-   effort are documented.
-
-1. **Given** pilot extraction succeeds, **When** reusable skills or agent
-   prompts are tested against new Figma files, **Then** extraction consistency
-   and error handling are assessed.
+1. **Given** the runbook, **When** the team adds, tags, publishes, retires and
+   restores an asset, **Then** each task completes without ambiguity.
 
 ---
 
 ### Edge Cases
 
-- What happens when an asset's original provenance is unknown or unrecoverable?
-- How does the system handle assets marked for print but missing high-resolution
-  originals?
-- What is the recovery plan if Figma Make extraction fails mid-batch?
-- How are retired or deprecated assets marked in the catalogue?
-- How does the team handle rights/credits disputes during recovery?
+- What happens when an asset's provenance or rights are unknown?
+- How are assets marked for print handled when only a web-resolution file
+  exists?
+- How is a retired asset kept from being reused while old references still
+  exist?
+- What happens if two people upload the same asset (last write wins in Netlify
+  Blobs)?
+- How is production data protected from Deploy Previews when the store is
+  site-scoped?
+- How is the library restored if a store is deleted by mistake?
 
 ---
 
-## Requirements *(mandatory)*
+## Requirements _(mandatory)_
 
 ### Functional Requirements
 
-#### Asset Recovery and Inventory
+#### Asset Intake
 
-- **FR-001**: System MUST support authenticated extraction of artwork from Figma
-  Make files without modifying source files (read-only extraction).
-- **FR-002**: System MUST catalogue recovered assets with unique stable
-  identifiers (independent of storage provider or file path).
-- **FR-003**: Recovery workflow MUST distinguish original artwork from rendered
-  derivatives and variant formats.
-- **FR-004**: Recovery workflow MUST capture or infer print-suitability
-  assessment (original resolution, format compatibility with print workflows).
-- **FR-005**: Recovery process MUST document unrecoverable assets and
-  manual-export gaps for handoff.
+- **FR-001**: _Retired (2026-12-01)._ Figma Make extraction is out of scope;
+  there is nothing to extract.
+- **FR-002**: System MUST give each asset a unique, stable identifier that is
+  independent of storage provider or file path.
+- **FR-003**: Intake MUST distinguish original artwork from derivatives and
+  variant formats.
+- **FR-004**: Intake MUST record print suitability (original resolution, colour
+  space, format).
+- **FR-005**: _Retired (2026-12-01)._ There are no unrecoverable assets to log.
+- **FR-019**: Intake MUST accept only original TOA assets. Inherited
+  ashshaw.makeup `figma:asset/…` references MUST NOT be imported; they are
+  removed or replaced by TOA assets during implementation (TOA-285).
+- **FR-020**: Intake MUST detect duplicate uploads (for example by content
+  hash) before storing a new asset.
 
 #### Metadata and Catalogue
 
 - **FR-006**: Catalogue schema MUST define and enforce fields for: asset ID,
   original/derivative status, provenance, dimensions, format(s), usage
   context(s), alt text, captions, credits/rights, print-suitability flag.
-- **FR-007**: Catalogue MUST support asset relationships (original ↔ derivative,
-  asset ↔ published usage) without data fabrication when relationships are
-  unknown.
-- **FR-008**: Catalogue MUST enforce: do not invent missing credits, rights or
-  source identifiers; mark unknown/unverified data explicitly.
+- **FR-007**: Catalogue MUST support asset relationships (original ↔
+  derivative, asset ↔ published usage) without inventing unknown links.
+- **FR-008**: Catalogue MUST NOT invent credits, rights or source identifiers;
+  unknown or unverified data is marked explicitly.
 - **FR-009**: Catalogue storage location MUST be defined and validated for
-  accessibility and durability (candidate: Git-tracked JSON, separate database,
-  or provider-native tagging).
+  access and durability. Candidates: Git-tracked JSON, Netlify Blobs metadata
+  plus a JSON index, or Netlify DB. _Note_: Netlify Blobs metadata is limited to
+  2 KB per object, so the full catalogue entry likely cannot live in blob
+  metadata alone.
 
-#### Provider Evaluation and Workflow
+#### Storage and Delivery Evaluation
 
-- **FR-010**: Evaluation workflow MUST compare candidate providers against
-  defined criteria using representative recovered assets (not free-tier
-  assumptions).
-- **FR-011**: Provider assessment MUST validate cost, storage limits,
-  concurrent-user support and editing-workflow integration with real-world
-  testing.
-- **FR-012**: Assessment MUST distinguish provider evaluation from provider
-  approval (evaluation informs recommendation; approval is a separate decision).
-- **FR-013**: Assessment MUST document print-quality support (file formats,
-  resolution limits, batch processing) per provider.
+- **FR-010**: Evaluation MUST compare shortlisted options using sample TOA
+  assets and current pricing, not free-tier assumptions.
+- **FR-011**: Evaluation MUST check cost, storage limits, concurrent editing
+  and how assets are added (CLI, upload function, admin UI).
+- **FR-012**: Evaluation MUST be kept separate from approval (evaluation
+  informs a recommendation; approval is the owner's decision).
+- **FR-013**: Evaluation MUST document print-quality support (formats,
+  resolution, colour space) per option.
+- **FR-021**: Evaluation MUST document how each option serves images to the
+  website, including whether the Netlify Image CDN can transform them.
+- **FR-022**: Evaluation MUST document backup, export and restore for each
+  option, including how to leave the provider later.
+- **FR-023**: If Netlify Blobs is chosen, the design MUST define how Deploy
+  Previews are kept from writing to or deleting production assets, and how
+  read and write access is gated (Blobs has no built-in access control).
 
 #### Validation and Handoff
 
-- **FR-014**: Validation workflow MUST include visual comparison (recovered vs.
-  original website and Figma) and broken-reference detection.
-- **FR-015**: Validation MUST verify catalogue metadata completeness before
-  migration begins.
-- **FR-016**: Operational handoff MUST include a runbook for common tasks: add
-  asset, tag asset, publish, recover from backup, retire asset.
+- **FR-014**: Validation MUST include broken-reference detection and format
+  checks. Visual comparison applies only to derivatives against their own
+  original (there is no prior website to compare against).
+- **FR-015**: Validation MUST verify catalogue metadata completeness before an
+  asset is published.
+- **FR-016**: Operational handoff MUST include a runbook for: add asset, tag
+  asset, publish, retire asset, restore from backup.
 - **FR-017**: Operational guidance MUST document maintenance procedures and
   escalation paths for asset-related issues.
 
 #### Boundaries and Exclusions
 
-- **FR-018**: This specification covers *definition* of catalogue schema,
-  evaluation criteria and validation approach. **[NOT INCLUDED]**:
-  implementation of responsive-image processing, build-system integration,
-  automated migration pipeline execution, or storage-provider infrastructure
-  setup (those are implementation issues TOA-284, TOA-285, TOA-286).
+- **FR-018**: This specification covers _definition_ of the catalogue schema,
+  storage evaluation and validation approach. **[NOT INCLUDED]**: upload
+  tooling, responsive-image processing, build-system integration, removal of
+  inherited references, or provider set-up (implementation issues TOA-284,
+  TOA-285, TOA-286).
 
 ---
 
@@ -271,250 +297,207 @@ deployment.
 
 #### Asset
 
-Represents a single recoverable media item (image, vector, design file, branded
-material).
+A single media item (image, vector, design file, branded material).
 
 **Attributes**:
 
 - `asset_id`: Unique stable identifier, independent of storage provider
-- `original*or*derivative`: "original" | "derivative" | "variant"
-- `provenance`: Source (e.g., "Figma file X, page Y"; "exported from Z"; "manual
-  upload")
-- `format`: File format(s) (PNG, SVG, JPEG, PDF, etc.)
-- `dimensions`: Width × height (pixels for digital, also note print-capable
-  resolution)
-- `print_suitable`: Boolean; notes on print resolution/format compatibility
-- `usages`: Array of contexts where this asset is used (e.g., website hero, book
-  cover, social media)
+- `original_or_derivative`: `original` | `derivative` | `variant`
+- `provenance`: Source (for example "commissioned from X", "photographed by
+  Y", "created in Z"); must be a TOA source
+- `format`: File format (PNG, SVG, JPEG, WebP, PDF, etc.)
+- `dimensions`: Width × height in pixels; print resolution if relevant
+- `content_hash`: Hash of the file, used for duplicate detection
+- `print_suitable`: Boolean, with notes on resolution and colour space
+- `usages`: Contexts where the asset is used (website hero, book cover, social)
 - `alt_text`: Accessibility description
 - `caption`: Human-readable label
-- `credits`: Creator/artist/source attribution
-- `rights_notes`: Licencing, usage restrictions, or verification status
-- `recovery*status`: "recovered" | "partial" | "manual*export_required" |
-  "unrecoverable"
-- `recovery_method`: How it was obtained (Figma extraction, manual export,
-  archive, etc.)
+- `credits`: Creator, artist or source attribution
+- `rights_notes`: Licensing, usage restrictions or verification status
+- `lifecycle_status`: `draft` | `published` | `retired`
+- `storage_ref`: Provider-specific location (for example a Blobs store and
+  key); never used as the public identifier
 - `created_at`: When catalogued
 - `updated_at`: Last modified
 
+Removed from v1.1: `recovery_status`, `recovery_method` (no recovery exists).
+
 #### AssetRelationship
 
-Captures relationships between assets (original ↔ derivative, asset ↔ published
-usage).
+Links between assets (original ↔ derivative, asset ↔ published usage).
 
 **Attributes**:
 
-- `source*asset*id`: Asset that is the origin
-- `target*asset*id`: Asset that derives from or uses the source
-- `relationship*type`: "derived*from" | "variant*of" | "used*in" | "replaced_by"
-- `notes`: Additional context (e.g., format change, scaling notes)
+- `source_asset_id`: The origin asset
+- `target_asset_id`: The asset that derives from or uses the source
+- `relationship_type`: `derived_from` | `variant_of` | `used_in` |
+  `replaced_by`
+- `notes`: Extra context (format change, scaling notes)
 
-#### StorageProvider
+#### StorageOption
 
-Candidate for asset storage and visual editing.
+A candidate for storing and serving assets.
 
 **Attributes**:
 
-- `name`: Provider name (GitHub + Netlify, Cloudinary, etc.)
-- `asset_limit`: Maximum assets or storage quota
-- `cost_model`: Free, per-asset, per-month, tiered, etc.
-- `formats_supported`: List of file formats
-- `max*file*size`: Largest single asset supported
-- `api_available`: Boolean; API documentation URL
-- `visual*editing*ui`: Boolean; description if available
-- `batch_processing`: Boolean; batch upload/export capability
-- `print*quality*notes`: Format support for print workflows
-- `concurrent_users`: Simultaneous editor limit or undefined
-- `integration_complexity`: Estimated effort to integrate with build/publish
-  pipeline
+- `name`: Option name (Netlify Blobs, Git + Netlify Image CDN, Cloudinary)
+- `storage_limits`: Object size, total storage, key and metadata limits
+- `cost_model`: Included in plan, usage-based, tiered, etc.
+- `formats_supported`: File formats
+- `delivery`: How assets reach the browser (function, CDN, Image CDN)
+- `access_control`: Built-in or provided by our own function
+- `editing_workflow`: CLI, upload function, admin UI
+- `backup_export`: How data is exported or restored
+- `print_quality_notes`: Support for print workflows
+- `integration_complexity`: Estimated effort to integrate
 
 #### ValidationResult
 
-Captures findings from validation runs.
+Findings from validation runs.
 
 **Attributes**:
 
 - `asset_id`: Asset checked
-- `check*type`: "visual*comparison" | "broken*reference" |
-  "metadata*completeness" | "format_validation"
-- `status`: "pass" | "fail" | "partial" | "unverifiable"
-- `details`: Specific finding (e.g., "visual degradation in JPG conversion";
-  "alt text missing")
-- `severity`: "critical" | "high" | "low"
-- `recovery_note`: Any impact on recovery status
+- `check_type`: `broken_reference` | `metadata_completeness` |
+  `format_validation` | `derivative_comparison` | `provenance_check`
+- `status`: `pass` | `fail` | `partial` | `unverifiable`
+- `details`: Specific finding
+- `severity`: `critical` | `high` | `low`
 
 ---
 
-## Success Criteria *(mandatory)*
+## Netlify Blobs Notes (input to US3)
+
+Netlify Blobs is the leading candidate because the site is already on Netlify
+and `@netlify/blobs` is already a dependency, used by the reader-access
+functions (`netlify/lib/reader-access/store.ts`). Facts the evaluation must
+account for:
+
+| Topic          | Fact                                                      | Implication for the media library                                          |
+| -------------- | --------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Object size    | Up to 5 GB per object                                     | Fine for print-resolution originals                                        |
+| Metadata       | Up to 2 KB per object                                     | Full catalogue entry needs a separate index (FR-009)                       |
+| Scope          | `getStore()` stores are shared by **all** deploy contexts | A Deploy Preview can overwrite or delete production assets (FR-023)        |
+| Access control | None built in; the serving function is the gate           | Writes and any private reads need an authenticated function                |
+| Consistency    | Eventual by default; updates propagate within 60 seconds  | Use strong consistency for upload-then-read flows                          |
+| Concurrency    | Last write wins; `onlyIfNew` / `onlyIfMatch` only         | Use `onlyIfNew` to avoid overwriting assets; do not keep counters in Blobs |
+| Expiry         | No server-side TTL                                        | Retirement is a catalogue status, not automatic deletion                   |
+| Delivery       | Served through our own function or edge function          | Caching headers and Image CDN use must be designed and tested              |
+| Editing        | No admin UI; Netlify CLI or our own upload function       | Content owner needs a simple upload path                                   |
+| Local dev      | Netlify Dev uses a sandboxed local store                  | Cannot read production assets locally                                      |
+| Backup         | Deleting a site-scoped store is manual and permanent      | A backup/export routine is required (FR-022)                               |
+
+Options to compare against Blobs:
+
+- **Git-tracked files + Netlify Image CDN**: simplest; assets are versioned and
+  reviewable; repository size grows with every original, so it suits small web
+  images better than print masters. Netlify Large Media (Git LFS on Netlify) is
+  deprecated, so it should not be planned on — confirm current status during
+  evaluation.
+- **Netlify DB** (for the catalogue only): suitable if catalogue queries become
+  relational; not for binary files.
+- **Cloudinary** (control option): hosted UI, transformations and CDN; adds an
+  external account and cost.
+
+A likely shape, to be confirmed by evaluation: **binaries in Netlify Blobs,
+catalogue as Git-tracked JSON** (reviewable in pull requests, validated against
+the schema in CI), delivered through a function with long-lived cache headers.
+
+---
+
+## Success Criteria _(mandatory)_
 
 ### Measurable Outcomes
 
-- **SC-001**: 40–50 of 56 recoverable original assets are identified and
-  catalogued with complete metadata (asset ID, format, provenance, print
-  suitability, usage); unrecoverable assets are documented with recovery method
-  attempted and reason unrecoverable.
-- **SC-002**: Catalogue schema is validated against a minimum of 12 pilot assets
-  and confirmed to capture all required fields without data fabrication for
-  unknown/missing provenance.
-- **SC-003**: Provider evaluation report includes real-world workflow testing
-  (upload, tag, retrieve, edit) for at least 2 shortlisted providers using
-  representative recovered assets, with documented cost, limits and
-  print-quality support.
-- **SC-004**: Validation approach (visual comparison, broken-reference
-  detection, metadata checks) is defined and tested against recovered assets,
-  with a sample operational runbook delivered.
-- **SC-005**: Figma Make extraction capabilities are documented, including
-  fidelity, supported formats, performance and manual-export gaps, with reusable
-  skills/prompts for wider recovery deployment validated.
-- **SC-006**: Specification document includes requirement-to-issue traceability
-  mapping all 11 child issues and distinguishes definition work from
-  implementation work.
+- **SC-001**: _Retired (2026-12-01)._ Replaced by SC-008.
+- **SC-002**: Catalogue schema is validated against at least 5 sample TOA
+  assets with every mandatory field populated or marked `unknown`.
+- **SC-003**: Storage evaluation covers at least 2 options (including Netlify
+  Blobs) with the same sample workflow, documented cost, limits, delivery,
+  backup and print support.
+- **SC-004**: Validation approach is defined and tested against the sample
+  assets, with a draft runbook delivered.
+- **SC-005**: _Retired (2026-12-01)._ Figma extraction is out of scope.
+- **SC-006**: Specification includes requirement-to-issue traceability and
+  separates definition work from implementation work.
 - **SC-007**: All clarification questions critical to downstream decisions are
-  answered or explicitly preserved as unresolved for owner confirmation.
+  answered or explicitly preserved for owner confirmation.
+- **SC-008**: One real TOA asset completes the full workflow (add → catalogue →
+  store → serve → retire → restore) on the chosen option.
+- **SC-009**: The reference scan lists all inherited `figma:asset/…` references
+  so TOA-285 can plan their removal; zero are imported into the library.
 
 ---
 
 ## Assumptions
 
-- **Figma Access**: Figma Make authentication and API access are available or
-  can be configured without delays.
-- **Asset Recover ability**: A significant portion of original artwork is
-  recoverable via Figma Make or manual export within reasonable effort.
-- **Provider Choice Pending**: Storage provider (GitHub + Netlify, Cloudinary,
-  or alternative) remains unresolved; evaluation precedes approval.
-- **Print Requirements Exist**: "Print suitability" is a real requirement (e.g.,
-  for book publishing); if digital-only, print assessment is out of scope.
-- **Naming Convention**: Asset IDs are independent of storage provider to
-  support future migration if needed.
-- **Non-Invention Rule**: Missing metadata (credits, rights, provenance) will
-  not be inferred or fabricated; marked as "unknown" or "unrecoverable".
-- **Existing References Preserved**: Original Figma file references are kept
-  intact until recovered assets and replacement mappings are verified and
-  approved.
-- **Sequential Implementation**: Recovery is performed and validated *before*
-  selecting a provider and designing migration/build integration.
+- **Greenfield library**: The live site has no TOA media; the library starts
+  empty.
+- **Inherited references are not TOA content**: All 56 `figma:asset/…`
+  references came from ashshaw.makeup (confirmed by the owner, 2026-12-01).
+- **Netlify hosting continues**: The site stays on Netlify, so Netlify-native
+  storage is preferred unless evaluation shows a blocker.
+- **Print requirements exist**: Print baseline stays at 300 DPI, RGB/CMYK,
+  PNG/PDF (carried over from clarification Q2, 2026-11-09); owner to confirm
+  it still applies now the 56-asset target is gone.
+- **Provider-independent IDs**: Asset IDs never encode the storage location.
+- **Non-invention rule**: Missing metadata is marked `unknown`, never invented.
 
 ---
 
 ## Clarifications
 
-### Session 2026-11-09
+### Session 2026-11-09 (partly superseded)
 
-- Q: Which storage provider and visual editing workflow are approved for planning? → A: GitHub + Netlify (Option A)
-- Q: What is the realistic count of recoverable assets and minimum print-quality baseline? → A: 40–50 of 56 assets, 300 DPI, RGB/CMYK, PNG/PDF (Option A)
-- Q: What is the intended sequence between definition, validation, and implementation phases? → A: Parallel execution with coordinated validation (Option B)
+- Q: Which storage provider and visual editing workflow are approved for
+  planning? → A: GitHub + Netlify (Option A). **Superseded 2026-12-01** —
+  reopened as Q4.
+- Q: What is the realistic count of recoverable assets and minimum
+  print-quality baseline? → A: 40–50 of 56 assets, 300 DPI, RGB/CMYK, PNG/PDF.
+  **Asset count withdrawn 2026-12-01** (nothing to recover); print baseline
+  kept pending Q6.
+- Q: What is the intended sequence between definition, validation and
+  implementation phases? → A: Parallel execution with coordinated validation
+  (Option B). Still valid.
 
-**Specification Status After Clarifications**: ✅ READY FOR PLANNING
+### Session 2026-12-01
 
-All critical ambiguities resolved. Proceed to `/speckit-plan` for detailed implementation strategy.
+- Q: Are there TOA media files to import from Figma Make? → A: No. The live
+  site has no media; the Figma Make images belong to ashshaw.makeup. Figma
+  importer scripts and tests deleted; US5, FR-001, FR-005, SC-001 and SC-005
+  retired.
 
----
+### Open Questions (owner decision required)
 
-## Clarification Questions — HISTORICAL (ALL RESOLVED)
+#### Q4: Storage option for asset binaries
 
-These questions must be answered to resolve specification ambiguities that
-impact downstream work. Recommended answers are provided; owner confirmation is
-required.
+| Option | Decision                                                     | Implications                                                                                          |
+| ------ | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| A      | **Netlify Blobs** (recommended working assumption)           | Already a dependency; needs an upload function, access gating, preview isolation and a backup routine |
+| B      | Git-tracked files + Netlify Image CDN                        | Simplest; repository grows with each original; weak for large print masters                           |
+| C      | Evaluate A and B (and Cloudinary as control) before choosing | TOA-284 waits for evaluation results                                                                  |
 
-### **Question 1: Approved Storage Provider and Visual Editing Workflow**
+#### Q5: Where does the catalogue live?
 
-**Context**: Audit PR #285 and its decision log favour GitHub + Netlify, but the
-strategy report and provider-comparison reports recommend Cloudinary or leave
-the choice open. This contradiction creates uncertainty for downstream work
-(TOA-284, TOA-285).
+| Option | Decision                                           | Implications                                                           |
+| ------ | -------------------------------------------------- | ---------------------------------------------------------------------- |
+| A      | **Git-tracked JSON** validated in CI (recommended) | Reviewable in pull requests; versioned; fits current Spec Kit workflow |
+| B      | JSON index stored in Netlify Blobs                 | Editable at runtime; no review trail; last write wins                  |
+| C      | Netlify DB                                         | Queryable; adds a database for a small catalogue                       |
 
-**What we need to know**: Which storage provider and visual editing/tagging
-workflow are approved or pre-approved for planning purposes? (This does NOT
-close TOA-276 evaluation; it informs estimation and dependencies.)
+#### Q6: Does the print baseline still apply?
 
-**Suggested Answers**:
+| Option | Decision                                         | Implications                                                             |
+| ------ | ------------------------------------------------ | ------------------------------------------------------------------------ |
+| A      | Yes — 300 DPI, RGB/CMYK, PNG/PDF for book assets | Storage must hold large originals; Blobs' 5 GB limit is fine; Git is not |
+| B      | Web-only for now; print later                    | Smaller files; Git option becomes viable                                 |
 
-| Option | Decision | Implications |
-| -------- | ---------- | -------------- |
-| A | Approve GitHub + Netlify (per audit decision log) as working assumption for planning | TOA-284 and TOA-285 can assume Git LFS, Netlify build integration, static hosting constraints |
-| B | Approve Cloudinary (per strategy and provider-comparison reports) as working assumption | TOA-284 and TOA-285 must plan for Cloudinary API, hosted editing UI, CDN delivery |
-| C | Defer provider choice; proceed with evaluation per TOA-276 and recommend later | TOA-284 and TOA-285 remain blocked until TOA-276 completes; recovery and catalogue work proceed independently |
-| Custom | [Specify alternative provider or decision process] | [Impacts on downstream issues] |
+#### Q7: Who adds assets, and how?
 
-**Your choice**: **Option A** ✅ RESOLVED
-
-- Decision: Approve GitHub + Netlify as working assumption for planning
-- Rationale: Audit PR #285 decision log supports this approach; aligns with
-  existing Netlify deployment; enables Git LFS integration for binary asset
-  management
-- Implications: TOA-284 and TOA-285 can plan infrastructure around Git LFS
-  quotas, Netlify deployment, and static hosting strategy
-
----
-
-### **Question 2: Recoverable Asset Count and Print-Quality Baseline**
-
-**Context**: Audit and pilot reports mention "12 pilot assets" and "56 total
-assets", but these figures are cited as claims, not verified. Print-quality
-requirements (resolution, format support) are stated as constraints but not
-defined.
-
-**What we need to know**: What is the realistic count of recoverable originals
-(out of 56 total)? What are the minimum print-quality requirements (resolution,
-format, colour space)?
-
-**Suggested Answers**:
-
-| Option | Decision | Implications |
-| -------- | ---------- | -------------- |
-| A | 40–50 of 56 assets are recoverable as high-quality originals; print requires 300 DPI, RGB/CMYK, PNG/PDF | Extraction and validation can assume high recovery rate; provider must support print formats |
-| B | ~30 of 56 assets are recoverable; many exist only as low-resolution web renderings; print is aspirational, not requirement | Recovery effort increases for manual export; provider choice less constrained by print support |
-| C | Recovery percentage is unknown; define success as "recover what is possible, document what is not" and assess print suitability after recovery | Recovery metrics are qualitative; validation focuses on quality, not quantity |
-| Custom | [Specify expected recovery rate and print baseline] | [Impacts on effort estimation and provider evaluation] |
-
-**Your choice**: **Option A** ✅ RESOLVED
-
-- Decision: 40–50 of 56 assets recoverable as high-quality originals; print
-  requires 300 DPI, RGB/CMYK, PNG/PDF
-- Realistic Recovery Target: 40–50 assets (71–89% of 56 total) recoverable as
-  high-quality originals
-- Print-Quality Baseline: Minimum 300 DPI, RGB/CMYK colour space, PNG or PDF
-  format support
-- Print Requirement Status: Essential for MVP (primary use case supports book
-  publishing)
-
----
-
-### **Question 3: Boundaries Between Definition, Validation and Implementation Phases**
-
-**Context**: Seven issues (TOA-276, TOA-277, TOA-278, TOA-279, TOA-280, TOA-282,
-TOA-8) address definition and validation. Four issues (TOA-283, TOA-284,
-TOA-285, TOA-286) address implementation. There is known overlap (e.g., TOA-277
-"define schema" vs. TOA-283 "finalise schema"). Linear issue descriptions do not
-clarify blocker relationships; only "related" links exist.
-
-**What we need to know**: What is the intended sequence? Does TOA-283 (finalise
-schema) supersede TOA-277 (define schema), or are they distinct phases (first
-definition, then validation, then finalisation)? Are TOA-284/285/286 explicitly
-blocked until TOA-282/283 complete?
-
-**Suggested Answers**:
-
-| Option | Decision | Implications |
-| -------- | ---------- | -------------- |
-| A | TOA-277 → TOA-282/283 → TOA-284/285/286; TOA-283 extends TOA-277 based on validation findings | Definition and validation are sequential; implementation begins only after validation complete |
-| B | TOA-277 and TOA-283 are parallel (define now, refine later); TOA-284 can start before TOA-283 closes | Faster parallelisation; risk of rework if validation findings contradict TOA-277 |
-| C | TOA-277 is complete specification; TOA-283 is implementation optimisation only; no blocker relationship | Implementation can start after TOA-277; TOA-283 is a refinement task, not a gate |
-| Custom | [Specify intended dependencies] | [Impacts on project scheduling and blocker logic] |
-
-**Your choice**: **Option B** ✅ RESOLVED
-
-- Decision: Parallel execution with coordinated validation (Phase 0 → Phase 1 +
-  Phase 2 parallel → Phase 3)
-- Blocker Chain: Phase 0 (research + clarifications) blocks Phase 1 design;
-  Phase 1 can run parallel with Phase 2 (validation); TOA-284/285 can begin
-  planning during Phase 1
-- Parallel Opportunities: TOA-277, TOA-280, TOA-276, TOA-282 run concurrently in
-  Phase 1; TOA-284/285 infrastructure planning begins immediately after Q1
-  provider approval
-- Rework Risk Mitigation: If TOA-282 validation finds schema issues, TOA-284/285
-  infrastructure work is provider-independent and continues; pipeline
-  implementation may need refinement
+| Option | Decision                                     | Implications                                 |
+| ------ | -------------------------------------------- | -------------------------------------------- |
+| A      | Developers only, via Netlify CLI or a script | No UI to build; slower for the content owner |
+| B      | Content owner via a protected upload page    | Needs authentication and an upload function  |
 
 ---
 
@@ -522,112 +505,70 @@ blocked until TOA-282/283 complete?
 
 ### Definition Phase (this specification covers)
 
-| Requirement | Linear Issue(s) | Relationship |
-| --- | --- | --- |
-| **Recovery Requirements (FR-001–005)** | TOA-8, TOA-280, TOA-282 | TOA-8 initiates Figma artwork restoration (read-only); TOA-280 evaluates extraction capability; TOA-282 validates pilot recovery quality |
-| **Catalogue Schema (FR-006–009)** | TOA-277, TOA-283 | TOA-277 defines initial schema; TOA-283 finalises schema based on validation findings |
-| **Reference Migration Workflow (FR-002, FR-007, FR-014, FR-016)** | TOA-278 | Design deduplication, reference mappings, verification and rollback; follows catalogue schema and storage provider decisions |
-| **Provider Evaluation (FR-010–013)** | TOA-276 | Evaluation workflow using representative recovered assets |
-| **Validation Approach (FR-014–016)** | TOA-279, TOA-282 | TOA-279 defines validation and handoff; TOA-282 performs pilot validation |
-| **Figma Capabilities Assessment (FR-001, FR-005)** | TOA-280 | Assesses extraction fidelity, limitations, reusable skills |
+| Requirement                                             | Linear Issue(s)  | Relationship                                                                                    |
+| ------------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------- |
+| **Asset intake (FR-002–004, FR-019–020)**               | TOA-277          | Intake rules and ID scheme                                                                      |
+| **Catalogue schema (FR-006–009)**                       | TOA-277, TOA-283 | TOA-277 defines; TOA-283 finalises after sample validation                                      |
+| **Reference handling (FR-002, FR-007, FR-014, FR-019)** | TOA-278          | Reference mapping and removal plan for inherited placeholders                                   |
+| **Storage evaluation (FR-010–013, FR-021–023)**         | TOA-276          | Netlify Blobs vs. alternatives                                                                  |
+| **Validation approach (FR-014–016)**                    | TOA-279, TOA-282 | TOA-279 defines; TOA-282 validates against sample TOA assets (rescoped from "recovered assets") |
 
 ### Implementation Phase (NOT this specification)
 
-| Requirement | Linear Issue(s) | Scope |
-| --- | --- | --- |
-| **Provider Approval & Infrastructure** | TOA-284 | After TOA-276 evaluation and provider decision: Git LFS, Netlify config, storage quotas |
-| **Build Integration & Pipeline** | TOA-285 | Responsive images, reference migration, build-system integration, deployment |
-| **Operational Handover** | TOA-286 | Runbook, training, rollback procedures, sign-off |
+| Requirement                                | Linear Issue(s) | Scope                                                                                         |
+| ------------------------------------------ | --------------- | --------------------------------------------------------------------------------------------- |
+| **Provider set-up**                        | TOA-284         | Retitle suggested: "Configure media storage on Netlify" (was "Configure Git LFS and Netlify") |
+| **Build integration & reference clean-up** | TOA-285         | Delivery, image transformation, removal of inherited `figma:asset` references                 |
+| **Operational handover**                   | TOA-286         | Runbook, backup/restore, sign-off                                                             |
+
+### Withdrawn
+
+| Issue                                                                 | Reason                              |
+| --------------------------------------------------------------------- | ----------------------------------- |
+| **TOA-8** — Restore original Figma artwork                            | No TOA artwork exists in Figma Make |
+| **TOA-280** — Evaluate Figma skills and agent-assisted asset recovery | Nothing to recover                  |
 
 ### Related but Outside Scope
 
-- **TOA-269** (parent): Outcome is media-library strategy; this specification
-  addresses strategy definition, not execution.
+- **TOA-269** (parent): Media-library strategy; rename from "…and asset
+  recovery" is suggested.
 
 ---
 
 ## Contradictions and Unresolved Tensions
 
-### 1. Provider Decision Uncertainty
+### 1. Earlier provider approval relied on Git LFS
 
-**Evidence**:
+**Evidence**: Q1 (2026-11-09) approved "GitHub + Netlify" on the basis of Git
+LFS. Netlify Large Media (Netlify's Git LFS service) is deprecated, and the
+owner is now considering Netlify Blobs.
 
-- Audit PR #285 decision log recommends GitHub + Netlify
-- Strategy report recommends Cloudinary
-- Provider comparison report lists trade-offs but no recommendation
+**Resolution Required**: Answer Q4.
 
-**Impact**: Downstream issues (TOA-284, TOA-285) cannot plan infrastructure or
-build integration without knowing the approved provider.
+### 2. Historical reports describe Figma recovery
 
-**Resolution Required**: Owner to confirm approved provider or approve TOA-276
-evaluation to proceed without a prior decision.
+**Evidence**: `.github/reports/toa-media-library/` (inventory, pilot plan,
+T010/T011 reports, strategy report) assumes 56 recoverable assets.
 
----
+**Resolution Required**: Keep as historical record, or add a superseded note.
+Not used as evidence for this revision.
 
-### 2. Asset Count and Recovery Baseline
+### 3. Schema definition vs. finalisation
 
-**Evidence**:
+**Evidence**: TOA-277 "Define" and TOA-283 "Finalise" overlap.
 
-- Audit reports cite "12 pilot assets" and "56 total assets"
-- No verification of recovery percentage or actual asset inventory
-
-**Impact**: Success metrics (SC-001) cannot be defined without a realistic
-recovery target.
-
-**Resolution Required**: Verify actual asset count and document realistic
-recovery expectations before validation begins.
-
----
-
-### 3. Print Quality Requirements
-
-**Evidence**:
-
-- Constraint states "assess print suitability"
-- No definition of acceptable resolution, format or colour space
-- Unknown whether print is essential or aspirational
-
-**Impact**: Provider evaluation (TOA-276) and validation approach (TOA-279)
-cannot assess print readiness without baselines.
-
-**Resolution Required**: Confirm print-quality requirements or explicitly mark
-them as "aspirational, not MVP".
-
----
-
-### 4. Schema Definition vs. Finalisation
-
-**Evidence**:
-
-- TOA-277 "Define the asset catalogue and provenance model"
-- TOA-283 "Finalise the asset catalogue schema"
-- No description of when/why TOA-283 differs from TOA-277
-
-**Impact**: Unclear whether TOA-283 extends TOA-277 or repeats it.
-
-**Resolution Required**: Clarify intended scope difference (define initial vs.
-refine based on validation).
+**Resolution**: Unchanged from v1.1 — TOA-283 refines TOA-277 after sample
+validation.
 
 ---
 
 ## Next Steps
 
-### Specification is READY for Planning
-
-All three critical clarification questions have been answered (Session 2026-11-09). Proceed to:
-
-1. **✅ COMPLETED** — `/speckit-clarify` — All critical ambiguities resolved (Q1: GitHub + Netlify, Q2: 40–50 assets @ 300 DPI, Q3: parallel execution)
-
-2. **NEXT** — `/speckit-plan` — Generate implementation plan, architecture, and research tasks
-
-3. **THEN** — `/speckit-tasks` — Decompose into actionable task breakdown
-
-### Downstream work can begin immediately
-
-- ✅ TOA-276 (Provider evaluation) — Baseline confirmed
-- ✅ TOA-277, TOA-283 (Catalogue schema) — Recovery target confirmed
-- ✅ TOA-284, TOA-285 (Infrastructure) — Provider choice confirmed (GitHub + Netlify)
-- ✅ TOA-279, TOA-282 (Validation) — Acceptance targets defined
+1. Owner answers Q4–Q7 (`/speckit-clarify`).
+2. Regenerate `plan.md`, `research.md`, `data-model.md`, `contracts/` and
+   `quickstart.md` (`/speckit-plan`).
+3. Regenerate `tasks.md` (`/speckit-tasks`).
+4. Update Linear: withdraw TOA-8 and TOA-280; retitle TOA-284 and TOA-269.
 
 ---
 
@@ -638,7 +579,7 @@ All three critical clarification questions have been answered (Session 2026-11-0
 - **Parent**: [TOA-269 — Media library strategy and asset
   recovery](https://linear.app/lightspeedwp/issue/TOA-269)
 - **TOA-8** — [Restore original Figma
-  artwork](https://linear.app/lightspeedwp/issue/TOA-8)
+  artwork](https://linear.app/lightspeedwp/issue/TOA-8) _(withdrawn)_
 - **TOA-276** — [Evaluate media storage and publishing
   workflows](https://linear.app/lightspeedwp/issue/TOA-276)
 - **TOA-277** — [Define the asset catalogue and provenance
@@ -648,7 +589,7 @@ All three critical clarification questions have been answered (Session 2026-11-0
 - **TOA-279** — [Define media-library validation and
   handoff](https://linear.app/lightspeedwp/issue/TOA-279)
 - **TOA-280** — [Evaluate Figma skills and agent-assisted asset
-  recovery](https://linear.app/lightspeedwp/issue/TOA-280)
+  recovery](https://linear.app/lightspeedwp/issue/TOA-280) _(withdrawn)_
 - **TOA-282** — [Validate recovered
   assets](https://linear.app/lightspeedwp/issue/TOA-282)
 - **TOA-283** — [Finalise the asset catalogue
@@ -662,15 +603,11 @@ All three critical clarification questions have been answered (Session 2026-11-0
 
 ### Repository
 
-- [AGENTS.md](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/blob/develop/AGENTS.md)
-- [CONTRIBUTING.md](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/blob/develop/CONTRIBUTING.md)
-- [guidelines/](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/tree/develop/guidelines)
-
-### Audit Artefacts (PR #285, not yet merged)
-
-- `.github/reports/toa-media-library/` (contains inventory, strategy report,
-  provider comparison, decision log, pilot plan)
+- `netlify/lib/reader-access/store.ts` — existing Netlify Blobs usage
+- `.github/reports/toa-media-library/` — historical audit (pre-revision)
+- [Netlify Blobs documentation](https://docs.netlify.com/build/data-and-storage/netlify-blobs/)
 
 ---
 
-**Version**: 1.1-clarified | **Created**: 2026-10-17 | **Clarified**: 2026-11-09 | **Status**: Ready for Planning
+**Version**: 2.0-draft | **Created**: 2026-10-17 | **Clarified**: 2026-11-09 |
+**Revised**: 2026-12-01 | **Status**: Clarification Required

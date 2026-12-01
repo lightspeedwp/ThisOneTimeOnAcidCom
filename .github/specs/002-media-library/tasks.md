@@ -1,5 +1,14 @@
 # Tasks: TOA Media Library Strategy and Asset Recovery
 
+> **⚠️ Superseded (2026-12-01).** This file was generated from spec v1.1, which
+> assumed 56 assets could be recovered from Figma Make. That assumption was
+> withdrawn: the live site has no media and the Figma Make images belong to
+> ashshaw.makeup. Figma extraction tasks, recovery fields and the Git LFS
+> provider decision no longer apply. Do not implement from this file; regenerate
+> it from [spec.md](spec.md) v2.0 with `/speckit-plan` and `/speckit-tasks` after
+> the open questions (Q4–Q7) are answered.
+
+
 **Input**: Specification from [spec.md](spec.md), implementation plan from
 [plan.md](plan.md), Phase 0 research from [research.md](research.md)
 
