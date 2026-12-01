@@ -19,6 +19,8 @@ import {
   incrementCodeAttempts,
   acquireDeviceLock,
   releaseDeviceLock,
+  storeReaderRecord,
+  updateReaderRecordOnRenewal,
 } from './store';
 import { verifyCode, isCodeExpired, isCodeLimited } from './codes';
 import {
@@ -173,6 +175,11 @@ async function createSessionUnserialised(
 
     // Store in Blobs (strong consistency)
     await storeSession(session);
+
+    // RA-T034: Store ReaderAccessRecord with 12-month delete_after TTL (RA-006)
+    // This enables data retention and audit trail per RA-T050 (retention cleanup)
+    const readerId = generateSessionToken(32); // 256-bit reader ID
+    await storeReaderRecord(email, readerId);
 
     return session;
   } finally {
@@ -389,6 +396,15 @@ export async function renewSession(email: string, deviceId: string): Promise<Ses
 
   // Step 7: Log successful renewal event for analytics
   logRenewalSuccess(email, deviceId, now.toISOString(), newExpiresAt.toISOString());
+
+  // Step 8: Update ReaderAccessRecord with new last_authenticated_at and delete_after (RA-006)
+  // This extends the 12-month retention TTL from the renewal time
+  try {
+    await updateReaderRecordOnRenewal(email);
+  } catch (error) {
+    // Log but don't throw: renewal succeeded, record update failure is non-blocking
+    console.error('Failed to update reader access record on renewal:', error);
+  }
 
   return updated;
 }
