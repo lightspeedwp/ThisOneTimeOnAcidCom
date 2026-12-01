@@ -691,6 +691,85 @@ Phase 1 (Setup) ──┐
 
 ---
 
+## Phase 11: Implementation (Priority: Unblock Development)
+
+**Goal**: Execute the 3 critical implementation gaps identified in convergence, delivering design tokens, header component, and navigation rules into production-ready code
+
+**Status**: ✅ Authorization issued 2026-12-01. Ready for team assignment and immediate execution.
+
+**Total Effort**: 40–60 hours (3 developers, 2–3 weeks)  
+**Recommended Execution**: Gaps 1 & 3 in parallel (Phase A: 10 hours), then Gap 2 (Phase B: 30+ hours), then integration (Phase C)
+
+### Gap 1: Design Tokens Import (4–6 hours, 1 dev)
+
+**Purpose**: Import design tokens v2.0.0 into src/styles/ and verify correct application across app
+
+**Blocking**: Gap 2 (header component depends on tokens being available)
+
+**Implementation Tasks**:
+
+- [ ] T158 [P] Copy design-tokens.css + design-tokens.json from `.github/specs/004-book-website-make/exports/` to `src/styles/`
+- [ ] T159 [P] Import design-tokens.css in main app entry point (src/main.tsx or equivalent); verify no CSS conflicts with existing theme
+- [ ] T160 [P] Reconcile design-tokens.css with existing default-shadcn-theme.css; remove or alias conflicting variable definitions
+- [ ] T161 Run build validation: `npm run build` succeeds, CSS parses correctly, no console errors
+- [ ] T162 Test: Verify 9-color palette renders across app (check Palette.tsx page, color swatches, component examples)
+- [ ] T163 Test: Verify typography (Space Grotesk headings, Inter body) applied correctly in all contexts (mobile, tablet, desktop)
+- [ ] T164 Test: Light/dark theme toggle works; both themes render correctly with all 18 color tokens (9 light + 9 dark)
+
+**Success**: All tests pass; design tokens fully integrated into src/styles/
+
+### Gap 2: Header Component Build (20–30 hours, 2 devs)
+
+**Purpose**: Build responsive header component per Prompt 2B specifications, with full test coverage
+
+**Blocking**: Waits for Gap 1 (design tokens must be in src/styles/)
+
+**Implementation Tasks**:
+
+- [ ] T165 [P] [After T164] Create HeaderV2 component in `src/app/components/common/HeaderV2.tsx` with framework per Prompt 2B §6-7: responsive nav (row ≥768px, drawer <768px), 8-item menu structure
+- [ ] T166 [P] Implement responsive breakpoint logic: media query at 768px; switch between row nav (desktop) and drawer nav (mobile)
+- [ ] T167 [P] Implement 8-item menu from navigation exposure rules: Home, About, Book, Contact (visible); Speaking, Events, Media marked as hidden in code comments
+- [ ] T168 [P] Apply color scheme: use #FF3AAE for hover/active states (from design tokens); all text colors from imported palette
+- [ ] T169 Build Vitest unit tests covering 26 behavior assertions from Prompt 2B §7: render states, interaction events, responsive breakpoint transitions, menu item activation, color application
+- [ ] T170 Build Playwright e2e tests: responsive breakpoint switching (resize browser 480px→768px→1024px), menu interaction (open/close drawer, click items), hover/active state visual validation, keyboard navigation (Tab, Enter, Escape)
+- [ ] T171 Accessibility audit (WCAG 2.2 AA): semantic HTML, ARIA labels, color contrast, keyboard focus visible, screen reader testing
+- [ ] T172 Integration test: Verify HeaderV2 integrates with Router without conflicts; navigation links route correctly; no layout shift or reflow
+- [ ] T173 Performance baseline: Measure component render time, bundle size impact, interaction latency (first paint, responsive event latency)
+
+**Success**: All 26 unit assertions pass; all e2e tests pass; WCAG 2.2 AA compliant; no performance regressions
+
+### Gap 3: Navigation Exposure Rules Application (6–10 hours, 1 dev)
+
+**Purpose**: Apply navigation exposure rules to router and sitemap; hide protected routes from search engines
+
+**Blocking**: None (can run parallel with Gap 1)
+
+**Implementation Tasks**:
+
+- [ ] T174 [P] Load `navigation-exposure-rules.json` from `.github/specs/004-book-website-make/exports/` and apply rules to router configuration in `src/app/routes.ts` or equivalent
+- [ ] T175 [P] Update sitemap generation (`public/sitemap.xml` or generation script): exclude /speaking, /events, /media routes; verify only 8 visible routes appear
+- [ ] T176 [P] Configure netlify.toml: add X-Robots-Tag header with `noindex` for hidden routes per Prompt 1 §4.5; test header present on /speaking, /events, /media
+- [ ] T177 Verification test: Script checks sitemap.xml, confirms 8 routes present, 3 hidden routes absent
+- [ ] T178 Verification test: Curl each hidden route (/speaking, /events, /media), verify X-Robots-Tag: noindex header present in response
+- [ ] T179 SEO audit: Run site audit tool, confirm no crawl errors for excluded routes, no indexing warnings
+- [ ] T180 Integration test: Internal navigation links work correctly; no 404 errors; hidden routes accessible via direct URL but not in navigation menu
+
+**Success**: Sitemap excludes hidden routes; noindex headers present; SEO audit passes; no broken links
+
+---
+
+## Phase 11 Execution Timeline
+
+| Phase | Work | Duration | Parallelizable | Deliverable |
+|-------|------|----------|-----------------|------------|
+| A | Gap 1 (tokens) + Gap 3 (nav rules) | 10 hours | YES (run both) | Design tokens in src/; routes configured |
+| B | Gap 2 (header component) | 20-30 hours | Begins after A | HeaderV2 component with full tests |
+| C | Integration + polish | 5-10 hours | After B | Full codebase integration, staging deploy |
+
+**Total**: 40-60 hours | **Timeline**: 2-3 weeks (full-time 3-dev team)
+
+---
+
 ## Task Count Summary (Updated)
 
 | Phase | Tasks | Story | Count | Status |
@@ -705,7 +784,8 @@ Phase 1 (Setup) ──┐
 | 8 (Decisions) | — | — | — | Historical; all 7 decisions resolved 2026-11-13 |
 | 9 (SC-004) | — | — | — | Prompts 1, 2A, 2B delivered as specs 2026-11-20 |
 | 10 (Convergence) | T152–T157 | — | 6 | ✅ Assessment complete 2026-12-01 |
-| **TOTAL** | | | **57 tasks** | 6 convergence tasks appended |
+| 11 (Implementation) | T158–T180 | — | 23 | ✅ Authorization issued 2026-12-01; ready for execution |
+| **TOTAL** | | | **80 tasks** | 23 implementation tasks appended |
 
 **By User Story**:
 - **US1 (Design Baseline)**: 7 tasks (P1)
