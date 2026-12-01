@@ -74,22 +74,13 @@ Consolidate duplicate governance config files into `lightspeedwp/.github`
 
 ### T011: Figma Make Project Access Validation
 
-**Status:** ✅ Complete (Deferred)
+**Status:** ❌ Withdrawn (2026-12-01)
 
-**Finding:** Figma Make project contains assets from ashshaw.makeup site only. ThisOneTimeOnAcidCom website currently has no images and does not require asset extraction at this time.
-
-**Investigation Summary:**
-- Figma API connectivity tested and validated (17/17 unit tests passing)
-- Token authentication issues resolved (API access confirmed)
-- Figma Make API access restrictions identified (400/403 errors on file endpoints)
-- Manual review of Figma assets confirms they belong to ashshaw.makeup, not ThisOneTimeOnAcidCom
-- ES module compatibility added to test script for Node.js execution
-- **Conclusion:** Asset extraction deferred until ThisOneTimeOnAcidCom requires image assets
-
-**Artifacts:**
-- `scripts/test-figma-access.js` — Validation script (ready for future use, ES module compatible)
-- `scripts/__tests__/test-figma-access.test.js` — 17 passing unit tests
-- `scripts/.github/reports/toa-media-library/T011-figma-access-test.json` — Test reports
+**Finding:** The Figma Make project only holds assets from ashshaw.makeup, the
+site ThisOneTimeOnAcidCom was duplicated from. The live site has no media files,
+so nothing is imported from Figma Make. The Figma extraction scripts, their tests
+and the `recovered-assets/` pilot data were deleted. Spec 002 now covers a new
+media library for original TOA assets.
 
 ## 🌳 Repository Structure
 
@@ -105,10 +96,7 @@ ThisOneTimeOnAcidCom/
 │   │           └── requirements.md     # Quality validation checklist
 │   └── workflows/                      # GitHub Actions workflows
 │       └── labeling-unified.yml        # Canonical labeling workflow
-├── scripts/
-│   ├── test-figma-access.js           # T011: Figma API validation script
-│   └── _*tests*_/
-│       └── test-figma-access.test.js  # Jest test suite (15 tests)
+├── scripts/                            # Node tooling scripts
 ├── src/
 │   ├── styles/
 │   │   └── default-shadcn-theme.css   # shadcn/ui theme variables
@@ -169,13 +157,9 @@ All feature work follows this sequence:
 
 npm ci
 
-# Run all tests (including Figma access tests)
+# Run all tests
 
 npm test
-
-# Run Figma access tests only
-
-npm test -- scripts/_*tests*_/test-figma-access.test.js
 
 # Validate branch name
 
@@ -241,17 +225,14 @@ This ensures:
 
 ### File Organization (In Progress)
 
-- ✅ Moved `test-figma-access.js` → `scripts/test-figma-access.js`
 - ✅ Moved `default*shadcn*theme.css` → `src/styles/default-shadcn-theme.css`
-- ✅ Created comprehensive test suite:
-  `scripts/_*tests*_/test-figma-access.test.js`
+- ✅ Removed Figma extraction scripts and tests (spec 002 rescoped)
 - 🔄 Added repo-specific CLAUDE.md
 
 ### Phase 2 Progress
 
 - ✅ PR #334 merged into `main`
 - ✅ Labeling workflow updated to fetch canonical configs
-- ✅ Figma API tests added (15 passing tests)
 - ✅ Branch strategy updated: all feature work now derives from `main`
 
 ## 📚 Related Documentation

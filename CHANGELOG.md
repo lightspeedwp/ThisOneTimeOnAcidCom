@@ -7,16 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Specification 002: Media Library Rescoped (TOA-284, TOA-269, TOA-282)** — The original spec assumed 56 Figma assets needed recovery from ashshaw.makeup. Investigation confirmed the live TOA site has zero media files. Spec 002 rescoped to build a new media library for original TOA assets. Retired US5, FR-001/FR-005, SC-001/SC-005. Rewritten as v2.0-draft with open questions on storage (Netlify Blobs recommended), catalogue location, print baseline, and asset ownership. Marked downstream artefacts (plan.md, tasks.md, contracts/) as superseded.
+
+### Removed
+
+- **Figma extraction scripts and test fixtures** — Deleted `scripts/extract-figma-assets.js`, `validate-extracted-assets.js`, `update-catalogue-recovery.js`, `test-figma-access.js`, and their tests. Build-time Figma loader/resolver retained for export-to-markdown. Pilot recovery data (`recovered-assets/`) removed. Spec 002 recovery analysis issues TOA-8 and TOA-280 withdrawn.
+
 ### Fixed
 
+- **Spec 006 cross-instance device-limit race** — Implemented atomic device creation lock using Netlify Blobs conditional writes to prevent concurrent instances from overflowing the 2-device limit (FR-006, SC-004). See RACE_CONDITION_ANALYSIS.md for implementation details.
 - **Spec 006 session tests (T099–T102)** — Fixed two pre-existing test failures in `tests/session/`: (1) `renewSession › should extend expiry to 30 days from renewal time` now uses `vi.useFakeTimers` / `vi.setSystemTime` to advance the clock past the 1-second renewal coalesce window before asserting the new timestamp, eliminating the flaky millisecond race; (2) `Expired sessions › should not count expired sessions against the device limit` — corrected `createSessionUnserialised` to use the existing `isSessionActive` helper (which checks both `status` and `expiresAt`) when counting occupied device slots, so an expired session with `status: 'active'` in storage no longer blocks a new session from being created.
 
 ### Fixed
 
-- **Spec 006 session tests (T099–T102)** — Fixed two pre-existing test failures in `tests/session/`: (1) `renewSession › should extend expiry to 30 days from renewal time` now uses `vi.useFakeTimers` / `vi.setSystemTime` to advance the clock past the 1-second renewal coalesce window before asserting the new timestamp, eliminating the flaky millisecond race; (2) `Expired sessions › should not count expired sessions against the device limit` — corrected `createSessionUnserialised` to use the existing `isSessionActive` helper (which checks both `status` and `expiresAt`) when counting occupied device slots, so an expired session with `status: 'active'` in storage no longer blocks a new session from being created.
+- **Specification 005 RA-002: Code consumption atomicity** — Fixed replay test by preserving code records after consumption. The consume marker (atomic write with `onlyIfNew`) is the security-critical component that prevents reuse; code deletion is optional cleanup. Second attempts to redeem a code now correctly return 410 `code-used` instead of 400 `code-invalid`, enabling proper error classification on replay attacks. Updated 4 test assertions across 3 test files to verify code preservation.
 
 ### Added
 
+- **Specification 004 owner decisions** — Recorded the menu, canonical-domain, `/ebook` and AAA contrast decisions; design tokens v2.1.0. Documentation only; see `PHASE_2_EXECUTION_LOG.md`.
 - **Specification 006 User Story 1: Seamless chapter access after email verification (T011–T020)** — Added `POST /api/reader/session` (`reader-session-create.ts`) that verifies the emailed code, consumes it, and sets a 30-day HttpOnly session cookie (201, token never in the body; 400/401/409/429/500 per contract). Chapter endpoints now authenticate from the cookie alone via a hashed-token session index, renew the session on each read, and refresh the cookie's Max-Age. Re-verifying on the same device rotates the token. 63 new tests cover creation, persistence across tabs and refreshes, renewal, and 401 handling for missing, expired and terminated sessions.
 - **Specification 004 Phase 2 (SC-004)** — Added Prompt 1, 2A and 2B specification outputs: navigation exposure rules, design tokens v2.0.0 and navigation design. Documentation only; see `PHASE_2_EXECUTION_LOG.md`.
 - **Specification 005: All Decision Gates Locked** — Recorded and approved all 25 implementation decisions across phases 2–7 (Foundational, MVP, Renewal, Truthfulness, Recovery, Polish) on 2026-11-20. Created comprehensive decision-gates.md reference with options, rationale, and approval timestamps. Phases 2 (16 decisions), 3 (7 decisions), 4 (2 decisions), 5 (3 decisions), 6 (deferred), and 7 (2 decisions) now authorized for implementation. All GitHub CI validation passed.
