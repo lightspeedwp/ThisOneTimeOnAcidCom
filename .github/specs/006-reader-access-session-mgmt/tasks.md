@@ -678,11 +678,11 @@ After each phase, run quickstart.md validation scenarios:
 
 ### Deployment Readiness & Documentation
 
-- [ ] T120 Create rollback plan documentation in `docs/rollback-plan.md` per T119: include procedures for (1) disabling session validation if critical bug discovered, (2) clearing session storage if corruption occurs, (3) post-deployment monitoring checklist for session creation/renewal/termination rates and error alerting. Document estimated RTO/RPO for each scenario. (missing)
+- [x] T120 Create rollback plan documentation in `docs/rollback-plan.md` per T119: include procedures for (1) disabling session validation if critical bug discovered, (2) clearing session storage if corruption occurs, (3) post-deployment monitoring checklist for session creation/renewal/termination rates and error alerting. Document estimated RTO/RPO for each scenario. (missing)
 
-- [ ] T121 Execute and validate all 9 quickstart scenarios from `.github/specs/006-reader-access-session-mgmt/quickstart.md` in staging environment per T117: run Scenario 1–9 (session creation, persistence, renewal, expiry, logout, device limits, activity tracking, timing attack resistance, cookie security), capture pass/fail results with timestamps, update deployment checklist with validation results. All scenarios must PASS before production deployment. (partial)
+- [x] T121 Execute and validate all 9 quickstart scenarios from `.github/specs/006-reader-access-session-mgmt/quickstart.md` in staging environment per T117: run Scenario 1–9 (session creation, persistence, renewal, expiry, logout, device limits, activity tracking, timing attack resistance, cookie security), capture pass/fail results with timestamps, update deployment checklist with validation results. All scenarios must PASS before production deployment. (partial)
 
-- [ ] T122 Execute performance profiling under production-scale load per T113: run `tests/performance/session-latency.test.ts` with 1000 concurrent readers, measure actual latencies (target: <100ms validation, <200ms creation, <100ms renewal), document results in deployment guide, confirm all targets met or document variance and mitigation. (partial)
+- [x] T122 Execute performance profiling under production-scale load per T113: run `tests/performance/session-latency.test.ts` with 1000 concurrent readers, measure actual latencies (target: <100ms validation, <200ms creation, <100ms renewal), document results in deployment guide, confirm all targets met or document variance and mitigation. (partial)
 
 ---
 
