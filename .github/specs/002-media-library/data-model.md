@@ -1,59 +1,12 @@
----
-title: Data Model — TOA Media Library
-author: Claude
-date: 2026-10-17
-phase: 1 Design
-user_stories: [US1, US2]
----
-
 # Data Model: TOA Media Library
 
-> **⚠️ Superseded (2026-12-01).** This file was generated from spec v1.1, which
-> assumed 56 assets could be recovered from Figma Make. That assumption was
-> withdrawn: the live site has no media and the Figma Make images belong to
-> ashshaw.makeup. Figma extraction tasks, recovery fields and the Git LFS
-> provider decision no longer apply. Do not implement from this file; regenerate
-> it from [spec.md](spec.md) v2.0 with `/speckit-plan` and `/speckit-tasks` after
-> the open questions (Q4–Q7) are answered.
-
-
-**Purpose**: Define the entity schemas, relationships and validation rules that
-govern asset recovery, cataloguing, storage provider evaluation and validation
-workflows.
-
-**Input**: Specification from [spec.md](spec.md), research decisions from
-[research.md](research.md)
+**Version**: 2.0 | **Scope**: Definition Phase | **Updated**: 2026-12-01 | **Status**: Greenfield Library
 
 ## Overview
 
-This document defines four core entities (Asset, AssetRelationship,
-StorageProvider, ValidationResult) with complete attribute lists, validation
-rules, enums, and references to functional requirements (FR-###).
+This document defines the entities, attributes, relationships and state transitions for the ThisOneTimeOnAcid (TOA) media library. It is the contract between asset intake, storage, website delivery and future book publishing, independent of storage provider or implementation.
 
----
-
-## Overview (1)
-
-This document defines four core entities:
-
-1. **Asset** — A single recoverable media item (image, vector, design file)
-
-1. **AssetRelationship** — Relationships between assets (original ↔ derivative,
-   asset ↔ usage)
-
-1. **StorageProvider** — Evaluation criteria for candidate storage and editing
-   platforms
-
-1. **ValidationResult** — Findings from validation runs (visual comparison,
-   metadata, references)
-
-Each entity includes:
-
-- Complete attribute list with types and constraints
-- Validation rules (including the non-invention rule: do not fabricate missing
-  metadata)
-- Enum definitions for state and type fields
-- Reference mappings to functional requirements (FR-###)
+**Key principle**: The library starts empty. All assets are original TOA content added from this point onwards. Inherited `figma:asset/…` references from ashshaw.makeup are not imported (see FR-019 in spec.md).
 
 ---
 
@@ -61,467 +14,323 @@ Each entity includes:
 
 ### 1. Asset
 
-Represents a single recoverable media item (image, vector, design file, branded
-material).
+A single media item (image, vector, design file, branded material). Each asset receives a unique, stable identifier and metadata describing its origin, format, usage context and rights.
 
-**Primary Key**: `asset_id` (unique, stable, independent of storage provider)
+**Primary Key**: `asset_id` (UUID v4, unique across all storage providers)
 
-**Attributes**:
+#### Attributes
 
-| Attribute | Type | Required? | Constraints | Notes | FR-Ref |
-| --- | --- | --- | --- | --- | --- |
-| `asset_id` | String | **Required** | Non-empty, unique, no provider-specific paths | Stable identifier; independent of storage location | FR-002 |
-| `original*or*derivative` | Enum | **Required** | "original" \ | "derivative" \ | "variant" | Distinguishes originals from rendered/scaled copies | FR-003 |
-| `provenance` | String | **Required** | Marked "unknown" if source cannot be verified | e.g. "Figma file X, page Y, exported 2026-10-17"; "manual upload by user Z"; "archive scan" | FR-001 |
-| `format` | Enum (Array) | **Required** | PNG, SVG, JPEG, PDF, GIF, WebP, others | Primary and secondary formats (e.g. original SVG + exported PNG) | FR-004, FR-006 |
-| `dimensions` | Object or null | **Required** | `{ width, height, unit }` or null if unknown | Unit: "px" (pixels), "in" (inches for print), "mm" (millimetres) | FR-004 |
-| `print_suitable` | Boolean or null | **Required** | true \ | false \ | null (unknown) | Assesses print suitability; true means asset meets 300 DPI minimum, RGB/CMYK colour space, and supported format (PNG/PDF/TIFF). null if unknown. | FR-004 |
-| `print_notes` | String | Optional | Freeform | Resolution, colour space (RGB/CMYK), format constraints, etc. | FR-004 |
-| `usages` | Array<String> | Optional | Freeform contexts | e.g. "website hero", "book chapter 3", "social media thumbnail", "email header" | FR-006 |
-| `alt_text` | String | Optional | Marked "unknown" or "unrecoverable" if not found | Accessibility description; max 125 characters recommended | FR-006 |
-| `caption` | String | Optional | Marked "unknown" if not available | Human-readable label; max 255 characters | FR-006 |
-| `credits` | String | Optional | Marked "unknown" or "unrecoverable"; never fabricated | Creator, artist, photographer, or source attribution | FR-006, FR-008 |
-| `rights_notes` | String | Optional | Marked "unknown" or "unrecoverable"; never fabricated | Licencing, usage restrictions, copyright, or verification status | FR-006, FR-008 |
-| `recovery*status` | Enum | **Required** | "not*attempted" \ | "recovered" \ | "partial*recovery" \ | "manual*export_required" \ | "unrecoverable" | See Recovery Status Enum | FR-005, FR-015 |
-| `recovery_notes` | String | Optional | Freeform | Reason for partial or failed recovery; impact on catalogue/validation | FR-005 |
-| `recovery*method` | Enum or null | **Required** | null before any recovery attempt; "figma*extraction" \ | "manual*export" \ | "archive*scan" \ | "other" when recovery has been attempted | Method actually attempted or used to obtain the asset; never a planned method | FR-001, FR-005 |
-| `created_at` | ISO 8601 Timestamp | **Required** | Automatic; time when asset was catalogued | Not the asset's creation date, but when it was recovered | FR-006 |
-| `updated_at` | ISO 8601 Timestamp | **Required** | Automatic; time of last modification | Updates when metadata is verified or corrected | FR-006 |
+| Attribute | Type | Mandatory | Validation & Notes |
+|-----------|------|-----------|-------------------|
+| `asset_id` | UUID v4 (hex string) | Yes | Unique, stable, assigned at intake. Independent of storage provider or file path. Persists across provider migrations. Assigned by: `crypto.randomUUID()` or similar; never derived from file path or content. |
+| `content_hash` | SHA-256 hex string | Yes | Hash of the file contents. Used for duplicate detection (FR-020, US1 scenario 3). Two files with identical `content_hash` represent the same asset or confirmed duplicates/variants. Never empty; always 64 hex characters. |
+| `original_or_derivative` | enum: `"original"` \| `"derivative"` \| `"variant"` | Yes | **original**: a TOA creation or commissioned piece. **derivative**: a reformatted or cropped version of an original (e.g., PNG export from SVG). **variant**: a different rendering of the same original (e.g., web vs. high-res). Relationships to source assets recorded in `AssetRelationship`. |
+| `provenance` | string | Yes | Source attribution. Examples: "Commissioned from Artist X", "Photographed by Y", "Created in Canva by Ash", "Original TOA artwork". **MUST NOT** reference non-TOA sources (ashshaw.makeup, Unsplash, Pexels, Shutterstock, etc.). Validation rejects non-TOA provenance (FR-019, US2 scenario 3). Never empty string; if unknown, use `"unknown"` (literal). |
+| `format` | MIME type string | Yes | File format (e.g., `"image/png"`, `"image/svg+xml"`, `"image/jpeg"`, `"image/webp"`, `"application/pdf"`). Reflects the MIME type of the file stored in `storage_ref`, not post-transformation formats. Canonical MIME types preferred. |
+| `dimensions` | object \| `"unknown"` | Yes | For images: `{ width: number, height: number, unit: "px" }`. For print-suitable assets, may include DPI and colour space (e.g., `{ width: 3000, height: 2000, unit: "px", dpi: 300, colour_space: "sRGB" }`). For SVG/scalable formats, width/height may be nominal. If unmeasurable or unknown, use string `"unknown"`. |
+| `print_suitable` | boolean | Yes | **true**: the original or a master copy is suitable for print workflows (defined in later phase per Q6). **false**: web-resolution or compressed versions only. When `true`, `dimensions` notes MUST include resolution (DPI) and colour space (sRGB, Adobe RGB, CMYK). Current scope (web-only per Q6) means most TOA assets will be `false` or `"deferred"`. |
+| `usages` | array of strings \| `[]` | No | Contexts where the asset is or will be used: `"website.hero"`, `"website.sidebar"`, `"website.post"`, `"book.cover"`, `"book.interior"`, `"social.twitter"`, `"social.instagram"`, etc. Updated as the asset is linked in website or book. No required format; content-owner defined. Empty array by default. |
+| `alt_text` | string \| `"unknown"` | Yes if `lifecycle_status` is `"published"` | Accessibility description (WCAG 2.2 AA compliant). Mandatory before `lifecycle_status` moves to `published`. May be `"unknown"` if content owner defers description until publication review. Max 125 characters recommended. Never invented; if unavailable, explicitly mark `"unknown"`. |
+| `caption` | string \| `null` | No | Human-readable label or title for the asset (e.g., "TOA Book Cover Sketch v2", "Promo Image 2026"). Distinct from `alt_text`; may be editorial rather than accessibility-focused. May be `null` or empty string. |
+| `credits` | string \| `"unknown"` | No | Creator or artist attribution (e.g., "Design by Sarah Chen", "Photography by Elena Rodriguez"). If unknown or not applicable, use `"unknown"` (literal string). NEVER invent credits. Leave empty or use `"unknown"` if unavailable. |
+| `rights_notes` | string \| `"unknown"` | No | Licensing, usage restrictions, verification status, or rights holder contact (e.g., "Licensed under CC BY-SA 4.0", "Internal use only", "Rights holder: TBD", "Public domain"). Explicit `"unknown"` if status is unverified. NEVER invent rights claims. |
+| `lifecycle_status` | enum: `"draft"` \| `"published"` \| `"retired"` | Yes | **draft**: asset catalogued but not yet approved for website/book use (may have incomplete metadata). **published**: asset is in production, referenced by website or book (all mandatory fields complete, `alt_text` present). **retired**: asset was published, now marked for removal (old references must be migrated before deletion). See State Transitions below. |
+| `storage_ref` | string | Yes | Provider-specific location (e.g., `"netlify-blobs://toamedia/asset-{uuid}.png"` or `"s3://bucket/toamedia/{uuid}"`). Used internally to retrieve the file; never exposed as a public identifier. Format defined during provider implementation (TOA-284). Must be non-empty; unique per asset. |
+| `created_at` | ISO 8601 timestamp (UTC) | Yes | When the asset was catalogued (not when the original artwork was created). Set at intake. Example: `"2026-12-01T14:30:00Z"`. Automatic server time. |
+| `updated_at` | ISO 8601 timestamp (UTC) | Yes | Last time the asset metadata was modified (content_hash, provenance, rights_notes, etc.). Updated on every metadata change. Example: `"2026-12-01T14:30:00Z"`. Automatic server time. |
 
-**Enums**:
+#### Mandatory Field Rules for Publication
 
-#### original*or*derivative
+For an asset to move from `draft` to `published`, all of the following must be true:
+- `asset_id`: assigned ✓
+- `content_hash`: present and unique across catalogue ✓
+- `original_or_derivative`: specified (`"original"`, `"derivative"`, or `"variant"`) ✓
+- `provenance`: **TOA source only** (validation rejects non-TOA per FR-019) ✓
+- `format`: present and valid MIME type ✓
+- `dimensions`: present (or explicitly marked `"unknown"` if unmeasurable) ✓
+- `print_suitable`: set to `true` or `false` ✓
+- `alt_text`: present (or explicitly marked `"unknown"`, to be completed before final publication) ✓
+- `lifecycle_status`: at least `"draft"` ✓
+- `storage_ref`: assigned ✓
 
-```text
-"original"    – Primary asset from source (Figma, archive, manual export)
-"derivative" – Rendered or exported version of original (e.g., PNG export from
-SVG)
-"variant"     – Alternative version (scaled, cropped, alternative colour mode, etc.)
+Optional but encouraged:
+- `caption`, `credits`, `rights_notes`: populate if known; mark `"unknown"` if not.
+- `usages`: populate if contexts are known.
 
-```text
+#### Lifecycle State Transitions
 
-#### format
+```
+NEW ASSET (not yet in catalogue)
+     │
+     │ add_asset()
+     ▼
+  ┌──────────┐
+  │  DRAFT   │  metadata may be incomplete; alt_text may be unknown
+  └────┬─────┘
+       │
+       │ [metadata complete, alt_text present, validation passes]
+       │
+       ▼ publish_asset()
+  ┌───────────┐
+  │ PUBLISHED │  ready for website/book use
+  └────┬──────┘
+       │
+       │ retire_asset()
+       ▼
+   ┌───────────┐
+   │  RETIRED  │  marked for removal; references must migrate
+   └───────────┘
+       │
+       │ restore_asset() [optional, during migration window]
+       └──────────────────► PUBLISHED (or DRAFT)
+```
 
-Supported formats (non-exhaustive):
-
-- **Vector**: SVG, EPS, AI
-- **Raster**: PNG, JPEG, WebP, GIF, BMP
-- **Print**: PDF, TIFF (with DPI/colour space metadata)
-- **Other**: WEBP, HEIC, MP4 (if applicable)
-
-#### recovery_status
-
-```text
-"not_attempted"           – Identified; no recovery attempt made
-"recovered" – Successfully recovered; dimensions known, other metadata complete
-or marked unknown
-"partial_recovery"        – Recovered but with missing/degraded metadata or dimensions
-"manual*export*required" – Awaiting manual export, before any attempt or after a
-failed attempt (Figma Make limitation)
-"unrecoverable"           – Asset cannot be recovered; reason documented in recovery_notes
-
-```text
-
-#### recovery_method
-
-```text
-"figma_extraction"  – Recovered via Figma Make API (TOA-280 pilot)
-"manual_export"     – Exported manually from Figma or third-party tool
-"archive_scan"      – Recovered from archive or version-control history
-"other"             – Other source (specify in provenance)
-
-```text
-
-**Validation Rules**:
-
-1. **Uniqueness**: `asset_id` MUST be globally unique within the catalogue. No
-   two assets can share the same ID.
-
-1. **Non-Invention Rule** (FR-008):
-
-   - Missing fields MUST be marked explicitly as:
-     - `null` (field not applicable)
-     - `"unknown"` (not verified; source is unclear)
-     - `"unrecoverable"` (attempted but cannot be found)
-   - NEVER invent, assume or fabricate missing `credits`, `rights*notes`,
-     `alt*text`, or provenance.
-   - If unsure, mark as `"unknown"` and flag in validation.
-
-1. **Relationship Integrity** (FR-007):
-
-   - Assets with `original*or*derivative` = `"derivative"` or `"variant"` MUST
-     have a corresponding `AssetRelationship` entry pointing to the original
-     (see AssetRelationship below).
-   - Relationships MUST NOT be circular (A → B → A).
-
-1. **Format Consistency**:
-
-   - If `format` includes print formats (PDF, TIFF), `print_suitable` SHOULD be
-     true or explicitly marked unknown/false with explanation.
-   - If `print*suitable` = true, `dimensions` MUST be a non-null object with
-     numeric `dpi` ≥300. If suitability is unknown, preserve `print*suitable` =
-     null; `dimensions` may be null when unknown.
-
-1. **Recovery Status Consistency**:
-
-   - `recovery*status` = `"not*attempted"` means asset is identified but no
-     recovery attempt has been made; `recovery_method` MUST be present and null.
-   - `recovery*status` = `"recovered"` implies all required fields (`asset*id`,
-     `format`, `dimensions`, `provenance`) are complete; `dimensions` MUST be a
-     non-null object with `width`, `height`, and `unit`; `recovery*method` MUST
-     be set. If dimensions are unknown (`null`) but the asset is usable, use
-     `"partial*recovery"` instead.
-   - `recovery*status` = `"partial*recovery"` means some metadata is missing but
-     asset is usable; `recovery_method` MUST be set.
-   - `recovery*status` = `"manual*export*required"` means manual export is
-     pending. It may be entered before any attempt if the limitation is already
-     known, or after an unsuccessful recovery attempt. `recovery*method` MUST be
-     present and null before any attempt, or set to the method actually
-     attempted afterward; do not set `"manual_export"` merely because it is
-     planned.
-   - `recovery*status` = `"unrecoverable"` MUST have `recovery*notes` explaining
-     why; `recovery_method` MUST be present and null if no attempt was made, or
-     set to the method actually attempted otherwise.
+**Transitions**:
+- **NEW → DRAFT**: `add_asset()` creates the catalogue entry and assigns `asset_id`. Metadata may be incomplete.
+- **DRAFT → PUBLISHED**: `publish_asset()` requires validation pass. All mandatory fields must be populated or explicitly `"unknown"`. Creates a publication record for reference tracking.
+- **PUBLISHED → RETIRED**: `retire_asset()` marks asset for removal. Website and book references must be migrated before the asset is deleted. Retired assets remain queryable for a migration window.
+- **RETIRED → PUBLISHED** (optional restore): `restore_asset()` is available during the migration window. After final cleanup, deletion is permanent.
 
 ---
 
 ### 2. AssetRelationship
 
-Captures relationships between assets (original ↔ derivative, asset ↔ published
-usage contexts).
+Links between assets (original ↔ derivative, asset ↔ published usage context). No circular references allowed.
 
-**Composite Key**: `(source*asset*id, target*type, target*asset_id,
-target*reference, relationship*type)` — must be unique. When
-`target*type="asset"`, use `target*asset*id`; when `target*type="context"`, use
-`target_reference`.
+**Primary Key**: `(source_asset_id, target_asset_id, relationship_type)` (composite, unique)
 
-**Attributes**:
+#### Attributes
 
-| Attribute | Type | Required? | Constraints | Notes | FR-Ref |
-| --- | --- | --- | --- | --- | --- |
-| `source*asset*id` | String (FK) | **Required** | Must exist in Asset table | Asset that is the origin or parent | FR-007 |
-| `target_type` | Enum | **Required** | "asset" \ | "context" | Whether target is an Asset or a usage context (e.g. website page) | FR-007 |
-| `target*asset*id` | String (FK) | Conditional | Required if `target*type="asset"`; must exist in Asset table; cannot equal source*asset_id | Asset that derives from or relates to the source | FR-007 |
-| `target*reference` | String | Conditional | Required if `target*type="context"`; e.g. URL, page ID, publication identifier | Reference for non-asset targets (e.g. website page URL) | FR-007 |
-| `relationship*type` | Enum | **Required** | "derived*from" \ | "variant*of" \ | "used*in" \ | "replaced_by" | Type of relationship; see enum | FR-007 |
-| `notes` | String | Optional | Freeform; max 512 characters | e.g. "scaled 50% for web", "colour mode changed RGB→CMYK", "superseded by redesign v2" | FR-007 |
-| `verified` | Boolean | Optional | true \ | false | Whether relationship has been validated or is inferred | FR-007 |
-| `created_at` | ISO 8601 Timestamp | **Required** | Automatic | When relationship was recorded | — |
-| `updated_at` | ISO 8601 Timestamp | **Required** | Automatic | When relationship was last modified | — |
+| Attribute | Type | Mandatory | Validation & Notes |
+|-----------|------|-----------|-------------------|
+| `relationship_id` | UUID v4 | Yes | Unique record identifier for audit trail. |
+| `source_asset_id` | UUID v4 | Yes | The origin or source asset. Must exist in catalogue. |
+| `target_asset_id` | UUID v4 | Yes | The derived or dependent asset. Must exist in catalogue. Must differ from `source_asset_id` (no self-relationships). |
+| `relationship_type` | enum: `"derived_from"` \| `"variant_of"` \| `"used_in"` \| `"replaced_by"` | Yes | **derived_from**: target is a reformatted or cropped version of source (e.g., SVG → PNG export). **variant_of**: target is a different rendering of source (e.g., web vs. print resolution). **used_in**: source asset is embedded in or used as source for a web page or book section (future: editorial references). **replaced_by**: source is superseded by target; used for retirement workflows. |
+| `notes` | string \| `null` | No | Context about the relationship (e.g., "Cropped from original for web hero", "High-res master for print", "Rotated 90° and compressed for social"). May be `null`. |
+| `created_at` | ISO 8601 timestamp (UTC) | Yes | When the relationship was recorded. Automatic server time. |
 
-**Enums**:
+#### Validation Rules
 
-#### relationship_type
-
-```text
-"derived_from" – target derives from source (e.g., source = SVG original, target
-= PNG export)
-"variant_of" – target is alternative version (e.g., source = colour, target =
-greyscale)
-"used_in" – source is used/published in target context (e.g., source = logo,
-target = website page)
-"replaced_by" – source has been superseded by target (e.g., v1 image replaced by
-v2)
-
-```text
-
-**Validation Rules**:
-
-1. **Referential Integrity**:
-
-   - Both `source*asset*id` and `target*asset*id` MUST reference existing Asset
-     records.
-   - Deleting an Asset MUST cascade-delete its relationships.
-
-1. **Non-Circular Relationships** (FR-007):
-
-   - No path of relationships can form a cycle (A → B → C → A is invalid).
-   - Validation: Acyclic check on entire relationship graph.
-
-1. **Consistency with Asset.original*or*derivative**:
-
-   - If Asset.`original*or*derivative` = `"derivative"` or `"variant"`, there
-     MUST be at least one AssetRelationship where:
-     - `target*asset*id` = this Asset's ID
-     - `relationship*type` ∈ {`"derived*from"`, `"variant_of"`}
-   - If Asset.`original*or*derivative` = `"original"`, it SHOULD NOT be a target
-     of `"derived*from"` or `"variant*of"` relationships (it should be a
-     source).
-
-1. **Relationship Cardinality**:
-
-   - One source asset can have multiple derived/variant targets (1:many).
-   - One target can derive from multiple sources (many:1) — e.g., composite
-     image from multiple sources.
+- **No cycles**: If A → B via `"derived_from"`, then B ↛ A.
+- **Referential integrity**: Both `source_asset_id` and `target_asset_id` must resolve to valid assets in the catalogue.
+- **Consistency**: If asset A has `lifecycle_status` = `"retired"`, downstream usage relationships (A `"used_in"` website page) must be recorded for migration tracking.
 
 ---
 
-### 3. StorageProvider
+### 3. ValidationResult
 
-Represents candidate storage platforms and their evaluation against defined
-criteria.
+Findings from validation runs. Attached to individual assets or generated as a report across the catalogue.
+
+**Primary Key**: `result_id` (UUID v4, unique)
+
+#### Attributes
+
+| Attribute | Type | Mandatory | Validation & Notes |
+|-----------|------|-----------|-------------------|
+| `result_id` | UUID v4 | Yes | Unique validation record identifier. |
+| `asset_id` | UUID v4 \| `null` | Conditional | The asset checked. If `null`, this is a catalogue-wide or system-level finding (e.g., scan for Figma references). |
+| `check_type` | enum: `"provenance_check"` \| `"duplicate_detection"` \| `"metadata_completeness"` \| `"format_validation"` \| `"broken_reference"` \| `"derivative_comparison"` | Yes | Type of validation performed. See Check Type Details below. |
+| `status` | enum: `"pass"` \| `"fail"` \| `"partial"` \| `"unverifiable"` | Yes | **pass**: check succeeded. **fail**: check failed; asset cannot proceed. **partial**: some items checked; some skipped (e.g., manual review required). **unverifiable**: check could not run (asset deleted, storage unavailable). |
+| `severity` | enum: `"critical"` \| `"high"` \| `"low"` | Yes | **critical**: blocks publication (e.g., non-TOA provenance, broken reference to published asset). **high**: should be resolved (e.g., missing credits, unknown alt_text). **low**: informational (e.g., unused derivative detected). |
+| `details` | string | Yes | Specific finding. For pass: "Provenance verified as TOA source". For fail: "Provenance references ashshaw.makeup (non-TOA); entry rejected per FR-019". For partial: "3 of 5 fields complete". |
+| `timestamp` | ISO 8601 timestamp (UTC) | Yes | When the check was run. Automatic server time. |
+| `run_id` | string \| `null` | No | Identifier for a batch validation run (e.g., `"pre-publish-2026-12-15"` or `"daily-scan-001"`). Links multiple results from one operation. May be `null` for one-off checks. |
+
+#### Check Type Details
+
+**provenance_check**
+- Rejects entries with provenance pointing to `ashshaw.makeup`, external stock photo sites, or any non-TOA source.
+- Returns `status: "fail"` if rejection rule triggered, `status: "pass"` otherwise.
+- Severity: `"critical"` if `status: "fail"` (blocks publication).
+
+**duplicate_detection**
+- Compares `content_hash` of incoming asset against all existing assets in catalogue.
+- Returns `status: "fail"` if identical hash exists (duplicate detected), `status: "pass"` if hash is unique.
+- Severity: `"high"` (flags for content owner decision per US1 scenario 3; not critical but requires human review).
+
+**metadata_completeness**
+- Checks that all mandatory fields are populated or explicitly marked `"unknown"`.
+- Returns `status: "pass"` if ready for publication, `status: "partial"` if some fields unreviewed, `status: "fail"` if mandatory field is missing/null.
+- Severity: `"high"` before publication, `"low"` if already published.
+
+**format_validation**
+- Verifies MIME type, dimensions, file integrity. May check DPI/colour space if print-suitable.
+- Returns `status: "pass"` if valid, `status: "fail"` if corrupted or unsupported format.
+- Severity: `"critical"` for corrupted files, `"high"` for unsupported formats.
+
+**broken_reference**
+- Scans website HTML/Markdown and book metadata for asset ID references.
+- For each reference found, checks that `asset_id` exists and `lifecycle_status` ≠ `"draft"`.
+- Returns `status: "fail"` if any broken reference found, `status: "pass"` if all references resolve.
+- Severity: `"critical"` for published references to non-existent assets, `"low"` for draft references.
+
+**derivative_comparison** (future)
+- Visual diff of original vs. derivative (not in scope for Phase 1; deferred to Phase 2 or later).
+
+---
+
+### 4. StorageOption
+
+Metadata for evaluating candidate providers. Used in US3 (storage evaluation) and informing provider selection decisions (Q4-Q7 in spec.md).
+
+**Note**: This is a comparison framework entity, not a runtime entity. It is used to document evaluation results, not to store live data about the chosen provider.
 
 **Primary Key**: `name` (provider name; unique)
 
-**Attributes**:
+#### Attributes
 
-| Attribute | Type | Required? | Constraints | Notes | FR-Ref |
-| --- | --- | --- | --- | --- | --- |
-| `name` | String | **Required** | Non-empty; unique | e.g. "GitHub + Netlify", "Cloudinary", "Amazon S3 + CloudFront" | FR-010 |
-| `asset_limit` | String or Number | Optional | Freeform or numeric | e.g. "unlimited", "1000 files", "100 GB", "1 TB" | FR-010, FR-011 |
-| `cost_model` | String | **Required** | Freeform; quoted from pricing page | e.g. "Free tier (5 GB)", "per-month subscription ($X)", "per-asset ($Y)", "tiered by usage" | FR-010, FR-011 |
-| `formats_supported` | Array<String> | **Required** | List of file format enums | e.g. ["PNG", "JPEG", "SVG", "PDF"] | FR-010 |
-| `max*file*size` | String | **Required** | e.g. "100 MB", "1 GB", "unlimited" | Maximum size of single asset upload | FR-010 |
-| `api_available` | Boolean | **Required** | true \ | false | Whether provider offers API for programmatic upload/retrieval | FR-010 |
-| `api_url` | String | Optional | URL to API documentation | Link to provider's API docs (if available) | FR-010 |
-| `visual*editing*ui` | Boolean | **Required** | true \ | false | Whether provider offers visual editing/tagging interface | — |
-| `visual*editing*notes` | String | Optional | Freeform | e.g. "web UI only", "native apps for Mac/Win", "basic crop/resize", "full design suite" | — |
-| `batch_processing` | Boolean | **Required** | true \ | false | Batch upload/export capability | FR-010 |
-| `print*quality*support` | String | **Required** | Freeform; quoted from documentation | Supported formats for print (PDF, TIFF, etc.) and resolution limits | FR-013 |
-| `concurrent_users` | String or Number | Optional | e.g. "1", "5", "unlimited", or "not specified" | Simultaneous editor limit | FR-011 |
-| `integration_complexity` | Enum | Optional | "low" \ | "medium" \ | "high" \ | "unknown" | Estimated effort to integrate with build/publish pipeline | FR-011 |
-| `notes` | String | Optional | Freeform | Additional evaluation comments, caveats, or risk factors | — |
-| `last_evaluated` | ISO 8601 Date | Optional | Date of most recent evaluation | — | FR-010 |
-| `evaluation*status` | Enum | Optional | "pending" \ | "in*progress" \ | "complete" \ | "rejected" | Track evaluation workflow state | FR-012 |
-
-**Enums**:
-
-#### integration_complexity
-
-```text
-"low"      – Straightforward integration; existing build tools support it
-"medium"   – Requires custom configuration or new build step
-"high"     – Significant refactoring or new infrastructure needed
-"unknown"  – Not yet evaluated
-
-```text
-
-#### evaluation_status
-
-```text
-"pending"     – Not yet evaluated
-"in_progress" – Currently undergoing evaluation (TOA-276)
-"complete"    – Evaluation finished; recommendation available
-"rejected"    – Evaluated and deemed unsuitable
-
-```text
-
-**Validation Rules**:
-
-1. **Uniqueness**: `name` MUST be unique across all providers.
-
-1. **Non-Invention Rule**:
-
-   - Cost, limits and features MUST be quoted from current
-     pricing/documentation.
-   - NEVER assume free-tier limits apply to production (FR-011).
-   - If information is unavailable, mark as `"unknown"` or `"not specified"`.
-
-1. **Consistency**:
-
-   - If `api*available` = true, `api*url` SHOULD be populated (unless
-     documentation URL is elsewhere).
-   - If `visual*editing*ui` = true, `visual*editing*notes` SHOULD describe the
-     offering.
-   - If `print*quality*support` is needed (per Q2 resolution), provider MUST
-     support print formats (PDF, TIFF) and document DPI/colour-space
-     constraints.
+| Attribute | Type | Mandatory | Notes |
+|-----------|------|-----------|-------|
+| `name` | string | Yes | Option name (e.g., "Netlify Blobs", "Git + Netlify Image CDN", "Cloudinary"). |
+| `storage_limits` | object | Yes | `{ max_object_size_gb: number, total_storage_gb: number \| null, metadata_per_object_kb: number, key_limit: string }`. Example: Netlify Blobs = `{ max_object_size_gb: 5, total_storage_gb: null, metadata_per_object_kb: 2, key_limit: "variable" }`. |
+| `cost_model` | string | Yes | Pricing structure (e.g., "included in Netlify Pro", "usage-based: $0.50/GB egress", "tiered: $99/mo for 100 GB", "free tier with limits"). Must quote current pricing documentation, not assumptions. |
+| `formats_supported` | array of strings | Yes | List of MIME types (e.g., `["image/png", "image/jpeg", "image/svg+xml", "application/pdf"]`). |
+| `delivery` | string | Yes | How assets reach the browser (e.g., "edge function + cache headers", "CDN with Netlify Image CDN integration", "dedicated CDN with built-in transformations"). |
+| `access_control` | string | Yes | Built-in access control or provider-side implementation (e.g., "none built-in; gated through authenticated edge function", "IAM roles", "API key per user"). |
+| `editing_workflow` | string | Yes | How content owner adds assets (e.g., "Netlify CLI (`netlify blobs:set`)", "authenticated form UI", "admin dashboard", "GitHub file commits"). |
+| `backup_export` | string | Yes | Backup, export and restore procedure (e.g., "manual export via CLI; list all keys and download via function", "API export snapshots", "Git history (for Git-tracked files)", "point-in-time restore from managed backup"). |
+| `print_quality_notes` | string | Yes | Support for print workflows (e.g., "No specific limits; 5 GB per object can hold high-res originals", "Best for web; large files add repository size", "Built-in image transformation; custom CMYK workflow required"). Reference to Q6 scope (web-only for now). |
+| `integration_complexity` | string | Yes | Estimated implementation effort (e.g., "low: use existing Netlify dependency; set up store, authentication function, backup routine", "medium: integrate Image CDN, design delivery caching", "high: vendor migration, new account, build tooling"). |
+| `evaluation_status` | enum: `"pending"` \| `"in_progress"` \| `"complete"` \| `"selected"` \| `"rejected"` | Yes | Workflow status (pending → in_progress → complete → selected or rejected). |
+| `selected_on` | ISO 8601 date \| `null` | No | Date this option was selected as the chosen provider (Q4 approval date). `null` if not selected. |
+| `notes` | string \| `null` | No | Additional evaluation comments, caveats, risk factors, or decision rationale. |
 
 ---
 
-### 4. ValidationResult
+## Key Constraints & Rules
 
-Captures findings from validation runs (visual comparison, broken-reference
-detection, metadata completeness, format validation).
+### 1. Provenance Validation (FR-019)
 
-**Primary Key**: `id` (auto-generated UUID or sequential)
+Reject any asset where `provenance` references:
+- `ashshaw.makeup` or its variants
+- External stock photo platforms (Unsplash, Pexels, Shutterstock, Getty Images, etc.)
+- Third-party design tool or repository (Figma, Canva, Adobe Stock) unless created by TOA
+- Generic placeholders ("unknown origin", "stock image", "from the internet")
 
-**Attributes**:
+Allowed provenance:
+- "Original TOA artwork" or specific creator (Ash, collaborators)
+- "Commissioned from [verified individual/vendor]"
+- "Photographed by [TOA team member]"
+- "Created in [tool] by [TOA creator]"
 
-| Attribute | Type | Required? | Constraints | Notes | FR-Ref |
-| --- | --- | --- | --- | --- | --- |
-| `id` | String (UUID or ID) | **Required** | Unique; auto-generated | Primary key for audit trail | — |
-| `asset_id` | String (FK) | **Required** | Must exist in Asset table | Asset being validated | FR-014, FR-015 |
-| `check*type` | Enum | **Required** | "visual*comparison" \ | "broken*reference" \ | "metadata*completeness" \ | "format_validation" | Type of validation performed | FR-014, FR-015 |
-| `status` | Enum | **Required** | "pass" \ | "fail" \ | "partial" \ | "unverifiable" | Validation outcome | FR-014, FR-015 |
-| `severity` | Enum | **Required** | "critical" \ | "high" \ | "low" | Impact of finding; gates on "critical" | FR-014 |
-| `details` | String | **Required** | Freeform; descriptive | Specific finding; e.g. "visual degradation in JPEG conversion", "alt text missing", "broken reference to /assets/old-hero.png" | FR-014, FR-015 |
-| `recovery*note` | String | Optional | Freeform | Impact on asset's recovery*status or next steps | FR-014 |
-| `reference_evidence` | Array<String> | Optional | URLs or file paths | Links to original website, Figma, or repository for comparison | FR-014 |
-| `run_date` | ISO 8601 Date | **Required** | Date validation was performed | — | FR-014 |
-| `run_id` | String | Optional | UUID or label | Batch ID if part of larger validation run | — |
-| `created_at` | ISO 8601 Timestamp | **Required** | Automatic | When result was recorded | — |
+Validation: Run `provenance_check` on all new assets before they reach `"published"` status.
 
-**Enums**:
+### 2. Duplicate Detection (FR-020)
 
-#### check_type
+Before storing a new asset:
+1. Compute SHA-256 hash of file contents.
+2. Query catalogue: "Does any existing asset have this `content_hash`?"
+3. If yes: return `ValidationResult` with `check_type: "duplicate_detection"`, `status: "fail"`, `severity: "high"`.
+4. Content owner decides: keep as `variant` (new `asset_id`, record `AssetRelationship` with `variant_of`), or reject the upload.
 
-```text
-"visual_comparison"         – Recovered asset vs. original website/Figma comparison
-"broken_reference" – Check if asset is referenced in live website; detect broken
-links
-"metadata_completeness" – Verify all required fields populated or marked unknown
-(FR-006, FR-008)
-"format_validation"         – Verify format integrity, dimensions, DPI (for print)
+### 3. Metadata Completeness (FR-008, FR-015)
 
-```text
+**Non-invention rule**: Missing metadata is never invented. Fields are marked:
+- `null` or empty string: data not yet collected; must be filled before publication.
+- `"unknown"` (literal string in a field or in a notes block): consciously deferred or unverifiable at intake time. Acceptable if approved by content owner.
 
-#### status
+Example:
+```json
+{
+  "asset_id": "550e8400-e29b-41d4-a716-446655440000",
+  "credits": "unknown",
+  "rights_notes": "Original artist unknown; assumed public domain or TOA creation."
+}
+```
 
-```text
-"pass"         – Validation passed; no issues found
-"fail"         – Validation failed; asset does not meet criteria
-"partial"      – Validation passed with caveats; some fields missing but documented
-"unverifiable" – Cannot validate (e.g., no original to compare against)
+### 4. Storage Provider Independence (FR-002)
 
-```text
+`asset_id` is never derived from or coupled to `storage_ref`:
+- `asset_id`: stable UUID, assigned at intake, independent of storage location.
+- `storage_ref`: provider-specific path or key (e.g., `"netlify-blobs://toamedia/asset-{uuid}.jpg"`), changes if provider changes.
 
-#### severity
-
-```text
-"critical" – Blocks migration; must resolve before go-live (e.g., broken
-reference in live website)
-"high" – Should resolve before go-live; workaround available if needed (e.g.,
-missing alt text; can be added post-launch)
-"low"      – Nice to have; can be resolved post-launch (e.g., caption missing)
-
-```text
-
-**Validation Rules**:
-
-1. **Referential Integrity**:
-
-   - `asset_id` MUST reference an existing Asset record.
-
-1. **Consistency**:
-
-   - If `status` = `"fail"` and `severity` = `"critical"`, this asset BLOCKS
-     migration.
-   - If `status` = `"pass"`, `severity` SHOULD be `"low"` or omitted.
-   - If `details` is empty, `status` SHOULD be `"unverifiable"`.
-
-1. **Audit Trail**:
-
-   - `run_id` SHOULD be populated for batch validation runs (e.g., all 56 assets
-     validated in one pass).
-   - `run_date` enables traceability (e.g., "validation run #1 on 2026-10-20").
+A provider migration must map old `storage_ref` to new, keeping `asset_id` unchanged.
 
 ---
 
-## Cross-Entity Constraints
+## Example JSON Records
 
-### Non-Invention Rule (FR-008)
+### Asset (draft state)
+```json
+{
+  "asset_id": "550e8400-e29b-41d4-a716-446655440000",
+  "content_hash": "a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3",
+  "original_or_derivative": "original",
+  "provenance": "Original TOA artwork by Ash",
+  "format": "image/svg+xml",
+  "dimensions": { "width": 2000, "height": 1500, "unit": "px" },
+  "print_suitable": false,
+  "usages": [],
+  "alt_text": "unknown",
+  "caption": "TOA Logo Design v1",
+  "credits": "Ash Shaw",
+  "rights_notes": "Internal use only",
+  "lifecycle_status": "draft",
+  "storage_ref": "netlify-blobs://toamedia/550e8400-e29b-41d4-a716-446655440000.svg",
+  "created_at": "2026-12-01T14:30:00Z",
+  "updated_at": "2026-12-01T14:30:00Z"
+}
+```
 
-Applies across all entities:
+### Asset (published state)
+```json
+{
+  "asset_id": "550e8400-e29b-41d4-a716-446655440001",
+  "content_hash": "b675a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3",
+  "original_or_derivative": "original",
+  "provenance": "Commissioned from Designer XYZ",
+  "format": "image/png",
+  "dimensions": { "width": 1920, "height": 1080, "unit": "px" },
+  "print_suitable": false,
+  "usages": ["website.hero"],
+  "alt_text": "TOA branding hero image with gradient background",
+  "caption": "Website Hero Banner 2026",
+  "credits": "Designer XYZ",
+  "rights_notes": "Licensed under CC BY-SA 4.0",
+  "lifecycle_status": "published",
+  "storage_ref": "netlify-blobs://toamedia/550e8400-e29b-41d4-a716-446655440001.png",
+  "created_at": "2026-12-01T14:30:00Z",
+  "updated_at": "2026-12-01T15:45:00Z"
+}
+```
 
-- **Asset**: Never fabricate `credits`, `rights*notes`, `alt*text` or
-  `provenance`. Mark unknown data as `null`, `"unknown"`, or `"unrecoverable"`.
-- **AssetRelationship**: Relationships inferred from data MUST be marked
-  `verified = false`.
-- **ValidationResult**: If metadata is missing, flag as `status = "fail"` or
-  `"partial"`, not as `status = "pass"` with fabricated data.
-
-### Print Suitability Assessment (FR-004, FR-013)
-
-- **Asset.print*suitable**: Boolean or null (unknown), with optional
-  `print*notes` detailing resolution, colour space, format compatibility.
-- **Asset.format**: Must include only print formats (PNG, PDF, TIFF) if
-  print_suitable = true.
-- **StorageProvider.print*quality*support**: Provider must be evaluated for
-  print-format support and DPI limits (Q2 resolution: 300 DPI minimum, RGB/CMYK,
-  PDF/TIFF).
-
-### Recovery Status Transitions
-
-```text
-Initial State: not_attempted (asset identified but recovery not yet attempted)
-              ↓
-          [Attempt Recovery]
-              ↓
-      ┌─ recovered (complete metadata, ready to catalogue)
-      │
-      ├─ partial_recovery (some metadata missing but asset usable)
-      │
-      ├─ unrecoverable (recovery attempted and failed; recovery_notes required)
-      │
-      └─ manual*export*required (attempt failed; awaiting manual export)
-
-```text
-
-An asset may also move directly from `not*attempted` to `manual*export_required`
-when a known limitation requires manual export; `recovery_method` remains null
-until an attempt is made. After a manual export attempt, set `recovery_method`
-to `"manual*export"` and update the status to `recovered`, `partial*recovery`,
-or `unrecoverable` according to the outcome, or retain `manual*export*required`
-if another manual attempt is pending.
-
-Once in `recovered` or `partial_recovery`, assets proceed to validation.
-
----
-
-## Schema Summary (Quick Reference)
-
-### Asset Fields (Required)
-
-- asset*id, original*or*derivative, provenance, format, dimensions,
-  print*suitable, recovery*status, recovery*method, created*at, updated*at
-
-### Asset Fields (Optional but Recommended)
-
-- usages, alt*text, caption, credits, rights*notes, print*notes, recovery*notes
-
-### AssetRelationship Fields (Required)
-
-- source*asset*id, target*asset*id, relationship*type, created*at, updated_at
-
-### StorageProvider Fields (Required)
-
-- name, cost*model, formats*supported, max*file*size, api*available,
-  visual*editing*ui, batch*processing, print*quality*support, evaluation_status
-
-### ValidationResult Fields (Required)
-
-- id, asset*id, check*type, status, severity, details, run_date
+### AssetRelationship
+```json
+{
+  "relationship_id": "660e8400-e29b-41d4-a716-446655440002",
+  "source_asset_id": "550e8400-e29b-41d4-a716-446655440000",
+  "target_asset_id": "550e8400-e29b-41d4-a716-446655440001",
+  "relationship_type": "derived_from",
+  "notes": "SVG original exported to PNG for web delivery at 1920x1080",
+  "created_at": "2026-12-01T14:35:00Z"
+}
+```
 
 ---
 
-## Traceability
+## Validation Workflow (Condensed)
 
-**Functional Requirements Covered**:
+Before an asset transitions to `published`:
 
-- FR-001 (Figma extraction) → Asset.recovery_method, Asset.provenance
-- FR-002 (Stable IDs) → Asset.asset_id (constraint: provider-independent)
-- FR-003 (Original vs. derivative) → Asset.original*or*derivative
-- FR-004 (Print suitability) → Asset.print*suitable, Asset.print*notes,
-  StorageProvider.print*quality*support
-- FR-005 (Unrecoverable assets) → Asset.recovery*status, Asset.recovery*notes
-- FR-006 (Metadata fields) → Asset attributes (all documented)
-- FR-007 (Relationships) → AssetRelationship entity, Asset validation rule
-  (non-circular)
-- FR-008 (Non-invention) → Validation rule across all entities
-- FR-010–011 (Provider evaluation) → StorageProvider entity, evaluation_status
-- FR-013 (Print support per provider) → StorageProvider.print*quality*support
-- FR-014–015 (Validation) → ValidationResult entity, check_type and status enums
-- FR-018 (Scope boundary) → Data model defines catalogue structure only;
-  implementation excluded
+1. **Provenance Check**: reject if non-TOA source (FR-019). Stop on fail.
+2. **Duplicate Detection**: query `content_hash`, flag if match found (FR-020). Flag but do not block; content owner decides.
+3. **Metadata Completeness**: all mandatory fields populated or `"unknown"` (FR-015). Stop on fail.
+4. **Format Validation**: MIME type, dimensions, file integrity OK.
+5. **Alt Text Verification**: present and meets WCAG 2.2 AA standards (WCAG 2.2 AA).
+
+If all pass, asset can move from `draft` to `published`.
 
 ---
 
-## Next Steps
+## Notes for Implementation & Serialization
 
-1. **T016–T017**: Generate `contracts/catalogue-schema.json` from this data
-   model (JSON Schema format with examples)
-
-1. **T018**: Document field constraints quoted from spec.md to prevent
-   implementation-time discretion
-
-1. **T019**: Validate schema against 12 pilot recovered assets
-
-1. **T020–T024**: Design provenance tracking and non-invention validation rules
-
-1. **T025–T030**: Provider evaluation and validation checklist contracts
+- These entities will be serialized as **JSON** (Git-tracked `catalogue.json` per Q5) and stored in **Netlify Blobs** (asset binaries per Q4).
+- Full catalogue entry cannot fit in Blobs metadata (2 KB limit per object); a separate JSON index (Git-tracked) will store the asset record and link to the blob via `storage_ref`.
+- Relationships and validation results may live in the same `catalogue.json` file (simple, reviewable in PRs) or in separate files (`relationships.json`, `validation-reports.json`) depending on query and audit patterns. Decision made during implementation (TOA-284).
+- All timestamps are UTC, ISO 8601 format.
+- All UUIDs are v4 (random), represented as 36-character hex strings with hyphens.
 
 ---
 
-**Version**: 1.0-phase-1 | **Phase**: 1 Design (US1–US2) | **Status**: Ready for
-JSON Schema generation (T016–T019)
+**Version**: 2.0 | **Updated**: 2026-12-01 | **Spec Reference**: `.github/specs/002-media-library/spec.md` v2.0 | **Status**: Ready for JSON Schema generation and validation testing
