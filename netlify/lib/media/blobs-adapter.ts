@@ -202,17 +202,19 @@ export async function validateAsset(
   const results: ValidationResult[] = [];
   const timestamp = new Date().toISOString();
 
-  // TODO: T006 - Implement full validation logic
-  // For now, placeholder validation checks
+  // ============================================================================
+  // CRITICAL VALIDATION CHECKS (must pass for upload to proceed)
+  // ============================================================================
 
   // Check 1: Provenance must be "toa-original" (FR-008)
+  // Reject any inherited or unknown provenance to maintain TOA-only content
   if (asset.provenance !== "toa-original") {
     results.push({
       asset_id: asset.asset_id,
       check_type: "provenance",
       status: "failed",
       severity: "critical",
-      message: `Provenance must be "toa-original", got "${asset.provenance}" (FR-008)`,
+      message: `Provenance must be "toa-original", got "${asset.provenance}" (FR-008: reject non-TOA sources)`,
       timestamp,
     });
   }
@@ -234,7 +236,61 @@ export async function validateAsset(
     });
   }
 
-  // Check 3: Alt text required for accessibility (FR-006)
+  // Check 3: Content hash must be valid SHA-256 (FR-003: duplicate detection)
+  if (!asset.content_hash || !/^[a-f0-9]{64}$/.test(asset.content_hash)) {
+    results.push({
+      asset_id: asset.asset_id,
+      check_type: "content-hash",
+      status: "failed",
+      severity: "critical",
+      message: `Invalid content_hash format (must be 64-char hex SHA-256) (FR-003)`,
+      timestamp,
+    });
+  }
+
+  // Check 4: Asset ID must be valid UUID v4
+  const uuidRegex =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  if (!uuidRegex.test(asset.asset_id)) {
+    results.push({
+      asset_id: asset.asset_id,
+      check_type: "metadata-schema",
+      status: "failed",
+      severity: "critical",
+      message: `Invalid asset_id format (must be UUID v4)`,
+      timestamp,
+    });
+  }
+
+  // Check 5: Format must be a valid MIME type
+  if (!asset.format || !/^[\w-]+\/[\w\-\+\.]+$/.test(asset.format)) {
+    results.push({
+      asset_id: asset.asset_id,
+      check_type: "metadata-schema",
+      status: "failed",
+      severity: "critical",
+      message: `Invalid format (must be MIME type like "image/jpeg", got "${asset.format}")`,
+      timestamp,
+    });
+  }
+
+  // Check 6: Size must match binary length
+  if (asset.size_bytes !== binary.byteLength) {
+    results.push({
+      asset_id: asset.asset_id,
+      check_type: "metadata-schema",
+      status: "failed",
+      severity: "critical",
+      message: `Size mismatch: metadata says ${asset.size_bytes} bytes but binary is ${binary.byteLength} bytes`,
+      timestamp,
+    });
+  }
+
+  // ============================================================================
+  // HIGH-PRIORITY VALIDATION CHECKS (accessibility & constraints)
+  // ============================================================================
+
+  // Check 7: Alt text required for accessibility (WCAG 2.2 AA, FR-006)
   if (!asset.accessibility.alt_text || asset.accessibility.alt_text.trim() === "") {
     results.push({
       asset_id: asset.asset_id,
@@ -246,7 +302,22 @@ export async function validateAsset(
     });
   }
 
-  // Check 4: Storage constraint: binary size (Q2 decision: typical max 100 MB per asset)
+  // Check 8: Alt text length reasonable (not empty, not excessive)
+  if (
+    asset.accessibility.alt_text &&
+    (asset.accessibility.alt_text.length < 3 || asset.accessibility.alt_text.length > 500)
+  ) {
+    results.push({
+      asset_id: asset.asset_id,
+      check_type: "accessibility",
+      status: "failed",
+      severity: "high",
+      message: `Alt text length invalid (must be 3-500 characters, got ${asset.accessibility.alt_text.length})`,
+      timestamp,
+    });
+  }
+
+  // Check 9: Storage constraint — binary size (Q2 decision: 100 MB max per asset)
   const maxSizeBytes = 100 * 1024 * 1024; // 100 MB
   if (binary.byteLength > maxSizeBytes) {
     results.push({
@@ -254,12 +325,110 @@ export async function validateAsset(
       check_type: "storage-access",
       status: "failed",
       severity: "critical",
-      message: `Asset exceeds maximum size (${binary.byteLength} bytes > ${maxSizeBytes} bytes)`,
+      message: `Asset exceeds maximum size (${binary.byteLength} bytes > ${maxSizeBytes} bytes, Q2 constraint)`,
       timestamp,
     });
   }
 
+  // Check 10: Minimum file size (at least 1 byte)
+  if (binary.byteLength === 0) {
+    results.push({
+      asset_id: asset.asset_id,
+      check_type: "storage-access",
+      status: "failed",
+      severity: "critical",
+      message: `Asset is empty (0 bytes)`,
+      timestamp,
+    });
+  }
+
+  // ============================================================================
+  // MEDIUM-PRIORITY VALIDATION CHECKS (metadata completeness)
+  // ============================================================================
+
+  // Check 11: Timestamps must be valid ISO 8601
+  if (!isValidISO8601(asset.created_at)) {
+    results.push({
+      asset_id: asset.asset_id,
+      check_type: "metadata-schema",
+      status: "failed",
+      severity: "high",
+      message: `Invalid created_at timestamp (must be ISO 8601, got "${asset.created_at}")`,
+      timestamp,
+    });
+  }
+
+  if (!isValidISO8601(asset.updated_at)) {
+    results.push({
+      asset_id: asset.asset_id,
+      check_type: "metadata-schema",
+      status: "failed",
+      severity: "high",
+      message: `Invalid updated_at timestamp (must be ISO 8601, got "${asset.updated_at}")`,
+      timestamp,
+    });
+  }
+
+  // Check 12: Image dimensions validation (if present and format is image)
+  if (asset.format.startsWith("image/") && asset.dimensions) {
+    if (
+      asset.dimensions.width <= 0 ||
+      asset.dimensions.height <= 0 ||
+      asset.dimensions.width > 100000 ||
+      asset.dimensions.height > 100000
+    ) {
+      results.push({
+        asset_id: asset.asset_id,
+        check_type: "metadata-schema",
+        status: "failed",
+        severity: "high",
+        message: `Invalid dimensions: width=${asset.dimensions.width}, height=${asset.dimensions.height} (must be 1-100000)`,
+        timestamp,
+      });
+    }
+  }
+
+  // Check 13: Name field present and reasonable length
+  if (!asset.name || asset.name.trim() === "") {
+    results.push({
+      asset_id: asset.asset_id,
+      check_type: "metadata-schema",
+      status: "failed",
+      severity: "high",
+      message: `Asset name is required (must be non-empty)`,
+      timestamp,
+    });
+  }
+
+  if (asset.name && asset.name.length > 1000) {
+    results.push({
+      asset_id: asset.asset_id,
+      check_type: "metadata-schema",
+      status: "failed",
+      severity: "high",
+      message: `Asset name too long (max 1000 characters, got ${asset.name.length})`,
+      timestamp,
+    });
+  }
+
+  // ============================================================================
+  // SUMMARY: Return all validation results
+  // ============================================================================
+
   return results;
+}
+
+/**
+ * Helper: Validate ISO 8601 timestamp format
+ */
+function isValidISO8601(timestamp: string): boolean {
+  if (!timestamp) return false;
+  const isoRegex = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/;
+  if (!isoRegex.test(timestamp)) return false;
+
+  // Also verify it's a valid date
+  const date = new Date(timestamp);
+  return date instanceof Date && !isNaN(date.getTime());
 }
 
 /** Soft-delete: move asset to "retired" lifecycle state */
