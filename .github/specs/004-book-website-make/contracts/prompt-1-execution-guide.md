@@ -264,7 +264,7 @@ Claude receives the current navigation component specification and applies Decis
 - Design baseline applied (Space Grotesk, Inter; color palette from approved 9-color baseline)
 
 **Example Input Prompt**:
-```
+```markdown
 # Update Navigation Component — Prompt 1
 
 Based on Spec 004 decision 7 (Option A) + approved menu strategy:
@@ -305,7 +305,7 @@ Based on Spec 004 decision 7 (Option A) + approved menu strategy:
 Claude produces a Markdown specification with:
 
 1. **Updated Navigation Structure** (Markdown/pseudo-code)
-   ```
+   ```text
    Navigation Menu (8 items - Full-Screen Drawer):
    - Home (/) [link, active state, hover state]
    - About (/about) [link, active state, hover state]

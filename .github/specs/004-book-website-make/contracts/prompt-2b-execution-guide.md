@@ -244,7 +244,6 @@ Provide:
 - Design token mappings (colors, fonts, spacing)
 - Component props and interface
 - Accessibility checklist
-```
 
 ### Output Format
 

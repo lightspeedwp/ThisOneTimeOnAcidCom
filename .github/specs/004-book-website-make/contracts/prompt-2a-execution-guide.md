@@ -267,7 +267,7 @@ Claude receives the design baseline specification and exports to both CSS and JS
 - Existing CSS variable naming conventions (--color-*, --font-*, etc.)
 
 **Example Input Prompt**:
-```
+```markdown
 # Export Design System Baseline — Prompt 2A
 
 Export the approved design baseline into two formats:
