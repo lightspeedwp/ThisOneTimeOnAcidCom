@@ -59,7 +59,7 @@ Optional but encouraged:
 
 #### Lifecycle State Transitions
 
-```
+```text
 NEW ASSET (not yet in catalogue)
      │
      │ add_asset()
