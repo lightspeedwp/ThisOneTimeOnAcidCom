@@ -2,6 +2,7 @@ import type { Context } from "@netlify/functions";
 import { v4 as uuidv4 } from "uuid";
 import { createHash } from "crypto";
 import { initMediaStore, storeAsset, validateAsset } from "../../lib/media/blobs-adapter";
+import { validateRequest, hasPermission } from "../../lib/media/auth";
 import type { Asset, ErrorResponse, SuccessResponse } from "../../lib/media/types";
 
 /**
@@ -31,6 +32,28 @@ export default async (req: Request, context: Context) => {
   }
 
   try {
+    // Authenticate request (T005)
+    const auth = await validateRequest(req);
+
+    if (!auth.authenticated) {
+      return new Response(JSON.stringify(auth.error), {
+        status: 401,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
+    // Check permission: media:upload
+    if (!hasPermission(auth.user, "media:upload")) {
+      const err: ErrorResponse = {
+        error: "Forbidden",
+        message: "User does not have permission to upload media",
+      };
+      return new Response(JSON.stringify(err), {
+        status: 403,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
     // Parse multipart/form-data
     const formData = await req.formData();
 

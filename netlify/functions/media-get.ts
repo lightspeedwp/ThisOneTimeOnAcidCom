@@ -1,5 +1,6 @@
 import type { Context } from "@netlify/functions";
 import { initMediaStore, getAsset } from "../../lib/media/blobs-adapter";
+import { validateRequest, hasPermission } from "../../lib/media/auth";
 import type { ErrorResponse, SuccessResponse } from "../../lib/media/types";
 
 /**
@@ -29,6 +30,28 @@ export default async (req: Request, context: Context) => {
   }
 
   try {
+    // Authenticate request (T005)
+    const auth = await validateRequest(req);
+
+    if (!auth.authenticated) {
+      return new Response(JSON.stringify(auth.error), {
+        status: 401,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
+    // Check permission: media:get
+    if (!hasPermission(auth.user, "media:get")) {
+      const err: ErrorResponse = {
+        error: "Forbidden",
+        message: "User does not have permission to retrieve media",
+      };
+      return new Response(JSON.stringify(err), {
+        status: 403,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
     // Extract assetId from URL path: /api/media/{assetId}
     const url = new URL(req.url);
     const pathSegments = url.pathname.split("/");
