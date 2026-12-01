@@ -12,12 +12,12 @@ All decisions below are **PROPOSED** pending confirmation from project owner (As
 
 | ID | Decision | Proposal | Ash's Selection | Rationale |
 |----|----------|----------|-----------------|-----------|
-| **D-1** | Tertiary text color | Tan (11.72:1 AAA contrast) | [ ] ✅ Confirmed / [ ] 🔄 Override | _To be filled by Ash_ |
-| **D-2** | Error text + icon color | Cream error text; pink stays on icon/border | [ ] ✅ Confirmed / [ ] 🔄 Override | _To be filled by Ash_ |
-| **D-3** | Primary button styling | Dark fill, cream label, pink border | [ ] ✅ Confirmed / [ ] 🔄 Override | _To be filled by Ash_ |
-| **D-4** | Purple constraint | Only for large text (≥24px) and non-text accents | [ ] ✅ Confirmed / [ ] 🔄 Override | _To be filled by Ash_ |
-| **L-2** | Light theme palette | On-palette colors (no derived colours) | [ ] ✅ Confirmed / [ ] 🔄 Override | _To be filled by Ash_ |
-| **L-3** | Light theme role mapping | (Part of whole light-theme mapping, deferred from spec.md) | [ ] ✅ Confirmed / [ ] 🔄 Override | _To be filled by Ash_ |
+| **D-1** | Tertiary text color | Tan (11.72:1 AAA contrast) | [x] ✅ Confirmed / [ ] 🔄 Override | Approved 2026-12-01 |
+| **D-2** | Error text + icon color | Cream error text; pink stays on icon/border | [x] ✅ Confirmed / [ ] 🔄 Override | Approved 2026-12-01 |
+| **D-3** | Primary button styling | Dark fill, cream label, pink border | [x] ✅ Confirmed / [ ] 🔄 Override | Approved 2026-12-01 |
+| **D-4** | Purple constraint | Only for large text (≥24px) and non-text accents | [x] ✅ Confirmed / [ ] 🔄 Override | Approved 2026-12-01 |
+| **L-2** | Light theme palette | On-palette colors (no derived colours) | [x] ✅ Confirmed / [ ] 🔄 Override | Approved 2026-12-01 |
+| **L-3** | Light theme role mapping | (Part of whole light-theme mapping, deferred from spec.md) | [x] ✅ Confirmed / [ ] 🔄 Override | Approved 2026-12-01 |
 
 ---
 
