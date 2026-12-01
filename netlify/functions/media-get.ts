@@ -139,7 +139,7 @@ export default async (req: Request, context: Context) => {
     console.error("Media get error:", error);
     const err: ErrorResponse = {
       error: "Internal Server Error",
-      message: error instanceof Error ? error.message : String(error),
+      message: "An error occurred while retrieving the asset",
     };
     return new Response(JSON.stringify(err), {
       status: 500,

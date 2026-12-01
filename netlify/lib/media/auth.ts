@@ -1,3 +1,6 @@
+import { createHash, timingSafeEqual } from "crypto";
+import type { ErrorResponse } from "./types";
+
 /**
  * Authentication middleware for media library endpoints
  *
@@ -20,7 +23,7 @@ export interface AuthUser {
 export interface AuthResult {
   authenticated: boolean;
   user?: AuthUser;
-  error?: { message: string; code: string };
+  error?: ErrorResponse;
 }
 
 /**
@@ -39,8 +42,8 @@ export async function validateRequest(req: Request): Promise<AuthResult> {
     return {
       authenticated: false,
       error: {
+        error: "Unauthorized",
         message: "Missing Authorization header",
-        code: "MISSING_AUTH",
       },
     };
   }
@@ -52,8 +55,8 @@ export async function validateRequest(req: Request): Promise<AuthResult> {
     return {
       authenticated: false,
       error: {
+        error: "Unauthorized",
         message: "Invalid Authorization header format (expected: Bearer <token>)",
-        code: "INVALID_AUTH_FORMAT",
       },
     };
   }
@@ -63,25 +66,25 @@ export async function validateRequest(req: Request): Promise<AuthResult> {
   const validApiKey = process.env.NETLIFY_MEDIA_API_KEY;
 
   if (!validApiKey) {
-    console.warn("NETLIFY_MEDIA_API_KEY not configured in environment");
+    console.error("NETLIFY_MEDIA_API_KEY not configured in environment");
     return {
       authenticated: false,
       error: {
-        message: "Authentication not configured on server",
-        code: "AUTH_NOT_CONFIGURED",
+        error: "Internal Server Error",
+        message: "Authentication service not configured",
       },
     };
   }
 
-  // Compare tokens (constant-time comparison to prevent timing attacks)
+  // Compare tokens using timing-safe comparison to prevent timing attacks
   const isValid = constantTimeCompare(token, validApiKey);
 
   if (!isValid) {
     return {
       authenticated: false,
       error: {
+        error: "Unauthorized",
         message: "Invalid API key",
-        code: "INVALID_API_KEY",
       },
     };
   }
@@ -125,29 +128,16 @@ export function hasPermission(user: AuthUser | undefined, permission: string): b
 /**
  * Constant-time string comparison to prevent timing attacks
  *
- * Compares two strings in constant time regardless of their content.
+ * Uses Node.js crypto.timingSafeEqual on SHA-256 digests of equal length.
  * Returns true if strings are equal, false otherwise.
  *
  * Usage: constantTimeCompare(userProvidedToken, storedSecret)
  */
 function constantTimeCompare(a: string, b: string): boolean {
-  if (a.length !== b.length) {
-    // Length mismatch: still compare to avoid leaking length info
-    // This takes O(max length) time
-    let result = 0;
-    for (let i = 0; i < Math.max(a.length, b.length); i++) {
-      result |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
-    }
-    return result === 0;
-  }
-
-  // Lengths match: XOR each character
-  let result = 0;
-  for (let i = 0; i < a.length; i++) {
-    result |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  }
-
-  return result === 0;
+  // Hash both strings to equal-length buffers, then compare safely
+  const ha = createHash("sha256").update(a).digest();
+  const hb = createHash("sha256").update(b).digest();
+  return timingSafeEqual(ha, hb);
 }
 
 /**
