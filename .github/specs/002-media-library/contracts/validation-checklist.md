@@ -168,7 +168,7 @@ For an asset to move from `draft` to `published`, it MUST pass all checks below.
 
 ## 2. Validation Workflow (Sequence & Decision Tree)
 
-```
+```text
 ┌─────────────────────────────────────────┐
 │ Asset Staged for Publication Review     │
 └──────────────┬──────────────────────────┘
@@ -279,7 +279,7 @@ Each check creates a `ValidationResult` record (see data-model.md § ValidationR
    - Compute or note content hash (will be computed at upload)
 
 2. **Gather Metadata** (Fill in template)
-   ```
+   ```text
    - Provenance: [TOA source or commissioned from X]
    - Format: [MIME type, e.g., image/png]
    - Dimensions: { width: N, height: M, unit: "px" }
