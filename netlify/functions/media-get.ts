@@ -91,7 +91,10 @@ export default async (req: Request, context: Context) => {
     if (ifNoneMatch && ifNoneMatch === result.etag) {
       return new Response(null, {
         status: 304,
-        headers: { ETag: result.etag },
+        headers: {
+          ETag: result.etag,
+          "Cache-Control": "private, no-cache",
+        },
       });
     }
 
@@ -113,7 +116,7 @@ export default async (req: Request, context: Context) => {
         headers: {
           "Content-Type": "application/json",
           ETag: result.etag,
-          "Cache-Control": "public, max-age=86400", // 1 day
+          "Cache-Control": "private, no-cache",
         },
       });
     }
@@ -128,7 +131,7 @@ export default async (req: Request, context: Context) => {
         "Content-Type": contentType,
         "Content-Length": result.data.byteLength.toString(),
         ETag: result.etag,
-        "Cache-Control": "public, max-age=31536000", // 1 year (immutable by content hash)
+        "Cache-Control": "private, no-cache",
         "Access-Control-Allow-Origin": "*",
       },
     });

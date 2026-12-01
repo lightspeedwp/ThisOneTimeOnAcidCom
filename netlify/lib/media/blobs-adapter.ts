@@ -40,10 +40,23 @@ export async function storeAsset(
 ): Promise<{ asset_id: string; storage_ref: string; etag: string }> {
   // Hierarchical key: lifecycle/asset_id (supports efficient listing by status)
   const key = `${asset.lifecycle_status}/${asset.asset_id}`;
+  // Hash index key for deduplication by content_hash (FR-003)
+  const hashKey = `hash/${asset.content_hash}`;
 
-  // Attempt atomic write with onlyIfNew to detect duplicates by content_hash
-  // If content_hash already exists, the write fails with modified=false (FR-003)
   try {
+    // Claim hash index atomically before writing asset
+    // If hash already exists, onlyIfNew will fail and modified=false
+    const { modified: hashClaimed } = await store.set(hashKey, asset.asset_id, {
+      onlyIfNew: true,
+    });
+
+    if (!hashClaimed) {
+      throw new Error(
+        `DUPLICATE_ASSET: content_hash ${asset.content_hash} already exists (FR-003)`
+      );
+    }
+
+    // Now write the actual asset binary
     const { modified, etag } = await store.set(key, binary, {
       metadata: {
         // Metadata must fit in 2 KB per Netlify Blobs constraint
@@ -56,13 +69,13 @@ export async function storeAsset(
         created_at: asset.created_at,
         alt_text: asset.accessibility.alt_text,
       },
-      onlyIfNew: true, // Fail if key already exists (duplicate)
+      onlyIfNew: true, // Fail if lifecycle key already exists
     });
 
     if (!modified) {
-      throw new Error(
-        `Duplicate asset detected: content_hash ${asset.content_hash} already exists (FR-003)`
-      );
+      // Asset key collision (shouldn't happen with UUID, but handle it)
+      await store.delete(hashKey); // Cleanup hash index
+      throw new Error(`Asset ID ${asset.asset_id} already exists`);
     }
 
     return {
@@ -71,11 +84,19 @@ export async function storeAsset(
       etag: etag || "",
     };
   } catch (error) {
-    if (error instanceof Error && error.message.includes("already exists")) {
-      // Re-throw duplicate detection
+    // If asset write failed after claiming hash, clean up the hash claim
+    if (error instanceof Error && !error.message.startsWith("DUPLICATE_ASSET")) {
+      try {
+        await store.delete(hashKey);
+      } catch {
+        // Ignore cleanup errors; primary error takes precedence
+      }
+    }
+
+    // Re-throw error with appropriate classification
+    if (error instanceof Error && error.message.startsWith("DUPLICATE_ASSET")) {
       throw error;
     }
-    // Re-throw any other Blobs errors
     throw new Error(`Failed to store asset ${asset.asset_id}: ${error}`);
   }
 }

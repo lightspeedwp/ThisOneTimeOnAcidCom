@@ -128,7 +128,9 @@ export default async (req: Request, context: Context) => {
     // Validate asset against catalogue schema (T006 integration)
     const validationResults = await validateAsset(asset, fileBuffer);
     const failedValidations = validationResults.filter(
-      (r) => r.status === "failed" && r.severity === "critical"
+      (r) =>
+        r.status === "failed" &&
+        (r.severity === "critical" || r.severity === "high")
     );
 
     if (failedValidations.length > 0) {
