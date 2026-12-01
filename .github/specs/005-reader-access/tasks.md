@@ -249,3 +249,17 @@ RA-T044 ThankYouPage.tsx  |  RA-T045 WaitlistPage.tsx
 2. MVP: Phases 1–3 (US1) as successive approved stages; preview with placeholder chapters only.
 3. Add US2, then US3; US4 only after the recovery rules are decided.
 4. Stop at the manual GitHub checkpoint after each stage. Nothing here authorises provisioning, publication or deployment.
+
+---
+
+## Phase 9: Convergence
+
+Specification convergence gaps identified during review and implementation discovery. Specification satisfies the core user stories (US1–US3); gaps below complete the required scope and unblock Phase 10.
+
+- [ ] RA-T059 (CRITICAL) Implement ReaderAccessRecord storage in netlify/lib/reader-access/session-service.ts: write a record on successful verification with `delete_after` = `last_authenticated_at` + 12 months per RA-006 (`missing` from RA-T034); unblocks RA-T050 retention cleanup — Violation of RA-006 "delete after twelve months without authenticated use" maps to Constitution violation if records are never created.
+- [ ] RA-T060 (HIGH) Place approved chapters 1–4 in netlify/functions/protected-content/ directory; update EditionReader manifest in netlify/lib/reader-access/edition.ts to reference approved chapters 1–4 from RA-T006; enable reader-chapter.ts to serve real content per RA-001 and SC-004 (`partial` from RA-T028/RA-T035) — currently serves placeholder text until edition source is migrated.
+- [ ] RA-T061 (MEDIUM) Decide contract authority (Decision 12 in decisions.md): confirm whether POST /api/reader/verifications returns 200/400/410/429 (spec 005 RA-003/RA-008) or 201/401 (spec 006 current implementation); update contracts/reader-access-functions.md or the endpoint accordingly (`contradicts` RA-003/RA-008) — required for RA-T031 contract testing.
+- [ ] RA-T062 (MEDIUM) Restore recovery path: re-implement netlify/functions/reader-verify.ts recovery handler (or create reader-recovery.ts) calling storeRecoveryAttempt per RA-009; un-skip netlify/__tests__/reader-recovery.contract.test.ts (`missing` from RA-T048) — recovery was lost in PR #653 when reader-verify.ts was replaced with a re-export.
+- [ ] RA-T063 (LOW) Execute E2E Playwright journeys: run e2e/reader-access.spec.ts (Q-01–Q-05, Q-07, Q-11–Q-13), e2e/reader-access-session.spec.ts (Q-06–Q-09), e2e/reader-access-newsletter.spec.ts (Q-10) and record results in verification.md with revision/environment (`missing` from RA-T038/RA-T043/RA-T046) — E2E tests exist but no recorded runs.
+- [ ] RA-T064 (LOW) Complete accessibility audit: finish screen-reader testing for all reader-access forms and states; record findings in accessibility-audit.md per RA-T049 and WCAG 2.2 AAA target (`partial` from RA-T049) — code review complete; screen-reader testing pending.
+- [ ] RA-T065 (LOW) Run Spec Kit regression baseline and final read-back: execute `/speckit-validate` against the current branch; record results with revision, environment and timestamp in verification.md per RA-T017 and RA-T051 (`missing` from RA-012/SC-007) — required for RA-012 "every implementation stage requires… read-back and evidence".
