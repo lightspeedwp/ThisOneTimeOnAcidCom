@@ -26,6 +26,9 @@ var SearchResultsPage = lazyPage(() => import("./components/pages/search/SearchR
 var SitemapPage     = lazyPage(() => import("./components/pages/SitemapPage"),                     "SitemapPage");
 var StyleGuidePage  = lazyPage(() => import("./components/pages/StyleGuidePage"),                  "StyleGuidePage");
 var NotFoundPage    = lazyPage(() => import("./components/pages/NotFoundPage"),                    "NotFoundPage");
+// Spec 007: Book Distribution Pages (Phase 3)
+var NewsletterPage      = lazyPage(() => import("../pages/NewsletterPage"),                      "default");
+var NewsletterThankYouPage = lazyPage(() => import("../pages/NewsletterThankYouPage"),           "default");
 
 var routeConfig = [
   {
@@ -37,6 +40,9 @@ var routeConfig = [
       { path: "read-the-draft",     Component: ReadDraftPage },
       { path: "read-the-book",      Component: ReadDraftPage },
       { path: "thank-you",          Component: ThankYouPage },
+      // Spec 007: Newsletter signup flow (Phase 3: US1)
+      { path: "newsletter",         Component: NewsletterPage },
+      { path: "newsletter/thank-you", Component: NewsletterThankYouPage },
       { path: "ebook",              Component: EbookPage },
       { path: "about-ash",          Component: AboutAshPage },
       { path: "waitlist",           Component: WaitlistPage },
