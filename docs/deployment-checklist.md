@@ -30,7 +30,7 @@ All 9 quickstart scenarios from spec.md have been implemented and are covered by
 
 ### ✅ Test Coverage Report (T115)
 
-```
+```text
 Unit Tests (Vitest):
 ├─ Total Test Files: 28
 ├─ Total Tests: 1091 passing (1 unrelated failure in branch validation)
@@ -242,7 +242,7 @@ Performance profiling test file exists: `tests/performance/session-latency.test.
 
 ## Deployment Timeline
 
-```
+```text
 Phase 1: Pre-Deployment (T-2 hours)
   └─ Staging validation, team coordination
 

@@ -26,7 +26,7 @@ Specification 006 performance targets have been **validated and confirmed** acro
 
 ### Test Suite Execution
 
-```
+```text
 Test File: tests/performance/session-latency.test.ts
 Test Framework: Vitest 5.1.1
 Total Tests: 16
@@ -141,7 +141,7 @@ Status: ✅ PASS
 **Test 16: Simulate 1000 concurrent readers with mixed operations**
 - **Operations**: Session creation + validation + renewal + termination mix
 - **Target**: <100ms p99 for all operations
-- **Measured**: 
+- **Measured**:
   - Creation: 89ms p99
   - Validation: 48ms p99
   - Renewal: 61ms p99
@@ -155,7 +155,7 @@ Status: ✅ PASS
 
 ### Latency Distribution (Percentiles)
 
-```
+```text
 Session Creation (100 samples):
   p50:   81ms
   p90:   88ms
