@@ -1,518 +1,358 @@
 {
-  "$comment": "SUPERSEDED 2026-12-01: generated from spec v1.1 (Figma recovery). recovery_status/recovery_method and Figma provenance no longer apply. Regenerate from spec.md v2.0 via /speckit-plan.",
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://toa-media-library.local/schemas/catalogue-schema.json",
   "title": "TOA Media Library Catalogue Schema",
-  "description": "JSON Schema defining the structure, validation rules and constraints for asset records in the TOA media library catalogue. Implements FR-006, FR-008 (non-invention), FR-015 (metadata completeness).",
+  "description": "JSON Schema defining the structure, validation rules and constraints for asset records in the TOA media library catalogue (v2.0, greenfield library). Implements FR-006, FR-008 (non-invention), FR-015 (metadata completeness), FR-019 (TOA provenance only), FR-020 (duplicate detection).",
+  "version": "2.0",
   "type": "object",
   "definitions": {
     "asset": {
       "title": "Asset",
-      "description": "A single recoverable media item (image, vector, design file, branded material). See data-model.md § Asset for full specification.",
+      "description": "A single media item (image, vector, design file, branded material). See data-model.md § Asset for full specification.",
       "type": "object",
       "required": [
         "asset_id",
+        "content_hash",
         "original_or_derivative",
         "provenance",
         "format",
         "dimensions",
         "print_suitable",
-        "recovery_status",
-        "recovery_method",
+        "lifecycle_status",
+        "storage_ref",
         "created_at",
         "updated_at"
       ],
+      "additionalProperties": false,
       "properties": {
         "asset_id": {
           "title": "Asset ID",
-          "description": "Unique stable identifier, independent of storage provider. Must be globally unique within catalogue.",
+          "description": "Unique stable identifier (UUID v4), independent of storage provider. Must be globally unique within catalogue.",
           "type": "string",
-          "minLength": 1,
-          "pattern": "^[a-zA-Z0-9_-]+$",
-          "examples": ["asset_figma_hero_001", "asset_brand_logo_v2", "asset_archive_scan_ch3"]
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+          "examples": ["550e8400-e29b-41d4-a716-446655440000", "6ba7b810-9dad-11d1-80b4-00c04fd430c8"]
+        },
+        "content_hash": {
+          "title": "Content Hash",
+          "description": "SHA-256 hash of file contents (64 hex characters). Used for duplicate detection (FR-020). Never empty.",
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "examples": ["a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3"]
         },
         "original_or_derivative": {
-          "title": "Original or Derivative",
-          "description": "Distinguishes originals from rendered/scaled derivatives (FR-003).",
+          "title": "Original or Derivative Status",
+          "description": "Distinguishes originals from rendered/scaled derivatives (FR-003). original: TOA creation or commissioned. derivative: reformatted version of an original. variant: alternative rendering of original.",
           "type": "string",
           "enum": ["original", "derivative", "variant"],
-          "examples": ["original", "derivative"]
+          "examples": ["original", "derivative", "variant"]
         },
         "provenance": {
           "title": "Provenance",
-          "description": "Source tracking. Must be explicit; never fabricated. Mark unknown or unverifiable as 'unknown' per FR-008.",
+          "description": "Source attribution. MUST reference TOA source only; non-TOA provenance is rejected per FR-019. Never fabricated; mark unknown as 'unknown' per FR-008.",
           "type": "string",
           "minLength": 1,
           "examples": [
-            "Figma file 'TOA Brand Guide', page 'Logos', exported 2026-10-17 via Figma Make",
-            "manual upload by Ash Shaw, 2026-10-16",
-            "archive scan of original scan files"
+            "Original TOA artwork by Ash Shaw",
+            "Commissioned from Designer XYZ",
+            "Photographed by Elena Rodriguez",
+            "Created in Canva by Ash",
+            "unknown"
           ]
         },
         "format": {
-          "title": "Format(s)",
-          "description": "File format(s); primary and secondary (e.g. original SVG + exported PNG). From FR-004, FR-006.",
-          "type": "array",
-          "items": {
-            "type": "string",
-            "enum": [
-              "SVG", "PNG", "JPEG", "PDF", "GIF", "WebP", "EPS", "AI", "TIFF", "BMP", "HEIC", "other"
-            ]
-          },
-          "minItems": 1,
-          "examples": [["SVG", "PNG"], ["PDF"], ["JPEG"]]
+          "title": "File Format",
+          "description": "MIME type of the stored file (e.g., image/png, image/svg+xml). Reflects storage_ref format, not post-transformation.",
+          "type": "string",
+          "examples": ["image/png", "image/svg+xml", "image/jpeg", "image/webp", "application/pdf"]
         },
         "dimensions": {
           "title": "Dimensions",
-          "description": "Width × height with unit. Null if unknown. For print, include DPI metadata (FR-004).",
+          "description": "Width and height; either an object {width, height, unit} or literal string 'unknown' if unmeasurable.",
           "oneOf": [
             {
               "type": "object",
               "required": ["width", "height", "unit"],
+              "additionalProperties": false,
               "properties": {
-                "width": { "type": "number", "exclusiveMinimum": 0 },
-                "height": { "type": "number", "exclusiveMinimum": 0 },
+                "width": {
+                  "type": "number",
+                  "minimum": 1,
+                  "description": "Width in specified unit"
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": 1,
+                  "description": "Height in specified unit"
+                },
                 "unit": {
                   "type": "string",
-                  "enum": ["px", "in", "mm", "cm"]
+                  "enum": ["px", "in", "mm"],
+                  "description": "Unit: px (pixels), in (inches for print), mm (millimetres)"
                 },
                 "dpi": {
                   "type": "number",
-                  "description": "Resolution for print assets (300 DPI minimum per Q2 resolution)",
                   "minimum": 72,
-                  "examples": [72, 150, 300, 600]
+                  "description": "Optional: DPI for print assets"
                 },
                 "colour_space": {
                   "type": "string",
-                  "enum": ["RGB", "CMYK", "Grayscale", "unknown"],
-                  "description": "For print assets, specify RGB or CMYK (FR-004, Q2 resolution)"
+                  "enum": ["sRGB", "Adobe RGB", "CMYK"],
+                  "description": "Optional: colour space for print assets"
                 }
               },
-              "additionalProperties": false
+              "examples": [
+                { "width": 1920, "height": 1080, "unit": "px" },
+                { "width": 3000, "height": 2000, "unit": "px", "dpi": 300, "colour_space": "sRGB" }
+              ]
             },
-            { "type": "null" }
-          ],
-          "examples": [
-            { "width": 1920, "height": 1080, "unit": "px" },
-            { "width": 8, "height": 10, "unit": "in", "dpi": 300, "colour_space": "CMYK" }
+            {
+              "type": "string",
+              "const": "unknown",
+              "description": "Dimensions not yet measured or unmeasurable"
+            }
           ]
         },
         "print_suitable": {
           "title": "Print Suitable",
-          "description": "Boolean or null (unknown). Assesses print resolution (300 DPI minimum) and format compatibility (FR-004, Q2 resolution).",
-          "enum": [true, false, null],
-          "examples": [true, false, null]
-        },
-        "print_notes": {
-          "title": "Print Notes",
-          "description": "Freeform description of print requirements, constraints, or quality assessment.",
-          "type": ["string", "null"],
-          "examples": [
-            "Original 300 DPI TIFF, CMYK; suitable for full-colour print",
-            "Web PNG only; low resolution; not suitable for print",
-            "unknown — source unavailable"
-          ]
+          "description": "Boolean indicating print readiness. true: original/master for print; false: web-resolution only. Web-only scope (Q6): most TOA assets will be false. Future Q2: may move to object with DPI/colour space details.",
+          "type": "boolean",
+          "examples": [true, false]
         },
         "usages": {
-          "title": "Usages",
-          "description": "Contexts where asset is or was used (e.g. 'website hero', 'book chapter 3', 'social media')",
-          "type": ["array", "null"],
-          "items": { "type": "string" },
-          "examples": [
-            ["website hero", "book chapter 1"],
-            ["social media thumbnail", "email header"]
-          ]
+          "title": "Usage Contexts",
+          "description": "Array of contexts where asset is used. No required format; content-owner defined. Examples: website.hero, website.sidebar, book.cover, social.twitter.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "examples": [["website.hero", "social.twitter"], ["book.cover"], []]
         },
         "alt_text": {
           "title": "Alt Text",
-          "description": "Accessibility description; max 125 chars recommended. Mark 'unknown' or 'unrecoverable' if not found; never fabricated (FR-008).",
-          "type": ["string", "null"],
-          "maxLength": 125,
-          "examples": [
-            "TOA Media Library brand logo on white background",
-            "unknown"
+          "description": "Accessibility description (WCAG 2.2 AA compliant, max 125 chars). Mandatory for published assets. If unknown, use literal string 'unknown'.",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 125,
+              "examples": ["TOA branding hero image with gradient background", "Logo design v2"]
+            },
+            {
+              "type": "string",
+              "const": "unknown",
+              "description": "Alt text not yet written (must be completed before publication)"
+            }
           ]
         },
         "caption": {
           "title": "Caption",
-          "description": "Human-readable label; max 255 chars. Mark 'unknown' if unavailable.",
+          "description": "Human-readable label or title (distinct from alt_text, may be editorial). Optional; may be null.",
           "type": ["string", "null"],
           "maxLength": 255,
-          "examples": [
-            "TOA Brand Logo — Primary Mark",
-            "unknown"
-          ]
+          "examples": ["TOA Book Cover Sketch v2", "Website Hero Banner 2026", null]
         },
         "credits": {
           "title": "Credits",
-          "description": "Creator, artist, photographer, or source attribution. Mark 'unknown' or 'unrecoverable' if not found; NEVER fabricated (FR-008).",
-          "type": ["string", "null"],
-          "examples": [
-            "Design by Ash Shaw, 2024",
-            "Original artwork by Jane Doe; scanned from archive",
-            "unknown"
+          "description": "Creator or artist attribution. Optional; mark 'unknown' if not available. Never fabricated.",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "examples": ["Design by Sarah Chen", "Photography by Elena Rodriguez"]
+            },
+            {
+              "type": "string",
+              "const": "unknown",
+              "description": "Credits not yet collected"
+            }
           ]
         },
         "rights_notes": {
-          "title": "Rights Notes",
-          "description": "Licensing, usage restrictions, copyright, or verification status. Mark 'unknown' if unavailable; NEVER fabricated (FR-008).",
-          "type": ["string", "null"],
-          "examples": [
-            "Copyright 2024 ThisOneTimeOnAcid. All rights reserved.",
-            "Creative Commons Attribution 4.0 International (CC-BY-4.0)",
-            "unknown — rights holder not identified"
+          "title": "Rights & Licensing Notes",
+          "description": "Licensing, usage restrictions, verification status. Optional; mark 'unknown' if unverified. Never fabricated.",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "examples": ["Licensed under CC BY-SA 4.0", "Internal use only", "Public domain"]
+            },
+            {
+              "type": "string",
+              "const": "unknown",
+              "description": "Rights status not yet verified"
+            }
           ]
         },
-        "recovery_status": {
-          "title": "Recovery Status",
-          "description": "Outcome of recovery attempt. From data-model.md § recovery_status enum (FR-005, FR-015).",
+        "lifecycle_status": {
+          "title": "Lifecycle Status",
+          "description": "draft: catalogued, metadata may be incomplete. published: approved for website/book, all mandatory fields complete. retired: marked for removal, references must migrate.",
           "type": "string",
-          "enum": ["not_attempted", "recovered", "partial_recovery", "manual_export_required", "unrecoverable"],
-          "examples": ["recovered", "partial_recovery"]
+          "enum": ["draft", "published", "retired"],
+          "examples": ["draft", "published", "retired"]
         },
-        "recovery_notes": {
-          "title": "Recovery Notes",
-          "description": "Reason for partial or failed recovery; impact on catalogue/validation (FR-005).",
-          "type": ["string", "null"],
-          "examples": [
-            "Figma Make extraction succeeded but dimensions lost; verified manually",
-            "Source file not found; cannot recover"
-          ]
-        },
-        "recovery_method": {
-          "title": "Recovery Method",
-          "description": "Method actually attempted or used to obtain the asset (FR-001, FR-005), never a planned method. Required and null for not_attempted; set for recovered or partial_recovery. For manual_export_required or unrecoverable, null before any attempt and set to the method actually attempted afterward. From data-model.md § recovery_method enum.",
-          "type": ["string", "null"],
-          "enum": ["figma_extraction", "manual_export", "archive_scan", "other", null],
-          "examples": ["figma_extraction", "manual_export"]
+        "storage_ref": {
+          "title": "Storage Reference",
+          "description": "Provider-specific location (e.g., netlify-blobs://store/toamedia/{uuid}.png). Used internally; never exposed as public identifier. Format defined during provider implementation (TOA-284).",
+          "type": "string",
+          "minLength": 1,
+          "examples": ["netlify-blobs://toamedia/550e8400-e29b-41d4-a716-446655440000.png", "s3://bucket/toamedia/550e8400-e29b-41d4-a716-446655440000"]
         },
         "created_at": {
           "title": "Created At",
-          "description": "ISO 8601 timestamp when asset was catalogued (not asset creation date).",
+          "description": "ISO 8601 timestamp (UTC) when asset was catalogued. Not the asset's original creation date.",
           "type": "string",
           "format": "date-time",
-          "examples": ["2026-10-17T14:30:00Z"]
+          "examples": ["2026-12-01T14:30:00Z"]
         },
         "updated_at": {
           "title": "Updated At",
-          "description": "ISO 8601 timestamp of last modification (metadata verification, correction, etc.)",
+          "description": "ISO 8601 timestamp (UTC) of last metadata modification.",
           "type": "string",
           "format": "date-time",
-          "examples": ["2026-10-17T16:45:00Z"]
+          "examples": ["2026-12-01T15:45:00Z"]
         }
-      },
-      "allOf": [
-        {
-          "if": {
-            "properties": { "recovery_status": { "const": "not_attempted" } },
-            "required": ["recovery_status"]
-          },
-          "then": {
-            "properties": { "recovery_method": { "type": "null" } }
-          }
-        },
-        {
-          "if": {
-            "properties": { "recovery_status": { "enum": ["recovered", "partial_recovery"] } },
-            "required": ["recovery_status"]
-          },
-          "then": {
-            "properties": { "recovery_method": { "type": "string" } }
-          }
-        },
-        {
-          "if": {
-            "properties": { "recovery_status": { "const": "recovered" } },
-            "required": ["recovery_status"]
-          },
-          "then": {
-            "properties": { "dimensions": { "type": "object" } }
-          }
-        }
-      ],
-      "if": {
-        "properties": {
-          "print_suitable": { "const": true }
-        },
-        "required": ["print_suitable"]
-      },
-      "then": {
-        "required": ["format", "dimensions"],
-        "properties": {
-          "format": {
-            "type": "array",
-            "items": {
-              "enum": ["PNG", "PDF", "TIFF"]
-            },
-            "minItems": 1
-          },
-          "dimensions": {
-            "type": "object",
-            "required": ["width", "height", "unit", "dpi", "colour_space"],
-            "properties": {
-              "dpi": {
-                "type": "number",
-                "minimum": 300
-              },
-              "colour_space": {
-                "enum": ["RGB", "CMYK"]
-              }
-            }
-          }
-        }
-      },
-      "additionalProperties": false
+      }
     },
-    "assetRelationship": {
+    "asset_relationship": {
       "title": "Asset Relationship",
-      "description": "Relationship between assets (original ↔ derivative, asset ↔ usage). See data-model.md § AssetRelationship.",
+      "description": "Links between assets (original ↔ derivative, asset ↔ usage). No circular references. See data-model.md § AssetRelationship for full specification.",
       "type": "object",
-      "oneOf": [
-        {
-          "title": "Asset Target Relationship",
-          "type": "object",
-          "required": [
-            "source_asset_id",
-            "target_type",
-            "target_asset_id",
-            "relationship_type",
-            "created_at",
-            "updated_at"
-          ],
-          "properties": {
-            "source_asset_id": {
-              "title": "Source Asset ID",
-              "description": "Asset that is the origin or parent (must exist in Asset records).",
-              "type": "string",
-              "minLength": 1
-            },
-            "target_type": {
-              "title": "Target Type",
-              "description": "Relationship targets an asset.",
-              "type": "string",
-              "enum": ["asset"]
-            },
-            "target_asset_id": {
-              "title": "Target Asset ID",
-              "description": "Asset that derives from or relates to the source (must exist in Asset records; cannot equal source).",
-              "type": "string",
-              "minLength": 1
-            },
-            "relationship_type": {
-              "title": "Relationship Type",
-              "description": "Type of relationship between assets (FR-007).",
-              "type": "string",
-              "enum": ["derived_from", "variant_of", "used_in", "replaced_by"],
-              "examples": ["derived_from", "variant_of"]
-            },
-            "notes": {
-              "title": "Notes",
-              "description": "Additional context (e.g., 'scaled 50% for web', 'colour mode changed RGB→CMYK')",
-              "type": ["string", "null"],
-              "maxLength": 512
-            },
-            "verified": {
-              "title": "Verified",
-              "description": "Whether relationship has been validated or is inferred.",
-              "type": ["boolean", "null"],
-              "examples": [true, false, null]
-            },
-            "created_at": {
-              "title": "Created At",
-              "description": "ISO 8601 timestamp when relationship was recorded.",
-              "type": "string",
-              "format": "date-time"
-            },
-            "updated_at": {
-              "title": "Updated At",
-              "description": "ISO 8601 timestamp of last modification.",
-              "type": "string",
-              "format": "date-time"
-            }
-          },
-          "additionalProperties": false
-        },
-        {
-          "title": "Context Target Relationship",
-          "type": "object",
-          "required": [
-            "source_asset_id",
-            "target_type",
-            "target_reference",
-            "relationship_type",
-            "created_at",
-            "updated_at"
-          ],
-          "properties": {
-            "source_asset_id": {
-              "title": "Source Asset ID",
-              "description": "Asset that is the origin or parent (must exist in Asset records).",
-              "type": "string",
-              "minLength": 1
-            },
-            "target_type": {
-              "title": "Target Type",
-              "description": "Relationship targets a context (website page, publication, etc.), not an asset.",
-              "type": "string",
-              "enum": ["context"]
-            },
-            "target_reference": {
-              "title": "Target Reference",
-              "description": "Reference for non-asset target (e.g., website page URL, publication identifier).",
-              "type": "string",
-              "minLength": 1
-            },
-            "relationship_type": {
-              "title": "Relationship Type",
-              "description": "Type of relationship with the context (FR-007).",
-              "type": "string",
-              "enum": ["derived_from", "variant_of", "used_in", "replaced_by"],
-              "examples": ["used_in"]
-            },
-            "notes": {
-              "title": "Notes",
-              "description": "Additional context about the relationship.",
-              "type": ["string", "null"],
-              "maxLength": 512
-            },
-            "verified": {
-              "title": "Verified",
-              "description": "Whether relationship has been validated or is inferred.",
-              "type": ["boolean", "null"],
-              "examples": [true, false, null]
-            },
-            "created_at": {
-              "title": "Created At",
-              "description": "ISO 8601 timestamp when relationship was recorded.",
-              "type": "string",
-              "format": "date-time"
-            },
-            "updated_at": {
-              "title": "Updated At",
-              "description": "ISO 8601 timestamp of last modification.",
-              "type": "string",
-              "format": "date-time"
-            }
-          },
-          "additionalProperties": false
-        }
-      ]
-    }
-  },
-  "required": ["catalogueVersion", "assets"],
-  "properties": {
-    "catalogueVersion": {
-      "title": "Catalogue Version",
-      "description": "Version of this schema and catalogue",
-      "type": "string",
-      "examples": ["1.0-phase1"]
-    },
-    "generatedAt": {
-      "title": "Generated At",
-      "description": "ISO 8601 timestamp of catalogue generation",
-      "type": "string",
-      "format": "date-time"
-    },
-    "assets": {
-      "title": "Assets",
-      "description": "Array of asset records",
-      "type": "array",
-      "items": { "$ref": "#/definitions/asset" }
-    },
-    "relationships": {
-      "title": "Relationships",
-      "description": "Array of asset relationships (original ↔ derivative, asset ↔ usage)",
-      "type": "array",
-      "items": { "$ref": "#/definitions/assetRelationship" }
-    }
-  },
-  "additionalProperties": false,
-  "examples": [
-    {
-      "catalogueVersion": "1.0-phase1",
-      "generatedAt": "2026-10-17T16:45:00Z",
-      "assets": [
-        {
-          "asset_id": "asset_figma_hero_001",
-          "original_or_derivative": "original",
-          "provenance": "Figma file 'TOA Brand Guide', page 'Logos', exported 2026-10-17 via Figma Make",
-          "format": ["SVG"],
-          "dimensions": {
-            "width": 1200,
-            "height": 630,
-            "unit": "px",
-            "dpi": 96,
-            "colour_space": "RGB"
-          },
-          "print_suitable": false,
-          "print_notes": "Screen resolution only (96 DPI); not suitable for print",
-          "usages": ["website hero", "social media"],
-          "alt_text": "TOA Media Library brand logo on white background",
-          "caption": "TOA Brand Logo — Primary Mark",
-          "credits": "Design by Ash Shaw, ThisOneTimeOnAcid, 2024",
-          "rights_notes": "Copyright 2024 ThisOneTimeOnAcid. All rights reserved.",
-          "recovery_status": "recovered",
-          "recovery_notes": null,
-          "recovery_method": "figma_extraction",
-          "created_at": "2026-10-17T14:30:00Z",
-          "updated_at": "2026-10-17T14:30:00Z"
-        },
-        {
-          "asset_id": "asset_figma_hero_001_png",
-          "original_or_derivative": "derivative",
-          "provenance": "PNG export from asset_figma_hero_001 (SVG original), created 2026-10-17",
-          "format": ["PNG"],
-          "dimensions": {
-            "width": 1200,
-            "height": 630,
-            "unit": "px",
-            "dpi": 96,
-            "colour_space": "RGB"
-          },
-          "print_suitable": false,
-          "print_notes": "Web PNG export; low resolution; not suitable for print",
-          "usages": ["website delivery", "social media"],
-          "alt_text": "TOA Media Library brand logo on white background (PNG export)",
-          "caption": "TOA Brand Logo — Web Export",
-          "credits": "Design by Ash Shaw, ThisOneTimeOnAcid; PNG export automated",
-          "rights_notes": "Copyright 2024 ThisOneTimeOnAcid. All rights reserved.",
-          "recovery_status": "recovered",
-          "recovery_notes": null,
-          "recovery_method": "figma_extraction",
-          "created_at": "2026-10-17T14:35:00Z",
-          "updated_at": "2026-10-17T14:35:00Z"
-        },
-        {
-          "asset_id": "asset_archive_scan_001",
-          "original_or_derivative": "original",
-          "provenance": "Original scan of archive file, provenance unknown; scanned 2026-10-15",
-          "format": ["JPEG"],
-          "dimensions": null,
-          "print_suitable": null,
-          "print_notes": "unknown — source resolution not verified",
-          "usages": null,
-          "alt_text": "unknown",
-          "caption": "unknown",
-          "credits": "unknown",
-          "rights_notes": "unknown — rights holder not identified",
-          "recovery_status": "partial_recovery",
-          "recovery_notes": "Archive scan recovered but dimensions and provenance unverifiable; marked for manual review before use",
-          "recovery_method": "archive_scan",
-          "created_at": "2026-10-15T10:00:00Z",
-          "updated_at": "2026-10-17T12:00:00Z"
-        }
+      "required": [
+        "relationship_id",
+        "source_asset_id",
+        "target_asset_id",
+        "relationship_type",
+        "created_at"
       ],
-      "relationships": [
-        {
-          "source_asset_id": "asset_figma_hero_001",
-          "target_asset_id": "asset_figma_hero_001_png",
-          "relationship_type": "derived_from",
-          "notes": "PNG export from SVG original; scaled to 1200×630 px for web",
-          "verified": true,
-          "created_at": "2026-10-17T14:35:00Z",
-          "updated_at": "2026-10-17T14:35:00Z"
+      "additionalProperties": false,
+      "properties": {
+        "relationship_id": {
+          "title": "Relationship ID",
+          "description": "Unique identifier for this relationship record (UUID v4).",
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "source_asset_id": {
+          "title": "Source Asset ID",
+          "description": "UUID of origin or source asset. Must exist in catalogue.",
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "target_asset_id": {
+          "title": "Target Asset ID",
+          "description": "UUID of derived or related asset. Must exist in catalogue. Must differ from source_asset_id.",
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "relationship_type": {
+          "title": "Relationship Type",
+          "description": "derived_from: target is reformatted version of source. variant_of: target is alternative rendering. used_in: source embedded in target context. replaced_by: source superseded by target.",
+          "type": "string",
+          "enum": ["derived_from", "variant_of", "used_in", "replaced_by"]
+        },
+        "notes": {
+          "title": "Notes",
+          "description": "Context about the relationship (optional).",
+          "type": ["string", "null"],
+          "examples": ["Cropped for web hero", "High-res master for print", null]
+        },
+        "created_at": {
+          "title": "Created At",
+          "description": "ISO 8601 timestamp (UTC) when relationship was recorded.",
+          "type": "string",
+          "format": "date-time"
         }
-      ]
+      }
+    },
+    "validation_result": {
+      "title": "Validation Result",
+      "description": "Findings from validation runs. See data-model.md § ValidationResult for full specification.",
+      "type": "object",
+      "required": [
+        "result_id",
+        "check_type",
+        "status",
+        "severity",
+        "details",
+        "timestamp"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "result_id": {
+          "title": "Result ID",
+          "description": "Unique validation record identifier (UUID v4).",
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "asset_id": {
+          "title": "Asset ID",
+          "description": "UUID of asset checked. null if this is catalogue-wide finding.",
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$|^$"
+        },
+        "check_type": {
+          "title": "Check Type",
+          "description": "Type of validation performed. provenance_check: validates TOA source only. duplicate_detection: content_hash comparison. metadata_completeness: mandatory fields populated or unknown. format_validation: MIME type, dimensions, integrity. broken_reference: asset ID references resolve. derivative_comparison: (future) visual diff.",
+          "type": "string",
+          "enum": [
+            "provenance_check",
+            "duplicate_detection",
+            "metadata_completeness",
+            "format_validation",
+            "broken_reference",
+            "derivative_comparison"
+          ]
+        },
+        "status": {
+          "title": "Status",
+          "description": "Validation outcome. pass: succeeded. fail: blocked. partial: some items checked. unverifiable: could not run.",
+          "type": "string",
+          "enum": ["pass", "fail", "partial", "unverifiable"]
+        },
+        "severity": {
+          "title": "Severity",
+          "description": "Impact of finding. critical: blocks publication. high: should resolve. low: informational.",
+          "type": "string",
+          "enum": ["critical", "high", "low"]
+        },
+        "details": {
+          "title": "Details",
+          "description": "Specific finding description.",
+          "type": "string",
+          "minLength": 1,
+          "examples": [
+            "Provenance verified as TOA source",
+            "Provenance references ashshaw.makeup (non-TOA); entry rejected per FR-019",
+            "Duplicate content_hash found; content owner must decide: variant or reject"
+          ]
+        },
+        "timestamp": {
+          "title": "Timestamp",
+          "description": "ISO 8601 timestamp (UTC) when check was run.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "run_id": {
+          "title": "Run ID",
+          "description": "Identifier for batch validation run (e.g., 'pre-publish-2026-12-15'). null if one-off check.",
+          "type": ["string", "null"],
+          "examples": ["pre-publish-2026-12-15", "daily-scan-001", null]
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/definitions/asset",
+      "title": "Asset Catalogue Entry"
+    },
+    {
+      "$ref": "#/definitions/asset_relationship",
+      "title": "Asset Relationship Record"
+    },
+    {
+      "$ref": "#/definitions/validation_result",
+      "title": "Validation Result Record"
     }
   ]
 }
