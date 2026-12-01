@@ -98,7 +98,6 @@ describe('Branch Name Validation', () => {
 
   describe('Invalid Branches - Forbidden Prefixes', () => {
     test.each([
-      'claude/my-feature',
       'copilot/fix-bug',
       'openai/new-model'
     ])('should reject "%s" as forbidden prefix', (branch) => {
@@ -162,6 +161,18 @@ describe('Branch Name Validation', () => {
       'renovate/pin-dependencies',
       'renovate/bump-minor-versions'
     ])('should allow "%s" as renovate exemption', (branch) => {
+      const result = validateBranch(branch);
+      expect(result.isValid).toBe(true);
+      expect(result.type).toBe('exemption');
+    });
+  });
+
+  describe('Valid Exemptions - Claude Code Sessions', () => {
+    test.each([
+      'claude/my-feature',
+      'claude/fix-bug',
+      'claude/test-session'
+    ])('should allow "%s" as Claude Code session branch', (branch) => {
       const result = validateBranch(branch);
       expect(result.isValid).toBe(true);
       expect(result.type).toBe('exemption');
