@@ -191,7 +191,7 @@
 
 **Setup Phase**: T002, T003 can run in parallel (different services)
 
-**Foundational Phase**: 
+**Foundational Phase:**
 - T005, T006, T007, T009, T010 marked [P] can run in parallel
 - T008 and T011 have no cross-dependencies with others
 

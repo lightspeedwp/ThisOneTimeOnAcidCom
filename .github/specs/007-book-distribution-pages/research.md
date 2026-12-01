@@ -122,7 +122,7 @@
 ### Verification Link Strategy
 
 **Link Format:**
-```
+```text
 https://thisonetimeroadmap.com/read-the-draft?verify={token}&source=read-the-draft
 https://thisonetimeroadmap.com/newsletter?verify={token}&source=newsletter
 ```
@@ -156,7 +156,7 @@ https://thisonetimeroadmap.com/newsletter?verify={token}&source=newsletter
 ### Link Format & Redirect Behavior
 
 **Shared Link Format:**
-```
+```text
 https://thisonetimeroadmap.com/ebook?chapter=3&ref=share_email
 https://thisonetimeroadmap.com/ebook?chapter=5&ref=share_social
 ```

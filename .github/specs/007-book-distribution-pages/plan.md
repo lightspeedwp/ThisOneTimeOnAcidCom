@@ -547,13 +547,13 @@ tests/
 
 **Approval:** [@ash] - Review plan and approve proceeding to Phase 2 (Infrastructure).
 
-**Timeline:** 
+**Timeline:**
 - Phase 1-2: This sprint (1-2 days design + scaffolding)
 - Phase 3-5: Next 2 sprints (ebook + reader UX)
 - Phase 6-8: Following sprint (sharing + launch)
 - **Total:** ~3-4 weeks to production
 
-**Team:** 
+**Team:**
 - Lead: Claude Haiku 4.5
 - Design Review: [@ash]
 - QA: [@ash]

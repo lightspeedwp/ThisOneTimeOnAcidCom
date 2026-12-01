@@ -65,7 +65,7 @@ CHECK(subscribed_at < verified_at OR verified_at IS NULL);
 
 ### Lifecycle State Diagram
 
-```
+```text
 START
   ↓
 pending (verification_token not null) ← User submits email
@@ -142,7 +142,7 @@ CHECK(verified_at >= created_at AND verified_at <= NOW());
 
 ### Lifecycle
 
-```
+```text
 START
   ↓
 User clicks email verification link
@@ -411,7 +411,7 @@ Bridge between email submission and reader session creation. Tokens are:
 
 ### Lifecycle
 
-```
+```text
 START
   ↓
 User submits email on form
@@ -449,7 +449,7 @@ END
 
 ### Entity Relationship Diagram
 
-```
+```text
 Subscriber
   ├── email → Reader Session.email (1:many)
   │   └── One subscriber may create multiple sessions (different devices)
