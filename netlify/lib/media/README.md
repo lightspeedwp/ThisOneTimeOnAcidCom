@@ -4,7 +4,7 @@ This directory implements the media library infrastructure for ThisOneTimeOnAcid
 
 ## Directory Structure
 
-```
+```text
 netlify/lib/media/
 ├── types.ts                   # Type definitions (Asset, CatalogueEntry, ValidationResult)
 ├── blobs-adapter.ts           # Netlify Blobs wrapper (storage abstraction)

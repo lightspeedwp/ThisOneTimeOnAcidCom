@@ -1,7 +1,7 @@
 # Implementation Plan: TOA Media Library Phase 1
 
 > **Status**: Specification Complete → Implementation Active (2026-12-01)
-> 
+>
 > This plan reflects spec 002 v2.0 with all owner decisions resolved (Q4–Q7).
 > Figma recovery has been withdrawn (no assets to recover); scope is greenfield library for original TOA assets.
 
@@ -105,7 +105,7 @@
 
 **Location**: `.github/specs/002-media-library/`
 
-```
+```text
 .github/specs/002-media-library/
 ├── spec.md                              # Feature specification (v2.0 ✅ COMPLETE)
 ├── plan.md                              # This file (v2.0 ✅ REGENERATED 2026-12-01)
