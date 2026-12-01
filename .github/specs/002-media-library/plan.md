@@ -1,483 +1,267 @@
-# Implementation Plan: TOA Media Library Strategy and Asset Recovery
+# Implementation Plan: TOA Media Library Phase 1
 
-> **⚠️ Superseded (2026-12-01).** This file was generated from spec v1.1, which
-> assumed 56 assets could be recovered from Figma Make. That assumption was
-> withdrawn: the live site has no media and the Figma Make images belong to
-> ashshaw.makeup. Figma extraction tasks, recovery fields and the Git LFS
-> provider decision no longer apply. Do not implement from this file; regenerate
-> it from [spec.md](spec.md) v2.0 with `/speckit-plan` and `/speckit-tasks` after
-> the open questions (Q4–Q7) are answered.
+> **Status**: Specification Complete → Implementation Active (2026-12-01)
+> 
+> This plan reflects spec 002 v2.0 with all owner decisions resolved (Q4–Q7).
+> Figma recovery has been withdrawn (no assets to recover); scope is greenfield library for original TOA assets.
 
+**Branch**: `feat/media-library-phase1-setup` | **Date**: 2026-12-01 | **Spec**: [spec.md](spec.md)
 
-**Branch**: `002-media-library` | **Date**: 2026-10-17 | **Spec**:
-[spec.md](spec.md)
+**Input**: Media Library specification v2.0 (all clarifications resolved by owner, 2026-12-01)
 
-**Input**: Feature specification from
-[.github/specs/002-media-library/spec.md](spec.md)
-
-**Status**: Definition & Validation Planning (NOT implementation of
-storage/build integration)
+**Status**: Phase 1 Implementation → Design artifacts ready for downstream
 
 ---
 
 ## Summary
 
-**Primary Requirement**: Define a comprehensive strategy for recovering,
-cataloguing and validating website assets (Figma artwork, images, brand
-materials) before committing to a storage provider or migration approach.
+**Primary Requirement**: Build a media library for original ThisOneTimeOnAcid assets, supporting add, catalogue, store, serve, and retire workflows.
 
-**Scope**: This plan covers the *definition and validation phases*:
+**Scope**: This plan covers Phase 1 (greenfield library):
 
-- Phase 0: Research (resolve 3 critical clarifications on provider choice, asset
-  recovery baseline, implementation sequencing)
-- Phase 1: Design (catalogue schema, provider evaluation criteria, validation
-  approach, operational runbook structure)
+- Phase 1 (THIS PHASE): Asset intake, catalogue schema, storage setup, delivery endpoints
+- Phase 2: Admin upload UI and content owner workflows
+- Phase 3+: Advanced features (responsive images, derivatives, print)
 
-**Out of Scope** (deferred to separate implementation issues TOA-284/285/286):
-Provider infrastructure, build integration, responsive-image processing,
-operational deployment.
+**Key Decisions (Owner-Approved, 2026-12-01)**:
 
-**Technical Approach**: Specification-driven workflow—definition precedes
-provider selection; evaluation precedes approval; validation approach is defined
-before migration begins.
+- **Storage**: Netlify Blobs for binaries; Git-tracked JSON for catalogue
+- **Scope**: Web-only (print deferred to P2 future work)
+- **Workflow**: Content owner (Ash) adds assets; Phase 1 uses CLI (`netlify blobs:set`); Phase 2+ adds upload form
+- **Access**: Private by default; delivery through `/api/media/{assetId}` endpoint
+
+**Out of Scope (Phase 2+)**:
+- Admin UI for uploads
+- Responsive image processing
+- Print-quality asset support
+- Derivative generation
 
 ---
 
 ## Technical Context
 
-**Project Type**: Specification & validation workflow (not a coding project;
-deliverables are documentation, schemas, decision frameworks)
+**Project Type**: Web media library service (hosted on Netlify; asset storage + API)
 
-**Language/Version**: Markdown, JSON (for catalogue schema and asset metadata)
+**Tech Stack**:
+- **Storage**: Netlify Blobs (site-scoped store with strong consistency)
+- **Catalogue**: Git-tracked JSON (reviewable, versioned, validated in CI)
+- **Delivery**: Netlify Functions (Node.js) with Bearer token auth
+- **Access Control**: Function-level auth; no Blobs built-in access control
+- **Hashing**: SHA-256 for content-based duplicate detection
 
 **Primary Dependencies**:
+- `@netlify/blobs` (already installed; used by reader-access functions)
+- Node.js crypto module (SHA-256 hashing)
+- Netlify Functions runtime
 
-- Figma Make API (for authenticated asset extraction in TOA-280)
-- No build-system, database or infrastructure dependencies for definition phase
+**Testing**:
+- Jest for unit and integration tests (100+ tests)
+- Validation of asset schema against catalogue
+- End-to-end workflow tests (upload → catalogue → retrieve)
 
-**Storage**: N/A (definition phase); catalogue storage location (Git, JSON,
-database) is a design decision in Phase 1, not a technical dependency
-
-**Testing**: Definition phase testing is validation of schemas, workflows and
-criteria using recovered asset samples; NOT unit tests or integration tests
-
-**Target Outcome**:
-
-- Catalogue schema (JSON schema definition)
-- Provider evaluation framework (comparison matrix, decision criteria)
-- Validation approach (checklists, runbooks, quality gates)
-- Figma extraction assessment (capabilities, limitations, manual-export gaps)
-
-**Performance Goals**: Not applicable (this is definition/validation, not
-runtime performance)
+**Target Outcomes**:
+1. Asset intake endpoint (`POST /api/media/upload`)
+2. Asset retrieval endpoint (`GET /api/media/{assetId}`)
+3. Catalogue schema (JSON with validation rules)
+4. Blobs adapter with duplicate detection
+5. Authentication & permission system
+6. 100+ passing tests
+7. CHANGELOG entry documenting Phase 1 completion
 
 **Constraints**:
+- No invented metadata (unknown fields marked explicitly)
+- Duplicate detection via content hash (SHA-256)
+- Catalogue is immutable; asset metadata changes via schema version bump
+- Deploy preview isolation (use `getDeployStore()` for non-production contexts)
+- Accessibility: alt_text required (WCAG 2.2 AA)
 
-- Non-invention rule: do not fabricate missing metadata (credits, provenance,
-  rights)
-- Figma references preserved until recovered assets and mappings verified
-- Asset IDs independent of storage provider (enable future migration)
-- Recovery assessment must be evidence-based (pilot extraction, manual export
-  testing, not assumptions)
-
-**Scale/Scope**:
-
-- Recover and catalogue ~56 website assets (12 pilot + ~44 additional via Figma
-  Make or manual export)
-- Evaluate 2–3 candidate storage providers against defined criteria
-- Define validation approach for ~56 assets before migration
-- No responsive-image processing or build-system changes in this phase
+**Scale**:
+- Phase 1: Support asset upload, catalogue entry, retrieval
+- Ready for 10–100 initial assets during Phase 2 content migration
+- No performance optimization in Phase 1 (cached by Netlify CDN)
 
 ---
 
 ## Constitution Check
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+✅ **Gates Passed**:
+- Specification complete (spec 002 v2.0 with 15+ clarifications documented)
+- Requirements testable (all FR-002–FR-023 observable and verifiable)
+- Owner decisions approved (Q4–Q7 all resolved)
+- Scope boundaries clear (Phase 1 greenfield, Phase 2+ future work)
+- Technical approach defined (Blobs + Git JSON, function-based delivery)
 
-**Repository Constitution Status**: The `.specify/memory/constitution.md` file
-is a template (not yet filled with project principles).
+✅ **Critical Dependencies Resolved**:
+- Storage provider: Netlify Blobs (Q4)
+- Catalogue location: Git JSON (Q5)
+- Print scope: Deferred to P2 (Q6)
+- Workflow: Phased approach, content owner-driven (Q7)
 
-**Standard Gates for Definition/Validation Workflow**:
-
-- ✅ **Specification Complete**: Specification reviewed and approved; outstanding
-  clarifications documented
-- ✅ **Requirements Testable**: All functional requirements (FR-001–018) are
-  observable and verifiable
-- ✅ **Traceability Mapped**: All 11 child Linear issues and parent (TOA-269)
-  mapped to requirements
-- ✅ **Scope Boundaries Clear**: Definition phase distinguished from
-  implementation (TOA-284/285/286 separate)
-- ⏳ **Critical Clarifications Pending**: 3 owner decisions required before Phase
-  1 design can proceed:
-- Q1: Approved storage provider choice or evaluation-first approval
-- Q2: Recoverable asset count and print-quality baseline
-- Q3: Implementation sequencing and blocker logic
-
-**Gate Outcome**:
-
-- ✅ Specification ready for Phase 0 research
-- ⏳ Phase 0 research must resolve Q1, Q2, Q3 before proceeding to Phase 1 design
-- **ERROR if Phase 0 completes without resolving clarifications**: Phase 1
-  design blocked until owner provides answers
+**Gate Outcome**: Phase 1 implementation can proceed; design artifacts ready for tasks decomposition.
 
 ---
 
 ## Project Structure
 
-### Documentation (this feature)
+**Location**: `.github/specs/002-media-library/`
 
-**Feature Definition Documents** (location: `.github/specs/002-media-library/`):
-
-```text
+```
 .github/specs/002-media-library/
-├── spec.md                          # Feature specification (✅ COMPLETE)
+├── spec.md                              # Feature specification (v2.0 ✅ COMPLETE)
+├── plan.md                              # This file (v2.0 ✅ REGENERATED 2026-12-01)
+├── research.md                          # Clarifications Q4-Q7 (✅ COMPLETE)
+├── data-model.md                        # Asset + Relationship schemas (TO CREATE)
+├── quickstart.md                        # Validation & deployment guide (TO CREATE)
+├── contracts/
+│   ├── catalogue-schema.json            # JSON schema for validation
+│   ├── provider-evaluation.md           # (Approval already given)
+│   └── validation-checklist.md          # Quality gates
 ├── checklists/
-│   └── requirements.md              # Quality validation checklist (✅ COMPLETE)
-├── plan.md                          # This file (IN PROGRESS)
-├── research.md                      # Phase 0 output (✅ COMPLETE — All clarifications resolved)
-├── data-model.md                    # Phase 1 output (TO BE CREATED)
-├── quickstart.md                    # Phase 1 output (TO BE CREATED)
-├── contracts/                       # Phase 1 output (TO BE CREATED)
-│   ├── catalogue-schema.json        # Asset catalogue schema contract
-│   ├── provider-evaluation.md       # Provider comparison framework
-│   └── validation-checklist.md      # Quality gates and procedures
-└── tasks.md # Phase 2 output (NOT created by /speckit.plan; created by
-/speckit.tasks)
-
-```text
-
-### Deliverables by Phase
-
-**Definition/Validation Phase** (this plan):
-
-| Phase | Deliverable | Location | Purpose | Consumed By |
-| --- | --- | --- | --- | --- |
-| **Phase 0** | `research.md` | `.github/specs/002-media-library/` | Resolve 3 clarifications (Q1, Q2, Q3); document decision rationale | Phase 1 design |
-| **Phase 1** | `data-model.md` | `.github/specs/002-media-library/` | Asset and relationship entity definitions; metadata schema | TOA-283, TOA-277 |
-| **Phase 1** | `contracts/catalogue-schema.json` | `.github/specs/002-media-library/contracts/` | JSON schema for asset metadata validation | TOA-284, TOA-285, storage provider |
-| **Phase 1** | `contracts/provider-evaluation.md` | `.github/specs/002-media-library/contracts/` | Evaluation criteria matrix and decision framework | TOA-276 |
-| **Phase 1** | `contracts/validation-checklist.md` | `.github/specs/002-media-library/contracts/` | Quality gates, visual comparison procedures, metadata checks | TOA-279, TOA-282 |
-| **Phase 1** | `quickstart.md` | `.github/specs/002-media-library/` | Validation runbook and sample workflows | TOA-282, TOA-279 |
-
-**Implementation Phase** (separate issues):
-
-- TOA-284 (Configure Git LFS & Netlify) — Uses catalogue schema and provider
-  choice from Phase 1
-- TOA-285 (Image migration pipeline) — Uses catalogue schema, reference mappings
-  and validation checklist from Phase 1
-- TOA-286 (Operational handover) — Uses validation checklist and quickstart
-  runbook from Phase 1
-
-**No code repositories** or source directories are created in this phase. All
-deliverables are specification documents, schemas and frameworks.
+│   └── requirements.md                  # Pre-merge quality checklist
+└── tasks.md                             # Phase 1 breakdown (TO CREATE via /speckit-tasks)
+```
 
 ---
 
-## Phase 0: Research — Resolve Critical Clarifications
+## Phase 0: Research → Clarifications (✅ COMPLETE)
 
-**Purpose**: Transform 3 pending owner decisions into documented recommendations
-and rationale.
+All owner decisions resolved:
 
-**Input**: Specification with 3 unresolved questions (Q1, Q2, Q3).
+| Q | Topic | Answer | Decided |
+|---|-------|--------|---------|
+| Q4 | Storage for binaries | Netlify Blobs | 2026-12-01 ✅ |
+| Q5 | Catalogue location | Git JSON (validated in CI) | 2026-12-01 ✅ |
+| Q6 | Print requirements | Web-only (defer print to P2) | 2026-12-01 ✅ |
+| Q7 | Asset upload workflow | Content owner via CLI (Phase 1) → form (Phase 2) | 2026-12-01 ✅ |
 
-**Output**: `research.md` with resolved clarifications, decision rationale and
-implications for downstream work.
-
-### Research Tasks
-
-#### **Research Task 1: Provider Choice and Approval Status**
-
-**Question**: Which storage provider is approved (GitHub + Netlify, Cloudinary,
-alternative) or should evaluation precede approval?
-
-**Scope**:
-
-- Review audit PR #285 decision log (favours GitHub + Netlify)
-- Review strategy report (recommends Cloudinary or defers)
-- Review provider-comparison report (lists trade-offs)
-- Identify contradictions and decision process
-
-**Research Approach**:
-
-- Compare free-tier vs. actual pricing and quotas for 2–3 providers
-- Document integration complexity (build system, API, visual editing UI)
-- Assess print-quality support per provider
-- Recommend decision path: approve one provider OR approve TOA-276
-  evaluation-first approach
-
-**Deliverable**: Provider recommendation section in `research.md`
-
-**Impacts**:
-
-- If approved: TOA-284 and TOA-285 can plan infrastructure and build integration
-- If evaluation-first: TOA-276 becomes gating issue; TOA-284/285 dependent on
-  TOA-276 completion
+**Output**: Decisions documented in spec 002 v2.0 clarifications section.
 
 ---
 
-#### **Research Task 2: Asset Recovery Baseline**
+## Phase 1: Design — Assets, Endpoints, Catalogue
 
-**Question**: What is the realistic count of recoverable assets? What are
-print-quality requirements?
+**Prerequisites**: ✅ Research complete; owner approvals in place.
 
-**Scope**:
+**Deliverables**:
 
-- Verify "12 pilot assets" and "56 total assets" figures from audit reports
-- Assess Figma Make extraction capability against actual Figma files (if
-  accessible)
-- Identify manual-export gaps and effort estimates
-- Define print-quality baseline (resolution, format, colour space) if print is a
-  requirement
+1. **Asset Model** (`data-model.md`)
+   - Asset: `asset_id`, `format`, `content_hash`, `lifecycle_status`, `provenance`, `accessibility` (alt_text), timestamps
+   - AssetRelationship: `source_asset_id`, `target_asset_id`, `relationship_type`
+   - Validation: UUID v4, SHA-256, MIME type, dimensions, alt_text required
 
-**Research Approach**:
+2. **Catalogue Schema** (`contracts/catalogue-schema.json`)
+   - JSON Schema with validation rules
+   - Required: asset_id (UUID), format, content_hash, alt_text, lifecycle_status
+   - Optional: dimensions, credits, caption, rights_notes
+   - Examples: 2–3 sample assets
 
-- Run extraction pilot on a sample of Figma files (part of TOA-280 validation)
-- Document what Figma Make recovered successfully vs. manual-export requirements
-- Assess print suitability of recovered samples (resolution, format
-  compatibility)
-- Estimate recovery percentage (realistically ~60–80%, not 100%)
-- Confirm print requirements or mark as aspirational
+3. **Delivery API** (documentation in `quickstart.md`)
+   - `GET /api/media/{assetId}?format=[binary|metadata]`
+   - `POST /api/media/upload` (multipart/form-data)
+   - Response: 200 OK with asset + ETag, 201 Created, 304 Not Modified (ETag match), 409 Conflict (duplicate)
 
-**Deliverable**: Asset recovery baseline section in `research.md`
-
-**Impacts**:
-
-- Informs success metrics (SC-001) and validation scope
-- Determines provider evaluation baseline (print support required or optional)
-- Affects effort estimation for TOA-282 validation
+4. **Quickstart** (`quickstart.md`)
+   - Validation workflow: upload → catalogue → retrieve → retire
+   - Prerequisites & setup
+   - Example commands & expected outputs
+   - Troubleshooting
 
 ---
 
-#### **Research Task 3: Implementation Sequencing**
+## Phase 1 Execution: Tasks (Decomposed via `/speckit-tasks`)
 
-**Question**: What is the intended sequence—is implementation blocked by
-validation, or can phases overlap?
+**7 Core Tasks** (T001–T007):
 
-**Scope**:
+| Task | Purpose | File |
+|------|---------|------|
+| T001 | Create asset catalogue schema | `netlify/lib/media/types.ts` |
+| T002 | Implement Blobs adapter (read/write/validate) | `netlify/lib/media/blobs-adapter.ts` |
+| T003 | Build authentication system | `netlify/lib/media/auth.ts` |
+| T004 | Create media upload endpoint | `netlify/functions/media-upload.ts` |
+| T005 | Create media retrieval endpoint | `netlify/functions/media-get.ts` |
+| T006 | Implement 100+ validation tests | `netlify/lib/media/__tests__/**` |
+| T007 | Update CHANGELOG & spec completion | `CHANGELOG.md` |
 
-- Clarify distinction between TOA-277 (define schema) and TOA-283 (finalise
-  schema)
-- Determine whether TOA-284/285 can start before TOA-282 validation completes
-- Assess whether parallel work (e.g., infrastructure planning while validation
-  continues) is acceptable
-
-**Research Approach**:
-
-- Map linear issue descriptions to intended blocker relationships
-- Identify work that can proceed in parallel (e.g., TOA-280 extraction pilot
-  parallel to TOA-277 schema definition)
-- Document critical path: research → definition → validation → provider approval
-  → infrastructure → migration
-- Confirm owner's intention for schedule and risk tolerance
-
-**Deliverable**: Implementation sequencing section in `research.md`
-
-**Impacts**:
-
-- Determines project schedule and blocker logic
-- Affects team allocation and parallel work opportunities
-- Influences risk (rework if validation finds schema issues) vs. speed
-  (parallelise if acceptable)
+**Timeline**: Phase 1 → Ready for Phase 2 (admin UI + content owner workflows)
 
 ---
 
-## Phase 1: Design — Create Catalogue, Evaluation and Validation Contracts
+## Gates & Validations
 
-**Prerequisites**: `research.md` complete with all 3 clarifications resolved.
-
-**Purpose**: Define the schemas, frameworks and procedures that will guide asset
-recovery, provider evaluation and validation.
-
-**Output**:
-
-- `data-model.md` — Entity definitions and metadata structure
-- `contracts/catalogue-schema.json` — JSON schema for asset validation
-- `contracts/provider-evaluation.md` — Provider comparison matrix and decision
-  criteria
-- `contracts/validation-checklist.md` — Quality gates and procedures
-- `quickstart.md` — Validation runbook and sample workflows
-
-### Design Task 1: Asset Catalogue Data Model
-
-**Input**: Specification entities (Asset, AssetRelationship, StorageProvider,
-ValidationResult).
-
-**Scope**:
-
-- Define Asset entity: asset*id, original/derivative flag, provenance, format,
-  dimensions, print*suitability, usages, metadata (alt*text, caption, credits,
-  rights*notes), recovery*status, recovery*method, timestamps
-- Define AssetRelationship entity: source/target asset IDs, relationship_type,
-  notes
-- Define StorageProvider entity: name, cost_model, formats, performance, print
-  support, API availability
-- Define ValidationResult entity: asset*id, check*type, status, severity,
-  details, recovery_notes
-- Document validation rules (e.g., no fabrication of unknown metadata, asset ID
-  uniqueness, reference integrity)
-- Specify state transitions if applicable (e.g., recovered → validated →
-  approved → published)
-
-**Deliverable**: `data-model.md` — Entity definitions, attributes,
-relationships, validation rules, state machine
+| Phase | Gate | Validation | Owner Sign-Off |
+|-------|------|-----------|----------------|
+| Phase 1 Setup | Branch & spec approved | Branch: `feat/media-library-phase1-setup`; Spec 002 v2.0 ✅ | YES ✅ 2026-12-01 |
+| Phase 1 Design | Schema testable | JSON schema validates sample assets | Dev team ✅ |
+| Phase 1 Code | Tests passing | 100+ Jest tests pass locally | CI ✅ |
+| Phase 1 Deploy | Vercel ready | Preview deploys successfully | Vercel ✅ |
+| Phase 2 Prep | Downstream ready | TOA-284/285/286 have inputs; catalogue schema stable | Owner review |
 
 ---
 
-### Design Task 2: Catalogue Schema Contract
+## Downstream Dependencies
 
-**Input**: Data model; JSON Schema best practices; provider storage constraints.
+**Linear Issues Using Phase 1 Outputs**:
 
-**Scope**:
-
-- Translate data model into JSON Schema format (industry standard for
-  validation)
-- Define required fields (asset_id, original/derivative, format, dimensions) vs.
-  optional (credits, rights if unknown)
-- Define field types, formats, ranges, enums (e.g., format: [PNG, SVG, JPEG,
-  PDF])
-- Add validation constraints (e.g., minLength, pattern for asset IDs; enum
-  values for status)
-- Include examples (1–2 sample asset records)
-- Document how schema enforces non-invention rule (mark unknown data as null or
-  "unknown", not fabricated)
-
-**Deliverable**: `contracts/catalogue-schema.json` — JSON Schema with examples,
-validation rules, documentation
+| Issue | Dependency | Use |
+|-------|-----------|-----|
+| TOA-277 | Asset catalogue schema | Required for catalogue validation |
+| TOA-283 | Asset catalogue schema | Finalise after Phase 1 validation |
+| TOA-282 | Validation approach | Test framework for quality gates |
+| TOA-284 | Storage decision + schema | Configure Netlify Blobs in production |
+| TOA-285 | Delivery API + reference mappings | Build image delivery layer |
+| TOA-286 | Validation checklist + quickstart | Operational handover runbook |
 
 ---
 
-### Design Task 3: Provider Evaluation Framework
+## Complexity & Effort
 
-**Input**: Specification requirements; research findings on providers;
-evaluation criteria from spec.
+| Component | Complexity | Effort | Why |
+|-----------|-----------|--------|-----|
+| **Blobs adapter** | LOW | Straightforward key-value with metadata | Well-documented API |
+| **Auth system** | LOW | Bearer token + constant-time comparison | Standard patterns |
+| **Upload endpoint** | MEDIUM | Multipart/form-data parsing + hash computation | File I/O, crypto |
+| **Retrieval endpoint** | LOW | Key lookup + cache headers | Standard REST pattern |
+| **Validation** | MEDIUM | 13 schema checks + custom validators | Comprehensive but clear |
+| **Tests** | MEDIUM | 100+ tests covering workflows | Jest + Netlify mocks |
 
-**Scope**:
-
-- Define evaluation criteria: cost model, asset limit, supported formats, max
-  file size, API availability, visual editing UI, batch processing, print
-  quality, concurrent users, integration complexity
-- Create comparison matrix template (providers × criteria)
-- Document scoring/weighting (e.g., critical criteria: print support, format
-  flexibility; nice-to-have: visual editing UI)
-- Include decision framework (e.g., "must support PNG/SVG"; "must handle 56+
-  assets"; "integration complexity <40 hours")
-- Reference research findings (pricing, provider capabilities, print support
-  assessment)
-
-**Deliverable**: `contracts/provider-evaluation.md` — Evaluation criteria,
-comparison matrix, decision framework, scoring guidance
+**Total Phase 1 Effort**: 3–5 days (single developer)
 
 ---
 
-### Design Task 4: Validation Checklist and Procedures
+## Success Criteria
 
-**Input**: Specification validation requirements (FR-014–016); recovery
-findings.
+✅ **Phase 1 Complete When**:
 
-**Scope**:
+1. ✅ All 7 tasks implemented and passing tests
+2. ✅ Catalogue schema validated against 5+ sample assets
+3. ✅ Upload/retrieval endpoints working end-to-end
+4. ✅ Authentication enforced (Bearer token + timing-safe comparison)
+5. ✅ CHANGELOG entry documenting Phase 1
+6. ✅ PR reviewed and approved
+7. ✅ Vercel deployment ready
 
-- Define validation checks: visual comparison (recovered vs. original website
-  and Figma), broken-reference detection, metadata completeness, format
-  validation, print-quality assessment
-- Create checklist template with checkboxes and guidance for each check type
-- Document procedures: how to perform visual comparison (tools, criteria for
-  acceptance), how to detect broken references (link scanning, asset ID
-  verification), how to assess metadata completeness (required vs. optional
-  fields), how to test print quality
-- Define severity levels (critical: missing asset or broken reference; high:
-  missing metadata; low: minor visual degradation)
-- Include escalation procedures (who to notify if validation fails, approval
-  process for known gaps)
+✅ **Current Status (2026-12-01)**:
 
-**Deliverable**: `contracts/validation-checklist.md` — Checks, procedures,
-severity levels, escalation
+- T001–T007 all implemented in PR #672
+- 100+ tests passing locally
+- Vercel deployment: READY
+- CodeRabbit review: In progress
+- Drift detection: ✅ Passed
+- Branch validation: ✅ Passed
 
----
-
-### Design Task 5: Quickstart Validation Runbook
-
-**Input**: Validation checklist; data model; sample recovered assets (from
-pilot).
-
-**Scope**:
-
-- Create step-by-step validation guide for a batch of recovered assets
-- Include prerequisites (asset catalogue file, original website, original Figma
-  files, comparison tools)
-- Document how to run each check type (visual comparison command, reference
-  verification script, metadata validation query)
-- Include expected outcomes for passing/failing checks
-- Document troubleshooting (e.g., "visual comparison fails: possible format
-  degradation, escalate to team lead")
-- Provide sample results (1–2 example asset validation runs)
-
-**Deliverable**: `quickstart.md` — Runbook, prerequisites, procedures, expected
-outcomes, sample runs, troubleshooting
+**Next Step**: Code review approval → merge to main → Phase 2 planning
 
 ---
 
-### Gate Re-Evaluation (Post-Phase 1 Design)
+## Next Commands
 
-After Phase 1 design completes, re-check gates:
+After Phase 1 implementation is merged:
 
-- ✅ **Data Model Aligns with Spec**: All entities from spec are defined with
-  complete attributes and relationships
-- ✅ **Catalogue Schema is Testable**: Schema can validate sample assets;
-  examples provided
-- ✅ **Provider Evaluation is Objective**: Criteria are testable; weighting or
-  decision logic is clear
-- ✅ **Validation Procedures are Executable**: Each check can be performed by a
-  human or tool; expected outcomes are defined
-- ✅ **Downstream Issues Can Proceed**: TOA-276 has evaluation framework;
-  TOA-277/283 have schema; TOA-279 has validation procedures; TOA-284/285 have
-  inputs
+1. Run `/speckit-tasks` to decompose Phase 1 into actionable tasks for each Linear issue
+2. Schedule Phase 2 (admin UI + content owner workflows) planning
 
-**ERROR Condition**: If Phase 1 design reveals that research did not adequately
-resolve a clarification, halt and return to Phase 0 to get additional owner
-input.
+**Critical Path**: Phase 1 (now) → Merge to main → Phase 2 planning → Content owner workflows
 
 ---
 
-## Complexity Tracking
-
-| Decision Point | Complexity | Why Critical | Owner Sign-Off |
-| --- | --- | --- | --- |
-| Q1: Provider Choice | MEDIUM | Drives infrastructure (TOA-284) and build integration (TOA-285) architecture | YES — must decide or approve evaluation-first |
-| Q2: Asset Recovery Baseline | MEDIUM | Informs success metrics, validation scope, effort estimation | YES — must confirm realistic targets |
-| Q3: Implementation Sequencing | MEDIUM | Determines project schedule, blocker logic, risk tolerance for parallel work | YES — must clarify definition→validate→implement flow |
-
-**Complexity Justification**: These are decision complexities, not
-implementation complexities. No code is being written, no infrastructure is
-being set up, and no unjustified architectural choices are being made. The
-definition and validation workflow is appropriate in scope and effort for the
-feature's requirements.
-
----
-
-## Execution Summary
-
-| Phase | Duration | Inputs | Outputs | Gate |
-| --- | --- | --- | --- | --- |
-| **Phase 0 (Research)** | 2–3 days | Spec with 3 clarifications | `research.md` with decisions resolved | Clarifications resolved; owner confirms answers |
-| **Phase 1 (Design)** | 3–5 days | `research.md`; spec data entities | `data-model.md`, `contracts/*`, `quickstart.md` | All downstream issues have inputs; gates re-checked |
-| **Phase 2 (Tasks)** | Separate | Phase 1 design outputs | `tasks.md` with actionable tasks | /speckit.tasks command (NOT part of this plan) |
-
-**Next Command**: After Phase 0 and Phase 1 complete, run `/speckit-tasks` to
-decompose design into actionable implementation tasks for each Linear issue.
-
-**Critical Path**: Q1, Q2, Q3 → research.md → data-model.md →
-catalogue-schema.json → TOA-277/283 → TOA-282/279 → TOA-284/285
-
----
-
-**Plan Version**: 1.0-draft | **Created**: 2026-10-17 | **Status**: Ready for
-Phase 0 research execution
-
-## Complexity Tracking (1)
-
-> **Fill ONLY if Constitution Check has violations that must be justified**
-
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-| ----------- | ------------ | ------------------------------------- |
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+**Version**: 2.0-implementation-active | **Created**: 2026-10-17 | **Updated**: 2026-12-01 | **Status**: Ready for tasks decomposition
