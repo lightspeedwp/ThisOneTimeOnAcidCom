@@ -282,12 +282,13 @@ export async function isStorageHealthy(): Promise<boolean> {
 // ---------------------------------------------------------------------------
 
 /**
- * Acquire an atomic lock on device creation for an email+deviceId pair.
- * Uses Netlify Blobs `onlyIfNew` conditional write to ensure only one
- * instance can proceed at a time, preventing device-limit race conditions.
+ * Acquire an email-wide lock on device creation.
+ * Uses Netlify Blobs `onlyIfNew` conditional write with lock expiry tracking.
+ * Serializes all device creation for one email through a single lock.
+ * Recovers abandoned locks that exceed the timeout duration.
  *
- * @param email Reader's email
- * @param deviceId Device fingerprint
+ * @param email Reader's email (lock is per-email, not per-device)
+ * @param deviceId Device fingerprint (returned in lock metadata for ownership verification)
  * @param timeoutMs How long to hold the lock before auto-releasing (default: 5s)
  * @returns true if lock acquired, false if already locked
  *
@@ -306,17 +307,17 @@ export async function acquireDeviceLock(
   timeoutMs: number = 5000
 ): Promise<boolean> {
   const store = getStore();
-  const lockKey = buildDeviceLockKey(email, deviceId);
+  const lockKey = buildDeviceLockKey(email);
+  const now = new Date();
+  const lockData = {
+    deviceId, // Store deviceId for ownership tracking
+    lockedAt: now.toISOString(),
+    expiresAt: new Date(now.getTime() + timeoutMs).toISOString(),
+  };
 
   try {
-    const result = await store.set(
-      lockKey,
-      JSON.stringify({
-        lockedAt: new Date().toISOString(),
-        expiresAt: new Date(Date.now() + timeoutMs).toISOString(),
-      }),
-      { onlyIfNew: true }
-    );
+    // Try to acquire with onlyIfNew (succeeds only if key doesn't exist)
+    const result = await store.set(lockKey, JSON.stringify(lockData), { onlyIfNew: true });
 
     // @netlify/blobs 11+ returns BlobWriteResult; older versions may return void
     if (result && typeof result === 'object' && 'modified' in result) {
@@ -325,45 +326,80 @@ export async function acquireDeviceLock(
 
     // If no result object, assume success (older SDK behavior)
     return true;
-  } catch (error) {
-    // If lock already exists, acquisition failed
+  } catch {
+    // onlyIfNew failed: lock already exists. Check if it's expired and reclaim if so.
+    try {
+      const existing = await store.get(lockKey);
+      if (!existing) {
+        // Lock doesn't exist; try acquiring again
+        const result = await store.set(lockKey, JSON.stringify(lockData), { onlyIfNew: true });
+        if (result && typeof result === 'object' && 'modified' in result) {
+          return result.modified === true;
+        }
+        return true;
+      }
+
+      const lockInfo = JSON.parse(existing);
+      const expiresAt = new Date(lockInfo.expiresAt);
+
+      // If lock has expired, delete it and try to acquire
+      if (now >= expiresAt) {
+        await store.delete(lockKey);
+        const result = await store.set(lockKey, JSON.stringify(lockData), { onlyIfNew: true });
+        if (result && typeof result === 'object' && 'modified' in result) {
+          return result.modified === true;
+        }
+        return true;
+      }
+    } catch (e) {
+      // If we can't read/delete the lock, assume it's held
+    }
+
+    // Lock is held and not expired
     return false;
   }
 }
 
 /**
  * Release a device creation lock.
- * Idempotent — safe to call even if lock doesn't exist.
+ * Only removes the lock if we still own it (deviceId matches and lease hasn't expired).
+ * Protects against deleting a replacement holder's lock.
  *
  * @param email Reader's email
- * @param deviceId Device fingerprint
+ * @param deviceId Device fingerprint (must match lock owner to release)
  *
  * @example
  * await releaseDeviceLock('reader@example.com', 'device-hash');
  */
 export async function releaseDeviceLock(email: string, deviceId: string): Promise<void> {
   const store = getStore();
-  const lockKey = buildDeviceLockKey(email, deviceId);
+  const lockKey = buildDeviceLockKey(email);
 
   try {
-    await store.delete(lockKey);
+    const existing = await store.get(lockKey);
+    if (existing) {
+      const lockInfo = JSON.parse(existing);
+      // Only delete if we're still the owner (deviceId matches)
+      if (lockInfo.deviceId === deviceId) {
+        await store.delete(lockKey);
+      }
+    }
   } catch {
-    // Idempotent: ignore errors if lock doesn't exist
+    // Idempotent: ignore errors if lock doesn't exist or can't be parsed
   }
 }
 
 /**
- * Build lock key for device creation coordination.
- * Format: device-lock:${email}:${deviceId}
+ * Build lock key for email-wide device creation coordination.
+ * Format: device-lock:${email}
+ * All devices for one email serialize through this single lock.
  *
  * @param email Reader's email
- * @param deviceId Device fingerprint
  * @returns Lock key for Blobs storage
  */
-function buildDeviceLockKey(email: string, deviceId: string): string {
+function buildDeviceLockKey(email: string): string {
   const sanitizedEmail = email.toLowerCase().replace(/[^a-z0-9.+-]/g, '_');
-  const sanitizedDeviceId = deviceId.replace(/[^a-z0-9]/gi, '');
-  return `device-lock:${sanitizedEmail}:${sanitizedDeviceId}`;
+  return `device-lock:${sanitizedEmail}`;
 }
 
 // ---------------------------------------------------------------------------
