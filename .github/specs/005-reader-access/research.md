@@ -27,7 +27,7 @@ No provider, network, runtime or deployment check was run for this research.
 ## R-03 Protected edition source and delivery
 
 - **Status**: ⏸️ **BLOCKER** (Decision 2 / Decision 11) — Must be resolved before RA-T028 commits chapters 1–4
-- **Decision (constraint)**: The protected edition must be readable only by the chapter function. It must not be matched by the eager `import.meta.glob` in `src/app/utils/bookContentLoader.ts`, which bundles every file matched by `BOOK_SOURCE_GLOBS` into the client. 
+- **Decision (constraint)**: The protected edition must be readable only by the chapter function. It must not be matched by the eager `import.meta.glob` in `src/app/utils/bookContentLoader.ts`, which bundles every file matched by `BOOK_SOURCE_GLOBS` into the client.
 - **Blocker**: This repository is **public**. Any Git-tracked location (including `src/server/book/`) exposes chapters in clone/Git history forever. RA-004 (browser/application access) does not cover repository access. Must resolve storage location before committing manuscript.
 - **Current state (static inspection at `d3b0694`)**: `content/` has moved to `src/content/` (PR #608). `BOOK_SOURCE_GLOBS` in `src/app/utils/bookContentSource.ts` now matches only `/src/content/book/<dir>/*.md` for the six chapter directories (`00-front-matter` … `05-back-matter`), so the planning documents at the `src/content/book/` root are excluded, but the manuscript chapters in those directories are bundled.
 - **Storage options to resolve**:
@@ -156,7 +156,7 @@ No provider, network, runtime or deployment check was run for this research.
   - Storage: HttpOnly Secure SameSite=Lax first-party cookie with opaque 256-bit token (browser-wide)
   - Sync mechanism: Broadcast Channel API (native, low overhead)
   - Race handling: Recovery-first per Linear v1.13.0; Tab 1 loss blocks Tab 2 from claiming same code; Tab 2 must request fresh
-- **Rationale**: 
+- **Rationale**:
   - **HttpOnly** prevents JavaScript from reading the cookie (stops credential leakage via `document.cookie`), but injected scripts can still make authenticated requests and read responses
   - **Secure** requires HTTPS transport only
   - **SameSite=Lax** mitigates CSRF by preventing cookie send on cross-site requests (except safe GET), but same-site sibling origins can still send requests with Lax cookie; requires server-side CSRF token validation for complete protection
