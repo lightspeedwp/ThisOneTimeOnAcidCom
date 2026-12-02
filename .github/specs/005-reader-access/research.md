@@ -121,7 +121,7 @@ All 8 owner decisions resolved in systematic interview session. See decision-req
 - **Maps to**: RA-T028, R-03, Constitution IV
 
 ### Decision 4: Recovery Mechanics (R-09)
-- **Choice**: 
+- **Choice**:
   - Duration: 30 days (same as fresh verify)
   - Start event: Rolling from last activity
   - Linked tabs: Shared HttpOnly cookie with Broadcast Channel API sync
