@@ -616,11 +616,21 @@
   }
   
   /* Disable neon pulse (high GPU usage) */
-  @keyframes neonPulse,
-  @keyframes neonPulsePurple,
+  @keyframes neonPulse {
+    0%, 100% {
+      box-shadow: none;
+    }
+  }
+
+  @keyframes neonPulsePurple {
+    0%, 100% {
+      box-shadow: none;
+    }
+  }
+
   @keyframes neonPulsePink {
-    0%, 100% { 
-      box-shadow: none; 
+    0%, 100% {
+      box-shadow: none;
     }
   }
 }
