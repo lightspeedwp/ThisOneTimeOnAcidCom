@@ -24,7 +24,7 @@ This guide documents the implementation of Spec 007: Book Distribution Pages, a 
 
 ### Frontend Stack
 
-```
+```text
 Frontend Layer:
 ├── src/pages/
 │   ├── NewsletterPage.tsx           (Newsletter signup landing)
@@ -53,7 +53,7 @@ Frontend Layer:
 
 ### Backend Layer
 
-```
+```text
 Backend (Netlify Functions):
 ├── netlify/functions/api/
 │   ├── subscribe-newsletter.ts      (Newsletter signup handler)
@@ -73,7 +73,7 @@ Backend (Netlify Functions):
 
 ### Data Storage
 
-```
+```text
 Netlify Blobs:
 ├── subscribers/{email}              (Subscriber records + status)
 ├── reader-sessions/{token}          (Active reader sessions)
@@ -379,7 +379,7 @@ npx playwright test tests/e2e/sharing.spec.ts
 
 ### Current Performance Targets
 
-```
+```text
 Chapter Load Time:  <2 seconds (from click to scroll)
 Theme Toggle:       <100ms (instant appearance)
 Verification Email: <60 seconds from submit to inbox
