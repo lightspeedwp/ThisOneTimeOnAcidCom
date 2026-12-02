@@ -1,7 +1,7 @@
 # T010: Asset Selection & Staging — Phase 1b Recovery Pilot
 
-**Status:** ✅ Complete  
-**Executed:** 2026-10-17  
+**Status:** ✅ Complete
+**Executed:** 2026-10-17
 **Acceptance Criteria:** All met
 
 ---

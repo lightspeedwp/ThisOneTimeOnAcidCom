@@ -1,7 +1,7 @@
 # Phase 3: Session Management — End-to-End Validation Guide
 
-**Purpose**: Runnable scenarios proving Phase 3 implementation is complete and correct  
-**Prerequisites**: Phase 2 (email verification) implementation deployed  
+**Purpose**: Runnable scenarios proving Phase 3 implementation is complete and correct
+**Prerequisites**: Phase 2 (email verification) implementation deployed
 **Test Environment**: Staging or local development environment
 
 ---
@@ -50,7 +50,7 @@ Before running these scenarios, verify:
    # Check cookie is set (HttpOnly, Secure, SameSite=Lax)
    curl -v http://localhost:8888/api/reader/chapter/01-part-1
    ```
-   **Expected**: 
+   **Expected**:
    - Response includes `Set-Cookie: sessionToken=...` (first request after verify)
    - Cookie has `HttpOnly`, `Secure`, `SameSite=Lax` flags
    - Chapter content returned (200 OK)
@@ -129,7 +129,7 @@ Before running these scenarios, verify:
      http://localhost:8888/api/reader/session/info
    ```
    **Response**: `expiresAt: 2026-12-19T14:00:00Z` (now + 30 days)
-   
+
    **Verify**: `expiresAt` is now approximately 30 days from current time
 
 4. **Activity after 29 days** (simulate with time travel or delayed test):
@@ -341,7 +341,7 @@ Before running these scenarios, verify:
    ```bash
    curl -H "Cookie: sessionToken=..." \
      http://localhost:8888/api/reader/chapter/01-part-1
-   
+
    # Then check session info again
    curl -H "Cookie: sessionToken=..." \
      http://localhost:8888/api/reader/session/info
@@ -352,7 +352,7 @@ Before running these scenarios, verify:
    ```bash
    curl -X POST http://localhost:8888/api/reader/session/logout \
      -H "Cookie: sessionToken=..."
-   
+
    # Check session details (admin endpoint)
    curl http://localhost:8888/api/reader/session/admin/info?email=test-reader@example.com
    ```
@@ -485,7 +485,7 @@ time curl -X POST http://localhost:8888/api/reader/verify \
 time curl -H "Cookie: sessionToken=..." \
   http://localhost:8888/api/reader/chapter/01-part-1
 # Target: <100ms, Acceptable: <200ms
-```
+```txt
 
 ---
 

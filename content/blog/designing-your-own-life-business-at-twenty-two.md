@@ -116,4 +116,4 @@ My path says: identify what makes you come alive, then engineer your entire exis
 Twenty-three years in, I stand by that decision.
 
 *Interested in the LightSpeed story? Read more about the team, the BarCamp 2006 pivot, and the AI transformation on the [About LightSpeed](/about/lightspeed) page.*
-    
+

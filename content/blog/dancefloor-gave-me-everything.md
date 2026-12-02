@@ -61,4 +61,4 @@ Here is something I only understood after my ADHD diagnosis at forty: the dancef
 **Community as anchor.** The ADHD brain struggles with executive function — planning, organising, following through. But community provides external structure. The festival calendar is the schedule. The friends are the accountability. The dancefloor is the destination. You don't need to plan when the community plans for you.
 
 The evolution from psytrance purist to house and techno appreciation was not betrayal — it was growth. The dancefloor remains sacred. Not as escape from life but as deeper engagement with it. The genre changes, the BPM shifts, the venue evolves. But the fundamental truth is permanent: the dancefloor is where I am most myself.
-    
+

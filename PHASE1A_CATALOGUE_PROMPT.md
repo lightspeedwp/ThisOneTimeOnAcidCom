@@ -1,7 +1,7 @@
 # Phase 1a: Media Library Asset Catalogue Population
 
-**Branch:** `task/media-library-catalogue-phase1a`  
-**Status:** Ready for implementation  
+**Branch:** `task/media-library-catalogue-phase1a`
+**Status:** Ready for implementation
 **Sprint:** Week 1 (parallel with TOA-280 recovery pilot and TOA-284 infrastructure)
 
 ---
@@ -186,8 +186,8 @@ Related Linear issues (all updated with reconciliation status):
 
 ## Next Session Instructions
 
-**Branch:** task/media-library-catalogue-phase1a ✅ Ready  
-**Validation:** Already passed  
+**Branch:** task/media-library-catalogue-phase1a ✅ Ready
+**Validation:** Already passed
 
 **Start with:**
 1. Run `/speckit-implement` to break Phase 1a into tasks

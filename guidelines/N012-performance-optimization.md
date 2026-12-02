@@ -1,8 +1,8 @@
 # N012: Performance Optimization Guidelines
 
-**Document ID:** N012  
-**Category:** Organization (Performance)  
-**Authority:** D3 (Design Authority: WCAG 2.2 AAA); D4 (N-Document Approvals)  
+**Document ID:** N012
+**Category:** Organization (Performance)
+**Authority:** D3 (Design Authority: WCAG 2.2 AAA); D4 (N-Document Approvals)
 **Last Updated:** 2026-11-09
 
 ## Purpose

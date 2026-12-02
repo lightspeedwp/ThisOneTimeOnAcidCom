@@ -75,7 +75,7 @@ Phase 1b uses three primary data structures:
     }
   ]
 }
-```
+```txt
 
 **Field Definitions**:
 
@@ -156,7 +156,7 @@ Phase 1b uses three primary data structures:
     }
   ]
 }
-```
+```txt
 
 **Field Definitions**:
 
@@ -202,7 +202,7 @@ Phase 1b uses three primary data structures:
   "extractedAt": "2026-10-18T14:34:56Z",
   "validatedAt": "2026-10-18T15:45:00Z"
 }
-```
+```txt
 
 **Field Definitions** (new to Phase 1b):
 
@@ -222,7 +222,7 @@ Phase 1b uses three primary data structures:
 
 ## Relationships
 
-```
+```txt
 FULL-CATALOGUE.json (Phase 1a)
     ↓ (select 10-15 assets)
 pilot-selection.json (T010 output)
@@ -234,7 +234,7 @@ validation-report.json (T013 output)
 FULL-CATALOGUE.json (updated by T014)
     ↓ (synthesize findings + metrics)
 RECOVERY-PILOT-REPORT.md (T015 output)
-```
+```txt
 
 ---
 

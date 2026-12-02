@@ -22,9 +22,9 @@ Organik is a premier psytrance festival in South Africa, known for its intimate 
 
 ## Location
 
-**Venue:** TBC  
-**City:** Western Cape  
-**Country:** South Africa  
+**Venue:** TBC
+**City:** Western Cape
+**Country:** South Africa
 
 Organik takes place in carefully selected outdoor venues across the Western Cape, chosen for their natural beauty, acoustic properties, and accessibility for the Cape Town psytrance community.
 

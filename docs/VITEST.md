@@ -1,7 +1,7 @@
 # Vitest Configuration Guide
 
-**Status:** Phase 2 Implementation Complete (2026-11-09)  
-**Replaces:** Jest (for scripts/ tests only)  
+**Status:** Phase 2 Implementation Complete (2026-11-09)
+**Replaces:** Jest (for scripts/ tests only)
 **Scope:** scripts/ directory unit tests via Vitest
 
 ---
@@ -231,13 +231,13 @@ Coverage reporters are configured in `vitest.config.ts`:
 
 ## Troubleshooting
 
-**Q: Tests fail with "jest is not defined"**  
+**Q: Tests fail with "jest is not defined"**
 A: Ensure the test file imports `import { vi } from 'vitest'` and uses `vi.*` instead of `jest.*`.
 
-**Q: Mock not working as expected**  
+**Q: Mock not working as expected**
 A: Check that `vi.mock()` is called at the top level (module scope), not inside a test.
 
-**Q: Test timeout**  
+**Q: Test timeout**
 A: Increase the timeout in `vitest.config.ts` or per-test:
 ```javascript
 test('slow operation', async () => {
@@ -245,13 +245,13 @@ test('slow operation', async () => {
 }, 30000); // 30 second timeout
 ```
 
-**Q: Environment variable changes not working**  
+**Q: Environment variable changes not working**
 A: Use `vi.stubEnv()` instead of direct `process.env` assignment:
 ```javascript
 vi.stubEnv('NODE_ENV', 'test');
 ```
 
-**Q: Want to use Jest config?**  
+**Q: Want to use Jest config?**
 A: Vitest does not read `jest.config.js`. Use `vitest.config.ts` (or `vitest.config.js`) for Vitest-specific configuration. If migrating from Jest, rewrite relevant options into Vitest's config format.
 
 ---
@@ -289,5 +289,5 @@ A: Vitest does not read `jest.config.js`. Use `vitest.config.ts` (or `vitest.con
 
 ---
 
-**Maintainer:** Claude Haiku 4.5  
+**Maintainer:** Claude Haiku 4.5
 **Last Updated:** 2026-11-09

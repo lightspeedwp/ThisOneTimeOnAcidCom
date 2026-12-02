@@ -70,4 +70,4 @@ Raw honesty. Wild adventures. Deep introspection. The intersection of psychedeli
 If you've ever felt like you were running incompatible software in a world designed for someone else's operating system, this book is for you.
 
 *Stay tuned for chapter previews and excerpts as they're written. This is a work in progress, and I'll be sharing the journey as it unfolds.*
-    
+

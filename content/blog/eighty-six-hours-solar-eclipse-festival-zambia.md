@@ -61,4 +61,4 @@ Some of those people are still in our lives twenty-five years later. Scattered a
 The return journey was another eighty-six hours. The same bus, the same borders, the same distance. But we were different people. Barbara and I were bonded in a way that ordinary dating never achieves. We had survived something wild together, and that shared survival became the foundation of a relationship that would shape the next two decades.
 
 I came home knowing two things I hadn't known before: that the world is generous beyond measure if you say yes to it, and that the people you meet at the edges of your comfort zone become the most important people in your life. Solipse was the first journey. It set the template for everything that followed.
-    
+

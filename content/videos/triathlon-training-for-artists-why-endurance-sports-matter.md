@@ -70,12 +70,12 @@ The more disciplined my training, the more freedom I have in my creative practic
 
 Here's what a typical week looks like when I'm in full training mode:
 
-**Monday:** Swim (technique work, 2km)  
-**Tuesday:** Run (intervals, 10km)  
-**Wednesday:** Bike (long ride, 80-100km)  
-**Thursday:** Swim (endurance, 3km)  
-**Friday:** Run (easy pace, 8km)  
-**Saturday:** Bike + Run (brick workout, 60km + 5km)  
+**Monday:** Swim (technique work, 2km)
+**Tuesday:** Run (intervals, 10km)
+**Wednesday:** Bike (long ride, 80-100km)
+**Thursday:** Swim (endurance, 3km)
+**Friday:** Run (easy pace, 8km)
+**Saturday:** Bike + Run (brick workout, 60km + 5km)
 **Sunday:** Long run (15-20km)
 
 Total: 10-15 hours per week. Every week. Year-round.

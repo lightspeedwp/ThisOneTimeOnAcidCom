@@ -1,6 +1,6 @@
 # WordPress-Aligned Preset System
 
-**Version:** 1.0.0  
+**Version:** 1.0.0
 **Last Updated:** January 2025
 
 Complete guide to the WordPress theme.json-aligned design token system for the Ash Shaw Makeup Portfolio.
@@ -497,7 +497,7 @@ Since WordPress doesn't have `border.widthSizes`, use custom tokens:
 :root {
   /* Existing variables (keep for now) */
   --text-hero-h1: clamp(2.25rem, 6vw, 7.5rem);
-  
+
   /* New WordPress-aligned variables */
   --wp--preset--font-size--hero: clamp(2.25rem, min(4vw + 1rem, 3vh + 2rem), 7.5rem);
 }
@@ -612,6 +612,6 @@ Since WordPress doesn't have `border.widthSizes`, use custom tokens:
 
 ---
 
-**Last Updated:** January 2025  
-**Version:** 1.0.0  
+**Last Updated:** January 2025
+**Version:** 1.0.0
 **Maintained by:** Ash Shaw Portfolio Team

@@ -114,31 +114,31 @@ Apply:
 
 ### Bug Report
 
-```
+```txt
 type:bug
 priority:high
 area:design
 status:needs-triage
-```
+```txt
 
 ### Feature Request
 
-```
+```txt
 type:feature
 priority:normal
 area:content
 meta:good-first-issue
-```
+```txt
 
 ### Documentation Update
 
-```
+```txt
 type:documentation
 priority:normal
 area:documentation
 status:in-progress
 meta:has-pr
-```
+```txt
 
 ## References
 

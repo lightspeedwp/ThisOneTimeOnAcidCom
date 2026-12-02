@@ -17,9 +17,9 @@ Validate branch names against the repository branching strategy to ensure consis
 
 All branches must follow this pattern:
 
-```
+```txt
 {type}/{scope}-{title}
-```
+```txt
 
 Where:
 - **type** – Work type (required, one value)
@@ -125,7 +125,7 @@ Use the deterministic validation script to check branch names before pushing:
 
 ```bash
 node scripts/validate-branch-name.js [--branch <name>]
-```
+```txt
 
 ### Example Usage
 
@@ -138,7 +138,7 @@ node scripts/validate-branch-name.js --branch feat/my-feature
 
 # Expected output
 Branch 'feat/my-feature' matches the repository branching strategy.
-```
+```txt
 
 ### Exit Codes
 
@@ -163,7 +163,7 @@ The script outputs structured results:
     "title": "feature"
   }
 }
-```
+```txt
 
 ## Integration with Pre-commit / Pre-push
 
@@ -177,13 +177,13 @@ Add to `.git/hooks/pre-push`:
 #!/bin/bash
 node scripts/validate-branch-name.js
 exit $?
-```
+```txt
 
 ### Make Executable
 
 ```bash
 chmod +x .git/hooks/pre-push
-```
+```txt
 
 ## Validation Steps
 
@@ -194,7 +194,7 @@ Before pushing a branch:
 ```bash
 # Verify your branch name follows the pattern
 git branch --show-current
-```
+```txt
 
 Expected format: `type/scope-title`
 
@@ -204,7 +204,7 @@ Expected format: `type/scope-title`
 npm run validate:branch-name
 # or
 node scripts/validate-branch-name.js
-```
+```txt
 
 ### 3. Manual Verification
 
@@ -223,7 +223,7 @@ node scripts/validate-branch-name.js
 ```bash
 # Rename local branch
 git branch -m wrong-branch-name feat/correct-feature-name
-```
+```txt
 
 ### Already pushed with wrong name?
 
@@ -238,7 +238,7 @@ git push origin --delete old-name
 
 # Push renamed branch
 git push -u origin new-name
-```
+```txt
 
 ### Validation fails but branch looks correct?
 
@@ -269,7 +269,7 @@ git push -u origin feat/your-feature
 
 # 6. Create PR when ready (not automatic)
 # [create PR in GitHub UI]
-```
+```txt
 
 ## Integration with Automation
 

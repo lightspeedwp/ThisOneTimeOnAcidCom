@@ -1,8 +1,8 @@
 # Security Audit Report
 
 **Date:** 2026-10-25\
-**Scope:** Full site security audit (OWASP Top 10, dependency scanning, data protection)  
-**Authority:** Security Team  
+**Scope:** Full site security audit (OWASP Top 10, dependency scanning, data protection)
+**Authority:** Security Team
 **Status:** Audit Complete — Remediation Plan Active
 
 ---
@@ -73,8 +73,8 @@ Comprehensive security audit of this-one-time-on-acid.com completed 2026-10-25. 
 | **TypeScript** | 5.x | ✅ CURRENT | Type safety |
 | **Tailwind CSS** | 3.x | ✅ CURRENT | Latest |
 
-**Scan Frequency**: Weekly via Dependabot  
-**Last Scan**: 2026-10-25 (Clean)  
+**Scan Frequency**: Weekly via Dependabot
+**Last Scan**: 2026-10-25 (Clean)
 **Note**: Supabase and Prisma not in use (static site deployment)
 
 ---
@@ -96,6 +96,6 @@ Comprehensive security audit of this-one-time-on-acid.com completed 2026-10-25. 
 
 ---
 
-**Next Review:** 2026-12-15  
-**Maintained by:** Security Team  
+**Next Review:** 2026-12-15
+**Maintained by:** Security Team
 **Incident Contact:** security@lightspeedwp.agency

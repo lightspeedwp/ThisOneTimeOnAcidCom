@@ -43,4 +43,4 @@ I finished matric at age seventeen. When I look back at what I'm most proud of f
 That thread — the self-directed, autonomous, "I'll figure it out myself' energy — never went away. It's the same thread that runs through LightSpeed, through the festival life, through the UV art practice, through the cycling pilgrimages to festivals decades later.
 
 The bicycle was the first thing that matched the wiring. The dancefloor was the second. The paintbrush was the third. But they all share the same quality: they demand exactly what I have to give, and in return, they give me a place to be fully myself.
-    
+

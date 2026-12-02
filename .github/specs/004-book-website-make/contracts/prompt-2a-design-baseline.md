@@ -1,8 +1,8 @@
 # Figma Make Prompt 2A: Design System Baseline Export
 
-**Status**: ✅ UNBLOCKED  
-**Priority**: P1  
-**Prompt ID**: 2A  
+**Status**: ✅ UNBLOCKED
+**Priority**: P1
+**Prompt ID**: 2A
 **Type**: design-baseline
 
 ---
@@ -123,7 +123,7 @@ Claude produces **two files**:
   --font-heading-size-32: 32px;
   --font-heading-size-40: 40px;
   --font-heading-size-48: 48px;
-  
+
   --font-body: 'Inter';
   --font-body-weight-400: 400;
   --font-body-weight-500: 500;
@@ -186,7 +186,7 @@ Claude produces **two files**:
   --form-input-error-text: #FF6B6B;
   --form-input-placeholder: var(--color-warm-brown);
 }
-```
+```txt
 
 #### 2. `design-tokens.json` (Design Token Format)
 
@@ -251,19 +251,19 @@ Claude produces **two files**:
     "form": { "bg": "#171722", "border": "#171722", "focused_border": "#FF3AAE" }
   }
 }
-```
+```txt
 
 ### Validation Criteria
 
-✅ CSS file is valid and parses correctly  
-✅ JSON file is valid and parses correctly  
-✅ All 9 shared palette primitives present  
-✅ 9 dark-theme variables (approved) with exact hex values  
-✅ 9 light-theme variables (flagged as pending approval)  
-✅ All component variables exported (Button, Card, Navigation, Form)  
-✅ Typography values match baseline (Space Grotesk headings, Inter body)  
-✅ Unapproved candidates (R3, T1, RT2, C1) NOT present  
-✅ Acceptance criteria CR-2A.1 through CR-2A.6 explicitly addressed  
+✅ CSS file is valid and parses correctly
+✅ JSON file is valid and parses correctly
+✅ All 9 shared palette primitives present
+✅ 9 dark-theme variables (approved) with exact hex values
+✅ 9 light-theme variables (flagged as pending approval)
+✅ All component variables exported (Button, Card, Navigation, Form)
+✅ Typography values match baseline (Space Grotesk headings, Inter body)
+✅ Unapproved candidates (R3, T1, RT2, C1) NOT present
+✅ Acceptance criteria CR-2A.1 through CR-2A.6 explicitly addressed
 
 ### Acceptance Criteria
 

@@ -1,7 +1,7 @@
 # Journal & Blog Preview Patterns (N022)
 
-**Version:** 1.0.0  
-**Status:** Canonical Reference  
+**Version:** 1.0.0
+**Status:** Canonical Reference
 **Last Updated:** 2026-10-25
 
 ---

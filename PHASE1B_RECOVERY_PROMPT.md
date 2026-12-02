@@ -1,7 +1,7 @@
 # Phase 1b: Media Library Asset Recovery Pilot
 
-**Branch:** `task/media-library-recovery-phase1b`  
-**Status:** Ready for implementation  
+**Branch:** `task/media-library-recovery-phase1b`
+**Status:** Ready for implementation
 **Sprint:** Week 1 (parallel with Phase 1a catalogue & Phase 1c infrastructure)
 
 ---
@@ -226,7 +226,7 @@ Related Linear issues (parallel work):
 
 ## Next Session Instructions
 
-**Branch:** `task/media-library-recovery-phase1b` ✅ Created  
+**Branch:** `task/media-library-recovery-phase1b` ✅ Created
 
 **Start with:**
 1. Run `/speckit-implement` to break Phase 1b into actionable tasks (T010–T015)

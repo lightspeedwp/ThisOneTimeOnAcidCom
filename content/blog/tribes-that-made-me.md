@@ -64,7 +64,7 @@ No single tribe defines me. The intersection of all of them does.
 The psytrance dancefloor taught me to move. The WordPress community taught me to build. The Berlin scene taught me to be unapologetically myself. The endurance sports taught me discipline. The mountain taught me humility. The bicycle taught me freedom.
 
 The overlap is the identity. We are the sum of our tribes. And these are mine.
-    
+
 
 
 ## FAQs

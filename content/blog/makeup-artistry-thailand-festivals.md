@@ -71,4 +71,4 @@ I love the *Sabai Sabai* (relax, chill) attitude. Everyone is there to connect w
 I've painted faces of people from 50 different countries here, all united by the beat. If you ever get the chance to experience a Thai festival, GO. And let me know—I might just be there with my brushes ready! 🌴✨
 
 **Planning a trip to Thailand? [Get in touch](#contact)!**
-    
+

@@ -1,8 +1,8 @@
 # T152: SC-004 Execution Model Pivot — Approval Recording
 
-**Date**: 2026-12-01  
-**Task**: T152 — Record SC-004 Execution Model Pivot approval  
-**Approver**: Ash (ashley@lightspeedwp.agency)  
+**Date**: 2026-12-01
+**Task**: T152 — Record SC-004 Execution Model Pivot approval
+**Approver**: Ash (ashley@lightspeedwp.agency)
 **Status**: ✅ APPROVED
 
 ---
@@ -43,9 +43,9 @@ We will:
 
 ## Approval
 
-**Approver**: Ash  
-**Approved**: 2026-12-01 at 22:40 UTC  
-**Authority**: Project Owner  
+**Approver**: Ash
+**Approved**: 2026-12-01 at 22:40 UTC
+**Authority**: Project Owner
 
 ✅ **SC-004 Execution Model Pivot is APPROVED and LOCKED**
 

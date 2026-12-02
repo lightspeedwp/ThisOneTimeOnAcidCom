@@ -43,17 +43,17 @@ cd /home/user/ThisOneTimeOnAcidCom
 
 # Run existing connectivity test (from T011)
 node scripts/test-figma-access.js
-```
+```txt
 
 **Expected Outcome**:
-```
+```txt
 ✓ Authentication: PASSED (token valid)
 ✓ Make Project Access: PASSED (file found)
 ✓ Asset Node Fetch: PASSED (sample node retrieved)
 ✓ Asset Export: PASSED (export URL obtained)
 
 Exit code 0 (all tests pass)
-```
+```txt
 
 **If Fails**:
 - Check .env credentials (FIGMA_API_TOKEN, FIGMA_MAKE_FILE_KEY)
@@ -74,12 +74,12 @@ node scripts/extract-figma-assets.js
 # Verify output
 ls -la recovered-assets/
 cat recovered-assets/extraction-manifest.json | jq .
-```
+```txt
 
 **Expected Outcome**:
 
 Directory structure:
-```
+```txt
 recovered-assets/
 ├── hero/
 │   ├── heroImage1.png      (success, dimensions 1200×900)
@@ -95,7 +95,7 @@ recovered-assets/
 │   └── [other categories]
 ├── extraction-manifest.json
 └── [total 10–15 PNG files + manifest]
-```
+```txt
 
 Manifest summary:
 ```json
@@ -106,7 +106,7 @@ Manifest summary:
   "fallback": 2,
   "failed": 0
 }
-```
+```txt
 
 **Success Criteria**:
 - ≥80% recovery rate: At least 8 of 10 assets with recoveryStatus="recovered" ✓
@@ -131,7 +131,7 @@ node scripts/validate-extracted-assets.js
 
 # Verify output
 cat recovered-assets/validation-report.json | jq .
-```
+```txt
 
 **Expected Outcome**:
 
@@ -162,7 +162,7 @@ Validation report structure:
     }
   ]
 }
-```
+```txt
 
 **Success Criteria**:
 - All recovered PNG files are readable (magic bytes `89 50 4E 47`) ✓
@@ -195,7 +195,7 @@ cp .github/reports/toa-media-library/FULL-CATALOGUE.json .github/reports/toa-med
 # Verify updates
 jq '.assets[] | select(.recoveryStatus != null) | {assetId, recoveryStatus}' \
   .github/reports/toa-media-library/FULL-CATALOGUE.json | head -5
-```
+```txt
 
 **Expected Outcome**:
 
@@ -219,7 +219,7 @@ Sample catalogue entries (updated):
     "validatedAt": "2026-10-18T15:45:30Z"
   }
 ]
-```
+```txt
 
 **Success Criteria**:
 - All 12 sampled assets have recoveryStatus set ✓
@@ -247,7 +247,7 @@ Sample catalogue entries (updated):
 # Verify report structure
 head -50 RECOVERY-PILOT-REPORT.md
 grep -c "^##" RECOVERY-PILOT-REPORT.md  # Should have 7+ sections
-```
+```txt
 
 **Expected Report Sections**:
 1. Pilot Overview (objectives, results summary)
@@ -299,7 +299,7 @@ node scripts/validate-extracted-assets.js  # ✓ Generates validation-report.jso
 # Day 5: Report generation
 # T015: Generate RECOVERY-PILOT-REPORT.md
 # [Synthesize findings; calculate Phase 2 estimate from measured metrics]
-```
+```txt
 
 ---
 

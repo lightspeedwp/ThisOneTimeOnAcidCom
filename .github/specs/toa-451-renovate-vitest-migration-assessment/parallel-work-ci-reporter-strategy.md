@@ -1,8 +1,8 @@
 # Parallel Work: Vitest CI Reporter Strategy
 
-**Status:** Preparation — awaiting implementation authority  
-**Purpose:** Resolve Jest → Vitest JSON format difference for CI comparison script  
-**Blocks:** Implementation of Phase 2 (Vitest CI integration)  
+**Status:** Preparation — awaiting implementation authority
+**Purpose:** Resolve Jest → Vitest JSON format difference for CI comparison script
+**Blocks:** Implementation of Phase 2 (Vitest CI integration)
 **Critical Decision:** Part 8, Decision 5 of assessment
 
 ---
@@ -40,12 +40,12 @@ The existing configuration already supports JSON output via the command-line `--
 **On base (contains jest.mock() calls — use Jest):**
 ```bash
 npx jest --config jest.config.js --ci --json --outputFile=jest-report.json
-```
+```txt
 
 **On head (Vitest mocks rewrites — use Vitest):**
 ```bash
 npx vitest run --config vitest.config.ts --reporter=json --outputFile=vitest-report.json
-```
+```txt
 
 **Why dual runners:** Base revision still contains `jest.mock()` calls which Vitest cannot resolve. Running Vitest on base produces suite failures that are not representative of jest-formatted tests, masking real regressions in head.
 
@@ -91,7 +91,7 @@ The comparison script `scripts/validation/compare-jest-failures.cjs` works uncha
     }
   ]
 }
-```
+```txt
 
 **Vitest 5.0.5 native format (same as Jest):**
 ```javascript
@@ -110,7 +110,7 @@ The comparison script `scripts/validation/compare-jest-failures.cjs` works uncha
     }
   ]
 }
-```
+```txt
 
 **Comparison logic unchanged:**
 
@@ -131,7 +131,7 @@ function parseReport(report) {
 }
 
 // Rest of comparison logic unchanged
-```
+```txt
 
 **Effort:** ~0 hours (no changes needed — native Vitest output matches Jest format)
 
@@ -248,7 +248,7 @@ The existing comparison script requires zero changes (it already handles both fo
   "openHandles": [],
   "wasInterrupted": false
 }
-```
+```txt
 
 ### Vitest Report (Full Example)
 ```json
@@ -297,7 +297,7 @@ The existing comparison script requires zero changes (it already handles both fo
     }
   ]
 }
-```
+```txt
 
 ---
 

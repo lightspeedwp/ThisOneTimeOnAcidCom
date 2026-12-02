@@ -1,7 +1,7 @@
 # Session Management API Contract
 
-**Specification**: Reader Access Session Management (Phase 3)  
-**Version**: 1.0  
+**Specification**: Reader Access Session Management (Phase 3)
+**Version**: 1.0
 **Status**: Design (Pre-implementation)
 
 ---
@@ -38,7 +38,7 @@ Cookie: (none; first request after verification)
   "verificationCode": "123456",
   "deviceFingerprint": "user-agent:iphone-safari|ip:1.2.3.4|tz:utc"
 }
-```
+```txt
 
 ### Response (201 Created)
 
@@ -52,7 +52,7 @@ Set-Cookie: sessionToken=<uuid>; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age
   "expiresAt": "2026-12-19T14:00:00Z",
   "message": "Session created. Access granted to chapters."
 }
-```
+```txt
 
 ### Error Responses
 
@@ -98,7 +98,7 @@ Set-Cookie: sessionToken=<uuid>; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age
 ```text
 GET /api/reader/chapter/01-part-1
 Cookie: sessionToken=<uuid>
-```
+```txt
 
 ### Validation Steps (must all pass)
 
@@ -116,7 +116,7 @@ X-Session-Valid: true
 X-Session-Expires: 2026-12-19T14:00:00Z
 
 (proceed to chapter endpoint)
-```
+```txt
 
 ### Error Response (401 Unauthorized)
 
@@ -129,7 +129,7 @@ Set-Cookie: sessionToken=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0
   "reason": "invalid_session|expired_session|not_found",
   "action": "reverify_email"
 }
-```
+```txt
 
 ### Implementation Details
 
@@ -149,7 +149,7 @@ const isTokenValid = constantTimeEqual(
   storedToken,
   providedToken
 );
-```
+```txt
 
 ---
 
@@ -166,7 +166,7 @@ Implicit in chapter access (no explicit renewal endpoint)
 ```text
 GET /api/reader/chapter/01-part-1
 Cookie: sessionToken=<uuid>
-```
+```txt
 
 ### Renewal Logic
 
@@ -176,14 +176,14 @@ On successful session validation:
   expiresAt ← now + 30 days
   chapterId ← accessed chapter ID
   → Update session in Blobs (atomic)
-```
+```txt
 
 ### Response Headers
 
 ```text
 X-Session-Renewed: true
 X-Session-New-Expiry: 2026-12-19T14:00:00Z
-```
+```txt
 
 ### Edge Cases
 
@@ -204,7 +204,7 @@ X-Session-New-Expiry: 2026-12-19T14:00:00Z
 ```text
 POST /api/reader/session/logout
 Cookie: sessionToken=<uuid>
-```
+```txt
 
 ### Response (200 OK)
 
@@ -216,7 +216,7 @@ Set-Cookie: sessionToken=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0
   "status": "logged_out",
   "message": "Session terminated. You have been signed out."
 }
-```
+```txt
 
 ### Logout Logic
 
@@ -252,7 +252,7 @@ if activeDeviceCount >= concurrentDeviceLimit:
     "limit": 2,
     "action": "select_device_to_terminate_or_reverify"
   }
-```
+```txt
 
 ### Terminate Device Session
 
@@ -266,7 +266,7 @@ POST /api/reader/device/:deviceId/logout
   "email": "reader@example.com",
   "confirmationToken": "sent_via_email"
 }
-```
+```txt
 
 **Response**: 200 (old device now has no session; new device can create session)
 
@@ -285,7 +285,7 @@ All errors follow consistent format:
     "reason": "<technical_reason>"
   }
 }
-```
+```txt
 
 ### Common Error Codes
 
@@ -313,7 +313,7 @@ SameSite: Lax (CSRF protection; allows cross-site navigation)
 Path: / (accessible site-wide)
 Domain: (implicit; same domain)
 Max-Age: 2592000 (30 days in seconds)
-```
+```txt
 
 ### Cookie Usage
 
@@ -379,7 +379,7 @@ Sessions stored in Netlify Blobs:
 ```text
 Key: session:${email}:${deviceId}
 Value: { sessionId, email, deviceId, createdAt, expiresAt, renewedAt, terminatedAt, status, chapterId }
-```
+```txt
 
 ### Middleware Integration
 

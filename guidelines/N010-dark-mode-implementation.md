@@ -66,6 +66,6 @@ All color pairs must maintain 7:1 contrast in both light and dark modes (AAA).
 
 ---
 
-**Authority:** D4 (N-Document Approvals) | D3 (WCAG 2.2 AAA)  
-**Last Updated:** 2026-11-09  
+**Authority:** D4 (N-Document Approvals) | D3 (WCAG 2.2 AAA)
+**Last Updated:** 2026-11-09
 **Related:** N001: Design Token Reference · N002: Accessibility Checklist

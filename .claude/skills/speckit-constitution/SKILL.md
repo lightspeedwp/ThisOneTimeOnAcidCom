@@ -15,7 +15,7 @@ disable-model-invocation: false
 
 ```text
 $ARGUMENTS
-```
+```txt
 
 You **MUST** consider the user input before proceeding (if not empty).
 

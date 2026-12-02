@@ -67,7 +67,7 @@ Six Cats is the outlet for what I call my green fingers — the deeply satisfyin
 What started as one man's garden has become a club, a community, and a philosophy. The eight values aren't just about cannabis — they're about how I approach everything.
 
 Six Cats is not a side project. It's a mirror.
-    
+
 
 
 ## FAQs

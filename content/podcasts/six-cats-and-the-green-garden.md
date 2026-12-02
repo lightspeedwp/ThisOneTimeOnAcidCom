@@ -60,4 +60,4 @@ If you cannot measure quality, you cannot improve it. Six Cats proves that canna
 - Living organic soil techniques
 - Cannabis grading standards
 - The six rescue cats (Instagram: @sixcatsclub)
-    
+

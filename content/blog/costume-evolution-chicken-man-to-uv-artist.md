@@ -61,4 +61,4 @@ Every time I put on a loud suit and walked onto a dancefloor, I was practising s
 The bridge from wearing costumes to being the costume was the final step. The suits and onesies were armour — external identity layered on top of the person. UV paint on skin is the opposite. It transforms the person themselves. No hiding behind fabric. The art is on you, part of you, inseparable from you.
 
 Twenty years of costumes taught me one thing that made me a better makeup artist: standing out is a skill, and once you've mastered it for yourself, you can teach others to do it. That is what I do now. I don't just paint faces — I give people permission to be the most visible person on the dancefloor. I know what that feels like because I have been doing it since 1999.
-    
+

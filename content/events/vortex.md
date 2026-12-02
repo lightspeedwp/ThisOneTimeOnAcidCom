@@ -23,9 +23,9 @@ Vortex Festival is a legendary South African psytrance gathering that has been r
 
 ## Location
 
-**Venue:** Various (Elandskloof, Cederberg, Eastern Cape)  
-**City:** Western Cape and Eastern Cape  
-**Country:** South Africa  
+**Venue:** Various (Elandskloof, Cederberg, Eastern Cape)
+**City:** Western Cape and Eastern Cape
+**Country:** South Africa
 
 Vortex takes place at various outdoor venues across South Africa, primarily in the Western Cape (Elandskloof, Cederberg mountains) and Eastern Cape. The festival is known for choosing remote, scenic locations with natural amphitheatres and minimal light pollution.
 

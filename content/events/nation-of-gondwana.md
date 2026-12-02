@@ -23,9 +23,9 @@ Nation of Gondwana (NOG) is one of Europe's premier transformational festivals, 
 
 ## Location
 
-**Venue:** Grünefeld  
-**City:** Near Berlin  
-**Country:** Germany  
+**Venue:** Grünefeld
+**City:** Near Berlin
+**Country:** Germany
 
 NOG takes place at Grünefeld, a sprawling outdoor venue in the Brandenburg countryside near Berlin. The site features natural amphitheatres, forested camping areas, and open fields perfect for massive festival infrastructure.
 

@@ -68,4 +68,4 @@ Red, Blue, Yellow. Bold, playful, primary. A statement.
 Color theory turns makeup from a routine into an art form. It allows me to connect with you instantly and create something that is uniquely *yours*. 🎨
 
 **Want a personalized color consultation? [Contact me](#contact)!**
-    
+

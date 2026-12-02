@@ -61,4 +61,4 @@ True biodegradable glitter is made from plant cellulose, primarily eucalyptus tr
 Making the switch to eco-glitter is the easiest way to make your festival experience greener. We can shine without leaving a trace.
 
 Let's protect the playgrounds we love to dance in. 🌍✨
-    
+

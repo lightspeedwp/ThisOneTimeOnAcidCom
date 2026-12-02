@@ -22,9 +22,9 @@ Origin Festival is a premier psytrance gathering nestled between mountains and o
 
 ## Location
 
-**Venue:** Elandskloof Guest Farm  
-**City:** Helderstroom  
-**Country:** South Africa  
+**Venue:** Elandskloof Guest Farm
+**City:** Helderstroom
+**Country:** South Africa
 
 Nestled between the Groenland mountains and the coastal fynbos, Elandskloof is a working farm turned festival ground with natural amphitheatres, shaded groves, and star-filled skies.
 

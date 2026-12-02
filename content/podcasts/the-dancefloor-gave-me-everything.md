@@ -54,4 +54,4 @@ UV painting is all of that, just with a paintbrush instead of a costume.
 - Vortex Festival (South Africa, 1999-present)
 - Berlin club scene (Sisyphos, About Blank, Renate)
 - UV-reactive paints and blacklight technology
-    
+

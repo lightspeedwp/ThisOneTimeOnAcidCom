@@ -55,4 +55,4 @@ Muay Thai with a skilled trainer. Since 2019, with intensive seasons in 2023 and
 Triathlon training in tropical heat: swim, bike, run. The island is small enough to lap it by bicycle in a few hours but hilly enough to challenge you. Running in 35-degree humidity is character building. The herbal steam bath at the temple afterward — recovery and meditation combined, the steam thick with eucalyptus and lemongrass, the monks moving quietly around you.
 
 Remote work from the island completed the picture. The laptop-and-bike lifestyle: mornings for training, afternoons for LightSpeed, evenings for the dancefloor or the sunset. Koh Phangan became the third home because it offered everything I needed in one small, beautiful, slightly chaotic place. Everything you need fits on a bicycle, and everything I needed was already there.
-    
+

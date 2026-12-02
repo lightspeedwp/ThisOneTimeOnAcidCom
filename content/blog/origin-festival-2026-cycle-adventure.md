@@ -17,7 +17,7 @@ tags:
   - Travel
 featured: true
 readTime: 3
-featuredImage: 
+featuredImage:
 featuredImageAlt: Ash Shaw cycling Houwhoek Pass
 featuredImageCaption: Conquering Houwhoek Pass on the way to Origin
 ---

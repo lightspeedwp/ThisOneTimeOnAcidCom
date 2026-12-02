@@ -1,7 +1,7 @@
 # Phase 1b: Media Library Recovery Pilot — Task Breakdown
 
-**Specification:** `PHASE1B_RECOVERY_PROMPT.md`  
-**Status:** In progress (Phase 1 ✅ Complete, Phase 2 Ready to start)  
+**Specification:** `PHASE1B_RECOVERY_PROMPT.md`
+**Status:** In progress (Phase 1 ✅ Complete, Phase 2 Ready to start)
 **Total Tasks:** 6 phases (Setup, Asset Selection, Figma Access, Extraction, Validation, Reporting)
 
 ---
@@ -27,8 +27,8 @@
 ### Phase 1: Setup & Preparation
 
 #### T010: Asset Selection & Staging ✅ COMPLETE
-**Dependencies:** FULL-CATALOGUE.json (Phase 1a complete)  
-**Effort:** 4 hours  
+**Dependencies:** FULL-CATALOGUE.json (Phase 1a complete)
+**Effort:** 4 hours
 **Files:** PHASE1B_RECOVERY_PROMPT.md, FULL-CATALOGUE.json
 
 **Acceptance Criteria:**
@@ -55,8 +55,8 @@
 ---
 
 #### T011: Figma Make Project Access Validation ✅ COMPLETE
-**Dependencies:** TOA-284 (Phase 1c infrastructure team coordination)  
-**Effort:** 2–3 hours  
+**Dependencies:** TOA-284 (Phase 1c infrastructure team coordination)
+**Effort:** 2–3 hours
 **Files:** .env (git-ignored), test script, documentation
 
 **Acceptance Criteria:**
@@ -96,8 +96,8 @@
 ### Phase 2: Asset Extraction
 
 #### T012: Extract Assets from Figma [P]
-**Dependencies:** T011 (Figma access validated)  
-**Effort:** 6–8 hours per asset (parallelizable, ~2–3 days total)  
+**Dependencies:** T011 (Figma access validated)
+**Effort:** 6–8 hours per asset (parallelizable, ~2–3 days total)
 **Files:** recovered-assets/ (directory), extraction script, manifest
 
 **Acceptance Criteria:**
@@ -221,8 +221,8 @@ The extraction script MUST:
 ### Phase 3: Validation & Reporting
 
 #### T013: Validate Extracted Assets
-**Dependencies:** T012 (extraction complete)  
-**Effort:** 3–4 hours  
+**Dependencies:** T012 (extraction complete)
+**Effort:** 3–4 hours
 **Files:** extracted PNGs, FULL-CATALOGUE.json, validation script
 
 **Acceptance Criteria:**
@@ -284,8 +284,8 @@ The extraction script MUST:
 ---
 
 #### T014: Update Catalogue Recovery Status
-**Dependencies:** T013 (validation complete), FULL-CATALOGUE.json  
-**Effort:** 1–2 hours  
+**Dependencies:** T013 (validation complete), FULL-CATALOGUE.json
+**Effort:** 1–2 hours
 **Files:** FULL-CATALOGUE.json, extraction-manifest.json
 
 **Acceptance Criteria:**
@@ -321,8 +321,8 @@ This allows extraction script autonomy while preserving phase-wide status for pl
 ---
 
 #### T015: Generate Pilot Report
-**Dependencies:** T014 (status updated), all previous tasks  
-**Effort:** 3–4 hours  
+**Dependencies:** T014 (status updated), all previous tasks
+**Effort:** 3–4 hours
 **Files:** RECOVERY-PILOT-REPORT.md, manifests, validation reports
 
 **Acceptance Criteria:**
@@ -422,7 +422,7 @@ This allows extraction script autonomy while preserving phase-wide status for pl
 
 ## Task Dependencies & Parallelization
 
-```
+```txt
 T010 (Asset Selection)
   ↓
 T011 (Figma Access) ──→ T012 (Extract) [P - parallelizable per asset]
@@ -432,7 +432,7 @@ T011 (Figma Access) ──→ T012 (Extract) [P - parallelizable per asset]
                            T014 (Update Catalogue)
                               ↓
                            T015 (Report)
-```
+```txt
 
 **Sequential Phases:**
 - Phase 1 (Setup): T010 → T011 (must complete before extraction)

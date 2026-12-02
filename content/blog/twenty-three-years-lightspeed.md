@@ -59,7 +59,7 @@ The team is levelling up week on week at a rate never seen before in my career. 
 **Autonomy is non-negotiable.** Happy team, better work, better company. The company is the container that makes the rest possible — the Berlin summers, the Thailand bootcamps, the festival circuits, the art.
 
 Twenty-three years is more than half my life. The lessons compound over decades. Here's to the next chapter.
-    
+
 
 
 ## FAQs

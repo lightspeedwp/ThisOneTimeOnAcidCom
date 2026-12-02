@@ -1,7 +1,7 @@
 # Convergence: Specification Artifact Validation
 
-**Date**: 2026-12-01  
-**Task**: T156 — Verify all specification artifacts locked and version-consistent  
+**Date**: 2026-12-01
+**Task**: T156 — Verify all specification artifacts locked and version-consistent
 **Status**: ✅ Assessment complete
 
 ---
@@ -91,7 +91,7 @@
     ├── 04-design-brief.md                      v1.1.2
     ├── 05-design-reader-decision-register.md   v1.9.0
     └── 06-website-reading-prd.md               v1.1.1
-```
+```txt
 
 ---
 

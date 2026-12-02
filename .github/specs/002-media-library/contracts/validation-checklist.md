@@ -234,7 +234,7 @@ Pass│      │Fail
 │ lifecycle_status →   │                or Keep as Draft
 │ "published"          │
 └──────────────────────┘
-```
+```txt
 
 ---
 
@@ -253,7 +253,7 @@ Each check creates a `ValidationResult` record (see data-model.md § ValidationR
   "timestamp": "ISO-8601",
   "run_id": "batch-identifier (optional)"
 }
-```
+```txt
 
 **Stored In**: Git-tracked JSON file (e.g., `.github/assets/validation-reports.json` or per-asset reports)
 

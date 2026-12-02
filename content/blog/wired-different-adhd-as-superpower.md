@@ -45,4 +45,4 @@ The dancefloor was the first operating system that worked. The bicycle was the s
 The ADHD brain doesn't just cope with festival conditions — it thrives in them. Loud music, dark rooms, crowded spaces, constant movement, hundreds of sensory inputs processed simultaneously. Conditions that would overwhelm most people create the exact environment where my neurology performs best. Total flow state. Hyperfocus engaged. Hours dissolving into minutes.
 
 Here's what I know now at forty-five: ADHD is not a handicap. It's an engine. The hyperfocus. The pattern recognition. The need to build systems to manage the chaos. The ability to context-switch between design, code, client strategy, team management, and UV art. These are features, not bugs. The world wasn't built for us. So we build our own world. And in that world, we thrive.
-    
+

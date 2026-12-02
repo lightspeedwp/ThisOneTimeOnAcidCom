@@ -55,7 +55,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 [Unreleased]: https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/releases/tag/v1.0.0
-```
+```txt
 
 ## When to Use
 

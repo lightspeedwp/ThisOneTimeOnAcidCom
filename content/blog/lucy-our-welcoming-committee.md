@@ -60,4 +60,4 @@ That's the legacy. Not just the memories, but the reminder that showing up fully
 Rest well, Lucy. You were loved, and you are missed.
 
 *For more about the Six Cats crew, visit the [Six Cats page](/six-cats).*
-    
+

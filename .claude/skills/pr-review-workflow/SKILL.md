@@ -80,7 +80,7 @@ Use a single JSON object:
     }
   ]
 }
-```
+```txt
 
 **Rules:**
 - `label` is short, plain text (1–3 words)
@@ -128,7 +128,7 @@ Disclose the limitation and present numbered options:
     }
   ]
 }
-```
+```txt
 
 ### State 2: Author has revised, ready for re-review
 
@@ -154,7 +154,7 @@ Disclose the limitation and present numbered options:
     }
   ]
 }
-```
+```txt
 
 ### State 3: Reviewer has concerns, approval not ready
 
@@ -185,7 +185,7 @@ Disclose the limitation and present numbered options:
     }
   ]
 }
-```
+```txt
 
 ### State 4: CI or tests failed
 
@@ -216,7 +216,7 @@ Disclose the limitation and present numbered options:
     }
   ]
 }
-```
+```txt
 
 ### State 5: All feedback addressed, approval pending
 
@@ -242,7 +242,7 @@ Disclose the limitation and present numbered options:
     }
   ]
 }
-```
+```txt
 
 ### State 6: Multiple reviewers, conflicting feedback
 
@@ -273,7 +273,7 @@ Disclose the limitation and present numbered options:
     }
   ]
 }
-```
+```txt
 
 ## Context preservation across review rounds
 
@@ -287,7 +287,7 @@ Disclose the limitation and present numbered options:
   "label": "Approve",
   "prompt": "All changes look good. Approve."
 }
-```
+```txt
 
 **Better:**
 ```json
@@ -295,7 +295,7 @@ Disclose the limitation and present numbered options:
   "label": "Approve",
   "prompt": "The three requested changes have been addressed: error handling improved, edge case test added, validation logic simplified. Approve."
 }
-```
+```txt
 
 ## Constraints
 
@@ -328,7 +328,7 @@ Disclose the limitation and present numbered options:
     }
   ]
 }
-```
+```txt
 
 ### Re-review: changes look good
 
@@ -349,7 +349,7 @@ Disclose the limitation and present numbered options:
     }
   ]
 }
-```
+```txt
 
 ### CI failure during review
 
@@ -370,7 +370,7 @@ Disclose the limitation and present numbered options:
     }
   ]
 }
-```
+```txt
 
 ## Integration with next-step-options
 

@@ -95,4 +95,4 @@ I don't have a home base — I have three. I don't have a festival season — I 
 This isn't a vacation. This is the architecture of a life designed on purpose.
 
 *Follow the journey on social media as I move through the yearly cycle. Each location brings different energy, different festivals, and different stories.*
-    
+

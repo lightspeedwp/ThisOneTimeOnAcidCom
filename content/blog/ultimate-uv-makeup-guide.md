@@ -85,7 +85,7 @@ UV makeup is about play. It's about letting your inner child run wild in the psy
 If you see me in Thailand or on a dance floor in Berlin, come find me. I might just have my UV paints with me, ready to make you glow. ✨
 
 **Ready to create your own UV masterpiece? [Contact me](#contact)!**
-    
+
 
 
 ## FAQs

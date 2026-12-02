@@ -281,17 +281,17 @@ Serve via CDN (optimized-cdn-url.com/...)
 
 for img in src/assets/*.jpg; do
   base=$(basename "$img" .jpg)
-  
+
   # Resize for mobile (480px)
   convert "$img" -resize 480x -quality 80 "public/images/${base}-480.jpg"
   cwebp -quality 75 "public/images/${base}-480.jpg" -o "public/images/${base}-480.webp"
   avifenc --quality 70 "$img" "public/images/${base}-480.avif"
-  
+
   # Resize for tablet (800px)
   convert "$img" -resize 800x -quality 80 "public/images/${base}-800.jpg"
   cwebp -quality 80 "public/images/${base}-800.jpg" -o "public/images/${base}-800.webp"
   avifenc --quality 75 "$img" "public/images/${base}-800.avif"
-  
+
   # Resize for desktop (1200px)
   convert "$img" -resize 1200x -quality 85 "public/images/${base}-1200.jpg"
   cwebp -quality 85 "public/images/${base}-1200.jpg" -o "public/images/${base}-1200.webp"
@@ -360,6 +360,6 @@ done
 
 ---
 
-**Authority:** D4 (N-Document Approvals) | D3 (Design Authority)  
-**Last Updated:** 2026-11-09  
+**Authority:** D4 (N-Document Approvals) | D3 (Design Authority)
+**Last Updated:** 2026-11-09
 **Related:** N001: Design Token Reference · N012: Performance Guidelines · N009: Responsive Design Patterns

@@ -70,7 +70,7 @@ Twenty years of costumes taught me one thing that made me a better makeup artist
 I don't just paint faces — I give people permission to be the most visible person on the dancefloor. I know what that feels like because I have been doing it since 1999.
 
 Berlin gave me the paintbrush. The dancefloor gave me the canvas. And the art? The art has never stopped flowing.
-    
+
 
 
 ## FAQs

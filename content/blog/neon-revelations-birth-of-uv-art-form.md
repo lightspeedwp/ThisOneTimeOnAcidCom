@@ -61,4 +61,4 @@ The creative evolution in those first months was rapid. From simple dots and lin
 And then the deeper realisation landed. The ADHD brain doesn't just cope with festival conditions — it thrives in them. Loud music, dark rooms, crowded spaces, constant movement, hundreds of sensory inputs processed simultaneously. Conditions that would overwhelm most people create the exact environment where my neurology performs best. Total flow state. Hyperfocus engaged. Hours dissolving into minutes. The world narrowing to the face in front of me, the brush in my hand, and the bass in my chest.
 
 Every thread of the life story converges here. The hyperactive child who couldn't sit still became the dancefloor kid who couldn't stop moving. The dancefloor kid became the costume character who needed to be seen. The costume character became the artist who needed to create. Twenty years of preparation for a moment I never saw coming. The dancefloor gave me everything, and this was the final gift.
-    
+

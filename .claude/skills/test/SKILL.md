@@ -58,10 +58,10 @@ This skill now supports:
 
 ## Current Coverage
 
-✅ **Routing & SPA:** E2E tests for 7 working journal routes + fallback behavior  
-✅ **Build Output:** BATS tests verify _redirects file structure and asset generation  
-✅ **Asset Loading:** E2E tests validate CSS, JS, and image asset integrity  
-✅ **Responsive Design:** E2E tests cover mobile, tablet, and desktop viewports  
+✅ **Routing & SPA:** E2E tests for 7 working journal routes + fallback behavior
+✅ **Build Output:** BATS tests verify _redirects file structure and asset generation
+✅ **Asset Loading:** E2E tests validate CSS, JS, and image asset integrity
+✅ **Responsive Design:** E2E tests cover mobile, tablet, and desktop viewports
 ✅ **Performance:** E2E benchmarks measure route load time and navigation speed
 
 ## Future Test Expansion

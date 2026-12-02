@@ -111,4 +111,4 @@ LightSpeed has run for 23 years because we've always adapted. We've always embra
 And it's the most exciting one yet.
 
 *Interested in how we work? LightSpeed is always looking for talented developers who embrace AI, love WordPress, and value freedom. Check out the [About LightSpeed](/about/lightspeed) page for more.*
-    
+

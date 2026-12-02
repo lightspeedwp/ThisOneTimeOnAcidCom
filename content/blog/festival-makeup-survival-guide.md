@@ -90,7 +90,7 @@ Psytrance makeup is a ritual. It's about connecting with your tribe. When I stop
 Now go out there, paint your face, and find me on the dancefloor! ✨
 
 **Spot the bright guy cycling around? Come say hi! [Get in touch](#contact)**
-    
+
 
 
 ## FAQs

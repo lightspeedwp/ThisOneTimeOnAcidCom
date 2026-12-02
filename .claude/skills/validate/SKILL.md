@@ -19,7 +19,7 @@ Run comprehensive validation checks to ensure repository health and build readin
 
 ```bash
 npm ls --depth=0
-```
+```txt
 
 Verifies:
 - ✓ All dependencies resolve correctly
@@ -32,7 +32,7 @@ Verifies:
 
 ```bash
 npm run build
-```
+```txt
 
 Verifies:
 - ✓ TypeScript compiles without errors
@@ -60,11 +60,11 @@ Verifies:
 
 ## Expected Output
 
-```
+```txt
 ✓ Dependencies are consistent
 ✓ Build succeeds
 ✓ Repository validation passed
-```
+```txt
 
 ## Troubleshooting
 
@@ -72,7 +72,7 @@ Verifies:
 
 ```bash
 npm ls --depth=0
-```
+```txt
 
 Common fixes:
 - `npm ci --include=dev` – Reinstall exact versions from lock file

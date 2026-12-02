@@ -1,8 +1,8 @@
 # Phase 1: Setup (Shared Infrastructure) — Implementation Plan
 
-**Status:** Ready to implement (all decision blockers resolved)  
-**Date Prepared:** 2026-11-19  
-**Author:** Claude Haiku 4.5  
+**Status:** Ready to implement (all decision blockers resolved)
+**Date Prepared:** 2026-11-19
+**Author:** Claude Haiku 4.5
 
 ---
 
@@ -19,8 +19,8 @@ Phase 1 establishes the foundational infrastructure for reader-access feature:
 
 ## RA-T019: Netlify Functions Directory Structure
 
-**Goal:** Create function paths and validate routing precedence  
-**Owner Decision:** None (infrastructure standard)  
+**Goal:** Create function paths and validate routing precedence
+**Owner Decision:** None (infrastructure standard)
 **Effort:** ~2 hours
 
 ### Acceptance Criteria
@@ -49,7 +49,7 @@ Phase 1 establishes the foundational infrastructure for reader-access feature:
   from = "/*"
   to = "/index.html"
   status = 200
-```
+```txt
 
 **Reference:** R-01 (Server-side authorisation location)
 
@@ -57,8 +57,8 @@ Phase 1 establishes the foundational infrastructure for reader-access feature:
 
 ## RA-T020: Add Dependencies (Mailgun + Netlify Blobs)
 
-**Goal:** Install approved packages for email + storage  
-**Owner Decision:** ✅ Mailgun for transactional SMTP; Netlify Blobs for storage (resolved 2026-11-19)  
+**Goal:** Install approved packages for email + storage
+**Owner Decision:** ✅ Mailgun for transactional SMTP; Netlify Blobs for storage (resolved 2026-11-19)
 **Effort:** ~1 hour
 
 ### Acceptance Criteria
@@ -78,20 +78,20 @@ Phase 1 establishes the foundational infrastructure for reader-access feature:
     "@netlify/blobs": "^6.x.x"
   }
 }
-```
+```txt
 
 **Verification:**
 ```bash
 npm ci
 npm ls @mailgun/mailgun.js @netlify/blobs
-```
+```txt
 
 ---
 
 ## RA-T021: Create Mock Data Layer with Reader-Visible Copy
 
-**Goal:** Build centralized copy for all 10 reader-visible states  
-**Owner Decision:** ⏳ **Copy approval needed** (wording for 10 states)  
+**Goal:** Build centralized copy for all 10 reader-visible states
+**Owner Decision:** ⏳ **Copy approval needed** (wording for 10 states)
 **Effort:** ~1.5 hours (once copy approved)
 
 ### File Location
@@ -138,7 +138,7 @@ export const readerAccessCopy = {
     prompt: "Check your email within 10 minutes of requesting it",
   },
 };
-```
+```txt
 
 ### Next Step: Copy Review
 
@@ -163,7 +163,7 @@ export const readerAccessCopy = {
 
 ## Execution Order & Dependencies
 
-```
+```txt
 Phase 0 (must complete before Phase 1 starts)
 ├── RA-T018 (spec alignment) ✅ On PR #611
 ├── RA-T001 (re-read) — Planned
@@ -176,7 +176,7 @@ Phase 1 (can run in parallel after Phase 0 complete)
 │   └── RA-T020 (dependencies) → Depends on RA-T019; unblocked by decision 1 ✅
 │       └── RA-T021 (mock data) → Depends on copy approval ⏳
 └── RA-T017 (regression baseline) — Needs approval to run
-```
+```txt
 
 ---
 

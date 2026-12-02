@@ -1,8 +1,8 @@
 # Gate 2 Readiness Report: Spec 004 — Book Website Figma Make
 
-**Date**: 2026-11-11  
-**Status**: 🟡 **PENDING APPROVAL**  
-**Branch**: `docs/book-website-make-spec`  
+**Date**: 2026-11-11
+**Status**: 🟡 **PENDING APPROVAL**
+**Branch**: `docs/book-website-make-spec`
 **Commits**: 2 critical fixes + 1 reference consolidation
 
 ---
@@ -11,7 +11,7 @@
 
 Spec 004 has successfully resolved all 4 critical blockers identified in the audit. All contract files are now internally consistent, reference documents are properly consolidated, and the design baseline is correctly specified with approved colors and typography. Design baseline specification is complete and ready for formal sign-off.
 
-**Gate 2 Requirement**: Design baseline approval (typography, colors, component styles)  
+**Gate 2 Requirement**: Design baseline approval (typography, colors, component styles)
 **Gate 2 Status**: ⏳ **PENDING** — Awaiting formal sign-off from Ash
 
 ---
@@ -20,9 +20,9 @@ Spec 004 has successfully resolved all 4 critical blockers identified in the aud
 
 ### 1. ✅ Prompt 2B Color Palette — FIXED
 
-**Issue**: Navigation component used wrong accent colors  
-**Was**: `#e8d4b8` (light) / `#d4a574` (dark)  
-**Now**: `#FF3AAE` (hot pink — same in both themes)  
+**Issue**: Navigation component used wrong accent colors
+**Was**: `#e8d4b8` (light) / `#d4a574` (dark)
+**Now**: `#FF3AAE` (hot pink — same in both themes)
 **Files Updated**:
 
 - `.github/specs/004-book-website-make/contracts/prompt-2b-navigation-design.md` (lines 26–27, 44)
@@ -34,9 +34,9 @@ Spec 004 has successfully resolved all 4 critical blockers identified in the aud
 
 ### 2. ✅ Prompt 3A Blocking Status — FIXED
 
-**Issue**: Status label contradicted blocking decisions  
-**Was**: `✅ UNBLOCKED (waiting for Decisions 3, 4, 5, 6)` ← misleading  
-**Now**: `❌ BLOCKED (waiting for Decisions 3, 4, 5, 6)` ← accurate  
+**Issue**: Status label contradicted blocking decisions
+**Was**: `✅ UNBLOCKED (waiting for Decisions 3, 4, 5, 6)` ← misleading
+**Now**: `❌ BLOCKED (waiting for Decisions 3, 4, 5, 6)` ← accurate
 **File Updated**: `.github/specs/004-book-website-make/contracts/prompt-3a-reader-access.md` (line 3)
 
 **Impact**: Prevents accidental pre-execution attempts; clarifies dependencies
@@ -45,9 +45,9 @@ Spec 004 has successfully resolved all 4 critical blockers identified in the aud
 
 ### 3. ✅ Prompt 3A Reference Document — LOCATED & UPDATED
 
-**Issue**: PRD reference was incomplete/hard to locate  
-**Located**: `content/book/06-website-reading-prd.md` (v1.1.1)  
-**Now References**: `.github/specs/004-book-website-make/references/06-website-reading-prd.md`  
+**Issue**: PRD reference was incomplete/hard to locate
+**Located**: `content/book/06-website-reading-prd.md` (v1.1.1)
+**Now References**: `.github/specs/004-book-website-make/references/06-website-reading-prd.md`
 **Files Updated**:
 
 - `prompt-3a-reader-access.md` (lines 16, 107–110)
@@ -58,9 +58,9 @@ Spec 004 has successfully resolved all 4 critical blockers identified in the aud
 
 ### 4. ✅ Prompt 1 Decision 7 Clarity — UPDATED
 
-**Issue**: Decision 7 enforcement mechanism required clarification  
-**Was**: "Meta tags + Robots.txt + Sitemap" (robots.txt positioned as primary)  
-**Now**: "Noindex meta tags + Sitemap exclusion" (robots.txt as optional secondary mechanism)  
+**Issue**: Decision 7 enforcement mechanism required clarification
+**Was**: "Meta tags + Robots.txt + Sitemap" (robots.txt positioned as primary)
+**Now**: "Noindex meta tags + Sitemap exclusion" (robots.txt as optional secondary mechanism)
 **File Updated**: `.github/specs/004-book-website-make/contracts/prompt-1-navigation-exposure.md` (lines 28–36)
 
 **Impact**: Route enforcement strategy is explicit and verifiable
@@ -121,8 +121,8 @@ All contract files now reference the canonical document location:
 
 ### Commit 1: Critical Fixes ✅
 
-**Hash**: `dc80154`  
-**Message**: `fix(spec-004): Resolve all critical contract discrepancies for Gate 2 approval`  
+**Hash**: `dc80154`
+**Message**: `fix(spec-004): Resolve all critical contract discrepancies for Gate 2 approval`
 **Changes**:
 
 - Prompt 2B colors: #FF3AAE (hot pink)
@@ -132,8 +132,8 @@ All contract files now reference the canonical document location:
 
 ### Commit 2: Reference Consolidation ✅
 
-**Hash**: `687b95d`  
-**Message**: `refactor(spec-004): Update all contract references to point to specs/references folder`  
+**Hash**: `687b95d`
+**Message**: `refactor(spec-004): Update all contract references to point to specs/references folder`
 **Changes**:
 
 - Updated 4 contract files with consolidated reference paths
@@ -209,6 +209,6 @@ Gate 2 (Design Baseline Approval) specification status — specification items o
 
 ---
 
-**Report Generated**: 2026-11-11  
-**Auditor**: Claude Haiku 4.5  
+**Report Generated**: 2026-11-11
+**Auditor**: Claude Haiku 4.5
 **Session**: https://claude.ai/code/session_01CADHZdmuF21u15xagD36aF

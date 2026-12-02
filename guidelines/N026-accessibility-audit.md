@@ -1,9 +1,9 @@
 # N026: Accessibility Audit Report
 
-**Document ID:** N026  
-**Category:** Reports & Archived (Accessibility)  
-**Authority:** D3 (Design Authority: WCAG 2.2 AAA target); D4 (N-Document Approvals)  
-**Last Updated:** 2026-11-09  
+**Document ID:** N026
+**Category:** Reports & Archived (Accessibility)
+**Authority:** D3 (Design Authority: WCAG 2.2 AAA target); D4 (N-Document Approvals)
+**Last Updated:** 2026-11-09
 **Status:** Living Document (updated on each release)
 
 ## Purpose
@@ -12,8 +12,8 @@ Document accessibility compliance status and remediation plan for ThisOneTimeOnA
 
 ## Executive Summary
 
-Target accessibility standard: **WCAG 2.2 AAA**  
-Current baseline: **Phase 2 Implementation**  
+Target accessibility standard: **WCAG 2.2 AAA**
+Current baseline: **Phase 2 Implementation**
 Audit scope: Core pages and components (N023-N025 pages, N019-N022 patterns)
 
 ## WCAG 2.2 AAA Success Criteria Coverage
@@ -239,8 +239,8 @@ Before each release:
 
 ## Sign-Off
 
-**Baseline Audit Status:** Phase 2 Implementation Target  
-**Last Reviewed:** 2026-11-09  
+**Baseline Audit Status:** Phase 2 Implementation Target
+**Last Reviewed:** 2026-11-09
 **Next Review:** Upon Phase 2 completion (estimated 2026-11-30)
 
 This report documents planned AAA compliance for N019-N025. Implementation validation occurs during Phase 2 component development and testing (T015-T027, T038-T040).
