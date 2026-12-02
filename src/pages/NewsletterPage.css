@@ -1,0 +1,170 @@
+/**
+ * NewsletterPage Styling
+ *
+ * Layout and styling for /newsletter signup page.
+ * Responsive design with mobile-first approach.
+ */
+
+.newsletter-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.newsletter-container {
+  background: #fff;
+  border-radius: 8px;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 600px;
+}
+
+.newsletter-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.newsletter-header h1 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #000;
+  line-height: 1.2;
+}
+
+.newsletter-subtitle {
+  margin: 0;
+  font-size: 1rem;
+  color: #718096;
+  line-height: 1.6;
+}
+
+/* Error Section */
+.newsletter-error {
+  background-color: #fff5f5;
+  border: 1px solid #feb2b2;
+  border-left: 4px solid #e53e3e;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+}
+
+.newsletter-error p {
+  margin: 0 0 0.5rem 0;
+  color: #c53030;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.newsletter-error p:last-child {
+  margin-bottom: 0;
+}
+
+.newsletter-error-hint {
+  font-size: 0.875rem;
+  color: #9b2c2c;
+}
+
+/* Form Wrapper */
+.newsletter-form-wrapper {
+  margin-bottom: 1.5rem;
+}
+
+/* Info Section */
+.newsletter-info {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.newsletter-info p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #718096;
+  line-height: 1.6;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .newsletter-page {
+    padding: 3rem 1rem;
+  }
+
+  .newsletter-container {
+    padding: 3rem;
+  }
+
+  .newsletter-header h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .newsletter-subtitle {
+    font-size: 1.1rem;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .newsletter-page {
+    padding: 4rem 2rem;
+  }
+
+  .newsletter-container {
+    padding: 4rem;
+  }
+
+  .newsletter-header h1 {
+    font-size: 2.25rem;
+  }
+
+  .newsletter-subtitle {
+    font-size: 1.125rem;
+  }
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  .newsletter-page {
+    background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+  }
+
+  .newsletter-container {
+    background: #2d3748;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .newsletter-header h1 {
+    color: #e2e8f0;
+  }
+
+  .newsletter-subtitle {
+    color: #a0aec0;
+  }
+
+  .newsletter-info {
+    border-top-color: #4a5568;
+  }
+
+  .newsletter-info p {
+    color: #a0aec0;
+  }
+
+  .newsletter-error {
+    background-color: #742a2a;
+    border-color: #fc8181;
+  }
+
+  .newsletter-error p {
+    color: #fc8181;
+  }
+
+  .newsletter-error-hint {
+    color: #fed7d7;
+  }
+}

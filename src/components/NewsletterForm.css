@@ -1,0 +1,267 @@
+/**
+ * T016: Newsletter Form Styling
+ *
+ * Responsive design:
+ * - Mobile: <768px (full width, stacked)
+ * - Tablet: 768px-1023px (constrained width)
+ * - Desktop: ≥1024px (max-width container)
+ *
+ * Touch targets: minimum 44px height/width
+ * Accessibility: high contrast, clear focus states
+ */
+
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+/* Error Message */
+.form-error-message {
+  background-color: #fee;
+  border-left: 4px solid #e53e3e;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.form-error-message p {
+  margin: 0;
+  color: #c53030;
+  font-size: 0.95rem;
+}
+
+/* Form Groups */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Labels */
+.form-label {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #000;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.form-required {
+  color: #e53e3e;
+}
+
+.form-optional {
+  color: #718096;
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+
+/* Input Fields */
+.form-input {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 4px;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  min-height: 44px; /* Touch target */
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #0066cc;
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+}
+
+.form-input::placeholder {
+  color: #a0aec0;
+}
+
+.form-input:disabled {
+  background-color: #f7fafc;
+  color: #718096;
+  cursor: not-allowed;
+}
+
+.form-input.has-error {
+  border-color: #e53e3e;
+  background-color: #fff5f5;
+}
+
+.form-input.has-error:focus {
+  box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1);
+}
+
+/* Error Text */
+.form-error {
+  color: #c53030;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+/* Submit Button */
+.form-button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: #0066cc;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 44px; /* Touch target */
+}
+
+.form-button:hover:not(:disabled) {
+  background-color: #0052a3;
+  box-shadow: 0 2px 8px rgba(0, 102, 204, 0.3);
+}
+
+.form-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.3);
+}
+
+.form-button:active:not(:disabled) {
+  background-color: #003d7a;
+}
+
+.form-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Form Note */
+.form-note {
+  font-size: 0.85rem;
+  color: #718096;
+  margin: 0.5rem 0 0 0;
+  line-height: 1.5;
+}
+
+.form-note a {
+  color: #0066cc;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.form-note a:hover {
+  text-decoration: underline;
+}
+
+/* Success State */
+.newsletter-form-success {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background-color: #c6f6d5;
+  color: #22543d;
+  border-radius: 50%;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.success-message {
+  font-size: 1rem;
+  color: #22543d;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Responsive Design */
+
+/* Tablet: 768px - 1023px */
+@media (min-width: 768px) {
+  .newsletter-form {
+    gap: 1.75rem;
+  }
+
+  .form-input {
+    padding: 0.875rem 1.125rem;
+    font-size: 1rem;
+  }
+
+  .form-button {
+    padding: 0.875rem 2rem;
+  }
+}
+
+/* Desktop: ≥1024px */
+@media (min-width: 1024px) {
+  .newsletter-form {
+    max-width: 500px;
+    gap: 1.75rem;
+  }
+
+  .form-input {
+    padding: 0.875rem 1.125rem;
+  }
+
+  .form-button {
+    padding: 0.875rem 2rem;
+    font-size: 1.0625rem;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .form-label {
+    color: #e2e8f0;
+  }
+
+  .form-input {
+    background-color: #2d3748;
+    border-color: #4a5568;
+    color: #e2e8f0;
+  }
+
+  .form-input::placeholder {
+    color: #718096;
+  }
+
+  .form-input:focus {
+    border-color: #90cdf4;
+    box-shadow: 0 0 0 3px rgba(144, 205, 244, 0.1);
+  }
+
+  .form-input:disabled {
+    background-color: #1a202c;
+    color: #718096;
+  }
+
+  .form-input.has-error {
+    background-color: #742a2a;
+    border-color: #fc8181;
+  }
+
+  .form-error-message {
+    background-color: #742a2a;
+    border-color: #fc8181;
+  }
+
+  .form-error-message p {
+    color: #fc8181;
+  }
+
+  .form-error {
+    color: #fc8181;
+  }
+
+  .form-note {
+    color: #a0aec0;
+  }
+
+  .form-note a {
+    color: #90cdf4;
+  }
+}

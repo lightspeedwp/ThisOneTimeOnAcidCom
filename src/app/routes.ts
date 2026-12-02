@@ -21,11 +21,18 @@ var SpeakingWorkshopsPage = lazyPage(() => import("./components/pages/book-site/
 var ContactPage     = lazyPage(() => import("./components/pages/book-site/ContactPage"),           "ContactPage");
 var MediaPressPage  = lazyPage(() => import("./components/pages/book-site/MediaPressPage"),        "MediaPressPage");
 var ThankYouPage    = lazyPage(() => import("./components/pages/book-site/ThankYouPage"),          "ThankYouPage");
-var EbookPage       = lazyPage(() => import("./components/pages/about/EbookPage"),                 "EbookPage");
+var EbookPageLegacy       = lazyPage(() => import("./components/pages/about/EbookPage"),                 "EbookPage");
 var SearchResultsPage = lazyPage(() => import("./components/pages/search/SearchResultsPage"),      "SearchResultsPage");
 var SitemapPage     = lazyPage(() => import("./components/pages/SitemapPage"),                     "SitemapPage");
 var StyleGuidePage  = lazyPage(() => import("./components/pages/StyleGuidePage"),                  "StyleGuidePage");
 var NotFoundPage    = lazyPage(() => import("./components/pages/NotFoundPage"),                    "NotFoundPage");
+// Spec 007: Book Distribution Pages (Phase 3)
+var NewsletterPage      = lazyPage(() => import("../pages/NewsletterPage"),                      "default");
+var NewsletterThankYouPage = lazyPage(() => import("../pages/NewsletterThankYouPage"),           "default");
+// Spec 007: Book Distribution Pages (Phase 4)
+var ReadTheDraftPage    = lazyPage(() => import("../pages/ReadTheDraftPage"),                   "default");
+var ReadTheDraftThankYouPage = lazyPage(() => import("../pages/ReadTheDraftThankYouPage"),      "default");
+var EbookPage           = lazyPage(() => import("../pages/EbookPage"),                          "default");
 
 var routeConfig = [
   {
@@ -34,9 +41,15 @@ var routeConfig = [
     children: [
       { index: true,                Component: BookHomePage },
       { path: "the-book",           Component: TheBookPage },
-      { path: "read-the-draft",     Component: ReadDraftPage },
+      // Spec 007: Read the Draft landing & ebook (Phase 4: US2)
+      { path: "read-the-draft",     Component: ReadTheDraftPage },
+      { path: "read-the-draft/thank-you", Component: ReadTheDraftThankYouPage },
       { path: "read-the-book",      Component: ReadDraftPage },
       { path: "thank-you",          Component: ThankYouPage },
+      // Spec 007: Newsletter signup flow (Phase 3: US1)
+      { path: "newsletter",         Component: NewsletterPage },
+      { path: "newsletter/thank-you", Component: NewsletterThankYouPage },
+      // Spec 007: Ebook reader (Phase 4: US2)
       { path: "ebook",              Component: EbookPage },
       { path: "about-ash",          Component: AboutAshPage },
       { path: "waitlist",           Component: WaitlistPage },
