@@ -4,7 +4,7 @@ import path from 'path'
 import react from '@vitejs/plugin-react'
 import { sentryVitePlugin } from '@sentry/vite-plugin'
 import { netlifyHashedAssetHeaders } from './scripts/netlify-hashed-asset-headers.mjs'
-import { setupApiMockMiddleware } from './vite-api-mock'
+import { setupApiMockMiddleware } from './vite-api-mock.ts'
 
 const MISSING_ASSET_PREFIX = '\0figma-missing-asset:'
 
