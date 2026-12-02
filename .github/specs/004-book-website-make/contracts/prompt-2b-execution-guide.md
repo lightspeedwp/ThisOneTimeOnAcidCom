@@ -198,6 +198,186 @@ All of these must be true when complete:
 
 ---
 
+## Claude Code Execution Specification
+
+### Input Format
+
+Claude receives the design baseline and navigation specification, then produces exact component design definitions.
+
+**Input Expectations**:
+- Design baseline (Space Grotesk/Inter, 9-color palette, breakpoints: 768px/1024px)
+- Navigation requirements (4 items, responsive to 3 breakpoints, accessibility needs)
+- Current navigation component state (7 items → 4 items per Prompt 1)
+- Component naming conventions (Navigation, MenuItem, NavigationDrawer, etc.)
+
+**Example Input Prompt**:
+```
+# Design Navigation Component — Prompt 2B
+
+Create a detailed design specification for the navigation component with:
+
+## Requirements
+1. Display 4 menu items: Home, About, Book, Contact
+2. Support 3 responsive breakpoints:
+   - Desktop (≥1024px): Horizontal menu
+   - Tablet (768–1023px): Horizontal with wrapping
+   - Mobile (<768px): Hamburger + drawer
+
+3. Apply design baseline:
+   - Fonts: Space Grotesk (headings), Inter (UI)
+   - Colors: 9-color palette from approved baseline
+   - Spacing: Tokens from design system
+
+4. Include all component states:
+   - Default, hover, active, focus
+   - Mobile drawer open/close animation
+
+5. Accessibility:
+   - WCAG 2.2 AA minimum
+   - Keyboard navigation support
+   - Semantic HTML & ARIA labels
+
+## Output
+Provide:
+- Component layout specifications (desktop/tablet/mobile)
+- State definitions (all states with colors and styling)
+- Design token mappings (colors, fonts, spacing)
+- Component props and interface
+- Accessibility checklist
+
+### Output Format
+
+Claude produces:
+
+1. **Component Layout Specifications** (for each breakpoint)
+   ```markdown
+   ### Desktop Navigation (≥1024px)
+   - Layout: Flexbox, flex-direction: row, justify-content: space-between
+   - Items: 4 horizontal items in one row
+   - Spacing: gap: 2rem
+   - Item styling: 16px Inter, medium weight
+   - States: Hover (pink accent + underline), active (pink accent + bold), focus (outline)
+   
+   ### Tablet Navigation (768–1023px)
+   - Layout: Flexbox with wrapping
+   - Items: 4 items, may wrap to 2 rows
+   - Spacing: gap: 1.5rem
+   - Item styling: Same as desktop
+   
+   ### Mobile Navigation (<768px)
+   - Hamburger button: 24×24px, top-right
+   - Drawer: Overlay from left, 80–90% width
+   - Animation: Slide-in 0.3s ease
+   - Items: Stacked vertically, full-width
+   - Font: 16–18px Inter, medium weight (larger for touch)
+   ```
+
+2. **Component State Matrix**
+   ```markdown
+   | Component | State | Appearance | Transition |
+   |-----------|-------|-----------|-----------|
+   | Navigation Item | Default | Text: dark/cream, no background | — |
+   | Navigation Item | Hover | Text: pink (#FF3AAE), underline | 0.2s ease |
+   | Navigation Item | Active | Text: pink + bold (600) | Instant |
+   | Navigation Item | Focus | Outline: 2px pink | Instant |
+   | Mobile Drawer | Closed | Hidden, off-screen | — |
+   | Mobile Drawer | Open | Visible, left-aligned | 0.3s slide-in |
+   ```
+
+3. **Design Token Mappings**
+   ```markdown
+   ### Color Mappings
+   - Text: --color-primary-text-dark or --color-primary-text-light
+   - Accent (hover/active): --color-accent-pink (#FF3AAE)
+   - Backdrop (mobile): rgba(0,0,0,0.5) or rgba(0,0,0,0.7)
+   
+   ### Typography Mappings
+   - Font family: Inter (not Space Grotesk)
+   - Desktop size: 16px, weight 400 (default) / 600 (active)
+   - Mobile size: 16–18px, weight 400 (default) / 600 (active)
+   
+   ### Spacing Mappings
+   - Desktop gap: 2rem
+   - Tablet gap: 1.5rem
+   - Mobile item padding: 1rem 1.5rem
+   - Drawer padding: 1.5rem
+   ```
+
+4. **Component Interface / Props**
+   ```typescript
+   interface NavigationProps {
+     items: NavigationItem[];
+     currentRoute: string;
+     onNavigate: (route: string) => void;
+     logoSrc?: string;
+     logoAlt?: string;
+   }
+   
+   interface NavigationItem {
+     label: string;        // "Home", "About", etc.
+     route: string;        // "/", "/about", "/book", "/contact"
+     external?: boolean;   // false (all internal routes)
+   }
+   ```
+
+5. **Accessibility Specification**
+   ```markdown
+   ### Keyboard Navigation
+   - Tab moves focus through navigation items
+   - Shift+Tab moves focus backward
+   - Enter/Space activates navigation link
+   - Escape closes mobile drawer
+   
+   ### ARIA & Semantic HTML
+   - Use <nav> for navigation container
+   - Use <button> for hamburger menu
+   - Use <a> for navigation links
+   - Add aria-current="page" to active item
+   - Add aria-label to hamburger button
+   - Add aria-expanded to mobile drawer toggle
+   
+   ### Color Contrast
+   - All text: Meets WCAG 2.2 AA minimum (4.5:1)
+   - Focus outline: Meets WCAG 2.2 AAA (7:1)
+   
+   ### Touch Targets
+   - Mobile items: Minimum 44×44px ✅
+   - Hamburger button: 24×24px (expand hitbox to 44×44px with padding)
+   
+   ### Non-colour Cues
+   - Hover state: Pink text + underline (not color alone)
+   - Focus state: 2px outline (visible in greyscale)
+   - Active state: Pink text + bold weight (600)
+   ```
+
+### Validation Criteria
+
+Claude output is VALID when:
+- ✅ All 3 responsive breakpoints documented (desktop/tablet/mobile)
+- ✅ All component states defined (default, hover, active, focus)
+- ✅ Design token mappings complete (colors, fonts, spacing)
+- ✅ Component props/interface documented
+- ✅ Accessibility checklist complete (keyboard nav, ARIA, contrast, touch targets)
+- ✅ All 4 navigation items specified (Home, About, Book, Contact)
+- ✅ Mobile drawer interaction fully specified (open/close/close-on-escape)
+- ✅ All acceptance criteria (CR-2B.1–CR-2B.6) verifiable from output
+
+### Error Handling
+
+**If design token values unknown**:
+- Use the specified design baseline colors and typography
+- Document: "Exact token variable names from design-tokens.css (Prompt 2A)"
+
+**If breakpoint values conflict with existing site**:
+- Use the specified breakpoints (768px, 1024px)
+- Document assumption: "Site breakpoints finalized in implementation"
+
+**If accessibility requirements unclear**:
+- Apply WCAG 2.2 AA minimum (specified in spec)
+- Document specific checklist items (keyboard nav, ARIA, contrast, touch targets)
+
+---
+
 ## Step-by-Step Execution
 
 ### Phase 1: Create Desktop Navigation Component
