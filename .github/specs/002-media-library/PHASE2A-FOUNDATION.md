@@ -88,7 +88,7 @@ Phase 2a establishes the foundational infrastructure for the admin UI without im
 
 ## Directory Structure
 
-```
+```text
 src/app/admin/
 ├── components/
 │   ├── AdminLayout.tsx           # Main layout (T010)
