@@ -63,8 +63,12 @@ class MediaApiClient {
     });
 
     if (!response.ok) {
-      const error: ErrorResponse = await response.json();
-      throw new Error(error.message || `Upload failed: ${response.statusText}`);
+      try {
+        const error: ErrorResponse = await response.json();
+        throw new Error(error.message || `Upload failed: ${response.status}`);
+      } catch {
+        throw new Error(`Upload failed: HTTP ${response.status}`);
+      }
     }
 
     return response.json();
@@ -73,7 +77,7 @@ class MediaApiClient {
   async getAsset(assetId: string): Promise<AssetMetadata> {
     const headers = await this.getAuthHeaders();
 
-    const response = await fetch(`${this.baseUrl}/${assetId}`, {
+    const response = await fetch(`${this.baseUrl}/${assetId}?format=metadata`, {
       method: 'GET',
       headers,
     });
@@ -82,8 +86,12 @@ class MediaApiClient {
       if (response.status === 404) {
         throw new Error(`Asset not found: ${assetId}`);
       }
-      const error: ErrorResponse = await response.json();
-      throw new Error(error.message || `Fetch failed: ${response.statusText}`);
+      try {
+        const error: ErrorResponse = await response.json();
+        throw new Error(error.message || `Fetch failed: HTTP ${response.status}`);
+      } catch {
+        throw new Error(`Fetch failed: HTTP ${response.status}`);
+      }
     }
 
     return response.json();

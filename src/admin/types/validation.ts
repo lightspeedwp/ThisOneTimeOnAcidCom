@@ -13,7 +13,7 @@ export const BearerTokenSchema = z
 export const AssetUploadSchema = z.object({
   file: z
     .instanceof(File)
-    .refine((f) => f.size <= 100 * 1024 * 1024, 'Max 100 MiB'),
+    .refine((f) => f.size <= 50 * 1024 * 1024, 'Max 50 MiB'),
   format: z
     .string()
     .regex(/^[a-z]+\/[a-z+.-]+$/, 'Invalid MIME type (e.g., image/jpeg)'),
