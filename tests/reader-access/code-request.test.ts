@@ -35,7 +35,7 @@ vi.mock('../../netlify/lib/reader-access/mailer', () => {
   return { MailgunMailer: MockMailgunMailer };
 });
 
-import handler from '../../netlify/functions/reader-code-request';
+import handler, { emailRateLimits, ipRateLimits } from '../../netlify/functions/reader-code-request';
 
 // Helper to create a request
 function createRequest(
@@ -54,6 +54,8 @@ function createRequest(
 describe('Code Request Endpoint (RA-T031)', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    emailRateLimits.clear();
+    ipRateLimits.clear();
   });
 
   describe('Contract: Valid Email', () => {
@@ -229,8 +231,9 @@ describe('Code Request Endpoint (RA-T031)', () => {
 
       // First request
       const request1 = createRequest('POST', { email });
-      await handler(request1);
+      const response1 = await handler(request1);
 
+      expect(response1.status).toBe(202);
       expect(mockDeleteCode).toHaveBeenCalledWith(email);
       expect(mockStoreCode).toHaveBeenCalled();
 
@@ -240,13 +243,11 @@ describe('Code Request Endpoint (RA-T031)', () => {
         status: 'accepted',
       });
 
-      // Second request (resend)
+      // Immediate resend should be rate-limited (RA-T030)
       const request2 = createRequest('POST', { email });
-      await handler(request2);
+      const response2 = await handler(request2);
 
-      // Should delete and store again
-      expect(mockDeleteCode).toHaveBeenCalledWith(email);
-      expect(mockStoreCode).toHaveBeenCalled();
+      expect(response2.status).toBe(429);
     });
   });
 
@@ -270,6 +271,81 @@ describe('Code Request Endpoint (RA-T031)', () => {
 
       // Should return error response
       expect(response).toBeDefined();
+    });
+  });
+
+  describe('Contract: Rate Limiting (RA-T030)', () => {
+    it('should return 429 limited on email resend within 5-minute cooldown', async () => {
+      mockSendVerificationCode.mockResolvedValue({
+        status: 'accepted',
+      });
+
+      const email = 'ratelimit@example.com';
+      const request1 = createRequest('POST', { email });
+      const response1 = await handler(request1);
+
+      expect(response1.status).toBe(202);
+
+      // Immediate resend should be rate limited
+      const request2 = createRequest('POST', { email });
+      const response2 = await handler(request2);
+
+      expect(response2.status).toBe(429);
+      const body = await response2.json() as Record<string, unknown>;
+      expect(body.state).toBe('limited');
+    });
+
+    it('should return 429 limited on IP exceeding 10 per hour', async () => {
+      mockSendVerificationCode.mockResolvedValue({
+        status: 'accepted',
+      });
+
+      const ip = '192.0.2.1';
+
+      // Make 10 successful requests from same IP
+      for (let i = 0; i < 10; i++) {
+        const request = createRequest('POST', {
+          email: `user${i}@example.com`
+        });
+        // Set X-Forwarded-For header manually in the actual request
+        Object.defineProperty(request, 'headers', {
+          value: new Headers({
+            'X-Forwarded-For': ip,
+            'Content-Type': 'application/json',
+          }),
+        });
+
+        const response = await handler(request);
+        expect(response.status).toBe(202);
+      }
+
+      // 11th request should be rate limited
+      const request11 = new Request('http://localhost/test', {
+        method: 'POST',
+        body: JSON.stringify({ email: 'user11@example.com' }),
+        headers: {
+          'X-Forwarded-For': ip,
+          'Content-Type': 'application/json',
+        },
+      }) as unknown as Request;
+
+      const response11 = await handler(request11);
+      expect(response11.status).toBe(429);
+    });
+
+    it('should not rate limit different emails from same IP', async () => {
+      mockSendVerificationCode.mockResolvedValue({
+        status: 'accepted',
+      });
+
+      const request1 = createRequest('POST', { email: 'user1@example.com' });
+      const response1 = await handler(request1);
+      expect(response1.status).toBe(202);
+
+      // Different email, should not be rate limited by email cooldown
+      const request2 = createRequest('POST', { email: 'user2@example.com' });
+      const response2 = await handler(request2);
+      expect(response2.status).toBe(202);
     });
   });
 });
