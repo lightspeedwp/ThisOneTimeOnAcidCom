@@ -6,7 +6,7 @@
 
 **Revised**: 2026-12-01 (rescoped — Figma recovery withdrawn)
 
-**Status**: Draft — Clarification Required (storage provider reopened)
+**Status**: Specification Complete — Implementation Active
 
 **Input**: User request: "Draft the TOA media-library specification using GitHub
 Spec Kit. Repository: lightspeedwp/ThisOneTimeOnAcidCom. Requested feature
@@ -585,13 +585,25 @@ validation.
 
 ---
 
-## Next Steps
+## Convergence (2026-12-01)
 
-1. Owner answers Q4–Q7 (`/speckit-clarify`).
-2. Regenerate `plan.md`, `research.md`, `data-model.md`, `contracts/` and
-   `quickstart.md` (`/speckit-plan`).
-3. Regenerate `tasks.md` (`/speckit-tasks`).
-4. Update Linear: withdraw TOA-8 and TOA-280; retitle TOA-284 and TOA-269.
+**✅ Specification converged into implementation phase.**
+
+- ✅ Q4–Q7 all owner-approved (storage: Netlify Blobs; catalogue: Git JSON; scope: web-only; workflow: phased)
+- ✅ Phase 1 implementation pushed to PR #672 (netlify/functions/ and netlify/lib/media/)
+- ⏳ Downstream artifacts (plan.md, research.md, data-model.md, tasks.md) marked for regeneration post-approval
+- ⏳ Linear issues TOA-284–TOA-286 begin; TOA-8 and TOA-280 withdrawn
+
+**Status transition**: Draft → Implementation Active.
+
+---
+
+## Next Steps (archived)
+
+1. ~~Owner answers Q4–Q7~~ ✅ Resolved 2026-12-01.
+2. Regenerate downstream artifacts post-PR-review (plan.md, research.md, data-model.md, contracts/, quickstart.md) via `/speckit-plan`.
+3. Regenerate tasks.md via `/speckit-tasks`.
+4. Update Linear: withdraw TOA-8 and TOA-280; activate TOA-284–286.
 
 ---
 
@@ -632,5 +644,5 @@ validation.
 
 ---
 
-**Version**: 2.0-draft | **Created**: 2026-10-17 | **Clarified**: 2026-11-09 |
-**Revised**: 2026-12-01 | **Status**: Clarification Required
+**Version**: 2.0-complete | **Created**: 2026-10-17 | **Clarified**: 2026-11-09 |
+**Revised**: 2026-12-01 | **Converged**: 2026-12-01 | **Status**: Implementation Active
