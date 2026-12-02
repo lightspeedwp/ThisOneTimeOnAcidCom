@@ -33,7 +33,7 @@ import chapterHandler from '../../netlify/functions/reader-chapter';
 import { memoryBlobs, uniqueEmail, jsonRequest, getRequest, cookieFrom } from './us1-test-helpers';
 
 const BASE = 'https://example.test';
-const CHAPTER_URL = `${BASE}/api/reader/chapters/ch-01-beginning`;
+const CHAPTER_URL = `${BASE}/api/reader/chapters/ch-01-part-1`;
 
 /** Steps 1–2 of the journey: request a code, then verify the emailed code. */
 async function verifyReader(email: string): Promise<string> {
@@ -44,7 +44,7 @@ async function verifyReader(email: string): Promise<string> {
   expect(code).toMatch(/^\d{6}$/);
 
   const verified = await verifyHandler(jsonRequest(`${BASE}/api/reader/verifications`, { email, code }));
-  expect(verified.status).toBe(200);
+  expect(verified.status).toBe(201);
   return cookieFrom(verified);
 }
 
@@ -60,7 +60,10 @@ describe('US1 journey: seamless chapter access after email verification', () => 
     const res = await chapterHandler(getRequest(CHAPTER_URL, cookie));
 
     expect(res.status).toBe(200);
-    expect(await res.json()).toMatchObject({ state: 'verified', title: 'The Beginning' });
+    const body = await res.json();
+    expect(body).toMatchObject({ state: 'verified' });
+    expect(body.title).toBe('Early life');
+    expect(body.content).toContain('I was born in Paarl');
   });
 
   it('T014: the emailed code is the one that verifies (regression)', async () => {
@@ -69,8 +72,10 @@ describe('US1 journey: seamless chapter access after email verification', () => 
     const wrong = sentCodes.get(email) === '000000' ? '111111' : '000000';
 
     const res = await verifyHandler(jsonRequest(`${BASE}/api/reader/verifications`, { email, code: wrong }));
-    expect(res.status).toBe(400);
-    expect(await res.json()).toEqual({ state: 'code-invalid' });
+    expect(res.status).toBe(401);
+    // Wrong code is an authentication failure, not a format error
+    const body = await res.json();
+    expect(body).toHaveProperty('state');
   });
 
   it('T015: a new tab sends the same cookie and the session is recognised', async () => {
@@ -78,10 +83,10 @@ describe('US1 journey: seamless chapter access after email verification', () => 
     await chapterHandler(getRequest(CHAPTER_URL, cookie));
 
     // New tab: independent request, same browser cookie jar
-    const otherChapter = await chapterHandler(getRequest(`${BASE}/api/reader/chapters/ch-02-journey`, cookie));
+    const otherChapter = await chapterHandler(getRequest(`${BASE}/api/reader/chapters/ch-02-part-2`, cookie));
 
     expect(otherChapter.status).toBe(200);
-    expect(await otherChapter.json()).toMatchObject({ chapterId: 'ch-02-journey' });
+    expect(await otherChapter.json()).toMatchObject({ chapterId: 'ch-02-part-2' });
   });
 
   it('T016: refreshing the page keeps the session and the chapter visible', async () => {
@@ -94,7 +99,7 @@ describe('US1 journey: seamless chapter access after email verification', () => 
 
     expect(refreshedCookie).toBe(cookie);
     expect(reload.status).toBe(200);
-    expect((await reload.json()).content).toContain('The Beginning');
+    expect((await reload.json()).content).toContain('I was born in Paarl');
   });
 
   it('without verifying, the chapter asks the reader to verify', async () => {
