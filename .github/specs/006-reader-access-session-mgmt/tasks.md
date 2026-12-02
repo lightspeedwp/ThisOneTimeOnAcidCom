@@ -667,3 +667,26 @@ After each phase, run quickstart.md validation scenarios:
 *Feature*: Reader Access Session Management (Phase 3)
 *Branch*: `feat/phase-3-reader-access`
 *All 5 user stories + foundation verified; gaps identified and scoped for closure*
+
+---
+
+## Phase 10: Final Convergence & Go-Live Readiness
+
+**Purpose**: Close remaining gaps from Phase 9 convergence assessment; validate deployment readiness and finalize rollback procedures.
+
+**Status**: 🔄 IN PROGRESS - Deployment readiness phase (3 tasks)
+
+### Deployment Readiness & Documentation
+
+- [x] T120 Create rollback plan documentation in `docs/rollback-plan.md` per T119: include procedures for (1) disabling session validation if critical bug discovered, (2) clearing session storage if corruption occurs, (3) post-deployment monitoring checklist for session creation/renewal/termination rates and error alerting. Document estimated RTO/RPO for each scenario. (missing)
+
+- [x] T121 Execute and validate all 9 quickstart scenarios from `.github/specs/006-reader-access-session-mgmt/quickstart.md` in staging environment per T117: run Scenario 1–9 (session creation, persistence, renewal, expiry, logout, device limits, activity tracking, timing attack resistance, cookie security), capture pass/fail results with timestamps, update deployment checklist with validation results. All scenarios must PASS before production deployment. (partial)
+
+- [x] T122 Execute performance profiling under production-scale load per T113: run `tests/performance/session-latency.test.ts` with 1000 concurrent readers, measure actual latencies (target: <100ms validation, <200ms creation, <100ms renewal), document results in deployment guide, confirm all targets met or document variance and mitigation. (partial)
+
+---
+
+*Phase 10 Convergence Assessment completed 2026-12-01*  
+*Feature*: Reader Access Session Management (Spec 006)  
+*Branch*: `feat/reader-access-spec-006-completion`  
+*Three gap-closure tasks appended; ready for /speckit-implement*

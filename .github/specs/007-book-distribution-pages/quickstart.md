@@ -19,7 +19,7 @@ This guide contains runnable validation scenarios that prove each P1/P2 feature 
 npm install
 npm run dev
 # Server runs on http://localhost:5173
-```txt
+```text
 
 ---
 
@@ -87,7 +87,7 @@ npm run dev
 # Check Mailgun event logs
 curl -s --user "api:$MAILGUN_API_KEY" \
   "https://api.mailgun.net/v3/[DOMAIN]/events?event=accepted" | jq '.items[0]'
-```txt
+```text
 
 ---
 
@@ -127,7 +127,7 @@ curl -s --user "api:$MAILGUN_API_KEY" \
 # Verify subscriber status in database
 curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@example.com \
   -H "Authorization: Bearer $ADMIN_TOKEN" | jq '.[] | {email, status, verified_at}'
-```txt
+```text
 
 ---
 
@@ -564,7 +564,7 @@ curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@ex
 - **Failed:** [Y]
 - **Blockers:** [List any blockers]
 - **Sign-Off:** [Approval or issues to fix]
-```txt
+```text
 
 ---
 
