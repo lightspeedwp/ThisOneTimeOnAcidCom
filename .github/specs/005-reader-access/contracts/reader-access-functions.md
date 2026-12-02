@@ -32,13 +32,14 @@ create a session, a reader record or a newsletter subscription.
 
 `POST /api/reader/verifications` — body `{ "email": string, "code": string }`
 
+**Decision 12 (Spec 006 contract authority)**: Verification endpoint returns 201/401
+per spec 006 session model (which owns the DeviceSession), not 200/400/410/429 as
+originally specified here. Spec 006 is authoritative for session handling.
+
 | Outcome | Status | `state` |
 | --- | --- | --- |
-| Valid, unexpired, unused | 200, sets cookie | `verified` |
-| Wrong code | 400 | `code-invalid` |
-| Expired | 410 | `code-expired` |
-| Already consumed | 410 | `code-used` |
-| Attempt limit reached | 429 | `limited` |
+| Valid, unexpired, unused | 201, sets cookie | `verified` |
+| Wrong code, expired, used, or limit reached | 401 | `verification_failed` |
 
 A success consumes the code atomically and starts or renews a DeviceSession for up
 to thirty days (RA-004). Concurrent submissions of the same code yield one

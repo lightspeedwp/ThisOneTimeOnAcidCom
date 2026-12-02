@@ -21,6 +21,7 @@ import { fingerprintFromRequest } from '../lib/reader-access/session-middleware'
 import { SESSION_SECURITY_HEADERS } from '../lib/reader-access/responses';
 import { checkRateLimit, resetRateLimit, RateLimitConfig } from '../lib/reader-access/rate-limiter';
 import { maskSensitive } from '../lib/reader-access/crypto';
+import { storeRecoveryAttempt } from '../lib/reader-access/store';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CODE_REGEX = /^\d{6}$/;
@@ -69,6 +70,20 @@ export default async function handler(req: Request): Promise<Response> {
   try {
     const session = await createSessionFromVerification(email, code, fingerprintFromRequest(req));
     resetRateLimit(email, SESSION_CREATE_RATE_LIMIT.keyPrefix);
+
+    // Store recovery attempt on successful code consumption (RA-T062, RA-009)
+    // Recovery allows reader to retry if session establishment fails after code is consumed
+    await storeRecoveryAttempt({
+      recoveryId: session.sessionId, // Use session ID as recovery ID
+      readerId: session.readerId,
+      email,
+      state: 'succeeded',
+      codeConsumedAt: new Date().toISOString(),
+      expiresAt: new Date(Date.now() + 4 * 60 * 60 * 1000).toISOString(), // 4-hour recovery window
+    }).catch(err => {
+      // Non-fatal: recovery storage failure should not block session creation
+      console.error('Recovery attempt storage failed:', err);
+    });
 
     console.log('SESSION_CREATED', {
       email: maskSensitive(email),
