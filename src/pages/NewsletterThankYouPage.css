@@ -1,0 +1,268 @@
+/**
+ * NewsletterThankYouPage Styling
+ *
+ * Layout and styling for /newsletter/thank-you confirmation page.
+ * Celebratory design with clear next steps.
+ */
+
+.newsletter-thank-you-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.thank-you-container {
+  background: #fff;
+  border-radius: 8px;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+}
+
+/* Success Icon */
+.thank-you-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background-color: #c6f6d5;
+  color: #22543d;
+  border-radius: 50%;
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+}
+
+/* Title */
+.thank-you-title {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #000;
+  line-height: 1.2;
+}
+
+/* Content */
+.thank-you-content {
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+.thank-you-message {
+  margin: 0 0 1.5rem 0;
+  font-size: 1rem;
+  color: #2d3748;
+  line-height: 1.6;
+}
+
+/* Steps */
+.thank-you-steps {
+  background-color: #f7fafc;
+  border-radius: 4px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-left: 4px solid #0066cc;
+}
+
+.thank-you-steps h2 {
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #000;
+}
+
+.thank-you-steps ol {
+  margin: 0;
+  padding-left: 1.5rem;
+  color: #2d3748;
+  line-height: 1.8;
+}
+
+.thank-you-steps li {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.thank-you-steps li:last-child {
+  margin-bottom: 0;
+}
+
+/* Note */
+.thank-you-note {
+  background-color: #edf2f7;
+  border-radius: 4px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.thank-you-note p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #2d3748;
+  line-height: 1.6;
+}
+
+.thank-you-note a {
+  color: #0066cc;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.thank-you-note a:hover {
+  text-decoration: underline;
+}
+
+/* Actions */
+.thank-you-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.thank-you-button {
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.2s ease;
+  min-height: 44px; /* Touch target */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button-primary {
+  background-color: #0066cc;
+  color: #fff;
+}
+
+.button-primary:hover {
+  background-color: #0052a3;
+  box-shadow: 0 2px 8px rgba(0, 102, 204, 0.3);
+}
+
+.button-primary:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.3);
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .newsletter-thank-you-page {
+    padding: 3rem 1rem;
+  }
+
+  .thank-you-container {
+    padding: 3rem;
+  }
+
+  .thank-you-icon {
+    width: 100px;
+    height: 100px;
+    font-size: 3rem;
+    margin-bottom: 2rem;
+  }
+
+  .thank-you-title {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .thank-you-content {
+    text-align: center;
+  }
+
+  .thank-you-steps {
+    text-align: left;
+  }
+
+  .thank-you-note {
+    text-align: left;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .newsletter-thank-you-page {
+    padding: 4rem 2rem;
+  }
+
+  .thank-you-container {
+    padding: 4rem;
+  }
+
+  .thank-you-title {
+    font-size: 2.25rem;
+  }
+
+  .thank-you-message {
+    font-size: 1.0625rem;
+  }
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  .newsletter-thank-you-page {
+    background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+  }
+
+  .thank-you-container {
+    background: #2d3748;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .thank-you-icon {
+    background-color: #22543d;
+  }
+
+  .thank-you-title {
+    color: #e2e8f0;
+  }
+
+  .thank-you-message {
+    color: #cbd5e0;
+  }
+
+  .thank-you-steps {
+    background-color: #1a202c;
+    border-left-color: #90cdf4;
+  }
+
+  .thank-you-steps h2 {
+    color: #e2e8f0;
+  }
+
+  .thank-you-steps ol {
+    color: #cbd5e0;
+  }
+
+  .thank-you-note {
+    background-color: #1a202c;
+  }
+
+  .thank-you-note p {
+    color: #cbd5e0;
+  }
+
+  .thank-you-note a {
+    color: #90cdf4;
+  }
+
+  .button-primary {
+    background-color: #0066cc;
+  }
+
+  .button-primary:hover {
+    background-color: #0052a3;
+  }
+}
