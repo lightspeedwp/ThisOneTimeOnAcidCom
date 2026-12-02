@@ -102,7 +102,7 @@
   "toa_theme": "dark",
   "toa_session_token": "{token}"
 }
-```
+```text
 
 **Persistence Guarantees:**
 - Data persists indefinitely (until user clears browser data)
@@ -125,7 +125,7 @@
 ```text
 https://thisonetimeroadmap.com/read-the-draft?verify={token}&source=read-the-draft
 https://thisonetimeroadmap.com/newsletter?verify={token}&source=newsletter
-```
+```text
 
 **Verification Process:**
 1. User enters email → form submission to `/api/subscribe`
@@ -159,7 +159,7 @@ https://thisonetimeroadmap.com/newsletter?verify={token}&source=newsletter
 ```text
 https://thisonetimeroadmap.com/ebook?chapter=3&ref=share_email
 https://thisonetimeroadmap.com/ebook?chapter=5&ref=share_social
-```
+```text
 
 **Redirect Logic:**
 1. Non-authenticated visitor clicks shared chapter link

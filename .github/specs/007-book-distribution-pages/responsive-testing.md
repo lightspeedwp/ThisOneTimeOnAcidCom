@@ -1,6 +1,6 @@
 # Responsive Design Testing
 
-**Spec 007: Book Distribution Pages**  
+**Spec 007: Book Distribution Pages**
 **T052: Responsive testing across all breakpoints**
 
 ---
@@ -43,7 +43,7 @@
 - [ ] No hover-only interactions
 
 ### Content
-- [ ] Text: Readable at 16px+ 
+- [ ] Text: Readable at 16px+
 - [ ] Line height: 1.6+ for readability
 - [ ] No horizontal scroll
 - [ ] Images: Responsive (max-width: 100%)
@@ -151,7 +151,7 @@
 - [ ] Touch targets: 44×44px or larger
 
 ### Navigation/TOC
-- **Mobile:** 
+- **Mobile:**
   - [ ] Hamburger toggle 44×44px
   - [ ] Menu full-width overlay
   - [ ] Escape closes menu
@@ -197,7 +197,7 @@ npm run dev
 # 3. Click device toggle (Cmd+Shift+M)
 
 # 4. Test viewport sizes
-```
+```text
 
 ### Manual Testing Devices (If Available)
 - [ ] iPhone SE (375px)
@@ -232,7 +232,7 @@ npm run dev
 // Performance API checks
 window.performance.timing.loadEventEnd - window.performance.timing.navigationStart
 // Should be <3000ms
-```
+```text
 
 ---
 

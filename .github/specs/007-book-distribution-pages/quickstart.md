@@ -19,7 +19,7 @@ This guide contains runnable validation scenarios that prove each P1/P2 feature 
 npm install
 npm run dev
 # Server runs on http://localhost:5173
-```
+```text
 
 ---
 
@@ -27,8 +27,8 @@ npm run dev
 
 ### Scenario 1.1: Newsletter Signup Form Submits Successfully
 
-**Maps to:** FR-001, SC-001  
-**Priority:** P1  
+**Maps to:** FR-001, SC-001
+**Priority:** P1
 **Expected Duration:** 2 minutes
 
 **Setup:**
@@ -56,9 +56,9 @@ npm run dev
 
 ### Scenario 1.2: Verification Email Sent Within 1 Minute
 
-**Maps to:** FR-003, SC-002  
-**Priority:** P1  
-**Expected Duration:** 2 minutes  
+**Maps to:** FR-003, SC-002
+**Priority:** P1
+**Expected Duration:** 2 minutes
 **Prerequisite:** Scenario 1.1 (or use existing test email)
 
 **Setup:**
@@ -87,15 +87,15 @@ npm run dev
 # Check Mailgun event logs
 curl -s --user "api:$MAILGUN_API_KEY" \
   "https://api.mailgun.net/v3/[DOMAIN]/events?event=accepted" | jq '.items[0]'
-```
+```text
 
 ---
 
 ### Scenario 1.3: Email Verification Link Creates Active Subscription
 
-**Maps to:** FR-003, FR-005, SC-006  
-**Priority:** P1  
-**Expected Duration:** 2 minutes  
+**Maps to:** FR-003, FR-005, SC-006
+**Priority:** P1
+**Expected Duration:** 2 minutes
 **Prerequisite:** Scenario 1.2
 
 **Setup:**
@@ -127,14 +127,14 @@ curl -s --user "api:$MAILGUN_API_KEY" \
 # Verify subscriber status in database
 curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@example.com \
   -H "Authorization: Bearer $ADMIN_TOKEN" | jq '.[] | {email, status, verified_at}'
-```
+```text
 
 ---
 
 ### Scenario 1.4: Read the Draft Landing Page Displays Correctly
 
-**Maps to:** FR-004, FR-016  
-**Priority:** P1  
+**Maps to:** FR-004, FR-016
+**Priority:** P1
 **Expected Duration:** 1 minute
 
 **Setup:**
@@ -170,8 +170,8 @@ curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@ex
 
 ### Scenario 1.5: Read the Draft Email Verification Flow
 
-**Maps to:** FR-005, FR-006, SC-006  
-**Priority:** P1  
+**Maps to:** FR-005, FR-006, SC-006
+**Priority:** P1
 **Expected Duration:** 3 minutes
 
 **Setup:**
@@ -203,8 +203,8 @@ curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@ex
 
 ### Scenario 1.6: Unauthenticated Access to Ebook Redirects to Landing Page
 
-**Maps to:** FR-007  
-**Priority:** P1  
+**Maps to:** FR-007
+**Priority:** P1
 **Expected Duration:** 1 minute
 
 **Setup:**
@@ -229,9 +229,9 @@ curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@ex
 
 ### Scenario 2.1: Chapter Navigation Works
 
-**Maps to:** FR-008  
-**Priority:** P2  
-**Expected Duration:** 2 minutes  
+**Maps to:** FR-008
+**Priority:** P2
+**Expected Duration:** 2 minutes
 **Prerequisite:** Scenario 1.5 (authenticated reader)
 
 **Setup:**
@@ -267,9 +267,9 @@ curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@ex
 
 ### Scenario 2.2: Bookmarks Persist in localStorage
 
-**Maps to:** FR-009, SC-004  
-**Priority:** P2  
-**Expected Duration:** 3 minutes  
+**Maps to:** FR-009, SC-004
+**Priority:** P2
+**Expected Duration:** 3 minutes
 **Prerequisite:** Scenario 2.1
 
 **Setup:**
@@ -313,9 +313,9 @@ curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@ex
 
 ### Scenario 2.3: Theme Toggle Persists
 
-**Maps to:** FR-010, SC-004  
-**Priority:** P2  
-**Expected Duration:** 2 minutes  
+**Maps to:** FR-010, SC-004
+**Priority:** P2
+**Expected Duration:** 2 minutes
 **Prerequisite:** Scenario 2.1
 
 **Setup:**
@@ -356,9 +356,9 @@ curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@ex
 
 ### Scenario 2.4: Reading Progress Persists
 
-**Maps to:** FR-011, SC-004  
-**Priority:** P2  
-**Expected Duration:** 3 minutes  
+**Maps to:** FR-011, SC-004
+**Priority:** P2
+**Expected Duration:** 3 minutes
 **Prerequisite:** Scenario 2.1
 
 **Setup:**
@@ -399,8 +399,8 @@ curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@ex
 
 ### Scenario 2.5: Idempotent Email Verification
 
-**Maps to:** Edge Cases - Clicking Link Multiple Times  
-**Priority:** P2  
+**Maps to:** Edge Cases - Clicking Link Multiple Times
+**Priority:** P2
 **Expected Duration:** 2 minutes
 
 **Setup:**
@@ -428,9 +428,9 @@ curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@ex
 
 ### Scenario 2.6: Newsletter Thank-You Page
 
-**Maps to:** FR-014  
-**Priority:** P2  
-**Expected Duration:** 1 minute  
+**Maps to:** FR-014
+**Priority:** P2
+**Expected Duration:** 1 minute
 **Prerequisite:** Scenario 1.3
 
 **Setup:**
@@ -463,9 +463,9 @@ curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@ex
 
 ### Scenario 3.1: Share Chapter Link with Tracking
 
-**Maps to:** FR-012, FR-013  
-**Priority:** P3  
-**Expected Duration:** 2 minutes  
+**Maps to:** FR-012, FR-013
+**Priority:** P3
+**Expected Duration:** 2 minutes
 **Prerequisite:** Scenario 2.1
 
 **Setup:**
@@ -499,8 +499,8 @@ curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@ex
 
 ### Scenario 3.2: Shared Link Redirect to Landing Page (Unauthenticated)
 
-**Maps to:** FR-012  
-**Priority:** P3  
+**Maps to:** FR-012
+**Priority:** P3
 **Expected Duration:** 2 minutes
 
 **Setup:**
@@ -564,7 +564,7 @@ curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@ex
 - **Failed:** [Y]
 - **Blockers:** [List any blockers]
 - **Sign-Off:** [Approval or issues to fix]
-```
+```text
 
 ---
 

@@ -1,7 +1,7 @@
 # Quickstart Validation Scenarios
 
-**Spec 007: Book Distribution Pages**  
-**Validation Date:** 2026-12-02  
+**Spec 007: Book Distribution Pages**
+**Validation Date:** 2026-12-02
 **Scope:** End-to-end testing of all 5 user stories
 
 ---
@@ -10,7 +10,7 @@
 
 Five independent, end-to-end validation scenarios covering the complete feature set of Spec 007. Each scenario should be completed in sequence, testing one user story from signup through final action.
 
-**Test Environment:** Development (localhost:5173)  
+**Test Environment:** Development (localhost:5173)
 **Expected Duration:** 15-20 minutes total (3-4 minutes per scenario)
 
 ---
@@ -283,7 +283,7 @@ Five independent, end-to-end validation scenarios covering the complete feature 
   - Verify focus visible on all elements
   - Tab through Share menu options
   - Escape key closes Share menu
-- **Screen Reader (Optional):** 
+- **Screen Reader (Optional):**
   - Verify form labels announced
   - Verify button purposes announced
   - Verify error messages announced
@@ -300,7 +300,7 @@ Five independent, end-to-end validation scenarios covering the complete feature 
   - Verify 3+ column layouts
 
 ### Performance
-- **Page Load:** 
+- **Page Load:**
   - Verify `/ebook` loads in <3 seconds
   - Verify chapter navigation instant (<500ms)
 - **Bundle Size:**
@@ -367,7 +367,7 @@ npm run dev
 # In another terminal, mock Mailgun emails:
 # Check .env.local for MAILGUN_API_KEY
 # Or use https://www.mailinator.com for test inbox
-```
+```text
 
 ### Test Email Addresses
 - Newsletter: `test+newsletter@example.com`
@@ -428,7 +428,7 @@ npm run dev
 
 ---
 
-**All Scenarios Passed:** _______________  
+**All Scenarios Passed:** _______________
 **Ready for Staging Deployment:** _______________
 
 ---
