@@ -50,9 +50,11 @@ describe('T020: chapter access requires a valid session', () => {
     const body = await res.json();
 
     expect(res.status).toBe(200);
-    expect(body).toMatchObject({ state: 'verified', chapterId: 'ch-01-part-1', title: 'Part 1: Early Life' });
-    expect(body.chapter).toMatchObject({ id: 'ch-01-part-1', title: 'Part 1: Early Life' });
-    expect(body.content).toContain('<h1>Part 1: Early Life</h1>');
+    expect(body).toMatchObject({ state: 'verified', chapterId: 'ch-01-part-1', title: 'Early life' });
+    expect(body.chapter).toMatchObject({ id: 'ch-01-part-1', title: 'Early life' });
+    // Real manuscript content is now delivered
+    expect(body.content).toContain('I was born in Paarl');
+    expect(body.markdown).toBeDefined();
   });
 
   it('missing cookie → 401 Unauthorized and the cookie is cleared', async () => {

@@ -10,6 +10,7 @@ import { SESSION_SECURITY_HEADERS } from '../lib/reader-access/responses';
 import { authenticateRequest } from '../lib/reader-access/session-middleware';
 import { EditionReader } from '../lib/reader-access/edition';
 import { maskSensitive } from '../lib/reader-access/crypto';
+import { loadChapterContent } from '../lib/reader-access/chapter-loader';
 
 const CHAPTER_ID_REGEX = /^[a-z0-9-]{1,100}$/i;
 
@@ -72,24 +73,28 @@ export default async function handler(req: Request): Promise<Response> {
     }
 
     // Load real chapter content from protected-content directory (RA-T060)
-    // For approved chapters (1-4), serve markdown compiled to HTML
-    // Fallback to placeholder if content not available
-    const title = escapeHtml(chapter.title);
-    let content = `<h1>${title}</h1><p>Chapter content unavailable.</p>`;
+    // Loads markdown files and compiles to HTML
+    const chapterData = await loadChapterContent(chapterId);
 
-    // In production, content would be loaded from protected-content files
-    // For now, return structured response with availability indicator
-    if (chapter.status === 'approved' && ['ch-01-part-1', 'ch-02-part-2', 'ch-03-part-3', 'ch-04-part-4'].includes(chapterId)) {
-      content = `<h1>${title}</h1><p>Content from protected chapter (ID: ${escapeHtml(chapterId)}) available to verified readers.</p>`;
+    if (!chapterData) {
+      return json(
+        {
+          state: 'content-unavailable',
+          message: 'Chapter content not available',
+        },
+        404,
+        { 'Set-Cookie': auth.setCookie }
+      );
     }
 
     return json(
       {
         state: 'verified',
         chapterId,
-        title: chapter.title,
-        content,
-        chapter: { id: chapterId, title: chapter.title, content },
+        title: chapterData.title,
+        content: chapterData.html,
+        chapter: { id: chapterId, title: chapterData.title, content: chapterData.html },
+        markdown: chapterData.markdown,
         renewedAt: session.renewedAt,
         expiresAt: session.expiresAt,
       },

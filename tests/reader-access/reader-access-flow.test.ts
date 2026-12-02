@@ -60,7 +60,10 @@ describe('US1 journey: seamless chapter access after email verification', () => 
     const res = await chapterHandler(getRequest(CHAPTER_URL, cookie));
 
     expect(res.status).toBe(200);
-    expect(await res.json()).toMatchObject({ state: 'verified', title: 'Part 1: Early Life' });
+    const body = await res.json();
+    expect(body).toMatchObject({ state: 'verified' });
+    expect(body.title).toBe('Early life');
+    expect(body.content).toContain('I was born in Paarl');
   });
 
   it('T014: the emailed code is the one that verifies (regression)', async () => {
@@ -96,7 +99,7 @@ describe('US1 journey: seamless chapter access after email verification', () => 
 
     expect(refreshedCookie).toBe(cookie);
     expect(reload.status).toBe(200);
-    expect((await reload.json()).content).toContain('Part 1: Early Life');
+    expect((await reload.json()).content).toContain('I was born in Paarl');
   });
 
   it('without verifying, the chapter asks the reader to verify', async () => {
