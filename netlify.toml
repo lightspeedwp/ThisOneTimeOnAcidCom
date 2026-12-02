@@ -23,6 +23,47 @@
     X-Frame-Options = "DENY"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 
+# Navigation exposure rules: noindex, nofollow on hidden routes (Prompt 1, Decision 7, 2026-11-20)
+[[headers]]
+  for = "/speaking"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/speaking/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/events"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/events/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/media"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/ebook"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/ebook/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 # HTML revalidation for SPA entry points. Browser must check for updates on every request.
 [[headers]]
   for = "/index.html"
@@ -89,6 +130,17 @@
 [[redirects]]
   from = "/api/reader/*"
   to = "/.netlify/functions/reader-:splat"
+  status = 200
+
+# Media library endpoints (Spec 002 — Phase 1): upload and retrieval
+[[redirects]]
+  from = "/api/media/upload"
+  to = "/.netlify/functions/media-upload"
+  status = 200
+
+[[redirects]]
+  from = "/api/media/*"
+  to = "/.netlify/functions/media-get/:splat"
   status = 200
 
 # Never serve source maps. Backstop for Sentry's post-upload cleanup
