@@ -129,9 +129,11 @@
 **Key Deliverables:**
 1. GET `/api/media` with pagination (limit, offset, sort)
 2. GET `/api/media/{assetId}` with metadata + binary retrieval
-3. Filtering: type, status, usage context
-4. Pagination: offset-based with configurable limit (default 20, max 100)
-5. Performance: list load <1s, detail fetch <500ms
+3. PATCH `/api/media/{assetId}` for metadata updates (caption, credits, rights_notes, usages)
+4. DELETE `/api/media/{assetId}` for asset retirement
+5. Filtering: type, status, usage context
+6. Pagination: offset-based with configurable limit (default 20, max 100)
+7. Performance: list load <1s, detail fetch <500ms
 
 **Detailed Steps:**
 
@@ -139,18 +141,22 @@
 |------|-------------|----------|-------|
 | 1 | Implement list endpoint | Query builder; pagination logic; filter application | 3 (query, pagination, filtering) |
 | 2 | Implement detail endpoint | Metadata + binary retrieval; error handling | 2 (detail fetch, binary retrieval) |
-| 3 | Add sorting & filtering | Support sort by created_at/updated_at/filename; type/status/usage filters | 4 (sort, type filter, status filter, usage filter) |
-| 4 | Performance optimization | Query optimization; lazy loading; caching strategy | 3 (latency, throughput, caching) |
-| 5 | Error handling | 404 for missing assets; validation errors; network failures | 3 (404, validation, network) |
-| 6 | Integration testing | E2E test of gallery browsing workflow | 2 (browse, sort/filter) |
+| 3 | Implement metadata update endpoint | PATCH route; mutable field validation; audit trail recording | 3 (mutable field validation, audit logging, error handling) |
+| 4 | Implement asset retirement endpoint | DELETE route; status update to retired; audit trail recording | 2 (retirement logic, audit logging) |
+| 5 | Add sorting & filtering | Support sort by created_at/updated_at/filename; type/status/usage filters | 4 (sort, type filter, status filter, usage filter) |
+| 6 | Performance optimization | Query optimization; lazy loading; caching strategy | 3 (latency, throughput, caching) |
+| 7 | Error handling | 404 for missing assets; 409 for immutable field mutation; validation errors; network failures | 4 (404, immutable field, validation, network) |
+| 8 | Integration testing | E2E test of gallery browsing and CRUD workflow | 2 (browse, CRUD operations) |
 
 **Acceptance Criteria:**
-- ✅ List endpoint supports pagination (default limit 20, max 100)
-- ✅ Detail endpoint returns metadata + binary in single request
+- ✅ GET `/api/media` list endpoint supports pagination (default limit 20, max 100)
+- ✅ GET `/api/media/{assetId}` detail endpoint returns metadata + binary in single request
+- ✅ PATCH `/api/media/{assetId}` updates mutable fields (caption, credits, rights_notes, usages)
+- ✅ DELETE `/api/media/{assetId}` retires assets (sets status to retired)
 - ✅ Filtering by type, status, usage works correctly
 - ✅ Performance: list <1s, detail <500ms for 50 MiB asset
-- ✅ Proper error handling for all edge cases
-- ✅ 20+ tests with 100% coverage
+- ✅ Proper error handling (404, 409 for immutable fields, validation errors, network failures)
+- ✅ 20+ tests with 100% coverage (GET, PATCH, DELETE operations tested)
 
 **Code Files to Create/Modify:**
 - `src/admin/services/assetGallery.ts` — Gallery CRUD (new)
