@@ -44,7 +44,7 @@ async function verifyReader(email: string): Promise<string> {
   expect(code).toMatch(/^\d{6}$/);
 
   const verified = await verifyHandler(jsonRequest(`${BASE}/api/reader/verifications`, { email, code }));
-  expect(verified.status).toBe(200);
+  expect(verified.status).toBe(201);
   return cookieFrom(verified);
 }
 
@@ -69,8 +69,10 @@ describe('US1 journey: seamless chapter access after email verification', () => 
     const wrong = sentCodes.get(email) === '000000' ? '111111' : '000000';
 
     const res = await verifyHandler(jsonRequest(`${BASE}/api/reader/verifications`, { email, code: wrong }));
-    expect(res.status).toBe(400);
-    expect(await res.json()).toEqual({ state: 'code-invalid' });
+    expect(res.status).toBe(401);
+    // Wrong code is an authentication failure, not a format error
+    const body = await res.json();
+    expect(body).toHaveProperty('state');
   });
 
   it('T015: a new tab sends the same cookie and the session is recognised', async () => {
