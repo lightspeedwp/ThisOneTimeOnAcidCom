@@ -1,8 +1,8 @@
 # Design Token Reference (N001)
 
-**Version:** 1.0.0  
-**Status:** Canonical Reference  
-**Last Updated:** 2026-10-25  
+**Version:** 1.0.0
+**Status:** Canonical Reference
+**Last Updated:** 2026-10-25
 **Part of:** This One Time On Acid Design System
 
 ---
@@ -137,12 +137,12 @@ Design tokens are implemented as CSS custom properties in your theme:
   /* Colors */
   --color-primary: #FF006E;
   --color-secondary: #00F5FF;
-  
+
   /* Spacing */
   --spacing-sm: 8px;
   --spacing-md: 16px;
   --spacing-lg: 24px;
-  
+
   /* Typography */
   --text-size-base: 16px;
   --text-line-height-base: 1.6;
@@ -223,8 +223,8 @@ All original files accessible as pointers to this canonical reference.
 
 ---
 
-**Last Updated:** 2026-10-25  
-**Maintained by:** This One Time On Acid Portfolio Team  
-**Canonical Reference:** Yes  
+**Last Updated:** 2026-10-25
+**Maintained by:** This One Time On Acid Portfolio Team
+**Canonical Reference:** Yes
 **N-Document ID:** N001 (Specification 003 - Guidelines Refactor)
 

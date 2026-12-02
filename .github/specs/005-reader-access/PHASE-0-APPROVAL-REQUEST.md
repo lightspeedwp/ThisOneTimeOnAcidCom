@@ -12,7 +12,7 @@ Phase 8 Convergence is complete: Constitution Amendment (RA-T053) ✓ and chapte
 **Three Phase 0 owner decisions remain** and block all Phase 1–7 implementation:
 
 1. **RA-T006** — Edition manuscript availability, rights, credits, publication approval
-2. **RA-T007** — Recovery & renewal mechanics, resend/request-rate controls  
+2. **RA-T007** — Recovery & renewal mechanics, resend/request-rate controls
 3. **RA-T009** — Privacy notice, reviewer, operator, deletion procedures
 
 **What's already decided** (from Clarifications 2026-11-12 + decisions resolved 2026-11-19):
@@ -239,7 +239,7 @@ RA-T007: Renewal duration = 30 days
 RA-T009: Privacy reviewer = Ash (product owner)
          Support access = Ash sole authorized operator; all access logged
          Deletion procedure = Scheduled application cleanup (check last auth, delete 12m inactive, revoke access)
-```
+```txt
 
 ---
 

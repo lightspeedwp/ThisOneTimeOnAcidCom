@@ -130,7 +130,7 @@ Checked `CONTRIBUTING.md` for BEM styling documentation:
 4. Commit with message:
    ```bash
    docs: T065 COMPLETION.md for Spec 001 – Repository Governance (TOA-241)
-   
+
    All 8 phases complete:
    - Phase 1: Setup & Foundation (CODEOWNERS, Node.js 24, Jest ESM)
    - Phase 2: PR Template Routing (branch-aware template suggestion + type labeling)
@@ -141,7 +141,7 @@ Checked `CONTRIBUTING.md` for BEM styling documentation:
    - Phase 7: Changelog Validation (automated CHANGELOG.md consistency)
    - Phase 8: Specification Kit (spec → plan → tasks workflow)
    - Phase 9: Convergence & Handoff (T060–T063 verification + documentation)
-   
+
    Acceptance criteria:
    - ✅ All workflows operational and CI-green
    - ✅ Governance files centrally managed (lightspeedwp/.github)
@@ -190,5 +190,5 @@ Checked `CONTRIBUTING.md` for BEM styling documentation:
 
 ---
 
-**Current Session**: claude-haiku-4-5 | Phase 9 Convergence  
+**Current Session**: claude-haiku-4-5 | Phase 9 Convergence
 **Branch**: `docs/repo-governance-correct-traceability` | **Timestamp**: 2026-10-25T00:00:00Z

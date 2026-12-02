@@ -2,7 +2,7 @@
 
 **Feature**: [Specification 003](../spec.md) · [Implementation plan](../plan.md)
 
-**Owner Sign-Off Required:** Before implementation begins  
+**Owner Sign-Off Required:** Before implementation begins
 **Updated:** 2026-11-19 (Phase 4 verification complete; T073 status reconciliation)
 
 ---
@@ -448,10 +448,10 @@ do not establish coverage completion.
 
 ### Phase 5 Remediation (Completed via PR #633 — 2026-11-19)
 
-✅ **T070** — Branding reference cleanup: Portfolio directory naming corrected  
-✅ **T071** — Markdown lint verification: 27 violations fixed (MD009, MD060)  
-✅ **T072** — Task sequencing reconciliation: Execution model clarified  
-✅ **T073** — Status verification: Requirements checklist updated with Phase 4 evidence  
+✅ **T070** — Branding reference cleanup: Portfolio directory naming corrected
+✅ **T071** — Markdown lint verification: 27 violations fixed (MD009, MD060)
+✅ **T072** — Task sequencing reconciliation: Execution model clarified
+✅ **T073** — Status verification: Requirements checklist updated with Phase 4 evidence
 
 **Result:** Phase 5 remediation merged 2026-11-19 | All governance checks PASS | PR #633 ready for merge
 

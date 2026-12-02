@@ -64,7 +64,7 @@ Guide decision-making through pull request review cycles without executing code 
 
 ### Pattern: Initial Feedback → Revision → Re-Review → Approval
 
-```
+```txt
 Feedback received
   ↓ pr-review-workflow (feedback-received state)
   "Revision or discussion?"
@@ -74,27 +74,27 @@ Feedback received
   ↓ Re-review
   ↓ pr-review-workflow (approval-ready state)
   "Approve or hold?"
-```
+```txt
 
 ### Pattern: CI Failure During Review
 
-```
+```txt
 CI fails after revision
   ↓ pr-review-workflow (ci-failure state)
   "Investigate, fix bug, or approve conditionally?"
   ↓ Decision made
   ↓ pr-review-workflow (next state based on decision)
-```
+```txt
 
 ### Pattern: Multi-Reviewer Conflict
 
-```
+```txt
 Reviewers disagree (speed vs. robustness)
   ↓ pr-review-workflow (conflict state)
   "Clarify priority, author chooses, or escalate?"
   ↓ Decision made
   ↓ Proceed with agreed approach
-```
+```txt
 
 ---
 
@@ -119,7 +119,7 @@ See `evals/` folder for 5 structured test prompts:
 
 ## File Structure
 
-```
+```txt
 pr-review-workflow/
 ├─ SKILL.md (full documentation)
 ├─ README.md (this file)
@@ -129,7 +129,7 @@ pr-review-workflow/
    ├─ ci-failure/
    ├─ approval-ready/
    └─ conflict/
-```
+```txt
 
 ---
 

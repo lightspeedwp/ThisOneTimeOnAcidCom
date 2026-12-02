@@ -1,8 +1,8 @@
 # N019: Book Card Pattern
 
-**Document ID:** N019  
-**Category:** Patterns (Book Card)  
-**Authority:** D4 (N-Document Approvals); D3 (Design Authority: WCAG 2.2 AAA)  
+**Document ID:** N019
+**Category:** Patterns (Book Card)
+**Authority:** D4 (N-Document Approvals); D3 (Design Authority: WCAG 2.2 AAA)
 **Last Updated:** 2026-11-09
 
 ## Purpose

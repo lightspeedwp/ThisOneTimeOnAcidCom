@@ -1,8 +1,8 @@
 # Media & Asset Guidelines (N004)
 
-**Version:** 1.0.0  
-**Status:** Canonical Reference  
-**Last Updated:** 2026-10-25  
+**Version:** 1.0.0
+**Status:** Canonical Reference
+**Last Updated:** 2026-10-25
 **Part of:** This One Time On Acid Design System
 
 ---
@@ -225,7 +225,7 @@ All original files accessible as pointers to this canonical reference.
 
 ---
 
-**Last Updated:** 2026-10-25  
-**Canonical Reference:** Yes  
+**Last Updated:** 2026-10-25
+**Canonical Reference:** Yes
 **N-Document ID:** N004 (Specification 003 - Guidelines Refactor)
 

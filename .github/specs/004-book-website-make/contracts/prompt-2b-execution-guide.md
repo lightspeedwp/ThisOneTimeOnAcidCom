@@ -1,8 +1,8 @@
 # Figma Make Prompt 2B: Navigation Design Specification — Execution Guide
 
-**Status**: ✅ UNBLOCKED & READY TO EXECUTE  
-**Scope**: Design navigation component with all states and responsive breakpoints  
-**Approval Gate**: Gates 1, 2 ✅ COMPLETE  
+**Status**: ✅ UNBLOCKED & READY TO EXECUTE
+**Scope**: Design navigation component with all states and responsive breakpoints
+**Approval Gate**: Gates 1, 2 ✅ COMPLETE
 **Dependencies**: Prompt 1 (Navigation Exposure) — should execute first for context
 
 ---
@@ -211,7 +211,7 @@ Claude receives the design baseline and navigation specification, then produces 
 - Component naming conventions (Navigation, MenuItem, NavigationDrawer, etc.)
 
 **Example Input Prompt**:
-```
+```txt
 # Design Navigation Component — Prompt 2B
 
 Create a detailed design specification for the navigation component with:
@@ -257,13 +257,13 @@ Claude produces:
    - Spacing: gap: 2rem
    - Item styling: 16px Inter, medium weight
    - States: Hover (pink accent + underline), active (pink accent + bold), focus (outline)
-   
+
    ### Tablet Navigation (768–1023px)
    - Layout: Flexbox with wrapping
    - Items: 4 items, may wrap to 2 rows
    - Spacing: gap: 1.5rem
    - Item styling: Same as desktop
-   
+
    ### Mobile Navigation (<768px)
    - Hamburger button: 24×24px, top-right
    - Drawer: Overlay from left, 80–90% width
@@ -290,12 +290,12 @@ Claude produces:
    - Text: --color-primary-text-dark or --color-primary-text-light
    - Accent (hover/active): --color-accent-pink (#FF3AAE)
    - Backdrop (mobile): rgba(0,0,0,0.5) or rgba(0,0,0,0.7)
-   
+
    ### Typography Mappings
    - Font family: Inter (not Space Grotesk)
    - Desktop size: 16px, weight 400 (default) / 600 (active)
    - Mobile size: 16–18px, weight 400 (default) / 600 (active)
-   
+
    ### Spacing Mappings
    - Desktop gap: 2rem
    - Tablet gap: 1.5rem
@@ -312,7 +312,7 @@ Claude produces:
      logoSrc?: string;
      logoAlt?: string;
    }
-   
+
    interface NavigationItem {
      label: string;        // "Home", "About", etc.
      route: string;        // "/", "/about", "/book", "/contact"
@@ -327,7 +327,7 @@ Claude produces:
    - Shift+Tab moves focus backward
    - Enter/Space activates navigation link
    - Escape closes mobile drawer
-   
+
    ### ARIA & Semantic HTML
    - Use <nav> for navigation container
    - Use <button> for hamburger menu
@@ -335,15 +335,15 @@ Claude produces:
    - Add aria-current="page" to active item
    - Add aria-label to hamburger button
    - Add aria-expanded to mobile drawer toggle
-   
+
    ### Color Contrast
    - All text: Meets WCAG 2.2 AA minimum (4.5:1)
    - Focus outline: Meets WCAG 2.2 AAA (7:1)
-   
+
    ### Touch Targets
    - Mobile items: Minimum 44×44px ✅
    - Hamburger button: 24×24px (expand hitbox to 44×44px with padding)
-   
+
    ### Non-colour Cues
    - Hover state: Pink text + underline (not color alone)
    - Focus state: 2px outline (visible in greyscale)

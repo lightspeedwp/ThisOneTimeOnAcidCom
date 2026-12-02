@@ -1,8 +1,8 @@
 # Readiness Exports: Spec 004 ↔ Spec 005 Split
 
-**Date**: 2026-11-20  
-**Phase**: 9 Convergence (T065)  
-**Decision**: Option B (Split design readiness from reader-access readiness)  
+**Date**: 2026-11-20
+**Phase**: 9 Convergence (T065)
+**Decision**: Option B (Split design readiness from reader-access readiness)
 **Status**: Complete
 
 ---
@@ -108,5 +108,5 @@ After reader-access work moved to Spec 005, Spec 004 readiness checklists should
 
 ---
 
-**Prepared by**: Claude Haiku 4.5  
+**Prepared by**: Claude Haiku 4.5
 **Session**: Phase 9 Convergence (T065)

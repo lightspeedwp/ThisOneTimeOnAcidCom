@@ -1,8 +1,8 @@
 # Figma Make Prompt 1: Navigation Exposure — Exact Preview
 
-**Status**: ✅ UNBLOCKED (Exact preview generated for approval)  
-**Preview Date**: 2026-11-09  
-**Source**: Prompt 1 Contract + Design Baseline (04-design-brief.md v1.1.2)  
+**Status**: ✅ UNBLOCKED (Exact preview generated for approval)
+**Preview Date**: 2026-11-09
+**Source**: Prompt 1 Contract + Design Baseline (04-design-brief.md v1.1.2)
 **SC Reference**: SC-002 (Exact Prompt 1 preview includes all four elements: before/after structure, numbered implementation steps, acceptance criteria, non-changes list)
 
 ---
@@ -23,7 +23,7 @@ Public Sitemap & Navigation Menu
 Meta: <meta name="robots" content="index, follow">
 Robots.txt: Disallow: (none for these routes)
 Sitemap: All routes included
-```
+```txt
 
 ### AFTER
 ```text
@@ -42,7 +42,7 @@ Enforcement Strategy (Blocking Decision 7 — approved Option A):
 Meta: <meta name="robots" content="noindex, nofollow"> on each hidden route
 Sitemap: /speaking, /events, /media excluded
 Robots.txt: no Disallow rule for these routes (crawlers must read noindex)
-```
+```txt
 
 ---
 
@@ -175,7 +175,7 @@ Reference:
 - Author Decision: 03-author-decisions-launch-scope.md v1.3.0
 - Design Baseline: 04-design-brief.md v1.1.2
 - Blocking Decision 7 Selection: Option A (approved 2026-11-11)
-```
+```txt
 
 ---
 
@@ -192,7 +192,7 @@ Before submitting Prompt 1 to Figma Make, verify:
 | Decision 7 dependency noted | ✅ Documented | Section 5 records approved Option A |
 | Exact prompt text prepared | ✅ Ready | Section 6 includes the approved Decision 7 method |
 
-**Preview Status**: ✅ **READY FOR APPROVAL**  
+**Preview Status**: ✅ **READY FOR APPROVAL**
 **Next Step**: Re-validate this contract against Decision 7, then execute Prompt 1 only once the execution gates in [spec.md](../spec.md) are cleared.
 
 ---

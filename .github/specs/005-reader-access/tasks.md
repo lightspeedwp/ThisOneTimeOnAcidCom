@@ -228,7 +228,7 @@ T012–T021 and T039–T051 remain in 004.
 Phase 0 → Phase 1 → Phase 2 → US1 (MVP) → US2
                               ↘ US3
 RA-T007 ───────────────────────→ US4
-```
+```txt
 
 ## Parallel examples
 
@@ -241,7 +241,7 @@ RA-T030 code-request.test.ts  |  RA-T031 verify.test.ts  |  RA-T032 chapter.test
 
 # US3:
 RA-T044 ThankYouPage.tsx  |  RA-T045 WaitlistPage.tsx
-```
+```txt
 
 ## Implementation strategy
 

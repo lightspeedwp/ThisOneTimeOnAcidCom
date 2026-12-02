@@ -1,8 +1,8 @@
 # N014: Forms & Validation Guidelines
 
-**Document ID:** N014  
-**Category:** Organization (Forms)  
-**Authority:** D4 (N-Document Approvals); D3 (WCAG 2.2 AAA accessibility)  
+**Document ID:** N014
+**Category:** Organization (Forms)
+**Authority:** D4 (N-Document Approvals); D3 (WCAG 2.2 AAA accessibility)
 **Last Updated:** 2026-11-09
 
 ## Purpose

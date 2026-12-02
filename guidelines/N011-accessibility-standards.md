@@ -67,6 +67,6 @@ See N002: Accessibility Checklist for full checklist.
 
 ---
 
-**Authority:** D4 (N-Document Approvals) | D3 (WCAG 2.2 AAA)  
-**Last Updated:** 2026-11-09  
+**Authority:** D4 (N-Document Approvals) | D3 (WCAG 2.2 AAA)
+**Last Updated:** 2026-11-09
 **Related:** N002: Accessibility Checklist · N001: Design Token Reference

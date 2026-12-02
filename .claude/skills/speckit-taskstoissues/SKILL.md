@@ -15,7 +15,7 @@ disable-model-invocation: true
 
 ```text
 $ARGUMENTS
-```
+```txt
 
 You **MUST** consider the user input before proceeding (if not empty).
 
@@ -66,7 +66,7 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 ```bash
 git config --get remote.origin.url
-```
+```txt
 
 > [!CAUTION]
 > ONLY PROCEED TO NEXT STEPS IF THE REMOTE IS A GITHUB URL

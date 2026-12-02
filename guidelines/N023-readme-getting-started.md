@@ -1,8 +1,8 @@
 # N023: README - Getting Started
 
-**Document ID:** N023  
-**Category:** Pages (README)  
-**Authority:** D4 (N-Document Approvals); D1 (Canonical Voice)  
+**Document ID:** N023
+**Category:** Pages (README)
+**Authority:** D4 (N-Document Approvals); D1 (Canonical Voice)
 **Last Updated:** 2026-11-09
 
 ## Purpose
@@ -146,9 +146,9 @@ Ideal for readers seeking:
 
 ### Sections NOT to Include
 
-❌ Stock marketing copy ("Transform your life!")  
-❌ Fake testimonials or made-up reviews  
-❌ Sensationalized claims about psychedelics  
+❌ Stock marketing copy ("Transform your life!")
+❌ Fake testimonials or made-up reviews
+❌ Sensationalized claims about psychedelics
 ❌ Disclaimer language on hero (belongs in footer)
 
 ## SEO Specifications
@@ -158,8 +158,8 @@ Ideal for readers seeking:
 <title>This One Time On Acid — A Memoir</title>
 
 <!-- Meta Description: 150-160 characters -->
-<meta name="description" 
-      content="A memoir of music, psychedelics, and transformation. 
+<meta name="description"
+      content="A memoir of music, psychedelics, and transformation.
                Vivid storytelling. Authentic voice. Transformative insights.">
 
 <!-- Open Graph -->
