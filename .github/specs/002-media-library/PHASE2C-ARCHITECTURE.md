@@ -24,7 +24,7 @@
 
 ### High-Level Overview
 
-```
+```text
 ┌─────────────────────────────────────────────────────────┐
 │                   Admin UI / API Layer                   │
 │  (Handles requests, validation, response formatting)     │
@@ -52,7 +52,7 @@
                 │Netlify Blobs│  │Circuit Breaker│
                 │  Storage    │  │   Protection  │
                 └─────────────┘  └───────────────┘
-```
+```text
 
 ### Component Responsibilities
 
@@ -90,14 +90,14 @@ updateMetadata(assetId, updates) → Promise<UpdateResult>
 
 // Archive asset (soft delete)
 retireAsset(assetId) → Promise<RetireResult>
-```
+```text
 
 **Storage Path Structure:**
-```
+```text
 /assets/v1/{assetId}/{filename}        # Binary data
 /assets/v1/{assetId}/metadata.json     # Metadata
 /assets/v1/{assetId}/audit.jsonl       # Audit trail
-```
+```text
 
 **Performance Targets:**
 - Write: <100ms (atomic binary + metadata)
@@ -132,12 +132,12 @@ retireAsset(assetId) → Promise<RetireResult>
 **Purpose:** Provide REST API for asset discovery and management.
 
 **Endpoints:**
-```
+```text
 GET  /api/media                    List assets with filtering/sorting/pagination
 GET  /api/media/{assetId}          Retrieve asset detail + metadata
 PATCH /api/media/{assetId}         Update metadata fields
 DELETE /api/media/{assetId}        Retire asset (soft delete)
-```
+```text
 
 **List Query Parameters:**
 - `offset` - Pagination offset (default 0)
@@ -169,7 +169,7 @@ DELETE /api/media/{assetId}        Retire asset (soft delete)
   "limit": 20,
   "hasMore": true
 }
-```
+```text
 
 ### 4. Search Index (T026)
 
@@ -203,7 +203,7 @@ DELETE /api/media/{assetId}        Retire asset (soft delete)
   "limit": 20,
   "offset": 0
 }
-```
+```text
 
 **Response:**
 ```json
@@ -233,7 +233,7 @@ DELETE /api/media/{assetId}        Retire asset (soft delete)
     ]
   }
 }
-```
+```text
 
 ### 5. Error Handling & Retry Logic (T027)
 
@@ -253,16 +253,16 @@ DELETE /api/media/{assetId}        Retire asset (soft delete)
 | Permanent | CONFLICT | ❌ No | Fail fast (409) |
 
 **Retry Strategy:**
-```
+```text
 Attempt 1: Immediate
 Attempt 2: 100ms + jitter
 Attempt 3: 200ms + jitter
 Attempt 4: 400ms + jitter
 Max: 3 retries, 10 second timeout
-```
+```text
 
 **Circuit Breaker:**
-```
+```text
 CLOSED (normal)
   ↓ [5 failures]
 OPEN (reject all requests)
@@ -272,7 +272,7 @@ HALF_OPEN (allow test request)
 CLOSED (recovery complete)
   ↓ [any failure]
 OPEN (circuit reopens)
-```
+```text
 
 ---
 
@@ -298,7 +298,7 @@ interface AssetMetadata {
   status: "draft" | "published" | "retired";
   updatedAt: ISO8601;                 // Last update
 }
-```
+```text
 
 ### SearchIndexEntry
 
@@ -316,7 +316,7 @@ interface SearchIndexEntry {
   updatedAt: ISO8601;
   relevanceScore: number;             // Calculated during search
 }
-```
+```text
 
 ### ErrorLogEntry
 
@@ -335,7 +335,7 @@ interface ErrorLogEntry {
   retryCount: number;                 // Retry attempts
   circuitBreakerState?: CircuitBreakerState;
 }
-```
+```text
 
 ---
 
@@ -353,7 +353,7 @@ interface ErrorLogEntry {
     "statusCode": 400
   }
 }
-```
+```text
 
 **HTTP Status Codes:**
 - `200` - Success
@@ -431,7 +431,7 @@ describe('MediaGallery', () => {
     expect(result[0].status).toBe('published');
   });
 });
-```
+```text
 
 ### Integration Testing
 
@@ -454,7 +454,7 @@ describe('AssetMetadata Integration', () => {
     expect(audit[0].operation).toBe('CREATE');
   });
 });
-```
+```text
 
 ### API Testing
 
@@ -479,7 +479,7 @@ describe('GET /api/media', () => {
     expect(result.body.total).toBeGreaterThan(0);
   });
 });
-```
+```text
 
 ### Error Handling Testing
 
@@ -502,7 +502,7 @@ describe('RetryHandler', () => {
     expect(result.retryCount).toBe(1);
   });
 });
-```
+```text
 
 ---
 

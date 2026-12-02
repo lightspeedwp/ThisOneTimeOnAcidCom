@@ -33,7 +33,7 @@
    /             \
   /    Unit      \ 65-80% of tests
  /─────────────────\ (Single component, all deps mocked)
-```
+```text
 
 ### Phase 2c Test Coverage
 
@@ -100,7 +100,7 @@ describe('MediaGallery', () => {
     });
   });
 });
-```
+```text
 
 ### Pattern 2: Error Classification Testing
 
@@ -134,7 +134,7 @@ describe('classifyError', () => {
     expect(classified.userMessage).not.toContain('Error');
   });
 });
-```
+```text
 
 ### Pattern 3: State Machine Testing (Circuit Breaker)
 
@@ -178,7 +178,7 @@ describe('CircuitBreaker', () => {
     expect(breaker.getState()).toBe(CircuitBreakerState.HALF_OPEN);
   });
 });
-```
+```text
 
 ### Pattern 4: Audit Log Testing
 
@@ -225,7 +225,7 @@ describe('AuditLog', () => {
     expect(entry.result).toBe('success');
   });
 });
-```
+```text
 
 ---
 
@@ -275,7 +275,7 @@ describe('AssetMetadata Integration', () => {
     );
   });
 });
-```
+```text
 
 ### Pattern 2: Retry Behavior Integration
 
@@ -320,7 +320,7 @@ describe('ResilientExecutor Integration', () => {
     expect(blocked.circuitOpen).toBe(true);
   });
 });
-```
+```text
 
 ---
 
@@ -362,7 +362,7 @@ describe('GET /api/media', () => {
     expect(result.body.error).toBeDefined();
   });
 });
-```
+```text
 
 ### Pattern 2: Error Response Validation
 
@@ -408,7 +408,7 @@ describe('Error Response Format', () => {
     }
   });
 });
-```
+```text
 
 ---
 
@@ -459,7 +459,7 @@ describe('Transient Error Handling', () => {
     });
   });
 });
-```
+```text
 
 ### Pattern 2: Permanent Error Handling
 
@@ -505,7 +505,7 @@ describe('Permanent Error Handling', () => {
     });
   });
 });
-```
+```text
 
 ---
 
@@ -559,7 +559,7 @@ describe('Performance Benchmarks', () => {
     expect(result.results.length).toBeGreaterThan(0);
   });
 });
-```
+```text
 
 ### Pattern 2: Throughput Testing
 
@@ -588,7 +588,7 @@ describe('Throughput', () => {
     expect(duration).toBeLessThan(1000);
   });
 });
-```
+```text
 
 ---
 
@@ -628,7 +628,7 @@ export class AssetFixtures {
     );
   }
 }
-```
+```text
 
 ### Pattern 2: Test Database Seeding
 
@@ -661,7 +661,7 @@ beforeAll(async () => {
 afterAll(async () => {
   await mediaGallery.clear();
 });
-```
+```text
 
 ---
 
@@ -682,7 +682,7 @@ vi.mock('../../../src/admin/services/assetStorage', () => ({
 // Use in tests
 const { assetStorage } = await import('../../../src/admin/services/assetStorage');
 (assetStorage.writeAsset as Mock).mockResolvedValue({ success: true });
-```
+```text
 
 ### Pattern 2: Partial Mocking
 
@@ -694,7 +694,7 @@ const spy = vi.spyOn(realGallery, 'listAssets').mockResolvedValue([]);
 // Test uses mocked method
 await realGallery.listAssets();
 expect(spy).toHaveBeenCalled();
-```
+```text
 
 ### Pattern 3: Error Injection
 
@@ -705,7 +705,7 @@ const mockStorage = {
     .mockRejectedValueOnce(new Error('timeout'))
     .mockResolvedValueOnce({ ... })
 };
-```
+```text
 
 ---
 
@@ -728,7 +728,7 @@ it('works', async () => {
   const x = await someFunction();
   expect(x).toBeDefined();
 });
-```
+```text
 
 ✅ **Do this:**
 ```typescript
@@ -743,7 +743,7 @@ it('returns asset metadata when given valid ID', async () => {
   expect(result).toBeDefined();
   expect(result.assetId).toBe(assetId);
 });
-```
+```text
 
 ---
 

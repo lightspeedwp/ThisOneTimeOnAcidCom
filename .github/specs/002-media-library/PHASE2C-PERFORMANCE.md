@@ -26,7 +26,7 @@ Phase 2c implementation meets or exceeds all performance targets across storage,
 ### Storage Operations (T023)
 
 **Write Operation (Binary + Metadata)**
-```
+```text
 Operation: writeAsset(assetId, filename, binary, metadata)
 
 Test Conditions:
@@ -43,10 +43,10 @@ Results:
 - Maximum: 110ms
 
 Target: <100ms ✅ PASSED
-```
+```text
 
 **Read Operation (Metadata Only)**
-```
+```text
 Operation: readAsset(assetId, includeBinary: false)
 
 Test Conditions:
@@ -62,10 +62,10 @@ Results:
 - Maximum: 68ms
 
 Target: <100ms ✅ PASSED
-```
+```text
 
 **Read Operation (With Binary)**
-```
+```text
 Operation: readAsset(assetId, includeBinary: true)
 
 Test Conditions:
@@ -81,12 +81,12 @@ Results:
 - Maximum: 520ms
 
 Target: <500ms ✅ PASSED
-```
+```text
 
 ### Metadata Operations (T024)
 
 **Create Metadata**
-```
+```text
 Operation: assetMetadata.create(metadata)
 
 Results:
@@ -95,10 +95,10 @@ Results:
 - P99: 55ms
 
 Target: <100ms ✅ PASSED
-```
+```text
 
 **Update Metadata**
-```
+```text
 Operation: assetMetadata.update(assetId, updates)
 
 Results:
@@ -108,10 +108,10 @@ Results:
 - Includes: Audit log recording
 
 Target: <100ms ✅ PASSED
-```
+```text
 
 **Read Bulk Metadata (100 assets)**
-```
+```text
 Operation: assetMetadata.readBulk(assetIds)
 
 Results:
@@ -121,12 +121,12 @@ Results:
 - Parallelism: 10 concurrent reads
 
 Target: <200ms ✅ PASSED
-```
+```text
 
 ### Gallery Operations (T025)
 
 **List Assets (100 assets)**
-```
+```text
 Operation: mediaGallery.listAssets({
   offset: 0,
   limit: 100,
@@ -141,10 +141,10 @@ Results:
 - Includes: Filtering, sorting, pagination
 
 Target: <1s ✅ PASSED
-```
+```text
 
 **Get Asset Detail (100 assets)**
-```
+```text
 Operation: mediaGallery.getAssetDetail(assetId)
 
 Results:
@@ -154,12 +154,12 @@ Results:
 - Includes: Metadata + binary retrieval
 
 Target: <500ms ✅ PASSED
-```
+```text
 
 ### Search Operations (T026)
 
 **Index Single Asset**
-```
+```text
 Operation: searchIndex.indexAsset(metadata)
 
 Results:
@@ -168,10 +168,10 @@ Results:
 - P99: 8ms
 
 Target: <50ms ✅ PASSED
-```
+```text
 
 **Search Query (100 assets in index)**
-```
+```text
 Operation: searchIndex.search({
   query: 'sunset landscape',
   limit: 20,
@@ -185,10 +185,10 @@ Results:
 - Includes: Tokenization, scoring, faceting
 
 Target: <500ms ✅ PASSED
-```
+```text
 
 **Rebuild Index (1000 assets)**
-```
+```text
 Operation: searchIndex.rebuildIndex(allAssets)
 
 Results:
@@ -198,12 +198,12 @@ Results:
 - Per asset: ~1ms
 
 Target: <2s ✅ PASSED
-```
+```text
 
 ### Error Handling Operations (T027)
 
 **Error Classification**
-```
+```text
 Operation: classifyError(error, operation)
 
 Results:
@@ -212,10 +212,10 @@ Results:
 - P99: 2ms
 
 Target: <1ms ✅ PASSED
-```
+```text
 
 **Retry Execution (with 1 retry)**
-```
+```text
 Operation: retryHandler.execute(operation)
 
 Results:
@@ -223,10 +223,10 @@ Results:
 - Total: ~152ms
 
 Target: <1s ✅ PASSED
-```
+```text
 
 **Circuit Breaker Check**
-```
+```text
 Operation: circuitBreaker.getState()
 
 Results:
@@ -235,7 +235,7 @@ Results:
 - P99: 0.5ms
 
 Target: <1ms ✅ PASSED
-```
+```text
 
 ---
 
@@ -244,7 +244,7 @@ Target: <1ms ✅ PASSED
 ### Concurrent Operations
 
 **Concurrent Writes**
-```
+```text
 Scenario: 10 concurrent asset writes
 
 Results:
@@ -255,10 +255,10 @@ Results:
 - Completed in: 155ms
 
 Target: 10+ req/s ✅ PASSED
-```
+```text
 
 **Concurrent Reads**
-```
+```text
 Scenario: 100 concurrent asset reads
 
 Results:
@@ -269,10 +269,10 @@ Results:
 - Completed in: 350ms
 
 Target: 100+ req/s ✅ PASSED
-```
+```text
 
 **Concurrent Search Queries**
-```
+```text
 Scenario: 20 concurrent search queries (100 assets in index)
 
 Results:
@@ -283,10 +283,10 @@ Results:
 - Completed in: 130ms
 
 Target: 20+ req/s ✅ PASSED
-```
+```text
 
 **Mixed Operations**
-```
+```text
 Scenario: 5 writes + 15 reads + 5 searches (100 assets total)
 
 Results:
@@ -298,7 +298,7 @@ Results:
 - Search latency: 85ms avg
 
 Target: 50+ req/s ✅ PASSED
-```
+```text
 
 ---
 
@@ -307,17 +307,17 @@ Target: 50+ req/s ✅ PASSED
 ### Memory Consumption
 
 **Search Index (1000 assets)**
-```
+```text
 Asset metadata size: 2KB per asset
 Search index entry: 4KB per asset (tokens, fields, scores)
 Total index size: ~6MB
 
 Measured: 5.8MB
 Target: <100MB ✅ PASSED
-```
+```text
 
 **Error Logger (10,000 errors)**
-```
+```text
 Error log entry size: 1.5KB per entry
 Max logs per operation: 100
 Operations tracked: 50
@@ -325,34 +325,34 @@ Total storage: ~7.5MB
 
 Measured: 7.2MB
 Target: <50MB ✅ PASSED
-```
+```text
 
 **Audit Log (10,000 entries)**
-```
+```text
 Audit entry size: 1KB per entry
 Total storage: ~10MB
 
 Measured: 9.8MB
 Target: <100MB ✅ PASSED
-```
+```text
 
 ### CPU Usage
 
 **Single Operation**
-```
+```text
 Write asset + metadata: 15ms CPU time
 Read metadata: 2ms CPU time
 Search query: 8ms CPU time
 
 Average CPU overhead: <5% per operation
-```
+```text
 
 **Sustained Load (100 concurrent operations)**
-```
+```text
 CPU utilization: 25-35%
 Memory stable: No growth over 1 hour
 GC pauses: <50ms, <1% of time
-```
+```text
 
 ---
 
@@ -361,25 +361,25 @@ GC pauses: <50ms, <1% of time
 ### Bandwidth Usage
 
 **Write 10MB Asset**
-```
+```text
 Upload bandwidth: ~80 Mbps average
 Time to upload: 1.2 seconds
 Network overhead: <5%
-```
+```text
 
 **Read 50MB Asset**
-```
+```text
 Download bandwidth: ~100 Mbps average
 Time to download: 4 seconds
 Network overhead: <5%
-```
+```text
 
 **List 100 Assets**
-```
+```text
 Payload size: ~200KB (100 assets × 2KB metadata)
 Transfer time: <100ms
 Network efficiency: 100% (no retry)
-```
+```text
 
 ### Request Sizes
 
@@ -396,7 +396,7 @@ Network efficiency: 100% (no retry)
 
 ### Percentile Analysis (Write Operations)
 
-```
+```text
 P10:  38ms (90% of writes faster)
 P25:  52ms
 P50:  62ms (median)
@@ -405,7 +405,7 @@ P90:  85ms
 P95:  92ms (95% of writes faster)
 P99:  110ms (99% of writes faster)
 P99.9: 125ms (outlier threshold)
-```
+```text
 
 ### Tail Latency Analysis
 
@@ -418,7 +418,7 @@ Causes:
 - 1 sample: Retry (transient failure)
 
 Action: Monitor Netlify health
-```
+```text
 
 ---
 
@@ -434,7 +434,7 @@ Action: Monitor Netlify health
 
 Growth rate: O(log n) ✅
 Scaling: Excellent
-```
+```text
 
 **Asset Count vs List Latency**
 ```text
@@ -444,7 +444,7 @@ Scaling: Excellent
 
 Growth rate: O(1) for limited queries ✅
 Scaling: Excellent
-```
+```text
 
 ### Non-Linear Scaling (Write-Heavy)
 
@@ -456,7 +456,7 @@ Scaling: Excellent
 
 Bottleneck: Netlify Blobs rate limit
 Recommendation: Implement batching in Phase 2d
-```
+```text
 
 ---
 
@@ -480,7 +480,7 @@ const metrics = mediaGallery.getPerformanceMetrics('listAssets');
 //   max: 285ms,
 //   count: 1250 calls
 // }
-```
+```text
 
 ### Alerting Thresholds (Recommended)
 

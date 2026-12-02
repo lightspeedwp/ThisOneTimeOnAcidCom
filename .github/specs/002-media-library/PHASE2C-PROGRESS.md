@@ -282,7 +282,7 @@ interface AssetStorage {
   metadata: JSON;      // /assets/v1/{assetId}/metadata.json
   index: SearchIndex;  // /search-index/v1/assets.json (lazy-built)
 }
-```
+```text
 
 ### Metadata Schema (T024)
 
@@ -307,7 +307,7 @@ interface AssetMetadata {
   updated_at: ISO8601;
   retired_at?: ISO8601;
 }
-```
+```text
 
 ### CRUD Endpoints
 
