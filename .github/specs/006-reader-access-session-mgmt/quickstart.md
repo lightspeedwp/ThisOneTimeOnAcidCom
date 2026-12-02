@@ -427,7 +427,7 @@ Before running these scenarios, verify:
    ```
 
 2. **Inspect Set-Cookie header**:
-   ```
+   ```txt
    Set-Cookie: sessionToken=<uuid>; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=2592000
    ```
 

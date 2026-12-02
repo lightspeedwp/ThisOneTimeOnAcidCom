@@ -132,7 +132,7 @@ The extraction script MUST:
 
 **Subtasks:**
 1. Create `recovered-assets/` directory structure
-   ```
+   ```txt
    recovered-assets/
      hero/
        heroImage1.png
@@ -381,7 +381,7 @@ This allows extraction script autonomy while preserving phase-wide status for pl
      - Link to Phase 1a FULL-CATALOGUE.json (updated with recovery status)
 
 3. Create workflow diagram (ASCII or Mermaid)
-   ```
+   ```txt
    FULL-CATALOGUE.json (56 assets)
            ↓
    T010: Select 10–15 pilot assets

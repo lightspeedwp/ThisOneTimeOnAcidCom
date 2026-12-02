@@ -150,7 +150,7 @@ const embedUrl = `https://player.vimeo.com/video/${videoId}`
 **Root CSP Header:** `src/app/netlify.toml` (inactive) / `netlify.toml` (active)
 
 **Expected Header:**
-```
+```txt
 Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-ancestors 'none';
 ```
 
@@ -188,7 +188,7 @@ node scripts/check-netlify-headers.mjs https://deploy-preview-XXX--thisonetimeon
 ```
 
 **Expected Output:**
-```
+```txt
 200  /  [text/html]  cache-control: public, max-age=0, must-revalidate
 200  /journal  [text/html]  cache-control: public, max-age=0, must-revalidate
 200  /about-ash  [text/html]  cache-control: public, max-age=0, must-revalidate

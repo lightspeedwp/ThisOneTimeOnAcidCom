@@ -30,7 +30,7 @@ The reader access session management system provides secure, token-based session
 
 ### Architecture
 
-```
+```txt
 Reader Flow:
 1. Email verification (Phase 2)
    ↓
@@ -54,7 +54,7 @@ Reader Flow:
 5. Session logout (reader-session DELETE endpoint)
    - Termination
    - Cookie clearing
-```
+```txt
 
 ---
 
@@ -68,7 +68,7 @@ Reader Flow:
 
 ### Session Timeline
 
-```
+```txt
 Session Created
   │
   ├─ Activity (chapter access)
@@ -87,7 +87,7 @@ Session Created
          └─> Cookie cleared
          └─> Next access rejected (401)
          └─> Requires re-verification
-```
+```txt
 
 ### Timestamps
 
@@ -112,7 +112,7 @@ Each session record contains:
   "email": "reader@example.com",
   "code": "123456"
 }
-```
+```txt
 
 **Response** (200 OK):
 ```json
@@ -121,7 +121,7 @@ Each session record contains:
   "sessionId": "token...",
   "expiresAt": "2026-12-20T10:30:00Z"
 }
-```
+```txt
 
 **Response Headers**:
 - `Set-Cookie: sessionToken=...; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000`
@@ -158,7 +158,7 @@ Each session record contains:
   "expiresAt": "2026-12-20T10:30:00Z",
   "renewedAt": "2026-11-20T10:30:00Z"
 }
-```
+```txt
 
 **Error Responses**:
 - `401 Unauthorized`: Missing or invalid session token
@@ -174,9 +174,9 @@ Each session record contains:
 - `Cookie: sessionToken=...`
 
 **Response** (204 No Content):
-```
+```txt
 Set-Cookie: sessionToken=; Max-Age=0; HttpOnly; Secure; SameSite=Lax; Path=/
-```
+```txt
 
 **Security**:
 - Cookie is immediately cleared (Max-Age=0)
@@ -195,7 +195,7 @@ Set-Cookie: sessionToken=; Max-Age=0; HttpOnly; Secure; SameSite=Lax; Path=/
   "email": "reader@example.com",
   "deviceId": "device-fingerprint-hash"
 }
-```
+```txt
 
 **Response** (200 OK):
 ```json
@@ -203,7 +203,7 @@ Set-Cookie: sessionToken=; Max-Age=0; HttpOnly; Secure; SameSite=Lax; Path=/
   "status": "logged_out",
   "message": "Device session terminated"
 }
-```
+```txt
 
 ---
 
@@ -255,16 +255,16 @@ if (!constantTimeTokenCompare(storedToken, providedToken)) {
 if (storedToken !== providedToken) {
   return 401;
 }
-```
+```txt
 
 ### 2. HttpOnly Cookies
 
 **Why**: Prevents JavaScript-based token theft (XSS attacks)
 
 **Implementation**:
-```
+```txt
 Set-Cookie: sessionToken=...; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=2592000
-```
+```txt
 
 **Flags**:
 - `HttpOnly`: JavaScript cannot access cookie
@@ -278,11 +278,11 @@ Set-Cookie: sessionToken=...; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=25
 **Why**: Prevents browsers/proxies from caching sensitive session data
 
 **Implementation**:
-```
+```txt
 Cache-Control: no-store, no-cache, must-revalidate, proxy-revalidate, private
 Pragma: no-cache
 Expires: 0
-```
+```txt
 
 **Effect**:
 - Prevents storage in browser cache
@@ -307,7 +307,7 @@ if (result.isLimited) {
     headers: { 'Retry-After': result.resetAfterSeconds }
   });
 }
-```
+```txt
 
 **Behavior**:
 - Returns 429 Too Many Requests when exceeded
@@ -333,9 +333,9 @@ if (result.isLimited) {
 **Why**: Prevents browser MIME type confusion attacks
 
 **Implementation**:
-```
+```txt
 X-Content-Type-Options: nosniff
-```
+```txt
 
 **Effect**:
 - Browser must respect `Content-Type: application/json` header
@@ -353,7 +353,7 @@ X-Content-Type-Options: nosniff
 export const SESSION_LIFETIME_DAYS = 30;  // Session expiry window
 export const MAX_CONCURRENT_DEVICES = 2;  // Devices per reader (can be 2-3)
 export const RENEWAL_COALESCE_WINDOW_MS = 1000; // Prevent thundering herd
-```
+```txt
 
 ### Rate Limits
 
@@ -371,7 +371,7 @@ export const RATE_LIMIT_PRESETS = {
   },
   // ... etc
 };
-```
+```txt
 
 ### Security Headers
 
@@ -385,7 +385,7 @@ export const SESSION_SECURITY_HEADERS = {
   'X-Frame-Options': 'DENY',
   'Content-Security-Policy': "default-src 'self'; frame-ancestors 'none'",
 };
-```
+```txt
 
 ---
 
@@ -436,7 +436,7 @@ const { hasAlerts, severity, alerts } = checkAlerts();
 if (hasAlerts) {
   alerts.forEach(alert => console.warn(alert));
 }
-```
+```txt
 
 ### Integration with Monitoring Systems
 

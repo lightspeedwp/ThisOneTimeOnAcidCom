@@ -49,9 +49,9 @@ The Ash Shaw Makeup Portfolio now follows WordPress theme.json preset standards 
 
 WordPress generates CSS custom properties following this pattern:
 
-```
+```txt
 --wp--preset--{feature}--{slug}
-```
+```txt
 
 ### Preset Features
 
@@ -68,9 +68,9 @@ WordPress generates CSS custom properties following this pattern:
 
 For tokens without WordPress preset UI (border widths, z-index, animations):
 
-```
+```txt
 --wp--custom--{category}--{slug}
-```
+```txt
 
 Examples:
 - `--wp--custom--border-width--200`
@@ -185,7 +185,7 @@ The existing Ash Shaw color palette remains unchanged:
 --wp--preset--color--gradient-pink-start: #ff66cc;
 --wp--preset--color--gradient-pink-mid: #9933ff;
 --wp--preset--color--gradient-pink-end: #3399ff;
-```
+```txt
 
 ### Usage Examples
 
@@ -203,7 +203,7 @@ The existing Ash Shaw color palette remains unchanged:
   color: var(--wp--preset--color--contrast);
   border-color: var(--wp--preset--color--neutral-200);
 }
-```
+```txt
 
 ---
 
@@ -215,7 +215,7 @@ The existing Ash Shaw color palette remains unchanged:
 --wp--preset--font-family--brand-title: "Righteous", "Arial Black", sans-serif;
 --wp--preset--font-family--brand-heading: "Playfair Display", "Times New Roman", serif;
 --wp--preset--font-family--brand-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-```
+```txt
 
 ### Font Sizes (Numeric Slugs 100-900)
 
@@ -231,7 +231,7 @@ WordPress-inspired fluid typography scale:
 --wp--preset--font-size--700: clamp(2.25rem, 1.75rem + 2.5vw, 3rem);       /* 36px → 48px */
 --wp--preset--font-size--800: clamp(2.5rem, 1.9rem + 3vw, 3.5rem);         /* 40px → 56px */
 --wp--preset--font-size--900: clamp(3rem, 2.2rem + 4vw, 4.5rem);           /* 48px → 72px */
-```
+```txt
 
 ### Special Use Cases
 
@@ -244,7 +244,7 @@ WordPress-inspired fluid typography scale:
 
 /* Body Guideline Text */
 --wp--preset--font-size--body-lg: clamp(1rem, 1.2vw + 0.2rem, 1.25rem);
-```
+```txt
 
 ### Usage Examples
 
@@ -262,7 +262,7 @@ WordPress-inspired fluid typography scale:
 .font-brand-title {
   font-family: var(--wp--preset--font-family--brand-title);
 }
-```
+```txt
 
 ---
 
@@ -283,7 +283,7 @@ WordPress-aligned spacing with increments of 10:
 --wp--preset--spacing--80: 5rem;       /* 80px */
 --wp--preset--spacing--90: 5.625rem;   /* 90px */
 --wp--preset--spacing--100: 6.25rem;   /* 100px */
-```
+```txt
 
 ### Fluid Spacing Extensions
 
@@ -298,7 +298,7 @@ For responsive spacing that scales with viewport:
 --wp--preset--spacing--fluid-xl: clamp(2rem, 1.2rem + 4vw, 4rem);             /* 32px → 64px */
 --wp--preset--spacing--fluid-2xl: clamp(3rem, 1.5rem + 7.5vw, 6rem);          /* 48px → 96px */
 --wp--preset--spacing--fluid-3xl: clamp(4rem, 2rem + 10vw, 8rem);             /* 64px → 128px */
-```
+```txt
 
 ### Component-Specific Spacing
 
@@ -313,7 +313,7 @@ For responsive spacing that scales with viewport:
 
 /* Section Spacing */
 --wp--preset--spacing--section: clamp(3rem, 6vw + 1rem, 8rem);
-```
+```txt
 
 ### Block Gap (Layout Spacing)
 
@@ -323,7 +323,7 @@ For responsive spacing that scales with viewport:
 --wp--preset--spacing--block-gap-sm: clamp(0.75rem, 1.5vw + 0.25rem, 1.5rem);
 --wp--preset--spacing--block-gap-md: clamp(1.5rem, 3vw + 0.5rem, 3rem);
 --wp--preset--spacing--block-gap-lg: clamp(2.5rem, 5vw + 1rem, 5rem);
-```
+```txt
 
 ### Usage Examples
 
@@ -345,7 +345,7 @@ For responsive spacing that scales with viewport:
 .section {
   padding-block: var(--wp--preset--spacing--section);
 }
-```
+```txt
 
 ---
 
@@ -362,7 +362,7 @@ WordPress box-shadow presets for elevation:
 --wp--preset--shadow--400: 0 10px 15px -3px rgb(0 0 0 / 0.10), 0 4px 6px -4px rgb(0 0 0 / 0.10);
 --wp--preset--shadow--500: 0 20px 25px -5px rgb(0 0 0 / 0.12), 0 10px 10px -5px rgb(0 0 0 / 0.08);
 --wp--preset--shadow--600: 0 25px 50px -12px rgb(0 0 0 / 0.25);
-```
+```txt
 
 ### Intent Mapping
 
@@ -392,7 +392,7 @@ WordPress box-shadow presets for elevation:
 .card:hover {
   box-shadow: var(--wp--preset--shadow--300);
 }
-```
+```txt
 
 ---
 
@@ -411,7 +411,7 @@ WordPress box-shadow presets for elevation:
 --wp--preset--border-radius--700: 1.5rem;      /* 24px */
 --wp--preset--border-radius--800: 2rem;        /* 32px */
 --wp--preset--border-radius--900: 9999px;      /* Full/Pill */
-```
+```txt
 
 ### Border Width (Custom Tokens)
 
@@ -423,7 +423,7 @@ Since WordPress doesn't have `border.widthSizes`, use custom tokens:
 --wp--custom--border-width--200: 2px;
 --wp--custom--border-width--300: 4px;
 --wp--custom--border-width--400: 8px;
-```
+```txt
 
 ### Usage Examples
 
@@ -443,7 +443,7 @@ Since WordPress doesn't have `border.widthSizes`, use custom tokens:
 .pill-button {
   border-radius: var(--wp--preset--border-radius--900);
 }
-```
+```txt
 
 ---
 
@@ -456,7 +456,7 @@ Since WordPress doesn't have `border.widthSizes`, use custom tokens:
 --wp--custom--animation--200: 300ms;   /* Normal */
 --wp--custom--animation--300: 500ms;   /* Slow */
 --wp--custom--animation--400: 800ms;   /* Very Slow */
-```
+```txt
 
 ### Easing Functions
 
@@ -466,7 +466,7 @@ Since WordPress doesn't have `border.widthSizes`, use custom tokens:
 --wp--custom--ease--accelerate: cubic-bezier(0.4, 0, 1, 1);
 --wp--custom--ease--sharp: cubic-bezier(0.4, 0, 0.6, 1);
 --wp--custom--ease--bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
-```
+```txt
 
 ### Z-Index Scale
 
@@ -476,14 +476,14 @@ Since WordPress doesn't have `border.widthSizes`, use custom tokens:
 --wp--custom--z-index--modal: 1050;
 --wp--custom--z-index--popover: 1060;
 --wp--custom--z-index--tooltip: 1070;
-```
+```txt
 
 ### Layout Widths
 
 ```css
 --wp--style--global--content-size: 40rem;     /* 640px */
 --wp--style--global--wide-size: 64rem;        /* 1024px */
-```
+```txt
 
 ---
 
@@ -501,7 +501,7 @@ Since WordPress doesn't have `border.widthSizes`, use custom tokens:
   /* New WordPress-aligned variables */
   --wp--preset--font-size--hero: clamp(2.25rem, min(4vw + 1rem, 3vh + 2rem), 7.5rem);
 }
-```
+```txt
 
 **Step 2:** Create helper utility classes:
 
@@ -517,7 +517,7 @@ Since WordPress doesn't have `border.widthSizes`, use custom tokens:
 /* Shadow helpers */
 .shadow-200 { box-shadow: var(--wp--preset--shadow--200); }
 .shadow-300 { box-shadow: var(--wp--preset--shadow--300); }
-```
+```txt
 
 ### Phase 2: Gradual Component Migration
 
@@ -535,7 +535,7 @@ Since WordPress doesn't have `border.widthSizes`, use custom tokens:
 <h1 className="text-[length:var(--wp--preset--font-size--hero)] text-size-hero">
   Title
 </h1>
-```
+```txt
 
 ### Phase 3: Deprecate Old Variables
 
@@ -546,7 +546,7 @@ Since WordPress doesn't have `border.widthSizes`, use custom tokens:
   /* @deprecated Use --wp--preset--font-size--hero instead */
   --text-hero-h1: clamp(2.25rem, 6vw, 7.5rem);
 }
-```
+```txt
 
 **Step 2:** After all components migrate, remove deprecated variables
 

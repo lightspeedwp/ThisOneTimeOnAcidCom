@@ -114,7 +114,7 @@ Create product requirements and specifications for portfolio site features and u
 All requirements must meet these standards:
 
 ✅ **Concrete, Measurable**: No vague language like "fast", "intuitive", or "modern"
-```
+```txt
 # Good
 - Search must return results within 200ms for 10k records
 - Gallery must achieve >= 90% Lighthouse Performance score
@@ -166,7 +166,7 @@ When you need a PRD for a portfolio feature:
 5. Convert to GitHub issues and planning documents
 
 Example:
-```
+```txt
 User: "Write a PRD for the portfolio gallery redesign"
 
 Agent:
