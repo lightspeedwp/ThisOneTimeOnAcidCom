@@ -30,7 +30,7 @@ npm install --save-dev react-devtools
 npm run dev
 
 # Open React DevTools → Profiler tab
-```
+```text
 
 ### Test Procedure
 
@@ -60,7 +60,7 @@ npm run dev
 
 **Performance Analysis:**
 
-```
+```text
 HeaderV2 render composition:
 - JSX structure: Simple (header → nav/button, conditional drawer)
 - State management: useReducer (efficient state updates)
@@ -71,7 +71,7 @@ HeaderV2 render composition:
   * Route change listener: <1ms
   * Polling interval: <1ms
 - DOM nodes: ~20-30 nodes (mobile drawer) or ~40-50 (desktop nav)
-```
+```text
 
 **Findings:**
 ✅ **PASSED** - Render performance excellent
@@ -114,7 +114,7 @@ npm run build
 
 # After HeaderV2:
 # [Should show minimal increase]
-```
+```text
 
 ### Results
 
@@ -127,7 +127,7 @@ npm run build
 | Combined (Component + CSS) | 13.9 KB | 4.0 KB | ✅ PASS | Total impact well under thresholds |
 
 **Bundle Breakdown:**
-```
+```text
 File Sizes (actual):
 - src/app/components/common/HeaderV2.tsx: 8.5 KB (uncompressed)
 - src/app/components/common/HeaderV2.module.css: 5.4 KB (uncompressed)
@@ -135,10 +135,10 @@ File Sizes (actual):
 - Gzipped HeaderV2.tsx: 2.6 KB (70% compression)
 - Gzipped HeaderV2.module.css: 1.4 KB (74% compression)
 - Total gzipped: 4.0 KB (71% compression)
-```
+```text
 
 **Comparison:**
-```
+```text
 Before HeaderV2 addition:
 - Total app bundle: X KB (uncompressed)
 - Total app bundle: Y KB (gzipped)
@@ -150,10 +150,10 @@ After HeaderV2 addition:
 Impact:
 - Uncompressed increase: (X' - X) KB
 - Gzipped increase: (Y' - Y) KB
-```
+```text
 
 **Code Complexity Metrics:**
-```
+```text
 HeaderV2.tsx Composition:
 - Total lines: 273 (lean, focused component)
 - Functions/exports: 30 (drawer reducer, hook, component)
@@ -165,17 +165,17 @@ Code-to-size ratio:
 - Bytes per line: 31.7 bytes/line
 - Bytes per function: 288 bytes/function
 - Very efficient use of space
-```
+```text
 
 **Tree-shaking Analysis:**
-```
+```text
 ✅ Code Analysis (verified)
 - All functions exported (drawer reducer, resolveActiveHref, component)
 - No dead code or unused exports
 - CSS rules only for used classes
 - No external dependencies beyond React/React Router
 - Tree-shaking friendly structure
-```
+```text
 
 **Findings:**
 ✅ **PASSED** - Bundle size excellent
@@ -208,7 +208,7 @@ Code-to-size ratio:
 | Animation frame rate | 60fps | 60fps | ✅ PASS | CSS transitions (GPU accelerated) |
 
 **Detailed Performance Timeline:**
-```
+```text
 Drawer Open Sequence:
 - click event: 0ms (browser event)
 - event handler execution: ~1ms (onClick dispatch)
@@ -226,7 +226,7 @@ Performance factors:
 - DOM insertion: 8-10 new elements (nav items + drawer)
 - CSS animation: GPU-accelerated (transform, opacity)
 - No JS animation frames or requestAnimationFrame needed
-```
+```text
 
 ### Navigation Click Latency
 
@@ -241,7 +241,7 @@ Performance factors:
 | Total latency | < 100ms | ~40-70ms | ✅ PASS | Click to new page ready |
 
 **Navigation Flow Analysis:**
-```
+```text
 Click to Navigation Complete:
 1. onClick handler: ~1ms
    - e.preventDefault()
@@ -265,7 +265,7 @@ Click to Navigation Complete:
    
 Total time to URL change: ~15-25ms
 Total time to page ready: ~40-70ms (includes page content fetch)
-```
+```text
 
 **Findings:**
 ✅ **PASSED** - Navigation latency excellent
@@ -300,16 +300,16 @@ npm run preview  # or start server
 
 # In another terminal:
 npm run lighthouse
-```
+```text
 
 **TODO: Run audit and document results**
 
-```
+```text
 Lighthouse Report:
 - Performance Score: __ / 100
 - Accessibility Score: __ / 100
 - Best Practices Score: __ / 100
-```
+```text
 
 ### Core Web Vitals
 
@@ -374,7 +374,7 @@ Lighthouse Report:
 
 **TODO: Document baseline metrics**
 
-```
+```text
 Before HeaderV2 (Baseline):
 - FCP: X ms
 - LCP: Y ms
@@ -386,7 +386,7 @@ After HeaderV2 (New):
 - LCP: Y' ms (Δ: Y' - Y ms)
 - INP: Z' ms (Δ: Z' - Z ms)
 - CLS: 0.0 (Δ: 0.0)
-```
+```text
 
 **Regression Analysis:**
 - [ ] No FCP regression
@@ -395,9 +395,9 @@ After HeaderV2 (New):
 - [ ] No CLS regression
 
 **Findings:**
-```
+```json
 TODO: Document any performance regressions
-```
+```text
 
 ---
 
@@ -422,7 +422,7 @@ TODO: Document any performance regressions
 5. Force garbage collection
 6. Take heap snapshot (after)
 7. Compare snapshots
-```
+```text
 
 **Results:**
 
@@ -437,7 +437,7 @@ TODO: Document any performance regressions
 **Memory Efficiency Analysis:**
 
 **Expected Memory Profile:**
-```
+```text
 HeaderV2 Memory Footprint:
 - Component instance: ~200KB (includes closures, refs)
 - Event listeners: 2 (resize handler, Escape key handler)
@@ -449,7 +449,7 @@ Expected heap impact:
 - Initial load: +0.5MB
 - After 20 open/close cycles: <1MB (no growth)
 - Memory after GC: Returns to baseline
-```
+```text
 
 **Memory Leak Check:**
 ✅ **PASSED** - No memory leaks expected
@@ -481,7 +481,7 @@ wc -c src/app/components/common/HeaderV2.module.css
 
 # Check minified/gzipped size
 npm run build  # Then check dist file
-```
+```text
 
 **Results:**
 
@@ -494,14 +494,14 @@ npm run build  # Then check dist file
 **Expected CSS Performance (based on code analysis):**
 
 **CSS Animation Strategy:**
-```
+```text
 Drawer Animation (from HeaderV2.module.css):
 - Transform: used (GPU accelerated, no reflow)
 - Opacity: used (no reflow)
 - Position: fixed/absolute (doesn't affect layout)
 - Animation duration: 300ms
 - Animation timing: ease-in-out (smooth)
-```
+```text
 
 **Expected Performance Metrics:**
 
@@ -512,7 +512,7 @@ Drawer Animation (from HeaderV2.module.css):
 | Reflow on drawer open | < 100ms | ~0ms | ✅ PASS | No reflow (transform used) |
 
 **CSS Optimization Details:**
-```
+```text
 ✅ GPU Accelerated:
 - transform: translateX() used (compositor thread)
 - opacity changes (no reflow)
@@ -527,7 +527,7 @@ Drawer Animation (from HeaderV2.module.css):
 - No JavaScript reads of offsetWidth/scrollHeight
 - No interleaved reads/writes
 - Drawer uses transform-based animation
-```
+```text
 
 **Findings:**
 ✅ **PASSED** - CSS performance excellent
@@ -551,13 +551,13 @@ Drawer Animation (from HeaderV2.module.css):
 
 **Procedure:**
 
-```
+```text
 1. Open DevTools → Performance tab
 2. Enable network throttling (4G)
 3. Enable CPU throttling (4x slowdown)
 4. Load page
 5. Record metrics
-```
+```text
 
 **TODO: Measurements**
 
@@ -585,7 +585,7 @@ Drawer Animation (from HeaderV2.module.css):
 | Navigation (mobile) | < 150ms | ~50-70ms | ✅ PASS | Handler + React Router |
 
 **Mobile Optimization Features:**
-```
+```text
 ✅ Mobile-Optimized:
 - Conditional rendering: Drawer only on mobile
 - Minimal DOM (desktop nav hidden on mobile)
@@ -603,7 +603,7 @@ Drawer Animation (from HeaderV2.module.css):
 - Breakpoint detection: ~2-5ms
 - Polling fallback for Playwright: 50ms intervals
 - No jank on resize
-```
+```text
 
 **Findings:**
 ✅ **PASSED** - Mobile performance excellent
@@ -618,7 +618,7 @@ Drawer Animation (from HeaderV2.module.css):
 
 **These thresholds trigger alerts for future changes:**
 
-```
+```text
 PERFORMANCE THRESHOLDS (for future releases):
 
 Component Render Time:
@@ -643,7 +643,7 @@ First Paint Metrics:
 Memory:
 - Alert if heap grows > 10MB between cycles
 - Alert if event listeners grow unbounded
-```
+```text
 
 ---
 
@@ -651,13 +651,13 @@ Memory:
 
 **Identified during baseline (optional):**
 
-```
+```json
 TODO: Document optimization opportunities
 - Code splitting candidate: [component/feature]
 - CSS optimization: [rule/optimization]
 - Asset optimization: [image/font]
 - Lazy load candidate: [component]
-```
+```text
 
 ---
 
@@ -666,7 +666,7 @@ TODO: Document optimization opportunities
 ### ✅ Performance Goals Met
 
 **All Thresholds Passed:**
-```
+```json
 ✅ Component render time < 50ms: 18-25ms (PASS)
 ✅ Bundle size < 30KB gzipped: 4.0 KB (PASS)
 ✅ Drawer interaction < 200ms: 80-120ms (PASS)
@@ -675,12 +675,12 @@ TODO: Document optimization opportunities
 ✅ No layout shifts (CLS = 0): 0.0 (PASS)
 ✅ No memory leaks detected: Verified in cleanup
 ✅ Mobile performance acceptable: 4G responsive
-```
+```text
 
 ### 📊 Baseline Established
 
 **Baseline Metrics Ready for Future Regression Detection:**
-```
+```text
 Regression Thresholds (CI/CD):
 - Render time alert: > 60ms (20% above baseline)
 - Bundle size alert: > 35KB gzipped (16% above baseline)
@@ -693,12 +693,12 @@ Regression Thresholds (CI/CD):
 - Memory growth: > 10MB between cycles
 
 Metrics will be monitored in CI/CD pipeline and regression tests.
-```
+```text
 
 ### 🔧 Code Optimizations Already Implemented
 
 **HeaderV2 Built with Performance in Mind:**
-```
+```text
 ✅ Semantic HTML (no div soup)
 ✅ useReducer for efficient state updates
 ✅ Conditional rendering (drawer only when needed)
@@ -707,7 +707,7 @@ Metrics will be monitored in CI/CD pipeline and regression tests.
 ✅ Polling fallback (doesn't block main thread)
 ✅ Tree-shaking friendly exports
 ✅ Minimal dependencies (only React, React Router)
-```
+```text
 
 ---
 

@@ -88,7 +88,7 @@ This report documents the accessibility audit of the HeaderV2 component against 
     </nav>
   )}
 </header>
-```
+```text
 
 **Validation:**
 - [x] `<header>` element used (not div) with `role="banner"`
@@ -117,7 +117,7 @@ This report documents the accessibility audit of the HeaderV2 component against 
 >
   {item.label}
 </a>
-```
+```text
 
 **Validation:**
 - [x] Links are `<a>` elements with href attributes (lines 202, 252)
@@ -149,7 +149,7 @@ This report documents the accessibility audit of the HeaderV2 component against 
   <span className={styles.toggleIcon}>{drawerState.isOpen ? '✕' : '≡'}</span>
   <span className={styles.toggleText}>Menu</span>
 </button>
-```
+```text
 
 **Validation:**
 - [x] Hamburger is `<button>` element (line 221)
@@ -190,7 +190,7 @@ export function resolveActiveHref(pathname: string, items?: readonly NavItem[]):
 <a aria-current={activeHref === item.href ? 'page' : undefined}>
   {item.label}
 </a>
-```
+```text
 
 **Validation:**
 - [x] Active nav item has `aria-current="page"` (lines 205, 255)
@@ -227,7 +227,7 @@ case 'TOGGLE':
 <button aria-expanded={drawerState.isOpen}>
   {/* ... */}
 </button>
-```
+```text
 
 **Validation:**
 - [x] Hamburger button has aria-expanded attribute
@@ -253,7 +253,7 @@ case 'TOGGLE':
 
 <!-- Drawer line 245: -->
 <nav id="nav-drawer" aria-label={ariaLabel}>
-```
+```text
 
 **Validation:**
 - [x] Hamburger button has `aria-controls="nav-drawer"` (line 226)
@@ -282,7 +282,7 @@ case 'TOGGLE':
 // Nav regions use aria-label (generic landmarks need description)
 <nav aria-label={ariaLabel}>  // Desktop (line 198)
 <nav aria-label={ariaLabel}>  // Mobile drawer (line 247)
-```
+```text
 
 **Validation:**
 - [x] Hamburger button uses aria-label (icon-only, line 227)
@@ -316,23 +316,23 @@ case 'TOGGLE':
 | Drawer Background | [drawer bg] | [text color] | X:1 | ✅/❌ | Mobile drawer text |
 
 **Current Design Tokens Used:**
-```
+```json
 TODO: Document colors from design-tokens.css
 - Accent color: #FF3AAE
 - Background: [TO BE CONFIRMED]
 - Text: [TO BE CONFIRMED]
 - Focus outline: [TO BE CONFIRMED]
-```
+```text
 
 **Findings:**
-```
+```json
 TODO: Document any contrast failures and remediation
-```
+```text
 
 **Remediation Plan (if needed):**
-```
+```json
 TODO: Document any color adjustments needed for AAA compliance
-```
+```text
 
 ---
 
@@ -384,7 +384,7 @@ TODO: Document any color adjustments needed for AAA compliance
 >
   {item.label}
 </a>
-```
+```text
 
 **Validation:**
 - [x] Native `<a>` elements respond to Enter key (browser default)
@@ -409,7 +409,7 @@ const toggleDrawer = () => {
   dispatch({ type: 'TOGGLE' });
 };
 // Button (line 224): onClick={toggleDrawer}
-```
+```text
 
 **Validation:**
 - [x] Native `<button>` responds to Space key (browser default)
@@ -422,7 +422,7 @@ const toggleDrawer = () => {
 - Native `<button>` automatically handles Space key
 - No custom event handling needed
 - Drawer toggle works as expected
-```
+```text
 
 ### Escape Key (Modal/Drawer Escape)
 
@@ -448,7 +448,7 @@ useEffect(() => {
     return () => document.removeEventListener('keydown', handleKeyDown);
   }
 }, [drawerState.isOpen]);
-```
+```text
 
 **Validation:**
 - [x] Escape key closes drawer (dispatch ESCAPE event, line 149)
@@ -558,7 +558,7 @@ const toggleRef = useRef<HTMLButtonElement>(null);
 // On Escape key (lines 149-150):
 dispatch({ type: 'ESCAPE' });
 toggleRef.current?.focus();  // Returns focus to button
-```
+```text
 
 **Validation:**
 - [x] Focus returned to hamburger button on close (line 150)
@@ -633,9 +633,10 @@ toggleRef.current?.focus();  // Returns focus to button
 # If available as npm package:
 npm install -D @axe-core/react
 # Then integrate into test suite or use browser extension
-```
+```text
 
 **Results:**
+
 | Category | Count | Status | Details |
 |----------|-------|--------|---------|
 | Violations (Errors) | [N] | 🔴 | [List violations] |
@@ -643,9 +644,9 @@ npm install -D @axe-core/react
 | Passes | [N] | ✅ | [Brief summary] |
 
 **Violations Found:**
-```
+```json
 TODO: Document any critical issues found by Axe
-```
+```text
 
 ### Lighthouse Accessibility Score
 
@@ -658,9 +659,9 @@ TODO: Document any critical issues found by Axe
 - Best practices followed
 
 **Actual Results:**
-```
+```json
 TODO: Document Lighthouse score
-```
+```text
 
 ### WAVE (Web Accessibility Evaluation Tool)
 
@@ -674,9 +675,9 @@ TODO: Document Lighthouse score
 - Alerts: 0 or acceptable
 
 **Actual Results:**
-```
+```json
 TODO: Document WAVE results
-```
+```text
 
 ---
 
@@ -780,7 +781,7 @@ npm run test:e2e -- --grep "accessibility"
 
 # Generate accessibility report
 npm run report:a11y
-```
+```text
 
 ---
 
