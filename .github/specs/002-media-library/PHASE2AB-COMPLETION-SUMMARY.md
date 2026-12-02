@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-02  
 **Merge Status:** ✅ Both phases merged to main  
-**Main Commits:** 
+**Main Commits:**
 - Phase 2a: ead4d46 "Phase 2a: Admin UI Foundation (T008–T012) (#685)"
 - Phase 2b: (merged after 2a, check git log for exact commit)
 
@@ -155,7 +155,7 @@ Phase 2c (Asset Management) will build on Phase 2b infrastructure:
 
 ### Architecture Established ✅
 
-```
+```text
 src/admin/
 ├── components/
 │   ├── AdminLayout.tsx           (Phase 2a - T010)
