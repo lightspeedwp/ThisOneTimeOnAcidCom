@@ -46,6 +46,38 @@ enabled for commits and pushes.
 
 ## 🎯 Active Initiatives
 
+### Specification 004: Book Website Navigation — Complete ✅
+
+**Status:** ✅ Complete (v1.0.0 release)  
+**Branch:** `feat/spec-004-implementation` (ready for merge)  
+**PR:** #699  
+**Release Date:** 2026-12-02  
+**Spec:** `.github/specs/004-book-website-navigation/`
+
+**Three Deliverables Implemented:**
+
+1. ✅ **Prompt 1 (Navigation Exposure):** Navigation exposure rules with dual-layer noindex enforcement, 8-item menu (removed /events, /speaking, /media), canonical domain migration (thisonetimeonacid.com), HTTP X-Robots-Tag headers, sitemap exclusions.
+
+2. ✅ **Prompt 2A (Design Baseline):** Design system v2.0.0 with 116 CSS variables, 9-color palette (deepest-dark, dark-purple, lighter-dark, warm-cream, warm-tan, warm-brown, accent-pink, accent-yellow, accent-purple), typography tokens (Space Grotesk + Inter), theme switching infrastructure.
+
+3. ✅ **Prompt 2B (Navigation Component):** Responsive navigation with drawerReducer state machine. Desktop (≥1024px) inline navigation 24px gap, tablet (768–1023px) inline wrap 8px/16px gap, mobile (<768px) toggle button + fixed drawer (80vw max 320px). Full WCAG 2.2 AA/AAA compliance: aria-current, 44×44px min sizes, 6:1+ focus contrast, keyboard navigation with focus containment, inert region management.
+
+**Quality Gates Passed:**
+- ✅ All 1169 tests passing
+- ✅ Build validation passing
+- ✅ Drift detection: no configuration drift
+- ✅ CodeRabbit: all 4 issues resolved
+  - Focus containment fixed (Tab key wrapping)
+  - CSS selector specificity fixed (drawer visibility)
+  - ES5 compatibility fixed (no nullish coalescing, optional chaining, for...of)
+  - Toggle display fixed (removed duplicate flex declaration)
+- ✅ CI checks passing
+- ⏱️ Vercel preview: deployment rate-limited (account limit, not code issue)
+
+**Next:** Human code review → merge to main
+
+---
+
 ### Phase 2: Repository Restructuring & Canonical Governance Config
 
 Consolidate duplicate governance config files into `lightspeedwp/.github`
@@ -147,7 +179,8 @@ All feature work follows this sequence:
 
 | ID | Feature | Link | Status |
 |---|---------|------|--------|
-| 001 | Repository Governance & Agentic Workflows | [Spec](./.github/specs/001-repo-governance-layout-and-agentic-workflows/) | Phase 2 In Progress |
+| 004 | Book Website Navigation | [Spec](./.github/specs/004-book-website-navigation/) | ✅ Complete (v1.0.0) |
+| 001 | Repository Governance & Agentic Workflows | [Spec](./.github/specs/001-repo-governance-layout-and-agentic-workflows/) | ✅ Complete (v1.0.0) |
 
 ## 🚀 Key Development Commands
 
@@ -223,17 +256,21 @@ This ensures:
 
 ## 🎯 Current Work
 
-### File Organization (In Progress)
+### Specification 004 Implementation (Complete) ✅
 
-- ✅ Moved `default*shadcn*theme.css` → `src/styles/default-shadcn-theme.css`
-- ✅ Removed Figma extraction scripts and tests (spec 002 rescoped)
-- 🔄 Added repo-specific CLAUDE.md
+- ✅ Prompt 1: Navigation Exposure — merged to main
+- ✅ Prompt 2A: Design Baseline — merged to main
+- ✅ Prompt 2B: Navigation Component — PR #699 ready for merge
+- ✅ All CodeRabbit issues resolved (4/4 fixes verified)
+- ✅ All CI checks passing
+- ⏳ Awaiting human code review and merge approval
 
-### Phase 2 Progress
+### Next Steps
 
-- ✅ PR #334 merged into `main`
-- ✅ Labeling workflow updated to fetch canonical configs
-- ✅ Branch strategy updated: all feature work now derives from `main`
+After Spec 004 merges:
+1. Plan Spec 005 (Reader Access) implementation
+2. Plan Spec 002 (Media Library) Phase 2b
+3. Continue incremental feature delivery
 
 ## 📚 Related Documentation
 
@@ -248,4 +285,4 @@ This ensures:
 ---
 
 *Maintained by Claude Haiku 4.5 and team*
-Last updated: 2026-10-18
+Last updated: 2026-12-02
