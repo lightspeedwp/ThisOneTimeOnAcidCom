@@ -10,6 +10,7 @@ import { SESSION_SECURITY_HEADERS } from '../lib/reader-access/responses';
 import { authenticateRequest } from '../lib/reader-access/session-middleware';
 import { EditionReader } from '../lib/reader-access/edition';
 import { maskSensitive } from '../lib/reader-access/crypto';
+import { loadChapterContent } from '../lib/reader-access/chapter-loader';
 
 const CHAPTER_ID_REGEX = /^[a-z0-9-]{1,100}$/i;
 
@@ -71,17 +72,29 @@ export default async function handler(req: Request): Promise<Response> {
       return json({ state: 'content-unavailable' }, 404, { 'Set-Cookie': auth.setCookie });
     }
 
-    // Placeholder body until chapter content is sourced from the CMS
-    const title = escapeHtml(chapter.title);
-    const content = `<h1>${title}</h1><p>Chapter content here...</p>`;
+    // Load real chapter content from protected-content directory (RA-T060)
+    // Loads markdown files and compiles to HTML
+    const chapterData = await loadChapterContent(chapterId);
+
+    if (!chapterData) {
+      return json(
+        {
+          state: 'content-unavailable',
+          message: 'Chapter content not available',
+        },
+        404,
+        { 'Set-Cookie': auth.setCookie }
+      );
+    }
 
     return json(
       {
         state: 'verified',
         chapterId,
-        title: chapter.title,
-        content,
-        chapter: { id: chapterId, title: chapter.title, content },
+        title: chapterData.title,
+        content: chapterData.html,
+        chapter: { id: chapterId, title: chapterData.title, content: chapterData.html },
+        markdown: chapterData.markdown,
         renewedAt: session.renewedAt,
         expiresAt: session.expiresAt,
       },

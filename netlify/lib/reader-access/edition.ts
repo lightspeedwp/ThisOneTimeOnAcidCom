@@ -34,27 +34,50 @@ export interface EditionManifest {
 }
 
 // In-memory default manifest for development
+// Chapters 1-4 are approved and served from netlify/functions/protected-content/ (RA-T060)
 const DEFAULT_MANIFEST: EditionManifest = {
   title: 'This One Time On Acid',
   createdAt: new Date().toISOString(),
   chapters: [
     {
-      id: 'ch-01-beginning',
-      title: 'The Beginning',
+      id: 'ch-01-part-1',
+      title: 'Part 1: Early Life',
       approved: true,
       approvedAt: new Date().toISOString(),
-      wordCount: 1500,
-      estimatedReadTime: 8,
+      wordCount: 8630,
+      estimatedReadTime: 45,
       status: 'approved',
+      currentVersion: '1.0.0',
     },
     {
-      id: 'ch-02-journey',
-      title: 'The Journey',
+      id: 'ch-02-part-2',
+      title: 'Part 2: Carefree 20s',
       approved: true,
       approvedAt: new Date().toISOString(),
-      wordCount: 2000,
-      estimatedReadTime: 10,
+      wordCount: 9240,
+      estimatedReadTime: 48,
       status: 'approved',
+      currentVersion: '1.0.0',
+    },
+    {
+      id: 'ch-03-part-3',
+      title: 'Part 3: Nomadic Life',
+      approved: true,
+      approvedAt: new Date().toISOString(),
+      wordCount: 8950,
+      estimatedReadTime: 46,
+      status: 'approved',
+      currentVersion: '1.0.0',
+    },
+    {
+      id: 'ch-04-part-4',
+      title: 'Part 4: Re-emergence',
+      approved: true,
+      approvedAt: new Date().toISOString(),
+      wordCount: 9120,
+      estimatedReadTime: 47,
+      status: 'approved',
+      currentVersion: '1.0.0',
     },
   ],
 };
