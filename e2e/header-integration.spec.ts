@@ -80,8 +80,8 @@ test.describe('HeaderV2 Integration Tests (T172)', () => {
   test.describe('Navigation Routing', () => {
     const routes = [
       { path: '/', label: 'Home' },
-      { path: '/about', label: 'About' },
-      { path: '/book', label: 'Book' },
+      { path: '/about-ash', label: 'About' },
+      { path: '/the-book', label: 'The Book' },
       { path: '/contact', label: 'Contact' },
       { path: '/waitlist', label: 'Waitlist' },
       { path: '/journal', label: 'Journal' },
@@ -137,8 +137,8 @@ test.describe('HeaderV2 Integration Tests (T172)', () => {
     });
 
     test('should scroll to top on route change', async ({ page }) => {
-      // Navigate to /about
-      await page.goto('/about');
+      // Navigate to /about-ash
+      await page.goto('/about-ash');
       await page.waitForLoadState('networkidle');
 
       // Scroll down
@@ -146,11 +146,11 @@ test.describe('HeaderV2 Integration Tests (T172)', () => {
       let scrollBefore = await page.evaluate(() => window.scrollY);
       expect(scrollBefore).toBeGreaterThan(0);
 
-      // Navigate to /book
-      const bookLink = page.locator('nav a:has-text("Book"), nav a:has-text("book")');
+      // Navigate to /the-book
+      const bookLink = page.locator('nav a:has-text("The Book"), nav a:has-text("the book")');
       if (await bookLink.count() > 0) {
         await bookLink.click();
-        await page.waitForURL('**/book', { timeout: 5000 }).catch(() => {});
+        await page.waitForURL('**/the-book', { timeout: 5000 }).catch(() => {});
       }
 
       // Verify scroll position reset
@@ -361,7 +361,7 @@ test.describe('HeaderV2 Integration Tests (T172)', () => {
 
   test.describe('Cross-Route Consistency', () => {
     test('should render HeaderV2 on all pages', async ({ page }) => {
-      const routes = ['/', '/about', '/book', '/contact', '/waitlist', '/journal'];
+      const routes = ['/', '/about-ash', '/the-book', '/contact', '/waitlist', '/journal'];
 
       for (const route of routes) {
         await page.goto(route);
@@ -381,8 +381,8 @@ test.describe('HeaderV2 Integration Tests (T172)', () => {
     test('should update active state on each route', async ({ page }) => {
       const routes = [
         { path: '/', label: 'Home' },
-        { path: '/about', label: 'About' },
-        { path: '/book', label: 'Book' },
+        { path: '/about-ash', label: 'About' },
+        { path: '/the-book', label: 'The Book' },
       ];
 
       for (const route of routes) {

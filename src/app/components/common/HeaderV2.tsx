@@ -1,5 +1,5 @@
 import React, { useReducer, useEffect, useRef } from 'react';
-import { useLocation } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import styles from './HeaderV2.module.css';
 
 // Navigation item interface
@@ -109,6 +109,7 @@ export const HeaderV2: React.FC<HeaderV2Props> = ({
   onNavigate,
 }) => {
   const location = useLocation();
+  const navigate = useNavigate();
   const pathname = currentPath || location.pathname;
 
   const [drawerState, dispatch] = useReducer(drawerReducer, {
@@ -156,6 +157,9 @@ export const HeaderV2: React.FC<HeaderV2Props> = ({
 
   const handleNavClick = (href: string) => {
     dispatch({ type: 'LINK_ACTIVATED', samePath: href === pathname });
+    // Navigate using React Router
+    navigate(href);
+    // Call optional callback if provided
     if (onNavigate) {
       onNavigate(href);
     }
