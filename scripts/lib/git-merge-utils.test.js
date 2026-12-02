@@ -18,8 +18,6 @@ jest.mock('child_process');
 describe('Git Merge Utilities', () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    execFileSync.mockReset();
-    spawnSync.mockReset();
   });
 
   describe('getBaseRef', () => {

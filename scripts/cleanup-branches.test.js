@@ -1093,7 +1093,6 @@ describe('Report formatting', () => {
 describe('getRemoteBranches', () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    execFileSync.mockReset();
   });
 
   it('returns list of remote branches with origin/ prefix removed', () => {

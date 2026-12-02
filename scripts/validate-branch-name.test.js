@@ -489,7 +489,6 @@ describe('Branch Name Validation', () => {
   describe('Utility Functions - getCurrentBranch', () => {
     beforeEach(() => {
       jest.clearAllMocks();
-      execSync.mockReset();
     });
 
     test('should return current git branch name', () => {
@@ -559,7 +558,7 @@ describe('Branch Name Validation', () => {
     const originalArgv = process.argv;
 
     beforeEach(() => {
-      execSync.mockReset();
+      jest.clearAllMocks();
       jest.spyOn(process, 'exit').mockImplementation();
       jest.spyOn(console, 'log').mockImplementation();
       jest.spyOn(console, 'error').mockImplementation();
