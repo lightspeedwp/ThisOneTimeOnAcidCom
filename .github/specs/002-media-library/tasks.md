@@ -526,18 +526,59 @@ Each user story (US1, US2) is independently testable after Phase 2a completes. O
 
 ---
 
+## Phase 3: Convergence — Phase 2b/2c Implementation Blockers
+
+**Purpose**: Address gaps identified during convergence assessment. Phase 2a (foundation) is complete; Phase 2b/2c components and server endpoints remain unimplemented.
+
+**Acceptance Criteria**:
+- All Phase 2b UI components exist and are wired to Phase 1 endpoints
+- Server endpoints (GET /api/media with pagination, PATCH, DELETE) implemented
+- Phase 2b tests passing
+- Phase 2c components ready for independent implementation
+
+---
+
+### Convergence Tasks
+
+- [ ] T048 [P] Implement AssetUploadForm component in `src/admin/components/AssetUploadForm.tsx`: Form fields (file input, original_or_derivative radio, provenance select, alt_text textarea max 125 chars, print_suitable checkbox); Zod validation (50 MiB file size, MIME type, alt_text 3–125 chars); methods handleFileSelect(), handleSubmit(), handlePreview(); integrates with useAssetUpload hook per T013 (missing)
+
+- [ ] T049 [P] Implement MetadataPreview component in `src/admin/components/MetadataPreview.tsx`: Displays catalogue entry preview (asset_id, content_hash, format, dimensions, alt_text, provenance, etc.); buttons Edit/Publish/Cancel; read-only display per T014 (missing)
+
+- [ ] T050 [P] Implement DuplicateDialog component in `src/admin/components/DuplicateDialog.tsx`: Triggered by HTTP 409 from POST /api/media/upload; message "Asset already exists (content_hash match). Reuse existing asset?"; options "Reuse Existing"/"Cancel"; on reuse store existing asset_id and redirect per T015 (missing)
+
+- [ ] T051 [P] Implement ErrorBoundary and Toast components in `src/admin/components/ErrorBoundary.tsx` and `src/admin/components/Toast.tsx`: ErrorBoundary catches React errors, displays fallback with retry button; Toast displays transient errors (validation, network, server) with auto-dismiss (5s); integrates with form submission error handling per T016 (missing)
+
+- [ ] T052-Server Implement GET `/api/media` endpoint in `netlify/functions/media` or new function: Query params page, pageSize; returns { assets: [AssetMetadata], total, hasNext }; requires Bearer token (401 if missing/invalid); pagination offset = (page-1)*pageSize; contract test covers pagination, auth, error responses per T026-Server (missing)
+
+- [ ] T053-Server Implement PATCH `/api/media/{assetId}` endpoint in `netlify/functions/media`: Accept mutable fields only (usages[], caption, credits, rights_notes); reject immutable fields (asset_id, content_hash, format, dimensions) with 400 error; Zod validation per data-model.md constraints; requires Bearer token; returns updated AssetMetadata or error; contract test covers mutable/immutable enforcement per T027-Server (missing)
+
+- [ ] T054-Server Implement DELETE `/api/media/{assetId}` endpoint in `netlify/functions/media`: Mark asset as retired (lifecycle_status = "retired", do NOT delete file); requires Bearer token (401 if missing/invalid); returns { success: true, asset_id: uuid } or error; contract test covers retirement, auth per T028-Server (missing)
+
+- [ ] T055 Implement integration test upload workflow in `src/admin/__tests__/uploadFlow.test.tsx`: Fill form → click Preview → click Publish → verify POST to /api/media/upload; test success path (asset created, redirect to detail view); test duplicate path (HTTP 409 → DuplicateDialog shown → reuse option) per T021 (missing)
+
+- [ ] T056 [P] Implement AssetBrowser component in `src/admin/components/AssetBrowser.tsx`: Displays asset list with pagination controls; columns (thumbnail, name, format, created_at, status); pagination (previous/next, page size selector 10/20/50); search input (filters by name or alt_text); filter toggle (show/hide retired); calls useAssets hook for GET /api/media with page/pageSize; click row → selectAsset() → route to detail per T023 (missing)
+
+- [ ] T057 [P] Implement useAssetUpdate and useAssetRetire hooks in `src/admin/hooks/useAssetUpdate.ts` and `src/admin/hooks/useAssetRetire.ts`: useAssetUpdate: state (loading, error, success, updatedAsset), methods update(assetId, fields), reset(); validates mutable fields via Zod AssetEditSchema; rejects immutable changes; on success updates useAssets context; useAssetRetire: state (loading, error, success), methods retire(assetId), reset(); calls mediaApiClient.retireAsset() → DELETE endpoint; on success updates context per T027/T028 (missing)
+
+- [ ] T058 Implement test suites for asset management workflows in `src/admin/__tests__/editFlow.test.tsx`, `src/admin/__tests__/retireFlow.test.tsx`, and `tests/e2e/manage.spec.ts`: editFlow: load asset list → click asset → edit caption/credits → click Save → verify PATCH called → list refreshes; retireFlow: load asset list → click asset → click Retire → RetirementConfirmation shown → click Retire → verify DELETE called → asset marked retired; E2E: full workflow via Playwright per T031/T032/T033 (missing)
+
+**Checkpoint**: Phase 3 Convergence complete — Phase 2b implementation ready; Phase 2c can proceed independently
+
+---
+
 ## Summary Stats
 
 | Metric | Count |
 |--------|-------|
-| **Total Tasks** | 47 (T001–T047) |
-| **Phase 2a Setup** | 12 tasks (T001–T012) |
+| **Total Tasks** | 58 (T001–T058) |
+| **Phase 2a Setup** | 12 tasks (T001–T012) ✅ COMPLETE |
 | **Phase 2b US1 Upload** | 12 tasks (T013–T028, incl. server T026–T028) |
 | **Phase 2c US2 Management** | 11 tasks (T023–T033) |
 | **Phase 2d Polish** | 14 tasks (T034–T047) |
-| **Parallelizable Tasks [P]** | 18 tasks |
+| **Phase 3 Convergence** | 11 tasks (T048–T058) |
+| **Parallelizable Tasks [P]** | 20 tasks |
 | **Independent Test Criteria** | 2 user stories + setup gate |
 | **MVP Scope** | Phase 2a + Phase 2b (24 tasks, 5–6 days) |
-| **Full Scope** | All phases (47 tasks, 10–14 days) |
+| **Full Scope with Convergence** | All phases (58 tasks, 12–16 days) |
 | **Suggested Team Size** | 1–2 developers |
 | **Blocking Dependencies** | Phase 2a → US1/US2 (no cross-story dependencies) |
