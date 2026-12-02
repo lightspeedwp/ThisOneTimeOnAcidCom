@@ -214,16 +214,16 @@ function validateBranch(branch) {
     );
   }
 
-  // Check forbidden prefixes first
-  const forbiddenCheck = checkForbiddenPrefix(trimmed);
-  if (forbiddenCheck) {
-    return forbiddenCheck;
-  }
-
-  // Check exemptions
+  // Check exemptions first (exemptions override forbidden prefixes)
   const exemptionCheck = checkExemptions(trimmed);
   if (exemptionCheck) {
     return exemptionCheck;
+  }
+
+  // Check forbidden prefixes
+  const forbiddenCheck = checkForbiddenPrefix(trimmed);
+  if (forbiddenCheck) {
+    return forbiddenCheck;
   }
 
   // Validate standard pattern

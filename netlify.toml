@@ -132,6 +132,17 @@
   to = "/.netlify/functions/reader-:splat"
   status = 200
 
+# Media library endpoints (Spec 002 — Phase 1): upload and retrieval
+[[redirects]]
+  from = "/api/media/upload"
+  to = "/.netlify/functions/media-upload"
+  status = 200
+
+[[redirects]]
+  from = "/api/media/*"
+  to = "/.netlify/functions/media-get/:splat"
+  status = 200
+
 # Never serve source maps. Backstop for Sentry's post-upload cleanup
 # (vite.config.ts) in case it doesn't run, e.g. a build without
 # SENTRY_AUTH_TOKEN. Edge functions run before redirects and static files.
