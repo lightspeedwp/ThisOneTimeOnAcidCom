@@ -1,10 +1,10 @@
 import { Outlet } from "react-router";
-import { Header } from "../common/Header";
+import HeaderV2 from "../common/HeaderV2";
 
 export function AppLayout() {
   return (
     <div className="app-container">
-      <Header />
+      <HeaderV2 />
       <Outlet />
     </div>
   );
