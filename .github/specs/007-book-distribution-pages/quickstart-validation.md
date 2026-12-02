@@ -327,7 +327,7 @@ Five independent, end-to-end validation scenarios covering the complete feature 
 - [ ] Ebook reader loads with Chapter 1
 - [ ] Chapter navigation works (prev/next)
 - [ ] Session persists on page refresh
-- [ ] No token = redirect to login
+- [ ] No authentication = redirect to login
 
 ### Part 3: Reading Experience (US3)
 - [ ] Bookmark button adds/removes bookmarks
