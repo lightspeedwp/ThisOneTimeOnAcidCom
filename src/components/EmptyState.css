@@ -32,6 +32,13 @@
   }
 }
 
+/* Respect user's motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .empty-state-icon {
+    animation: none;
+  }
+}
+
 .empty-state-title {
   margin: 0 0 0.75rem 0;
   font-size: 1.75rem;
