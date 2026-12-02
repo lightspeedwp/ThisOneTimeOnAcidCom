@@ -77,24 +77,32 @@ Phase 2b implements **User Story 1 (Upload Workflow)** — enabling content owne
 
 ## Remaining Tasks (Session 2+)
 
-### Unit Tests (T013–T014)
-- [ ] **T013:** AssetUploadForm component tests
-  - Form rendering and input handling
-  - Validation error display
-  - File input behavior
-  - Duplicate detection UI
+### Unit Tests (T013–T014) ✅
+- [x] **T013:** AssetUploadForm component tests (27 tests)
+  - Form rendering and input handling ✅
+  - Validation error display ✅
+  - File input behavior ✅
+  - Duplicate detection UI ✅
 
-- [ ] **T014:** MetadataPreview component tests
-  - Preview display with asset data
-  - Loading and empty states
-  - Responsive layout verification
+- [x] **T014:** MetadataPreview component tests (30 tests)
+  - Preview display with asset data ✅
+  - Loading and empty states ✅
+  - Responsive layout verification ✅
 
-### Integration Tests (T015)
-- [ ] Upload workflow end-to-end
-  - Form submission
-  - API call and response handling
-  - Catalogue entry creation
-  - Error scenarios (duplicates, validation)
+**Files:** `src/app/admin/components/__tests__/AssetUploadForm.test.tsx`, `MetadataPreview.test.tsx`
+
+### Integration Tests (T015) ✅
+- [x] Upload workflow end-to-end (30 tests)
+  - Form submission ✅
+  - API call and response handling ✅
+  - Catalogue entry creation ✅
+  - Error scenarios (duplicates, validation) ✅
+  - File type validation (8 MIME types) ✅
+  - Metadata field requirements (alt text, provenance) ✅
+
+**File:** `src/app/admin/hooks/__tests__/useAssetUpload.integration.test.ts`
+
+**All tests passing:** 1185 unit + integration tests
 
 ### E2E Tests (T016)
 - [ ] Upload → Retrieve → Verify flow
