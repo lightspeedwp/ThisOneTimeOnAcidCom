@@ -1,0 +1,408 @@
+# Phase 2d Error Recovery & Circuit Breaker Tuning
+
+**Media Library Asset Management — Resilience & Graceful Degradation**  
+**Date:** 2026-12-02  
+**Version:** 1.0.0
+
+---
+
+## Overview
+
+Phase 2c implements a comprehensive error handling layer (T027) with:
+- Error classification (transient vs permanent)
+- Exponential backoff retry (100ms→200ms→400ms, 3 retries)
+- Circuit breaker with CLOSED/OPEN/HALF_OPEN states
+- Structured error logging with LRU eviction
+
+Phase 2d optimizes this layer with tuning guidelines, health monitoring, and graceful degradation strategies.
+
+---
+
+## Error Classification Review
+
+### Transient Errors (Retryable)
+
+| Error Type | Cause | Retry Strategy | Max Attempts |
+|-----------|-------|-----------------|-------------|
+| `TIMEOUT` | Request exceeded deadline | Exponential backoff | 3 |
+| `RATE_LIMIT` | Service throttling | Exponential backoff + jitter | 3 |
+| `TEMPORARY_FAILURE` | Service temporarily unavailable | Exponential backoff | 3 |
+| `CONNECTION_ERROR` | Network connectivity issue | Exponential backoff | 3 |
+| `INCOMPLETE_RESPONSE` | Partial response received | Exponential backoff | 2 |
+
+**Backoff Strategy (Phase 2c Baseline):**
+```
+Attempt 1: Immediate
+Attempt 2: Wait 100ms + jitter(10%)
+Attempt 3: Wait 200ms + jitter(10%)
+Attempt 4: Wait 400ms + jitter(10%)
+Failure: Return error after 700ms total
+```
+
+### Permanent Errors (Don't Retry)
+
+| Error Type | Cause | User Action | Status Code |
+|-----------|-------|-------------|-----------|
+| `VALIDATION_ERROR` | Invalid input data | Fix and resubmit | 400 |
+| `NOT_FOUND` | Asset doesn't exist | Verify asset ID | 404 |
+| `AUTHORIZATION_ERROR` | User lacks permission | Contact admin | 401/403 |
+| `CONFLICT` | Asset already exists (duplicate) | Confirm duplicate or choose variant | 409 |
+| `UNSUPPORTED_FORMAT` | File format not allowed | Convert and retry | 415 |
+| `PAYLOAD_TOO_LARGE` | Request exceeds size limit | Split and retry in batches | 413 |
+
+---
+
+## Circuit Breaker Configuration
+
+### Phase 2c Baseline
+
+```typescript
+{
+  failureThreshold: 5,        // Open after 5 consecutive failures
+  successThreshold: 2,        // Close after 2 consecutive successes
+  timeout: 60000,             // OPEN → HALF_OPEN after 60 seconds
+  volumeThreshold: 10,        // Minimum requests before opening
+  rollingWindow: 10000        // 10 second window for failure counting
+}
+```
+
+### State Machine
+
+```
+CLOSED (normal operation)
+  ↓ [5 failures within 10s]
+OPEN (reject all requests)
+  ↓ [60 seconds]
+HALF_OPEN (allow limited requests)
+  ↓ [2 successes] OR [1 failure]
+  → CLOSED       OR → OPEN
+```
+
+### Tuning Recommendations
+
+| Scenario | Adjustment | Rationale |
+|----------|-----------|-----------|
+| High traffic (>1000 req/min) | Increase `failureThreshold` to 10 | Avoid false positives |
+| Critical service | Decrease `timeout` to 30s | Faster recovery |
+| Flaky network | Increase `successThreshold` to 3 | More stable close |
+| Batch operations | Increase `volumeThreshold` to 20 | Batch slowness != system failure |
+
+---
+
+## Graceful Degradation Strategies
+
+### Strategy 1: Search Fallback
+
+**Problem:** Search index fails → all search requests fail  
+**Solution:** Fallback to metadata search (slower but functional)
+
+```typescript
+async function searchAssets(query: SearchQuery) {
+  try {
+    // Try fast path: BM25 search index
+    return await searchIndex.search(query);
+  } catch (error) {
+    if (isTransientError(error)) throw error; // Retry via circuit breaker
+    
+    // Graceful degradation: search metadata instead
+    console.warn('Search index unavailable, using metadata search');
+    return await assetMetadata.search(query);
+  }
+}
+```
+
+**Performance Impact:**
+- Normal: 65ms (BM25 index)
+- Degraded: 200-300ms (metadata search)
+- User sees results, slightly slower
+
+### Strategy 2: Cache Bypass
+
+**Problem:** Cache service fails → no cached responses  
+**Solution:** Bypass cache, hit backend directly
+
+```typescript
+async function getAssetWithFallback(assetId: string) {
+  try {
+    // Try cache first
+    return await cache.get(assetId) || await storage.read(assetId);
+  } catch (cacheError) {
+    // Bypass cache, fetch directly
+    console.warn('Cache unavailable, fetching from storage');
+    return await storage.read(assetId);
+  }
+}
+```
+
+**Performance Impact:**
+- Normal: 32ms (cache hit)
+- Degraded: 100ms (storage fetch)
+- Automatic recovery when cache restarts
+
+### Strategy 3: Read-Only Mode
+
+**Problem:** Storage write fails → uploads blocked  
+**Solution:** Reject new uploads, allow reads
+
+```typescript
+async function uploadAsset(file: Blob, metadata: AssetMetadata) {
+  const circuitState = circuitBreaker.getState();
+  
+  if (circuitState === 'OPEN') {
+    // System is degraded, don't accept new writes
+    throw new Error(
+      'Media library is in read-only mode. Retry in a few minutes.'
+    );
+  }
+  
+  try {
+    return await assetStorage.write(file, metadata);
+  } catch (error) {
+    // Log error but allow reads to continue
+    errorLogger.log(error, 'write');
+    throw error;
+  }
+}
+```
+
+**User Experience:**
+- Uploads rejected: "Service temporarily unavailable"
+- Existing assets still accessible
+- Automatic recovery when storage restarts
+
+---
+
+## Health Check Endpoint
+
+**Add GET /api/health/circuit-breaker (new in T034)**
+
+```typescript
+app.get('/api/health/circuit-breaker', (req, res) => {
+  const state = circuitBreaker.getState();
+  const errorStats = errorLogger.getStatistics();
+  
+  return res.json({
+    status: state === 'CLOSED' ? 'healthy' : 'degraded',
+    circuitBreaker: {
+      state,
+      lastFailure: errorStats.lastError?.timestamp,
+      failureCount: errorStats.recentFailures,
+    },
+    cache: {
+      searchHitRate: searchCache.getHitRate(),
+      metadataSize: metadataCache.size(),
+    },
+    performance: {
+      writeLatencyP95: metrics.writeLatencyP95,
+      searchLatencyP95: metrics.searchLatencyP95,
+    },
+  });
+});
+```
+
+**Admin UI Usage:**
+- Display system health indicator
+- Show when degraded (search fallback active, cache offline)
+- Provide user-friendly error messages
+
+---
+
+## Error Message Enhancements
+
+### Before (Unclear)
+```json
+{
+  "error": {
+    "type": "ERROR",
+    "message": "Request failed"
+  }
+}
+```
+
+### After (Actionable)
+```json
+{
+  "error": {
+    "type": "RATE_LIMIT_ERROR",
+    "message": "Rate limit exceeded (10 req/hour per IP)",
+    "userMessage": "Too many requests. Wait 5 minutes before retrying.",
+    "statusCode": 429,
+    "details": {
+      "retryAfter": 300,
+      "retryable": true,
+      "suggestedAction": "wait"
+    }
+  }
+}
+```
+
+**Screen Reader Friendly:**
+- `userMessage`: Read aloud to users
+- `details.retryable`: Clients know to retry
+- `details.suggestedAction`: "wait", "resubmit", "contact-admin"
+
+---
+
+## Circuit Breaker Testing
+
+### Test Case 1: Gradual Failure (Realistic)
+
+```typescript
+// Simulate increasing failure rate
+for (let i = 0; i < 15; i++) {
+  try {
+    if (i % 2 === 0) throw new Error('Transient failure');
+    await circuitBreaker.execute(() => service.write());
+  } catch (error) {
+    expect(circuitBreaker.getState()).toBe(i > 5 ? 'OPEN' : 'CLOSED');
+  }
+}
+```
+
+**Expected Behavior:**
+- Requests 1-5: CLOSED, retries working
+- Requests 6-15: OPEN, requests rejected immediately
+- After 60s: HALF_OPEN, test recovery
+
+### Test Case 2: Recovery from HALF_OPEN
+
+```typescript
+// Open circuit
+circuitBreaker.open();
+expect(circuitBreaker.getState()).toBe('OPEN');
+
+// Wait for timeout
+await new Promise(r => setTimeout(r, 61000));
+expect(circuitBreaker.getState()).toBe('HALF_OPEN');
+
+// First success → back to CLOSED
+await circuitBreaker.execute(() => service.read());
+expect(circuitBreaker.getState()).toBe('CLOSED');
+```
+
+**Expected Behavior:**
+- OPEN → HALF_OPEN (after timeout)
+- HALF_OPEN → CLOSED (after success)
+- Automatic recovery without manual intervention
+
+### Test Case 3: Cascading Failures (Stress)
+
+```typescript
+// Simulate multiple services failing
+const failures = [
+  storage.write(),
+  cache.set(),
+  search.index(),
+  audit.log()
+];
+
+for (const failure of failures) {
+  try {
+    throw new Error('Service down');
+  } catch {
+    expect(circuitBreaker.isOpen()).toBe(true);
+  }
+}
+
+// System should still handle reads
+const asset = await search.query();
+expect(asset).toBeDefined();
+```
+
+**Expected Behavior:**
+- Multiple failures don't cascade
+- Fallback to read-only mode
+- Writes rejected, reads still work
+
+---
+
+## Monitoring & Alerting
+
+### Metrics to Track
+
+| Metric | Threshold | Action |
+|--------|-----------|--------|
+| Circuit breaker state | OPEN | Page on-call engineer |
+| Error rate | >5% | Investigate logs |
+| Retry count | >20/min | Increase retry timeout |
+| Cache hit rate | <50% | Monitor cache efficiency |
+| Write latency P95 | >200ms | Check storage latency |
+| Search latency P95 | >300ms | Monitor index health |
+
+### Dashboard Display (Admin UI)
+
+```
+System Health: 🟢 Healthy / 🟡 Degraded / 🔴 Down
+
+Circuit Breaker: CLOSED
+- Last failure: 2 hours ago
+- Consecutive successes: 1,245
+
+Cache Performance:
+- Hit rate: 72%
+- Size: 234/500 entries
+
+Write Performance:
+- Latency (P95): 85ms ✅
+- Throughput: 150 req/s
+
+Search Performance:
+- Latency (P95): 120ms ✅
+- Fallback active: No
+```
+
+---
+
+## Recovery Procedures
+
+### Manual Recovery (If Automatic Recovery Fails)
+
+**Step 1: Assess Damage**
+```bash
+curl https://api.thisonetimeonacid.com/api/health/circuit-breaker
+```
+
+**Step 2: Check Logs**
+```bash
+errorLogger.getStatistics()
+// Output: { totalErrors: 50, lastError: {...}, errorsByType: {...} }
+```
+
+**Step 3: Decide Action**
+
+| Scenario | Action |
+|----------|--------|
+| Search index corrupted | Rebuild index from assets |
+| Cache full | Clear LRU cache |
+| Storage throttled | Wait 60s for recovery |
+| Multiple failures | Restart affected service |
+
+**Step 4: Verify Recovery**
+```bash
+# Check metrics trending back to normal
+circuitBreaker.getState() // Should be CLOSED
+errorLogger.getStatistics().errorRate // Should be <1%
+cache.getHitRate() // Should be >60%
+```
+
+---
+
+## Checklist for Phase 2d
+
+- [ ] Review error classification against Phase 2c implementation
+- [ ] Test circuit breaker in production-like conditions
+- [ ] Implement GET /api/health/circuit-breaker endpoint
+- [ ] Add graceful degradation for search (fallback to metadata)
+- [ ] Add graceful degradation for cache (bypass on failure)
+- [ ] Enhance error messages with actionable details
+- [ ] Add error recovery procedures to ops guide
+- [ ] Configure monitoring & alerting
+- [ ] Document circuit breaker tuning options
+- [ ] E2E test: cascading failures scenario
+- [ ] E2E test: recovery from HALF_OPEN state
+
+---
+
+*Phase 2d Error Recovery & Circuit Breaker Tuning — Version 1.0.0*  
+*Last updated: 2026-12-02 by Claude Haiku 4.5*
+
