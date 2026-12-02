@@ -1,8 +1,8 @@
 # Claude Prompt 1: Navigation Structure & Full-Screen Menu — Execution Guide
 
-**Status**: Decision 7 applied; full-screen menu strategy approved  
-**Scope**: Update navigation component from 4-item popover to full-screen drawer menu with 8 items; add Journal, Newsletter, Waitlist, Podcast; hide Speaking, Events, Media  
-**Approval Gate**: Gates 1, 2 ✅ COMPLETE  
+**Status**: Decision 7 applied; full-screen menu strategy approved
+**Scope**: Update navigation component from 4-item popover to full-screen drawer menu with 8 items; add Journal, Newsletter, Waitlist, Podcast; hide Speaking, Events, Media
+**Approval Gate**: Gates 1, 2 ✅ COMPLETE
 **Decision Dependency**: Blocking Decision 7 (Route Enforcement Verification) → **Selected Option A** ✅
 
 ---
@@ -75,7 +75,7 @@ Apply **both enforcement methods** for /speaking, /events, /media, and keep robo
 Add to page header:
 ```html
 <meta name="robots" content="noindex, nofollow">
-```
+```txt
 This tells search engines: "Don't index this page and don't follow links from it."
 
 #### B. Robots.txt (no change for these routes)
@@ -298,7 +298,7 @@ Based on Spec 004 decision 7 (Option A) + approved menu strategy:
 - Updated navigation component (full-screen drawer, 8 items)
 - Before/after comparison screenshots
 - Component specification with all states
-```
+```txt
 
 ### Output Format
 
@@ -315,10 +315,10 @@ Claude produces a Markdown specification with:
    - Newsletter (/newsletter) [link, active state, hover state; email signup]
    - Waitlist (/waitlist) [link, active state, hover state; email signup]
    - Contact (/contact) [link, active state, hover state]
-   
+
    Internal Routing (not in menu):
    - Read the Draft (/read-the-draft) [linked from Book page, in sitemap.xml]
-   
+
    Hidden Routes (not in menu, but accessible with noindex):
    - Speaking (/speaking) [internal access only, noindex applied]
    - Events (/events) [internal access only, noindex applied]
@@ -366,7 +366,7 @@ Claude produces a Markdown specification with:
    ### Meta Tag Implementation
    Add to each hidden route page header:
    <meta name="robots" content="noindex, nofollow">
-   
+
    Applied to:
    - /speaking page header
    - /events page header
@@ -376,7 +376,7 @@ Claude produces a Markdown specification with:
    No changes required. Confirm:
    - No `Disallow` rules for /speaking, /events, /media
    - (Disallow would prevent crawlers from fetching these pages)
-   
+
    ### Sitemap.xml Specification
    Remove these entries:
    - <loc>https://thisonetimeonacid.com/speaking</loc>
@@ -395,14 +395,14 @@ Claude produces a Markdown specification with:
    - Items: 8 items in vertical stack
    - Spacing: Consistent padding/margins for touch targets (≥44px)
    - Animation: Smooth slide-in (0.3s ease)
-   
+
    ### Tablet Navigation (768–1023px)
    - Display: Full-screen drawer (hamburger trigger)
    - Drawer: Full-width overlay panel
    - Items: 8 items in vertical stack, adjusted font size for tablet viewport
    - Touch target: ≥44px × 44px for menu button and items
    - Animation: Smooth slide-in from left (0.3s ease)
-   
+
    ### Mobile Navigation (<768px)
    - Display: Hamburger button + full-screen overlay drawer
    - Drawer: 100% width/height overlay
@@ -418,12 +418,12 @@ Claude produces a Markdown specification with:
    Navigation: 4-item popover or horizontal bar
    Items: Home, About, Book, Contact
    Menu type: Dropdown/popover or horizontal bar
-   
+
    ### After (Updated State)
    Navigation: 8-item full-screen drawer
    Items: Home, About, Book, Journal, Podcast, Newsletter, Waitlist, Contact
    Menu type: Full-screen overlay drawer
-   
+
    Changes:
    - ✅ Changed menu type from popover to full-screen drawer
    - ✅ Added: Journal (/journal)
@@ -441,16 +441,16 @@ Claude produces a Markdown specification with:
 7. **Component Definition** (Markdown format)
    ```markdown
    ### Navigation Component Specification
-   
+
    **Component Name**: NavigationDrawer (or Navigation)
-   
+
    **Props**:
    - items: MenuItem[] (8 items for public menu)
    - currentRoute: string
    - onNavigate: (route: string) => void
    - isOpen: boolean (drawer open/close state)
    - onClose: () => void
-   
+
    **States**:
    - default: Normal appearance
    - hover: Item background changes on hover (desktop/tablet)
@@ -463,12 +463,12 @@ Claude produces a Markdown specification with:
    - Tap close (X): Close drawer without navigation
    - Tap outside: Close drawer
    - ESC key: Close drawer
-   
+
    **Responsive Behavior**:
    - Mobile (<768px): Full-screen overlay, hamburger trigger
    - Tablet (768–1023px): Full-screen drawer, hamburger trigger
    - Desktop (≥1024px): Persistent drawer or hamburger trigger (designer choice)
-   
+
    **Accessibility**:
    - Menu items have descriptive labels
    - Keyboard navigation: Tab/Shift+Tab through items, Enter/Space to select

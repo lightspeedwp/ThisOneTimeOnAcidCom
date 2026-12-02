@@ -1,7 +1,7 @@
 # Convergence Assessment: Spec 003 — Guidelines Refactor (TOA-358)
 
-**Date:** 2026-11-18  
-**Branch:** `docs/spec-003-convergence-assessment`  
+**Date:** 2026-11-18
+**Branch:** `docs/spec-003-convergence-assessment`
 **Outcome:** NOT CONVERGED — no new tasks appended (all gaps covered by existing tasks)
 
 ## Artifact Snapshots
@@ -88,7 +88,7 @@ T073 (status claims — revert T043 to [ ])         [P]
 T001–T004 (pre-implementation verification)
   ↓
 Phase 2 implementation resumes
-```
+```txt
 
 ## Methodology
 

@@ -2,10 +2,10 @@
 
 ## Session Context
 
-**Repository:** `lightspeedwp/ThisOneTimeOnAcidCom`  
-**Feature:** 005-reader-access (passwordless single-use email verification for protected book chapters)  
-**Branch:** `docs/reader-access-alignment`  
-**PR:** [#611 (draft → ready for review)](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/pull/611)  
+**Repository:** `lightspeedwp/ThisOneTimeOnAcidCom`
+**Feature:** 005-reader-access (passwordless single-use email verification for protected book chapters)
+**Branch:** `docs/reader-access-alignment`
+**PR:** [#611 (draft → ready for review)](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/pull/611)
 **Commit HEAD:** `8723ef9` (2026-11-18, pre-convergence state)
 
 ## Specification Status
@@ -32,7 +32,7 @@ Ash has not yet explicitly approved appending Phase 8 to `tasks.md`. The last us
 
 - [ ] RA-T053 CRITICAL: Resolve the Constitution IV content location — editorial content now lives in src/content/ (PR #608) while constitution v1.0.0 names content/; amend .specify/memory/constitution.md through its amendment process or record an approved exception per Constitution IV (contradicts)
 - [ ] RA-T054 Limit the book sources bundled by src/app/utils/bookContentLoader.ts to the chapters Ash has approved for early release (restrict BOOK_SOURCE_DIRECTORIES in src/app/utils/bookContentSource.ts or the files under src/content/book/) until RA-T035/RA-T037 serve chapters through the chapter function per RA-001, SC-004 (contradicts)
-```
+```txt
 
 **Action:** Explicitly ask Ash: "Do you approve appending Phase 8 (RA-T053, RA-T054) to tasks.md?" If yes, proceed per "If Approved" below.
 
@@ -54,7 +54,7 @@ PR marked ready for review by Ash on 2026-11-18 at 17:56:17Z. CodeRabbit (CHILL 
 - **Fix:** Add file path `src/content/book/05-design-reader-decision-register.md` to descriptions for RA-T005, RA-T006, RA-T007, RA-T008, RA-T009.
 - **Link:** `.github/specs/005-reader-access/tasks.md:40`
 
-#### **Issue 3: RA-T028 Missing Task Dependency** (Line 69, tasks.md)  
+#### **Issue 3: RA-T028 Missing Task Dependency** (Line 69, tasks.md)
 - **Finding:** R-03 leaves edition location to decision 11; RA-T006 covers manifest but does not select that location; RA-T028 has no decided location to use.
 - **Requirement:** Coding guidelines state "each task must be specific enough that an LLM can complete it without additional context."
 - **Fix:** Add a new task (RA-T053? collision?) for decision 11 (select protected-edition location). Make RA-T028 depend on both RA-T006 and that new task.
@@ -73,9 +73,9 @@ PR marked ready for review by Ash on 2026-11-18 at 17:56:17Z. CodeRabbit (CHILL 
 
 ## Branch & Remote State
 
-**Current branch:** `docs/reader-access-alignment`  
-**Remote tracking:** No upstream set (intentional; PR #611 is owned by this session)  
-**Base branch:** `origin/main` (commit `3b37b82`)  
+**Current branch:** `docs/reader-access-alignment`
+**Remote tracking:** No upstream set (intentional; PR #611 is owned by this session)
+**Base branch:** `origin/main` (commit `3b37b82`)
 **Relationship:** docs/reader-access-alignment is ahead of main by the alignment commits; PR #611 is a draft merge proposal.
 
 **Snapshots (from previous converge run):**
@@ -155,6 +155,6 @@ Before appending Phase 8, run `/speckit-converge` again to obtain fresh snapshot
 
 ---
 
-**Session ended:** 2026-11-19 01:24Z (after ReadNotifications, before proceeding)  
-**Model:** Claude Haiku 4.5  
+**Session ended:** 2026-11-19 01:24Z (after ReadNotifications, before proceeding)
+**Model:** Claude Haiku 4.5
 **Tokens remaining:** ~15M

@@ -91,12 +91,12 @@ All design tokens defined in `src/styles/default-shadcn-theme.css`:
   --color-primary: #[hex];
   --color-secondary: #[hex];
   --color-accent: #[hex];
-  
+
   /* Spacing */
   --spacing-xs: 0.25rem;
   --spacing-sm: 0.5rem;
   --spacing-md: 1rem;
-  
+
   /* Typography */
   --font-family-display: [font];
   --font-family-body: [font];
@@ -156,12 +156,12 @@ For custom components that need class names beyond Tailwind utilities:
     <!-- Modifier: .card__header--featured -->
     <div class="card__header--featured">Title</div>
   </div>
-  
+
   <!-- Element: .card__body -->
   <div class="card__body">
     Content
   </div>
-  
+
   <!-- Element with Modifier: .card__button -->
   <button class="card__button card__button--primary">Action</button>
 </div>
@@ -368,6 +368,6 @@ body {
 
 ---
 
-**Authority:** D4 (N-Document Approvals) | D3 (Design Authority)  
-**Last Updated:** 2026-11-09  
+**Authority:** D4 (N-Document Approvals) | D3 (Design Authority)
+**Last Updated:** 2026-11-09
 **Related:** N001: Design Token Reference · N009: Responsive Design Patterns · N002: Accessibility Checklist

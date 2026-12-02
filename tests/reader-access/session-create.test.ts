@@ -1,6 +1,6 @@
 /**
  * T013 (US1) — integration test for the session creation endpoint.
- * Implements spec 005 contract: verify → 200 OK + HttpOnly session cookie
+ * Implements spec 006 contract (Decision 12): verify → 201 Created + HttpOnly session cookie
  * (contracts/reader-access-functions.md § Verify a code)
  */
 
@@ -27,13 +27,13 @@ describe('T013: POST /api/reader/session', () => {
     memoryBlobs.clear();
   });
 
-  it('returns 200 with a secure HttpOnly cookie on a valid code', async () => {
+  it('returns 201 with a secure HttpOnly cookie on a valid code', async () => {
     const email = uniqueEmail('t013');
     const code = await seedCode(email);
 
     const res = await createHandler(jsonRequest(URL_CREATE, { email, verificationCode: code }));
 
-    expect(res.status).toBe(200);
+    expect(res.status).toBe(201);
     const setCookie = res.headers.get('set-cookie') ?? '';
     expect(setCookie).toMatch(/^sessionToken=[A-Za-z0-9_-]{43};/);
     expect(setCookie).toContain('Max-Age=2592000');
@@ -75,36 +75,35 @@ describe('T013: POST /api/reader/session', () => {
     ['malformed email', { email: 'not-an-email', verificationCode: '123456' }],
     ['missing code', { email: 'reader@example.com' }],
     ['non-numeric code', { email: 'reader@example.com', verificationCode: '12ab56' }],
-  ])('returns 400 code-invalid for %s', async (_label, body) => {
+  ])('returns 400 for malformed input: %s', async (_label, body) => {
     const res = await createHandler(jsonRequest(URL_CREATE, body));
     expect(res.status).toBe(400);
-    expect(await res.json()).toEqual({ state: 'code-invalid' });
   });
 
-  it('returns 400 for a body that is not JSON', async () => {
+  it('returns 400 for a body that is not valid JSON', async () => {
     const req = new Request(URL_CREATE, { method: 'POST', body: '{nope' });
     expect((await createHandler(req)).status).toBe(400);
   });
 
-  it('returns 400 code-invalid for a wrong code without setting a cookie', async () => {
+  it('returns 401 for wrong code without setting a cookie', async () => {
     const email = uniqueEmail('t013-wrong');
     await seedCode(email, '123456');
 
     const res = await createHandler(jsonRequest(URL_CREATE, { email, verificationCode: '000000' }));
 
-    expect(res.status).toBe(400);
-    expect(await res.json()).toEqual({ state: 'code-invalid' });
+    expect(res.status).toBe(401);
+    expect(await res.json()).toEqual({ state: 'verification_failed' });
     expect(res.headers.get('set-cookie')).toBeNull();
   });
 
-  it('returns 410 code-used when the same code is replayed', async () => {
+  it('returns 401 verification_failed when the same code is replayed', async () => {
     const email = uniqueEmail('t013-replay');
     const code = await seedCode(email);
     await createHandler(jsonRequest(URL_CREATE, { email, verificationCode: code }));
 
     const replay = await createHandler(jsonRequest(URL_CREATE, { email, verificationCode: code }));
-    expect(replay.status).toBe(410);
-    expect(await replay.json()).toEqual({ state: 'code-used' });
+    expect(replay.status).toBe(401);
+    expect(await replay.json()).toEqual({ state: 'verification_failed' });
   });
 
   it('lets exactly one of two concurrent submissions of a code succeed (RA-002)', async () => {
@@ -116,7 +115,7 @@ describe('T013: POST /api/reader/session', () => {
       createHandler(jsonRequest(URL_CREATE, { email, verificationCode: code })),
     ]);
 
-    expect(responses.map((r) => r.status).sort()).toEqual([200, 410]);
+    expect(responses.map((r) => r.status).sort()).toEqual([201, 401]);
     // Code record is preserved after consumption; only the consume marker prevents reuse
     expect(await getCode(email)).not.toBeNull();
   });
@@ -171,13 +170,13 @@ describe('T013: POST /api/reader/session', () => {
     const res = await verifyHandler(
       jsonRequest('https://example.test/api/reader/verifications', { email, code: await seedCode(email) })
     );
-    expect(res.status).toBe(200);
+    expect(res.status).toBe(201);
     expect(res.headers.get('set-cookie')).toMatch(/^sessionToken=/);
   });
 
   it('is reachable as POST on the reader-session function', async () => {
     const email = uniqueEmail('t013-session');
     const res = await sessionHandler(jsonRequest(URL_CREATE, { email, verificationCode: await seedCode(email) }));
-    expect(res.status).toBe(200);
+    expect(res.status).toBe(201);
   });
 });

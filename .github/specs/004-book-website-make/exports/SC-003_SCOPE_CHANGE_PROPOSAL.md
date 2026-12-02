@@ -1,8 +1,8 @@
 # SC-003 Scope Change Proposal: Prompt 3A Handover to Spec 005
 
-**Date**: 2026-11-19  
-**Author**: Claude Haiku 4.5  
-**For Review By**: Ash (Project Owner)  
+**Date**: 2026-11-19
+**Author**: Claude Haiku 4.5
+**For Review By**: Ash (Project Owner)
 **Status**: ⏳ **PENDING APPROVAL**
 
 ---
@@ -58,9 +58,9 @@
 
 ### Option A: Raise Prompts 2A & 3A to 95% (In Spec 004)
 
-**Effort**: ~3–4 hours  
-**Blockers**: Decision 5 (Manuscript approval) would need to be resolved or decision placeholders refined  
-**Outcome**: SC-003 passes; all prompts delivered in Spec 004  
+**Effort**: ~3–4 hours
+**Blockers**: Decision 5 (Manuscript approval) would need to be resolved or decision placeholders refined
+**Outcome**: SC-003 passes; all prompts delivered in Spec 004
 **Tradeoff**: Delays Spec 004 completion while waiting for external decisions
 
 **Verdict**: ❌ **NOT RECOMMENDED** — Spec 004 should not wait on Decision 5 (author's manuscript approval timeline).
@@ -227,6 +227,6 @@
 
 ---
 
-**Prepared by**: Claude Haiku 4.5  
-**Date**: 2026-11-19  
+**Prepared by**: Claude Haiku 4.5
+**Date**: 2026-11-19
 **Status**: Awaiting Ash's approval

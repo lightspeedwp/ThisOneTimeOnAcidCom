@@ -32,7 +32,7 @@ completed: "2026-11-20"
 
 **FROZEN EXECUTION ORDER (Canonical Authority):**
 ```text
-T001–T004 (Pre-verification) 
+T001–T004 (Pre-verification)
   ↓ (GATE: All gates resolved)
 T005–T007 (S-doc setup)
   ↓ (GATE: Setup complete)
@@ -47,7 +47,7 @@ T028–T032 (N-doc creation)
 T033–T037 (Pointers & link validation)
   ↓ (GATE: All links working)
 T038–T043 (Design verification & sign-off)
-```
+```txt
 
 **Parallel Task Execution Within Gates:** `[P]` markers indicate tasks that **can run in parallel ONLY within the same phase gate**. All gate transitions must complete sequentially:
 - T001–T004 `[P]` can run in parallel, but T005 cannot start until all complete
@@ -724,7 +724,7 @@ T072 (Task sequencing — independent, parallel)             [P]
 T073 (Status verification — independent, parallel)         [P]
   ↓
 T001–T004 complete, T074 resolved, and T070–T073 complete → Spec 003 Phase 2 READY FOR IMPLEMENTATION
-```
+```txt
 
 ### Coordination with TOA-367
 
@@ -737,7 +737,7 @@ T001–T004 complete, T074 resolved, and T070–T073 complete → Spec 003 Phase
 
 ---
 
-*Generated: 2026-10-25 (Phase 6 Convergence); Updated: 2026-11-12 (Phase 8 Convergence)*  
+*Generated: 2026-10-25 (Phase 6 Convergence); Updated: 2026-11-12 (Phase 8 Convergence)*
 *Specification**: [spec.md](./spec.md) | **Branch**: `docs/spec-003-guidelines-reconcile` | **Checklist**: [checklists/requirements.md](./checklists/requirements.md)
 
 ---

@@ -1,7 +1,7 @@
 # Prompt Preview Completeness Validation Checklist
 
-**Spec Reference**: SC-002, SC-003 (Exact Prompts 2A, 2B, 3A are 95%+ complete specifications; Prompt 2A exports both CSS variables and JSON design tokens)  
-**Validation Date**: 2026-11-09  
+**Spec Reference**: SC-002, SC-003 (Exact Prompts 2A, 2B, 3A are 95%+ complete specifications; Prompt 2A exports both CSS variables and JSON design tokens)
+**Validation Date**: 2026-11-09
 **Validator**: Convergence Phase 8 (T054)
 
 ---
@@ -20,7 +20,7 @@
 
 ## Prompt 1: Navigation Exposure (Exact Preview Generated)
 
-**File**: `contracts/prompt-1-exact-preview.md`  
+**File**: `contracts/prompt-1-exact-preview.md`
 **Status**: ✅ GENERATED via T053
 
 ### Completeness Audit
@@ -44,7 +44,7 @@
 
 ## Prompt 2A: Design System Baseline Export (CSS + JSON)
 
-**File**: `contracts/prompt-2a-design-baseline.md`  
+**File**: `contracts/prompt-2a-design-baseline.md`
 **Status**: ✅ UNBLOCKED
 
 ### Completeness Audit
@@ -70,7 +70,7 @@
 
 ## Prompt 2B: Navigation Design Specification
 
-**File**: `contracts/prompt-2b-navigation-design.md`  
+**File**: `contracts/prompt-2b-navigation-design.md`
 **Status**: ✅ UNBLOCKED
 
 ### Completeness Audit
@@ -96,7 +96,7 @@
 
 ## Prompt 3A: Reader Access Copy & Forms
 
-**File**: `contracts/prompt-3a-reader-access.md`  
+**File**: `contracts/prompt-3a-reader-access.md`
 **Status**: ✅ UNBLOCKED (waiting for Decisions 3, 4, 5, 6)
 
 ### Completeness Audit

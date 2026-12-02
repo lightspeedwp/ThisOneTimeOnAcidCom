@@ -253,8 +253,8 @@ Expected: 0 results (none resolved until user input)
 
 **Design baseline complete?**
 ```text
-SELECT * FROM DesignBaseline WHERE colors_light_theme.size == 9 
-  AND colors_dark_theme.size == 9 
+SELECT * FROM DesignBaseline WHERE colors_light_theme.size == 9
+  AND colors_dark_theme.size == 9
   AND typography_headings IS NOT NULL
 Expected: 1 result (single baseline entity)
 ```text

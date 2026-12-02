@@ -86,12 +86,12 @@ Each component includes:
 interface ComponentProps {
   // Required props
   label: string;
-  
+
   // Optional props with defaults
   variant?: 'primary' | 'secondary' | 'tertiary';
   size?: 'sm' | 'md' | 'lg';
   disabled?: boolean;
-  
+
   // Event handlers
   onClick?: (event: React.MouseEvent) => void;
 }
@@ -230,6 +230,6 @@ All components support dark mode via CSS variables:
 
 ---
 
-**Authority:** D4 (N-Document Approvals) | D3 (Design Authority)  
-**Last Updated:** 2026-11-09  
+**Authority:** D4 (N-Document Approvals) | D3 (Design Authority)
+**Last Updated:** 2026-11-09
 **Related:** N001: Design Token Reference · N002: Accessibility Checklist · N004: CSS & Styling Guide

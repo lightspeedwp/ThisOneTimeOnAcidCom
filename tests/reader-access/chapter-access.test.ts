@@ -22,7 +22,7 @@ import * as middleware from '../../netlify/lib/reader-access/session-middleware'
 import { memoryBlobs, uniqueEmail, getRequest } from './us1-test-helpers';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const CHAPTER_URL = 'https://example.test/api/reader/chapters/ch-01-beginning';
+const CHAPTER_URL = 'https://example.test/api/reader/chapters/ch-01-part-1';
 const fingerprint = { userAgent: 'Mozilla/5.0', ipAddress: '203.0.113.10', timezone: 'UTC' };
 
 async function sessionCookie(label: string) {
@@ -50,9 +50,11 @@ describe('T020: chapter access requires a valid session', () => {
     const body = await res.json();
 
     expect(res.status).toBe(200);
-    expect(body).toMatchObject({ state: 'verified', chapterId: 'ch-01-beginning', title: 'The Beginning' });
-    expect(body.chapter).toMatchObject({ id: 'ch-01-beginning', title: 'The Beginning' });
-    expect(body.content).toContain('<h1>The Beginning</h1>');
+    expect(body).toMatchObject({ state: 'verified', chapterId: 'ch-01-part-1', title: 'Early life' });
+    expect(body.chapter).toMatchObject({ id: 'ch-01-part-1', title: 'Early life' });
+    // Real manuscript content is now delivered
+    expect(body.content).toContain('I was born in Paarl');
+    expect(body.markdown).toBeDefined();
   });
 
   it('missing cookie → 401 Unauthorized and the cookie is cleared', async () => {
@@ -198,13 +200,13 @@ describe('T020: chapter access requires a valid session', () => {
   });
 
   describe('reader-chapter-content uses the same session cookie', () => {
-    const CONTENT_URL = 'https://example.test/api/reader/chapters/ch-01-beginning/content';
+    const CONTENT_URL = 'https://example.test/api/reader/chapters/ch-01-part-1/content';
 
     it('serves content for a valid sessionToken cookie', async () => {
       const { cookie } = await sessionCookie('content');
       const res = await contentHandler(getRequest(CONTENT_URL, cookie), {} as never);
       expect(res.status).toBe(200);
-      expect((await res.json()).chapterId).toBe('ch-01-beginning');
+      expect((await res.json()).chapterId).toBe('ch-01-part-1');
     });
 
     it('returns 401 without a session', async () => {

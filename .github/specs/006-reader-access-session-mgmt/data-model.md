@@ -1,6 +1,6 @@
 # Phase 3: Session Management — Data Model
 
-**Purpose**: Define entities, attributes, relationships, and state transitions for reader session lifecycle  
+**Purpose**: Define entities, attributes, relationships, and state transitions for reader session lifecycle
 **Foundation**: Builds on Phase 2 reader verification and email validation
 
 ---
@@ -39,7 +39,7 @@ Represents an authenticated reader's access to protected content. One session pe
 
 ### State Transitions
 
-```
+```txt
 CREATION
   Initial: sessionId generated, email verified, deviceId fingerprinted
   → State: active (expiresAt = now + 30 days)
@@ -65,7 +65,7 @@ REACTIVATION (new verification after expiry)
   → Action: Create new session with new sessionId
   → State: active (previous session not reused)
   → Rationale: Security; avoids token-reuse attacks
-```
+```txt
 
 ### Relationships
 
@@ -131,9 +131,9 @@ Sessions are stored in Netlify Blobs using consistent strong-write mode.
 
 ### Key Structure
 
-```
+```txt
 key = "session:${email}:${deviceId}"
-```
+```txt
 
 Composite key ensures one active session per device per reader.
 
@@ -151,7 +151,7 @@ Composite key ensures one active session per device per reader.
   "status": "active",
   "chapterId": "01-part-1"
 }
-```
+```txt
 
 ### Consistency Guarantees
 
@@ -212,7 +212,7 @@ Initial schema with:
 
 ## Diagram: Session Lifecycle
 
-```
+```txt
 ┌─────────────────────────────────────────────────────────────┐
 │                   READER SESSION LIFECYCLE                  │
 └─────────────────────────────────────────────────────────────┘
@@ -252,7 +252,7 @@ Initial schema with:
       ↓
    [Reader Logs Out Immediately]
    → 401 response on next request
-```
+```txt
 
 ---
 

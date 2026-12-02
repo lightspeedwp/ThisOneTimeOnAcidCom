@@ -1,7 +1,7 @@
 # Version Reconciliation: Book Website Figma Make Prompt Pack
 
-**Spec Reference**: FR-002 (reconcile version mismatches 02 v1.0.3→v1.0.4, 03 v1.2.2→v1.3.0 and 05 v1.7.0→v1.9.0; newer version takes precedence; conflicts documented with explicit rationale)  
-**Analysis Date**: 2026-11-09 (revision assessment added 2026-11-13)  
+**Spec Reference**: FR-002 (reconcile version mismatches 02 v1.0.3→v1.0.4, 03 v1.2.2→v1.3.0 and 05 v1.7.0→v1.9.0; newer version takes precedence; conflicts documented with explicit rationale)
+**Analysis Date**: 2026-11-09 (revision assessment added 2026-11-13)
 **Reconciliation Method**: Newer-revision precedence applies **within each document's own revision history**. Version numbers of different documents are independent and are not compared to rank one document above another; cross-document authority is assigned by topic (see the matrix below).
 
 ---

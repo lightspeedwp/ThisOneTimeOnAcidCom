@@ -1,6 +1,6 @@
 # Data Model: TOA Media Library
 
-**Version**: 2.0 | **Scope**: Definition Phase | **Updated**: 2026-12-01 | **Status**: Greenfield Library
+**Version**: 2.0 | **Scope**: Implementation Phase 1 | **Updated**: 2026-12-01 | **Status**: Implementation Active (Phase 1 complete, PR #672)
 
 ## Overview
 
@@ -83,7 +83,7 @@ NEW ASSET (not yet in catalogue)
        │
        │ restore_asset() [optional, during migration window]
        └──────────────────► PUBLISHED (or DRAFT)
-```
+```txt
 
 **Transitions**:
 - **NEW → DRAFT**: `add_asset()` creates the catalogue entry and assigns `asset_id`. Metadata may be incomplete.
@@ -237,7 +237,7 @@ Example:
   "credits": "unknown",
   "rights_notes": "Original artist unknown; assumed public domain or TOA creation."
 }
-```
+```txt
 
 ### 4. Storage Provider Independence (FR-002)
 
@@ -271,7 +271,7 @@ A provider migration must map old `storage_ref` to new, keeping `asset_id` uncha
   "created_at": "2026-12-01T14:30:00Z",
   "updated_at": "2026-12-01T14:30:00Z"
 }
-```
+```txt
 
 ### Asset (published state)
 ```json
@@ -293,7 +293,7 @@ A provider migration must map old `storage_ref` to new, keeping `asset_id` uncha
   "created_at": "2026-12-01T14:30:00Z",
   "updated_at": "2026-12-01T15:45:00Z"
 }
-```
+```txt
 
 ### AssetRelationship
 ```json
@@ -305,7 +305,7 @@ A provider migration must map old `storage_ref` to new, keeping `asset_id` uncha
   "notes": "SVG original exported to PNG for web delivery at 1920x1080",
   "created_at": "2026-12-01T14:35:00Z"
 }
-```
+```txt
 
 ---
 

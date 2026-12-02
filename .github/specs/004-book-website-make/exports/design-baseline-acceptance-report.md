@@ -1,9 +1,9 @@
 # Design Baseline Acceptance Report — Spec 004 (US1)
 
-**Date**: 2026-11-19  
-**User Story**: US1 (Design Specification Hand-off)  
-**Task**: T064 (Phase 9 Convergence)  
-**Review Checklist**: Against AC1.1–AC1.5 (spec.md)  
+**Date**: 2026-11-19
+**User Story**: US1 (Design Specification Hand-off)
+**Task**: T064 (Phase 9 Convergence)
+**Review Checklist**: Against AC1.1–AC1.5 (spec.md)
 **Status**: ✅ **ACCEPTED**
 
 ---
@@ -79,7 +79,7 @@
     /* ... etc ... */
   }
 }
-```
+```txt
 
 **Result**: ✅ **PASS** — CSS variables and JSON tokens ready for export (Prompt 2A).
 
@@ -202,7 +202,7 @@ Prompts 1, 2A, and 2B can proceed immediately upon Phase A gate approval (spec.m
 
 ---
 
-**Report Prepared**: 2026-11-19  
-**Task**: T064 (Phase 9 Convergence — Design Specification Hand-off)  
-**Prepared by**: Claude Haiku 4.5  
+**Report Prepared**: 2026-11-19
+**Task**: T064 (Phase 9 Convergence — Design Specification Hand-off)
+**Prepared by**: Claude Haiku 4.5
 **Status**: Ready for handoff to implementation phase

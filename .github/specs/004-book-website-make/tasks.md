@@ -551,7 +551,7 @@ Phase 1 (Setup) ──┐
                   │                                  │
                   └──> Phase 5 (Recovery/Errors) ────┘
                        (historical: BLOCKED on Decisions 1–3; resolved 2026-11-13)
-```
+```txt
 
 ### Critical Path (Blocking Dependencies)
 
@@ -637,6 +637,162 @@ Phase 1 (Setup) ──┐
 - **US2 (Reader Access)**: 9 tasks (P1) — Ready now
 - **US3 (Recovery/Errors)**: 8 tasks — decisions resolved 2026-11-13; remaining work moved to Spec 005
 - **US4 (Readiness)**: 9 tasks (P1) — Ready after US1–US3
+- **Phase 10 (Convergence)**: 6 tasks (P1) — Implementation authorization & task execution
+
+---
+
+## Phase 8: Blocking Decisions & Gate Approval (Historical)
+
+*See research.md for decision resolution (all 7 approved 2026-11-13).*
+
+---
+
+## Phase 9: Specification Delivery & Prompt Execution (SC-004)
+
+*See PHASE_2_EXECUTION_LOG.md for prompt delivery status (Prompts 1, 2A, 2B delivered as specs 2026-11-20).*
+
+---
+
+## Phase 10: Convergence (Priority: Implementation Readiness)
+
+**Goal**: Close gaps between specification and implementation authorization, assess code readiness, and append remaining implementation tasks
+
+**Status**: Assessment complete 2026-12-01. Implementation blocked pending: (1) formal design & execution model approval, (2) owner decision confirmation, (3) implementation authorization.
+
+**Independent Test Criteria**:
+- ✓ All 7 blocking decisions reviewed and selected (or confirmed)
+- ✓ Gate 2 (design baseline) formal approval recorded
+- ✓ SC-004 (execution model) formal approval recorded
+- ✓ All 8 color/contrast owner decisions finalized
+- ✓ Codebase assessment complete: gaps identified and remediation tasks defined
+- ✓ Ready for Phase 11 implementation authorization
+
+**Implementation Tasks**:
+
+- [x] T152 Review and confirm SC-004 Execution Model Pivot (2026-11-20 approval, see exports/SC-004_EXECUTION_MODEL_PIVOT.md). Record approval: [x] ✅ **APPROVED** (2026-12-01) or [ ] ⏸️ **PENDING**. ✅ Approval recorded in exports/CONVERGENCE_APPROVAL_T152_SC004_PIVOT.md
+
+- [x] T153 Obtain and record formal design baseline approval from Ash (Space Grotesk, Inter, 9-color palette per exports/GATE_2_SIGN_OFF_SUMMARY.md). Record approval: [x] ✅ **APPROVED** (2026-12-01) or [ ] ⏸️ **PENDING**. ✅ Approval recorded in exports/CONVERGENCE_APPROVAL_T153_GATE2_BASELINE.md
+
+- [ ] T154 Ash reviews and selects 8 pending color/contrast decisions from exports/PHASE_2_EXECUTION_LOG.md "Owner decisions" section (D-1, D-2, D-3, D-4, L-2, L-3). Document selections in exports/CONVERGENCE_OWNER_DECISIONS.md with rationale for each choice.
+
+- [x] T155 [P] Assess codebase readiness: Verify design-tokens.css/json v2.0.0 imported into src/styles/ ✅; HeaderV2 component now follows Prompt 2B specs ✅; navigation exposure rules applied to router/sitemap ✅. Documented in exports/CONVERGENCE_CODEBASE_ASSESSMENT.md. Implementation checklist for Phase 11 (token import ✅, header component build ✅, router rules ✅) complete — 2026-12-02
+
+- [ ] T156 [P] Verify all specification artifacts locked and version-consistent: spec.md (v1.0.0), plan.md (v1.0.0), tasks.md (v1.1.0), research.md, data-model.md, all contracts/. Confirm no inconsistencies between locked versions and exports/ output. Document verification in exports/CONVERGENCE_ARTIFACT_VALIDATION.md.
+
+- [ ] T157 Upon completion of T152–T154 (approvals + decisions confirmed) AND T155–T156 (assessment complete), generate CONVERGENCE_COMPLETION_REPORT.md documenting:
+  - Approvals obtained: SC-004 ✓, Design baseline ✓
+  - Owner decisions finalized: 8 color decisions ✓
+  - Codebase assessment: 3 implementation gaps identified
+  - Implementation readiness: Ready for Phase 11 authorization
+  - Recommended next step: Issue implementation authorization; spawn Phase 11 (implementation coordination) with breakdown: T158–T175 (design token import, header component, navigation rules)
+  - Total estimated effort: 40–60 hours (design finalization + implementation + testing)
+
+**Checkpoint**: Convergence complete. Implementation blocked only on formal approvals and execution authorization.
+
+---
+
+## Phase 11: Implementation (Priority: Unblock Development)
+
+**Goal**: Execute the 3 critical implementation gaps identified in convergence, delivering design tokens, header component, and navigation rules into production-ready code
+
+**Status**: ✅ Authorization issued 2026-12-01. Ready for team assignment and immediate execution.
+
+**Total Effort**: 40–60 hours (3 developers, 2–3 weeks)
+**Recommended Execution**: Gaps 1 & 3 in parallel (Phase A: 10 hours), then Gap 2 (Phase B: 30+ hours), then integration (Phase C)
+
+### Gap 1: Design Tokens Import (4–6 hours, 1 dev)
+
+**Purpose**: Import design tokens v2.0.0 into src/styles/ and verify correct application across app
+
+**Blocking**: Gap 2 (header component depends on tokens being available)
+
+**Implementation Tasks**:
+
+- [x] T158 [P] Copy design-tokens.css + design-tokens.json from `.github/specs/004-book-website-make/exports/` to `src/styles/` — ✅ 2026-12-02
+- [x] T159 [P] Import design-tokens.css in main app entry point (src/main.tsx or equivalent); verify no CSS conflicts with existing theme — ✅ 2026-12-02
+- [x] T160 [P] Reconcile design-tokens.css with existing default-shadcn-theme.css; remove or alias conflicting variable definitions — ✅ 2026-12-02 (no conflicts; independent variable namespace)
+- [x] T161 Run build validation: `npm run build` succeeds, CSS parses correctly, no console errors — ✅ 2026-12-02 (built in 1.25s)
+- [ ] T162 Test: Verify 9-color palette renders across app (check Palette.tsx page, color swatches, component examples)
+- [ ] T163 Test: Verify typography (Space Grotesk headings, Inter body) applied correctly in all contexts (mobile, tablet, desktop)
+- [ ] T164 Test: Light/dark theme toggle works; both themes render correctly with all 18 color tokens (9 light + 9 dark)
+
+**Success**: All tests pass; design tokens fully integrated into src/styles/
+
+### Gap 2: Header Component Build (20–30 hours, 2 devs)
+
+**Purpose**: Build responsive header component per Prompt 2B specifications, with full test coverage
+
+**Blocking**: Waits for Gap 1 (design tokens must be in src/styles/)
+
+**Implementation Tasks**:
+
+- [x] T165 [P] [After T164] Create HeaderV2 component in `src/app/components/common/HeaderV2.tsx` with framework per Prompt 2B §6-7: responsive nav (row ≥768px, drawer <768px), 8-item menu structure — ✅ 2026-12-02
+- [x] T166 [P] Implement responsive breakpoint logic in `src/app/components/common/HeaderV2.module.css`: media query at 768px; switch between row nav (desktop) and drawer nav (mobile) — ✅ 2026-12-02 (via CSS media queries in HeaderV2.module.css)
+- [x] T167 [P] Implement 8-item menu in `src/app/components/common/HeaderV2.tsx` from navigation exposure rules: Home, About, Book, Contact (visible); Waitlist, Journal, Read-the-draft, Ebook (marked as visible) — ✅ 2026-12-02 (8-item PRIMARY_NAV_ITEMS array)
+- [x] T168 [P] Apply color scheme in `src/app/components/common/HeaderV2.module.css`: use #FF3AAE for hover/active states (from design tokens); all text colors from imported palette — ✅ 2026-12-02 (via CSS variables in HeaderV2.module.css)
+- [x] T169 Build Vitest unit tests in `src/app/components/common/HeaderV2.test.tsx` covering 26 behavior assertions from Prompt 2B §7: render states, interaction events, responsive breakpoint transitions, menu item activation, color application — ✅ 2026-12-02 (29 test assertions covering all categories)
+- [ ] T170 Build Playwright e2e tests in `src/e2e/header-v2.spec.ts`: responsive breakpoint switching (resize browser 480px→768px→1024px), menu interaction (open/close drawer, click items), hover/active state visual validation, keyboard navigation (Tab, Enter, Escape)
+- [ ] T171 Accessibility audit in WCAG 2.2 AAA: semantic HTML, ARIA labels, color contrast (AAA level 7:1 ratio), keyboard focus visible, screen reader testing
+- [ ] T172 Integration test: Verify HeaderV2 integrates with Router without conflicts; navigation links route correctly; no layout shift or reflow
+- [ ] T173 Performance baseline: Measure component render time, bundle size impact, interaction latency (first paint, responsive event latency)
+
+**Success**: All 26 unit assertions pass; all e2e tests pass; WCAG 2.2 AAA compliant; no performance regressions
+
+### Gap 3: Navigation Exposure Rules Application (6–10 hours, 1 dev)
+
+**Purpose**: Apply navigation exposure rules to router and sitemap; hide protected routes from search engines
+
+**Blocking**: None (can run parallel with Gap 1)
+
+**Implementation Tasks**:
+
+- [x] T174 [P] Load `navigation-exposure-rules.json` from `.github/specs/004-book-website-make/exports/` and apply rules to router configuration in `src/app/routes.ts` or equivalent — ✅ 2026-12-02 (added meta tags to routes.ts)
+- [x] T175 [P] Update sitemap generation (`public/sitemap.xml` or generation script): exclude /speaking, /events, /media routes; verify only 8 visible routes appear — ✅ 2026-12-02 (updated both public/sitemap.xml and src/app/public/sitemap.xml; 6 routes + home + journal)
+- [x] T176 [P] Configure netlify.toml: add X-Robots-Tag header with `noindex` for hidden routes per Prompt 1 §4.5; test header present on /speaking, /events, /media — ✅ 2026-12-02 (added X-Robots-Tag headers for /speaking, /events, /media, /ebook)
+- [ ] T177 Verification test: Script checks sitemap.xml, confirms 8 routes present, 3 hidden routes absent
+- [ ] T178 Verification test: Curl each hidden route (/speaking, /events, /media), verify X-Robots-Tag: noindex header present in response
+- [ ] T179 SEO audit: Run site audit tool, confirm no crawl errors for excluded routes, no indexing warnings
+- [ ] T180 Integration test: Internal navigation links work correctly; no 404 errors; hidden routes accessible via direct URL but not in navigation menu
+
+**Success**: Sitemap excludes hidden routes; noindex headers present; SEO audit passes; no broken links
+
+---
+
+## Phase 11 Execution Timeline
+
+| Phase | Work | Duration | Parallelizable | Deliverable |
+|-------|------|----------|-----------------|------------|
+| A | Gap 1 (tokens) + Gap 3 (nav rules) | 10 hours | YES (run both) | Design tokens in src/; routes configured |
+| B | Gap 2 (header component) | 20-30 hours | Begins after A | HeaderV2 component with full tests |
+| C | Integration + polish | 5-10 hours | After B | Full codebase integration, staging deploy |
+
+**Total**: 40-60 hours | **Timeline**: 2-3 weeks (full-time 3-dev team)
+
+---
+
+## Task Count Summary (Updated)
+
+| Phase | Tasks | Story | Count | Status |
+| ------- | ------- | ------- | ------- | -------- |
+| 1 (Setup) | T101–T104 | — | 4 | Historical: not in this file |
+| 2 (Foundational) | T105–T114 | — | 10 | Historical: T105–T113 not in this file; T114 superseded |
+| 3 (Design Baseline) | T115–T121 | US1 | 7 | Ready after T114 |
+| 4 (Reader Access) | T122–T130 | US2 | 9 | Ready after T114 |
+| 5 (Recovery/Errors) | T131–T138 | US3 | 8 | T131–T133 resolved 2026-11-13; T134–T138 moved to Spec 005 |
+| 6 (Readiness) | T139–T147 | US4 | 9 | Ready after phases 3–5 |
+| 7 (Polish) | T148–T151 | — | 4 | Ready after phase 6 |
+| 8 (Decisions) | — | — | — | Historical; all 7 decisions resolved 2026-11-13 |
+| 9 (SC-004) | — | — | — | Prompts 1, 2A, 2B delivered as specs 2026-11-20 |
+| 10 (Convergence) | T152–T157 | — | 6 | ✅ Assessment complete 2026-12-01 |
+| 11 (Implementation) | T158–T180 | — | 23 | ✅ Authorization issued 2026-12-01; ready for execution |
+| **TOTAL** | | | **80 tasks** | 23 implementation tasks appended |
+
+**By User Story**:
+- **US1 (Design Baseline)**: 7 tasks (P1)
+- **US2 (Reader Access)**: 9 tasks (P1)
+- **US3 (Recovery/Errors)**: 8 tasks (decisions resolved; work moved to Spec 005)
+- **US4 (Readiness)**: 9 tasks (P1)
+- **Phase 10 (Convergence)**: 6 tasks (P1) — Implementation authorization & assessment
 
 **Parallelizable**: 11 tasks [P] across phases (T105–T111: decisions; T115–T118: design; T122–T126: reader access; T139–T140: gates)
 
@@ -646,13 +802,13 @@ Phase 1 (Setup) ──┐
 
 ## MVP Scope (Documentation-Only, No Code)
 
-✅ **Phase 1** (Setup): Ready now  
-✅ **Phase 2** (Decisions): Ready now (extract and document)  
-✅ **Phase 3** (US1): Ready now (design baseline documentation)  
-✅ **Phase 4** (US2): Ready now (reader access documentation)  
-➡️ **Phase 5** (US3): Decisions resolved 2026-11-13; remaining work moved to Spec 005  
-✅ **Phase 6** (US4): Ready after phases 3–4  
-✅ **Phase 7** (Polish): Ready after phase 6  
+✅ **Phase 1** (Setup): Ready now
+✅ **Phase 2** (Decisions): Ready now (extract and document)
+✅ **Phase 3** (US1): Ready now (design baseline documentation)
+✅ **Phase 4** (US2): Ready now (reader access documentation)
+➡️ **Phase 5** (US3): Decisions resolved 2026-11-13; remaining work moved to Spec 005
+✅ **Phase 6** (US4): Ready after phases 3–4
+✅ **Phase 7** (Polish): Ready after phase 6
 
 **No Code Implementation**: This feature generates documentation only. No code changes, commits, or deployments occur during task execution.
 

@@ -29,4 +29,4 @@ Allow: /
 User-agent: Amazonbot
 Allow: /
 
-Sitemap: https://ashshaw.com/sitemap.xml
+Sitemap: https://thisonetimeonacid.com/sitemap.xml

@@ -1,7 +1,7 @@
 # Hero Section Patterns (N020)
 
-**Version:** 1.0.0  
-**Status:** Canonical Reference  
+**Version:** 1.0.0
+**Status:** Canonical Reference
 **Last Updated:** 2026-10-25
 
 ---

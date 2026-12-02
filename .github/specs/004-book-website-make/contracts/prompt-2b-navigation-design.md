@@ -1,8 +1,8 @@
 # Figma Make Prompt 2B: Navigation Design Specification
 
-**Status**: ✅ UNBLOCKED  
-**Priority**: P1  
-**Prompt ID**: 2B  
+**Status**: ✅ UNBLOCKED
+**Priority**: P1
+**Prompt ID**: 2B
 **Type**: navigation-design
 
 ---
@@ -99,17 +99,17 @@ Claude produces a **TypeScript component spec document** containing:
    .nav {
      font-family: var(--font-body); /* Inter */
      color: var(--nav-link-color);
-     
+
      &__link {
        text-decoration: none;
        transition: all 0.2s ease;
-       
+
        &:hover {
          color: var(--nav-link-color-hover); /* #FF3AAE */
          text-decoration: underline;
          text-decoration-thickness: 2px;
        }
-       
+
        &:active, &.active {
          color: var(--nav-link-color-active); /* #FF3AAE */
          font-weight: bold;
@@ -124,7 +124,7 @@ Claude produces a **TypeScript component spec document** containing:
        /* Hamburger menu styles */
        &__menu { display: none; }
        &__toggle { display: block; }
-       
+
        &.open __menu { display: flex; flex-direction: column; }
      }
    }
@@ -157,13 +157,13 @@ Claude produces a **TypeScript component spec document** containing:
 
 ### Validation Criteria
 
-✅ TypeScript interfaces are valid and complete  
-✅ State/variant matrix covers all breakpoints and states  
-✅ SCSS structure is implementation-ready  
-✅ Accessibility checklist complete (WCAG 2.2 AA)  
-✅ Hover state has underline + color (not color alone)  
-✅ Responsive breakpoints clear (1024px, 768px)  
-✅ All acceptance criteria (CR-2B.1 through CR-2B.6) explicitly addressed  
+✅ TypeScript interfaces are valid and complete
+✅ State/variant matrix covers all breakpoints and states
+✅ SCSS structure is implementation-ready
+✅ Accessibility checklist complete (WCAG 2.2 AA)
+✅ Hover state has underline + color (not color alone)
+✅ Responsive breakpoints clear (1024px, 768px)
+✅ All acceptance criteria (CR-2B.1 through CR-2B.6) explicitly addressed
 
 ### Acceptance Criteria
 

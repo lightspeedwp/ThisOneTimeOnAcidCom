@@ -1,0 +1,332 @@
+{
+  "timestamp": "2026-12-02T11:51:54.047Z",
+  "mode": "report-only",
+  "inactiveDays": 30,
+  "summary": {
+    "candidateCount": 0,
+    "keptCount": 62,
+    "discussCount": 0,
+    "errorCount": 0,
+    "totalCommitsAffected": 0,
+    "estimatedStorageBytes": 0,
+    "estimatedStorageHuman": "0 B"
+  },
+  "metrics": {
+    "candidatesByType": {},
+    "authorsAffected": []
+  },
+  "candidates": [],
+  "retained": [
+    {
+      "branch": "agent-6ad494753597937a10a0525f",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "agent-deploy-error-4278",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "agent-website-ee42",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "aiops/branches-agent-enforce-local-validation",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "audit/config-consolidation",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "ccr-93f8fad4-btpppe",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "ccr-bffbcbae-fext2g",
+      "category": "KEEP",
+      "reason": "Recent activity (under threshold)"
+    },
+    {
+      "branch": "chore/branch-validation-setup",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "claude/admiring-rubin-koabja",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "claude/awesome-albattani-evo36z",
+      "category": "KEEP",
+      "reason": "Recent activity (under threshold)"
+    },
+    {
+      "branch": "claude/busy-gauss-knhema",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "claude/charming-keller-8en9db",
+      "category": "KEEP",
+      "reason": "Recent activity (under threshold)"
+    },
+    {
+      "branch": "claude/determined-maxwell-d94pyt",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "claude/festive-edison-qwc1av",
+      "category": "KEEP",
+      "reason": "Recent activity (under threshold)"
+    },
+    {
+      "branch": "claude/inspiring-lovelace-9gbxzz",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "claude/intelligent-volta-nmkhfg",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "claude/kind-maxwell-8qp7dx",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "claude/nice-bohr-p633vi",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "claude/pr-315-test-consolidation-f2fj18",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "claude/sharp-knuth-7gfi16",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "claude/toa-documentation-prep-n5vcj5",
+      "category": "KEEP",
+      "reason": "Recent activity (under threshold)"
+    },
+    {
+      "branch": "claude/youthful-clarke-8083n7",
+      "category": "KEEP",
+      "reason": "Recent activity (under threshold)"
+    },
+    {
+      "branch": "docs/changelog-dedupe-session-entry",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "docs/merge-develop-into-main",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "docs/spec-003-guidelines-reconcile",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "docs/template-routing-test-1",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "epic/repo-governance-toa-241",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "feat/header-integration-polish",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "feat/implement-governance-workflows-phase-1",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "feat/media-library-phase2-admin",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "feat/phase-3-reader-access",
+      "category": "KEEP",
+      "reason": "Recent activity (under threshold)"
+    },
+    {
+      "branch": "feat/phase-3-verification-integration",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "feat/phase-4-session-management",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "feat/phase-8-reader-access",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "feat/phase1-governance-workflows",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "feat/reader-access-spec-006-completion",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "feat/spec-004-claude-execution-model",
+      "category": "KEEP",
+      "reason": "Recent activity (under threshold)"
+    },
+    {
+      "branch": "feat/spec-005-completion",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "feat/template-routing-test-1",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "feature/integrate-consolidated-prd-skill",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "fix/npm-lock-file-sync-develop",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "fix/pr-594-conflict-resolution",
+      "category": "KEEP",
+      "reason": "Recent activity (under threshold)"
+    },
+    {
+      "branch": "fix/reader-access-expired-device-slot",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "fix/session-renew-flaky-test",
+      "category": "KEEP",
+      "reason": "Recent activity (under threshold)"
+    },
+    {
+      "branch": "fix/session-renewal-test-race",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "fix/template-routing-test-1",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "fix/toa-media-library-coderabbit-findings",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "main",
+      "category": "KEEP",
+      "reason": "Protected branch (main/develop)"
+    },
+    {
+      "branch": "pr-15-verification",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "pr-17",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "pr-385",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "proto/pr-template-fallback-test",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "research/toa-451-renovate-vitest-migration",
+      "category": "KEEP",
+      "reason": "Recent activity (under threshold)"
+    },
+    {
+      "branch": "task/phase-2-governance-consolidation",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "task/zealous-archimedes-akb2hg",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "test/coverage-improvements",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "test/pr-template-docs",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "test/pr-template-feature",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "test/pr-template-fix",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "test/pr-template-unmatched",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "test/script-utilities-test-coverage",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    },
+    {
+      "branch": "test/template-routing-verification",
+      "category": "KEEP",
+      "reason": "Not fully merged to base branch"
+    }
+  ],
+  "errors": []
+}

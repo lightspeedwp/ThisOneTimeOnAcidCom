@@ -1,8 +1,8 @@
 # Responsive Design & Layout Patterns (N009)
 
-**Version:** 5.0.0  
-**Status:** Canonical Reference  
-**Last Updated:** 2026-10-25  
+**Version:** 5.0.0
+**Status:** Canonical Reference
+**Last Updated:** 2026-10-25
 **WordPress Block Theme Compatible:** ✅
 
 Comprehensive responsive layout patterns showing how grid, flexbox, and container systems adapt across mobile, tablet, and desktop breakpoints.
@@ -295,12 +295,12 @@ Main content with fixed-width sidebar:
     flex-direction: row;
     gap: var(--wp--preset--spacing--60);
   }
-  
+
   .blog-main {
     flex: 1;
     min-width: 0; /* Prevent flex item overflow */
   }
-  
+
   .blog-sidebar {
     width: 320px;
     flex-shrink: 0;
@@ -386,11 +386,11 @@ Content that breaks out of main container:
 ```html
 <div class="main-container">
   <p>Regular contained content</p>
-  
+
   <div class="breakout-full">
     <img src="full-width-image.jpg" alt="Full width" />
   </div>
-  
+
   <p>Back to contained content</p>
 </div>
 ```
@@ -422,7 +422,7 @@ Content that breaks out of main container:
     padding: var(--wp--preset--spacing--60) var(--wp--preset--spacing--40);
     gap: var(--wp--preset--spacing--40);
   }
-  
+
   .hero-centered .hero-content {
     max-width: 800px;
   }
@@ -433,7 +433,7 @@ Content that breaks out of main container:
     padding: var(--wp--preset--spacing--80) var(--wp--preset--spacing--60);
     gap: var(--wp--preset--spacing--50);
   }
-  
+
   .hero-centered .hero-content {
     max-width: 1000px;
   }
@@ -477,12 +477,12 @@ Content that breaks out of main container:
     gap: var(--wp--preset--spacing--60);
     padding: var(--wp--preset--spacing--80) var(--wp--preset--spacing--60);
   }
-  
+
   .hero-split .hero-text {
     order: 1; /* Text first on desktop */
     flex: 1;
   }
-  
+
   .hero-split .hero-media {
     order: 2; /* Image second on desktop */
     flex: 1;
@@ -515,7 +515,7 @@ Content that breaks out of main container:
   .hero-fullscreen {
     padding: var(--wp--preset--spacing--60) var(--wp--preset--spacing--40);
   }
-  
+
   .hero-fullscreen .hero-content {
     max-width: 800px;
   }
@@ -590,7 +590,7 @@ Content that breaks out of main container:
     grid-template-columns: repeat(2, 1fr);
     gap: var(--wp--preset--spacing--30);
   }
-  
+
   .gallery-featured .featured-item {
     grid-row: span 2;
   }
@@ -602,7 +602,7 @@ Content that breaks out of main container:
     grid-template-columns: repeat(3, 1fr);
     gap: var(--wp--preset--spacing--40);
   }
-  
+
   .gallery-featured .featured-item {
     grid-column: span 2;
     grid-row: span 2;
@@ -650,13 +650,13 @@ Desktop (1024px+):
     gap: var(--wp--preset--spacing--50);
     padding: var(--wp--preset--spacing--40);
   }
-  
+
   .blog-list .post-item {
     /* Tablet: Image + text side-by-side */
     flex-direction: row;
     gap: var(--wp--preset--spacing--30);
   }
-  
+
   .blog-list .post-image {
     width: 300px;
     flex-shrink: 0;
@@ -668,7 +668,7 @@ Desktop (1024px+):
     gap: var(--wp--preset--spacing--60);
     padding: var(--wp--preset--spacing--60);
   }
-  
+
   .blog-list .post-image {
     width: 400px;
   }
@@ -737,12 +737,12 @@ Desktop (1024px+):
     flex-direction: row;
     gap: var(--wp--preset--spacing--60);
   }
-  
+
   .content-main {
     flex: 1;
     min-width: 0;
   }
-  
+
   .content-sidebar {
     width: 320px;
     flex-shrink: 0;
@@ -859,7 +859,7 @@ Desktop (1024px+):
    ```css
    /* Mobile: 20px gap */
    gap: var(--wp--preset--spacing--20);
-   
+
    /* Desktop: 40px gap */
    @media (min-width: 1024px) {
      gap: var(--wp--preset--spacing--40);
@@ -879,7 +879,7 @@ Desktop (1024px+):
    ```css
    /* ❌ BAD */
    .container { width: 1200px; }
-   
+
    /* ✅ GOOD */
    .container { max-width: 1280px; width: 100%; }
    ```
@@ -888,7 +888,7 @@ Desktop (1024px+):
    ```css
    /* ❌ BAD */
    @media (min-width: 642px) { }
-   
+
    /* ✅ GOOD */
    @media (min-width: 640px) { }
    ```
@@ -897,15 +897,15 @@ Desktop (1024px+):
    ```css
    /* ❌ BAD - Text overflow */
    .flex-item { flex: 1; }
-   
+
    /* ✅ GOOD - Prevents overflow */
    .flex-item { flex: 1; min-width: 0; }
    ```
 
 ---
 
-**Version:** 5.0.0 (Consolidated Layout Patterns + Breakpoint System)  
-**Last Updated:** 2026-10-25  
+**Version:** 5.0.0 (Consolidated Layout Patterns + Breakpoint System)
+**Last Updated:** 2026-10-25
 **Maintained By:** This One Time On Acid Portfolio Team
 
 **Related Documentation:**

@@ -1,8 +1,8 @@
 # N024: Book Home Page
 
-**Document ID:** N024  
-**Category:** Pages (Book Home)  
-**Authority:** D4 (N-Document Approvals); D2 (Publication Model)  
+**Document ID:** N024
+**Category:** Pages (Book Home)
+**Authority:** D4 (N-Document Approvals); D2 (Publication Model)
 **Last Updated:** 2026-11-09
 
 ## Purpose
@@ -226,7 +226,7 @@ interface ChapterCard {
 <title>This One Time On Acid: The Complete Memoir | Read Online</title>
 
 <!-- Meta Description -->
-<meta name="description" 
+<meta name="description"
       content="Read the complete memoir. 200+ pages exploring consciousness,
                music, and personal transformation through psychedelic experience.">
 
@@ -251,7 +251,7 @@ interface ChapterCard {
 
 3-4 sentence compelling summary. Answer: "Why should I read this?"
 
-✅ **Focus on reader outcomes**  
+✅ **Focus on reader outcomes**
 - What will I learn?
 - What experiences will I share?
 - How might this change my perspective?

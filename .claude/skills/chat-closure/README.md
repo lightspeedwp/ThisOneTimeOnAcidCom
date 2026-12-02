@@ -59,7 +59,7 @@ Each closure captures:
 
 The generated prompt is **self-contained** — next chat reader needs zero context from prior conversation:
 
-```
+```txt
 # Continuation: [Work Title]
 
 ## Goal
@@ -81,7 +81,7 @@ The generated prompt is **self-contained** — next chat reader needs zero conte
 
 ## How to Resume
 [Specific instruction for next phase]
-```
+```txt
 
 ---
 
@@ -115,7 +115,7 @@ The generated prompt is **self-contained** — next chat reader needs zero conte
 
 ### Pattern: Research → Spec Handoff
 
-```
+```txt
 Chat A (Research):
   Research complete
   ↓ chat-closure
@@ -125,11 +125,11 @@ Chat A (Research):
 Chat B (Spec):
   Paste continuation prompt
   Spec writer has full context; proceeds without re-explaining
-```
+```txt
 
 ### Pattern: Mid-Project Handoff
 
-```
+```txt
 Chat A (Discovery):
   Partial work; session ending
   ↓ chat-closure
@@ -139,18 +139,18 @@ Chat A (Discovery):
 Chat B (Continuation):
   Resume from continuation prompt
   Picks up exactly where Chat A left off
-```
+```txt
 
 ### Pattern: Multi-Phase Lifecycle
 
-```
+```txt
 Chat A: Research → chat-closure
 Chat B: Spec (using Chat A continuation) → chat-closure
 Chat C: Implementation (using Chat B continuation) → chat-closure
 Chat D: Review/Release (using Chat C continuation)
 
 Each chat builds on prior context without re-explaining.
-```
+```txt
 
 ---
 
@@ -174,7 +174,7 @@ See `evals/` folder for 3 structured test prompts:
 
 ## File Structure
 
-```
+```txt
 chat-closure/
 ├─ SKILL.md (full documentation)
 ├─ README.md (this file)
@@ -182,7 +182,7 @@ chat-closure/
    ├─ research-handoff/
    ├─ spec-complete/
    └─ discovery-wip/
-```
+```txt
 
 ---
 

@@ -81,7 +81,7 @@ Use a single JSON object:
     }
   ]
 }
-```
+```txt
 
 **Rules:**
 - `label` is short, plain text (1–3 words)
@@ -134,7 +134,7 @@ Disclose the limitation and present numbered options:
     }
   ]
 }
-```
+```txt
 
 ### Type 2: Stakeholder Approval / External Decision
 
@@ -165,7 +165,7 @@ Disclose the limitation and present numbered options:
     }
   ]
 }
-```
+```txt
 
 ### Type 3: Another Team's Deliverable
 
@@ -196,7 +196,7 @@ Disclose the limitation and present numbered options:
     }
   ]
 }
-```
+```txt
 
 ### Type 4: Infrastructure / Environment Not Ready
 
@@ -227,7 +227,7 @@ Disclose the limitation and present numbered options:
     }
   ]
 }
-```
+```txt
 
 ### Type 5: Multiple Blockers, No Clear Owner
 
@@ -258,13 +258,13 @@ Disclose the limitation and present numbered options:
     }
   ]
 }
-```
+```txt
 
 ## Blocker documentation template
 
 When a blocker is identified, document it:
 
-```
+```txt
 ## Blocker: [Brief description]
 
 **Blocker:** Waiting for [external input/approval/deliverable]
@@ -282,7 +282,7 @@ When a blocker is identified, document it:
 **Workaround:** [If any, what's the trade-off?]
 
 **Contact:** [Owner's email/Slack]
-```
+```txt
 
 This prevents "Who was supposed to handle this?" confusion later.
 
@@ -317,7 +317,7 @@ This prevents "Who was supposed to handle this?" confusion later.
     }
   ]
 }
-```
+```txt
 
 ### Stakeholder approval delayed
 
@@ -338,7 +338,7 @@ This prevents "Who was supposed to handle this?" confusion later.
     }
   ]
 }
-```
+```txt
 
 ### Another team's deliverable blocked
 
@@ -363,7 +363,7 @@ This prevents "Who was supposed to handle this?" confusion later.
     }
   ]
 }
-```
+```txt
 
 ## Integration with other skills
 

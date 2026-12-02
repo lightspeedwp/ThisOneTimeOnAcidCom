@@ -207,7 +207,7 @@ This assessment evaluates replacing **Dependabot with Renovate** and **Jest with
 // Current (test-figma-access.test.js, line 10)
 describe('Figma Access Validation Script', () => {
   // Vitest: requires `import { describe, test } from 'vitest'` OR globals: true
-```
+```txt
 
 **Migration Path:** Use globals (already configured in `vitest.config.ts` line 5).
 
@@ -262,7 +262,7 @@ Jest report (excerpt):
     }
   ]
 }
-```
+```txt
 
 Vitest report (excerpt):
 ```json
@@ -280,7 +280,7 @@ Vitest report (excerpt):
     }
   ]
 }
-```
+```txt
 
 **Key Difference:** Vitest omits `numFailingTests` from per-file entries; it only includes `success` at root level. The comparison script reads `assertionResults` to count failures, so this difference does not break comparison. The existing `compare-jest-failures.cjs` can parse both formats using its assertion-level fallback logic.
 
@@ -520,7 +520,7 @@ Pre-Check Checklist
 ├─ [ ] One-week observation shows consistent schedule
 ├─ [ ] No runner quota issues
 └─ [ ] Approval from Ash Shaw to enable full schedule
-```
+```txt
 
 **Rollback:** Disable Renovate bot; re-enable Dependabot (if still preferred).
 
@@ -537,7 +537,7 @@ Pre-Check Checklist
 ├─ [ ] No environment variable mismatches (vi.stubEnv)
 ├─ [ ] Native, build, E2E, Spec Kit suites unaffected
 └─ [ ] Approval from Ash Shaw to migrate test:unit script
-```
+```txt
 
 **Rollback:** Revert to Jest config; keep Vitest alongside for gradual cutover.
 

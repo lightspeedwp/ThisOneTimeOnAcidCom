@@ -1,6 +1,6 @@
 # Cross-Instance Device Limit Race Condition Analysis
 
-**Branch**: `fix/session-creation-race-condition`  
+**Branch**: `fix/session-creation-race-condition`
 **Issue**: Session creation can bypass the 2-device limit when multiple Netlify Functions instances receive the same email's verification code simultaneously.
 
 ---
@@ -59,7 +59,7 @@ function serialiseByEmail<T>(email: string, task: () => Promise<T>): Promise<T> 
 
 ### Findings:
 
-1. **Version Mismatch**: 
+1. **Version Mismatch**:
    - `package.json` specifies `^11.1.6`
    - Installed version is `6.5.0`
    - This creates uncertainty about which features are available
@@ -212,16 +212,16 @@ it('prevents device overflow under concurrent requests', async () => {
     '123456',
     fingerprintDevice1
   );
-  
+
   // Instance B (simulated with separate store context)
   const promise2 = createSessionFromVerification(
     'reader@example.com',
     '123456',
     fingerprintDevice2
   );
-  
+
   const [result1, result2] = await Promise.allSettled([promise1, promise2]);
-  
+
   // Exactly one succeeds; other gets 409 or retry
   assert(result1.status === 'fulfilled' XOR result2.status === 'fulfilled');
 });

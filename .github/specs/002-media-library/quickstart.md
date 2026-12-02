@@ -78,7 +78,7 @@ Create 3-5 sample TOA assets for testing:
    ```bash
    cd /tmp/toa-media-samples
    # Create or download web-logo.png (600x400, PNG format)
-   
+
    # Compute content hash
    CONTENT_HASH=$(shasum -a 256 web-logo.png | cut -d' ' -f1)
    echo "Content hash: $CONTENT_HASH"
@@ -112,11 +112,11 @@ Create 3-5 sample TOA assets for testing:
      "updated_at": "$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
    }
    EOF
-   
+
    # Substitute variables
    sed -i "s/ASSET_ID_HERE/${ASSET_ID}/g" web-logo-entry.json
    sed -i "s/HASH_HERE/${CONTENT_HASH}/g" web-logo-entry.json
-   
+
    cat web-logo-entry.json | jq .
    ```
 
@@ -124,10 +124,10 @@ Create 3-5 sample TOA assets for testing:
    ```bash
    # Validate JSON structure against catalogue-schema.json
    # Use ajv-cli or manual validation:
-   
+
    # Check required fields
    REQUIRED_FIELDS="asset_id content_hash original_or_derivative provenance format dimensions print_suitable lifecycle_status storage_ref created_at updated_at"
-   
+
    for FIELD in $REQUIRED_FIELDS; do
      VALUE=$(jq -r ".${FIELD}" web-logo-entry.json)
      if [ "$VALUE" = "null" ] || [ -z "$VALUE" ]; then
@@ -143,7 +143,7 @@ Create 3-5 sample TOA assets for testing:
    # In real implementation, query catalogue.json:
    # grep -c "\"asset_id\": \"${ASSET_ID}\"" .github/assets/catalogue.json
    # Should return 0 (asset is new)
-   
+
    echo "Asset ID: ${ASSET_ID} ✅ (new, not in catalogue yet)"
    ```
 
@@ -178,7 +178,7 @@ Create 3-5 sample TOA assets for testing:
    # Using ajv-cli:
    ajv validate -s .github/specs/002-media-library/contracts/catalogue-schema.json \
                 -d web-logo-entry.json
-   
+
    # Expected output: "data is valid"
    ```
 
@@ -196,7 +196,7 @@ Create 3-5 sample TOA assets for testing:
      ]
    }
    EOF
-   
+
    # Validate each entry
    for i in {0..4}; do
      ENTRY=$(jq ".catalogue[$i]" test-catalogue.json)
@@ -239,19 +239,19 @@ Create 3-5 sample TOA assets for testing:
    cat > test-api.js <<'EOF'
    const fs = require('fs');
    const path = require('path');
-   
+
    // Mock catalogue (in real implementation, reads .github/assets/catalogue.json)
    const catalogue = JSON.parse(fs.readFileSync('test-catalogue.json', 'utf8'));
-   
+
    function getAssetById(assetId) {
      const asset = catalogue.catalogue.find(a => a.asset_id === assetId);
      return asset || null;
    }
-   
+
    // Test retrieval
    const testAssetId = process.argv[2];
    const asset = getAssetById(testAssetId);
-   
+
    if (asset) {
      console.log('✅ Asset retrieved:');
      console.log(JSON.stringify(asset, null, 2));
@@ -259,7 +259,7 @@ Create 3-5 sample TOA assets for testing:
      console.log(`❌ Asset not found: ${testAssetId}`);
    }
    EOF
-   
+
    node test-api.js ASSET_ID
    ```
 
@@ -269,12 +269,12 @@ Create 3-5 sample TOA assets for testing:
    PUBLISHED_ASSET_ID="550e8400-e29b-41d4-a716-446655440001"
    node test-api.js $PUBLISHED_ASSET_ID
    # Expected: Returns asset record with lifecycle_status="published"
-   
+
    # Scenario 3b: Retrieve draft asset
    DRAFT_ASSET_ID="550e8400-e29b-41d4-a716-446655440000"
    node test-api.js $DRAFT_ASSET_ID
    # Expected: Returns asset record with lifecycle_status="draft"
-   
+
    # Scenario 3c: Retrieve non-existent asset
    FAKE_ASSET_ID="00000000-0000-0000-0000-000000000000"
    node test-api.js $FAKE_ASSET_ID
@@ -323,7 +323,7 @@ Create 3-5 sample TOA assets for testing:
    ```bash
    cat > validate-provenance.js <<'EOF'
    const asset = JSON.parse(require('fs').readFileSync(process.argv[2], 'utf8'));
-   
+
    const NON_TOA_PATTERNS = [
      'ashshaw.makeup',
      'unsplash',
@@ -334,7 +334,7 @@ Create 3-5 sample TOA assets for testing:
      'unknown origin',
      'from the internet'
    ];
-   
+
    function checkProvenance(provenance) {
      const provenanceLower = provenance.toLowerCase();
      for (const pattern of NON_TOA_PATTERNS) {
@@ -348,11 +348,11 @@ Create 3-5 sample TOA assets for testing:
      }
      return { status: 'pass', severity: 'low', details: `Provenance verified as TOA source: "${provenance}".` };
    }
-   
+
    const result = checkProvenance(asset.provenance);
    console.log(JSON.stringify(result, null, 2));
    EOF
-   
+
    node validate-provenance.js non-toa-asset.json
    # Expected: status="fail", severity="critical"
    ```
@@ -367,7 +367,7 @@ Create 3-5 sample TOA assets for testing:
      '{"provenance":"Pexels image"}' # ❌ FAIL
      '{"provenance":"Stock photo from the internet"}' # ❌ FAIL
    )
-   
+
    for TEST in "${TESTS[@]}"; do
      PROV=$(echo "$TEST" | jq -r '.provenance')
      node validate-provenance.js <<< "$TEST"
@@ -395,10 +395,10 @@ Create 3-5 sample TOA assets for testing:
    ```bash
    # Create sample file
    echo "SAMPLE IMAGE DATA" > sample.png
-   
+
    # Compute hash once
    HASH=$(shasum -a 256 sample.png | cut -d' ' -f1)
-   
+
    # Create two separate catalogue entries, same hash
    cat > duplicate-test.json <<EOF
    {
@@ -440,7 +440,7 @@ Create 3-5 sample TOA assets for testing:
    ```bash
    cat > detect-duplicates.js <<'EOF'
    const catalogue = JSON.parse(require('fs').readFileSync('duplicate-test.json', 'utf8'));
-   
+
    function detectDuplicate(newAssetHash, existingCatalogue) {
      const match = existingCatalogue.catalogue.find(a => a.content_hash === newAssetHash);
      if (match) {
@@ -453,13 +453,13 @@ Create 3-5 sample TOA assets for testing:
      }
      return { status: 'pass', severity: 'low', details: 'No duplicate content_hash found.' };
    }
-   
+
    // Simulate incoming asset with same hash
    const incomingHash = process.argv[2];
    const result = detectDuplicate(incomingHash, catalogue);
    console.log(JSON.stringify(result, null, 2));
    EOF
-   
+
    node detect-duplicates.js $HASH
    # Expected: status="fail", existing_asset_id="11111111-1111-1111-1111-111111111111"
    ```
@@ -478,7 +478,7 @@ Create 3-5 sample TOA assets for testing:
      "created_at": "2026-12-01T14:35:00Z"
    }
    EOF
-   
+
    cat variant-relationship.json | jq .
    # Expected: Relationship created linking both assets
    ```
@@ -531,9 +531,9 @@ Create 3-5 sample TOA assets for testing:
    #!/bin/bash
    ASSET_FILE=$1
    ASSET=$(jq . "$ASSET_FILE")
-   
+
    echo "Running all validation checks..."
-   
+
    # Check 1: Provenance
    PROV=$(echo "$ASSET" | jq -r '.provenance')
    if [[ "$PROV" == *"ashshaw"* ]] || [[ "$PROV" == *"unsplash"* ]]; then
@@ -541,10 +541,10 @@ Create 3-5 sample TOA assets for testing:
      exit 1
    fi
    echo "✅ Check 1 PASS: Provenance is TOA"
-   
+
    # Check 2: Duplicate (assume no duplicates in test)
    echo "✅ Check 2 PASS: No duplicate detected"
-   
+
    # Check 3: Metadata Completeness
    REQUIRED=("asset_id" "content_hash" "original_or_derivative" "provenance" "format" "dimensions" "print_suitable" "alt_text" "lifecycle_status")
    for FIELD in "${REQUIRED[@]}"; do
@@ -555,7 +555,7 @@ Create 3-5 sample TOA assets for testing:
      fi
    done
    echo "✅ Check 3 PASS: All mandatory fields present"
-   
+
    # Check 4: Format Validation
    FORMAT=$(echo "$ASSET" | jq -r '.format')
    if [[ "$FORMAT" != image/* ]] && [[ "$FORMAT" != "application/pdf" ]]; then
@@ -563,10 +563,10 @@ Create 3-5 sample TOA assets for testing:
      exit 1
    fi
    echo "✅ Check 4 PASS: Format valid ($FORMAT)"
-   
+
    # Check 5: Broken Reference (assume none for new asset)
    echo "✅ Check 5 PASS: No broken references"
-   
+
    # Check 6: Alt Text
    ALT=$(echo "$ASSET" | jq -r '.alt_text')
    if [ "$ALT" = "unknown" ]; then
@@ -574,11 +574,11 @@ Create 3-5 sample TOA assets for testing:
    else
      echo "✅ Check 6 PASS: Alt text present"
    fi
-   
+
    echo ""
    echo "All checks passed! Ready to publish."
    EOF
-   
+
    bash run-all-checks.sh publish-test-asset.json
    ```
 
@@ -605,7 +605,7 @@ Create 3-5 sample TOA assets for testing:
      "updated_at": "2026-12-01T14:35:00Z"
    }
    EOF
-   
+
    # Verify timestamp updated
    echo "Asset transitioned: draft → published ✅"
    ```
@@ -638,16 +638,16 @@ Create 3-5 sample TOA assets for testing:
    # In real implementation (TOA-284), edge function transforms:
    # storage_ref: "netlify-blobs://toamedia/hero-banner-55555555.png"
    # → public URL: "https://toa.netlify.app/assets/55555555-5555-5555-5555-555555555555"
-   
+
    STORAGE_REF="netlify-blobs://toamedia/hero-banner-55555555.png"
    PUBLIC_URL="https://toa.netlify.app/assets/${ASSET_ID}"
-   
+
    echo "Asset URL: $PUBLIC_URL ✅"
    ```
 
 3. **Render in HTML**
    ```html
-   <img 
+   <img
      src="https://toa.netlify.app/assets/55555555-5555-5555-5555-555555555555"
      alt="Website hero banner image"
      title="Hero Banner v1"
@@ -719,7 +719,7 @@ cat > test-report.json <<'EOF'
 EOF
 
 cat test-report.json | jq .
-```
+```txt
 
 ---
 

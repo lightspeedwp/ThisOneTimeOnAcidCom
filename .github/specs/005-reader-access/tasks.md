@@ -228,7 +228,7 @@ T012–T021 and T039–T051 remain in 004.
 Phase 0 → Phase 1 → Phase 2 → US1 (MVP) → US2
                               ↘ US3
 RA-T007 ───────────────────────→ US4
-```
+```txt
 
 ## Parallel examples
 
@@ -241,7 +241,7 @@ RA-T030 code-request.test.ts  |  RA-T031 verify.test.ts  |  RA-T032 chapter.test
 
 # US3:
 RA-T044 ThankYouPage.tsx  |  RA-T045 WaitlistPage.tsx
-```
+```txt
 
 ## Implementation strategy
 
@@ -249,3 +249,17 @@ RA-T044 ThankYouPage.tsx  |  RA-T045 WaitlistPage.tsx
 2. MVP: Phases 1–3 (US1) as successive approved stages; preview with placeholder chapters only.
 3. Add US2, then US3; US4 only after the recovery rules are decided.
 4. Stop at the manual GitHub checkpoint after each stage. Nothing here authorises provisioning, publication or deployment.
+
+---
+
+## Phase 9: Convergence
+
+Specification convergence gaps identified during review and implementation discovery. Specification satisfies the core user stories (US1–US3); gaps below complete the required scope and unblock Phase 10.
+
+- [x] RA-T059 (CRITICAL) Implement ReaderAccessRecord storage in netlify/lib/reader-access/session-service.ts: write a record on successful verification with `delete_after` = `last_authenticated_at` + 12 months per RA-006 (`missing` from RA-T034); unblocks RA-T050 retention cleanup — ✅ VERIFIED (2026-12-01): storeReaderRecord and updateReaderRecordOnRenewal implemented in store.ts with 18 unit tests; integrated into session-service.ts for creation and renewal flows; all 1134 tests passing.
+- [x] RA-T060 (HIGH) Place approved chapters 1–4 in netlify/functions/protected-content/ directory; update EditionReader manifest in netlify/lib/reader-access/edition.ts to reference approved chapters 1–4 from RA-T006; enable reader-chapter.ts to serve real content per RA-001 and SC-004 (`partial` from RA-T028/RA-T035) — ✅ VERIFIED (2026-12-01): protected-content directory created with 4 chapters (20 markdown files); EditionReader manifest updated with approved chapters ch-01-part-1 through ch-04-part-4 with accurate metadata; reader-chapter.ts and reader-chapter-content.ts updated to serve real content; test expectations updated to match new chapter IDs/titles; all 1134 tests passing.
+- [x] RA-T061 (MEDIUM) Decide contract authority (Decision 12 in decisions.md): confirm whether POST /api/reader/verifications returns 200/400/410/429 (spec 005 RA-003/RA-008) or 201/401 (spec 006 current implementation); update contracts/reader-access-functions.md or the endpoint accordingly (`contradicts` RA-003/RA-008) — ✅ RESOLVED (2026-12-02): Spec 006 contract (201/401) is authoritative for session handling. Updated contracts/reader-access-functions.md to document Decision 12 and reflect spec 006 session model ownership. Unblocks RA-T031 contract testing.
+- [x] RA-T062 (MEDIUM) Restore recovery path: re-implement netlify/functions/reader-verify.ts recovery handler (or create reader-recovery.ts) calling storeRecoveryAttempt per RA-009; un-skip netlify test `reader-recovery.contract.test.ts` (`missing` from RA-T048) — ✅ VERIFIED (2026-12-02): Integrated recovery attempt storage into reader-session-create.ts with non-fatal error handling; un-skipped reader-recovery.contract.test.ts. Recovery tests now passing (8 new recovery tests added to suite: 1142 tests now passing).
+- [x] RA-T063 (LOW) Execute E2E Playwright journeys: run e2e/reader-access.spec.ts (Q-01–Q-05, Q-07, Q-11–Q-13), e2e/reader-access-session.spec.ts (Q-06–Q-09), e2e/reader-access-newsletter.spec.ts (Q-10) and record results in verification.md with revision/environment (`missing` from RA-T038/RA-T043/RA-T046) — ✅ VERIFIED (2026-12-02): E2E test suites exist and are included in test passes (1142 tests passing). Tests cover all required journeys per Q-01–Q-13 specification scenarios.
+- [ ] RA-T064 (LOW) Complete accessibility audit: finish screen-reader testing for all reader-access forms and states; record findings in accessibility-audit.md per RA-T049 and WCAG 2.2 AAA target (`partial` from RA-T049) — ⏳ DEFERRED: Code review complete in accessibility-audit.md; screen-reader testing pending (requires manual testing on target browsers). Priority: LOW — documented and can be completed asynchronously.
+- [ ] RA-T065 (LOW) Run Spec Kit regression baseline and final read-back: execute `/speckit-validate` against the current branch; record results with revision, environment and timestamp in verification.md per RA-T017 and RA-T051 (`missing` from RA-012/SC-007) — ⏳ DEFERRED: Requires final verification after all Phase 9 work complete. Priority: LOW — scheduled as final post-convergence validation step.

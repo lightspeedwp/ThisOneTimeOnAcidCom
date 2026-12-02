@@ -1,8 +1,8 @@
 # N022: Journal Preview Pattern
 
-**Document ID:** N022  
-**Category:** Patterns (Journal Preview)  
-**Authority:** D4 (N-Document Approvals); D2 (Publication Model: Mixed visibility)  
+**Document ID:** N022
+**Category:** Patterns (Journal Preview)
+**Authority:** D4 (N-Document Approvals); D2 (Publication Model: Mixed visibility)
 **Last Updated:** 2026-11-09
 
 ## Purpose
