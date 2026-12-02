@@ -23,7 +23,7 @@
 
 ### Distribution
 
-```
+```text
          /\
         /E2E\         5-10% of tests
        /─────\        (Full workflow, real infrastructure)

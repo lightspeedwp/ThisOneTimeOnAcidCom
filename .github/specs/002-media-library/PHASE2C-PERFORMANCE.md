@@ -410,7 +410,7 @@ P99.9: 125ms (outlier threshold)
 ### Tail Latency Analysis
 
 **Write Operations (1000 samples)**
-```
+```text
 Outliers (>125ms):  8 samples (0.8%)
 Causes:
 - 4 samples: GC pause
@@ -427,7 +427,7 @@ Action: Monitor Netlify health
 ### Linear Scaling (Read-Heavy)
 
 **Asset Count vs Search Latency**
-```
+```text
 100 assets:   65ms
 1000 assets:  85ms (+30%)
 10000 assets: 125ms (+92%)
@@ -437,7 +437,7 @@ Scaling: Excellent
 ```
 
 **Asset Count vs List Latency**
-```
+```text
 100 assets (list all):   165ms
 1000 assets (limit 100): 185ms
 10000 assets (limit 100): 215ms
@@ -449,7 +449,7 @@ Scaling: Excellent
 ### Non-Linear Scaling (Write-Heavy)
 
 **Concurrent Writes vs Throughput**
-```
+```text
 10 writes:  65 req/s
 100 writes: 58 req/s (-11%)
 1000 writes: 42 req/s (-35%)
