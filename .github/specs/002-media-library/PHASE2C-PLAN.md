@@ -345,7 +345,7 @@ START
        │
        v
       DONE
-```
+```text
 
 **Optimal Execution Order:**
 1. **Days 1-4:** T023 (Storage) in parallel with T024 preparation
