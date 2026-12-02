@@ -103,10 +103,10 @@
 
 ### Implementation for User Story 5
 
-- [ ] T029 [US5] Create newsletter verification handler in `netlify/functions/api/verify-newsletter-token.ts` that: validates newsletter-specific token, marks Subscriber status as active, updates Mailgun member list, sets verified_at timestamp
-- [ ] T030 [P] [US5] Update Subscriber model validation to enforce status=pending has verification_token and status!=pending has no verification_token
-- [ ] T031 [US5] Add verification query param handler on `/newsletter` page to detect `?verify={token}` and auto-trigger newsletter verification
-- [ ] T032 [P] [US5] Create duplicate subscription error message component in `src/components/DuplicateSubscriptionError.tsx` displaying "Email already subscribed" with retry option
+- [x] T029 [US5] Create newsletter verification handler in `netlify/functions/api/verify-newsletter-token.ts` that: validates newsletter-specific token, marks Subscriber status as active, updates Mailgun member list, sets verified_at timestamp
+- [x] T030 [P] [US5] Update Subscriber model validation to enforce status=pending has verification_token and status!=pending has no verification_token
+- [x] T031 [US5] Add verification query param handler on `/newsletter` page to detect `?verify={token}` and auto-trigger newsletter verification
+- [x] T032 [P] [US5] Create duplicate subscription error message component in `src/components/DuplicateSubscriptionError.tsx` displaying "Email already subscribed" with retry option
 
 **Checkpoint**: Newsletter verification complete with proper state management
 

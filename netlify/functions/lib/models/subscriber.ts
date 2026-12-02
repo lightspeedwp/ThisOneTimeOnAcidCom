@@ -7,7 +7,7 @@
  * Schema: .github/specs/007-book-distribution-pages/data-model.md#entity-subscriber
  */
 
-import { v4 as uuidv4 } from 'crypto';
+import { v4 as uuidv4 } from 'uuid';
 
 export type SubscriberSource = 'newsletter' | 'waitlist' | 'read-the-draft';
 export type SubscriberStatus = 'pending' | 'active' | 'unsubscribed';
@@ -128,17 +128,26 @@ export function validateSubscriber(subscriber: Partial<Subscriber>): string[] {
  * Create a new pending subscriber record.
  * Ready to be stored in Netlify Blobs.
  */
-export function createPendingSubscriber(input: CreateSubscriberInput): Subscriber {
+export function createPendingSubscriber(
+  email: string,
+  verificationToken: string,
+  source: SubscriberSource,
+  firstName?: string,
+  metadata?: Record<string, unknown>
+): Subscriber {
+  const now = new Date();
+  const expiresAt = new Date(now.getTime() + 24 * 60 * 60 * 1000); // 24 hours
+
   const subscriber: Subscriber = {
     id: uuidv4(),
-    email: input.email,
-    first_name: input.first_name,
-    source: input.source,
+    email,
+    first_name: firstName,
+    source,
     status: 'pending',
-    verification_token: input.verification_token,
-    verification_token_expires_at: input.verification_token_expires_at.toISOString(),
-    subscribed_at: new Date().toISOString(),
-    metadata: input.metadata,
+    verification_token: verificationToken,
+    verification_token_expires_at: expiresAt.toISOString(),
+    subscribed_at: now.toISOString(),
+    metadata,
   };
 
   // Validate before returning
@@ -153,10 +162,11 @@ export function createPendingSubscriber(input: CreateSubscriberInput): Subscribe
 /**
  * Activate a pending subscriber after email verification.
  * Returns updated subscriber record.
+ * Note: mailgunMemberId is optional - can be updated separately via updateMember
  */
 export function activateSubscriber(
   subscriber: Subscriber,
-  mailgunMemberId: string
+  mailgunMemberId?: string
 ): Subscriber {
   if (subscriber.status !== 'pending') {
     throw new Error('Only pending subscribers can be activated');
@@ -166,7 +176,7 @@ export function activateSubscriber(
     ...subscriber,
     status: 'active',
     verified_at: new Date().toISOString(),
-    mailgun_member_id: mailgunMemberId,
+    mailgun_member_id: mailgunMemberId || subscriber.mailgun_member_id,
     // Clear verification token (no longer needed)
     verification_token: undefined,
     verification_token_expires_at: undefined,
@@ -214,6 +224,6 @@ export function isVerificationTokenExpired(subscriber: Subscriber): boolean {
  * Generate Blobs storage key for a subscriber.
  * Format: subscriber:{source}:{email}
  */
-export function getSubscriberKey(source: SubscriberSource, email: string): string {
+export function getSubscriberKey(email: string, source: SubscriberSource): string {
   return `subscriber:${source}:${email}`;
 }

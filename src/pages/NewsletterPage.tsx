@@ -37,10 +37,21 @@ export default function NewsletterPage() {
 
     try {
       // Call verification endpoint (Phase 5: T029)
-      // For now, this is a placeholder
-      console.log('Verifying token:', token);
-      // await verifyNewsletterToken(token);
-      // navigate('/newsletter/thank-you');
+      const response = await fetch('/api/verify-newsletter-token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token }),
+      });
+
+      const data = await response.json();
+
+      if (!data.success) {
+        setVerifyError(data.message || 'Verification failed. Please try again.');
+        return;
+      }
+
+      // Show success message
+      navigate('/newsletter/thank-you');
     } catch (error) {
       setVerifyError(
         error instanceof Error ? error.message : 'Verification failed. Please try again.'
