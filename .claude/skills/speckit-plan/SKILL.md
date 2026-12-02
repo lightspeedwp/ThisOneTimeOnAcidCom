@@ -1,1 +1,1 @@
-../../.agents/skills/speckit-plan/SKILL.md
+../../../.agents/skills/speckit-plan/SKILL.md

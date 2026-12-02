@@ -1,1 +1,1 @@
-../../.agents/skills/speckit-checklist/SKILL.md
+../../../.agents/skills/speckit-checklist/SKILL.md

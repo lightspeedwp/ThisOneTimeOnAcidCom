@@ -6,6 +6,9 @@
  * @version 1.0.0
  */
 
+/** Canonical origin for all absolute URLs (Prompt 1 §4.5, owner decision 2026-11-26) */
+export const CANONICAL_ORIGIN = 'https://thisonetimeonacid.com';
+
 /** Fallback brand suffix appended when no explicit title is provided */
 const BRAND_SUFFIX = 'Ash Shaw';
 
@@ -23,6 +26,8 @@ export interface SEOData {
   canonical?: string;
   /** Optional OG type (defaults to 'website') */
   ogType?: string;
+  /** Robots directive. Omit for indexable pages; resets on omit. */
+  robots?: "noindex, nofollow" | "noindex, follow";
 }
 
 /**
@@ -62,12 +67,14 @@ export function setSEO(data: SEOData): void {
     setMeta('name', 'description', DEFAULT_DESCRIPTION);
     setMeta('property', 'og:title', DEFAULT_TITLE);
     setMeta('property', 'og:description', DEFAULT_DESCRIPTION);
+    removeRobotsMeta();
     return;
   }
   var title = data.title;
   var description = data.description;
   var canonical = data.canonical;
   var ogType = data.ogType;
+  var robots = data.robots;
   /* Title */
   document.title = title || DEFAULT_TITLE;
 
@@ -83,6 +90,13 @@ export function setSEO(data: SEOData): void {
   setMeta('name', 'twitter:title', title || DEFAULT_TITLE);
   setMeta('name', 'twitter:description', description || DEFAULT_DESCRIPTION);
 
+  /* Robots directive — reset on omit (critical for single-page apps) */
+  if (robots) {
+    setMeta('name', 'robots', robots);
+  } else {
+    removeRobotsMeta();
+  }
+
   /* Canonical */
   if (canonical) {
     let link = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
@@ -92,6 +106,18 @@ export function setSEO(data: SEOData): void {
       document.head.appendChild(link);
     }
     link.href = canonical;
+  }
+}
+
+/**
+ * Remove the robots meta tag, resetting to index, follow (default).
+ * Critical for single-page apps: a visitor navigating from /noindex to /normal
+ * must not carry the noindex directive to the new page.
+ */
+function removeRobotsMeta(): void {
+  var el = document.querySelector('meta[name="robots"]');
+  if (el) {
+    el.remove();
   }
 }
 
