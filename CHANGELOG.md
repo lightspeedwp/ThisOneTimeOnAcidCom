@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- **SpecKit `speckit-taskstoissues` skill** — Removed the `speckit-taskstoissues` skill (which converts SpecKit tasks to GitHub issues) from both `.claude/skills/` and `.agents/skills/` directories. Updated skill inventory files to reflect 9 remaining SpecKit skills. Cleaned up manifest files for Codex and Claude integrations. This reduces the SpecKit skill set from 10 to 9 core skills: specify, clarify, plan, implement, tasks, checklist, analyze, converge, and constitution.
 - **Figma extraction scripts and test fixtures** — Deleted `scripts/extract-figma-assets.js`, `validate-extracted-assets.js`, `update-catalogue-recovery.js`, `test-figma-access.js`, and their tests. Build-time Figma loader/resolver retained for export-to-markdown. Pilot recovery data (`recovered-assets/`) removed. Spec 002 recovery analysis issues TOA-8 and TOA-280 withdrawn.
 
 ### Fixed
