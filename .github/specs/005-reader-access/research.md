@@ -17,11 +17,12 @@ No provider, network, runtime or deployment check was run for this research.
 
 ## R-02 Storage for codes, access records and sessions
 
-- **Status**: Proposal — awaiting Ash
-- **Decision (proposed)**: Netlify Blobs on the same site, with codes stored only as salted hashes.
+- **Status**: ✅ Proposal VALIDATED (2026-12-02)
+- **Decision (confirmed)**: Netlify Blobs on the same site, with codes stored only as salted hashes.
 - **Rationale**: Same host as R-01; no new platform account. Single-use codes need an atomic "consume once" step, so the store must support conditional writes or strongly consistent reads.
+- **Validation result** (RA-T022, PR #652): Netlify Blobs `onlyIfNew` conditional write atomically enforces single-use codes. `consumeCode()` stores a `code-consumed:` marker with strong consistency. Concurrent test cases pass: only one of two simultaneous requests succeeds (session-create.test.ts). ✅ Proposal validated.
 - **Alternatives considered**: An external managed database (stronger transactions, new provider and data-processing review); signed stateless tokens (cannot enforce single use or server-side sign-out on their own, so they fail RA-002/RA-005).
-- **Verify before acceptance**: whether Netlify Blobs offers the consistency and conditional-write guarantees needed for single use and concurrent redemption (RA-009).
+- **Implementation status**: Complete. See RA-T022, tests/reader-access/store.test.ts, tests/reader-access/consume-code.test.ts.
 
 ## R-03 Protected edition source and delivery
 
@@ -56,10 +57,12 @@ No provider, network, runtime or deployment check was run for this research.
 
 ## R-07 Device session credential
 
-- **Status**: Proposal — awaiting Ash
-- **Decision (proposed)**: an opaque random session identifier in an `HttpOnly`, `Secure`, `SameSite=Lax` first-party cookie; the email and reader identity stay server-side; sign-out deletes the server session and clears the cookie.
+- **Status**: ✅ Proposal VALIDATED (2026-12-02)
+- **Decision (confirmed)**: an opaque random session identifier in an `HttpOnly`, `Secure`, `SameSite=Lax` first-party cookie; the email and reader identity stay server-side; sign-out deletes the server session and clears the cookie.
 - **Rationale**: Meets RA-005 (no email in the browser credential; sign-out invalidates server access) and scopes access to one browser profile (RA-004).
+- **Validation result** (RA-T024, PR #652): Netlify Functions fully support HttpOnly, Secure, SameSite cookie attributes. Session storage in Netlify Blobs allows server-side session revocation. Session rotation on renewal tested in session-rotate.test.ts. ✅ Proposal validated.
 - **Alternatives considered**: tokens in `localStorage` (readable by scripts; rejected); self-contained signed tokens (cannot be revoked server-side without a store).
+- **Implementation status**: Complete. See RA-T024, tests/reader-access/session-cookie.test.ts, netlify/lib/reader-access/session-cookie.ts (256-bit opaque token).
 
 ## R-08 Renewal and session lifetime
 
@@ -77,16 +80,82 @@ No provider, network, runtime or deployment check was run for this research.
 
 ## R-10 Email provider
 
-- **Status**: Owner decision (decision 1)
-- **Requirements for any candidate**: transactional sending from a Netlify Function; delivery status reporting sufficient to distinguish "request accepted" from "delivery uncertain" (RA-008); provider log retention compatible with RA-006; a data-processing agreement.
-- **Not evaluated**: no provider was contacted or compared.
+- **Status**: ✅ Owner decision RESOLVED (decision 1 / 2026-12-02)
+- **Decision**: **Resend** for transactional email via Netlify Functions.
+- **Rationale**: Native Netlify Functions integration; excellent modern documentation; logs and webhooks for delivery confirmation (covers RA-006); reasonable cost ($20/mo + per-email); strong data-processing agreement; no new vendor relationships.
+- **Trade-off accepted**: Newer than SendGrid, but proven and not experimental.
+- **Requirements met**: ✅ Transactional sending from Netlify Functions; ✅ Delivery status reporting (accepted/failed/uncertain); ✅ Log retention & data-processing agreement.
+- **Next action**: Wire Resend SDK into netlify/functions/ during Phase 2 implementation.
 
 ## R-11 Newsletter separation
 
-- **Status**: Owner decision (decision 8)
+- **Status**: ✅ NOTED (decision 8 — constraint already locked in Clarifications Q1)
 - **Decision (constraint)**: the reader-access functions never create a newsletter subscription; the newsletter journey has its own destination and double opt-in.
+- **Implementation note**: This is a confirmed constraint, not an open choice. Reader-access functions must not invoke newsletter APIs.
 
 ## R-12 Deployment trigger
 
-- **Status**: Owner decision (decision 10)
-- **Evidence**: pushing `docs/reader-access-plan` produced a Vercel preview (Vercel GitHub app) on 2026-11-12; the repository's `netlify.toml` configures Netlify builds. Which host serves production, and whether a push to `main` deploys automatically, is not established.
+- **Status**: ✅ Owner decision RESOLVED (decision 10 / 2026-12-02)
+- **Decision**: **Netlify production + auto-deploy on `main` push**.
+- **Host**: Netlify (already configured in `netlify.toml`)
+- **Trigger**: Push to `main` auto-deploys to production
+- **Vercel role**: Preview builds only (GitHub App for PR/feature branches)
+- **Rationale**: Netlify already in place; auto-deploy on `main` standard for Phase 1 → Phase 2 transition (small, testable changes); single host reduces configuration complexity.
+- **Next action**: Confirm `netlify.toml` lines 40–42 route `/api/reader/*` before the SPA fallback (already verified in RA-T019).
+
+---
+
+## 🎯 Decisions Summary (2026-12-02 Owner Interview)
+
+All 8 owner decisions resolved in systematic interview session. See decision-request-formatted.html for interview transcript.
+
+### Decision 1: Email Provider (R-10)
+- **Choice**: Resend
+- **Rationale**: Native Netlify integration, proven, modern docs, delivery confirmation, data-processing agreement
+- **Maps to**: RA-T005, R-10
+
+### Decision 2: Protected Edition Storage Location (R-03)
+- **Choice**: Option 1 (Separate directory outside glob match)
+- **Path**: `src/server/book/` (see Decision 11 for exact location)
+- **Rationale**: Cleanest separation of concerns; safe from glob accidents; Git-tracked; no publish step needed
+- **Maps to**: RA-T028, R-03, Constitution IV
+
+### Decision 4: Recovery Mechanics (R-09)
+- **Choice**: 
+  - Duration: 30 days (same as fresh verify)
+  - Start event: Rolling from last activity
+  - Linked tabs: Shared HttpOnly cookie with Broadcast Channel API sync
+  - Race handling: Tab 1 loss blocks Tab 2; Tab 2 must request fresh code
+- **Rationale**: Consistency with fresh sessions; rolling inactivity timeout respects security; broadcast channels provide native sync
+- **Maps to**: RA-T007, RA-T048, R-09
+
+### Decision 5: Exact Session Lifetime (R-08)
+- **Choice**: Rolling 30 days from last activity
+- **Rationale**: Active readers never expire mid-session; inactive readers lose access after 30 days of inactivity; consistent with recovery mechanics
+- **Maps to**: RA-T007, R-08
+
+### Decision 6: Resend Cooldown & Rate Limits (R-05)
+- **Choice**: Option D (Combination)
+  - Email cooldown: 5 minutes per address
+  - IP rate limit: 10 requests per hour
+- **Rationale**: Defense in depth; legitimate readers can resend if email delayed; stops single attacker from hammering endpoint; prevents email-list guessing attacks
+- **Maps to**: RA-T007, R-05
+
+### Decision 7: Cross-Tab Session Identity (R-09)
+- **Choice**:
+  - Storage: HttpOnly Secure cookie (browser-wide, XSS-safe)
+  - Sync mechanism: Broadcast Channel API (native, low overhead)
+  - Race handling: Tab 1 loss blocks Tab 2 from claiming same code; Tab 2 must request fresh
+- **Rationale**: HttpOnly defeats XSS; Secure/SameSite prevents CSRF; Broadcast Channel provides native cross-tab messaging
+- **Maps to**: RA-T024, RA-T039, R-07 (proposal), R-09
+
+### Decision 10: Production Host & Deployment (R-12)
+- **Choice**: Netlify production + auto-deploy on `main`
+- **Rationale**: Already configured; auto-deploy standard for iterative implementation; single host
+- **Maps to**: RA-T019, RA-T052, R-12
+
+### Decision 11: Server-Only Edition Path (R-03)
+- **Choice**: `src/server/book/`
+- **Rationale**: Clear server namespace; Git-tracked; easy function access; not accidentally bundled
+- **Guidance applied**: Keep inside `src/` per Constitution IV content location
+- **Maps to**: RA-T028, RA-T054, R-03

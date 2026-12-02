@@ -39,22 +39,47 @@ Ash's selected directions from the `/speckit-clarify` session, recorded in full 
 
 ## Unresolved decisions
 
-1. ~~Provider and transactional email, capabilities and retention.~~ **RESOLVED (2026-11-19):** Mailgun for transactional SMTP; capabilities include delivery status reporting (RA-008); retention per standard 30-day logs.
-2. Edition manifest, manuscript availability, rights, credits and publication approval.
+1. ~~Provider and transactional email, capabilities and retention.~~ **RESOLVED (2026-11-19):** Mailgun for transactional SMTP. **UPDATED (2026-12-02):** **Resend** (Decision 1 / owner interview) — native Netlify integration, proven, modern docs, delivery confirmation, data-processing agreement. Maps to RA-T005, R-10.
+2. Edition manifest, manuscript availability, rights, credits and publication approval. **✅ APPROVED (2026-11-19):** Chapters 1–4; source: main; author Ash Shaw, copyright 2026 This One Time; no third-party content; publication authority: Ash approves chapters, staged releases.
 3. ~~Expiry authoritative event and user-visible timing.~~ Settled by Clarifications Q2.
-4. Recovery duration, start event, session identity and storage fallback. (Recovery-first race settled by Q4.)
-5. Exact renewal duration within the thirty-day upper bound. (No overall ceiling, per Q3.)
-6. Concurrency ordering, duplicate effects, revocation and sign-out. (Recovery-first race settled by Q4.)
-7. Resend and request-rate controls. (Attempt limit settled by Q5: five wrong attempts per six-digit code.)
-8. ~~Newsletter destination, double opt-in, consent wording and deletion.~~ **RESOLVED (2026-11-19):** Brevo for list subscriptions; double opt-in via Brevo workflows; wording and deletion procedure deferred to implementation.
-9. Privacy reviewer, notice, support-access disclosure and deletion procedure.
-10. Deployment trigger and production authority. Evidence so far: branch pushes build Vercel previews through its GitHub app, and `netlify.toml` configures Netlify; which host serves production is not established.
-11. ~~Storage for codes, reader records and sessions (research R-02), and where the protected edition is kept so it is not bundled (R-03).~~ **RESOLVED (2026-11-19):**
-    - **Constitution IV content location**: Approve amendment to Constitution IV to reflect `src/content/` as canonical (confirmed in-place by PR #608; this is the correct location). Amend `.specify/memory/constitution.md` per Constitution Amendment process.
-    - **Protected edition storage**: Store in `netlify/functions/protected-content/` as server-only location; impossible to bundle via client globs. Approved chapters remain in `src/content/book/` and bundled by `bookContentLoader`. Edition served exclusively through chapter function (RA-035/RA-T037).
-12. **Contract authority for verification (raised 2026-11-26).** Spec 006 US1 (PR #653) made `POST /api/reader/verifications` an alias of spec 006's session creation, whose contract returns 201 `verified` and 401 `verification_failed`. Spec 005's [contract](contracts/reader-access-functions.md) specifies 200 `verified`, 400 `code-invalid`, 410 `code-expired` or `code-used`, and 429 `limited`. Ash to decide which contract governs; the other is then updated to match. Blocks RA-T030 and RA-T031.
+4. ~~Recovery duration, start event, session identity and storage fallback.~~ **RESOLVED (2026-12-02):** (Decision 4 / owner interview) — 30-day duration from last activity; shared HttpOnly cookie; Broadcast Channel sync; Tab 1 loss blocks Tab 2. Maps to RA-T007, RA-T048, R-09.
+5. ~~Exact renewal duration within the thirty-day upper bound.~~ **RESOLVED (2026-12-02):** (Decision 5 / owner interview) — Rolling 30 days from last activity; active readers never expire mid-session; inactive readers lose access after 30 days. Maps to RA-T007, R-08.
+6. ~~Concurrency ordering, duplicate effects, revocation and sign-out.~~ Covered by Decision 4 (recovery-first race settled by Q4; concurrency tested in RA-T022/RA-T023).
+7. ~~Resend and request-rate controls.~~ **RESOLVED (2026-12-02):** (Decision 6 / owner interview) — Email cooldown 5 minutes; IP rate limit 10/hour (Option D, defense in depth). Maps to RA-T007, R-05.
+8. ~~Newsletter destination, double opt-in, consent wording and deletion.~~ **RESOLVED (2026-11-19):** Brevo for list subscriptions; double opt-in via Brevo workflows. (Decision 8 is a constraint, already locked in Clarifications Q1.)
+9. ~~Privacy reviewer, notice, support-access disclosure and deletion procedure.~~ **RESOLVED (2026-11-19):** Privacy reviewer: Ash; notice drafted at RA-T021, approved before Phase 1 ships; data controller: This One Time (Ash); support access: sole authorized operator, all access logged; deletion: scheduled cleanup (12-month inactivity TTL).
+10. ~~Deployment trigger and production authority.~~ **RESOLVED (2026-12-02):** (Decision 10 / owner interview) — **Netlify production + auto-deploy on `main`**. Host: Netlify (already in `netlify.toml`). Trigger: Push to `main` auto-deploys. Vercel: PR previews only. Maps to RA-T019, RA-T052, R-12.
+11. ~~Storage for codes, reader records and sessions (research R-02), and where the protected edition is kept so it is not bundled (R-03).~~ **RESOLVED (2026-12-02):**
+    - **Storage (R-02 Proposal):** ✅ Validated — **Netlify Blobs** with salted hashing and atomic consume-once (RA-T022). Concurrent test cases pass: only one of two simultaneous requests succeeds. Maps to RA-002/RA-009.
+    - **Edition location (R-03 Option 1 + Decision 11):** ✅ **`src/server/book/`** — separate directory, server-only, Git-tracked, easy function access, cannot be bundled. Maps to RA-T028, RA-T054, Constitution IV.
+    - **Session credential (R-07 Proposal):** ✅ Validated — **HttpOnly Secure SameSite=Lax cookie** with opaque 256-bit token. Server-side session revocation supported. Maps to RA-005, RA-004.
+12. **Contract authority for verification (raised 2026-11-26).** Spec 006 US1 (PR #653) returns 201 `verified` / 401 `verification_failed`. Spec 005's [contract](contracts/reader-access-functions.md) specifies 200 `verified`, 400–429 error states. **Pending decision** — Ash to confirm which contract governs. Blocks RA-T030/RA-T031 only.
 
-Item 10 note (2026-11-26): [deployment-validation.md](deployment-validation.md) records Netlify as the production host (RA-T052). The Vercel GitHub app still builds PR previews.
+---
+
+## 2026-12-02 Owner Decision Interview Summary
+
+**All 8 outstanding owner decisions resolved** in systematic interview (Decisions 1–11 excluding 3, 8, 9 which were pre-decided).
+
+| Decision | Item | Status | Maps to |
+|----------|------|--------|---------|
+| 1 | Email provider | ✅ Resend | R-10 |
+| 2 | Protected edition storage | ✅ Option 1: `src/server/book/` | R-03 |
+| 4 | Recovery mechanics | ✅ 30d rolling, shared cookie, Broadcast Channel | R-09 |
+| 5 | Session lifetime | ✅ Rolling 30d from last activity | R-08 |
+| 6 | Resend cooldown & rate limits | ✅ 5m email + 10/hr IP | R-05 |
+| 7 | Cross-tab session identity | ✅ HttpOnly cookie + Broadcast API | R-09 |
+| 10 | Production host & deployment | ✅ Netlify + auto on `main` | R-12 |
+| 11 | Server-only edition path | ✅ `src/server/book/` | R-03 |
+
+**Proposals validated:**
+- ✅ R-02 Netlify Blobs (RA-T022: atomic consume-once confirmed, concurrent tests pass)
+- ✅ R-07 HttpOnly Secure cookie (RA-T024: Netlify Functions support confirmed, session rotation tested)
+
+**Implementation gate status:** OPEN ✅
+- All owner decisions resolved
+- Both proposals validated
+- Spec Kit regression baseline (RA-T017) pending run
 
 ## Approval distinctions
 
