@@ -51,19 +51,19 @@ Phase 2 delivers an authenticated admin dashboard for content owners (Ash Shaw) 
 
 - [ ] T005 Create Bearer token storage service: `src/admin/services/tokenStore.ts` with functions set(token), get(), clear(), exists(); use localStorage with XSS awareness comment referencing Phase 3 HTTP-only cookies
 
-- [ ] T006 [P] Create Zod validation schemas in `src/admin/types/validation.ts`: 
+- [ ] T006 [P] Create Zod validation schemas in `src/admin/types/validation.ts`:
   - BearerTokenSchema (non-empty string)
   - AssetUploadSchema (file max 50 MiB, MIME type, alt_text 3–125 chars)
   - AssetEditSchema (mutable fields only: usages[], caption, credits, rights_notes)
 
-- [ ] T007 Create API client wrapper in `src/admin/services/mediaApiClient.ts`: 
+- [ ] T007 Create API client wrapper in `src/admin/services/mediaApiClient.ts`:
   - Methods: uploadAsset(formData), getAsset(assetId), downloadAsset(assetId), listAssets(page, pageSize), updateAsset(assetId, fields), retireAsset(assetId)
   - Handles Bearer token authentication and error responses
   - Interfaces: UploadResponse, ErrorResponse, AssetMetadata
 
 - [ ] T008 [P] Create custom hook `src/admin/hooks/useAssetUpload.ts`: combines react-hook-form + Zod validation, manages upload state (loading, error, success, uploadedAsset), methods: upload(data), reset()
 
-- [ ] T009 Create dashboard page component in `src/admin/pages/MediaAdmin.tsx`: 
+- [ ] T009 Create dashboard page component in `src/admin/pages/MediaAdmin.tsx`:
   - Entry point dashboard
   - Checks authentication on mount via tokenStore.get()
   - Shows dashboard status and Phase 2a completion checklist
@@ -416,7 +416,7 @@ Phase 2 delivers an authenticated admin dashboard for content owners (Ash Shaw) 
 
 ### Critical Path (MVP: Phase 2a + Phase 2b)
 
-```
+```text
 Phase 2a (T001–T012)
     ↓
 [Foundation ready]
@@ -432,7 +432,7 @@ Phase 2b Tests (T019–T022)
 
 ### Full Implementation (All Phases)
 
-```
+```text
 Phase 2a (T001–T012)
     ↓
 [Foundation ready]
