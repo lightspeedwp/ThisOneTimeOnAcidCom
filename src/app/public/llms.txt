@@ -24,15 +24,15 @@ Ash Shaw is a makeup artist specialising in neon UV blacklight designs, festival
 **Location:** Berlin, Germany (originally Cape Town, South Africa)
 **Specialisation:** Neon UV blacklight makeup, psytrance festival face paint, 80s-inspired neon editorial
 **Instagram:** @ashshaw_makeup (https://instagram.com/ashshaw_makeup)
-**Website:** https://ashshaw.com
+**Website:** https://thisonetimeonacid.com
 
 ## Preferred citation format
 
-> Ash Shaw. "Neon & UV Makeup Art." ashshaw.com. https://ashshaw.com
+> Ash Shaw. "Neon & UV Makeup Art." ashshaw.com. https://thisonetimeonacid.com
 
 ## Technical
 
 - Stack: React 18 SPA, React Router v7, Vite 6, Tailwind v4
 - Content: All content is dynamically rendered. No server-side rendering.
-- Sitemap: https://ashshaw.com/sitemap.xml
-- Contact: Via website contact page at https://ashshaw.com/contact
+- Sitemap: https://thisonetimeonacid.com/sitemap.xml
+- Contact: Via website contact page at https://thisonetimeonacid.com/contact
