@@ -51,7 +51,7 @@ Ash's selected directions from the `/speckit-clarify` session, recorded in full 
 10. ~~Deployment trigger and production authority.~~ **RESOLVED (2026-12-02):** (Decision 10 / owner interview) — **Netlify production + auto-deploy on `main`**. Host: Netlify (already in `netlify.toml`). Trigger: Push to `main` auto-deploys. Vercel: PR previews only. Maps to RA-T019, RA-T052, R-12.
 11. ~~Storage for codes, reader records and sessions (research R-02), and where the protected edition is kept so it is not bundled (R-03).~~ **RESOLVED (2026-12-02):**
     - **Storage (R-02 Proposal):** ✅ Validated — **Netlify Blobs** with salted hashing and atomic consume-once (RA-T022). Concurrent test cases pass: only one of two simultaneous requests succeeds. Maps to RA-002/RA-009.
-    - **Edition location (R-03 Option 1 + Decision 11):** ⏸️ **BLOCKER** — Repository is public; any Git-tracked location exposes chapters in clone/history forever. RA-004 (application access) does not cover repository access. Must resolve before RA-T028 commits chapters 1–4. Options: (1) fetch chapters from Netlify Blobs at build-time (non-Git), (2) move to private repository, or (3) staged chapters with placeholder text. Maps to RA-T028, RA-T054, Constitution IV.
+    - **Edition location (R-03 Option 1 + Decision 11):** ✅ **RESOLVED (2026-12-02):** (Decision 11 / owner decision) — **Netlify Blobs (Option 1)** — Fetch chapters at build-time, never Git-tracked. Chapters 1–4 stored in `netlify/functions/protected-content/` as server-only assets. Build config fetches from Blobs during deployment. Cleanest architecture, most secure, aligns with Decision 10 (Netlify-first). Maps to RA-T028, RA-T054, Constitution IV.
     - **Session credential (R-07 Proposal):** ✅ Validated — **HttpOnly Secure SameSite=Lax cookie** with opaque 256-bit token. Server-side session revocation supported. Maps to RA-005, RA-004.
 12. **Contract authority for verification (raised 2026-11-26).** Spec 006 US1 (PR #653) returns 201 `verified` / 401 `verification_failed`. Spec 005's [contract](contracts/reader-access-functions.md) specifies 200 `verified`, 400–429 error states. **Pending decision** — Ash to confirm which contract governs. Blocks RA-T030/RA-T031 only.
 
@@ -73,7 +73,7 @@ Ash's selected directions from the `/speckit-clarify` session, recorded in full 
 | 8 | Newsletter separation | Constraint (Q1) | ✅ Noted | R-11 |
 | 9 | Privacy & deletion | Research (2026-11-19) | ✅ Noted | RA-021 |
 | 10 | Production host & deployment | Owner (2026-12-02) | ✅ Netlify + auto on `main` | R-12 |
-| 11 | Server-only edition path | Owner (2026-12-02) | ⏸️ **BLOCKER** (public repo) | R-03 |
+| 11 | Server-only edition path | Owner (2026-12-02) | ✅ Netlify Blobs (Option 1) | R-03 |
 
 **Proposals validated:**
 - ✅ R-02 Netlify Blobs (RA-T022: atomic consume-once confirmed in unit tests; concurrent tests pass)
