@@ -41,6 +41,7 @@ describe('Netlify functions build', () => {
       target: 'node24',
       write: false,
       logLevel: 'silent',
+      external: ['@netlify/blobs', 'uuid', 'crypto', 'path', 'fs', 'stream', 'util', 'events', 'http', 'https', 'querystring', 'url', 'zlib', 'buffer'],
     }).catch((error: { errors?: { text: string }[] }) => ({
       errors: error.errors ?? [{ text: String(error) }],
     }));
