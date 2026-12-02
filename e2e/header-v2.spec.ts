@@ -97,21 +97,25 @@ test.describe('HeaderV2 E2E Tests (T170)', () => {
   });
 
   test.describe('Menu Interaction (Mobile Drawer)', () => {
-    test('should open drawer when hamburger clicked on mobile', async ({ page }) => {
-      // Set viewport to mobile (480px)
-      await page.setViewportSize({ width: 480, height: 768 });
-      await page.waitForTimeout(300);
+    test('should open drawer when hamburger clicked on mobile', async ({ page, context }) => {
+      // Create a NEW page with mobile viewport to ensure HeaderV2 mounts with correct breakpoint
+      const mobilePage = await context.newPage();
+      await mobilePage.setViewportSize({ width: 480, height: 768 });
+      await mobilePage.goto('/');
+      await mobilePage.waitForSelector('header[role="banner"]');
 
       // Locate hamburger button
-      const toggleButton = page.locator('button[aria-controls="nav-drawer"]');
+      const toggleButton = mobilePage.locator('button[aria-controls="nav-drawer"]');
       await expect(toggleButton).toBeVisible();
 
       // Click hamburger
       await toggleButton.click();
 
       // Verify drawer is visible
-      const drawer = page.locator('#nav-drawer');
+      const drawer = mobilePage.locator('#nav-drawer');
       await expect(drawer).toBeVisible();
+
+      await mobilePage.close();
 
       // Verify aria-expanded updated
       await expect(toggleButton).toHaveAttribute('aria-expanded', 'true');

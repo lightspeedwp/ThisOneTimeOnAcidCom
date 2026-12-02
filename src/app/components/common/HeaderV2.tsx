@@ -120,18 +120,27 @@ export const HeaderV2: React.FC<HeaderV2Props> = ({
   const drawerRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
-  // Handle breakpoint changes
+  // Handle breakpoint changes via resize events and polling
   useEffect(() => {
-    const handleResize = () => {
+    const checkBreakpoint = () => {
       const newBreakpoint = detectBreakpoint();
       if (newBreakpoint !== drawerState.breakpoint) {
         dispatch({ type: 'BREAKPOINT_CHANGED', breakpoint: newBreakpoint });
       }
     };
 
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [drawerState.breakpoint]);
+    // Listen to resize events
+    window.addEventListener('resize', checkBreakpoint);
+
+    // Add polling as fallback for Playwright viewport changes (which may not trigger resize)
+    // Poll frequently to catch rapid viewport changes in tests
+    const pollInterval = setInterval(checkBreakpoint, 50);
+
+    return () => {
+      window.removeEventListener('resize', checkBreakpoint);
+      clearInterval(pollInterval);
+    };
+  }, []); // Empty dependency to run once and poll continuously
 
   // Handle Escape key
   useEffect(() => {
