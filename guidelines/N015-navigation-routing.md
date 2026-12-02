@@ -1,8 +1,8 @@
 # N015: Navigation & Routing Guidelines
 
-**Document ID:** N015  
-**Category:** Organization (Navigation)  
-**Authority:** D4 (N-Document Approvals); D3 (WCAG 2.2 AAA accessibility)  
+**Document ID:** N015
+**Category:** Organization (Navigation)
+**Authority:** D4 (N-Document Approvals); D3 (WCAG 2.2 AAA accessibility)
 **Last Updated:** 2026-11-09
 
 ## Purpose

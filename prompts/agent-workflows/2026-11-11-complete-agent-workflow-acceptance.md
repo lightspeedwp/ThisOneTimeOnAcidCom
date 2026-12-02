@@ -98,7 +98,7 @@ Verify actual discovery from root, nested directories and a disposable clean che
 Gemini 0.41.2 currently supports skills.disabled, but the audit still reports an untrusted checkout. Do not change trust, credentials or permissions to obtain a pass. Request the smallest necessary owner action if no already-authorised trusted smoke environment exists; continue independent work while blocked.
 
 After installed-version support and an authorised smoke path are established, conditionally isolate these Codex-generated names through `.gemini/settings.json`:
-speckit-analyze, speckit-checklist, speckit-clarify, speckit-constitution, speckit-converge, speckit-implement, speckit-plan, speckit-specify, speckit-tasks, speckit-taskstoissues.
+speckit-analyze, speckit-checklist, speckit-clarify, speckit-constitution, speckit-converge, speckit-implement, speckit-plan, speckit-specify, speckit-tasks.
 Verify Gemini native commands and all six custom shared skills remain available. Do not apply blind settings merely because the key exists.
 
 Repair verified remaining source references: workflow-orchestration still tells readers to copy absent templates despite its inline-template appendix; the D6 link ../guidelines/backend-integration-deployment.md resolves incorrectly from the skill directory. Check all six shared skill references and inventories after later changes, without undoing approved D3–D6 decisions or adding invented resources.

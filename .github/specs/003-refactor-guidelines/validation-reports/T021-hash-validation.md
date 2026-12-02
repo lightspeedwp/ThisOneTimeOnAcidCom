@@ -45,7 +45,7 @@ sha256sum -c "$manifest" > "$tmpdir/t021-check.log"
 printf 'Verified files: '
 wc -l < "$tmpdir/t021-check.log"
 sha256sum "$manifest"
-```
+```txt
 
 Observed output (both `cmp` commands produced no output and exited 0):
 
@@ -55,7 +55,7 @@ Observed output (both `cmp` commands produced no output and exited 0):
   232 total
 Verified files: 116
 9f987a7900a2aede0e1f05e2d6aa4a20589cff157864aa1f68dbdc30062aaa30  .github/specs/003-refactor-guidelines/validation-reports/T021-baseline.sha256
-```
+```txt
 
 ## Conclusion
 

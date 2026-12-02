@@ -111,7 +111,7 @@ All critical design baseline requirements have been verified and documented:
 
 Spec 004 no longer executes reader-access work. Stage IDs 3A–3C remain documented here for historical reference and master-contract traceability, but their implementation is Spec 005's responsibility.
 
-**Previous intention** (before handover):  
+**Previous intention** (before handover):
 **As** a reader verification designer, **I want** exact copy, form wording, and error-state specifications for email-code verification **so that** the reader access journey can be implemented with consistent, approved messaging.
 
 **Handoff notes**:

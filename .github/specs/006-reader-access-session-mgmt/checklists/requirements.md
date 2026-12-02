@@ -1,7 +1,7 @@
 # Specification Quality Checklist: Reader Access Session Management
 
-**Purpose**: Validate specification completeness and quality before proceeding to planning  
-**Created**: 2026-11-19  
+**Purpose**: Validate specification completeness and quality before proceeding to planning
+**Created**: 2026-11-19
 **Feature**: [spec.md](../spec.md)
 
 ## Content Quality

@@ -47,7 +47,7 @@ Represents an email subscription to the newsletter or read-the-draft list.
 UNIQUE(email, source);
 
 -- Verification token must be present if status = 'pending'
-CHECK((status = 'pending' AND verification_token IS NOT NULL) 
+CHECK((status = 'pending' AND verification_token IS NOT NULL)
    OR (status != 'pending' AND verification_token IS NULL));
 
 -- Email must be valid format
@@ -61,7 +61,7 @@ CHECK(source IN ('newsletter', 'waitlist', 'read-the-draft'));
 
 -- Subscribed_at must be before verified_at
 CHECK(subscribed_at < verified_at OR verified_at IS NULL);
-```
+```text
 
 ### Lifecycle State Diagram
 
@@ -75,7 +75,7 @@ active (verified_at timestamp set) ← User clicks verification link
 unsubscribed (unsubscribed_at timestamp set) ← User clicks unsubscribe link
   ↓
 END
-```
+```text
 
 ### Storage Location
 
@@ -99,7 +99,7 @@ END
   "mailgun_member_id": "alice@example.com",
   "metadata": { "signup_page": "/newsletter", "referrer": "direct" }
 }
-```
+```text
 
 ---
 
@@ -138,7 +138,7 @@ CHECK(expires_at = created_at + INTERVAL '30 days');
 
 -- verified_at must be between created_at and now
 CHECK(verified_at >= created_at AND verified_at <= NOW());
-```
+```text
 
 ### Lifecycle
 
@@ -160,7 +160,7 @@ Session expires OR user clears localStorage
 Reader must re-verify email to access ebook
   ↓
 END
-```
+```text
 
 ### Storage Location
 
@@ -182,7 +182,7 @@ END
   "source": "read-the-draft",
   "browser_fingerprint": "abc123def456"
 }
-```
+```text
 
 ### Authentication Flow
 
@@ -231,7 +231,7 @@ CHECK(chapter_id > 0);
 
 -- No duplicate bookmarks per reader
 UNIQUE(email, chapter_id);
-```
+```text
 
 ### Storage Location
 
@@ -249,7 +249,7 @@ UNIQUE(email, chapter_id);
     { "chapter_id": 5, "title": "Act Two", "created_at": "2026-12-01T14:30:00Z" }
   ]
 }
-```
+```text
 
 ### Client-Side Operations
 
@@ -267,20 +267,20 @@ if (!bookmarks.find(b => b.chapter_id === 3)) {
   });
   localStorage.setItem('toa_bookmarks', JSON.stringify(bookmarks));
 }
-```
+```text
 
 **Remove Bookmark:**
 ```javascript
 const bookmarks = JSON.parse(localStorage.getItem('toa_bookmarks') || '[]');
 const updated = bookmarks.filter(b => b.chapter_id !== 3);
 localStorage.setItem('toa_bookmarks', JSON.stringify(updated));
-```
+```text
 
 **List Bookmarks:**
 ```javascript
 const bookmarks = JSON.parse(localStorage.getItem('toa_bookmarks') || '[]');
 console.log(bookmarks); // Array of bookmarked chapters
-```
+```text
 
 ### Limitations
 
@@ -318,7 +318,7 @@ CHECK(current_chapter_id > 0);
 
 -- Last visit must be in past
 CHECK(last_visit_at <= NOW());
-```
+```text
 
 ### Storage Location
 
@@ -337,7 +337,7 @@ CHECK(last_visit_at <= NOW());
     "scroll_position": 450
   }
 }
-```
+```text
 
 ### Client-Side Operations
 
@@ -349,7 +349,7 @@ if (!progress.current_chapter_id) {
   progress.last_visit_at = new Date().toISOString();
   localStorage.setItem('toa_reading_progress', JSON.stringify(progress));
 }
-```
+```text
 
 **Update Progress (on chapter change):**
 ```javascript
@@ -357,14 +357,14 @@ let progress = JSON.parse(localStorage.getItem('toa_reading_progress') || '{}');
 progress.current_chapter_id = 3;  // User navigates to Chapter 3
 progress.last_visit_at = new Date().toISOString();
 localStorage.setItem('toa_reading_progress', JSON.stringify(progress));
-```
+```text
 
 **Retrieve Last Position (on page load):**
 ```javascript
 const progress = JSON.parse(localStorage.getItem('toa_reading_progress') || '{}');
 const chapterToLoad = progress.current_chapter_id || 1;
 // Load that chapter
-```
+```text
 
 ### Lifecycle
 
@@ -427,7 +427,7 @@ Token validated, marked as consumed
 Reader Session created, temporary record deleted
   ↓
 END
-```
+```text
 
 ### Example Record
 
@@ -441,7 +441,7 @@ END
   "consumed": true,
   "consumed_at": "2026-12-01T12:05:30Z"
 }
-```
+```text
 
 ---
 
@@ -477,7 +477,7 @@ Bookmark
 Reading Progress
   └── Unique by (email)
       └── Singleton per reader
-```
+```text
 
 ### Cross-Entity Operations
 

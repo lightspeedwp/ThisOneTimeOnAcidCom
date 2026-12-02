@@ -1,7 +1,7 @@
 # Contract: Guideline Interface & Structure
 
-**Specification:** [Specification 003](../spec.md) | **Data Model:** [data-model.md](../data-model.md)  
-**Status:** Design Contract — Awaiting Owner Approval  
+**Specification:** [Specification 003](../spec.md) | **Data Model:** [data-model.md](../data-model.md)
+**Status:** Design Contract — Awaiting Owner Approval
 **Date:** 2026-10-24
 
 ---
@@ -73,7 +73,7 @@ Format:
 - Rationale: Why this rule exists (bundler constraint, safety, consistency)
 - Examples: ✅ Correct & ❌ Wrong patterns side-by-side
 - Exception Process: "To request exception, [process]"
-```
+```txt
 
 **Examples:**
 - "Bundler Compatibility Rules" (Guidelines.md § 2)
@@ -91,7 +91,7 @@ Format:
 - Description of each row/column
 - Usage notes: How to apply the reference
 - Version: When last verified
-```
+```txt
 
 **Examples:**
 - "Path convention" (AGENTS.md § 124–137)
@@ -109,7 +109,7 @@ Format:
 - Code/markup example
 - Expected result
 - Related guidelines: Links to rules this pattern follows
-```
+```txt
 
 **Examples:**
 - "Semantic BEM CSS" (CONTRIBUTING.md § 256–277)
@@ -128,7 +128,7 @@ Format:
 - Decision: What was chosen
 - Impact: What changes as a result
 - Status: Active/Superseded
-```
+```txt
 
 **Examples:**
 - "npm-only package manager" (AGENTS.md § 156–176)
@@ -194,7 +194,7 @@ npm run guidelines:check-links
 # Use npm run guidelines:check-links to verify all cross-references in guidelines/ resolve
 
 # 3. Manual review: verify cross-references and refactored pointers
-```
+```txt
 
 ---
 

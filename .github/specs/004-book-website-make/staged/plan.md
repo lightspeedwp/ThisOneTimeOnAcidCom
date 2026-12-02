@@ -52,7 +52,7 @@ This plan stages bounded changes to the existing book website through seven Make
     ├── 03a-podcast-data.md
     ├── 03b-podcast-routing.md
     └── 03c-podcast-playback.md
-```
+```txt
 
 The Spec Kit template sections `research.md`, `data-model.md`, `quickstart.md` and `contracts/` are not added. `sources.md` and `decisions.md` cover research. The podcast data contract is produced by Stage 03A, not invented here.
 

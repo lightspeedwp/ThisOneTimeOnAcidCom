@@ -1,9 +1,9 @@
 # N027: Performance Audit Report
 
-**Document ID:** N027  
-**Category:** Reports & Archived (Performance)  
-**Authority:** D4 (N-Document Approvals); D12 (Performance Targets from N012)  
-**Last Updated:** 2026-11-09  
+**Document ID:** N027
+**Category:** Reports & Archived (Performance)
+**Authority:** D4 (N-Document Approvals); D12 (Performance Targets from N012)
+**Last Updated:** 2026-11-09
 **Status:** Living Document (updated on each release)
 
 ## Purpose
@@ -301,8 +301,8 @@ Steps:
 
 ## Sign-Off
 
-**Baseline Performance Audit:** Phase 2 Implementation Target  
-**Last Reviewed:** 2026-11-09  
+**Baseline Performance Audit:** Phase 2 Implementation Target
+**Last Reviewed:** 2026-11-09
 **Next Review:** Upon Phase 2 completion (estimated 2026-11-30)
 
 Performance monitoring and optimization continues throughout development. This report documents planned targets and methodology for Phase 2 pages and components.

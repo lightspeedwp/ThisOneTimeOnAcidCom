@@ -64,7 +64,7 @@ function resolveActiveHref(
   pathname: string,
   items?: readonly NavItem[],
 ): string | null;
-```
+```txt
 
 The contract's `isActive` and `isHidden` fields on `NavItem` were dropped on purpose:
 
@@ -206,7 +206,7 @@ Uses the unsuffixed aliases from `design-tokens.css`, so theme switching needs n
     transition: none;
   }
 }
-```
+```txt
 
 `visibility: hidden` on the **closed drawer** is correct: it removes the links from the accessibility tree and tab order. Hidden _routes_ are different: they are never rendered at all.
 

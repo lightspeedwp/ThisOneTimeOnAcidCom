@@ -1,7 +1,7 @@
 # Contract: Pointer & Redirect Strategy
 
-**Specification:** [Specification 003](../spec.md) | **Data Model:** [../data-model.md](../data-model.md)  
-**Status:** Design Contract — ✅ D5 (Preservation Strategy) RESOLVED; Implementation Ready  
+**Specification:** [Specification 003](../spec.md) | **Data Model:** [../data-model.md](../data-model.md)
+**Status:** Design Contract — ✅ D5 (Preservation Strategy) RESOLVED; Implementation Ready
 **Date:** 2026-10-24
 
 ---
@@ -29,11 +29,11 @@ This contract defines how guideline documents are redirected when moved, consoli
 # [Original Title] — See Updated Location
 
 > **This guideline has been relocated.**
-> 
+>
 > **New location:** [New Path & Link]
-> 
+>
 > **Why:** Brief explanation (consolidated with X, renamed for clarity, etc.)
-> 
+>
 > **When:** [Date moved]
 
 ---
@@ -54,7 +54,7 @@ This document previously provided guidance on [topic]. That guidance has been:
 - ✅ Maintained for backward compatibility via this pointer
 
 If you bookmarked this old URL, please update your reference to the new location above.
-```
+```txt
 
 **Validation:**
 - [ ] Old path exists (verified at baseline)
@@ -81,9 +81,9 @@ If you bookmarked this old URL, please update your reference to the new location
 # [Original Title] — Consolidated
 
 > **This content has been consolidated with related guidance.**
-> 
+>
 > **Updated guideline:** [Link to Consolidated Document]
-> 
+>
 > **What changed:** This guidance was merged with [related topic] in [date].
 
 ---
@@ -91,7 +91,7 @@ If you bookmarked this old URL, please update your reference to the new location
 ## See Also
 
 - Related guidance now appears in: **[Consolidated Title](./consolidated-patterns.md)**
-- Other pattern guidelines: 
+- Other pattern guidelines:
   - [Pattern A](./patterns/pattern-a.md)
   - [Pattern B](./patterns/pattern-b.md)
 
@@ -101,7 +101,7 @@ If you bookmarked this old URL, please update your reference to the new location
 
 This document is now read-only and serves as a redirect.
 For the current, maintained version, see the link above.
-```
+```txt
 
 **Validation:**
 - [ ] All old paths that are being consolidated exist (verified)
@@ -129,11 +129,11 @@ For the current, maintained version, see the link above.
 # [Original Title] — Archived
 
 > **This guidance is archived and no longer maintained.**
-> 
+>
 > **Status:** Archived on [date]
-> 
+>
 > **Why:** [Reason — technology deprecated, approach superseded, decision reversed, etc.]
-> 
+>
 > **Current guidance:** See [Replacement or Successor Guideline](./current-tech-stack.md)
 
 ---
@@ -154,7 +154,7 @@ It was archived because [reason].
 For questions about this historical content, see:
 - Related issue: [#NNN or TOA-NNN]
 - Decision record: [Link if applicable]
-```
+```txt
 
 **Validation:**
 - [ ] Original content is preserved in full
@@ -210,7 +210,7 @@ Run validation to confirm all pointers work:
 # 2. Test each link: does old path → new path work?
 # 3. Verify new document is accessible
 # 4. Check reverse reference if applicable
-```
+```txt
 
 **Checklist per pointer:**
 - [ ] Old path exists and is accessible

@@ -1,8 +1,8 @@
 # N025: Sitemap Page
 
-**Document ID:** N025  
-**Category:** Pages (Sitemap)  
-**Authority:** D4 (N-Document Approvals); D1 (Navigation Architecture)  
+**Document ID:** N025
+**Category:** Pages (Sitemap)
+**Authority:** D4 (N-Document Approvals); D1 (Navigation Architecture)
 **Last Updated:** 2026-11-09
 
 ## Purpose
@@ -104,14 +104,14 @@ Navigate ThisOneTimeOnAcidCom by section or search by keyword.
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
-  
+
   <url>
     <loc>https://thisonetonacid.com/book</loc>
     <lastmod>2024-11-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
-  
+
   <!-- Dynamic pages (medium priority) -->
   <url>
     <loc>https://thisonetonacid.com/book/1</loc>
@@ -119,7 +119,7 @@ Navigate ThisOneTimeOnAcidCom by section or search by keyword.
     <changefreq>never</changefreq>
     <priority>0.8</priority>
   </url>
-  
+
   <!-- Journal entries (medium priority) -->
   <url>
     <loc>https://thisonetonacid.com/journal/entry-slug</loc>
@@ -127,7 +127,7 @@ Navigate ThisOneTimeOnAcidCom by section or search by keyword.
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
-  
+
   <!-- Legal/informational pages (low priority) -->
   <url>
     <loc>https://thisonetonacid.com/legal/privacy</loc>

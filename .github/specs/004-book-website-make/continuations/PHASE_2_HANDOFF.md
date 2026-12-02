@@ -1,8 +1,8 @@
 # Continuation Prompt: Spec 004 (Book Website Figma Make)
 
-**Session Handoff:** 2026-11-20  
-**Previous Session:** https://claude.ai/code/session_01CADHZhqYsm58QZoCnf81J8  
-**Branch:** `ccr-01b4e649-64vj1f`  
+**Session Handoff:** 2026-11-20
+**Previous Session:** https://claude.ai/code/session_01CADHZhqYsm58QZoCnf81J8
+**Branch:** `ccr-01b4e649-64vj1f`
 **PR:** #642 (ready for review, merge conflict to resolve)
 
 ---
@@ -103,7 +103,7 @@ The previous menu design (mobile nav + flyout popover) was destroyed by Figma Ma
 Branch name: feat/spec-004-phase-2-implementation
 Pattern: {type}/{scope}-{title}
 Validation: npm run validate:branch-name -- --branch <branch-name>
-```
+```txt
 
 **Guidelines for Next Session:**
 - All feature branches must follow `{type}/{scope}-{title}` pattern
@@ -212,6 +212,6 @@ Execute all prompts directly in Claude Code:
 
 ---
 
-**Last Updated:** 2026-11-20  
-**Status:** ⏳ Awaiting Ash input on three items above (sections 3, 4, 5)  
+**Last Updated:** 2026-11-20
+**Status:** ⏳ Awaiting Ash input on three items above (sections 3, 4, 5)
 **Session:** https://claude.ai/code/session_01CADHZhqYsm58QZoCnf81J8

@@ -1,9 +1,9 @@
 # Blocking Decisions: Status & Selection Summary — Spec 004 (US4)
 
-**Date**: 2026-11-19  
-**User Story**: US4 (Documentation-Only Workflow Completion)  
-**Task**: T065 (Phase 9 Convergence)  
-**Reference**: `.github/specs/004-book-website-make/research.md`  
+**Date**: 2026-11-19
+**User Story**: US4 (Documentation-Only Workflow Completion)
+**Task**: T065 (Phase 9 Convergence)
+**Reference**: `.github/specs/004-book-website-make/research.md`
 **Status**: ⏳ **PENDING HANDOVER TO SPEC 005**
 
 
@@ -81,7 +81,7 @@ Spec 004 identifies **7 blocking decisions** required for Figma Make prompt exec
 - Influences Prompt 3C Error State 5 (session conflict error message)
 - Determines race condition handling strategy
 
-**Complexity**: Medium (affects session lifecycle logic)  
+**Complexity**: Medium (affects session lifecycle logic)
 **Timeline**: ~1–2 hours to decide (design tradeoff analysis required)
 
 **Handover to Spec 005**: Yes — Included in Phase 1 decision resolution
@@ -106,7 +106,7 @@ Spec 004 identifies **7 blocking decisions** required for Figma Make prompt exec
 - Determines how long users can recover accounts after initial attempt
 - Security vs. UX tradeoff (longer = more user-friendly, shorter = more secure)
 
-**Complexity**: Medium (security/UX analysis required)  
+**Complexity**: Medium (security/UX analysis required)
 **Timeline**: ~1–2 hours to decide (session lifecycle tradeoff)
 
 **Handover to Spec 005**: Yes — Included in Phase 1 decision resolution
@@ -137,7 +137,7 @@ Spec 004 identifies **7 blocking decisions** required for Figma Make prompt exec
 - If **B** (from receipt): "Code expired after 10 minutes of email delivery"
 - If **C** (from page load): "Code expired after 10 minutes of page load"
 
-**Complexity**: Low (messaging only, no logic change)  
+**Complexity**: Low (messaging only, no logic change)
 **Timeline**: ~1 hour to decide (mostly communication/UX wording)
 
 **Handover to Spec 005**: Yes — Required for Prompt 3A/3C messaging finalization
@@ -163,8 +163,8 @@ Spec 004 identifies **7 blocking decisions** required for Figma Make prompt exec
 - Determines available email features (dynamic content, templates, tracking)
 - Affects implementation complexity and ongoing costs
 
-**Decision Owners**: Tech lead, project budget lead  
-**Complexity**: Medium (vendor evaluation, cost/features analysis)  
+**Decision Owners**: Tech lead, project budget lead
+**Complexity**: Medium (vendor evaluation, cost/features analysis)
 **Timeline**: ~1–2 hours for evaluation
 
 **Handover to Spec 005**: Yes — Required for Prompt 3A template specification
@@ -189,8 +189,8 @@ Spec 004 identifies **7 blocking decisions** required for Figma Make prompt exec
 - Determines success state messaging ("Book will be available on [date]" vs. "Book is now available")
 - External dependency on author manuscript completion
 
-**Decision Owner**: Ash (author/project owner)  
-**Complexity**: Low (external date, not technical decision)  
+**Decision Owner**: Ash (author/project owner)
+**Complexity**: Low (external date, not technical decision)
 **Timeline**: Author confirms availability; planning estimate: 2027-01-31
 
 **Handover to Spec 005**: Yes — Critical for Prompt 3A messaging finalization
@@ -218,8 +218,8 @@ Spec 004 identifies **7 blocking decisions** required for Figma Make prompt exec
 - Determines whether link opens in same tab/new tab, inline form vs. external page
 - Affects reader friction & newsletter signup flow
 
-**Decision Owner**: Product lead, marketing lead  
-**Complexity**: Medium (platform/UX evaluation)  
+**Decision Owner**: Product lead, marketing lead
+**Complexity**: Medium (platform/UX evaluation)
 **Timeline**: ~1 hour to decide (platform features & UX tradeoff)
 
 **Handover to Spec 005**: Yes — Required for Prompt 3A newsletter section
@@ -292,7 +292,7 @@ Spec 004 identifies **7 blocking decisions** required for Figma Make prompt exec
 
 Decision 7 is resolved. Decisions 1–6 are fully documented and ready for Spec 005 Phase 1 resolution.
 
-**Prepared by**: Claude Haiku 4.5  
-**Date**: 2026-11-19  
-**Task**: T065 (Phase 9 Convergence — Documentation-Only Workflow)  
+**Prepared by**: Claude Haiku 4.5
+**Date**: 2026-11-19
+**Task**: T065 (Phase 9 Convergence — Documentation-Only Workflow)
 **Status**: Ready for handover to Spec 005

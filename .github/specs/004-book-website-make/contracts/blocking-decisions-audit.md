@@ -1,7 +1,7 @@
 # Blocking Decisions Audit — Prompts 3B & 3C Contracts
 
-**Spec Reference**: FR-008 (All user-editable decisions prominently documented with all options visible to reader before execution)  
-**Audit Date**: 2026-11-11  
+**Spec Reference**: FR-008 (All user-editable decisions prominently documented with all options visible to reader before execution)
+**Audit Date**: 2026-11-11
 **Auditor**: Convergence Phase 8 (T058)
 
 ---
@@ -14,8 +14,8 @@ Verify that Prompts 3B and 3C contract templates clearly mark all user-editable 
 
 ## Prompt 3B: Recovery Flows — Blocking Decisions Audit
 
-**File**: `contracts/prompt-3b-recovery-flows.md`  
-**Status**: ❌ BLOCKED (by Design)  
+**File**: `contracts/prompt-3b-recovery-flows.md`
+**Status**: ❌ BLOCKED (by Design)
 **Blocking Decisions**: 2 (Decision 1, Decision 2)
 
 ### Blocking Decisions Table (Lines 16–19)
@@ -60,8 +60,8 @@ Verify that Prompts 3B and 3C contract templates clearly mark all user-editable 
 
 ## Prompt 3C: Error States — Blocking Decisions Audit
 
-**File**: `contracts/prompt-3c-error-states.md`  
-**Status**: ❌ BLOCKED (partially; code-expiry messaging blocked)  
+**File**: `contracts/prompt-3c-error-states.md`
+**Status**: ❌ BLOCKED (partially; code-expiry messaging blocked)
 **Blocking Decisions**: 1 (Decision 3)
 
 ### Blocking Decision Table (Lines 14–18)

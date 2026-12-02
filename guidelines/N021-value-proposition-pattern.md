@@ -1,8 +1,8 @@
 # N021: Value Proposition Pattern
 
-**Document ID:** N021  
-**Category:** Patterns (Value Proposition)  
-**Authority:** D4 (N-Document Approvals); D1 (Canonical Voice: Balanced Hybrid)  
+**Document ID:** N021
+**Category:** Patterns (Value Proposition)
+**Authority:** D4 (N-Document Approvals); D1 (Canonical Voice: Balanced Hybrid)
 **Last Updated:** 2026-11-09
 
 ## Purpose

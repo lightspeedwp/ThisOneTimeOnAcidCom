@@ -12,18 +12,18 @@ export function EventsPage() {
       "@context": "https://schema.org",
       "@type": "WebPage",
       "name": "Events — Ash Shaw",
-      "url": "https://ashshaw.com/events",
+      "url": "https://thisonetimeonacid.com/events",
       "description": "Readings, talks, workshops, festival appearances, salon events, and launch moments for the book 'This one time on acid...' by Ash Shaw.",
       "about": {
         "@type": "Person",
         "name": "Ash Shaw",
-        "url": "https://ashshaw.com/about-ash"
+        "url": "https://thisonetimeonacid.com/about-ash"
       },
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ashshaw.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Events", "item": "https://ashshaw.com/events" }
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thisonetimeonacid.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Events", "item": "https://thisonetimeonacid.com/events" }
         ]
       }
     });

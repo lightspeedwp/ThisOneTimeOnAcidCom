@@ -1,9 +1,9 @@
 # Accessibility Checklist & Standards (N002)
 
-**Version:** 1.0.0  
-**Status:** Canonical Reference  
-**Last Updated:** 2026-10-25  
-**WCAG Reference:** WCAG 2.2 Level AAA  
+**Version:** 1.0.0
+**Status:** Canonical Reference
+**Last Updated:** 2026-10-25
+**WCAG Reference:** WCAG 2.2 Level AAA
 **Part of:** This One Time On Acid Design System
 
 ---
@@ -318,9 +318,9 @@ All original files accessible as pointers to this canonical reference.
 
 ---
 
-**Last Updated:** 2026-10-25  
-**Maintained by:** This One Time On Acid Portfolio Team  
-**Canonical Reference:** Yes  
-**Compliance Level:** WCAG 2.2 AAA  
+**Last Updated:** 2026-10-25
+**Maintained by:** This One Time On Acid Portfolio Team
+**Canonical Reference:** Yes
+**Compliance Level:** WCAG 2.2 AAA
 **N-Document ID:** N002 (Specification 003 - Guidelines Refactor)
 

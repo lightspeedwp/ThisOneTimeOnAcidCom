@@ -1,8 +1,8 @@
 # N018: Backend Stack & Infrastructure Guidelines
 
-**Document ID:** N018  
-**Category:** Organization (Backend Stack)  
-**Authority:** D6 (Backend Stack: Vercel Functions + Supabase + tRPC); D4 (N-Document Approvals)  
+**Document ID:** N018
+**Category:** Organization (Backend Stack)
+**Authority:** D6 (Backend Stack: Vercel Functions + Supabase + tRPC); D4 (N-Document Approvals)
 **Last Updated:** 2026-11-09
 
 ## Purpose

@@ -1,8 +1,8 @@
 # Figma Make Prompt 3A: Reader Access Copy & Forms
 
 **Status**: ➡️ HANDED OVER — reader-access work now continues in [Spec 005](../../005-reader-access/spec.md), which owns its flow, stages and dependencies. Decision 5 was revised on 2026-11-13 (early release; chapters published individually once Ash approves each), so manuscript approval no longer gates these screens. This contract is kept as a source record for Spec 005.
-**Priority**: P1  
-**Prompt ID**: 3A  
+**Priority**: P1
+**Prompt ID**: 3A
 **Type**: reader-access
 
 ---
@@ -21,7 +21,7 @@ Ash approved this wording on 2026-11-13 by choosing the edited draft. It replace
 
 ```text
 Your reading code
-```
+```txt
 
 **Email Body**:
 
@@ -38,14 +38,14 @@ It works once and expires 10 minutes after it was sent.
 Didn't ask for this? You can ignore this email.
 
 — Ash
-```
+```txt
 
 **Footer**:
 
 ```text
 You're getting this because you asked for reading access. Want updates?
 [Join the newsletter]
-```
+```txt
 
 `[CODE]` is the six-digit single-use code. `[Join the newsletter]` links to the Brevo sign-up page (Decision 6) and is optional; requesting a code never subscribes the reader.
 

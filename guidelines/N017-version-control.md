@@ -1,8 +1,8 @@
 # N017: Version Control & Git Workflow Guidelines
 
-**Document ID:** N017  
-**Category:** Organization (Version Control)  
-**Authority:** D4 (N-Document Approvals); CLAUDE.md branch naming patterns  
+**Document ID:** N017
+**Category:** Organization (Version Control)
+**Authority:** D4 (N-Document Approvals); CLAUDE.md branch naming patterns
 **Last Updated:** 2026-11-09
 
 ## Purpose
@@ -40,8 +40,8 @@ perf/image-optimization        # Performance: optimize images
 
 ### Forbidden Prefixes
 
-❌ `claude/` — Reserved for Claude Code  
-❌ `copilot/` — Reserved for GitHub Copilot  
+❌ `claude/` — Reserved for Claude Code
+❌ `copilot/` — Reserved for GitHub Copilot
 ❌ `main` or `develop` — Protected branches
 
 ### Validation
@@ -126,11 +126,11 @@ chore:    Maintenance, dependencies
 
 ### Avoiding Issues
 
-✅ Use descriptive messages  
-✅ Reference related issues  
-✅ Explain the "why" not just the "what"  
-❌ Don't include unrelated changes  
-❌ Don't make giant commits  
+✅ Use descriptive messages
+✅ Reference related issues
+✅ Explain the "why" not just the "what"
+❌ Don't include unrelated changes
+❌ Don't make giant commits
 ❌ Don't force push to shared branches
 
 ## Protected Branches

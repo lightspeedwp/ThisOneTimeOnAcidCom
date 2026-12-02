@@ -1,7 +1,7 @@
 # Quickstart: Figma Make Approval & Execution Flow
 
-**Feature**: Book Website Figma Make Prompt Pack (004)  
-**Date**: 2026-11-09  
+**Feature**: Book Website Figma Make Prompt Pack (004)
+**Date**: 2026-11-09
 **Audience**: Product owners, design leads, development team
 
 ---

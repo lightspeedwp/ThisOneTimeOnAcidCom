@@ -1,8 +1,8 @@
 # N013: State Management Guidelines
 
-**Document ID:** N013  
-**Category:** Organization (State Management)  
-**Authority:** D4 (N-Document Approvals); D6 (Backend Stack: Vercel Functions + Supabase + tRPC)  
+**Document ID:** N013
+**Category:** Organization (State Management)
+**Authority:** D4 (N-Document Approvals); D6 (Backend Stack: Vercel Functions + Supabase + tRPC)
 **Last Updated:** 2026-11-09
 
 ## Purpose

@@ -1,8 +1,8 @@
 # CSS Architecture & Pattern Reference (N003)
 
-**Version:** 1.0.0  
-**Status:** Canonical Reference  
-**Last Updated:** 2026-10-25  
+**Version:** 1.0.0
+**Status:** Canonical Reference
+**Last Updated:** 2026-10-25
 **Part of:** This One Time On Acid Design System
 
 ---
@@ -29,8 +29,8 @@ Block, Element, Modifier (BEM) naming convention ensures predictable, maintainab
 
 ### Structure
 
-**Block:** Standalone component  
-**Element:** Part of a block  
+**Block:** Standalone component
+**Element:** Part of a block
 **Modifier:** Variation or state
 
 ### Naming
@@ -334,8 +334,8 @@ All original files accessible as pointers to this canonical reference.
 
 ---
 
-**Last Updated:** 2026-10-25  
-**Maintained by:** This One Time On Acid Portfolio Team  
-**Canonical Reference:** Yes  
+**Last Updated:** 2026-10-25
+**Maintained by:** This One Time On Acid Portfolio Team
+**Canonical Reference:** Yes
 **N-Document ID:** N003 (Specification 003 - Guidelines Refactor)
 

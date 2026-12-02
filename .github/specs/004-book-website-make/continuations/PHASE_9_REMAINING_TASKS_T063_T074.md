@@ -2,12 +2,12 @@
 
 # Phase 9 Convergence Continuation — Tasks T063–T074
 
-**Session**: Phase 9 Convergence (Remaining)  
-**Branch**: `docs/spec-004-phase9-remaining` (create from `main`)  
-**PR Strategy**: Create single PR after all tasks complete; mark as draft if awaiting review  
-**Status**: Ready to execute T063–T074 (12 remaining tasks)  
-**Completed**: T060–T062 (PR #630 must be merged to main before creating this branch)  
-**Prerequisite**: Verify PR #630 is merged; defer branch creation if not yet landed  
+**Session**: Phase 9 Convergence (Remaining)
+**Branch**: `docs/spec-004-phase9-remaining` (create from `main`)
+**PR Strategy**: Create single PR after all tasks complete; mark as draft if awaiting review
+**Status**: Ready to execute T063–T074 (12 remaining tasks)
+**Completed**: T060–T062 (PR #630 must be merged to main before creating this branch)
+**Prerequisite**: Verify PR #630 is merged; defer branch creation if not yet landed
 **Date**: 2026-11-20
 
 ---
@@ -29,7 +29,7 @@
    - Prompts 3A–3C transferred to Spec 005 ownership
    - Spec 004 scope: Prompts 1, 2A, 2B only
 
-**PR #630**: Phase 9 Convergence (T060–T062)  
+**PR #630**: Phase 9 Convergence (T060–T062)
 Link: https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/pull/630
 
 ---
@@ -208,13 +208,13 @@ Link: https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/pull/630
 
 ### Success Criteria
 
-✅ **All 12 remaining tasks (T063–T074) completed and committed**  
-✅ **spec.md and plan.md reflect final Spec 004 state**  
-✅ **All 7 blocking decisions documented in exports**  
-✅ **Task duplication resolved (T067)**  
-✅ **Phase 8 acceptance gates updated (T068)**  
-✅ **No broken cross-references or stale paths**  
-✅ **Build succeeds after all changes**  
+✅ **All 12 remaining tasks (T063–T074) completed and committed**
+✅ **spec.md and plan.md reflect final Spec 004 state**
+✅ **All 7 blocking decisions documented in exports**
+✅ **Task duplication resolved (T067)**
+✅ **Phase 8 acceptance gates updated (T068)**
+✅ **No broken cross-references or stale paths**
+✅ **Build succeeds after all changes**
 ✅ **PR created and ready for review**
 
 ---
@@ -254,7 +254,7 @@ git push -u origin docs/spec-004-phase9-remaining
 
 # Create PR (after all tasks)
 gh pr create --draft --title "refactor(spec-004): Phase 9 Convergence (T063–T074) — file exports, task closure, and state finalization"
-```
+```txt
 
 ---
 

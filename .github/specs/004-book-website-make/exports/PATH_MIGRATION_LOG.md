@@ -1,8 +1,8 @@
 # Path Migration Log: content/book/ → references/
 
-**Date**: 2026-11-20  
-**Phase**: 9 Convergence (T070)  
-**Migration**: `content/book/` paths → `.github/specs/004-book-website-make/references/`  
+**Date**: 2026-11-20
+**Phase**: 9 Convergence (T070)
+**Migration**: `content/book/` paths → `.github/specs/004-book-website-make/references/`
 **Status**: Corrected 2026-11-20. Spec 004 working files are now migrated; references in source and history files are kept on purpose
 
 
@@ -19,8 +19,8 @@
 
 ## Migration Summary
 
-✅ **Files migrated**: 6 specification files (01–06)  
-✅ **Path references updated**: 12 occurrences across Spec 004 files  
+✅ **Files migrated**: 6 specification files (01–06)
+✅ **Path references updated**: 12 occurrences across Spec 004 files
 ✅ **Broken links verified**: None found
 
 ---
@@ -65,13 +65,13 @@
 
 ```markdown
 - **[01-book-website-specification.md](content/book/01-book-website-specification.md)** — Master execution contract (v1.0.0)
-```
+```txt
 
 **After**:
 
 ```markdown
 - **[01-book-website-specification.md](references/01-book-website-specification.md)** — Master execution contract (v1.0.0)
-```
+```txt
 
 ---
 
@@ -99,5 +99,5 @@
 
 ---
 
-**Prepared by**: Claude Haiku 4.5  
+**Prepared by**: Claude Haiku 4.5
 **Session**: Phase 9 Convergence (T070)

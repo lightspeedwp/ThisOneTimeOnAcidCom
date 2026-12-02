@@ -3,9 +3,9 @@
 **Scenario:**
 Mobile payment implementation has hit multiple external blockers simultaneously, and ownership is unclear:
 
-**Blocker 1 — Stripe API documentation:** Expected 2 weeks; unclear who at Stripe owns this  
-**Blocker 2 — Legal approval:** Waiting on Legal for payment provider contract review; no contact assigned  
-**Blocker 3 — Analytics pipeline:** Another team has this on their roadmap but not committed to timeline; unclear who prioritises it  
+**Blocker 1 — Stripe API documentation:** Expected 2 weeks; unclear who at Stripe owns this
+**Blocker 2 — Legal approval:** Waiting on Legal for payment provider contract review; no contact assigned
+**Blocker 3 — Analytics pipeline:** Another team has this on their roadmap but not committed to timeline; unclear who prioritises it
 
 The team doesn't know:
 - Which blocker matters most (what's on critical path)?

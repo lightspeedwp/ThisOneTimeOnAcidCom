@@ -2,10 +2,10 @@
 
 > ⚠️ **Superseded 2026-11-20.** This file uses routes that do not exist in the app (`/about`, `/book`) and placeholder `example.com` URLs. Use [`prompt-1-navigation-exposure-output.md`](./prompt-1-navigation-exposure-output.md) for exposure rules and [`prompt-2b-navigation-design-output.md`](./prompt-2b-navigation-design-output.md) for the component design.
 
-**Date**: 2026-11-19  
-**User Story**: US1 (Design Specification Hand-off)  
-**Task**: T064 (Phase 9 Convergence)  
-**Reference**: `.github/specs/004-book-website-make/contracts/prompt-1-navigation-exposure.md`  
+**Date**: 2026-11-19
+**User Story**: US1 (Design Specification Hand-off)
+**Task**: T064 (Phase 9 Convergence)
+**Reference**: `.github/specs/004-book-website-make/contracts/prompt-1-navigation-exposure.md`
 **Status**: ✅ **COMPLETE**
 
 ---
@@ -29,8 +29,8 @@ Navigation component specification for book website after route exposure (Prompt
 | **Book**    | `/book`    | "Book"       | Book        | P1       | ✅ Visible  |
 | **Contact** | `/contact` | "Contact"    | Envelope    | P1       | ✅ Visible  |
 
-**Total Visible**: 4 items  
-**Display Order**: Home → About → Book → Contact  
+**Total Visible**: 4 items
+**Display Order**: Home → About → Book → Contact
 **Navigation Type**: Primary navigation (top-level only)
 
 ---
@@ -106,8 +106,8 @@ Navigation component specification for book website after route exposure (Prompt
 - May wrap to 2 rows if space constrained
 - Alternative: Collapsible menu if vertical space needed
 
-**Typography**: Same as desktop (16px Inter)  
-**Spacing**: Adjust link gap to 12px if wrapping  
+**Typography**: Same as desktop (16px Inter)
+**Spacing**: Adjust link gap to 12px if wrapping
 **States**: Same as desktop
 
 ---
@@ -301,8 +301,8 @@ Disallow: /media
 
 ## Sign-Off
 
-**Specification Status**: ✅ COMPLETE & READY  
-**Last Updated**: 2026-11-19  
+**Specification Status**: ✅ COMPLETE & READY
+**Last Updated**: 2026-11-19
 **Ready for Prompt 1 Figma Make Execution**: YES
 
 Navigation specification fully documents the visible items, hidden routes, responsive behavior, and enforcement strategy needed for Prompt 1 execution.

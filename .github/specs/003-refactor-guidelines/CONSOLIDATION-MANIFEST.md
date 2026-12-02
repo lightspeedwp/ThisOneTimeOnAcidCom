@@ -1,8 +1,8 @@
 # Consolidation Manifest: TOA-358 Guidelines Refactor
 ## Phase 2 G-to-N Document Mapping
 
-**Authority:** D4 (Documentation Destinations & N-Document Approvals)  
-**Created:** 2026-11-09  
+**Authority:** D4 (Documentation Destinations & N-Document Approvals)
+**Created:** 2026-11-09
 **Status:** Phase 2A — Active mapping for implementation execution
 
 ---
@@ -81,7 +81,7 @@
 
 ## Phase 3 Deferred N-Documents (N030–N033)
 
-**Authority:** D8 (WordPress & Portfolio Role)  
+**Authority:** D8 (WordPress & Portfolio Role)
 **Rationale:** WordPress not in active stack; deferred for Phase 3 if tech stack changes
 
 | ID | Title | Purpose | Status |
@@ -97,7 +97,7 @@
 
 ### Complete G-to-N Mapping (Extracted from D4.b Evidence)
 
-**Source:** D4.b consolidation strategy; N-document reference list (N001–N029 mapping); validated per consolidation manifest.  
+**Source:** D4.b consolidation strategy; N-document reference list (N001–N029 mapping); validated per consolidation manifest.
 **Purpose:** Enable T024–T027 pointer operations by documenting explicit G→N targets.
 
 | G-Document | N-Target | Pointer Type | Rationale | Status |
@@ -141,9 +141,9 @@
 
 ### Pointer Structure
 
-**File:** `guidelines/{original-name}.md` (Type 1/2 pointer only)  
-**Content:** Redirect per pointer-redirect-contract.md  
-**Example:** `Contributing.md` → pointer → `Version-Control-Git-Workflow.md` (in N017)  
+**File:** `guidelines/{original-name}.md` (Type 1/2 pointer only)
+**Content:** Redirect per pointer-redirect-contract.md
+**Example:** `Contributing.md` → pointer → `Version-Control-Git-Workflow.md` (in N017)
 **Chain depth:** 1-hop maximum (P cannot point to P) per D5
 
 ---
@@ -248,7 +248,7 @@
 
 **Manifest Status:** ✅ READY FOR IMPLEMENTATION
 
-**Next Immediate Step:** Execute T048 (N-document creation)  
+**Next Immediate Step:** Execute T048 (N-document creation)
 1. Create 29 N-documents using outlined specs from N001–N029 above
 2. Commit with evidence: `feat(003-N001-N029): Add approved reference guides per D4`
 3. Unblocks T024–T027 (pointer edits)
@@ -257,6 +257,6 @@
 
 ---
 
-*Manifest Created: 2026-11-09*  
-*Authority: D4 (Owner) & D5 (Implementation Guidance)*  
+*Manifest Created: 2026-11-09*
+*Authority: D4 (Owner) & D5 (Implementation Guidance)*
 *Specification: [spec.md](./spec.md) | [requirements.md](./checklists/requirements.md)*
