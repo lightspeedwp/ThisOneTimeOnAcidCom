@@ -5,7 +5,7 @@ part: 3
 startPage: 58
 title: Berlin calling
 subtitle: "A bicycle, a city discovered just before the world stopped, and the
-freedom to be unapologetically yourself."
+  freedom to be unapologetically yourself."
 ---
 
 Berlin called to me not through brochures or travel blogs, but through stories

@@ -5,7 +5,7 @@ part: 4
 startPage: 74
 title: "The artist's lifestyle"
 subtitle: "Someone at a party told me: 'You live an artist's lifestyle.' They
-were right."
+  were right."
 ---
 
 They meant it as an observation, not a compliment or a criticism — just the

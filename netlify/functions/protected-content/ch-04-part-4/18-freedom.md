@@ -5,7 +5,7 @@ part: 4
 startPage: 85
 title: Freedom as operating principle
 subtitle: "The business, the team, and why freedom isn't the opposite of
-discipline."
+  discipline."
 ---
 
 Freedom shows up everywhere in my life. Berlin: a city that demands difference.

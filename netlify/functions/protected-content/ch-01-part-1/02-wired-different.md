@@ -5,7 +5,7 @@ part: 1
 startPage: 12
 title: Wired different
 subtitle: "ADHD, Aquarius, and the feeling that the world was running on a
-different operating system."
+  different operating system."
 ---
 
 Here's the thing about ADHD that nobody tells you when you're growing up in a

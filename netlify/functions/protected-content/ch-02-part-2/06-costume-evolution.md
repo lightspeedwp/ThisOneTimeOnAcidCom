@@ -5,7 +5,7 @@ part: 2
 startPage: 28
 title: The costume evolution
 subtitle: "From the Chicken Man to the Cow Man — and the identity that was
-building underneath."
+  building underneath."
 ---
 
 It started with a yellow suit from a charity shop and the discovery that a

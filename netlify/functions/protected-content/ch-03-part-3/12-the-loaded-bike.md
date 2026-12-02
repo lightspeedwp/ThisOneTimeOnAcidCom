@@ -5,7 +5,7 @@ part: 3
 startPage: 61
 title: The loaded bike
 subtitle: "UV paints, brush kit, mirror stand, camping gear, touring panniers.
-40 kilograms. Everything an artist needs, on two wheels."
+  40 kilograms. Everything an artist needs, on two wheels."
 ---
 
 When I cycle to a festival, the journey becomes part of the art. Hundreds of

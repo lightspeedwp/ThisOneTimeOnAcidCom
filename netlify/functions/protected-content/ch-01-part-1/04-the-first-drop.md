@@ -5,7 +5,7 @@ part: 1
 startPage: 18
 title: The first drop
 subtitle: "Every journey starts somewhere impossible. This one started on a
-dancefloor in the Western Cape bush."
+  dancefloor in the Western Cape bush."
 ---
 
 In 1999 I enrolled at Daemelin College to study marketing while training

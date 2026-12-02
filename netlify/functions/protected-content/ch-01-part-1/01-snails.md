@@ -5,7 +5,7 @@ part: 1
 startPage: 9
 title: Snails in the garden
 subtitle: "An only child in a small Afrikaans town, building worlds nobody asked
-for."
+  for."
 ---
 
 I was born in Paarl, a small town in the Western Cape of South Africa,

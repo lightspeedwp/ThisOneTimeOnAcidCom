@@ -5,7 +5,7 @@ part: 3
 startPage: 47
 title: "Six Cats: the green garden"
 subtitle: "A garden in Cape Town, nearly 20 years of growing experience, and a
-cannabis club born in May 2019."
+  cannabis club born in May 2019."
 ---
 
 I've always had green fingers. Long before Six Cats had a name or a website or a

@@ -5,7 +5,7 @@ part: 1
 startPage: 15
 title: Half colours
 subtitle: "Racing bicycles, the 2 o'clock club, and finding the first thing that
-matched the wiring."
+  matched the wiring."
 ---
 
 While the classroom was a struggle, the sports field was where I thrived. I

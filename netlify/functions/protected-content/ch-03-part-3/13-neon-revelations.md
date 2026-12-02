@@ -5,7 +5,7 @@ part: 3
 startPage: 64
 title: Neon revelations
 subtitle: "The night Ash picked up UV paint and discovered his voice wasn't in
-words."
+  words."
 ---
 
 July 2019. A psytrance gathering somewhere in Berlin. I picked up UV-reactive

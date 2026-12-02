@@ -5,7 +5,7 @@ part: 2
 startPage: 41
 title: Island time
 subtitle: "Thailand, the island that became a second home, and the road to 7,000
-kilometres."
+  kilometres."
 ---
 
 I travelled to Thailand for the first time in 2005. Met my friend Mel Heinz and

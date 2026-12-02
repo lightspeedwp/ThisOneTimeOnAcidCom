@@ -5,7 +5,7 @@ part: 4
 startPage: 98
 title: The cumulative effect
 subtitle: "It's never one moment. It's the thousand moments that suddenly
-click."
+  click."
 ---
 
 It is never one thing. Usually it is the culmination of many experiences over a

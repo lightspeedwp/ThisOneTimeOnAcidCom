@@ -5,7 +5,7 @@ part: 2
 startPage: 22
 title: Eighty-six hours
 subtitle: "A bus to Zambia, three border crossings, and three and a half minutes
-that rearranged everything."
+  that rearranged everything."
 ---
 
 Solipse. The solar eclipse festival in Zambia, 2001. The first international
