@@ -31,17 +31,17 @@ export function AboutAshPage() {
       "@context": "https://schema.org",
       "@type": "ProfilePage",
       "name": "About Ash Shaw",
-      "url": "https://ashshaw.com/about-ash",
+      "url": "https://thisonetimeonacid.com/about-ash",
       "description": "Writer, UV artist, founder, cyclist, speaker, traveller, and builder of strange, vivid, meaningful things.",
       "mainEntity": {
         "@type": "Person",
         "name": "Ash Shaw",
-        "url": "https://ashshaw.com",
-        "image": "https://ashshaw.com/og-image.svg",
+        "url": "https://thisonetimeonacid.com",
+        "image": "https://thisonetimeonacid.com/og-image.svg",
         "jobTitle": "Author & Makeup Artist",
         "description": "South African writer and multidisciplinary creative. Author of 'This one time on acid...' — a hybrid memoir about subculture, creativity, and becoming fully yourself.",
         "workLocation": { "@type": "City", "name": "Berlin" },
-        "sameAs": ["https://instagram.com/ashshaw_makeup", "https://ashshaw.com"]
+        "sameAs": ["https://instagram.com/ashshaw_makeup", "https://thisonetimeonacid.com"]
       }
     });
     return function() { setSchema(null); };

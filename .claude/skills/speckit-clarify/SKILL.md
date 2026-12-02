@@ -1,1 +1,1 @@
-../../.agents/skills/speckit-clarify/SKILL.md
+../../../.agents/skills/speckit-clarify/SKILL.md

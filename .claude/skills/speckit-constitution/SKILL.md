@@ -1,1 +1,1 @@
-../../.agents/skills/speckit-constitution/SKILL.md
+../../../.agents/skills/speckit-constitution/SKILL.md

@@ -1,1 +1,1 @@
-../../.agents/skills/speckit-converge/SKILL.md
+../../../.agents/skills/speckit-converge/SKILL.md

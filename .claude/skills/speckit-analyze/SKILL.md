@@ -1,1 +1,1 @@
-../../.agents/skills/speckit-analyze/SKILL.md
+../../../.agents/skills/speckit-analyze/SKILL.md
