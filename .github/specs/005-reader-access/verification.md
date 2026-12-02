@@ -14,6 +14,7 @@
 | Consent separation | Access never creates newsletter subscription; double opt-in/unsubscribe separate | ✅ | Separate provider authority |
 | Accessibility | ✅ Code review complete; 2 recommendations (non-blocking); AAA target | [accessibility-audit.md](./accessibility-audit.md) | Separate review authority |
 | Deployment | Infrastructure validated; main push trigger confirmed; deployment docs ready | ✅ Netlify is the production host ([deployment-validation.md](deployment-validation.md)); Vercel builds PR previews | Release authority |
+| **Regression baseline (RA-T017)** | **Run RA test suite; Constitution I/VII layered testing** | **✅ PASSED (2026-12-02):** 20 test files, 265 tests passed, 12 skipped, 0 failed. Baseline established. | Constitution I/VII |
 
 ---
 
