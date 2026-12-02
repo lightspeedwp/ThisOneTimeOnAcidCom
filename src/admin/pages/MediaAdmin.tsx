@@ -24,6 +24,23 @@ export const MediaAdmin: React.FC = () => {
     setLoading(false);
   }, []);
 
+  useEffect(() => {
+    // Handle navigation hash changes
+    const handleHashChange = () => {
+      const hash = window.location.hash.slice(1) as AdminPage;
+      const validPages: AdminPage[] = ['dashboard', 'upload', 'assets', 'settings'];
+      if (validPages.includes(hash)) {
+        setCurrentPage(hash);
+      }
+    };
+
+    window.addEventListener('hashchange', handleHashChange);
+    // Sync current hash on mount
+    handleHashChange();
+
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
   const handleLogout = () => {
     setAuthenticated(false);
   };

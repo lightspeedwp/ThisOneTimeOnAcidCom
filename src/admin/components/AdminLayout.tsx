@@ -28,6 +28,14 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
 
   return (
     <div className="flex h-screen bg-gray-50">
+      {/* Skip to main content link */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-0 focus:left-0 focus:z-50 focus:p-4 focus:bg-blue-600 focus:text-white focus:rounded"
+      >
+        Skip to main content
+      </a>
+
       {/* Sidebar */}
       <aside className="w-64 bg-white shadow-sm border-r border-gray-200">
         <div className="p-6">
@@ -109,7 +117,9 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
         </header>
 
         {/* Content Area */}
-        <div className="flex-1 overflow-auto p-6">{children}</div>
+        <div id="main-content" className="flex-1 overflow-auto p-6" tabIndex={-1}>
+          {children}
+        </div>
       </main>
     </div>
   );
