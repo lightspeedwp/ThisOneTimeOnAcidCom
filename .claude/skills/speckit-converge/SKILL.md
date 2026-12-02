@@ -1,1 +1,1 @@
-404: Not Found
+../../../.agents/skills/speckit-converge/SKILL.md

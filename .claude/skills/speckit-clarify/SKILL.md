@@ -1,1 +1,1 @@
-404: Not Found
+../../../.agents/skills/speckit-clarify/SKILL.md
