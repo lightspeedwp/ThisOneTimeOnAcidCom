@@ -102,7 +102,15 @@ export default function ReadTheDraftPage() {
       const data = await response.json();
 
       if (!data.success) {
-        setVerifyError(data.message || 'Verification failed. Please try again.');
+        // Check if error is due to token expiry
+        if (data.code === 'TOKEN_EXPIRED') {
+          setVerifyError(
+            'Your verification link has expired (links are valid for 24 hours). ' +
+            'Please sign up again below to receive a new link.'
+          );
+        } else {
+          setVerifyError(data.message || 'Verification failed. Please try again.');
+        }
         return;
       }
 
