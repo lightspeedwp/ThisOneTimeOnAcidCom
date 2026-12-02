@@ -1,0 +1,266 @@
+# Phase 2c: Media Library Asset Management Foundation (T023–T028)
+
+**Status:** Foundation specification — Ready for implementation  
+**Date:** 2026-12-02  
+**Phase:** 2c (Asset Management Layer)  
+**Branch:** `feat/media-library-phase2c-asset-mgmt`  
+**Base:** Phase 2a + 2b merged to `main` (commit ead4d46+)
+
+---
+
+## Overview
+
+**Phase 2c Goal:** Build the core asset management layer enabling storage organization, metadata persistence, gallery CRUD operations, and basic search indexing.
+
+**Completion Status:**
+- ✅ Phase 2a (Admin UI Foundation): Merged to main
+- ✅ Phase 2b (Upload System): Merged to main  
+- 🔄 Phase 2c (Asset Management): In progress (T023–T028)
+
+**What Phase 2c Delivers:**
+1. Storage architecture for asset organization (T023)
+2. Metadata models and persistence layer (T024)
+3. Gallery CRUD operations (read, list, search) (T025)
+4. Asset search indexing infrastructure (T026)
+5. Error handling and retry logic (T027)
+6. Documentation and testing framework (T028)
+
+---
+
+## Tasks T023–T028: Asset Management Foundation
+
+### T023: Storage Architecture
+**Purpose:** Organize uploaded assets with consistent naming, versioning, and retrieval paths.
+
+**Scope:**
+- Define asset storage structure in Netlify Blobs
+- Implement versioning strategy (e.g., `/assets/v1/{assetId}/{filename}`)
+- Create storage adapter for unified access patterns
+- Handle concurrent writes and atomic operations
+
+**Acceptance Criteria:**
+- ✅ Storage paths are deterministic and versioned
+- ✅ Asset metadata stored separately from binary (Blobs key-value model)
+- ✅ Concurrent upload/retrieval operations use atomic writes
+- ✅ 10+ tests for path generation, versioning, concurrent access
+
+**Definition of Done:**
+- Code merged to feat/media-library-phase2c-asset-mgmt
+- All tests passing (100% coverage)
+- Storage adapter fully documented
+
+---
+
+### T024: Metadata Models & Persistence
+**Purpose:** Store and retrieve asset metadata with WCAG compliance, usage tracking, and audit trails.
+
+**Scope:**
+- Define AssetMetadata schema (extend Phase 1 catalogue entry)
+- Implement CRUD operations for metadata
+- Add audit timestamps (created_at, updated_at, retired_at)
+- Support mutable fields: usages[], caption, credits, rights_notes
+- Persist to Netlify Blobs with strong consistency
+
+**Acceptance Criteria:**
+- ✅ Metadata schema includes all Phase 1 catalogue fields + mutable extensions
+- ✅ Create/read/update/delete operations tested (12+ test cases)
+- ✅ Audit trail captures changes with timestamps
+- ✅ Mutable fields constrained (no mutation of immutable fields)
+
+**Definition of Done:**
+- Metadata adapter merged to branch
+- Database migrations documented
+- 15+ tests covering CRUD, validation, audit logging
+
+---
+
+### T025: Gallery CRUD Operations
+**Purpose:** Implement asset list, detail view, and search retrieval for admin gallery.
+
+**Scope:**
+- GET `/api/media` with pagination (limit, offset, sort)
+- GET `/api/media/{assetId}` with metadata + binary retrieval
+- Support filtering by asset type, status, usage context
+- Implement pagination for browsing large asset collections
+- Include full-text search preparation (index fields)
+
+**Acceptance Criteria:**
+- ✅ List endpoint supports pagination (default limit 20, max 100)
+- ✅ Detail endpoint returns metadata + binary in single request
+- ✅ Filtering by type, status, usage works
+- ✅ Performance: list <1s, detail <500ms for 50 MiB asset
+- ✅ 20+ tests for pagination, filtering, edge cases
+
+**Definition of Done:**
+- Endpoints merged to branch
+- API contracts validated
+- E2E tests confirm gallery browsing workflow
+
+---
+
+### T026: Search Indexing Infrastructure
+**Purpose:** Prepare asset search with full-text indexing on metadata fields.
+
+**Scope:**
+- Define searchable fields: filename, alt_text, caption, credits, provenance
+- Implement in-memory search index (phase 2c) or Netlify search integration (phase 2d)
+- Build search query parser (AND/OR operators, field-specific search)
+- Support substring matching on filename/alt_text
+- Lazy index rebuild on asset changes
+
+**Acceptance Criteria:**
+- ✅ Search index includes all required fields
+- ✅ Query parser handles basic operators
+- ✅ Substring search works (e.g., "book" matches "handbook.jpg")
+- ✅ Index refreshes atomically on asset create/update/retire
+- ✅ 15+ tests for indexing, query parsing, search results
+
+**Definition of Done:**
+- Search infrastructure merged to branch
+- Query language documented
+- Performance baseline captured (search <200ms for 1000 assets)
+
+---
+
+### T027: Error Handling & Retry Logic
+**Purpose:** Handle transient failures and provide graceful degradation.
+
+**Scope:**
+- Classify errors: transient (network, timeout) vs permanent (validation, auth)
+- Implement exponential backoff for retryable operations
+- Add circuit breaker for Netlify Blobs failures
+- Provide user-facing error messages per error type
+- Log errors with context for debugging
+
+**Acceptance Criteria:**
+- ✅ Transient errors retry up to 3 times with exponential backoff
+- ✅ Permanent errors fail fast with clear messages
+- ✅ Circuit breaker prevents cascading failures
+- ✅ Error logs capture operation, context, stack trace
+- ✅ 18+ tests for error scenarios, retries, circuit breaker
+
+**Definition of Done:**
+- Error handler merged to branch
+- Error classification documented
+- Logging infrastructure integrated
+
+---
+
+### T028: Documentation & Testing Framework
+**Purpose:** Establish testing patterns and document Phase 2c architecture.
+
+**Scope:**
+- Create testing patterns for CRUD operations
+- Document storage adapter interface
+- Write architecture guide for Phase 2d
+- Establish performance baselines (storage, search, retrieval)
+- Create troubleshooting guide for common issues
+
+**Acceptance Criteria:**
+- ✅ Architecture guide covers storage, metadata, CRUD, search
+- ✅ Testing guide includes unit, integration, E2E patterns
+- ✅ Performance baselines documented (latency, throughput)
+- ✅ Troubleshooting guide covers common failure modes
+- ✅ All code comments follow project conventions
+
+**Definition of Done:**
+- Documentation merged to .github/specs/002-media-library/PHASE2C-ARCHITECTURE.md
+- Testing patterns established in phase2c branch
+- Performance baselines in PHASE2C-PROGRESS.md
+
+---
+
+## Success Criteria
+
+| Criterion | Status | Evidence |
+|-----------|--------|----------|
+| **SC-C1:** All T023–T028 tasks have acceptance criteria met | 🔄 In progress | Will verify after implementation |
+| **SC-C2:** 100+ unit tests for asset management layer | 🔄 In progress | Test coverage report on merge |
+| **SC-C3:** Performance baselines established (storage <100ms, search <200ms) | 🔄 In progress | Benchmark results on merge |
+| **SC-C4:** WCAG 2.2 AA compliance for gallery UI | 🔄 In progress | Accessibility audit report |
+| **SC-C5:** Documentation complete (architecture, testing, troubleshooting) | 🔄 In progress | .md files in .github/specs/002-media-library/ |
+| **SC-C6:** All CI checks green (build, tests, lint, accessibility) | 🔄 Pending | CI workflow results on PR |
+
+---
+
+## Phase 2c → Phase 2d Handoff
+
+After Phase 2c merges, Phase 2d (Polish & Performance) will:
+
+1. **Accessibility Review (T032):** Full WCAG 2.2 AA audit of asset gallery UI
+2. **Performance Tuning (T033):** Optimize search, pagination, concurrent uploads
+3. **Error Recovery (T034):** Enhance retry logic, user feedback, logging
+4. **Documentation Polish (T035):** Final documentation, deployment checklist
+5. **Testing Polish (T036):** E2E test suite for complete media library workflow
+6. **Release Prep (T037):** Version bump, CHANGELOG, release notes
+
+**Timeline:** Phase 2d targets completion by end of 2026.
+
+---
+
+## Architecture Preview
+
+### Storage & Retrieval
+
+```typescript
+// Asset storage in Netlify Blobs
+interface AssetStorage {
+  binary: Blob;        // /assets/v1/{assetId}/{filename}
+  metadata: JSON;      // /assets/v1/{assetId}/metadata.json
+  index: SearchIndex;  // /search-index/v1/assets.json (lazy-built)
+}
+```
+
+### Metadata Schema (T024)
+
+```typescript
+interface AssetMetadata {
+  // Immutable (from Phase 1)
+  assetId: string;
+  content_hash: string;
+  filename: string;
+  format: 'image' | 'video' | 'document' | 'other';
+  size_bytes: number;
+  created_at: ISO8601;
+
+  // Mutable (Phase 2c)
+  usages: string[];        // e.g., ['book-cover', 'social']
+  caption: string;         // Editorial label
+  credits: string;         // Creator attribution
+  rights_notes: string;    // Licensing info
+  
+  // Lifecycle
+  status: 'active' | 'retired';
+  updated_at: ISO8601;
+  retired_at?: ISO8601;
+}
+```
+
+### CRUD Endpoints
+
+| Operation | Endpoint | Method | Phase |
+|-----------|----------|--------|-------|
+| List assets | `/api/media` | GET | 2c |
+| Get asset detail | `/api/media/{id}` | GET | 2c |
+| Update metadata | `/api/media/{id}` | PATCH | 2c |
+| Retire asset | `/api/media/{id}` | DELETE | 2c |
+| Search assets | `/api/media/search` | POST | 2c |
+
+---
+
+## Resources & References
+
+- **Previous Phase Docs:** See `.github/specs/002-media-library/PHASE2A-FOUNDATION.md`, `PHASE2B-UPLOAD-STATUS.md`
+- **Phase 1 Contracts:** `.github/specs/002-media-library/contracts/`
+- **Data Model:** `.github/specs/002-media-library/data-model.md`
+- **Phase 2 Plan:** `.github/specs/002-media-library/plan-phase2.md`
+
+---
+
+**Next Step:** Run `/speckit-clarify` to resolve ambiguities, then `/speckit-plan` for detailed task breakdown.
+
+---
+
+*Phase 2c specification created 2026-12-02 by Claude Haiku 4.5*  
+*Branch: feat/media-library-phase2c-asset-mgmt*  
+*Base: main (Phase 2a + 2b merged)*
