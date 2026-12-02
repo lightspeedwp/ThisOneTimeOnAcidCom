@@ -10,9 +10,14 @@ globalThis.jest = {
   resetAllMocks: vi.resetAllMocks,
   restoreAllMocks: vi.restoreAllMocks,
   mocked: vi.mocked,
+  // Support for jest.expect().toHaveBeenCalled() etc
+  mocks: vi.mocks,
+  // Deprecated methods for compatibility
+  createMockFromModule: vi.createMockFromModule,
 } as any;
 
 // Auto-restore mocks between tests
 afterEach(() => {
   vi.clearAllMocks();
+  vi.restoreAllMocks();
 });

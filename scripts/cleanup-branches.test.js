@@ -26,9 +26,12 @@ import { REASON_CODES, PROTECTED_BRANCHES, AVG_STORAGE_BYTES_PER_COMMIT } from '
 import fs from 'fs';
 import path from 'path';
 import os from 'os';
-import { execFileSync } from 'child_process';
+import childProcess from 'child_process';
+import { vi } from 'vitest';
 
-jest.mock('child_process');
+vi.mock('child_process');
+
+const { execFileSync } = vi.mocked(childProcess);
 
 // ============================================================================
 // Helpers for testing

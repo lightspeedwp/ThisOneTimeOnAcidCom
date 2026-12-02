@@ -3,7 +3,8 @@
  * Tests git merge status, commit counting, and branch metadata functions.
  */
 
-import { execFileSync, spawnSync } from 'child_process';
+import childProcess from 'child_process';
+import { vi } from 'vitest';
 import {
   getBaseRef,
   getMergeStatus,
@@ -13,7 +14,9 @@ import {
   getLastCommitHash
 } from './git-merge-utils.js';
 
-jest.mock('child_process');
+vi.mock('child_process');
+
+const { execFileSync, spawnSync } = vi.mocked(childProcess);
 
 describe('Git Merge Utilities', () => {
   beforeEach(() => {

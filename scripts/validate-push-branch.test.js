@@ -15,8 +15,12 @@ import {
 import { Readable } from 'stream';
 import childProcess from 'child_process';
 import * as fs from 'fs';
+import { vi } from 'vitest';
 
 describe('validate-push-branch', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
 
   describe('extractBranchName', () => {
     test('extracts branch name from full git ref', () => {
