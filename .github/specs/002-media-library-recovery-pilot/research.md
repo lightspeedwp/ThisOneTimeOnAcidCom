@@ -24,7 +24,7 @@
 
 **Implementation**:
 - Use Node.js native timer queue (no external library)
-- Shared token bucket: 1 token = 1 API call; refill at 10 tokens/minute
+- Shared rate-limit bucket: 1 request unit = 1 API call; refill at 10 units/minute
 - On 429 or 503 response: Parse Retry-After header, apply exponential backoff, retry up to 4 times
 - On persistent failure (4 retries exhausted): Mark asset as `"fallback"`, log error
 
