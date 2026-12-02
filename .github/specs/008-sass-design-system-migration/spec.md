@@ -1,0 +1,347 @@
+# Specification 008: SASS Design System Migration
+
+**Status:** Draft  
+**Owner:** @ashley  
+**Created:** 2026-12-02  
+**Branch:** `feat/sass-design-system-migration`  
+**Spec ID:** 008-sass-design-system-migration
+
+---
+
+## Executive Summary
+
+Migrate ThisOneTimeOnAcidCom's CSS to SASS/SCSS with strict design system governance. Transform the hand-maintained CSS into a programmatically enforced design token system where all styling is generated from SASS variables and mixins. Implement token linting to prevent style drift, preserve visual consistency with shadcn/ui, and add build-time validation to ensure compliance.
+
+---
+
+## Vision & Goals
+
+**Vision:**  
+A single source of truth for design tokens (colors, spacing, typography, shadows) where the design system is **enforced at build time**, not maintained by hand.
+
+**Goals:**
+1. 🎯 Eliminate manual CSS maintenance burden
+2. 🎯 Prevent inconsistent token usage across components
+3. 🎯 Enable rapid design system updates (single point of change)
+4. 🎯 Establish governance rules that fail the build if violated
+5. 🎯 Maintain 100% visual parity with current shadcn/ui theme
+
+---
+
+## Problem Statement
+
+**Current State:**
+- CSS is hand-written in `src/styles/default-shadcn-theme.css`
+- No programmatic enforcement of design tokens (colors, spacing, typography)
+- Magic numbers and undeclared color values scattered across components
+- Risk of inconsistent values being introduced by developers
+- Difficult to audit whether all colors/spacing follow the design system
+- Build chain has no validation of design system compliance
+- Design updates require manual edits across multiple files
+
+**Pain Points:**
+- Developers don't know which colors are "approved" vs. one-off overrides
+- No clear token taxonomy or naming conventions
+- Shadow definitions, border radii, and other tokens lack governance
+- CSS-in-JS and scoped styles make token reuse difficult
+- No way to enforce "use the token system or fail CI/CD"
+
+**Desired State:**
+- All CSS is generated from SASS/SCSS token system
+- Design tokens (colors, spacing, typography, shadows) live in a single SCSS file
+- Linting rules enforce token usage (e.g., no hardcoded colors)
+- Build fails if CSS violates token constraints
+- Developers have clear, documented patterns for extending the design system
+- Design changes update once, everywhere
+
+---
+
+## Scope
+
+### In Scope ✅
+
+1. **SASS/SCSS Structure**
+   - Migrate `src/styles/default-shadcn-theme.css` → SASS structure
+   - Create `src/styles/tokens/` directory for centralized token definitions
+   - Establish SCSS variable naming conventions (e.g., `$color-primary`, `$spacing-unit`)
+   - Create mixin library for common patterns (buttons, cards, responsive layouts)
+
+2. **Design Tokens**
+   - **Colors:** Primary, secondary, accent, backgrounds, borders, text (map all current shadcn values)
+   - **Spacing:** Base unit (8px), scale factors (0.5x to 4x)
+   - **Typography:** Font sizes, weights, line heights, letter spacing
+   - **Shadows:** Box shadows (depth levels 1–4)
+   - **Border Radii:** Small, medium, large (rounded corner scales)
+   - **Z-index:** Layer system for stacking contexts
+   - **Transitions:** Standard easing functions and durations
+
+3. **Token Governance**
+   - Create `src/styles/_tokens.scss` as single source of truth
+   - Document token taxonomy (clear naming: color, spacing, typography, shadow, etc.)
+   - Establish add/modify/deprecate process for new tokens
+   - Create SCSS linter rules (stylelint + custom rules)
+
+4. **Build Validation**
+   - Integrate stylelint to enforce token usage
+   - Fail build if CSS contains hardcoded colors (not from token)
+   - Fail build if CSS uses undeclared spacing values
+   - Custom validator to audit generated CSS for compliance
+
+5. **Documentation**
+   - `src/styles/README.md` documenting token system and usage patterns
+   - Examples for each token type (colors, spacing, typography)
+   - Guidelines for extending the design system
+   - Deprecation and migration guide for future updates
+
+6. **Build Chain Integration**
+   - Update `package.json` scripts to compile SCSS → CSS
+   - Configure stylelint with design system rules
+   - Add pre-commit hook to lint styles
+   - CI/CD validation step to ensure all CSS is compliant
+
+### Out of Scope ❌
+
+- Restructuring components or HTML markup
+- Changing existing design decisions (colors, spacing values remain identical)
+- Updating component tests (CSS is implementation detail)
+- Migrating inline styles or CSS-in-JS patterns (focus on global styles)
+- Creating new shadcn/ui themes (preserve current theme 1:1)
+- Integrating design tokens into Figma or design tools (future work)
+
+---
+
+## Success Criteria
+
+### Functional Criteria
+
+| # | Criterion | Measurement | Pass/Fail |
+|---|-----------|-------------|-----------|
+| 1 | All CSS generated from SASS | No hand-written CSS rules outside token system | ✓ |
+| 2 | Zero visual regression | Pixel-perfect visual match with current shadcn theme | ✓ |
+| 3 | Tokens centralized | All design values live in `src/styles/_tokens.scss` | ✓ |
+| 4 | Build fails on non-compliance | CI rejects CSS with hardcoded values or missing tokens | ✓ |
+| 5 | Linting enforced | Pre-commit hook runs stylelint; developers can't bypass | ✓ |
+| 6 | Token taxonomy documented | README explains naming conventions and usage patterns | ✓ |
+
+### Non-Functional Criteria
+
+| # | Criterion | Target | Notes |
+|---|-----------|--------|-------|
+| 7 | Build time impact | ≤ 2% increase | Compilation overhead acceptable |
+| 8 | Bundle size | ≤ 2% change | Generated CSS should not bloat |
+| 9 | TypeScript integration | Optional; nice-to-have | Allow tokens in JS as `const` exports |
+| 10 | Accessibility preserved | WCAG 2.2 AA | No contrast or semantic changes |
+
+### Developer Experience
+
+| # | Criterion | Implementation |
+|---|-----------|----------------|
+| 11 | Clear guidelines | Docs explain how to use tokens vs. create new ones |
+| 12 | Easy to extend | Adding a color takes < 2 minutes (add to `_tokens.scss`, done) |
+| 13 | Discoverable tokens | Token list in README or generated docs site |
+| 14 | IDE support | SCSS variables autocomplete in editor |
+
+---
+
+## Assumptions & Dependencies
+
+### Assumptions
+
+1. **shadcn/ui theme is canonical:**  
+   We'll extract all color values from current `default-shadcn-theme.css` as-is; no redesign.
+
+2. **Build chain supports SCSS:**  
+   We use a build tool (Webpack, Vite, etc.) that can compile `.scss` → `.css`.
+
+3. **No breaking changes to component API:**  
+   CSS changes are internal; component props, classes, and HTML remain unchanged.
+
+4. **Team familiar with SASS syntax:**  
+   No training needed; team has SASS/SCSS knowledge or can learn on the job.
+
+5. **stylelint available:**  
+   Project can use stylelint (or similar CSS linter) for governance rules.
+
+6. **Figma not currently in sync:**  
+   Per CLAUDE.md, Figma Make was withdrawn; this spec focuses on codebase governance only.
+
+### Dependencies
+
+| Dependency | Type | Status | Notes |
+|------------|------|--------|-------|
+| Node.js / npm | Infrastructure | ✓ | Already in place |
+| SASS compiler | Build | ⚠️ Required | `sass` or `node-sass` package |
+| stylelint | Build | ⚠️ Required | CSS linting validation |
+| GitHub Actions CI | Infrastructure | ✓ | Needed for build validation |
+| shadcn/ui theme values | Data | ✓ | Extract from current CSS |
+
+---
+
+## Technical Approach
+
+### High-Level Architecture
+
+```
+src/styles/
+├── _tokens.scss           ← Central token definitions
+│   ├── colors
+│   ├── spacing
+│   ├── typography
+│   ├── shadows
+│   └── other (z-index, borders, etc.)
+├── _mixins.scss           ← Reusable patterns
+├── _base.scss             ← Global resets, base styles
+├── components/            ← Component-specific styles (future)
+├── default-shadcn-theme.scss  ← Compiled from tokens
+└── README.md              ← Token documentation
+```
+
+### Token File Example Structure
+
+```scss
+// src/styles/_tokens.scss
+
+// Colors
+$color-primary: #0070f3;
+$color-secondary: #666;
+$color-success: #00b341;
+// ... (extracted from current theme)
+
+// Spacing (8px base unit)
+$spacing-xs: 0.25rem;  // 4px
+$spacing-sm: 0.5rem;   // 8px
+$spacing-md: 1rem;     // 16px
+// ...
+
+// Typography
+$font-primary: 'Inter', sans-serif;
+$font-size-sm: 0.875rem;
+$font-size-base: 1rem;
+// ...
+
+// Shadows
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+$shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+// ...
+```
+
+### Implementation Phases
+
+1. **Phase 1: Token Extraction & SCSS Structure**
+   - Audit current CSS to extract all color, spacing, typography values
+   - Create `_tokens.scss` with all design values as SASS variables
+   - Create mixin library for reusable patterns
+   - Set up build to compile SCSS
+
+2. **Phase 2: Gradual Migration**
+   - Migrate core styles (base, typography, colors)
+   - Test visual regression
+   - Set up stylelint with initial rules
+
+3. **Phase 3: Governance & Validation**
+   - Add strict linting rules (no hardcoded colors, etc.)
+   - Configure build validation
+   - Add pre-commit hook
+
+4. **Phase 4: Documentation & Rollout**
+   - Write token documentation
+   - Create examples for developers
+   - Merge to `main` with CI/CD validation
+
+---
+
+## Success Metrics & KPIs
+
+| Metric | Target | Measurement |
+|--------|--------|-------------|
+| **CSS Lines Removed** | > 30% reduction in hand-written CSS | Line count before/after |
+| **Build Pass Rate** | 100% | CI/CD enforces token compliance |
+| **Visual Regression** | 0 bugs | QA verification + visual testing |
+| **Developer Satisfaction** | > 80% find it easier to extend styles | Team survey post-launch |
+| **Token Reuse Rate** | > 95% of CSS values come from tokens | Linter audit |
+| **Build Time Impact** | ≤ 2% increase | Benchmark before/after |
+
+---
+
+## Risks & Mitigation
+
+| Risk | Impact | Likelihood | Mitigation |
+|------|--------|------------|-----------|
+| Visual regression during migration | High | Medium | Pixel-perfect QA testing; side-by-side comparison |
+| Build tool incompatibility | Medium | Low | Test SCSS compilation with current build setup first |
+| Developer resistance to new system | Medium | Low | Clear documentation + examples; pair programming during launch |
+| Performance regression | Low | Low | Bundle size analysis; benchmark before/after |
+| Token naming conflicts | Low | Medium | Establish clear naming convention early; document |
+
+---
+
+## Open Questions & Decisions
+
+1. **SASS Compiler Choice:**  
+   Should we use `sass` (Dart), `node-sass` (deprecated), or the project's existing compiler?  
+   → **Decision Needed:** Check build config and decide.
+
+2. **Token Format for JavaScript:**  
+   Should tokens also be exported as JavaScript constants (e.g., `export const colorPrimary = '#0070f3'`)?  
+   → **Decision Needed:** May improve dev experience; requires build step.
+
+3. **Component-Level Styles:**  
+   Should component styles stay in global SCSS, or move to component-scoped SCSS modules?  
+   → **For Now:** Global styles; component organization is Phase 2+.
+
+4. **Deprecation Process:**  
+   How do we handle old tokens when the design system evolves?  
+   → **For Now:** Mark as `@deprecated` in comments; plan full strategy in plan.md.
+
+---
+
+## Related Work & Context
+
+- **Spec 001:** Repository Governance & Agentic Workflows (MERGED)
+- **Spec 002:** Media Library Strategy (DRAFT)
+- **Spec 003:** Guidelines Refactor (IMPLEMENTED)
+- **CLAUDE.md:** Specifies UK English, ESLint + Prettier, shadcn/ui conventions
+- **Current Theme:** `src/styles/default-shadcn-theme.css` (baseline for extraction)
+
+---
+
+## Next Steps
+
+1. ✅ **Specification Approved:** Review this spec.md for completeness
+2. ⏭️ **Run `/speckit-clarify`:** Resolve ambiguities and open questions
+3. ⏭️ **Run `/speckit-plan`:** Create detailed implementation plan with phases
+4. ⏭️ **Run `/speckit-tasks`:** Break into actionable tasks for dev team
+5. ⏭️ **Implementation:** Follow plan and execute tasks
+6. ⏭️ **Merge to main:** Create PR, QA verification, merge
+
+---
+
+## Appendix
+
+### A. Current CSS File Audit
+
+**Location:** `src/styles/default-shadcn-theme.css`  
+**Responsibility:** Extract color, spacing, typography values to `_tokens.scss`  
+**Output:** Token inventory with all current values
+
+### B. SASS Compiler Compatibility
+
+**Check:** Ensure selected compiler supports:
+- SCSS syntax (nested selectors, variables, mixins)
+- CSS4 custom properties (CSS variables) in output
+- Sourcemaps for debugging
+- Watch mode for development
+
+### C. Styling Linting Rules
+
+**To Define in plan.md:**
+- No hexadecimal colors except in `_tokens.scss`
+- No hardcoded spacing (px values) except in tokens
+- Font sizes must use token variables
+- Shadow definitions must reference `$shadow-*` variables
+
+---
+
+**Specification Version:** 1.0  
+**Last Updated:** 2026-12-02  
+**Next Review:** After `/speckit-clarify` completion
