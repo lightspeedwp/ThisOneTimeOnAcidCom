@@ -120,15 +120,15 @@
 
 ### Implementation for User Story 3
 
-- [ ] T033 [P] [US3] Implement chapter navigation logic in `src/lib/chapter-navigation.ts` with: next/previous chapter functions, bounds checking (disable prev on first, disable next on last), chapter position reset to top
-- [ ] T034 [P] [US3] Create useBookmarks hook in `src/hooks/useBookmarks.ts` that: reads/writes `toa_bookmarks` from localStorage, provides add/remove bookmark functions, persists unlimited bookmarks (no limit enforced), returns current bookmarks array
-- [ ] T035 [P] [US3] Create useTheme hook in `src/hooks/useTheme.ts` that: reads/writes `toa_theme` (light|dark) from localStorage, persists user preference across page reloads, provides toggle function
-- [ ] T036 [P] [US3] Create useReadingProgress hook in `src/hooks/useReadingProgress.ts` that: reads/writes `toa_reading_progress` (chapter_id + last_visit timestamp) from localStorage, restores last-read chapter on page load, updates on chapter change
+- [x] T033 [P] [US3] Implement chapter navigation logic in `src/lib/chapter-navigation.ts` with: next/previous chapter functions, bounds checking (disable prev on first, disable next on last), chapter position reset to top
+- [x] T034 [P] [US3] Create useBookmarks hook in `src/hooks/useBookmarks.ts` that: reads/writes `toa_bookmarks` from localStorage, provides add/remove bookmark functions, persists unlimited bookmarks (no limit enforced), returns current bookmarks array
+- [x] T035 [P] [US3] Create useTheme hook in `src/hooks/useTheme.ts` that: reads/writes `toa_theme` (light|dark) from localStorage, persists user preference across page reloads, provides toggle function
+- [x] T036 [P] [US3] Create useReadingProgress hook in `src/hooks/useReadingProgress.ts` that: reads/writes `toa_reading_progress` (chapter_id + last_visit timestamp) from localStorage, restores last-read chapter on page load, updates on chapter change
 - [ ] T037 [US3] Add Bookmark button to Chapter component in `src/components/Chapter.tsx` that: shows bookmark state (filled/outline icon), calls useBookmarks to add/remove, shows toast notification
-- [ ] T038 [P] [US3] Create BookmarksList component in `src/components/BookmarksList.tsx` with: list of bookmarked chapters, click to jump to chapter, delete bookmark button for each
+- [x] T038 [P] [US3] Create BookmarksList component in `src/components/BookmarksList.tsx` with: list of bookmarked chapters, click to jump to chapter, delete bookmark button for each
 - [ ] T039 [P] [US3] Add Theme toggle button to Ebook reader header in `src/components/EbookReaderNav.tsx` with: light/dark mode icons, calls useTheme toggle, persists preference
-- [ ] T040 [US3] Add CSS for dark mode in `src/styles/ebook-dark-mode.css` with: dark background, light text, all UI elements adapted, good contrast for readability
-- [ ] T041 [P] [US3] Update Ebook reader to restore reading position on mount using useReadingProgress hook
+- [x] T040 [US3] Add CSS for dark mode in `src/styles/ebook-dark-mode.css` with: dark background, light text, all UI elements adapted, good contrast for readability
+- [x] T041 [P] [US3] Update Ebook reader to restore reading position on mount using useReadingProgress hook
 
 **Checkpoint**: Complete reading experience with bookmarks, theme toggle, and progress tracking
 

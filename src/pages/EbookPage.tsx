@@ -10,6 +10,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useSessionAuth } from '../hooks/useSessionAuth';
+import { useReadingProgress } from '../hooks/useReadingProgress';
 import Chapter from '../components/Chapter';
 import TableOfContents from '../components/TableOfContents';
 import EbookReaderNav from '../components/EbookReaderNav';
@@ -52,7 +53,11 @@ The profound realization came not all at once...
 export default function EbookPage() {
   const navigate = useNavigate();
   const { isAuthenticated, sessionToken } = useSessionAuth();
-  const [currentChapterId, setCurrentChapterId] = useState<string>('ch1');
+  const { progress, updateProgress } = useReadingProgress();
+  const [currentChapterId, setCurrentChapterId] = useState<string>(() => {
+    // Restore last read chapter or default to ch1
+    return progress?.chapterId || 'ch1';
+  });
   const [showTOC, setShowTOC] = useState(false);
 
   // Redirect if not authenticated
@@ -80,9 +85,13 @@ export default function EbookPage() {
   }
 
   function handleChapterSelect(chapterId: string) {
-    setCurrentChapterId(chapterId);
-    setShowTOC(false);
-    window.scrollTo(0, 0);
+    const chapter = CHAPTERS.find((ch) => ch.id === chapterId);
+    if (chapter) {
+      setCurrentChapterId(chapterId);
+      updateProgress(chapterId, chapter.number, chapter.title);
+      setShowTOC(false);
+      window.scrollTo(0, 0);
+    }
   }
 
   if (!isAuthenticated) {
