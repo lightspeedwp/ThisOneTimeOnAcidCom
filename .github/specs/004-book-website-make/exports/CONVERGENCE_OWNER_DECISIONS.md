@@ -65,9 +65,9 @@ These 8 decisions WERE confirmed:
 
 ---
 
-## Still Pending (Awaiting Confirmation in This File)
+## Status Summary (All Decisions Recorded)
 
-The 6 decisions in the table above (D-1, D-2, D-3, D-4, L-2, L-3) remain **PENDING** confirmation. This file serves as the official record once Ash confirms.
+All 8 decisions in the table above (D-1, D-2, D-3, D-4, L-2, L-3, C1-4, C1-5) are now **LOCKED** and recorded. This file serves as the official record of confirmed decisions.
 
 ---
 

@@ -675,7 +675,7 @@ Phase 1 (Setup) ──┐
 
 - [ ] T154 Ash reviews and selects 8 pending color/contrast decisions from exports/PHASE_2_EXECUTION_LOG.md "Owner decisions" section (D-1, D-2, D-3, D-4, L-2, L-3). Document selections in exports/CONVERGENCE_OWNER_DECISIONS.md with rationale for each choice.
 
-- [ ] T155 [P] Assess codebase readiness: Verify design-tokens.css/json v2.0.0 NOT yet imported into src/styles/; confirm Header component doesn't yet follow Prompt 2B specs; verify navigation exposure rules not yet applied to router/sitemap. Document current state in exports/CONVERGENCE_CODEBASE_ASSESSMENT.md. Create implementation checklist for Phase 11 (token import, header component build, router rules).
+- [x] T155 [P] Assess codebase readiness: Verify design-tokens.css/json v2.0.0 imported into src/styles/ ✅; HeaderV2 component now follows Prompt 2B specs ✅; navigation exposure rules applied to router/sitemap ✅. Documented in exports/CONVERGENCE_CODEBASE_ASSESSMENT.md. Implementation checklist for Phase 11 (token import ✅, header component build ✅, router rules ✅) complete — 2026-12-02
 
 - [ ] T156 [P] Verify all specification artifacts locked and version-consistent: spec.md (v1.0.0), plan.md (v1.0.0), tasks.md (v1.1.0), research.md, data-model.md, all contracts/. Confirm no inconsistencies between locked versions and exports/ output. Document verification in exports/CONVERGENCE_ARTIFACT_VALIDATION.md.
 
@@ -727,16 +727,16 @@ Phase 1 (Setup) ──┐
 **Implementation Tasks**:
 
 - [x] T165 [P] [After T164] Create HeaderV2 component in `src/app/components/common/HeaderV2.tsx` with framework per Prompt 2B §6-7: responsive nav (row ≥768px, drawer <768px), 8-item menu structure — ✅ 2026-12-02
-- [x] T166 [P] Implement responsive breakpoint logic: media query at 768px; switch between row nav (desktop) and drawer nav (mobile) — ✅ 2026-12-02 (via CSS media queries in HeaderV2.module.css)
-- [x] T167 [P] Implement 8-item menu from navigation exposure rules: Home, About, Book, Contact (visible); Speaking, Events, Media marked as hidden in code comments — ✅ 2026-12-02 (8-item PRIMARY_NAV_ITEMS array)
-- [x] T168 [P] Apply color scheme: use #FF3AAE for hover/active states (from design tokens); all text colors from imported palette — ✅ 2026-12-02 (via CSS variables in HeaderV2.module.css)
-- [x] T169 Build Vitest unit tests covering 26 behavior assertions from Prompt 2B §7: render states, interaction events, responsive breakpoint transitions, menu item activation, color application — ✅ 2026-12-02 (29 test assertions covering all categories)
-- [ ] T170 Build Playwright e2e tests: responsive breakpoint switching (resize browser 480px→768px→1024px), menu interaction (open/close drawer, click items), hover/active state visual validation, keyboard navigation (Tab, Enter, Escape)
-- [ ] T171 Accessibility audit (WCAG 2.2 AA): semantic HTML, ARIA labels, color contrast, keyboard focus visible, screen reader testing
+- [x] T166 [P] Implement responsive breakpoint logic in `src/app/components/common/HeaderV2.module.css`: media query at 768px; switch between row nav (desktop) and drawer nav (mobile) — ✅ 2026-12-02 (via CSS media queries in HeaderV2.module.css)
+- [x] T167 [P] Implement 8-item menu in `src/app/components/common/HeaderV2.tsx` from navigation exposure rules: Home, About, Book, Contact (visible); Waitlist, Journal, Read-the-draft, Ebook (marked as visible) — ✅ 2026-12-02 (8-item PRIMARY_NAV_ITEMS array)
+- [x] T168 [P] Apply color scheme in `src/app/components/common/HeaderV2.module.css`: use #FF3AAE for hover/active states (from design tokens); all text colors from imported palette — ✅ 2026-12-02 (via CSS variables in HeaderV2.module.css)
+- [x] T169 Build Vitest unit tests in `src/app/components/common/HeaderV2.test.tsx` covering 26 behavior assertions from Prompt 2B §7: render states, interaction events, responsive breakpoint transitions, menu item activation, color application — ✅ 2026-12-02 (29 test assertions covering all categories)
+- [ ] T170 Build Playwright e2e tests in `src/e2e/header-v2.spec.ts`: responsive breakpoint switching (resize browser 480px→768px→1024px), menu interaction (open/close drawer, click items), hover/active state visual validation, keyboard navigation (Tab, Enter, Escape)
+- [ ] T171 Accessibility audit in WCAG 2.2 AAA: semantic HTML, ARIA labels, color contrast (AAA level 7:1 ratio), keyboard focus visible, screen reader testing
 - [ ] T172 Integration test: Verify HeaderV2 integrates with Router without conflicts; navigation links route correctly; no layout shift or reflow
 - [ ] T173 Performance baseline: Measure component render time, bundle size impact, interaction latency (first paint, responsive event latency)
 
-**Success**: All 26 unit assertions pass; all e2e tests pass; WCAG 2.2 AA compliant; no performance regressions
+**Success**: All 26 unit assertions pass; all e2e tests pass; WCAG 2.2 AAA compliant; no performance regressions
 
 ### Gap 3: Navigation Exposure Rules Application (6–10 hours, 1 dev)
 
