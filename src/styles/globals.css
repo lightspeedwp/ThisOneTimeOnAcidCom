@@ -19,6 +19,10 @@
 @import "./effects/terminal-boot.css";
 @import "./blocks/not-found-page.css";
 
+* {
+  box-sizing: border-box;
+}
+
 :root {
   /* ═══════════════════════════════════════════════
      WordPress-Aligned CSS Custom Properties
@@ -178,6 +182,7 @@ body {
   padding: 0;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 body::before {
