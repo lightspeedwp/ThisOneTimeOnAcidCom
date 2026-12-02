@@ -9,12 +9,12 @@ export function ContactPage() {
       "@context": "https://schema.org",
       "@type": "ContactPage",
       "name": "Contact Ash Shaw",
-      "url": "https://ashshaw.com/contact",
+      "url": "https://thisonetimeonacid.com/contact",
       "description": "Contact page for media, speaking, workshop, event, and publisher enquiries.",
       "about": {
         "@type": "Person",
         "name": "Ash Shaw",
-        "url": "https://ashshaw.com/about-ash"
+        "url": "https://thisonetimeonacid.com/about-ash"
       }
     });
     return function() { setSchema(null); };

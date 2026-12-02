@@ -1,0 +1,219 @@
+/**
+ * T040: Ebook Reader Dark Mode CSS
+ *
+ * Dark mode styling for all ebook reader components.
+ * Applied when data-theme="dark" or media query prefers-color-scheme: dark
+ *
+ * User Story: US3 - Chapter Navigation & Reading Progress
+ */
+
+/* Light mode (explicit) */
+html[data-theme="light"],
+html.light {
+  --ebook-bg: #fff;
+  --ebook-bg-secondary: #f9fafb;
+  --ebook-text: #000;
+  --ebook-text-secondary: #2d3748;
+  --ebook-text-muted: #718096;
+  --ebook-border: #e2e8f0;
+  --ebook-border-secondary: #cbd5e0;
+  --ebook-hover-bg: #f7fafc;
+  --ebook-active-bg: #e6f2ff;
+  --ebook-active-text: #0066cc;
+  --ebook-link: #0066cc;
+  --ebook-error: #e53e3e;
+  --ebook-success: #38a169;
+}
+
+/* Dark mode (explicit) */
+html[data-theme="dark"],
+html.dark {
+  --ebook-bg: #1a202c;
+  --ebook-bg-secondary: #2d3748;
+  --ebook-text: #e2e8f0;
+  --ebook-text-secondary: #cbd5e0;
+  --ebook-text-muted: #a0aec0;
+  --ebook-border: #4a5568;
+  --ebook-border-secondary: #718096;
+  --ebook-hover-bg: #4a5568;
+  --ebook-active-bg: #1e3a8a;
+  --ebook-active-text: #90cdf4;
+  --ebook-link: #90cdf4;
+  --ebook-error: #fc8181;
+  --ebook-success: #68d391;
+}
+
+/* System preference fallback */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    --ebook-bg: #1a202c;
+    --ebook-bg-secondary: #2d3748;
+    --ebook-text: #e2e8f0;
+    --ebook-text-secondary: #cbd5e0;
+    --ebook-text-muted: #a0aec0;
+    --ebook-border: #4a5568;
+    --ebook-border-secondary: #718096;
+    --ebook-hover-bg: #4a5568;
+    --ebook-active-bg: #1e3a8a;
+    --ebook-active-text: #90cdf4;
+    --ebook-link: #90cdf4;
+    --ebook-error: #fc8181;
+    --ebook-success: #68d391;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  html:not([data-theme="dark"]) {
+    --ebook-bg: #fff;
+    --ebook-bg-secondary: #f9fafb;
+    --ebook-text: #000;
+    --ebook-text-secondary: #2d3748;
+    --ebook-text-muted: #718096;
+    --ebook-border: #e2e8f0;
+    --ebook-border-secondary: #cbd5e0;
+    --ebook-hover-bg: #f7fafc;
+    --ebook-active-bg: #e6f2ff;
+    --ebook-active-text: #0066cc;
+    --ebook-link: #0066cc;
+    --ebook-error: #e53e3e;
+    --ebook-success: #38a169;
+  }
+}
+
+/* Ebook Page Dark Mode */
+html[data-theme="dark"] .ebook-page,
+html.dark .ebook-page {
+  background: var(--ebook-bg);
+  color: var(--ebook-text);
+}
+
+html[data-theme="dark"] .ebook-reader-nav,
+html.dark .ebook-reader-nav {
+  background: var(--ebook-bg-secondary);
+  border-bottom-color: var(--ebook-border);
+}
+
+html[data-theme="dark"] .ebook-toc-mobile,
+html.dark .ebook-toc-mobile {
+  background: var(--ebook-bg);
+  border-bottom-color: var(--ebook-border);
+}
+
+html[data-theme="dark"] .table-of-contents,
+html.dark .table-of-contents {
+  background: var(--ebook-bg-secondary);
+}
+
+html[data-theme="dark"] .toc-title,
+html.dark .toc-title {
+  color: var(--ebook-text);
+}
+
+html[data-theme="dark"] .toc-link,
+html.dark .toc-link {
+  color: var(--ebook-text-secondary);
+}
+
+html[data-theme="dark"] .toc-link:hover,
+html.dark .toc-link:hover {
+  background-color: var(--ebook-hover-bg);
+  color: var(--ebook-text);
+}
+
+html[data-theme="dark"] .toc-link-active,
+html.dark .toc-link-active {
+  background-color: var(--ebook-active-bg);
+  color: var(--ebook-active-text);
+}
+
+html[data-theme="dark"] .toc-number,
+html.dark .toc-number {
+  color: var(--ebook-text-muted);
+}
+
+html[data-theme="dark"] .toc-link-active .toc-number,
+html.dark .toc-link-active .toc-number {
+  color: var(--ebook-active-text);
+}
+
+html[data-theme="dark"] .ebook-toc-desktop,
+html.dark .ebook-toc-desktop {
+  background: var(--ebook-bg-secondary);
+  border-right-color: var(--ebook-border);
+}
+
+html[data-theme="dark"] .ebook-main,
+html.dark .ebook-main {
+  background: var(--ebook-bg);
+}
+
+html[data-theme="dark"] .chapter-title,
+html.dark .chapter-title {
+  color: var(--ebook-text);
+}
+
+html[data-theme="dark"] .chapter-content,
+html.dark .chapter-content {
+  color: var(--ebook-text-secondary);
+}
+
+html[data-theme="dark"] .chapter-end-marker,
+html.dark .chapter-end-marker {
+  color: var(--ebook-text-muted);
+}
+
+html[data-theme="dark"] .ebook-navigation,
+html.dark .ebook-navigation {
+  border-top-color: var(--ebook-border);
+}
+
+html[data-theme="dark"] .ebook-chapter-info,
+html.dark .ebook-chapter-info {
+  color: var(--ebook-text-muted);
+}
+
+/* Chapter Component */
+html[data-theme="dark"] .chapter,
+html.dark .chapter {
+  color: var(--ebook-text);
+}
+
+/* Buttons */
+html[data-theme="dark"] .ebook-nav-button,
+html.dark .ebook-nav-button {
+  background-color: #0066cc;
+  color: #fff;
+}
+
+html[data-theme="dark"] .ebook-nav-button:hover:not(:disabled),
+html.dark .ebook-nav-button:hover:not(:disabled) {
+  background-color: #0052a3;
+  box-shadow: 0 2px 8px rgba(0, 102, 204, 0.3);
+}
+
+html[data-theme="dark"] .ebook-nav-button:disabled,
+html.dark .ebook-nav-button:disabled {
+  background-color: var(--ebook-border-secondary);
+  opacity: 0.6;
+}
+
+/* Links */
+html[data-theme="dark"] .ebook-nav-home,
+html.dark .ebook-nav-home {
+  color: #fff;
+}
+
+html[data-theme="dark"] .ebook-nav-home:hover,
+html.dark .ebook-nav-home:hover {
+  opacity: 0.8;
+}
+
+html[data-theme="dark"] .ebook-nav-link,
+html.dark .ebook-nav-link {
+  color: #fff;
+}
+
+html[data-theme="dark"] .ebook-nav-link:hover,
+html.dark .ebook-nav-link:hover {
+  opacity: 0.8;
+}
