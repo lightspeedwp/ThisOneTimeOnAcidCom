@@ -12,21 +12,20 @@ const sessions = new Map<
   { email: string; sessionId: string; timestamp: number; expiresAt: number; deviceId: string }
 >();
 
-export function apiMockPlugin() {
-  return {
-    name: 'api-mock',
-    configResolved() {},
-    apply: 'serve' as const,
-    async transform(code: string) {
-      return code;
-    },
-  };
-}
-
 export function setupApiMockMiddleware(server: ViteDevServer) {
-  server.middlewares.use('/api/reader', (req, res, next) => {
-    // Handle POST /api/reader/code-request
-    if (req.url === '/code-request' && req.method === 'POST') {
+  server.middlewares.use((req, res, next) => {
+    if (!req.url) return next();
+
+    // Parse URL
+    const url = new URL(req.url, `http://${req.headers.host}`);
+    const pathname = url.pathname;
+
+    if (!pathname.startsWith('/api/reader')) {
+      return next();
+    }
+
+    // POST /api/reader/code-request
+    if (pathname === '/api/reader/code-request' && req.method === 'POST') {
       let body = '';
       req.on('data', (chunk) => {
         body += chunk.toString();
@@ -55,8 +54,8 @@ export function setupApiMockMiddleware(server: ViteDevServer) {
       return;
     }
 
-    // Handle POST /api/reader/verify
-    if (req.url === '/verify' && req.method === 'POST') {
+    // POST /api/reader/verify
+    if (pathname === '/api/reader/verify' && req.method === 'POST') {
       let body = '';
       req.on('data', (chunk) => {
         body += chunk.toString();
@@ -85,7 +84,10 @@ export function setupApiMockMiddleware(server: ViteDevServer) {
           sessions.set(sessionId, { email, sessionId, timestamp: Date.now(), expiresAt, deviceId });
 
           // Set session cookie
-          res.setHeader('Set-Cookie', `session=${sessionId}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${30 * 24 * 60 * 60}`);
+          res.setHeader(
+            'Set-Cookie',
+            `session=${sessionId}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${30 * 24 * 60 * 60}`
+          );
 
           res.writeHead(200, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify({ success: true, sessionId, deviceId }));
@@ -97,19 +99,21 @@ export function setupApiMockMiddleware(server: ViteDevServer) {
       return;
     }
 
-    // Handle GET /api/reader/chapter/*
-    if (req.url.startsWith('/chapter/') && req.method === 'GET') {
-      const chapterId = req.url.split('/chapter/')[1];
+    // GET /api/reader/chapter/*
+    if (pathname.startsWith('/api/reader/chapter/') && req.method === 'GET') {
+      const chapterId = pathname.split('/api/reader/chapter/')[1];
 
       // Extract session cookie
-      const cookies = (req.headers.cookie || '').split(';').reduce(
-        (acc, cookie) => {
-          const [key, value] = cookie.trim().split('=');
-          acc[key] = value;
-          return acc;
-        },
-        {} as Record<string, string>
-      );
+      const cookies = (req.headers.cookie || '')
+        .split(';')
+        .reduce(
+          (acc, cookie) => {
+            const [key, value] = cookie.trim().split('=');
+            acc[key] = value;
+            return acc;
+          },
+          {} as Record<string, string>
+        );
 
       const sessionId = cookies.session;
       const session = sessionId ? sessions.get(sessionId) : null;
@@ -140,16 +144,18 @@ export function setupApiMockMiddleware(server: ViteDevServer) {
       return;
     }
 
-    // Handle GET /api/reader/session/info
-    if (req.url === '/session/info' && req.method === 'GET') {
-      const cookies = (req.headers.cookie || '').split(';').reduce(
-        (acc, cookie) => {
-          const [key, value] = cookie.trim().split('=');
-          acc[key] = value;
-          return acc;
-        },
-        {} as Record<string, string>
-      );
+    // GET /api/reader/session/info
+    if (pathname === '/api/reader/session/info' && req.method === 'GET') {
+      const cookies = (req.headers.cookie || '')
+        .split(';')
+        .reduce(
+          (acc, cookie) => {
+            const [key, value] = cookie.trim().split('=');
+            acc[key] = value;
+            return acc;
+          },
+          {} as Record<string, string>
+        );
 
       const sessionId = cookies.session;
       const session = sessionId ? sessions.get(sessionId) : null;
@@ -172,16 +178,18 @@ export function setupApiMockMiddleware(server: ViteDevServer) {
       return;
     }
 
-    // Handle POST /api/reader/session/logout
-    if (req.url === '/session/logout' && req.method === 'POST') {
-      const cookies = (req.headers.cookie || '').split(';').reduce(
-        (acc, cookie) => {
-          const [key, value] = cookie.trim().split('=');
-          acc[key] = value;
-          return acc;
-        },
-        {} as Record<string, string>
-      );
+    // POST /api/reader/session/logout
+    if (pathname === '/api/reader/session/logout' && req.method === 'POST') {
+      const cookies = (req.headers.cookie || '')
+        .split(';')
+        .reduce(
+          (acc, cookie) => {
+            const [key, value] = cookie.trim().split('=');
+            acc[key] = value;
+            return acc;
+          },
+          {} as Record<string, string>
+        );
 
       const sessionId = cookies.session;
       if (sessionId) {
@@ -194,7 +202,7 @@ export function setupApiMockMiddleware(server: ViteDevServer) {
       return;
     }
 
-    // Default 404
+    // Default 404 for unhandled /api/reader/* requests
     res.writeHead(404, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ error: 'Not found' }));
   });
