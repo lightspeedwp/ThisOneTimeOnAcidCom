@@ -4,7 +4,7 @@
 **Updated:** 2026-10-25
 **Status:** Pointer to canonical inventory
 
-See [the canonical inventory](../../.agents/skills/INVENTORY.md) for complete documentation. This directory maintains six custom skill links to `.agents/skills/` and hosts ten Spec Kit generated skills.
+See [the canonical inventory](../../.agents/skills/INVENTORY.md) for complete documentation. This directory maintains six custom skill links to `.agents/skills/` and hosts nine Spec Kit generated skills.
 
 ## Six custom shared skills
 
