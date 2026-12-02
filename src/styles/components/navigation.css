@@ -1,0 +1,224 @@
+/**
+ * Navigation component styles — Prompt 2B responsive layout
+ *
+ * Three breakpoints:
+ * - Desktop (≥1024px): inline link row
+ * - Tablet (768–1023px): inline row that wraps
+ * - Mobile (<768px): toggle + drawer
+ *
+ * Uses unsuffixed design tokens for automatic theme switching.
+ */
+
+/* ===== SHARED STRUCTURE ===== */
+
+.nav {
+  display: contents;
+}
+
+.nav__list {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-ui);
+  font-size: var(--font-ui-size-16);
+  font-weight: var(--font-ui-weight-500);
+}
+
+.nav__item {
+  display: flex;
+  align-items: center;
+}
+
+.nav__link {
+  color: var(--nav-link-color);
+  text-decoration: none;
+  text-underline-offset: var(--nav-underline-offset);
+  text-decoration-thickness: var(--nav-underline-thickness);
+  transition:
+    color var(--nav-transition),
+    text-decoration-color var(--nav-transition);
+}
+
+.nav__link:hover {
+  color: var(--nav-link-color-hover);
+  text-decoration-line: underline;
+  text-decoration-color: var(--nav-underline-active);
+}
+
+.nav__link:focus-visible {
+  outline: var(--nav-focus-ring-width) solid var(--nav-focus-ring);
+  outline-offset: var(--nav-focus-ring-offset);
+}
+
+.nav__link[aria-current="page"] {
+  color: var(--nav-link-color-active);
+  font-weight: var(--font-ui-weight-600);
+  text-decoration-line: underline;
+  text-decoration-color: var(--nav-underline-active);
+}
+
+/* ===== TABLET & DESKTOP (inline navigation) ===== */
+
+@media (min-width: 768px) {
+  .nav__toggle,
+  .nav__backdrop {
+    display: none;
+  }
+
+  .nav__drawer {
+    display: none;
+  }
+
+  .nav__list {
+    display: flex;
+  }
+}
+
+/* Tablet: row below the logo bar, may wrap */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .nav__list {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+}
+
+/* Desktop: single row, 24px gap */
+@media (min-width: 1024px) {
+  .nav__list {
+    flex-wrap: nowrap;
+    gap: 24px;
+  }
+}
+
+/* ===== MOBILE (drawer navigation) ===== */
+
+.nav__toggle {
+  display: none;
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-ui);
+  font-size: var(--font-ui-size-16);
+  font-weight: var(--font-ui-weight-500);
+  color: var(--nav-link-color);
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.nav__toggle:hover {
+  color: var(--nav-link-color-hover);
+}
+
+.nav__toggle:focus-visible {
+  outline: var(--nav-focus-ring-width) solid var(--nav-focus-ring);
+  outline-offset: var(--nav-focus-ring-offset);
+}
+
+.nav__toggle-label {
+  display: inline;
+  font-weight: var(--font-ui-weight-500);
+}
+
+.nav__toggle-text {
+  display: inline;
+}
+
+.nav__drawer {
+  display: none;
+}
+
+.nav__backdrop {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .nav__toggle {
+    display: flex;
+  }
+
+  /* Hide inline list on mobile */
+  .nav__list:not([id="mobile-menu"]) {
+    display: none;
+  }
+
+  /* Drawer: fixed position, slides from right */
+  .nav__drawer {
+    display: block;
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(80vw, 320px);
+    max-height: 100dvh;
+    overflow-y: auto;
+    padding-block: 8px;
+    background: var(--nav-surface);
+    transform: translateX(100%);
+    transition: transform 250ms ease;
+  }
+
+  .nav__drawer[data-state="open"] {
+    transform: translateX(0);
+  }
+
+  .nav__drawer[data-state="closed"] {
+    visibility: hidden;
+  }
+
+  .nav__drawer[aria-hidden="true"] {
+    pointer-events: none;
+  }
+
+  /* Backdrop */
+  .nav__backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: var(--nav-overlay-bg);
+    z-index: 999; /* Below drawer */
+  }
+
+  /* Mobile drawer list */
+  #mobile-menu .nav__list {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  #mobile-menu .nav__link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    width: 100%;
+  }
+
+  #mobile-menu .nav__link:focus-visible {
+    outline-offset: -2px; /* Keep inside the item bounds */
+  }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .nav__drawer,
+  .nav__link {
+    transition: none;
+  }
+}
+
+/* ===== Z-INDEX STACKING ===== */
+
+@media (max-width: 767.98px) {
+  .nav__backdrop {
+    z-index: 999;
+  }
+
+  .nav__drawer {
+    z-index: 1000;
+  }
+}
