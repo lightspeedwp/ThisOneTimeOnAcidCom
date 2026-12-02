@@ -1,5 +1,5 @@
 import React, { useReducer, useEffect, useRef } from 'react';
-import { useLocation } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import styles from './HeaderV2.module.css';
 
 // Navigation item interface
@@ -109,6 +109,7 @@ export const HeaderV2: React.FC<HeaderV2Props> = ({
   onNavigate,
 }) => {
   const location = useLocation();
+  const navigate = useNavigate();
   const pathname = currentPath || location.pathname;
 
   const [drawerState, dispatch] = useReducer(drawerReducer, {
@@ -119,18 +120,31 @@ export const HeaderV2: React.FC<HeaderV2Props> = ({
   const drawerRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
-  // Handle breakpoint changes
+  // Track current breakpoint in a ref to avoid stale closure
+  const breakpointRef = useRef(drawerState.breakpoint);
+  breakpointRef.current = drawerState.breakpoint;
+
+  // Handle breakpoint changes via resize events and polling
   useEffect(() => {
-    const handleResize = () => {
+    const checkBreakpoint = () => {
       const newBreakpoint = detectBreakpoint();
-      if (newBreakpoint !== drawerState.breakpoint) {
+      if (newBreakpoint !== breakpointRef.current) {
         dispatch({ type: 'BREAKPOINT_CHANGED', breakpoint: newBreakpoint });
       }
     };
 
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [drawerState.breakpoint]);
+    // Listen to resize events
+    window.addEventListener('resize', checkBreakpoint);
+
+    // Add polling as fallback for Playwright viewport changes (which may not trigger resize)
+    // Poll frequently to catch rapid viewport changes in tests
+    const pollInterval = setInterval(checkBreakpoint, 50);
+
+    return () => {
+      window.removeEventListener('resize', checkBreakpoint);
+      clearInterval(pollInterval);
+    };
+  }, []); // Empty dependency to run once and poll continuously
 
   // Handle Escape key
   useEffect(() => {
@@ -156,6 +170,9 @@ export const HeaderV2: React.FC<HeaderV2Props> = ({
 
   const handleNavClick = (href: string) => {
     dispatch({ type: 'LINK_ACTIVATED', samePath: href === pathname });
+    // Navigate using React Router
+    navigate(href);
+    // Call optional callback if provided
     if (onNavigate) {
       onNavigate(href);
     }
