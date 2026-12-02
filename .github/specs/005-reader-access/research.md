@@ -17,21 +17,25 @@ No provider, network, runtime or deployment check was run for this research.
 
 ## R-02 Storage for codes, access records and sessions
 
-- **Status**: ✅ Proposal VALIDATED (2026-12-02)
+- **Status**: ✅ Proposal VALIDATED (2026-12-02) — Unit/mock tests only; production validation pending
 - **Decision (confirmed)**: Netlify Blobs on the same site, with codes stored only as salted hashes.
 - **Rationale**: Same host as R-01; no new platform account. Single-use codes need an atomic "consume once" step, so the store must support conditional writes or strongly consistent reads.
-- **Validation result** (RA-T022, PR #652): Netlify Blobs `onlyIfNew` conditional write atomically enforces single-use codes. `consumeCode()` stores a `code-consumed:` marker with strong consistency. Concurrent test cases pass: only one of two simultaneous requests succeeds (session-create.test.ts). ✅ Proposal validated.
+- **Validation result** (RA-T022, PR #652): Unit tests confirm Netlify Blobs `onlyIfNew` conditional write atomically enforces single-use codes via `code-consumed:` marker with strong consistency. Concurrent mock test cases pass: only one of two simultaneous requests succeeds (session-create.test.ts). ✅ Proposal validated at unit/mock level. Production validation (live Netlify Blobs deployment) pending Phase 2 implementation.
 - **Alternatives considered**: An external managed database (stronger transactions, new provider and data-processing review); signed stateless tokens (cannot enforce single use or server-side sign-out on their own, so they fail RA-002/RA-005).
-- **Implementation status**: Complete. See RA-T022, tests/reader-access/store.test.ts, tests/reader-access/consume-code.test.ts.
+- **Implementation status**: Unit tests complete. See RA-T022, tests/reader-access/store.test.ts, tests/reader-access/consume-code.test.ts. Production validation scheduled for Phase 2.
 
 ## R-03 Protected edition source and delivery
 
-- **Status**: Owner decision (decision 2) with a technical constraint
-- **Decision (constraint)**: The protected edition must be readable only by the chapter function. It must not be matched by the eager `import.meta.glob` in `src/app/utils/bookContentLoader.ts`, which bundles every file matched by `BOOK_SOURCE_GLOBS` into the client. ⚠️ This repository is public: any files in `src/content/` are readable by cloning the repo. The design ensures they are not *exposed via the web application* (RA-001), but Git history preserves them forever (RA-004 scope: browser access only, not repository access).
+- **Status**: ⏸️ **BLOCKER** (Decision 2 / Decision 11) — Must be resolved before RA-T028 commits chapters 1–4
+- **Decision (constraint)**: The protected edition must be readable only by the chapter function. It must not be matched by the eager `import.meta.glob` in `src/app/utils/bookContentLoader.ts`, which bundles every file matched by `BOOK_SOURCE_GLOBS` into the client. 
+- **Blocker**: This repository is **public**. Any Git-tracked location (including `src/server/book/`) exposes chapters in clone/Git history forever. RA-004 (browser/application access) does not cover repository access. Must resolve storage location before committing manuscript.
 - **Current state (static inspection at `d3b0694`)**: `content/` has moved to `src/content/` (PR #608). `BOOK_SOURCE_GLOBS` in `src/app/utils/bookContentSource.ts` now matches only `/src/content/book/<dir>/*.md` for the six chapter directories (`00-front-matter` … `05-back-matter`), so the planning documents at the `src/content/book/` root are excluded, but the manuscript chapters in those directories are bundled.
-- **Proposed option**: keep the approved edition in a server-only location that no client glob matches, and ship it to the chapter function as function-only files. The exact location is an owner decision (decision 11); constitution IV still names `content/` as the home for editorial content. Consider whether the repository visibility (public vs. private) affects the choice if full manuscript confidentiality is a requirement.
-- **Alternatives considered**: storing chapters in the blob store (adds a publish step); keeping chapters in the client bundle behind UI gating (rejected: violates RA-001); private repository (outside scope of this spec).
-- **Owner input needed**: edition manifest, source revision, rights, credits and publication approval (RA-010). Confirm whether repository visibility (public) aligns with edition confidentiality intent.
+- **Storage options to resolve**:
+  1. **Non-Git location**: Fetch chapters from Netlify Blobs or external source at build/deployment time (safest)
+  2. **Private repository**: Move codebase to private (aligns with confidentiality)
+  3. **Staged chapters**: Store only placeholder text in Git; actual chapters fetched server-side only
+- **Constitution constraint**: Constitution IV names `content/` as home for editorial content; decision must preserve this.
+- **Owner input needed** before Phase 2 RA-T028: (1) confirm storage strategy (non-Git/private/staged), (2) edition manifest, source revision, rights, credits and publication approval (RA-010).
 
 ## R-04 Existing client paths that bypass verification
 
@@ -43,11 +47,11 @@ No provider, network, runtime or deployment check was run for this research.
 
 ## R-05 Code format and verification attempts
 
-- **Status**: Selected direction (Clarifications Q5) for format and attempts; owner decision (decision 7) for the rest
-- **Decision**: six-digit numeric code, stored hashed; it stops working after five wrong attempts and the reader must request a new code.
-- **Proposed**: resend creates a new code and invalidates the previous one.
-- **Rationale**: Short numeric codes suit mobile entry; five attempts leave roughly a 1-in-200,000 guessing chance per code.
-- **Open**: resend cooldown and per-email/per-network request limits.
+- **Status**: ✅ RESOLVED (Clarifications Q5 + Decision 6 / 2026-12-02)
+- **Decision**: six-digit numeric code, stored hashed; it stops working after five wrong attempts and the reader must request a new code. Resend creates a new code and invalidates the previous one.
+- **Cooldown & rate limits** (Decision 6): 5-minute email cooldown per address; 10 requests per hour per IP (Option D — defense in depth)
+- **Rationale**: Short numeric codes suit mobile entry; five attempts leave roughly a 1-in-200,000 guessing chance per code. Cooldown + IP limits defend against email guessing and endpoint hammering.
+- **Maps to**: RA-T007, R-05
 
 ## R-06 Code validity start
 
@@ -66,17 +70,17 @@ No provider, network, runtime or deployment check was run for this research.
 
 ## R-08 Renewal and session lifetime
 
-- **Status**: Selected direction (Clarifications Q3)
-- **Decision**: each fresh-code verification or renewal grants up to thirty days on that device/profile; renewals repeat with no overall ceiling.
-- **Open**: the exact duration within thirty days (decision 5).
+- **Status**: ✅ RESOLVED (Clarifications Q3 + Decision 5 / 2026-12-02)
+- **Decision**: Rolling 30 days from last activity. Each fresh-code verification or renewal grants 30 days on that device/profile; renewals repeat with no overall ceiling. Active readers never expire mid-session; inactive readers lose access after 30 days of inactivity.
+- **Maps to**: RA-T007, R-08
 
 ## R-09 Recovery and concurrent verification
 
-- **Status**: Selected direction (Clarifications Q4) for the recovery-first race; owner decision (decisions 4 and 6) for the rest
-- **Decision**: when matching recovery establishes a session first, a competing fresh-code request continues without ending it, and finishing the new code is optional. This confirms the Linear v1.13.0 selection in the repository; register 05 v1.9.0 predates it.
-- **Rationale**: Recovery-first prevents readers from losing access when two tabs race to verify. If recovery wins, the reader gains a session immediately (better UX); if a fresh code finishes later, the same session extends, so there is no duplicate. This avoids session conflicts and respects the existing Linear v1.13.0 decision.
-- **Alternatives considered**: Fresh-code-first (simpler logic, but loses recovery sessions if a competing fresh code wins); mutual exclusion (requires coordination on the reader record, adding latency); sequential race detection (more complex, same outcome as recovery-first).
-- **Open**: recovery duration and start, session identity across linked tabs, and uncertain-outcome handling.
+- **Status**: ✅ RESOLVED (Clarifications Q4 + Decisions 4, 7 / 2026-12-02)
+- **Decision**: Recovery-first race handling. When matching recovery establishes a session first, a competing fresh-code request continues without ending it, and finishing the new code is optional (Linear v1.13.0 confirmed). Session identity: HttpOnly Secure SameSite=Lax cookie shared across tabs; Broadcast Channel API for cross-tab sync. Tab 1 loss blocks Tab 2 from claiming same code; Tab 2 must request fresh.
+- **Recovery duration & start** (Decision 4): 30 days rolling from last activity (consistent with Decision 5 session lifetime); same recovery duration as fresh verify.
+- **Rationale**: Recovery-first prevents readers from losing access when two tabs race to verify. If recovery wins, the reader gains a session immediately (better UX); if a fresh code finishes later, the same session extends, so there is no duplicate. This avoids session conflicts, respects Linear v1.13.0 decision, and uses native Broadcast Channel for low-overhead sync.
+- **Maps to**: RA-T007, RA-T048, R-09
 
 ## R-10 Email provider
 
@@ -149,11 +153,14 @@ No provider, network, runtime or deployment check was run for this research.
 
 ### Decision 7 (Owner, 2026-12-02): Cross-Tab Session Identity (R-09)
 - **Choice**:
-  - Storage: HttpOnly Secure cookie (browser-wide; prevents *script* access to cookie)
+  - Storage: HttpOnly Secure SameSite=Lax first-party cookie with opaque 256-bit token (browser-wide)
   - Sync mechanism: Broadcast Channel API (native, low overhead)
   - Race handling: Recovery-first per Linear v1.13.0; Tab 1 loss blocks Tab 2 from claiming same code; Tab 2 must request fresh
-- **Rationale**: HttpOnly prevents script access to cookie; Secure ensures transport-only; SameSite=Lax provides CSRF mitigation (requires server-side token validation for complete protection). Broadcast Channel provides native cross-tab messaging.
-- **Note**: HttpOnly prevents script access but does not prevent XSS attacks (which are input-encoding concerns). SameSite helps but is not complete CSRF protection alone.
+- **Rationale**: 
+  - **HttpOnly** prevents JavaScript from reading the cookie (stops credential leakage via `document.cookie`), but injected scripts can still make authenticated requests and read responses
+  - **Secure** requires HTTPS transport only
+  - **SameSite=Lax** mitigates CSRF by preventing cookie send on cross-site requests (except safe GET), but same-site sibling origins can still send requests with Lax cookie; requires server-side CSRF token validation for complete protection
+  - Broadcast Channel provides native low-overhead cross-tab messaging
 - **Maps to**: RA-T024, RA-T039, R-07 (proposal), R-09
 
 ### Decision 8 (Constraint, Clarifications Q1): Newsletter Separation (R-11)
