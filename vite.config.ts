@@ -92,6 +92,21 @@ export default defineConfig({
   ],
   build: {
     sourcemap: 'hidden',
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          // Split large pages into separate chunks to reduce main bundle
+          if (id.includes('SearchResultsPage')) return 'search-page';
+          if (id.includes('EbookPage') && id.includes('/about/')) return 'ebook-page';
+          if (id.includes('StyleGuidePage')) return 'style-guide';
+          // Split React vendor to stabilize caching
+          if (id.includes('node_modules/react')) return 'react-vendor';
+        },
+        // Optimize chunk size limits
+        chunkFileNames: 'assets/[name]-[hash].js',
+        entryFileNames: 'assets/[name]-[hash].js',
+      },
+    },
   },
   resolve: {
     alias: {
