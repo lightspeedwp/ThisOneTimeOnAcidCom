@@ -320,7 +320,7 @@
 
 ## Critical Path & Parallelization
 
-```
+```text
 START
   │
   ├─→ T023: Storage Architecture (3-4 days) ──┐

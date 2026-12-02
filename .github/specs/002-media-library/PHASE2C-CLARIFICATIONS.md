@@ -156,7 +156,7 @@
 1. **T023:** Storage Architecture — Foundation for all CRUD operations
    - Depends on: Phase 2a infrastructure
    - Blocks: T024, T025, T026
-   
+
 2. **T024:** Metadata Models — Defines data structure for all operations
    - Depends on: T023
    - Blocks: T025, T027
@@ -165,7 +165,7 @@
 3. **T025:** Gallery CRUD — User-facing asset management
    - Depends on: T024
    - Can run parallel to: T026
-   
+
 4. **T026:** Search Indexing — Discovery and browsing enhancement
    - Depends on: T024
    - Can run parallel to: T025
@@ -174,7 +174,7 @@
 5. **T027:** Error Handling — Reliability and user experience
    - Depends on: T025 (uses CRUD error patterns)
    - Can run parallel to: T028
-   
+
 6. **T028:** Documentation — Knowledge capture and testing patterns
    - Depends on: T023–T027
    - Quality gate for Phase 2d handoff
