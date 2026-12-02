@@ -478,10 +478,10 @@ test.describe('HeaderV2 Integration Tests (T172)', () => {
         const startTime = Date.now();
 
         await aboutLink.click();
-        await page.waitForURL('**/about', { timeout: 5000 }).catch(() => {});
+        await page.waitForURL('**/about-ash', { timeout: 5000 });
 
         const navigationTime = Date.now() - startTime;
-        console.log(`Navigation time to /about: ${navigationTime}ms`);
+        console.log(`Navigation time to /about-ash: ${navigationTime}ms`);
 
         // Navigation should be quick (> 100ms but < 2000ms)
         expect(navigationTime).toBeLessThan(2000);
