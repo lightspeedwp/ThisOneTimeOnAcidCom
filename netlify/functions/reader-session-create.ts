@@ -2,11 +2,12 @@
  * POST /api/reader/verifications — verify a code and create a reader session
  *
  * T017 (US1). Contract: .github/specs/005-reader-access/contracts/reader-access-functions.md
+ * Decision 12: Spec 006 is authoritative for session handling (201/401 contract).
  *
  * Request:  { "email": "reader@example.com", "code": "123456" } or { "verificationCode": "…" }
- * Success:  200 OK + Set-Cookie: sessionToken=…; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000
+ * Success:  201 Created + Set-Cookie: sessionToken=…; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000
  *           state: "verified"
- * Errors:   400 code-invalid · 410 code-expired · 410 code-used · 429 limited
+ * Errors:   401 Unauthorized with state: "verification_failed"
  *           409 device_limit_exceeded · 500 server_error
  *
  * The token travels only in the HttpOnly cookie, never in the response body.
@@ -21,6 +22,7 @@ import { fingerprintFromRequest } from '../lib/reader-access/session-middleware'
 import { SESSION_SECURITY_HEADERS } from '../lib/reader-access/responses';
 import { checkRateLimit, resetRateLimit, RateLimitConfig } from '../lib/reader-access/rate-limiter';
 import { maskSensitive } from '../lib/reader-access/crypto';
+import { storeRecoveryAttempt } from '../lib/reader-access/store';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CODE_REGEX = /^\d{6}$/;
@@ -70,6 +72,19 @@ export default async function handler(req: Request): Promise<Response> {
     const session = await createSessionFromVerification(email, code, fingerprintFromRequest(req));
     resetRateLimit(email, SESSION_CREATE_RATE_LIMIT.keyPrefix);
 
+    // Store recovery attempt on successful code consumption (RA-T062, RA-009)
+    // Recovery allows reader to retry if session establishment fails after code is consumed
+    const now = new Date().toISOString();
+    await storeRecoveryAttempt({
+      recoveryId: session.sessionId,
+      readerId: session.readerId,
+      initiatedAt: now,
+      expiresAt: new Date(Date.now() + 4 * 60 * 60 * 1000).toISOString(), // 4-hour recovery window
+    }).catch(err => {
+      // Non-fatal: recovery storage failure should not block session creation
+      console.error('Recovery attempt storage failed:', err);
+    });
+
     console.log('SESSION_CREATED', {
       email: maskSensitive(email),
       deviceId: session.deviceId.substring(0, 8) + '...',
@@ -82,33 +97,22 @@ export default async function handler(req: Request): Promise<Response> {
         state: 'verified',
         expiresAt: session.expiresAt,
       },
-      200,
+      201,
       { 'Set-Cookie': formatSessionCookie(createSessionCookie(session.sessionId)) }
     );
   } catch (error) {
     if (error instanceof SessionCreationError) {
-      const stateMap: Record<string, string> = {
-        code_invalid: 'code-invalid',
-        code_expired: 'code-expired',
-        code_used: 'code-used',
-        limited: 'limited',
-        device_limit_exceeded: 'device-limit-exceeded',
-      };
-
-      const body: Record<string, unknown> = { state: stateMap[error.errorCode] };
-      const extraHeaders: Record<string, string> = {};
-
+      // Decision 12: Spec 006 contract uses 401 for all verification failures
       if (error.errorCode === 'device_limit_exceeded') {
-        body.action = 'select_device_to_terminate_or_reverify';
+        // Device limit exceeded is a client action, not a code validation error (409)
+        return json(
+          { state: 'device-limit-exceeded', action: 'select_device_to_terminate_or_reverify' },
+          409
+        );
       }
 
-      // Add Retry-After header for rate-limited responses to match endpoint rate-limit semantics
-      if (error.statusCode === 429 && error.errorCode === 'limited') {
-        // Code attempt limit: retry after a reasonable backoff (10 seconds)
-        extraHeaders['Retry-After'] = '10';
-      }
-
-      return json(body, error.statusCode, extraHeaders);
+      // All other verification failures (code-invalid, code-expired, code-used, limited) return 401
+      return json({ state: 'verification_failed' }, 401);
     }
 
     console.error('SESSION_CREATE_ERROR', {

@@ -18,13 +18,21 @@ import { EditionReader } from '../lib/reader-access/edition';
 
 // In-memory chapter content store (in production, fetch from CMS/database)
 const CHAPTER_CONTENT: Record<string, { html: string; markdown: string }> = {
-  'ch-01-beginning': {
-    html: '<h1>Chapter 1: The Beginning</h1><p>Content here...</p>',
-    markdown: '# Chapter 1: The Beginning\n\nContent here...',
+  'ch-01-part-1': {
+    html: '<h1>Part 1: Early Life</h1><p>Content from approved chapter available to verified readers.</p>',
+    markdown: '# Part 1: Early Life\n\nContent from approved chapter available to verified readers.',
   },
-  'ch-02-journey': {
-    html: '<h1>Chapter 2: The Journey</h1><p>More content...</p>',
-    markdown: '# Chapter 2: The Journey\n\nMore content...',
+  'ch-02-part-2': {
+    html: '<h1>Part 2: Carefree 20s</h1><p>Content from approved chapter available to verified readers.</p>',
+    markdown: '# Part 2: Carefree 20s\n\nContent from approved chapter available to verified readers.',
+  },
+  'ch-03-part-3': {
+    html: '<h1>Part 3: Nomadic Life</h1><p>Content from approved chapter available to verified readers.</p>',
+    markdown: '# Part 3: Nomadic Life\n\nContent from approved chapter available to verified readers.',
+  },
+  'ch-04-part-4': {
+    html: '<h1>Part 4: Re-emergence</h1><p>Content from approved chapter available to verified readers.</p>',
+    markdown: '# Part 4: Re-emergence\n\nContent from approved chapter available to verified readers.',
   },
 };
 

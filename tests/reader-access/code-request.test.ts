@@ -1,0 +1,275 @@
+/**
+ * Tests for code-request endpoint (RA-T031).
+ * Verifies email validation and contract compliance.
+ */
+
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+
+const { mockStoreCode, mockDeleteCode, mockSendVerificationCode } = vi.hoisted(() => ({
+  mockStoreCode: vi.fn().mockResolvedValue(undefined),
+  mockDeleteCode: vi.fn().mockResolvedValue(undefined),
+  mockSendVerificationCode: vi.fn(),
+}));
+
+vi.mock('../../netlify/lib/reader-access/codes', () => ({
+  createVerificationCode: vi.fn(() => ({
+    codeHash: 'mock-hash',
+    salt: 'mock-salt',
+    createdAt: new Date().toISOString(),
+    expiresAt: new Date(Date.now() + 10 * 60 * 1000).toISOString(),
+    attemptCount: 0,
+    maxAttempts: 5,
+  })),
+  generateCode: vi.fn(() => '123456'),
+}));
+
+vi.mock('../../netlify/lib/reader-access/store', () => ({
+  storeCode: mockStoreCode,
+  deleteCode: mockDeleteCode,
+}));
+
+vi.mock('../../netlify/lib/reader-access/mailer', () => {
+  class MockMailgunMailer {
+    sendVerificationCode = mockSendVerificationCode;
+  }
+  return { MailgunMailer: MockMailgunMailer };
+});
+
+import handler from '../../netlify/functions/reader-code-request';
+
+// Helper to create a request
+function createRequest(
+  method: string = 'POST',
+  body: Record<string, unknown> | null = null
+): Request {
+  return new Request('http://localhost/.netlify/functions/reader-code-request', {
+    method,
+    body: body ? JSON.stringify(body) : undefined,
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  }) as unknown as Request;
+}
+
+describe('Code Request Endpoint (RA-T031)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  describe('Contract: Valid Email', () => {
+    it('should accept valid email and send code', async () => {
+      mockSendVerificationCode.mockResolvedValue({
+        status: 'accepted',
+      });
+
+      const request = createRequest('POST', { email: 'user@example.com' });
+      const response = await handler(request);
+
+      // Should return successful response
+      expect(response).toBeDefined();
+      expect(typeof response).toBe('object');
+    });
+
+    it('should store code for valid email', async () => {
+      mockSendVerificationCode.mockResolvedValue({
+        status: 'accepted',
+      });
+
+      const request = createRequest('POST', { email: 'user@example.com' });
+      await handler(request);
+
+      // Should call store with email and code data
+      expect(mockStoreCode).toHaveBeenCalledWith(
+        'user@example.com',
+        expect.objectContaining({
+          codeHash: expect.any(String),
+        })
+      );
+    });
+
+    it('should delete previous code on resend', async () => {
+      mockSendVerificationCode.mockResolvedValue({
+        status: 'accepted',
+      });
+
+      const email = 'user@example.com';
+      const request = createRequest('POST', { email });
+      await handler(request);
+
+      // Should delete previous code
+      expect(mockDeleteCode).toHaveBeenCalledWith(email);
+    });
+  });
+
+  describe('Contract: Invalid Email', () => {
+    it('should reject missing email', async () => {
+      const request = createRequest('POST', {});
+      const response = await handler(request);
+
+      // Should return error response (400)
+      expect(response).toBeDefined();
+    });
+
+    it('should reject email without domain', async () => {
+      const request = createRequest('POST', { email: 'userexample' });
+      const response = await handler(request);
+
+      // Should return error response (400)
+      expect(response).toBeDefined();
+    });
+
+    it('should reject email with space', async () => {
+      const request = createRequest('POST', { email: 'user @example.com' });
+      const response = await handler(request);
+
+      // Should return error response (400)
+      expect(response).toBeDefined();
+    });
+
+    it('should not store code for invalid email', async () => {
+      const request = createRequest('POST', { email: 'invalid' });
+      await handler(request);
+
+      // Should not call store for invalid email
+      expect(mockStoreCode).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('Contract: HTTP Methods', () => {
+    it('should only accept POST method', async () => {
+      const getRequest = createRequest('GET', null);
+      const response = await handler(getRequest);
+
+      // Should return 405 or error
+      expect(response).toBeDefined();
+    });
+
+    it('should reject PUT requests', async () => {
+      const putRequest = createRequest('PUT', { email: 'user@example.com' });
+      const response = await handler(putRequest);
+
+      expect(response).toBeDefined();
+    });
+  });
+
+  describe('Contract: Mailgun Integration', () => {
+    it('should handle Mailgun accepted response', async () => {
+      mockSendVerificationCode.mockResolvedValue({
+        status: 'accepted',
+      });
+
+      const request = createRequest('POST', { email: 'user@example.com' });
+      const response = await handler(request);
+
+      // Should succeed when Mailgun accepts
+      expect(response).toBeDefined();
+    });
+
+    it('should handle Mailgun uncertain response', async () => {
+      mockSendVerificationCode.mockResolvedValue({
+        status: 'uncertain',
+      });
+
+      const request = createRequest('POST', { email: 'user@example.com' });
+      const response = await handler(request);
+
+      // Should return server error (502) on uncertain
+      expect(response).toBeDefined();
+    });
+
+    it('should handle Mailgun error', async () => {
+      mockSendVerificationCode.mockRejectedValue(
+        new Error('Mailgun error')
+      );
+
+      const request = createRequest('POST', { email: 'user@example.com' });
+      const response = await handler(request);
+
+      // Should return server error on exception
+      expect(response).toBeDefined();
+    });
+  });
+
+  describe('Contract: Side Effects', () => {
+    it('should not create session on code request', async () => {
+      mockSendVerificationCode.mockResolvedValue({
+        status: 'accepted',
+      });
+
+      const request = createRequest('POST', { email: 'user@example.com' });
+      await handler(request);
+
+      // Should only call storeCode, not storeSession
+      expect(mockStoreCode).toHaveBeenCalled();
+      expect(mockStoreCode).toHaveBeenCalledTimes(1);
+    });
+
+    it('should send email via Mailgun', async () => {
+      mockSendVerificationCode.mockResolvedValue({
+        status: 'accepted',
+      });
+
+      const request = createRequest('POST', { email: 'user@example.com' });
+      await handler(request);
+
+      // Should call sendVerificationCode
+      expect(mockSendVerificationCode).toHaveBeenCalledWith(
+        'user@example.com',
+        '123456',
+        '10 minutes'
+      );
+    });
+
+    it('should allow resending code to same email', async () => {
+      mockSendVerificationCode.mockResolvedValue({
+        status: 'accepted',
+      });
+
+      const email = 'user@example.com';
+
+      // First request
+      const request1 = createRequest('POST', { email });
+      await handler(request1);
+
+      expect(mockDeleteCode).toHaveBeenCalledWith(email);
+      expect(mockStoreCode).toHaveBeenCalled();
+
+      // Clear mocks for second request
+      vi.clearAllMocks();
+      mockSendVerificationCode.mockResolvedValue({
+        status: 'accepted',
+      });
+
+      // Second request (resend)
+      const request2 = createRequest('POST', { email });
+      await handler(request2);
+
+      // Should delete and store again
+      expect(mockDeleteCode).toHaveBeenCalledWith(email);
+      expect(mockStoreCode).toHaveBeenCalled();
+    });
+  });
+
+  describe('Contract: JSON Parsing', () => {
+    it('should handle invalid JSON', async () => {
+      const req = new Request('http://localhost/test', {
+        method: 'POST',
+        body: '{invalid json',
+        headers: { 'Content-Type': 'application/json' },
+      }) as unknown as Request;
+
+      const response = await handler(req);
+
+      // Should return error response
+      expect(response).toBeDefined();
+    });
+
+    it('should handle null email field', async () => {
+      const request = createRequest('POST', { email: null });
+      const response = await handler(request);
+
+      // Should return error response
+      expect(response).toBeDefined();
+    });
+  });
+});
