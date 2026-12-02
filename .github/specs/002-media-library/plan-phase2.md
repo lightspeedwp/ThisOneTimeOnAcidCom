@@ -214,7 +214,7 @@
 
 ### Linear Dependencies
 
-```
+```text
 T008 → T012 (API client depends on structure)
        ↓
      T013–T017 (tests + implementation in parallel)

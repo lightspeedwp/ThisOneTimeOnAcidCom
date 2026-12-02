@@ -104,7 +104,7 @@
 
 ### Component Structure
 
-```
+```text
 src/admin/
 ├── components/
 │   ├── AssetUploadForm.tsx        (US1 T017)
