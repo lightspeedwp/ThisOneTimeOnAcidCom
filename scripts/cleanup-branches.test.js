@@ -1892,20 +1892,30 @@ describe('validateEnvironment', () => {
 });
 
 describe('main function', () => {
-  let spawnSync;
+  let spawnSync, execFileSync;
   let originalProcessExit, originalLog, consoleLogSpy, consoleErrorSpy;
   let tempDir;
 
   beforeEach(() => {
     vi.clearAllMocks();
-    const { spawnSync: mockSpawnSync } = vi.mocked(childProcess);
-    spawnSync = mockSpawnSync;
+    const mocked = vi.mocked(childProcess);
+    spawnSync = mocked.spawnSync;
+    execFileSync = mocked.execFileSync;
     originalProcessExit = process.exit;
     originalLog = console.log;
     process.exit = vi.fn(() => {});
     consoleLogSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
     consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     tempDir = createTempReportDir();
+
+    // Default mock for execFileSync (used by getRemoteBranches)
+    execFileSync.mockImplementation((cmd, args) => {
+      if (cmd === 'git' && args[0] === 'for-each-ref') {
+        // Return empty list by default (can be overridden in tests)
+        return '';
+      }
+      return '';
+    });
   });
 
   afterEach(() => {
