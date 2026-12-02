@@ -1,7 +1,7 @@
 # Phase 6 Implementation Plan: Recovery after incomplete session
 
-**Feature:** User Story 4 — Recovery after confirmed redemption but incomplete session establishment  
-**Priority:** P3  
+**Feature:** User Story 4 — Recovery after confirmed redemption but incomplete session establishment
+**Priority:** P3
 **Prerequisite:** Phase 1–5 complete; decisions 4 & 6 from spec.md clarified by owner
 
 ---
@@ -83,8 +83,8 @@ After a reader successfully redeems a verification code but loses connectivity b
 
 ---
 
-**Completed:** 2026-11-19  
-**Maps to requirements:** RA-009, R-09, Q4  
-**Branch:** `feat/reader-content-delivery`  
-**PR:** #628  
+**Completed:** 2026-11-19
+**Maps to requirements:** RA-009, R-09, Q4
+**Branch:** `feat/reader-content-delivery`
+**PR:** #628
 **Tests:** 8 contract, 4 E2E (pending browser environment)

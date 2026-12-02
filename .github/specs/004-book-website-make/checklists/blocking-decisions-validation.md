@@ -1,7 +1,7 @@
 # Blocking Decisions Validation Checklist
 
-**Spec Reference**: SC-004 (All blocking decisions identified and presented with 3+ options per decision with impact assessment before user approval)  
-**Validation Date**: 2026-11-09  
+**Spec Reference**: SC-004 (All blocking decisions identified and presented with 3+ options per decision with impact assessment before user approval)
+**Validation Date**: 2026-11-09
 **Validator**: Convergence Phase 8 (T057)
 
 ---

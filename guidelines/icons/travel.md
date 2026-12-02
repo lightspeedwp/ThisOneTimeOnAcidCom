@@ -24,5 +24,5 @@ See `guidelines/_archive/ARCHIVE-INDEX.md` for version history and related archi
 
 ---
 
-*Pointer file created 2026-10-25 per Specification 003 Phase 2D (T033–T034)*  
+*Pointer file created 2026-10-25 per Specification 003 Phase 2D (T033–T034)*
 *Part of Guidelines Refactor consolidation strategy (D4.b, D5 preservation)*

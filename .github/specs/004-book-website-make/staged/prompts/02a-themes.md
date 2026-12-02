@@ -47,7 +47,7 @@ Both controls reflect the same actual theme; saved light survives reload and
 navigation; invalid/unavailable storage falls back without crashing; no
 false selected state; approved colours distinguished from verified pairings;
 unrelated reader preferences unchanged. Checks V-THEME-01–05.
-```
+```txt
 
 ```text
 PROTOCOL (applies to this stage; self-contained)
@@ -83,4 +83,4 @@ change dependencies, provision providers, upload media, change credentials,
 edit governance/workflows/skills/guidelines, change Linear records.
 Make's current source is the editing target, not the product or design
 authority. Use UK English. Do not invent biography, media, rights or credits.
-```
+```txt

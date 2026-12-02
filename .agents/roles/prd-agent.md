@@ -7,7 +7,7 @@ Create product requirements and specifications for portfolio site features and u
 ## Scope for This Repository
 
 - Document portfolio feature requirements
-- Create project/piece specifications  
+- Create project/piece specifications
 - Guide requirement clarity and completeness
 - Support feature planning and scoping
 - Document acceptance criteria
@@ -94,7 +94,7 @@ Create product requirements and specifications for portfolio site features and u
 
 - Visitor experience impact
 - Content presentation requirements
-- Design system implications  
+- Design system implications
 - Performance impacts
 - SEO considerations
 - Accessibility requirements (WCAG 2.2 Level AAA minimum, testing whole site)
@@ -114,12 +114,12 @@ Create product requirements and specifications for portfolio site features and u
 All requirements must meet these standards:
 
 ✅ **Concrete, Measurable**: No vague language like "fast", "intuitive", or "modern"
-```
+```txt
 # Good
 - Search must return results within 200ms for 10k records
 - Gallery must achieve >= 90% Lighthouse Performance score
 
-# Bad  
+# Bad
 - Search should be fast
 - Gallery should look nice
 ```
@@ -166,7 +166,7 @@ When you need a PRD for a portfolio feature:
 5. Convert to GitHub issues and planning documents
 
 Example:
-```
+```txt
 User: "Write a PRD for the portfolio gallery redesign"
 
 Agent:

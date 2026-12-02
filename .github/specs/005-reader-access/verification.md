@@ -43,9 +43,9 @@ Earlier stage read-backs below are kept as written. Where they claim recovery, t
 
 ## Stage Readback: Phase 6 (Completed)
 
-**Branch:** `feat/reader-content-delivery` (merged to main as PR #628)  
-**Commit:** `a4adf1a` ("Merge main: resolve phase-6-plan.md conflict with recovery implementation")  
-**Completion Date:** 2026-11-19  
+**Branch:** `feat/reader-content-delivery` (merged to main as PR #628)
+**Commit:** `a4adf1a` ("Merge main: resolve phase-6-plan.md conflict with recovery implementation")
+**Completion Date:** 2026-11-19
 
 ### Deliverables
 - **RA-T047:** RecoveryAttempt entity added to data-model.md ✅
@@ -66,8 +66,8 @@ Earlier stage read-backs below are kept as written. Where they claim recovery, t
 
 ## Stage Readback: Phase 7 (In Progress)
 
-**Branch:** `feat/reader-polish-cross-cutting`  
-**Start Date:** 2026-11-19  
+**Branch:** `feat/reader-polish-cross-cutting`
+**Start Date:** 2026-11-19
 
 ### Deliverables
 

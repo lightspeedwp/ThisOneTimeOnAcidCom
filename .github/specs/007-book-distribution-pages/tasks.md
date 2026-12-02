@@ -212,7 +212,7 @@
 ```bash
 # Launch all foundational tasks together (all marked [P])
 Task: T005 - Token generator
-Task: T006 - Blobs storage adapter  
+Task: T006 - Blobs storage adapter
 Task: T007 - Mailgun client
 Task: T009 - localStorage utility
 Task: T010 - Session validation hook
@@ -220,7 +220,7 @@ Task: T010 - Session validation hook
 # Run sequentially (dependencies):
 Task: T008 - Email template builder (after T006, T007)
 Task: T011 - API response handler (after T006)
-```
+```txt
 
 ---
 
@@ -234,7 +234,7 @@ Task: T012 - Subscriber model (US1)
 Task: T014 - Newsletter form UI (US1)
 Task: T016 - Newsletter styling (US1)
 
-# US2 Ebook - parallel models work  
+# US2 Ebook - parallel models work
 Task: T018 - Reader Session model (US2)
 Task: T021 - Read the Draft page (US2)
 Task: T027 - Ebook styling (US2)
@@ -242,7 +242,7 @@ Task: T027 - Ebook styling (US2)
 # Sequential dependencies within stories:
 Task: T013 - Subscribe API (after T012 model)
 Task: T019 - Verify token API (after T018 model)
-```
+```txt
 
 ---
 
@@ -292,8 +292,8 @@ Task: T019 - Verify token API (after T018 model)
 
 ---
 
-**Total Tasks**: 54  
-**MVP Scope (US1 + US2)**: T001-T028 (~28 tasks)  
-**Full Implementation**: T001-T054 (all phases)  
-**Estimated MVP Timeline**: 1-2 weeks (with 1-2 developers)  
+**Total Tasks**: 54
+**MVP Scope (US1 + US2)**: T001-T028 (~28 tasks)
+**Full Implementation**: T001-T054 (all phases)
+**Estimated MVP Timeline**: 1-2 weeks (with 1-2 developers)
 **Full Timeline**: 3-4 weeks (with parallel user story development)

@@ -1,7 +1,7 @@
 # Prompt Execution Plan — Spec 004
 
-**Date**: 2026-11-12  
-**Status**: Gate 2 Readiness Complete — Ready for Prompt Execution  
+**Date**: 2026-11-12
+**Status**: Gate 2 Readiness Complete — Ready for Prompt Execution
 **Author**: Claude Haiku 4.5
 
 ---
@@ -21,9 +21,9 @@ Spec 004 has 6 prompts for the Book Website Figma Make workflow. Three are **unb
 
 ### Prompt 1: Navigation Exposure ✅
 
-**Status**: ✅ UNBLOCKED  
-**File**: `.github/specs/004-book-website-make/contracts/prompt-1-navigation-exposure.md`  
-**Priority**: P1  
+**Status**: ✅ UNBLOCKED
+**File**: `.github/specs/004-book-website-make/contracts/prompt-1-navigation-exposure.md`
+**Priority**: P1
 **Dependency**: None (standalone)
 
 **Goal**: Update navigation component to hide Speaking, Events, and Media routes from public sitemap while preserving them as noindex pages.
@@ -45,9 +45,9 @@ Spec 004 has 6 prompts for the Book Website Figma Make workflow. Three are **unb
 
 ### Prompt 2A: Design System Baseline Export ✅
 
-**Status**: ✅ UNBLOCKED  
-**File**: `.github/specs/004-book-website-make/contracts/prompt-2a-design-baseline.md`  
-**Priority**: P1  
+**Status**: ✅ UNBLOCKED
+**File**: `.github/specs/004-book-website-make/contracts/prompt-2a-design-baseline.md`
+**Priority**: P1
 **Dependency**: None (standalone)
 
 **Goal**: Export design system baseline (typography, colors, component styles) as CSS variables or design-token file matching approved values.
@@ -74,9 +74,9 @@ Spec 004 has 6 prompts for the Book Website Figma Make workflow. Three are **unb
 
 ### Prompt 2B: Navigation Design Specification ✅
 
-**Status**: ✅ UNBLOCKED  
-**File**: `.github/specs/004-book-website-make/contracts/prompt-2b-navigation-design.md`  
-**Priority**: P1  
+**Status**: ✅ UNBLOCKED
+**File**: `.github/specs/004-book-website-make/contracts/prompt-2b-navigation-design.md`
+**Priority**: P1
 **Dependency**: Prompt 1 (executes after Prompt 1 for consistency)
 
 **Goal**: Generate exact navigation component design with all states (default, hover, active, mobile) using approved design baseline.
@@ -111,9 +111,9 @@ Spec 004 has 6 prompts for the Book Website Figma Make workflow. Three are **unb
 
 ### Prompt 3A: Reader Access Copy & Forms ⏳
 
-**Status**: ❌ BLOCKED  
-**File**: `.github/specs/004-book-website-make/contracts/prompt-3a-reader-access.md`  
-**Priority**: P1  
+**Status**: ❌ BLOCKED
+**File**: `.github/specs/004-book-website-make/contracts/prompt-3a-reader-access.md`
+**Priority**: P1
 **Dependency**: Decisions 3, 4, 5, 6 (all required before execution)
 
 **Goal**: Generate exact email verification copy, form wording, error messages, and newsletter CTA specifications.
@@ -151,9 +151,9 @@ Spec 004 has 6 prompts for the Book Website Figma Make workflow. Three are **unb
 
 ### Prompt 3B: Recovery Flows ⏳
 
-**Status**: ❌ BLOCKED  
-**File**: `.github/specs/004-book-website-make/contracts/prompt-3b-recovery-flows.md`  
-**Priority**: P1  
+**Status**: ❌ BLOCKED
+**File**: `.github/specs/004-book-website-make/contracts/prompt-3b-recovery-flows.md`
+**Priority**: P1
 **Dependency**: Decisions 1, 2 (both required before execution)
 
 **Goal**: Generate reader recovery flow specifications (password resets, account recovery, session management).
@@ -189,9 +189,9 @@ Spec 004 has 6 prompts for the Book Website Figma Make workflow. Three are **unb
 
 ### Prompt 3C: Error States ⏳
 
-**Status**: ❌ BLOCKED (Partially)  
-**File**: `.github/specs/004-book-website-make/contracts/prompt-3c-error-states.md`  
-**Priority**: P1  
+**Status**: ❌ BLOCKED (Partially)
+**File**: `.github/specs/004-book-website-make/contracts/prompt-3c-error-states.md`
+**Priority**: P1
 **Dependency**: Decision 3 (required for code-expiry messaging; other errors can proceed after Decision 3)
 
 **Goal**: Generate error state designs and messaging for code verification, recovery, and session errors.
@@ -439,6 +439,6 @@ Step 6: Execute Prompt 3C
 
 ---
 
-**Plan Created**: 2026-11-12  
-**Status**: Ready for Gate 2 Sign-Off and Phase A Execution  
+**Plan Created**: 2026-11-12
+**Status**: Ready for Gate 2 Sign-Off and Phase A Execution
 **Prepared by**: Claude Haiku 4.5

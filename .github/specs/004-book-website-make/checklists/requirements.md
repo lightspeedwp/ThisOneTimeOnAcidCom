@@ -61,28 +61,28 @@ This specification documents the comprehensive preflight analysis and exact Figm
 
 ### Approved Elements
 
-✓ Space Grotesk headings, Inter body/UI, 9-color palette (both themes)  
-✓ Navigation exposure intent (Speaking/Events/Media hidden from sitemap)  
-✓ Reader access policy framework (10-min code, 30-day device lifecycle)  
-✓ Separate optional newsletter  
-✓ Purpose-limited reader records  
+✓ Space Grotesk headings, Inter body/UI, 9-color palette (both themes)
+✓ Navigation exposure intent (Speaking/Events/Media hidden from sitemap)
+✓ Reader access policy framework (10-min code, 30-day device lifecycle)
+✓ Separate optional newsletter
+✓ Purpose-limited reader records
 
 ### Unapproved Candidates (Preserved)
 
-~ R3 (responsive typography)  
-~ T1 (additional typography)  
-~ RT2 (reader typography controls)  
-~ C1 (reader continuity/progress tracking)  
+~ R3 (responsive typography)
+~ T1 (additional typography)
+~ RT2 (reader typography controls)
+~ C1 (reader continuity/progress tracking)
 
 ### Unresolved Decisions (Blocking)
 
-❌ Recovery-first race (what if both recovery and fresh verification occur simultaneously?)  
-❌ Recovery lifetime (how long is confirmed redemption eligible?)  
-❌ Code expiry start time (from generation? receipt? page load?)  
-❌ Email service provider (Brevo? SendGrid? other?)  
-❌ Manuscript publication readiness (approved and available?)  
-❌ Newsletter destination (where does "Sign up" link go?)  
-❌ Route enforcement verification (are /speaking, /events, /media preserved as noindex?)  
+❌ Recovery-first race (what if both recovery and fresh verification occur simultaneously?)
+❌ Recovery lifetime (how long is confirmed redemption eligible?)
+❌ Code expiry start time (from generation? receipt? page load?)
+❌ Email service provider (Brevo? SendGrid? other?)
+❌ Manuscript publication readiness (approved and available?)
+❌ Newsletter destination (where does "Sign up" link go?)
+❌ Route enforcement verification (are /speaking, /events, /media preserved as noindex?)
 
 ---
 

@@ -21,7 +21,7 @@ Answers establish the authority for implementation work. No task in a phase star
 
 ## Phase 2 Gate: Foundational Infrastructure
 
-**Status**: [ ] OPEN / [x] LOCKED (partial)  
+**Status**: [ ] OPEN / [x] LOCKED (partial)
 **Approval date**: 2026-11-19 (decisions T005–T009 locked); pending: implementation details below
 
 ### Q2.1: Atomic Code Consumption Strategy
@@ -338,7 +338,7 @@ Answers establish the authority for implementation work. No task in a phase star
 
 ## Phase 3 Gate: User Story 1 (MVP) — Verify & Read Online
 
-**Status**: [ ] OPEN / [ ] LOCKED  
+**Status**: [ ] OPEN / [ ] LOCKED
 **Approval date**: Pending
 
 ### Q3.1: Code Entry UX
@@ -467,7 +467,7 @@ Answers establish the authority for implementation work. No task in a phase star
 
 ## Phase 4 Gate: User Story 2 — Return, Renew, Sign Out
 
-**Status**: [ ] OPEN / [ ] LOCKED  
+**Status**: [ ] OPEN / [ ] LOCKED
 **Approval date**: Pending
 
 ### Q4.1: Session Renewal Messaging
@@ -518,7 +518,7 @@ Answers establish the authority for implementation work. No task in a phase star
 
 ## Phase 5 Gate: User Story 3 — Truthful Feedback & Newsletter
 
-**Status**: [ ] OPEN / [ ] LOCKED  
+**Status**: [ ] OPEN / [ ] LOCKED
 **Approval date**: Pending
 
 ### Q5.1: Newsletter Form Location
@@ -588,7 +588,7 @@ Answers establish the authority for implementation work. No task in a phase star
 
 ## Phase 7 Gate: Polish & Cross-Cutting
 
-**Status**: [ ] OPEN / [ ] LOCKED  
+**Status**: [ ] OPEN / [ ] LOCKED
 **Approval date**: Pending
 
 ### Q7.1: Accessibility Conformance
@@ -652,8 +652,8 @@ Answers establish the authority for implementation work. No task in a phase star
 
 ## 🎉 ALL GATES LOCKED — READY TO BUILD
 
-**Approved by**: Ash Shaw  
-**Date**: 2026-11-20  
+**Approved by**: Ash Shaw
+**Date**: 2026-11-20
 **Total decisions**: 25 (all approved)
 
 **Phases ready for implementation**:
@@ -676,5 +676,5 @@ Answers establish the authority for implementation work. No task in a phase star
 
 ---
 
-**Last updated**: 2026-11-20 by Claude & Ash Shaw  
+**Last updated**: 2026-11-20 by Claude & Ash Shaw
 **Current state**: ALL PHASES AUTHORIZED FOR IMPLEMENTATION ✅

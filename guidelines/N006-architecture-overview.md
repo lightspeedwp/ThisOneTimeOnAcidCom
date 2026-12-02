@@ -88,5 +88,5 @@ See N018: Backend Stack & Integration Patterns for detailed backend architecture
 
 ---
 
-**Authority:** D4 (N-Document Approvals) | D6 (Backend Stack Authority)  
+**Authority:** D4 (N-Document Approvals) | D6 (Backend Stack Authority)
 **Last Updated:** 2026-11-09

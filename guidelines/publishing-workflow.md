@@ -1,7 +1,7 @@
 # Publishing Workflow & Boundaries (N007)
 
-**Version:** 1.0.0  
-**Status:** Internal Reference  
+**Version:** 1.0.0
+**Status:** Internal Reference
 **Last Updated:** 2026-10-25
 
 ---

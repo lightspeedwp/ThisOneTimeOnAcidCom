@@ -1,7 +1,7 @@
 # Contract: Approval Process for Protected-File Edits
 
-**Specification:** [Specification 003](../spec.md) | **Guideline Interface:** [guideline-interface.md](./guideline-interface.md)  
-**Status:** Design Contract — Awaiting Owner Approval  
+**Specification:** [Specification 003](../spec.md) | **Guideline Interface:** [guideline-interface.md](./guideline-interface.md)
+**Status:** Design Contract — Awaiting Owner Approval
 **Date:** 2026-10-24
 
 ---
@@ -97,7 +97,7 @@ The following S-documents require `locked-files-guard` approval before changes m
 - [ ] Cross-references validated
 - [ ] No unrelated changes included
 - [ ] Branch name follows pattern: `docs/spec-003-*`
-```
+```txt
 
 ### Approval Phase
 

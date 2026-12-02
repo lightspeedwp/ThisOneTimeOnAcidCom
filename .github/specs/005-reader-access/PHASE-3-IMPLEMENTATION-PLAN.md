@@ -1,10 +1,10 @@
 # Phase 3 Implementation Plan: User Story 1 — Verify and Read Online (MVP)
 
-**Phase**: 3 (User Story 1 — MVP)  
-**Date**: 2026-11-19  
-**Status**: Ready to implement (Phase 1-2 foundation complete)  
-**Branch**: `feat/phase-3-reader-access-verify-read`  
-**Target completion**: Week of 2026-11-25  
+**Phase**: 3 (User Story 1 — MVP)
+**Date**: 2026-11-19
+**Status**: Ready to implement (Phase 1-2 foundation complete)
+**Branch**: `feat/phase-3-reader-access-verify-read`
+**Target completion**: Week of 2026-11-25
 
 ---
 
@@ -27,7 +27,7 @@
 
 ### Contract Tests (RA-T030, RA-T031, RA-T032)
 
-**RA-T030: Code Request Contract Tests**  
+**RA-T030: Code Request Contract Tests**
 📍 `tests/reader-access/code-request.test.ts`
 
 | Scenario | Expected | Implementation |
@@ -37,12 +37,12 @@
 | Rate limited (10/day per email) | 429 `limited` | Persist attempt count in Blobs |
 | Resend invalidates previous code | 202 + deleted old code | Atomic replace in store |
 
-**Effort**: 2 hours (mocks: Mailgun SDK, Blobs store)  
+**Effort**: 2 hours (mocks: Mailgun SDK, Blobs store)
 **Depends on**: RA-T033 function exists
 
 ---
 
-**RA-T031: Verify Contract Tests**  
+**RA-T031: Verify Contract Tests**
 📍 `tests/reader-access/verify.test.ts`
 
 | Scenario | Expected | Implementation |
@@ -54,12 +54,12 @@
 | Rate limited (5 wrong attempts) | 429 `limited` | Track attempts in code record |
 | Concurrent submissions (same code) | Only 1 succeeds, 1 gets 410 | Atomic consume operation required |
 
-**Effort**: 3 hours (concurrent race testing; session lifecycle)  
+**Effort**: 3 hours (concurrent race testing; session lifecycle)
 **Depends on**: RA-T034 function + RA-T022/RA-T023 (store atomicity)
 
 ---
 
-**RA-T032: Chapter Access Contract Tests**  
+**RA-T032: Chapter Access Contract Tests**
 📍 `tests/reader-access/chapter.test.ts`
 
 | Scenario | Expected | Implementation |
@@ -70,14 +70,14 @@
 | Unapproved chapter | 404 `content-unavailable` | Edition manifest contains chapters 1-4 only |
 | Protected edition in bundle | 404 | Confirm: protected edition NOT in bundle |
 
-**Effort**: 2 hours (manifest fixture; session mocking)  
+**Effort**: 2 hours (manifest fixture; session mocking)
 **Depends on**: RA-T035 function + RA-T027 (manifest reader)
 
 ---
 
 ### Function Implementation (RA-T033, RA-T034, RA-T035)
 
-**RA-T033: Code Request Function**  
+**RA-T033: Code Request Function**
 📍 `netlify/functions/reader-code-request.ts`
 
 **Handler**: `POST /api/reader/code-requests`
@@ -98,12 +98,12 @@
 
 **Uses**: `codes.createVerificationCode()`, `store.storeCode()`, `mailer.sendCode()`, `responses.rateLimit()`
 
-**Effort**: 2 hours  
+**Effort**: 2 hours
 **Blockers**: None (all deps in Phase 2)
 
 ---
 
-**RA-T034: Verify Function**  
+**RA-T034: Verify Function**
 📍 `netlify/functions/reader-verify.ts`
 
 **Handler**: `POST /api/reader/verifications`
@@ -124,12 +124,12 @@
 
 **Uses**: `codes.verifyCode()`, `codes.isCodeExpired()`, `codes.isCodeLimited()`, `store.getCode()`, `store.deleteCode()` (atomic), `store.storeSession()`, `session-cookie.create()`
 
-**Effort**: 3 hours (concurrency testing; session lifecycle)  
+**Effort**: 3 hours (concurrency testing; session lifecycle)
 **Blockers**: None
 
 ---
 
-**RA-T035: Chapter Access Function**  
+**RA-T035: Chapter Access Function**
 📍 `netlify/functions/reader-chapter.ts`
 
 **Handler**: `GET /api/reader/chapters/{chapterId}`
@@ -148,15 +148,15 @@
 
 **Uses**: `session-cookie.validate()`, `store.getSession()`, `edition.loadManifest()`, `edition.isChapterApproved()`, `responses.chapterResponse()`
 
-**Effort**: 2 hours (manifest fixture; protected content structure)  
+**Effort**: 2 hours (manifest fixture; protected content structure)
 **Blockers**: RA-T028 (protected edition location) must be decided
 
 ---
 
 ### UI Implementation (RA-T036, RA-T037)
 
-**RA-T036: Code Request & Verification Forms**  
-📍 `src/app/components/ui/ReaderAccessForm.tsx`  
+**RA-T036: Code Request & Verification Forms**
+📍 `src/app/components/ui/ReaderAccessForm.tsx`
 📍 `src/styles/blocks/reader-access-form.css`
 
 **Component**: React form with two states (request-code, enter-code)
@@ -177,12 +177,12 @@
 
 **Integration**: Wire into `src/app/components/pages/book-site/BookHomePage.tsx`, replace navigation-only handler with actual form submission.
 
-**Effort**: 3 hours (state machine, timer, error states)  
+**Effort**: 3 hours (state machine, timer, error states)
 **Blockers**: None (copy already in mock data)
 
 ---
 
-**RA-T037: Chapter Reader Page Update**  
+**RA-T037: Chapter Reader Page Update**
 📍 `src/app/components/pages/about/EbookPage.tsx`
 
 **Changes**:
@@ -197,40 +197,40 @@
 
 **Integration**: Route via `src/app/routes.ts` path `/ebook/{chapterId}`
 
-**Effort**: 2 hours  
+**Effort**: 2 hours
 **Blockers**: RA-T035 function must be deployed
 
 ---
 
 ### E2E Tests (RA-T038)
 
-**RA-T038: Reader Access E2E Journeys**  
+**RA-T038: Reader Access E2E Journeys**
 📍 `e2e/reader-access.spec.ts`
 
 **Journey 1: Happy Path (Q-01–Q-05)**
-```
+```txt
 1. User lands on /book-home
 2. Enters email → sees "code sent" message
 3. Checks email (mocked) → sees 6-digit code
 4. Enters code → session cookie set
 5. Navigates to /ebook/chapter-1 → chapter renders
-```
+```txt
 
 **Journey 2: Code Expiry (Q-07)**
-```
+```txt
 1. Request code
 2. Wait 11 minutes (or mock time)
 3. Try to verify → sees "code expired" message
 4. Request new code → succeeds
-```
+```txt
 
 **Journey 3: Invalid Code (Q-11–Q-13)**
-```
+```txt
 1. Request code
 2. Enter wrong code 5 times → rate limited (429)
 3. Request new code → succeeds
 4. Verify new code → reads chapter
-```
+```txt
 
 **Test Coverage**:
 - Happy path
@@ -239,7 +239,7 @@
 - Concurrent requests (same code)
 - Session persistence across pages
 
-**Effort**: 2–3 hours (mocking Mailgun; time/concurrency handling)  
+**Effort**: 2–3 hours (mocking Mailgun; time/concurrency handling)
 **Blockers**: RA-T036, RA-T037 UI must be in place
 
 ---

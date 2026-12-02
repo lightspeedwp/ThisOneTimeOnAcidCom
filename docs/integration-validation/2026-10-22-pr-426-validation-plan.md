@@ -1,7 +1,7 @@
 # Integration Validation Plan
 
-**Date:** 2026-10-22  
-**PR:** fix/coderabbit-review-findings-netlify  
+**Date:** 2026-10-22
+**PR:** fix/coderabbit-review-findings-netlify
 **Related:** PRs #345, #343; Issues #6, #418
 
 ## Overview
@@ -150,7 +150,7 @@ const embedUrl = `https://player.vimeo.com/video/${videoId}`
 **Root CSP Header:** `src/app/netlify.toml` (inactive) / `netlify.toml` (active)
 
 **Expected Header:**
-```
+```txt
 Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-ancestors 'none';
 ```
 
@@ -188,7 +188,7 @@ node scripts/check-netlify-headers.mjs https://deploy-preview-XXX--thisonetimeon
 ```
 
 **Expected Output:**
-```
+```txt
 200  /  [text/html]  cache-control: public, max-age=0, must-revalidate
 200  /journal  [text/html]  cache-control: public, max-age=0, must-revalidate
 200  /about-ash  [text/html]  cache-control: public, max-age=0, must-revalidate
@@ -237,8 +237,8 @@ All header checks passed for <deploy-preview-url>
 ```markdown
 ## Deployment Preview Test Results
 
-**Date:** YYYY-MM-DD  
-**Preview URL:** https://deploy-preview-XXX--thisonetimeonacid.netlify.app  
+**Date:** YYYY-MM-DD
+**Preview URL:** https://deploy-preview-XXX--thisonetimeonacid.netlify.app
 **Tested by:** [name]
 
 ### Integration Tests
@@ -320,15 +320,15 @@ $ node scripts/check-netlify-headers.mjs <deploy-preview-url>
 
 ---
 
-**Last Updated:** 2026-10-22  
+**Last Updated:** 2026-10-22
 **Status:** Pending — Preview available; deployment contract failures and integration/performance validation remain outstanding
 
 ---
 
 ## Validation Results — PR #426
 
-**Date:** 2026-10-22  
-**Preview URL:** https://deploy-preview-426--thisonetimeonacid.netlify.app  
+**Date:** 2026-10-22
+**Preview URL:** https://deploy-preview-426--thisonetimeonacid.netlify.app
 **Status:** Pending — Deployment contract failures; Google Fonts, Typeform, YouTube, Vimeo, and Lighthouse outcomes not recorded
 
 ### Deployment Validation Script Results

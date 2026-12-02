@@ -1,9 +1,9 @@
 # Phase 1 Implementation Plan: Shared Infrastructure
 
-**Phase**: 1 (Shared infrastructure)  
-**Date**: 2026-11-19  
-**Status**: Ready to implement (Phase 0 approvals recorded)  
-**Branch**: `feat/phase-1-reader-access-shared-infrastructure`  
+**Phase**: 1 (Shared infrastructure)
+**Date**: 2026-11-19
+**Status**: Ready to implement (Phase 0 approvals recorded)
+**Branch**: `feat/phase-1-reader-access-shared-infrastructure`
 **Target completion**: End of week (2026-11-22)
 
 ---
@@ -34,7 +34,7 @@ Phase 1 sets up the foundation for all reader-access functionality. It creates:
 - Verify `netlify.toml` routes `/api/reader/*` → Netlify Functions **before** `/*` → `/index.html` fallback
 
 **Files to create**:
-```
+```txt
 netlify/functions/
   reader-code-request.ts    # POST /api/reader/code-requests
   reader-verify.ts          # POST /api/reader/verifications
@@ -44,7 +44,7 @@ netlify/functions/
 
 netlify/lib/reader-access/
   (empty directory; filled in Phase 2)
-```
+```txt
 
 **Files to update**:
 - `netlify.toml` — Add or confirm route precedence
@@ -88,7 +88,7 @@ netlify/lib/reader-access/
 
 **File**: `src/app/data/mock/reader-access.ts`
 
-**Content**: 
+**Content**:
 Visitor-facing strings for 10 states:
 - `request-pending` — "Enter your email to request access"
 - `request-received` — "Code sent; check your email"
@@ -106,7 +106,7 @@ Plus:
 - Form labels and button copy
 - Error messages
 
-**Approval**: 
+**Approval**:
 - Privacy notice text approved by Ash (privacy reviewer)
 - All copy follows brand voice (UK English, Figma Make bundler safe)
 

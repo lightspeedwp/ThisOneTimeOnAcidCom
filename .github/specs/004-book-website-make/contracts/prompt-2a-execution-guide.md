@@ -1,8 +1,8 @@
 # Figma Make Prompt 2A: Design System Baseline Export — Execution Guide
 
-**Status**: ✅ UNBLOCKED & READY TO EXECUTE  
-**Scope**: Export design system baseline as CSS variables or design tokens  
-**Approval Gate**: Gates 1, 2 ✅ COMPLETE  
+**Status**: ✅ UNBLOCKED & READY TO EXECUTE
+**Scope**: Export design system baseline as CSS variables or design tokens
+**Approval Gate**: Gates 1, 2 ✅ COMPLETE
 **Dependencies**: None (can execute independently)
 
 ---
@@ -46,7 +46,7 @@ Export the approved design system baseline into a machine-readable format (CSS v
 --font-heading-sizes: 24px, 32px, 40px, 48px;
 --font-body-sizes: 14px, 16px, 18px;
 --font-ui-sizes: 12px, 14px, 16px;
-```
+```txt
 
 ### 2. Extract Colors (Light Theme — Existing Light Support, Mapping Pending Approval)
 
@@ -76,7 +76,7 @@ The palette values are approved; the light-theme role mapping below preserves ex
 --color-accent-purple: #8A63FF;
 --color-dark-support-1: #12121A;
 --color-dark-support-2: #171722;
-```
+```txt
 
 ### 3. Extract Colors (Dark Theme — Approved Baseline)
 
@@ -104,7 +104,7 @@ The palette values are approved; the light-theme role mapping below preserves ex
 --color-accent-purple: #8A63FF;
 --color-light-support-1: #9C9488;
 --color-light-support-2: #171722;
-```
+```txt
 
 ### 4. Extract Component Styles
 
@@ -134,7 +134,7 @@ The palette values are approved; the light-theme role mapping below preserves ex
 --button-text-disabled-dark: #9C9488;
 --button-border-disabled-dark: 1px solid #3A3545; /* no blanket opacity reduction */
 /* Light disabled values: unresolved — do not invent */
-```
+```txt
 
 **Card Component** (Approved Baseline):
 ```css
@@ -150,7 +150,7 @@ The palette values are approved; the light-theme role mapping below preserves ex
 --card-border-dark: 1px solid var(--color-light-support-2);
 --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 --card-hover-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-```
+```txt
 
 **Navigation Component** (Approved Baseline):
 ```css
@@ -166,7 +166,7 @@ The palette values are approved; the light-theme role mapping below preserves ex
 --nav-link-color-hover-dark: var(--color-accent-pink);
 --nav-link-color-active-dark: var(--color-accent-pink);
 --nav-underline-active: 2px solid var(--color-accent-pink);
-```
+```txt
 
 **Form Input Component** (Approved Baseline):
 ```css
@@ -194,7 +194,7 @@ The palette values are approved; the light-theme role mapping below preserves ex
 --form-input-error-dark: #FF8FA3;   /* text/icon/outline on secondary surface or panel */
 --form-input-warning-dark: #F4FF3C; /* on dark surfaces */
 --form-input-success-dark: #8DE0B2; /* confirmed outcomes only */
-```
+```txt
 
 **Non-colour cue (required)**: error, warning, success, disabled and focus states must each carry a non-colour cue (for example an icon, text label or outline change). Colour must not be the only state cue (design register, Dark interaction choices).
 
@@ -291,7 +291,7 @@ Output specifications with:
 - All typography variables
 - Validation count (expected: 18 colors + 12+ typography)
 - Status flag: Light-theme PENDING_APPROVAL
-```
+```txt
 
 ### Output Format
 
@@ -314,23 +314,23 @@ Claude produces:
 3. **Validation Summary**
    ```markdown
    ### Design Token Export Validation
-   
+
    **Dark Theme - Complete ✅**:
    - 9 color variables exported ✅
    - Typography variables complete ✅
    - Component tokens included ✅
-   
+
    **Light Theme - PENDING_APPROVAL ⚠️**:
    - 9 color variables exported ✅
    - Status: Mapping pending user approval (Ash)
    - Variables included with explicit status flag
-   
+
    **Export Totals**:
    - Color variables: 18 (9 dark + 9 light)
    - Typography variables: 12+ (fonts, weights, sizes)
    - Component tokens: 4+ (Button, Card, Navigation, Form)
    - Files generated: design-tokens.css + design-tokens.json
-   
+
    **Verification Checklist**:
    - [ ] CSS file has valid custom-properties syntax
    - [ ] JSON file has valid structure (parseable)
@@ -430,7 +430,7 @@ Claude output is VALID when:
   --font-heading: 'Space Grotesk';
   --font-body: 'Inter';
   --font-ui: 'Inter';
-  
+
   /* Typography Sizes (px) */
   --font-size-sm: 14px;
   --font-size-base: 16px;
@@ -439,18 +439,18 @@ Claude output is VALID when:
   --font-size-h2: 32px;
   --font-size-h1: 40px;
   --font-size-hero: 48px;
-  
+
   /* Typography Weights */
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
-  
+
   /* Accents (same in both themes) */
   --color-accent-pink: #FF3AAE;
   --color-accent-yellow: #F4FF3C;
   --color-accent-purple: #8A63FF;
-  
+
   /* Component States (dark interaction choices; no blanket opacity reduction) */
   --state-focus-colour: #F4FF3C;
   --state-focus-outline-width: 3px;  /* candidate — subject to checks */
@@ -480,7 +480,7 @@ Claude output is VALID when:
     --color-light-support-2: #171722;
   }
 }
-```
+```txt
 
 **Option B: JSON Design Tokens (.json)** (Approved Baseline)
 ```json
@@ -577,7 +577,7 @@ Claude output is VALID when:
     }
   }
 }
-```
+```txt
 
 ### Phase 4: Validation
 

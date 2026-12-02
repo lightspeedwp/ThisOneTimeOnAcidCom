@@ -1,7 +1,7 @@
 # Parallel Work: Documentation Templates (Ready to Fill)
 
-**Status:** Preparation — ready to populate once decisions finalized  
-**Purpose:** Skeleton runbooks & guides for Phase 1 (Renovate) & Phase 2 (Vitest)  
+**Status:** Preparation — ready to populate once decisions finalized
+**Purpose:** Skeleton runbooks & guides for Phase 1 (Renovate) & Phase 2 (Vitest)
 **Blocks:** Post-implementation documentation
 
 ---
@@ -90,7 +90,7 @@ This repository uses [Renovate](https://docs.renovatebot.com) to automate depend
 - [Renovate Configuration Schema](https://docs.renovatebot.com/renovate-schema/)
 - [Repository Governance](../CLAUDE.md#governance-files-locked)
 - [TOA-451: Renovate Migration Assessment](../.github/specs/toa-451-renovate-vitest-migration-assessment/assessment.md)
-```
+```txt
 
 **Fill-in checklist:**
 - [ ] Configuration source & location (after governance decision)
@@ -126,22 +126,22 @@ This repository uses [Vitest](https://vitest.dev) for unit testing.
 ### All unit tests
 ```bash
 npm run test:unit
-```
+```txt
 
 ### Watch mode (re-run on file change)
 ```bash
 npm run test:unit:watch
-```
+```txt
 
 ### Coverage report
 ```bash
 npm run test:unit:coverage
-```
+```txt
 
 ### Single test file
 ```bash
 npx vitest run scripts/__tests__/test-figma-access.test.js
-```
+```txt
 
 ## Writing New Tests
 
@@ -167,7 +167,7 @@ describe('Feature Name', () => {
     expect(result).toBe(expected);
   });
 });
-```
+```txt
 
 ### Common Vitest APIs
 
@@ -182,7 +182,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllEnvs();
 });
-```
+```txt
 
 #### Mocking Functions
 ```javascript
@@ -191,21 +191,21 @@ import { vi } from 'vitest';
 const mockFn = vi.fn();
 const mockFn = vi.fn(() => 'return value');
 const mockFn = vi.fn().mockReturnValue('return value');
-```
+```txt
 
 #### Mocking Modules
 ```javascript
 vi.mock('./module', () => ({
   default: { /* mock implementation */ }
 }));
-```
+```txt
 
 #### Spying on Functions
 ```javascript
 const spy = vi.spyOn(obj, 'method');
 expect(spy).toHaveBeenCalled();
 spy.mockRestore();
-```
+```txt
 
 ## Migrating from Jest
 
@@ -226,7 +226,7 @@ spy.mockRestore();
 // Remove: no changes needed if globals: true
 // Add for clarity:
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
-```
+```txt
 
 **Step 2:** Replace Jest utilities
 ```javascript
@@ -238,12 +238,12 @@ vi.mock('./module');
 
 // process.env = {...} → vi.stubEnv()
 vi.stubEnv('MY_VAR', 'value');
-```
+```txt
 
 **Step 3:** Test locally
 ```bash
 npx vitest run [file]
-```
+```txt
 
 ## Coverage
 
@@ -269,17 +269,17 @@ Tests run automatically on:
 ### Debug a single test
 ```bash
 npx vitest run --inspect-brk scripts/__tests__/test.js
-```
+```txt
 
 ### View test output
 ```bash
 npx vitest run --reporter=verbose
-```
+```txt
 
 ### Enable tracing (if supported)
 ```bash
 npx vitest --trace-on
-```
+```txt
 
 ## References
 
@@ -328,7 +328,7 @@ cp [config] .github/renovate.json
 git add .github/renovate.json
 git commit -m "chore: add Renovate configuration (Option [A/B/C])"
 git push -u origin renovate/enable-renovate
-```
+```txt
 
 ### Step 2: Deploy Config
 **Time: 5 min**
@@ -343,7 +343,7 @@ git push -u origin renovate/enable-renovate
 
 # Create PR
 gh pr create --title "chore: enable Renovate" --draft
-```
+```txt
 
 ### Step 3: Verify App Is Active
 **Time: 10 min**
@@ -364,7 +364,7 @@ Check Renovate bot's GitHub activity:
 After approvals:
 ```bash
 gh pr merge [PR_number] --squash
-```
+```txt
 
 ### Step 5: Monitor First Run
 **Time: Continuous for 1 week**
@@ -413,7 +413,7 @@ Once validation passes:
 # 1. Check next PR arrives Monday morning
 # 2. Verify labels & grouping
 # 3. Team can begin normal review/merge workflow
-```
+```txt
 
 ## Rollback (If Needed)
 
@@ -493,7 +493,7 @@ git checkout -b migrate/toa-451-vitest develop
 
 # Verify all tests pass
 npx vitest run scripts/__tests__/test-figma-access.test.js
-```
+```txt
 
 ### Step 2: Implement CI Reporter Strategy
 **Time: 30 minutes**
@@ -524,14 +524,14 @@ fi
 
 # Fail if comparison itself failed
 exit $COMPARISON_STATUS
-```
+```txt
 
 **If reverting back (deprecated Option 2 reference):**
 ```bash
 # Update scripts/validation/compare-jest-failures.cjs
 # Add format detection & dual parsers
 node scripts/validation/compare-jest-failures.cjs
-```
+```txt
 
 ### Step 3: Parallel Test: Jest + Vitest
 **Time: 30 min**
@@ -542,12 +542,12 @@ node scripts/validation/compare-jest-failures.cjs
   "test:unit": "jest && vitest run",
   "test:unit:watch": "vitest run --watch"
 }
-```
+```txt
 
 **Run both:**
 ```bash
 npm run test:unit
-```
+```txt
 
 **Verify:**
 - [ ] Jest passes
@@ -571,7 +571,7 @@ npm run test:unit
 
 # Test:
 npm run test:unit
-```
+```txt
 
 ### Step 5: Update CI Workflow
 **Time: 30 min**
@@ -596,7 +596,7 @@ Update `.github/workflows/tests.yml`:
       --head jest-report-head/jest-report.json --head-root "$(pwd)" \
       --base jest-report-base/jest-report.json --base-root "$(pwd)"
   continue-on-error: true  # Capture exit status for next step
-  
+
 - name: Check for Unhandled Errors
   if: always()
   run: |
@@ -606,7 +606,7 @@ Update `.github/workflows/tests.yml`:
       echo "Unhandled Vitest error: runner crashed but no failures detected"
       exit 1
     fi
-```
+```txt
 
 ### Step 6: Test on PR
 **Time: Continuous during PR review**
@@ -637,7 +637,7 @@ Update `.github/workflows/tests.yml`:
 After validation:
 ```bash
 gh pr merge [PR_number]
-```
+```txt
 
 Verify on `develop`:
 - [ ] Jest config archived/removed (if desired)

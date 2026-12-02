@@ -1,8 +1,8 @@
 # Performance Audit Report (N027)
 
 **Date:** 2026-10-25\
-**Scope:** Full site performance audit (Core Web Vitals, load time, optimization)  
-**Authority:** Performance Team (per tech stack — Vercel, Next.js)  
+**Scope:** Full site performance audit (Core Web Vitals, load time, optimization)
+**Authority:** Performance Team (per tech stack — Vercel, Next.js)
 **Status:** Audit Complete — Optimization Plan Active
 
 ---
@@ -81,5 +81,5 @@ Core Web Vitals targets aligned with Google performance standards:
 
 ---
 
-**Next Review:** 2026-12-15  
+**Next Review:** 2026-12-15
 **Monitoring:** Continuous via Vercel Analytics dashboard

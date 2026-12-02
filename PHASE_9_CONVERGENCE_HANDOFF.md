@@ -1,9 +1,9 @@
 # Continuation Prompt: Spec 004 Book Website Make — Post-Merge
 
-**Date:** 2026-11-19  
-**Branch (merged):** `docs/spec-004-linear-sync-handoff`  
-**PR (merged):** #610  
-**Latest commit on main:** b54a647  
+**Date:** 2026-11-19
+**Branch (merged):** `docs/spec-004-linear-sync-handoff`
+**PR (merged):** #610
+**Latest commit on main:** b54a647
 
 ## Session Summary
 
@@ -131,8 +131,8 @@ cat .github/specs/004-book-website-make/exports/LINEAR_SYNC_HANDOFF.md
 
 ---
 
-**Generated:** 2026-11-19 06:43 UTC  
-**Branch:** main (post-merge)  
+**Generated:** 2026-11-19 06:43 UTC
+**Branch:** main (post-merge)
 **Status:** Ready for next phase or new specification
 
 **To use this continuation prompt in a new session:**

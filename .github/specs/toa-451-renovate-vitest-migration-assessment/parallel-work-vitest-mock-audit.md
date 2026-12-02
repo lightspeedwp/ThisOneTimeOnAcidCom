@@ -11,17 +11,17 @@ date: 2026-11-09
 
 # Parallel Work: Vitest Mock Rewrite Audit
 
-**Status:** Preparation — awaiting implementation authority  
-**Purpose:** Complete mock inventory and rewrite strategy for Jest → Vitest  
+**Status:** Preparation — awaiting implementation authority
+**Purpose:** Complete mock inventory and rewrite strategy for Jest → Vitest
 **Blocks:** Implementation of Phase 2 (Vitest migration)
 
 ---
 
 ## Summary
 
-**Total Jest test files:** 2 (both in scripts)  
-**Total mock patterns found:** 3  
-**Rewrite complexity:** LOW  
+**Total Jest test files:** 2 (both in scripts)
+**Total mock patterns found:** 3
+**Rewrite complexity:** LOW
 **Estimated rewrite time:** 1–2 hours
 
 All Jest mocks found are straightforward and have direct Vitest equivalents.
@@ -46,7 +46,7 @@ beforeEach(() => {
   // Reset environment before each test
   process.env = { ...originalEnv };
 });
-```
+```txt
 
 **Vitest equivalent:**
 ```javascript
@@ -57,7 +57,7 @@ beforeEach(() => {
   });
   Object.assign(process.env, originalEnv);
 });
-```
+```txt
 
 OR (cleaner, using Vitest API):
 ```javascript
@@ -73,7 +73,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllEnvs();
 });
-```
+```txt
 
 ---
 
@@ -92,9 +92,9 @@ No other test files exist yet. When new tests are added, watch for:
 ## Rewrite Strategy
 
 ### Phase 1: Audit (DONE)
-✅ Identified all mock patterns  
-✅ Found 1 environment-stubbing pattern needing rewrite  
-✅ No complex Jest-specific mocks (no `.mock()`, `.spyOn()`)  
+✅ Identified all mock patterns
+✅ Found 1 environment-stubbing pattern needing rewrite
+✅ No complex Jest-specific mocks (no `.mock()`, `.spyOn()`)
 
 ### Phase 2: Rewrite (Ready to Execute)
 
@@ -104,7 +104,7 @@ No other test files exist yet. When new tests are added, watch for:
 ```javascript
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
 import { execSync } from 'child_process';
-```
+```txt
 
 **Step 2 — Update `beforeEach` to use `vi.stubEnv`:**
 
@@ -114,7 +114,7 @@ beforeEach(() => {
   // Reset environment before each test
   process.env = { ...originalEnv };
 });
-```
+```txt
 
 With:
 ```javascript
@@ -131,7 +131,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllEnvs();
 });
-```
+```txt
 
 **Step 3 — No other changes needed**
 
@@ -164,7 +164,7 @@ export default defineConfig({
     testTimeout: 10000,
   },
 });
-```
+```txt
 
 **Verdict:** ✅ Configuration is correct; no changes needed.
 
@@ -190,7 +190,7 @@ export default defineConfig({
 **Vitest equivalent command:**
 ```bash
 npx vitest run --config vitest.config.ts --reporter=json --outputFile=jest-report.json
-```
+```txt
 
 **JSON format difference:**
 
@@ -201,7 +201,7 @@ Jest output (current):
   "numFailedTests": 0,
   "testResults": [...]
 }
-```
+```txt
 
 Vitest output (native JSON reporter):
 ```json
@@ -221,7 +221,7 @@ Vitest output (native JSON reporter):
     }
   ]
 }
-```
+```txt
 
 **Solution:** Two options available (see assessment Part 3 & parallel-work-ci-reporter-strategy.md)
 

@@ -119,7 +119,7 @@
 ├── checklists/
 │   └── requirements.md                  # Pre-merge quality checklist
 └── tasks.md                             # Phase 1 breakdown (TO CREATE via /speckit-tasks)
-```
+```txt
 
 ---
 

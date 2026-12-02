@@ -2,9 +2,9 @@
 
 # Continuation Prompt: Spec 004 Phase 9 Convergence Execution
 
-**Branch**: `docs/spec-004-linear-sync-handoff`  
-**Session Context**: Resuming Phase 9 Convergence (T060-T074) execution  
-**Date**: 2026-11-19  
+**Branch**: `docs/spec-004-linear-sync-handoff`
+**Session Context**: Resuming Phase 9 Convergence (T060-T074) execution
+**Date**: 2026-11-19
 **Status**: Ready for implementation
 
 ## Background
@@ -88,7 +88,7 @@ npm run validate:branch-name  # Should pass ✅
 
 # Then invoke:
 /speckit-implement
-```
+```txt
 
 **Expected Flow**:
 1. `/speckit-implement` will load tasks.md from Spec 004
@@ -145,7 +145,7 @@ After completing all Phase 9 tasks:
 
 # Expected result: ✅ Converged - all spec/plan/tasks aligned
 # Then: Ready for PR review and merge to main
-```
+```txt
 
 ## Post-Execution Steps
 
@@ -166,6 +166,6 @@ If you encounter blockers during Phase 9 execution:
 
 ---
 
-**Branch Validation**: ✅ docs/spec-004-linear-sync-handoff  
-**Last Commit**: a46a8a4 - Continuation prompt added  
+**Branch Validation**: ✅ docs/spec-004-linear-sync-handoff
+**Last Commit**: a46a8a4 - Continuation prompt added
 **Token Context**: Fresh session recommended (previous session at token limit)

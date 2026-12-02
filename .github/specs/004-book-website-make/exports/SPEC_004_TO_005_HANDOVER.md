@@ -1,8 +1,8 @@
 # Spec 004 → Spec 005 Handover Document
 
-**Date**: 2026-11-20  
-**Phase**: 9 Convergence (T066)  
-**Decision Date**: 2026-11-13  
+**Date**: 2026-11-20
+**Phase**: 9 Convergence (T066)
+**Decision Date**: 2026-11-13
 **Status**: Handover complete; Spec 005 owns reader access
 
 ---
@@ -154,5 +154,5 @@ Reader-access reference documents remain available for Spec 005:
 
 ---
 
-**Prepared by**: Claude Haiku 4.5  
+**Prepared by**: Claude Haiku 4.5
 **Session**: Phase 9 Convergence (T066)

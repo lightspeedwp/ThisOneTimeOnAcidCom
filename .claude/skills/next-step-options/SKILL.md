@@ -88,7 +88,7 @@ Use a single JSON object:
     }
   ]
 }
-```
+```txt
 
 **Rules:**
 - `title` is optional; use it only if the question is not already stated in surrounding prose
@@ -185,7 +185,7 @@ Example:
     }
   ]
 }
-```
+```txt
 
 ### Code review: decision on architecture
 
@@ -212,7 +212,7 @@ Example:
     }
   ]
 }
-```
+```txt
 
 ### Research summary: planning next
 

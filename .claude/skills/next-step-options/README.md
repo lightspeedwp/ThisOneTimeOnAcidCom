@@ -81,34 +81,34 @@ The skill includes 5 patterns for when **asking** is better than presenting opti
 
 ### Pattern: Research → Stakeholder Alignment → Spec → Implementation
 
-```
+```txt
 Research complete
   ↓ next-step-options
   "Present findings or draft spec?"
   ↓ stakeholder-alignment (if approval needed)
   "Prepare presentation"
   ↓ chat-closure (handoff to next phase)
-```
+```txt
 
 ### Pattern: Code Review → Decision → Escalation
 
-```
+```txt
 Code review feedback received
   ↓ pr-review-workflow (for PR-specific workflows)
   "Revision or discussion?"
   ↓ next-step-options (for non-PR decisions)
   "Draft comparison or escalate?"
-```
+```txt
 
 ### Pattern: Work Blocked
 
-```
+```txt
 Hit external blocker
   ↓ dependency-resolution
   "Mock API, escalate, or workaround?"
   ↓ next-step-options (once blocker addressed)
   "Proceed with implementation or re-plan?"
-```
+```txt
 
 ---
 
@@ -132,7 +132,7 @@ See `evals/` folder for 3 structured test prompts:
 
 ## File Structure
 
-```
+```txt
 next-step-options/
 ├─ SKILL.md (full documentation)
 ├─ README.md (this file)
@@ -140,7 +140,7 @@ next-step-options/
    ├─ linear-ticket-ready/
    ├─ code-review-architecture/
    └─ research-findings-ready/
-```
+```txt
 
 ---
 
