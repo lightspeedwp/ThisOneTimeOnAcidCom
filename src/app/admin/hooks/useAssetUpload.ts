@@ -13,6 +13,7 @@ import { useState, useCallback } from 'react';
 import { toast } from 'sonner';
 import { mediaApiClient, type MediaAssetCatalogue } from '../lib/media-api-client';
 import { uploadFormSchema, type UploadFormData } from '../lib/validation-schemas';
+import { classifyError, getToastOptions, type ErrorType } from '../lib/error-utils';
 
 export interface UseAssetUploadState {
   isLoading: boolean;
@@ -76,32 +77,50 @@ export function useAssetUpload(): UseAssetUploadResult {
         const result = await mediaApiClient.uploadAsset(formData);
 
         if (!result.success) {
-          // Check if error indicates duplicate
-          if (
-            result.error?.includes('duplicate') ||
-            result.error?.includes('already exists')
-          ) {
-            setIsDuplicate(true);
-            // Try to extract asset ID from error or response
-            setError('This asset appears to be a duplicate. Choose a variant option to create a new entry.');
-            toast.warning('Duplicate asset detected');
-            return null;
-          }
+          const error = new Error(result.error || 'Upload failed');
+          const classified = classifyError(error);
 
-          setError(result.error || 'Upload failed');
-          toast.error(result.error || 'Upload failed');
+          setError(classified.userMessage);
+          if (classified.type === 'duplicate') {
+            setIsDuplicate(true);
+            toast.warning(classified.userMessage, {
+              description: classified.actionable,
+              ...getToastOptions('duplicate'),
+            });
+          } else {
+            toast.error(classified.userMessage, {
+              description: classified.actionable,
+              ...getToastOptions(classified.type),
+            });
+          }
           return null;
         }
 
         // Success
         setIsLoading(false);
-        toast.success('Asset uploaded successfully');
+        toast.success('Asset uploaded successfully', {
+          description: 'Your asset is now in the library.',
+          duration: 3000,
+          closeButton: true,
+        });
         return result.data || null;
       } catch (err) {
-        const message = err instanceof Error ? err.message : 'Upload failed';
-        setError(message);
-        toast.error(message);
+        const classified = classifyError(err);
+        setError(classified.userMessage);
         setIsLoading(false);
+
+        if (classified.type === 'duplicate') {
+          setIsDuplicate(true);
+          toast.warning(classified.userMessage, {
+            description: classified.actionable,
+            ...getToastOptions('duplicate'),
+          });
+        } else {
+          toast.error(classified.userMessage, {
+            description: classified.actionable,
+            ...getToastOptions(classified.type),
+          });
+        }
         return null;
       }
     },
