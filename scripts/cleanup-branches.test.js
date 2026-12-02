@@ -31,8 +31,6 @@ import { vi } from 'vitest';
 
 vi.mock('child_process');
 
-const { execFileSync } = vi.mocked(childProcess);
-
 // ============================================================================
 // Helpers for testing
 // ============================================================================
@@ -1094,8 +1092,12 @@ describe('Report formatting', () => {
 });
 
 describe('getRemoteBranches', () => {
+  let execFileSync;
+
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
+    const { execFileSync: mockExecFileSync } = vi.mocked(childProcess);
+    execFileSync = mockExecFileSync;
   });
 
   it('returns list of remote branches with origin/ prefix removed', () => {
@@ -1388,6 +1390,14 @@ describe('Non-deletion verification', () => {
 });
 
 describe('Error handling and edge cases', () => {
+  let execFileSync;
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    const { execFileSync: mockExecFileSync } = vi.mocked(childProcess);
+    execFileSync = mockExecFileSync;
+  });
+
   it('handles invalid inactiveDays gracefully', () => {
     const argv = ['node', 'script.js', '--inactiveDays=invalid'];
     // Should use default when NaN
@@ -1707,13 +1717,12 @@ describe('Argument validation edge cases', () => {
 
 describe('Verbose logging edge cases', () => {
   beforeEach(() => {
-    jest.spyOn(console, 'log').mockImplementation();
-    jest.spyOn(console, 'error').mockImplementation();
+    vi.spyOn(console, 'log').mockImplementation();
+    vi.spyOn(console, 'error').mockImplementation();
   });
 
   afterEach(() => {
-    console.log.mockRestore();
-    console.error.mockRestore();
+    vi.restoreAllMocks();
   });
 
   it('logs with different levels consistently', () => {
@@ -1730,7 +1739,7 @@ describe('Verbose logging edge cases', () => {
     logError('Error occurred', error, false);
     expect(console.error).not.toHaveBeenCalled();
 
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     logError('Error occurred', error, true);
     expect(console.error).toHaveBeenCalled();
   });
@@ -1805,13 +1814,15 @@ describe('Storage calculation', () => {
 });
 
 describe('validateEnvironment', () => {
-  const { spawnSync } = require('child_process');
   let originalProcessExit;
+  let spawnSync;
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
+    const { spawnSync: mockSpawnSync } = vi.mocked(childProcess);
+    spawnSync = mockSpawnSync;
     originalProcessExit = process.exit;
-    process.exit = jest.fn();
+    process.exit = vi.fn();
   });
 
   afterEach(() => {
@@ -1881,25 +1892,26 @@ describe('validateEnvironment', () => {
 });
 
 describe('main function', () => {
-  const { spawnSync } = require('child_process');
+  let spawnSync;
   let originalProcessExit, originalLog, consoleLogSpy, consoleErrorSpy;
   let tempDir;
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
+    const { spawnSync: mockSpawnSync } = vi.mocked(childProcess);
+    spawnSync = mockSpawnSync;
     originalProcessExit = process.exit;
     originalLog = console.log;
-    process.exit = jest.fn();
-    consoleLogSpy = jest.spyOn(console, 'log').mockImplementation();
-    consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation();
+    process.exit = vi.fn(() => {});
+    consoleLogSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     tempDir = createTempReportDir();
   });
 
   afterEach(() => {
     process.exit = originalProcessExit;
     console.log = originalLog;
-    consoleLogSpy.mockRestore();
-    consoleErrorSpy.mockRestore();
+    vi.restoreAllMocks();
     if (tempDir) cleanupTempDir(tempDir);
   });
 
@@ -1998,7 +2010,7 @@ describe('Guard check and error handler', () => {
   let consoleErrorSpy;
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     process.exit = jest.fn();
     consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation();
   });

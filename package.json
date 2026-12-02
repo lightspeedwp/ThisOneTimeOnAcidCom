@@ -77,11 +77,13 @@
     "vaul": "1.1.2"
   },
   "devDependencies": {
+    "@jest/globals": "^29.7.0",
     "@playwright/test": "^1.48.1",
     "@vitejs/plugin-react": "4.7.0",
     "bats": "^1.11.0",
     "glob": "13.0.6",
     "gray-matter": "^4.0.3",
+    "jsdom": "^23.0.0",
     "lefthook": "^2.2.2",
     "path": "0.12.7",
     "sharp": "^0.35.5",

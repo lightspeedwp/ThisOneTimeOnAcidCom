@@ -15,9 +15,10 @@ import {
   PATTERNS,
   main
 } from './validate-branch-name.js';
-import { execSync } from 'child_process';
+import childProcess from 'child_process';
+import { vi } from 'vitest';
 
-jest.mock('child_process');
+vi.mock('child_process');
 
 describe('Branch Name Validation', () => {
   describe('Valid Branches - Standard Pattern', () => {
@@ -487,8 +488,12 @@ describe('Branch Name Validation', () => {
   });
 
   describe('Utility Functions - getCurrentBranch', () => {
+    let execSync;
+
     beforeEach(() => {
-      jest.clearAllMocks();
+      vi.clearAllMocks();
+      const { execSync: mockExecSync } = vi.mocked(childProcess);
+      execSync = mockExecSync;
     });
 
     test('should return current git branch name', () => {
@@ -556,19 +561,20 @@ describe('Branch Name Validation', () => {
 
   describe('CLI Execution - Main Function', () => {
     const originalArgv = process.argv;
+    let execSync;
 
     beforeEach(() => {
-      jest.clearAllMocks();
-      jest.spyOn(process, 'exit').mockImplementation();
-      jest.spyOn(console, 'log').mockImplementation();
-      jest.spyOn(console, 'error').mockImplementation();
+      vi.clearAllMocks();
+      const { execSync: mockExecSync } = vi.mocked(childProcess);
+      execSync = mockExecSync;
+      vi.spyOn(process, 'exit').mockImplementation(() => {});
+      vi.spyOn(console, 'log').mockImplementation(() => {});
+      vi.spyOn(console, 'error').mockImplementation(() => {});
     });
 
     afterEach(() => {
       process.argv = originalArgv;
-      process.exit.mockRestore();
-      console.log.mockRestore();
-      console.error.mockRestore();
+      vi.restoreAllMocks();
     });
 
     test('should validate branch passed via --branch argument', () => {

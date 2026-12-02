@@ -16,11 +16,15 @@ import {
 
 vi.mock('child_process');
 
-const { execFileSync, spawnSync } = vi.mocked(childProcess);
-
 describe('Git Merge Utilities', () => {
+  let execFileSync;
+  let spawnSync;
+
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
+    const mocked = vi.mocked(childProcess);
+    execFileSync = mocked.execFileSync;
+    spawnSync = mocked.spawnSync;
   });
 
   describe('getBaseRef', () => {
