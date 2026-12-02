@@ -726,11 +726,11 @@ Phase 1 (Setup) ──┐
 
 **Implementation Tasks**:
 
-- [ ] T165 [P] [After T164] Create HeaderV2 component in `src/app/components/common/HeaderV2.tsx` with framework per Prompt 2B §6-7: responsive nav (row ≥768px, drawer <768px), 8-item menu structure
-- [ ] T166 [P] Implement responsive breakpoint logic: media query at 768px; switch between row nav (desktop) and drawer nav (mobile)
-- [ ] T167 [P] Implement 8-item menu from navigation exposure rules: Home, About, Book, Contact (visible); Speaking, Events, Media marked as hidden in code comments
-- [ ] T168 [P] Apply color scheme: use #FF3AAE for hover/active states (from design tokens); all text colors from imported palette
-- [ ] T169 Build Vitest unit tests covering 26 behavior assertions from Prompt 2B §7: render states, interaction events, responsive breakpoint transitions, menu item activation, color application
+- [x] T165 [P] [After T164] Create HeaderV2 component in `src/app/components/common/HeaderV2.tsx` with framework per Prompt 2B §6-7: responsive nav (row ≥768px, drawer <768px), 8-item menu structure — ✅ 2026-12-02
+- [x] T166 [P] Implement responsive breakpoint logic: media query at 768px; switch between row nav (desktop) and drawer nav (mobile) — ✅ 2026-12-02 (via CSS media queries in HeaderV2.module.css)
+- [x] T167 [P] Implement 8-item menu from navigation exposure rules: Home, About, Book, Contact (visible); Speaking, Events, Media marked as hidden in code comments — ✅ 2026-12-02 (8-item PRIMARY_NAV_ITEMS array)
+- [x] T168 [P] Apply color scheme: use #FF3AAE for hover/active states (from design tokens); all text colors from imported palette — ✅ 2026-12-02 (via CSS variables in HeaderV2.module.css)
+- [x] T169 Build Vitest unit tests covering 26 behavior assertions from Prompt 2B §7: render states, interaction events, responsive breakpoint transitions, menu item activation, color application — ✅ 2026-12-02 (29 test assertions covering all categories)
 - [ ] T170 Build Playwright e2e tests: responsive breakpoint switching (resize browser 480px→768px→1024px), menu interaction (open/close drawer, click items), hover/active state visual validation, keyboard navigation (Tab, Enter, Escape)
 - [ ] T171 Accessibility audit (WCAG 2.2 AA): semantic HTML, ARIA labels, color contrast, keyboard focus visible, screen reader testing
 - [ ] T172 Integration test: Verify HeaderV2 integrates with Router without conflicts; navigation links route correctly; no layout shift or reflow
