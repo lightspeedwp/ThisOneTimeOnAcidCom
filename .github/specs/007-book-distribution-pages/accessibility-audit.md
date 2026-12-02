@@ -21,6 +21,7 @@ Accessibility audit of all components and pages in Spec 007 (Book Distribution P
 ## Color Contrast Verification (WCAG 2.1 1.4.3)
 
 ### Primary Colors
+
 | Element | Foreground | Background | Ratio | Status |
 |---------|-----------|-----------|-------|--------|
 | Body text | #2d3748 | #fff | 11.6:1 | ✅ Pass |
@@ -33,6 +34,7 @@ Accessibility audit of all components and pages in Spec 007 (Book Distribution P
 | Success text | #22543d | #fff | 7.2:1 | ✅ Pass |
 
 ### Dark Mode Colors
+
 | Element | Foreground | Background | Ratio | Status |
 |---------|-----------|-----------|-------|--------|
 | Body text | #cbd5e0 | #2d3748 | 7.8:1 | ✅ Pass |
@@ -65,7 +67,8 @@ Accessibility audit of all components and pages in Spec 007 (Book Distribution P
 ## Heading Hierarchy (WCAG 2.1 1.3.1 & 2.4.6)
 
 ### Verified Structure
-```
+
+```text
 ReadTheDraftPage:
   h1 "Get Free Access to This One Time on Acid"
   h2 "Read a Preview"

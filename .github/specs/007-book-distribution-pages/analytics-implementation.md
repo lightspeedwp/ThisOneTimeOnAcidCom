@@ -20,7 +20,8 @@ Comprehensive analytics implementation tracking user behavior across the complet
 ## Event Types & Tracking Points
 
 ### 1. Newsletter Signup (US1)
-```
+
+```text
 Event: newsletter_signup
 When: User submits email on /newsletter
 Data:
