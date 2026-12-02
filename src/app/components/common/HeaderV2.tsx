@@ -120,11 +120,15 @@ export const HeaderV2: React.FC<HeaderV2Props> = ({
   const drawerRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
+  // Track current breakpoint in a ref to avoid stale closure
+  const breakpointRef = useRef(drawerState.breakpoint);
+  breakpointRef.current = drawerState.breakpoint;
+
   // Handle breakpoint changes via resize events and polling
   useEffect(() => {
     const checkBreakpoint = () => {
       const newBreakpoint = detectBreakpoint();
-      if (newBreakpoint !== drawerState.breakpoint) {
+      if (newBreakpoint !== breakpointRef.current) {
         dispatch({ type: 'BREAKPOINT_CHANGED', breakpoint: newBreakpoint });
       }
     };

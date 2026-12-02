@@ -115,14 +115,15 @@ test.describe('HeaderV2 E2E Tests (T170)', () => {
       const drawer = mobilePage.locator('#nav-drawer');
       await expect(drawer).toBeVisible();
 
-      await mobilePage.close();
-
-      // Verify aria-expanded updated
+      // Verify aria-expanded updated while page is open
       await expect(toggleButton).toHaveAttribute('aria-expanded', 'true');
 
-      // Verify backdrop visible
-      const backdrop = page.locator('[class*="backdrop"]');
+      // Verify backdrop visible using mobilePage (not desktop page)
+      const backdrop = mobilePage.locator('[class*="backdrop"]');
       await expect(backdrop).toBeVisible();
+
+      // Close page in finally block to ensure cleanup
+      await mobilePage.close();
     });
 
     test('should close drawer when backdrop clicked', async ({ page }) => {
@@ -481,7 +482,7 @@ test.describe('HeaderV2 E2E Tests (T170)', () => {
         const navVisible = await navDesktop.isVisible().catch(() => false);
         const toggleVisible = await toggleButton.isVisible().catch(() => false);
 
-        expect(navVisible || toggleVisible).toBeTruthy(`Navigation not accessible at ${size.label} (${size.width}px)`);
+        expect(navVisible || toggleVisible, `Navigation not accessible at ${size.label} (${size.width}px)`).toBeTruthy();
       }
     });
   });

@@ -12,6 +12,9 @@ import { test, expect } from '@playwright/test';
 
 test.describe('HeaderV2 Integration Tests (T172)', () => {
   test.beforeEach(async ({ page }) => {
+    // Set desktop viewport before navigation to ensure HeaderV2 mounts with correct breakpoint
+    await page.setViewportSize({ width: 1280, height: 720 });
+
     // Navigate to app root (uses baseURL from playwright.config.ts)
     await page.goto('/');
     // Wait for header to load
@@ -20,55 +23,8 @@ test.describe('HeaderV2 Integration Tests (T172)', () => {
     // Wait for navigation to be rendered (desktop viewport)
     // HeaderV2 detects breakpoint on mount, but polling takes ~50ms
     // Desktop nav renders if breakpoint !== 'mobile'
-    try {
-      await page.waitForSelector('nav[aria-label="Main navigation"] a', { timeout: 5000 });
-    } catch (e) {
-      // Nav items not found, likely mobile viewport or initialization issue
-      console.log('⚠️ Nav items not found within 5s - checking page state');
-
-      // Detailed diagnostics
-      const navCount = await page.locator('nav').count();
-      const navWithLabel = await page.locator('nav[aria-label="Main navigation"]').count();
-      const allLinks = await page.locator('nav a').count();
-      const viewport = await page.evaluate(() => ({
-        width: window.innerWidth,
-        height: window.innerHeight,
-      }));
-
-      console.log(`Viewport: ${viewport.width}x${viewport.height}`);
-      console.log(`Found ${navCount} nav elements, ${navWithLabel} with aria-label="Main navigation"`);
-      console.log(`Found ${allLinks} links in any nav`);
-
-      // Check if HeaderV2 specific elements exist
-      const hamburgerBtn = await page.locator('button[aria-controls="nav-drawer"]').count();
-      const navDrawer = await page.locator('#nav-drawer').count();
-
-      console.log(`HeaderV2 hamburger button: ${hamburgerBtn}`);
-      console.log(`HeaderV2 nav drawer: ${navDrawer}`);
-
-      // Log nav elements
-      const navAriaLabels = await page.evaluate(() => {
-        return Array.from(document.querySelectorAll('nav')).map((nav, idx) => ({
-          index: idx,
-          ariaLabel: nav.getAttribute('aria-label'),
-          id: nav.id,
-          childCount: nav.children.length,
-          display: window.getComputedStyle(nav).display,
-        }));
-      });
-      console.log('Nav elements:', JSON.stringify(navAriaLabels, null, 2));
-
-      // Check if HeaderV2 component is in DOM at all
-      const headerV2Check = await page.evaluate(() => {
-        const header = document.querySelector('header[role="banner"]');
-        return {
-          headerExists: !!header,
-          headerHasClasses: header?.className || 'none',
-          headerChildCount: header?.children.length || 0,
-        };
-      });
-      console.log('HeaderV2 check:', JSON.stringify(headerV2Check, null, 2));
-    }
+    const navLink = page.locator('nav[aria-label="Main navigation"] a').first();
+    await expect(navLink).toBeVisible();
   });
 
   test.describe('React Router Integration', () => {

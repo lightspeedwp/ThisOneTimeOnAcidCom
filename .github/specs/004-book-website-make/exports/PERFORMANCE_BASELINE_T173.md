@@ -2,9 +2,9 @@
 
 **Task:** T173 - Performance Baseline  
 **Component:** HeaderV2 (src/app/components/common/HeaderV2.tsx)  
-**Date Completed:** 2026-12-02  
-**Baseline Established:** ✅ Yes  
-**Status:** ✅ Completed  
+**Date Started:** 2026-12-02  
+**Baseline Established:** 🔄 In Progress  
+**Status:** 🔄 In Progress — Estimated values, measurement procedures TODO  
 
 ---
 
