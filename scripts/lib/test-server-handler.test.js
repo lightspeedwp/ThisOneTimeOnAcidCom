@@ -2,7 +2,7 @@
  * test-server-handler.test.js — Tests for HTTP server handler functions.
  */
 
-import { describe, it, expect, beforeEach, afterEach, jest } from '@jest/globals';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import fs from 'fs';
 import path from 'path';
 import os from 'os';
@@ -13,8 +13,8 @@ describe('test-server-handler', () => {
 
   beforeEach(() => {
     mockRes = {
-      writeHead: jest.fn(),
-      end: jest.fn(),
+      writeHead: vi.fn(),
+      end: vi.fn(),
     };
   });
 

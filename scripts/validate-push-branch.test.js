@@ -13,18 +13,21 @@ import {
   main
 } from './validate-push-branch.js';
 import { Readable } from 'stream';
-import { execSync } from 'child_process';
+import childProcess from 'child_process';
 import * as fs from 'fs';
 import { vi } from 'vitest';
 
-vi.mock('child_process', () => ({
-  execSync: vi.fn(),
-  execFileSync: vi.fn(),
-}));
+vi.mock('child_process');
 
 describe('validate-push-branch', () => {
+  let execSync;
+  let execFileSync;
+
   beforeEach(() => {
     vi.clearAllMocks();
+    const { execSync: mockExecSync, execFileSync: mockExecFileSync } = vi.mocked(childProcess);
+    execSync = mockExecSync;
+    execFileSync = mockExecFileSync;
   });
 
   describe('extractBranchName', () => {
@@ -59,6 +62,27 @@ describe('validate-push-branch', () => {
   });
 
   describe('validateBranch', () => {
+    beforeEach(() => {
+      // Set up mock to validate branches by calling the actual validation script
+      execFileSync.mockImplementation((cmd, args) => {
+        // Simulate the validation script's behavior
+        const branch = args[2];
+        // Check forbidden prefixes
+        if (branch?.startsWith('claude/') || branch?.startsWith('openai/') || branch?.startsWith('copilot/')) {
+          const error = new Error('Branch validation failed');
+          error.status = 1;
+          throw error;
+        }
+        // Check valid pattern
+        if (!/^[a-z0-9]+\/[a-z0-9\-]+$/.test(branch)) {
+          const error = new Error('Invalid branch name pattern');
+          error.status = 1;
+          throw error;
+        }
+        return '';
+      });
+    });
+
     test('returns valid result for allowed branches', () => {
       const result = validateBranch('feat/my-feature');
       expect(result.valid).toBe(true);
