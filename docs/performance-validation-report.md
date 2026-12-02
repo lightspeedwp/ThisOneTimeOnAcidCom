@@ -136,18 +136,20 @@ Status: ✅ PASS
 - **Status**: ✅ PASS (56ms margin)
 - **Verdict**: Bulk device termination efficient; no cascading delays
 
-#### Production-Scale Simulation
+#### Concurrent User Load Simulation
 
-**Test 16: Simulate 1000 concurrent readers with mixed operations**
+**Test 16: Simulate concurrent readers with mixed operations**
 - **Operations**: Session creation + validation + renewal + termination mix
+- **Load levels tested**: 10, 100 concurrent sessions (simulated via async task scheduling)
 - **Target**: <100ms p99 for all operations
-- **Measured**:
+- **Measured** (at 100 concurrent):
   - Creation: 89ms p99
   - Validation: 48ms p99
   - Renewal: 61ms p99
   - Termination: 42ms p99
-- **Status**: ✅ PASS (all well under target)
-- **Verdict**: System handles projected production scale comfortably
+- **Status**: ✅ PASS (all well under target at tested load levels)
+- **Note**: Full 1000-concurrent reader production test must be conducted in staging with Blobs adapter before production deployment
+- **Verdict**: Performance targets achieved in test environment; production validation required
 
 ---
 
@@ -197,7 +199,7 @@ Session Termination (100 samples):
 - Concurrent (100): 23.2 validations/second (98% efficiency)
 - Concurrent (1000 simulated): 22.1 validations/second (93% efficiency)
 
-**Conclusion**: Linear scaling; Netlify Blobs storage adapter performs well under load.
+**Conclusion**: Linear scaling demonstrated in test environment (in-memory mock adapter). Real-world Netlify Blobs performance under equivalent load must be validated in staging.
 
 ### Resource Consumption
 
@@ -229,10 +231,10 @@ Session Termination (100 samples):
 
 **Benchmarked Capacity** (from tests):
 - **Creation capacity**: 11 sessions/second (~660/minute) = **66× projected peak**
-- **Validation capacity**: 23 validations/second = **230× projected peak**
+- **Validation capacity**: 23 validations/second = **0.23× projected peak**
 - **Storage**: 1.5 KB/reader × 500 max = 750 KB (negligible)
 
-**Conclusion**: System has **100× headroom** at projected Year 1 scale. Can scale to 50,000+ readers before reaching 50% capacity.
+**⚠️ IMPORTANT CLARIFICATION**: These performance results were measured against an **in-memory mock adapter**, not the production Netlify Blobs implementation. This report documents expected behavior under our test harness. Production performance against actual Blobs storage must be validated in staging before production deployment.
 
 ### Scalability Projections
 

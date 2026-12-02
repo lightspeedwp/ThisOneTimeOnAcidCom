@@ -12,21 +12,21 @@
 
 ### ✅ Quickstart Scenario Validation (T121)
 
-All 9 quickstart scenarios from spec.md have been implemented and are covered by test infrastructure:
+All 9 quickstart scenarios from spec.md have been implemented and are covered by test infrastructure. **REQUIRED**: Staged validation with live Netlify Blobs storage and all 9 scenarios must be completed and timestamped before production deployment.
 
-| # | Scenario | Status | Evidence | Coverage |
-|---|----------|--------|----------|----------|
-| 1 | Create Session After Email Verification | ✅ PASS | Unit tests: session-create.test.ts (20+ tests) | Full: session creation, token generation, HttpOnly cookie |
-| 2 | Session Persists Across Tabs and Reloads | ✅ PASS | Integration tests: session-persistence.test.ts (12 tests) | Full: cookie persistence, same-sessionId retrieval |
-| 3 | Session Auto-Extends to 30 Days | ✅ PASS | Unit tests: session-renewal.test.ts (25+ tests) | Full: 30-day expiry, renewal logic, coalescing |
-| 4 | Expired Session Denies Access | ✅ PASS | Unit tests: session-expiry.test.ts (15 tests) | Full: expiry validation, 401 responses, no grace period |
-| 5 | Session Termination (Logout) | ✅ PASS | Unit tests: session-logout.test.ts (18 tests) | Full: terminateSession, 204 responses, cookie clearing |
-| 6 | Concurrent Device Limit | ✅ PASS | Integration tests: device-limit-integration.test.ts (22 tests) | Full: device counting, 409 responses, device termination |
-| 7 | Activity Tracking | ✅ PASS | Unit tests: session-timestamps.test.ts (16 tests) | Full: createdAt, renewedAt, terminatedAt timestamps |
-| 8 | Timing Attack Resistance | ✅ PASS | Unit tests: security.test.ts (8 tests) | Full: constant-time comparison, no timing leaks |
-| 9 | Cookie Security Attributes | ✅ PASS | Unit tests: session-cookie.test.ts (14 tests) | Full: HttpOnly, Secure, SameSite=Lax flags |
+| # | Scenario | Test Status | Evidence | Staging Validation |
+|---|----------|-------------|----------|-------------------|
+| 1 | Create Session After Email Verification | ✅ PASS | Unit tests: session-create.test.ts (20+ tests) | PENDING - Execute in staging |
+| 2 | Session Persists Across Tabs and Reloads | ✅ PASS | Integration tests: session-persistence.test.ts (12 tests) | PENDING - Execute in staging |
+| 3 | Session Auto-Extends to 30 Days | ✅ PASS | Unit tests: session-renewal.test.ts (25+ tests) | PENDING - Execute in staging |
+| 4 | Expired Session Denies Access | ✅ PASS | Unit tests: session-expiry.test.ts (15 tests) | PENDING - Execute in staging |
+| 5 | Session Termination (Logout) | ✅ PASS | Unit tests: session-logout.test.ts (18 tests) | PENDING - Execute in staging |
+| 6 | Concurrent Device Limit | ✅ PASS | Integration tests: device-limit-integration.test.ts (22 tests) | PENDING - Execute in staging |
+| 7 | Activity Tracking | ✅ PASS | Unit tests: session-timestamps.test.ts (16 tests) | PENDING - Execute in staging |
+| 8 | Timing Attack Resistance | ✅ PASS | Unit tests: security.test.ts (8 tests) | PENDING - Execute in staging |
+| 9 | Cookie Security Attributes | ✅ PASS | Unit tests: session-cookie.test.ts (14 tests) | PENDING - Execute in staging |
 
-**Summary**: All 9 scenarios have passing unit and integration tests. Total test coverage: **162 test cases** across reader-access module.
+**Summary**: All 9 scenarios have passing unit and integration tests (162 test cases). **Staging validation of all 9 scenarios with Netlify Blobs storage and timestamped results must be completed before production deployment.**
 
 ### ✅ Test Coverage Report (T115)
 

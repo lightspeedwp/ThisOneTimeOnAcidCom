@@ -28,31 +28,34 @@ This document outlines the rollback procedures for Specification 006 (Reader Acc
 
 **Rollback Procedure**:
 
-1. **Immediate**: Disable session validation middleware in production:
+1. **Immediate**: Deploy temporary validation allowlist bypass:
+   - Create a Netlify function override that bypasses validation for known-valid readers
+   - Alternative: Roll back to previous version tag that had working validation
    ```bash
-   # In netlify/lib/reader-access/session-middleware.ts
-   # Set SKIP_SESSION_VALIDATION=true in environment
-   export SKIP_SESSION_VALIDATION=true
-   ```
-
-2. **Redeploy** to production with validation bypass:
-   ```bash
+   # Option A: Deploy previous working version
+   git checkout v1.0.0  # Previous known-good release
    npm run build
    netlify deploy --prod
+   
+   # Option B: Create temporary allowlist (if rollback not viable)
+   # Edit netlify/lib/reader-access/session-middleware.ts
+   # Add allowlist mode that accepts specific reader emails without full validation
    ```
 
-3. **Verify**: Test chapter access from known reader email:
+2. **Verify**: Test chapter access from known reader email:
    ```bash
    curl -H "Cookie: sessionToken=<valid-token>" \
      https://production-site.com/api/reader/chapter/01-part-1
    # Should return 200 with chapter content
    ```
 
-4. **Notify** support team of bypass status and estimated fix time
+3. **Notify** support team of rollback status and estimated fix time
 
-5. **Fix & Test** in staging, then redeploy without bypass flag
+4. **Fix & Test** validation logic in staging, then redeploy to production
 
-6. **Monitor** for 1 hour post-fix for any recurring failures
+5. **Monitor** for 1 hour post-fix for any recurring failures
+
+**Note**: The SKIP_SESSION_VALIDATION environment variable approach does not work because session-middleware.ts does not read this variable. Use version rollback or allowlist bypass instead.
 
 ### Scenario 2: Session Storage Corruption
 
@@ -78,16 +81,23 @@ This document outlines the rollback procedures for Specification 006 (Reader Acc
 
 3. **Backup**: Export current session data for forensics:
    ```bash
-   netlify blobs:get --name=reader-access --key=session-backup-$(date +%s).json
+   # Use Netlify API to export all sessions
+   netlify api --http-method=GET /api/v1/blobs/reader-access \
+     > session-backup-$(date +%s).json
    # Store in secure archive
    ```
 
 4. **Clear Corrupted Records**: Delete session entries from corrupted timeframe:
    ```bash
-   # Manually delete session keys from Blobs via Netlify CLI
-   # Recommend clearing only entries from last 2 hours
-   netlify blobs:delete --name=reader-access --key="session:*" \
-     --filter-after="<timestamp-2-hours-ago>"
+   # List recent session keys to identify corruption scope
+   netlify blobs:list --name=reader-access --prefix=session:
+   
+   # Delete individual corrupted sessions (requires identifying corrupted IDs)
+   # For each corrupted session ID:
+   netlify blobs:delete --name=reader-access --key="session:<corrupted-id>"
+   
+   # Alternative: Clear all sessions from corrupted timeframe (use caution)
+   # This requires manual identification of session keys and deletion
    ```
 
 5. **Verify**: Confirm session creation succeeds after cleanup:
@@ -117,10 +127,11 @@ This document outlines the rollback procedures for Specification 006 (Reader Acc
 
 **Rollback Procedure**:
 
-1. **Disable Device Limits** (temporary bypass):
+1. **Restore Device Limits** to working state:
    ```bash
    # In netlify/lib/reader-access/session-config.ts
-   export const MAX_CONCURRENT_DEVICES = 999  // Disable enforcement
+   # Ensure this is set to the correct limit (not 999, which removes enforcement)
+   export const MAX_CONCURRENT_DEVICES = 2  // Restore to design spec
    ```
 
 2. **Redeploy** to production:
@@ -129,15 +140,32 @@ This document outlines the rollback procedures for Specification 006 (Reader Acc
    netlify deploy --prod
    ```
 
-3. **Verify**: Confirm readers can create multiple sessions:
+3. **Verify**: Confirm device limits are enforced:
    ```bash
-   # Test creating 3+ concurrent sessions from different devices
-   # All should succeed with 201 Created responses
+   # Test 1: Create session on device 1
+   curl -X POST https://production-site.com/api/reader/verify \
+     -H "Content-Type: application/json" \
+     -d '{"email":"test@example.com","code":"123456","deviceId":"device-1"}'
+   # Should return 201 Created
+   
+   # Test 2: Create session on device 2
+   curl -X POST https://production-site.com/api/reader/verify \
+     -H "Content-Type: application/json" \
+     -d '{"email":"test@example.com","code":"123456","deviceId":"device-2"}'
+   # Should return 201 Created
+   
+   # Test 3: Attempt session on device 3 (should fail)
+   curl -X POST https://production-site.com/api/reader/verify \
+     -H "Content-Type: application/json" \
+     -d '{"email":"test@example.com","code":"123456","deviceId":"device-3"}'
+   # Should return 409 Conflict (device limit exceeded)
    ```
 
-4. **Fix** device limit logic in staging, test with 2-device limit
+4. **Fix** device limit logic if still broken, test in staging with actual limit
 
 5. **Redeploy** with correct enforcement and monitor for 24 hours
+
+**Critical**: Setting MAX_CONCURRENT_DEVICES to 999 disables all device limits rather than providing a temporary bypass. Always restore to 2 (or intended limit) when bringing enforcement back online.
 
 ---
 
@@ -199,15 +227,76 @@ This document outlines the rollback procedures for Specification 006 (Reader Acc
 
 ## Recovery Testing Checklist
 
-Before deploying to production, verify rollback procedures in staging:
+Before deploying to production, verify rollback procedures in staging with complete end-to-end flows:
 
-- [ ] **Test Scenario 1**: Disable session validation, verify chapter access still works
-- [ ] **Test Scenario 2**: Delete sample sessions, verify readers can create new ones
-- [ ] **Test Scenario 3**: Disable device limits, verify multiple concurrent sessions possible
-- [ ] **Test Scenario 1 Recovery**: Re-enable validation, confirm working
-- [ ] **Test Scenario 2 Recovery**: Verify session creation after storage cleanup
-- [ ] **Test Scenario 3 Recovery**: Re-enable device limits, test 3-device rejection
+### Scenario 1: Session Validation Failure Recovery
+
+- [ ] **Step 1**: Deploy validation bypass (or rollback previous version)
+- [ ] **Step 2**: Verify chapter access with valid session
+  ```bash
+  # Create session and retrieve chapter
+  curl -X POST https://staging-site.com/api/reader/code-request \
+    -d '{"email":"test@example.com"}'
+  # Retrieve verification code and verify
+  curl -X POST https://staging-site.com/api/reader/verify \
+    -d '{"email":"test@example.com","code":"XXXX"}'
+  # Access chapter with returned session
+  curl -H "Cookie: sessionToken=<token>" \
+    https://staging-site.com/api/reader/chapter/01-part-1
+  # Must return 200 with chapter content
+  ```
+- [ ] **Step 3**: Fix validation logic in code
+- [ ] **Step 4**: Redeploy with working validation
+- [ ] **Step 5**: Verify complete flow again (from code-request through chapter access)
+  - Create session via email verification
+  - Validate token is correctly set
+  - Access chapter and confirm 200 response
+  - Terminate session and confirm 401 on next attempt
+
+### Scenario 2: Storage Corruption Recovery
+
+- [ ] **Step 1**: Create sample sessions for testing
+- [ ] **Step 2**: Simulate storage issue (delete random sessions from Blobs)
+- [ ] **Step 3**: Attempt session creation (verify 500 error)
+- [ ] **Step 4**: Backup corrupted data
+- [ ] **Step 5**: Clear corrupted records from last 2 hours
+- [ ] **Step 6**: Verify session creation succeeds (202 Accepted)
+  ```bash
+  curl -X POST https://staging-site.com/api/reader/code-request \
+    -d '{"email":"test-recovery@example.com"}'
+  # Must return 202 Accepted
+  ```
+- [ ] **Step 7**: Complete full reader flow with new session
+  - Retrieve code, verify email
+  - Create session
+  - Access chapter successfully
+
+### Scenario 3: Device Limit Enforcement Failure Recovery
+
+- [ ] **Step 1**: Create sessions on 2 devices (should both succeed)
+- [ ] **Step 2**: Attempt session on 3rd device (should fail with 409)
+- [ ] **Step 3**: Temporarily disable enforcement (MAX_CONCURRENT_DEVICES = 999)
+- [ ] **Step 4**: Verify 3+ concurrent sessions possible
+- [ ] **Step 5**: Re-enable device limits (restore MAX_CONCURRENT_DEVICES = 2)
+- [ ] **Step 6**: Verify enforcement works correctly
+  - Device 1: 201 Created
+  - Device 2: 201 Created
+  - Device 3: 409 Conflict (expected)
+- [ ] **Step 7**: Terminate oldest device, verify new device can create session
+
+### End-to-End Flow Verification
+
 - [ ] **Monitor All Metrics**: Run staging environment with synthetic load for 1 hour
+- [ ] **Full Reader Journey**: Execute complete reader workflow
+  - Request code
+  - Receive and verify email
+  - Create session
+  - Access 3+ chapters
+  - Renew session (verify 30-day extension)
+  - Logout (verify 204 response)
+  - Confirm access denied post-logout
+- [ ] **Concurrent Load**: Simulate 10+ concurrent readers performing all operations
+- [ ] **Performance**: Validate all latencies <200ms under load
 
 ---
 

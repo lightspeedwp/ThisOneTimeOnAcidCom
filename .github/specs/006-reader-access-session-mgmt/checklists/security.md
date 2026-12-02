@@ -27,7 +27,7 @@ for requirements clarity, completeness, and consistency. It does NOT mean implem
 ## Token & Session Security
 
 - [ ] CHK006 Is the session token generation mechanism specified with security requirements (entropy, length)? [Clarity, Gap]
-- [ ] CHK007 Are token storage requirements specified (e.g., HttpOnly cookie, no localStorage)? [Completeness, Spec §FR-X]
+- [ ] CHK007 Are token storage requirements specified (e.g., HttpOnly cookie, no localStorage)? [Completeness, Spec §US1 Acceptance Criteria]
 - [ ] CHK008 Is token transmission security specified (HTTPS-only, secure flag)? [Completeness, Gap]
 - [ ] CHK009 Are token rotation requirements defined on session renewal? [Completeness, Gap]
 - [ ] CHK010 Is constant-time token comparison required to prevent timing attacks? [Security Best Practice, Gap]
