@@ -18,8 +18,9 @@
 - Phase 2d (Polish): Accessibility, error handling, performance, documentation
 
 **Input from Phase 1:**
-- ✅ POST `/api/media/upload` endpoint (multipart/form-data, duplicate detection, 100 MiB limit)
+- ✅ POST `/api/media/upload` endpoint (multipart/form-data, duplicate detection, 50 MiB file limit per Netlify request size constraints)
 - ✅ GET `/api/media/{assetId}` endpoint (metadata and binary retrieval)
+- Phase 2 will add: PATCH `/api/media/{assetId}` (edit mutable fields), DELETE `/api/media/{assetId}` (retire), GET `/api/media` (list with pagination)
 - ✅ Bearer token authentication (constant-time comparison)
 - ✅ Asset validation schema (13 checks)
 - ✅ Netlify Blobs adapter (strong consistency, 5 GB per object)
@@ -51,16 +52,16 @@
    - `print_suitable`: checkbox
 5. Click "Preview" to see catalogue entry
 6. Click "Publish" or save as draft
-7. If duplicate: show variant option (create new asset or skip)
+7. If duplicate (same content_hash): reuse existing asset, skip upload
 
 **Acceptance Criteria:**
 - ✅ Upload form renders with all required fields
-- ✅ File upload works with multipart/form-data
+- ✅ File upload works with multipart/form-data (up to 50 MiB per Netlify limit)
 - ✅ Metadata preview matches Phase 1 catalogue schema
-- ✅ Duplicate detection triggers variant dialog
+- ✅ Duplicate detection: HTTP 409 response triggers info dialog (asset already exists, cannot create variant)
 - ✅ 100+ tests cover success paths, error states, edge cases
 - ✅ WCAG 2.2 AA compliant (alt_text validation, keyboard navigation)
-- ✅ Performance: form render <200ms, upload <5s for 100 MiB asset
+- ✅ Performance: form render <200ms, upload <5s for 50 MiB asset
 
 **Non-Functional Requirements:**
 - Authentication: Bearer token stored in localStorage (secure flag review required)
@@ -180,18 +181,24 @@ const AssetUploadSchema = z.object({
   original_or_derivative: z.enum(["original", "derivative", "variant"]),
   provenance: z.enum(["toa-original", "inherited-ashshaw", "unknown"]),
   print_suitable: z.boolean(),
-  file: z.instanceof(File).refine(f => f.size <= 100 * 1024 * 1024, "Max 100 MiB"),
+  file: z.instanceof(File).refine(f => f.size <= 50 * 1024 * 1024, "Max 50 MiB"),
 });
 ```
 
-### Server-Side Validation (Phase 1)
+### Server-Side Validation (Phase 1 & 2)
 
+**Phase 1 Endpoints (POST /api/media/upload, GET /api/media/{assetId}):**
 - Bearer token validation (401 Unauthorized)
-- File size limit (100 MiB)
+- File size limit (50 MiB, per Netlify request buffering)
 - MIME type validation
 - Dimension extraction
 - Alt text requirements (WCAG 2.2 AA)
-- Duplicate detection (409 Conflict)
+- Duplicate detection (409 Conflict — no variant creation supported)
+
+**Phase 2 Endpoints (PATCH, DELETE, GET /api/media):**
+- Bearer token validation (401 Unauthorized)
+- Mutable field enforcement: reject updates to immutable fields (asset_id, content_hash, format, etc.)
+- Pagination validation (page size, offset limits)
 
 ### Error Messages
 
@@ -233,7 +240,7 @@ const AssetUploadSchema = z.object({
 - [ ] Error boundaries and recovery flows
 - [ ] Performance baseline: <1s for list, <500ms for detail
 - [ ] Documentation: ADMIN_GUIDE.md, quickstart updates
-- [ ] Deployment ready: Vercel preview ✅, production env vars ✅
+- [ ] Deployment ready: Netlify Functions serving /api/media/*, Vercel Preview (client-side) ✅, production env vars ✅
 
 ---
 
@@ -268,6 +275,17 @@ const AssetUploadSchema = z.object({
 - Multi-user permissions and roles
 - Audit logging beyond deployment records
 - Integration with CMS or DAM systems
+
+---
+
+## Implementation Plan
+
+**See:** [plan-phase2.md](plan-phase2.md) for:
+- Detailed 4-phase breakdown (2a–2d)
+- Architecture decisions with rationale
+- 44 actionable tasks (T008–T044) with dependencies
+- Quality gates and pre-merge checklist
+- Risk assessment and mitigation strategies
 
 ---
 

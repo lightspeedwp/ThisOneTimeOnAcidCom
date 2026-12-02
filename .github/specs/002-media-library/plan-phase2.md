@@ -106,17 +106,25 @@
 
 **Goal:** Enable content owners to upload assets with duplicate detection
 
+**Server Tasks (Phase 2 New Endpoints):**
+- [ ] T026-Server: Implement GET `/api/media` (list endpoint with pagination, requires Bearer token)
+- [ ] T027-Server: Implement PATCH `/api/media/{assetId}` (update mutable fields: usages, caption, credits, rights_notes; reject immutable fields)
+- [ ] T028-Server: Implement DELETE `/api/media/{assetId}` (retire asset, requires Bearer token)
+
 **Tasks (Tests):**
 - [ ] T013: Unit test for AssetUploadForm component
 - [ ] T014: Unit test for MetadataPreview component
 - [ ] T015: Integration test for upload workflow
 - [ ] T016: E2E test: upload asset, verify catalogue, retrieve by ID
+- [ ] T026-Test: Contract test for GET `/api/media` (pagination, auth)
+- [ ] T027-Test: Contract test for PATCH `/api/media/{assetId}` (mutable field enforcement)
+- [ ] T028-Test: Contract test for DELETE `/api/media/{assetId}`
 
 **Tasks (Implementation):**
 - [ ] T017: Create AssetUploadForm component (`src/admin/components/`)
 - [ ] T018: Create MetadataPreview component (`src/admin/components/`)
 - [ ] T019: Implement useAssetUpload hook
-- [ ] T020: Duplicate detection UI (variant option dialog)
+- [ ] T020: Duplicate detection UI: HTTP 409 response triggers info dialog (asset already exists)
 - [ ] T021: Error boundaries and toast notifications
 - [ ] T022: WCAG 2.2 AA accessibility features (ARIA, keyboard nav, focus mgmt)
 
@@ -142,17 +150,17 @@
 **Tasks (Tests):**
 - [ ] T023: Unit test for AssetEditForm component
 - [ ] T024: Unit test for RetirementConfirmation dialog
-- [ ] T025: Integration test for metadata update (PATCH endpoint)
-- [ ] T026: E2E test: edit asset, verify persistence, retire, verify status
+- [ ] T025: Integration test for metadata update (PATCH endpoint, server T027)
+- [ ] T029: E2E test: edit asset, verify persistence, retire, verify status (server T027, T028)
 
 **Tasks (Implementation):**
-- [ ] T027: Create AssetEditForm component
-- [ ] T028: Create RetirementConfirmation dialog
-- [ ] T029: Implement useAssetUpdate hook (PATCH)
-- [ ] T030: Implement useAssetRetire hook (DELETE)
-- [ ] T031: Create AssetBrowser component (list, pagination, search)
-- [ ] T032: Filter toggle: show/hide retired assets
-- [ ] T033: Usage tracking: show which contexts reference each asset
+- [ ] T030: Create AssetEditForm component
+- [ ] T031: Create RetirementConfirmation dialog
+- [ ] T032: Implement useAssetUpdate hook (PATCH, calls server T027)
+- [ ] T033: Implement useAssetRetire hook (DELETE, calls server T028)
+- [ ] T034: Create AssetBrowser component (list, pagination, search, calls server T026)
+- [ ] T035: Filter toggle: show/hide retired assets
+- [ ] T036: Usage tracking: show which contexts reference each asset
 
 **Deliverables:**
 - Asset list with pagination and search
@@ -175,17 +183,17 @@
 **Goal:** Accessibility, error handling, performance, documentation
 
 **Tasks:**
-- [ ] T034: Loading indicators and disabled states during upload
-- [ ] T035: Search/filter performance optimization (debounce, pagination)
-- [ ] T036: Documentation: Update quickstart with admin UI screenshots
-- [ ] T037: Documentation: Create ADMIN_GUIDE.md (content owner runbook)
-- [ ] T038: Comprehensive error messages and recovery steps
-- [ ] T039: Audit logging: Log all asset operations (upload, edit, retire)
-- [ ] T040: Security review: Bearer token refresh, CORS, rate limiting
-- [ ] T041: Full Playwright test suite: admin UI + Phase 1 endpoints
-- [ ] T042: Accessibility audit: WCAG 2.2 AA compliance on all components
-- [ ] T043: Performance baseline: upload form render, preview generation, asset list load
-- [ ] T044: Update CHANGELOG.md with Phase 2 completion
+- [ ] T037: Loading indicators and disabled states during upload
+- [ ] T038: Search/filter performance optimization (debounce, pagination)
+- [ ] T039: Documentation: Update quickstart with admin UI screenshots
+- [ ] T040: Documentation: Create ADMIN_GUIDE.md (content owner runbook)
+- [ ] T041: Comprehensive error messages and recovery steps
+- [ ] T042: Audit logging: Log all asset operations (upload, edit, retire)
+- [ ] T043: Security review: Bearer token refresh, CORS, rate limiting
+- [ ] T044: Full Playwright test suite: admin UI + Phase 2 server endpoints
+- [ ] T045: Accessibility audit: WCAG 2.2 AA compliance on all components
+- [ ] T046: Performance baseline: upload form render, preview generation, asset list load
+- [ ] T047: Update CHANGELOG.md with Phase 2 completion
 
 **Deliverables:**
 - Complete accessibility audit (WCAG 2.2 AA)
@@ -201,9 +209,9 @@
 ### Critical Path (MVP)
 
 1. **Phase 2a (Setup):** T008–T012 (foundation required for everything)
-2. **Phase 2b (US1):** T013–T022 (upload interface, MVP ships here)
-3. **Phase 2c (US2):** T023–T033 (asset management, can run parallel)
-4. **Phase 2d (Polish):** T034–T044 (quality, can overlap with Phase 2c)
+2. **Phase 2b (US1):** T013–T022, T026-Server–T028-Server, T026-Test–T028-Test (upload interface + server endpoints, MVP ships here)
+3. **Phase 2c (US2):** T023–T036 (asset management, can run parallel with Phase 2b)
+4. **Phase 2d (Polish):** T037–T047 (quality, can overlap with Phase 2c)
 
 ### Parallel Opportunities
 
@@ -217,13 +225,15 @@
 ```text
 T008 → T012 (API client depends on structure)
        ↓
-     T013–T017 (tests + implementation in parallel)
+     T026-Server–T028-Server (new server endpoints, can start in parallel)
        ↓
-     T019–T022 (integration + polish)
+     T013–T017 + T026-Test–T028-Test (tests + implementation in parallel)
        ↓
-     T023–T033 (asset management, can start while T019–T022 finishes)
+     T019–T022 (client integration + polish)
        ↓
-     T034–T044 (final polish)
+     T023–T036 (asset management, can start while T019–T022 finishes)
+       ↓
+     T037–T047 (final polish)
 ```
 
 ---
@@ -238,24 +248,26 @@ T008 → T012 (API client depends on structure)
 
 **Before moving from Phase 2b → 2c:**
 - [ ] Upload form renders with all fields
-- [ ] File upload works (multipart/form-data)
-- [ ] Duplicate detection UI works
-- [ ] 100+ tests passing
+- [ ] File upload works (multipart/form-data, up to 50 MiB)
+- [ ] Duplicate detection (409 conflict) triggers info dialog, allows reuse of existing asset
+- [ ] Server endpoints working (GET /api/media, PATCH, DELETE via T026-T028)
+- [ ] 100+ tests passing (client + server contracts)
 - [ ] WCAG 2.2 AA audit passed
 
 **Before moving from Phase 2c → 2d:**
-- [ ] Asset list loads with pagination
-- [ ] Edit form works (mutable fields only)
-- [ ] Retirement flow complete
+- [ ] Asset list loads with pagination (GET /api/media)
+- [ ] Edit form works (mutable fields only, calls PATCH endpoint)
+- [ ] Retirement flow complete (DELETE endpoint)
 - [ ] Usage tracking accurate
-- [ ] 100+ tests for CRUD operations
+- [ ] 100+ tests for CRUD operations (client + server)
 
 **Before release (Phase 2d complete):**
 - [ ] Accessibility audit: WCAG 2.2 AA pass
 - [ ] Error boundaries + recovery flows
-- [ ] Performance baseline met
+- [ ] Performance baseline met (list <1s, detail <500ms)
 - [ ] Documentation complete (ADMIN_GUIDE.md)
-- [ ] Vercel preview: ✅
+- [ ] Netlify Deploy Preview: ✅ (full admin + API working)
+- [ ] Server endpoints deployed and tested
 - [ ] All 400+ tests passing
 - [ ] CI checks: ✅ Green
 
@@ -265,20 +277,24 @@ T008 → T012 (API client depends on structure)
 
 ### Environments
 
-| Env | URL | Branch | Deploy |
-|-----|-----|--------|--------|
-| Local | `localhost:5173` | `feat/media-library-phase2-admin` | `npm run dev` |
-| Vercel Preview | `*.vercel.app` | `feat/media-library-phase2-admin` | Auto on push |
-| Production | `thisonetimeonacidcom.com` | `main` | Auto on merge to main |
+| Env | URL | Branch | Deploy | Media API |
+|-----|-----|--------|--------|-----------|
+| Local | `localhost:5173` | `feat/media-library-phase2-admin` | `npm run dev` | Local Netlify Functions (`npm run netlify:dev`) |
+| Netlify Preview | Deploy preview | `feat/media-library-phase2-admin` | Netlify deploy preview | Netlify Functions (same deploy) |
+| Vercel Preview (Client Only) | `*.vercel.app` | `feat/media-library-phase2-admin` | Vercel auto-deploy | Calls production backend at `thisonetimeonacidcom.com/api/media/*` |
+| Production | `thisonetimeonacidcom.com` | `main` | Auto on merge to main | Netlify Functions on production |
+
+**Note:** Vercel Preview builds the React client but cannot serve backend functions. It proxies `/api/media/*` requests to the production Netlify backend for testing. Full end-to-end testing must use Netlify Deploy Preview.
 
 ### Pre-Merge Checklist
 
 - [ ] All tests passing locally (`npm test`)
-- [ ] E2E tests passing (`npm run test:e2e`)
+- [ ] E2E tests passing on Netlify Preview (`npm run test:e2e`)
 - [ ] Accessibility audit passed (`npm run audit:a11y`)
 - [ ] Build succeeds (`npm run build`)
 - [ ] No console errors/warnings
-- [ ] Vercel preview working
+- [ ] Netlify Deploy Preview working (full admin + API)
+- [ ] Server endpoints tested (GET /api/media, PATCH /api/media/{id}, DELETE /api/media/{id})
 - [ ] Code review approved
 - [ ] CHANGELOG.md updated
 
