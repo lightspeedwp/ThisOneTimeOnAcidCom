@@ -1,0 +1,221 @@
+/**
+ * ReadTheDraftForm Styling
+ *
+ * Email signup form styling for Read the Draft landing page.
+ * Responsive design with touch targets ≥44px.
+ */
+
+.read-the-draft-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* Form Fields Container */
+.rtd-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Form Group */
+.rtd-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Labels */
+.rtd-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #000;
+  display: block;
+}
+
+/* Input Fields */
+.rtd-input {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  min-height: 44px; /* Touch target */
+}
+
+.rtd-input:focus {
+  outline: none;
+  border-color: #0066cc;
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+}
+
+.rtd-input:disabled {
+  background-color: #f7fafc;
+  color: #718096;
+  cursor: not-allowed;
+}
+
+.rtd-input-error {
+  border-color: #e53e3e;
+  background-color: #fff5f5;
+}
+
+/* Error Text */
+.rtd-error-text {
+  font-size: 0.875rem;
+  color: #c53030;
+  line-height: 1.4;
+}
+
+/* Form-Level Error */
+.rtd-form-error {
+  background-color: #fff5f5;
+  border: 1px solid #feb2b2;
+  border-left: 4px solid #e53e3e;
+  padding: 1rem;
+  border-radius: 4px;
+  color: #c53030;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Submit Button */
+.rtd-submit-button {
+  padding: 0.875rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: #0066cc;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 44px; /* Touch target */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rtd-submit-button:hover:not(:disabled) {
+  background-color: #0052a3;
+  box-shadow: 0 2px 8px rgba(0, 102, 204, 0.3);
+}
+
+.rtd-submit-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.3);
+}
+
+.rtd-submit-button:disabled {
+  background-color: #cbd5e0;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.rtd-submit-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Privacy Note */
+.rtd-privacy-note {
+  font-size: 0.85rem;
+  color: #718096;
+  text-align: center;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .read-the-draft-form {
+    max-width: 600px;
+  }
+
+  .rtd-form-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .rtd-form-group:first-child {
+    grid-column: 1;
+  }
+
+  .rtd-form-group:nth-child(2) {
+    grid-column: 2;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .read-the-draft-form {
+    max-width: 700px;
+  }
+
+  .rtd-label {
+    font-size: 1rem;
+  }
+
+  .rtd-input {
+    font-size: 1.0625rem;
+    padding: 1rem 1.25rem;
+  }
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  .rtd-label {
+    color: #e2e8f0;
+  }
+
+  .rtd-input {
+    background-color: #2d3748;
+    border-color: #4a5568;
+    color: #e2e8f0;
+  }
+
+  .rtd-input:focus {
+    border-color: #90cdf4;
+    box-shadow: 0 0 0 3px rgba(144, 205, 244, 0.2);
+  }
+
+  .rtd-input:disabled {
+    background-color: #1a202c;
+    color: #718096;
+  }
+
+  .rtd-input-error {
+    background-color: #742a2a;
+    border-color: #fc8181;
+  }
+
+  .rtd-error-text {
+    color: #fc8181;
+  }
+
+  .rtd-form-error {
+    background-color: #742a2a;
+    border-color: #fc8181;
+    color: #fed7d7;
+  }
+
+  .rtd-submit-button {
+    background-color: #0066cc;
+  }
+
+  .rtd-submit-button:hover:not(:disabled) {
+    background-color: #0052a3;
+  }
+
+  .rtd-submit-button:disabled {
+    background-color: #4a5568;
+  }
+
+  .rtd-privacy-note {
+    color: #a0aec0;
+  }
+}

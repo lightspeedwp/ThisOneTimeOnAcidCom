@@ -27,10 +27,10 @@
 
 **Purpose**: Project initialization and feature branch setup
 
-- [ ] T001 Create feature branch docs/spec-004-contract-completion with all spec artifacts
-- [ ] T002 [P] Set up Mailgun environment variables (MAILGUN_API_KEY, MAILGUN_DOMAIN)
-- [ ] T003 [P] Initialize Netlify Functions directory structure for reader API endpoints
-- [ ] T004 Verify Netlify Blobs is configured for token and session storage
+- [x] T001 Create feature branch docs/spec-004-contract-completion with all spec artifacts
+- [x] T002 [P] Set up Mailgun environment variables (MAILGUN_API_KEY, MAILGUN_DOMAIN)
+- [x] T003 [P] Initialize Netlify Functions directory structure for reader API endpoints
+- [x] T004 Verify Netlify Blobs is configured for token and session storage
 
 ---
 
@@ -40,13 +40,13 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T005 Implement token generation utility in `src/lib/token-generator.ts` with crypto.randomUUID() or crypto.randomBytes(32) for 32+ character hex tokens
-- [ ] T006 [P] Create Netlify Blobs storage adapter in `netlify/functions/lib/blobs-store.ts` for token and session persistence with 24-hour and 30-day TTL support
-- [ ] T007 [P] Set up Mailgun client initialization in `netlify/functions/lib/mailgun-client.ts` with mailing list creation for `newsletter`, `waitlist`, and `read-the-draft` segments
-- [ ] T008 Create email template builder in `netlify/functions/lib/email-templates.ts` for verification email generation with 24-hour expiry token links
-- [ ] T009 [P] Implement localStorage utility in `src/lib/storage.ts` with helpers for `toa_bookmarks`, `toa_reading_progress`, `toa_theme`, and `toa_session_token`
-- [ ] T010 [P] Create session validation hook in `src/hooks/useSessionAuth.ts` checking localStorage for valid session token with 30-day expiry check
-- [ ] T011 Implement common API response handler in `netlify/functions/lib/response-handler.ts` for standardized error/success responses
+- [x] T005 Implement token generation utility in `src/lib/token-generator.ts` with crypto.randomUUID() or crypto.randomBytes(32) for 32+ character hex tokens
+- [x] T006 [P] Create Netlify Blobs storage adapter in `netlify/functions/lib/blobs-store.ts` for token and session persistence with 24-hour and 30-day TTL support
+- [x] T007 [P] Set up Mailgun client initialization in `netlify/functions/lib/mailgun-client.ts` with mailing list creation for `newsletter`, `waitlist`, and `read-the-draft` segments
+- [x] T008 Create email template builder in `netlify/functions/lib/email-templates.ts` for verification email generation with 24-hour expiry token links
+- [x] T009 [P] Implement localStorage utility in `src/lib/storage.ts` with helpers for `toa_bookmarks`, `toa_reading_progress`, `toa_theme`, and `toa_session_token`
+- [x] T010 [P] Create session validation hook in `src/hooks/useSessionAuth.ts` checking localStorage for valid session token with 30-day expiry check
+- [x] T011 Implement common API response handler in `netlify/functions/lib/response-handler.ts` for standardized error/success responses
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -60,12 +60,12 @@
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create Subscriber model/schema in `netlify/functions/lib/models/subscriber.ts` with fields: id (UUID), email (max 255, unique per source), first_name (max 100, optional), source (newsletter|waitlist|read-the-draft), status (pending|active|unsubscribed), verification_token (64 char hex), verification_token_expires_at (24-hour TTL), subscribed_at, verified_at, unsubscribed_at, mailgun_member_id, metadata object
-- [ ] T013 [P] [US1] Create newsletter subscribe API handler in `netlify/functions/api/subscribe-newsletter.ts` that: validates email format, generates verification token with 24-hour expiry, creates Subscriber record in Blobs with pending status, creates Mailgun list member with metadata `source=newsletter`, sends verification email via Mailgun
-- [ ] T014 [US1] Create Newsletter signup page component in `src/pages/NewsletterPage.tsx` with: email input field (validation on blur), optional first_name field, "Subscribe to Updates" button, error handling for invalid emails and duplicate subscriptions, success redirect to `/newsletter/thank-you`
-- [ ] T015 [P] [US1] Create newsletter thank-you page component in `src/pages/NewsletterThankYouPage.tsx` with: confirmation message, next-step instructions, link back to home
-- [ ] T016 [P] [US1] Add newsletter form styling in `src/components/NewsletterForm.css` with responsive design for mobile (<768px), tablet (768-1023px), desktop (≥1024px), touch targets ≥44px
-- [ ] T017 [US1] Add `/newsletter` and `/newsletter/thank-you` route mappings in main app router
+- [x] T012 [P] [US1] Create Subscriber model/schema in `netlify/functions/lib/models/subscriber.ts` with fields: id (UUID), email (max 255, unique per source), first_name (max 100, optional), source (newsletter|waitlist|read-the-draft), status (pending|active|unsubscribed), verification_token (64 char hex), verification_token_expires_at (24-hour TTL), subscribed_at, verified_at, unsubscribed_at, mailgun_member_id, metadata object
+- [x] T013 [P] [US1] Create newsletter subscribe API handler in `netlify/functions/api/subscribe-newsletter.ts` that: validates email format, generates verification token with 24-hour expiry, creates Subscriber record in Blobs with pending status, creates Mailgun list member with metadata `source=newsletter`, sends verification email via Mailgun
+- [x] T014 [US1] Create Newsletter signup page component in `src/pages/NewsletterPage.tsx` with: email input field (validation on blur), optional first_name field, "Subscribe to Updates" button, error handling for invalid emails and duplicate subscriptions, success redirect to `/newsletter/thank-you`
+- [x] T015 [P] [US1] Create newsletter thank-you page component in `src/pages/NewsletterThankYouPage.tsx` with: confirmation message, next-step instructions, link back to home
+- [x] T016 [P] [US1] Add newsletter form styling in `src/components/NewsletterForm.css` with responsive design for mobile (<768px), tablet (768-1023px), desktop (≥1024px), touch targets ≥44px
+- [x] T017 [US1] Add `/newsletter` and `/newsletter/thank-you` route mappings in main app router
 
 **Checkpoint**: Newsletter signup flow complete and independently testable
 
@@ -79,17 +79,17 @@
 
 ### Implementation for User Story 2
 
-- [ ] T018 [P] [US2] Create Reader Session model/schema in `netlify/functions/lib/models/reader-session.ts` with fields: id (UUID), email (max 255, unique), session_token (64 char hex, unique), created_at (ISO 8601 UTC), expires_at (created_at + 30 days exactly), verified_at (between created_at and now), last_activity_at (optional), source (read-the-draft|newsletter), browser_fingerprint (optional 128 char)
-- [ ] T019 [P] [US2] Create verification token API handler in `netlify/functions/api/verify-token.ts` that: validates token against Blobs store, checks 24-hour expiry, marks token as consumed (single-use), creates Reader Session with 30-day expiry, returns session_token for client storage
-- [ ] T020 [P] [US2] Create subscribe-read-the-draft API handler in `netlify/functions/api/subscribe-read-draft.ts` that: validates email format, generates verification token with 24-hour expiry, creates Subscriber record with source=read-the-draft, sends verification email with `/read-the-draft?verify={token}` link
-- [ ] T021 [P] [US2] Create Read the Draft landing page in `src/pages/ReadTheDraftPage.tsx` with: book cover image, pitch text, Chapter 1 teaser (500-1000 words), email signup form, "Get Free Access" button, error handling, success state showing "Check your email for verification link"
-- [ ] T022 [US2] Create Ebook reader page in `src/pages/EbookPage.tsx` with: session auth check (redirect to `/read-the-draft` if no valid token), chapter table of contents in sidebar, current chapter display, Previous/Next navigation buttons, chapter info display ("Chapter X of Y")
-- [ ] T023 [P] [US2] Create Chapter component in `src/components/Chapter.tsx` displaying chapter title and content with: proper typography (readable fonts, 1.6-1.8 line height), paragraph spacing (1.5em), responsive font sizes (desktop 18px, mobile 16px), chapter end marker
-- [ ] T024 [P] [US2] Create TableOfContents component in `src/components/TableOfContents.tsx` with: chapter list with numbers and titles, current chapter highlighting, click to jump to chapter, sticky positioning on desktop (≥768px), hamburger menu on mobile
-- [ ] T025 [US2] Add query param handler in app router to detect `?verify={token}` on `/read-the-draft` and auto-trigger verification flow
-- [ ] T026 [P] [US2] Add Read the Draft form styling in `src/components/ReadTheDraftForm.css` with responsive design and touch targets ≥44px
-- [ ] T027 [P] [US2] Add Ebook reader styling in `src/styles/ebook-reader.css` with: sidebar layout for desktop, hamburger navigation for mobile, chapter content container with max-width 700-800px on desktop, full-width with 16px margins on mobile
-- [ ] T028 [US2] Add `/read-the-draft` and `/ebook` route mappings in main app router
+- [x] T018 [P] [US2] Create Reader Session model/schema in `netlify/functions/lib/models/reader-session.ts` with fields: id (UUID), email (max 255, unique), session_token (64 char hex, unique), created_at (ISO 8601 UTC), expires_at (created_at + 30 days exactly), verified_at (between created_at and now), last_activity_at (optional), source (read-the-draft|newsletter), browser_fingerprint (optional 128 char)
+- [x] T019 [P] [US2] Create verification token API handler in `netlify/functions/api/verify-token.ts` that: validates token against Blobs store, checks 24-hour expiry, marks token as consumed (single-use), creates Reader Session with 30-day expiry, returns session_token for client storage
+- [x] T020 [P] [US2] Create subscribe-read-the-draft API handler in `netlify/functions/api/subscribe-read-draft.ts` that: validates email format, generates verification token with 24-hour expiry, creates Subscriber record with source=read-the-draft, sends verification email with `/read-the-draft?verify={token}` link
+- [x] T021 [P] [US2] Create Read the Draft landing page in `src/pages/ReadTheDraftPage.tsx` with: book cover image, pitch text, Chapter 1 teaser (500-1000 words), email signup form, "Get Free Access" button, error handling, success state showing "Check your email for verification link"
+- [x] T022 [US2] Create Ebook reader page in `src/pages/EbookPage.tsx` with: session auth check (redirect to `/read-the-draft` if no valid token), chapter table of contents in sidebar, current chapter display, Previous/Next navigation buttons, chapter info display ("Chapter X of Y")
+- [x] T023 [P] [US2] Create Chapter component in `src/components/Chapter.tsx` displaying chapter title and content with: proper typography (readable fonts, 1.6-1.8 line height), paragraph spacing (1.5em), responsive font sizes (desktop 18px, mobile 16px), chapter end marker
+- [x] T024 [P] [US2] Create TableOfContents component in `src/components/TableOfContents.tsx` with: chapter list with numbers and titles, current chapter highlighting, click to jump to chapter, sticky positioning on desktop (≥768px), hamburger menu on mobile
+- [x] T025 [US2] Add query param handler in app router to detect `?verify={token}` on `/read-the-draft` and auto-trigger verification flow
+- [x] T026 [P] [US2] Add Read the Draft form styling in `src/components/ReadTheDraftForm.css` with responsive design and touch targets ≥44px
+- [x] T027 [P] [US2] Add Ebook reader styling in `src/styles/ebook-reader.css` with: sidebar layout for desktop, hamburger navigation for mobile, chapter content container with max-width 700-800px on desktop, full-width with 16px margins on mobile
+- [x] T028 [US2] Add `/read-the-draft` and `/ebook` route mappings in main app router
 
 **Checkpoint**: Complete book distribution flow working (signup → verification → access chapters)
 
