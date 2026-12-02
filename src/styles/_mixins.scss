@@ -1,0 +1,520 @@
+// ════════════════════════════════════════════════════════════════════════
+// SCSS MIXINS — Reusable Design System Patterns
+// ════════════════════════════════════════════════════════════════════════
+//
+// Mixin library for common styling patterns using design tokens
+// Used throughout component styles to ensure consistency
+// Status: Phase 1, Milestone 1.2 (Token Extraction)
+//
+// ════════════════════════════════════════════════════════════════════════
+
+// ════════════════════════════════════════════════════════════════════════
+// TYPOGRAPHY MIXINS
+// ════════════════════════════════════════════════════════════════════════
+
+/// Heading typography
+/// @param {string} $size - Size token (24, 32, 40, 48)
+/// @param {string} $weight - Weight token (600, 700)
+@mixin heading($size: 32, $weight: 700) {
+  font-family: $font-heading;
+  font-size: var(--font-heading-size-#{$size});
+  font-weight: var(--font-heading-weight-#{$weight});
+  line-height: $line-height-tight;
+}
+
+/// Body typography
+/// @param {string} $size - Size token (14, 16, 18)
+/// @param {string} $weight - Weight token (400, 500)
+@mixin body-text($size: 16, $weight: 400) {
+  font-family: $font-body;
+  font-size: var(--font-body-size-#{$size});
+  font-weight: var(--font-body-weight-#{$weight});
+  line-height: $line-height-normal;
+}
+
+/// UI typography (forms, labels, buttons)
+/// @param {string} $size - Size token (12, 14, 16)
+/// @param {string} $weight - Weight token (500, 600)
+@mixin ui-text($size: 14, $weight: 600) {
+  font-family: $font-ui;
+  font-size: var(--font-ui-size-#{$size});
+  font-weight: var(--font-ui-weight-#{$weight});
+  line-height: $line-height-normal;
+}
+
+/// Monospace typography
+@mixin mono-text($size: 14, $weight: 400) {
+  font-family: $font-mono;
+  font-size: #{$size}px;
+  font-weight: $weight;
+  line-height: $line-height-normal;
+}
+
+// ════════════════════════════════════════════════════════════════════════
+// COLOR & CONTRAST MIXINS
+// ════════════════════════════════════════════════════════════════════════
+
+/// Apply theme-aware text color
+/// @param {string} $theme - 'dark' or 'light'
+/// @param {string} $role - 'primary', 'secondary', or 'tertiary'
+@mixin text-color($theme: 'dark', $role: 'primary') {
+  color: var(--color-#{$role}-text-#{$theme});
+}
+
+/// Apply theme-aware background color
+/// @param {string} $theme - 'dark' or 'light'
+/// @param {string} $role - 'primary', 'secondary', or 'panel'
+@mixin bg-color($theme: 'dark', $role: 'primary') {
+  background-color: var(--color-#{$role}-bg-#{$theme});
+}
+
+/// High-contrast text overlay (white on dark, dark on light)
+@mixin high-contrast-overlay {
+  color: $color-warm-cream;
+  text-shadow:
+    0 0 10px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+// ════════════════════════════════════════════════════════════════════════
+// SHADOW & DEPTH MIXINS
+// ════════════════════════════════════════════════════════════════════════
+
+/// Apply elevation shadow
+/// @param {string} $level - 'xs', 'sm', 'md', 'lg', or 'xl'
+@mixin shadow-elevation($level: 'md') {
+  box-shadow: var(--shadow-#{$level});
+}
+
+/// Apply semantic shadow (focus ring, card, button)
+/// @param {string} $semantic - 'focus-ring', 'card', 'card-hover', 'action-btn', 'action-btn-hover'
+@mixin shadow-semantic($semantic: 'card') {
+  box-shadow: var(--shadow-#{$semantic});
+}
+
+/// Apply neon glow effect
+/// @param {string} $color - 'pink', 'blue', or 'purple'
+/// @param {string} $intensity - 'sm', 'md' (optional intensity multiplier)
+@mixin neon-glow($color: 'pink', $intensity: 'md') {
+  box-shadow: var(--shadow-neon-#{$color}#{if($intensity != '', '-' + $intensity, '')});
+  filter: drop-shadow(0 0 8px rgba(255, 16, 240, 0.3));
+}
+
+// ════════════════════════════════════════════════════════════════════════
+// SPACING MIXINS
+// ════════════════════════════════════════════════════════════════════════
+
+/// Quick padding with token
+/// @param {string} $y - Vertical spacing token
+/// @param {string} $x - Horizontal spacing token
+@mixin padding-tokens($y: 'md', $x: 'lg') {
+  padding: var(--spacing-#{$y}) var(--spacing-#{$x});
+}
+
+/// Quick margin with token
+/// @param {string} $y - Vertical spacing token
+/// @param {string} $x - Horizontal spacing token (optional)
+@mixin margin-tokens($y: 'md', $x: null) {
+  @if $x {
+    margin: var(--spacing-#{$y}) var(--spacing-#{$x});
+  } @else {
+    margin: var(--spacing-#{$y});
+  }
+}
+
+/// Flex gap using spacing token
+/// @param {string} $gap - Spacing token
+@mixin gap-token($gap: 'md') {
+  gap: var(--spacing-#{$gap});
+}
+
+/// Section padding with responsive fluid spacing
+@mixin section-padding($horizontal: 'section-horizontal', $vertical: 'section-vertical') {
+  padding: var(--spacing-#{$vertical}) var(--spacing-#{$horizontal});
+}
+
+// ════════════════════════════════════════════════════════════════════════
+// BUTTON MIXINS
+// ════════════════════════════════════════════════════════════════════════
+
+/// Primary button styling
+/// @param {string} $theme - 'dark' or 'light'
+@mixin button-primary($theme: 'dark') {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-md $spacing-lg;
+
+  font-family: $font-heading;
+  font-weight: 600;
+  font-size: $font-ui-size-16;
+
+  background-color: var(--button-bg-primary-#{$theme});
+  color: var(--button-text-primary-#{$theme});
+  border: 2px solid var(--button-border-primary-#{$theme});
+  border-radius: $radius-full;
+
+  cursor: pointer;
+  transition: all $transition-base $easing-ease-out;
+
+  &:hover {
+    background-color: var(--button-bg-primary-hover-#{$theme});
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+/// Secondary button styling
+/// @param {string} $theme - 'dark' or 'light'
+@mixin button-secondary($theme: 'dark') {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-md $spacing-lg;
+
+  font-family: $font-heading;
+  font-weight: 600;
+  font-size: $font-ui-size-16;
+
+  background-color: transparent;
+  color: var(--button-text-secondary-#{$theme});
+  border: 2px solid var(--button-border-secondary-#{$theme});
+  border-radius: $radius-full;
+
+  cursor: pointer;
+  transition: all $transition-base $easing-ease-out;
+
+  &:hover {
+    background-color: var(--button-bg-secondary-#{$theme});
+    border-color: var(--button-border-secondary-#{$theme});
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════════
+// CARD & CONTAINER MIXINS
+// ════════════════════════════════════════════════════════════════════════
+
+/// Card styling with theme support
+/// @param {string} $theme - 'dark' or 'light'
+@mixin card($theme: 'dark') {
+  background-color: var(--card-bg-#{$theme});
+  border: 1px solid var(--card-border-#{$theme});
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+
+  box-shadow: var(--card-shadow-#{$theme});
+  transition: all $transition-base $easing-ease-out;
+
+  &:hover {
+    border-color: var(--card-border-hover-#{$theme});
+    box-shadow: var(--card-shadow-hover-#{$theme});
+    transform: translateY(-2px);
+  }
+}
+
+/// Panel/container with background color
+/// @param {string} $theme - 'dark' or 'light'
+@mixin panel($theme: 'dark') {
+  background-color: var(--color-panel-#{$theme});
+  border-radius: $radius-md;
+  padding: $spacing-lg;
+}
+
+// ════════════════════════════════════════════════════════════════════════
+// FORM & INPUT MIXINS
+// ════════════════════════════════════════════════════════════════════════
+
+/// Form input styling
+/// @param {string} $theme - 'dark' or 'light'
+@mixin form-input($theme: 'dark') {
+  display: block;
+  width: 100%;
+  padding: $spacing-md;
+
+  font-family: $font-body;
+  font-size: $font-body-size-16;
+  color: var(--form-input-text-#{$theme});
+
+  background-color: var(--form-input-bg-#{$theme});
+  border: 2px solid var(--form-input-border-#{$theme});
+  border-radius: $radius-md;
+
+  transition: all $transition-base $easing-ease-out;
+
+  &::placeholder {
+    color: var(--form-input-placeholder-#{$theme});
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--form-input-border-focused-#{$theme});
+    box-shadow:
+      0 0 0 3px rgba(255, 16, 240, 0.1),
+      inset 0 0 10px rgba(255, 16, 240, 0.05);
+  }
+}
+
+/// Form input error state
+/// @param {string} $theme - 'dark' or 'light'
+@mixin form-input-error($theme: 'dark') {
+  border-color: var(--form-input-error-border-#{$theme});
+  color: var(--form-input-error-text-#{$theme});
+  box-shadow:
+    0 0 0 3px rgba(255, 56, 96, 0.1),
+    inset 0 0 10px rgba(255, 56, 96, 0.05);
+}
+
+// ════════════════════════════════════════════════════════════════════════
+// NAVIGATION MIXINS
+// ════════════════════════════════════════════════════════════════════════
+
+/// Navigation link styling
+/// @param {string} $theme - 'dark' or 'light'
+@mixin nav-link($theme: 'dark') {
+  position: relative;
+
+  color: var(--nav-link-color-#{$theme});
+  text-decoration: none;
+  transition: all $transition-base $easing-ease-out;
+
+  &:hover {
+    color: var(--nav-link-color-hover-#{$theme});
+  }
+
+  &[aria-current="page"] {
+    color: var(--nav-link-color-active-#{$theme});
+    border-bottom: 2px solid var(--nav-underline-active-#{$theme});
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--nav-focus-ring-#{$theme});
+    outline-offset: 4px;
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════════
+// ANIMATION & TRANSITION MIXINS
+// ════════════════════════════════════════════════════════════════════════
+
+/// Quick transition with tokens
+/// @param {string} $duration - 'fast', 'base', or 'slow'
+/// @param {string} $easing - 'linear', 'ease', 'ease-in', 'ease-out', 'ease-in-out'
+/// @param {string} $property - Properties to transition (default: all)
+@mixin transition-tokens($duration: 'base', $easing: 'ease-out', $property: 'all') {
+  transition: $property var(--transition-#{$duration}) var(--easing-#{$easing});
+}
+
+/// Apply animation with duration and easing
+/// @param {string} $name - Keyframe animation name
+/// @param {string} $duration - 'fast', 'base', or 'slow'
+/// @param {string} $easing - 'linear', 'ease', 'ease-in', 'ease-out', 'ease-in-out'
+/// @param {string} $count - Iteration count (default: infinite)
+@mixin animation($name, $duration: 'base', $easing: 'ease-out', $count: 'infinite') {
+  animation: $name var(--transition-#{$duration}) var(--easing-#{$easing}) #{$count};
+}
+
+// ════════════════════════════════════════════════════════════════════════
+// FOCUS & ACCESSIBILITY MIXINS
+// ════════════════════════════════════════════════════════════════════════
+
+/// Focus ring for keyboard navigation (WCAG AAA)
+/// @param {string} $color - Ring color token (default: pink)
+@mixin focus-ring($color: 'neon-pink') {
+  outline: 3px solid var(--color-#{$color});
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px var(--color-#{$color});
+}
+
+/// Skip link styling (hidden by default, visible on focus)
+@mixin skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: $z-index-toast;
+
+  padding: $spacing-md $spacing-lg;
+  background-color: $color-accent-pink;
+  color: $color-deepest-dark;
+
+  font-weight: 700;
+  font-size: $font-ui-size-14;
+  text-decoration: none;
+  border-radius: 0 0 $radius-md $radius-md;
+
+  transition: top $transition-fast ease;
+
+  &:focus {
+    top: 0;
+    outline: 3px solid $color-neon-yellow;
+    outline-offset: 2px;
+  }
+}
+
+/// Visually hide but keep accessible to screen readers
+@mixin sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+// ════════════════════════════════════════════════════════════════════════
+// RESPONSIVE UTILITY MIXINS
+// ════════════════════════════════════════════════════════════════════════
+
+/// Responsive breakpoint: tablet and above (768px+)
+@mixin tablet {
+  @media (min-width: 768px) {
+    @content;
+  }
+}
+
+/// Responsive breakpoint: laptop and above (1024px+)
+@mixin laptop {
+  @media (min-width: 1024px) {
+    @content;
+  }
+}
+
+/// Responsive breakpoint: desktop and above (1280px+)
+@mixin desktop {
+  @media (min-width: 1280px) {
+    @content;
+  }
+}
+
+/// Mobile-first media query
+/// @param {string} $breakpoint - Breakpoint value (e.g., '768px', '1024px')
+@mixin media($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+/// Respects prefers-reduced-motion preference
+@mixin respect-motion-preference {
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════════
+// LAYOUT & FLEX MIXINS
+// ════════════════════════════════════════════════════════════════════════
+
+/// Center content using flexbox
+/// @param {string} $direction - 'row' or 'column' (default: row)
+@mixin flex-center($direction: 'row') {
+  display: flex;
+  flex-direction: $direction;
+  align-items: center;
+  justify-content: center;
+}
+
+/// Flex between (space-between with centered items)
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/// Grid with auto columns
+/// @param {string} $min-width - Minimum column width
+@mixin grid-auto($min-width: '300px') {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax($min-width, 1fr));
+  gap: $spacing-lg;
+}
+
+// ════════════════════════════════════════════════════════════════════════
+// UTILITY MIXINS
+// ════════════════════════════════════════════════════════════════════════
+
+/// Truncate text to single line with ellipsis
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/// Clamp text to N lines with ellipsis
+/// @param {number} $lines - Number of lines
+@mixin line-clamp($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/// Smooth scrolling
+@mixin smooth-scroll {
+  scroll-behavior: smooth;
+}
+
+/// Disable text selection
+@mixin no-select {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+// ════════════════════════════════════════════════════════════════════════
+// USAGE EXAMPLES (comment out when deploying)
+// ════════════════════════════════════════════════════════════════════════
+//
+// @mixin usage-examples {
+//   .heading-example {
+//     @include heading(48, 700);
+//     @include text-color('dark', 'primary');
+//   }
+//
+//   .button-example {
+//     @include button-primary('dark');
+//   }
+//
+//   .card-example {
+//     @include card('dark');
+//     @include padding-tokens('lg', 'xl');
+//   }
+//
+//   .input-example {
+//     @include form-input('dark');
+//
+//     &.error {
+//       @include form-input-error('dark');
+//     }
+//   }
+//
+//   .nav-link-example {
+//     @include nav-link('dark');
+//   }
+//
+//   .responsive-example {
+//     padding: $spacing-md;
+//
+//     @include tablet {
+//       padding: $spacing-lg;
+//     }
+//
+//     @include laptop {
+//       padding: $spacing-xl;
+//     }
+//   }
+// }
+
+// ════════════════════════════════════════════════════════════════════════
+// END MIXINS — See TOKEN_NAMING_CONVENTION.md for naming & usage patterns
+// ════════════════════════════════════════════════════════════════════════

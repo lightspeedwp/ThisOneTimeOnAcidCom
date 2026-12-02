@@ -2,6 +2,7 @@
 // Compiles all SCSS partials into a single CSS output
 
 @import './tokens';
+@import './mixins';
 @import './default-shadcn-theme.css';
 @import './animations.css';
 @import './fonts.css';
