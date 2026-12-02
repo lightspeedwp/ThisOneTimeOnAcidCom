@@ -147,23 +147,26 @@ A single source of truth for design tokens (colors, spacing, typography, shadows
 
 ### Assumptions
 
-1. **shadcn/ui theme is canonical:**  
+1. ✅ **Build Tool: Vite 8.3.4**  
+   Project uses Vite with native SCSS support via `sass` package (zero config needed).
+
+2. ✅ **CSS Framework: Tailwind CSS 4.1.12**  
+   Project uses Tailwind utilities; custom CSS in `default-shadcn-theme.css` overrides/extends Tailwind.
+
+3. ✅ **shadcn/ui theme is canonical:**  
    We'll extract all color values from current `default-shadcn-theme.css` as-is; no redesign.
 
-2. **Build chain supports SCSS:**  
-   We use a build tool (Webpack, Vite, etc.) that can compile `.scss` → `.css`.
-
-3. **No breaking changes to component API:**  
+4. **No breaking changes to component API:**  
    CSS changes are internal; component props, classes, and HTML remain unchanged.
 
-4. **Team familiar with SASS syntax:**  
-   No training needed; team has SASS/SCSS knowledge or can learn on the job.
-
 5. **stylelint available:**  
-   Project can use stylelint (or similar CSS linter) for governance rules.
+   Project can use stylelint for governance rules (token usage enforcement).
 
-6. **Figma not currently in sync:**  
-   Per CLAUDE.md, Figma Make was withdrawn; this spec focuses on codebase governance only.
+6. ✅ **React 19.3.1 + Radix UI components:**  
+   Project uses modern component libraries; CSS is applied via Tailwind + custom CSS variables.
+
+7. **Figma not currently in sync:**  
+   Per CLAUDE.md, Figma Make was withdrawn (spec T011); this spec focuses on codebase governance only.
 
 ### Dependencies
 
@@ -275,23 +278,30 @@ $shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
 
 ---
 
-## Open Questions & Decisions
+## Decisions (Clarified)
 
-1. **SASS Compiler Choice:**  
-   Should we use `sass` (Dart), `node-sass` (deprecated), or the project's existing compiler?  
-   → **Decision Needed:** Check build config and decide.
+1. ✅ **SASS Compiler:** Use `sass` (Dart implementation)  
+   - Vite natively supports SCSS via `sass` package
+   - `node-sass` is deprecated; `sass` is official and actively maintained
+   - No additional Vite configuration needed
+   - See `clarifications.md` for full analysis
 
-2. **Token Format for JavaScript:**  
-   Should tokens also be exported as JavaScript constants (e.g., `export const colorPrimary = '#0070f3'`)?  
-   → **Decision Needed:** May improve dev experience; requires build step.
+2. ✅ **Token Format for JavaScript:** Yes, Phase 2 feature  
+   - **MVP (Phase 1):** SCSS variables only; CSS custom properties at runtime
+   - **Phase 2+:** Export tokens as TypeScript constants for Figma Make, React, docs
+   - Improves developer experience; not critical for initial launch
+   - See `clarifications.md` for implementation approach
 
-3. **Component-Level Styles:**  
-   Should component styles stay in global SCSS, or move to component-scoped SCSS modules?  
-   → **For Now:** Global styles; component organization is Phase 2+.
+3. ✅ **Component-Level Styles:** Global SCSS in Phase 1; modularize in Phase 2+  
+   - **MVP (Phase 1):** Migrate existing CSS → global `_tokens.scss` and helpers
+   - **Phase 2+:** Introduce component-scoped SCSS modules for better organization
+   - Simpler initial migration; cleaner architecture follows after stabilization
 
-4. **Deprecation Process:**  
-   How do we handle old tokens when the design system evolves?  
-   → **For Now:** Mark as `@deprecated` in comments; plan full strategy in plan.md.
+4. ✅ **Deprecation Process:** Comment-based with migration guide  
+   - Mark deprecated tokens with `@deprecated` comment + reason + removal date
+   - Provide replacement token name in every deprecation
+   - Create `DEPRECATIONS.md` with migration guide for developers
+   - Add stylelint rule to warn on deprecated token usage
 
 ---
 
