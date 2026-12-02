@@ -1,220 +1,192 @@
 /**
- * Reader Access Gate Styles
- *
- * Container for reader authentication and chapter display
+ * @block reader-access-gate
+ * @description Container for reader access verification and chapter display
+ * @tokens spacing, typography, colors from default-shadcn-theme
+ * @responsive mobile-first: 320px+ base, tablet 768px+, desktop 1024px+
+ * @accessibility WCAG 2.2 AA: role="status" for state messages
  */
 
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   GATE CONTAINER
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
 .reader-access-gate {
-  min-height: 400px;
-  padding: 2rem;
-  max-width: 900px;
-  margin: 2rem auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: var(--space-6);
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
 }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   LOADING STATE
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 .reader-access-gate--loading {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 60vh;
-  color: var(--color-text-secondary, #666);
-  font-size: 1.1rem;
 }
 
-/* Request access state: show form */
+.reader-access-gate--loading p {
+  font-size: 1rem;
+  color: hsl(var(--muted-foreground));
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   REQUEST PENDING STATE (FORM)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
 .reader-access-gate--request {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  min-height: 60vh;
   justify-content: center;
 }
 
-.reader-access-gate--request .reader-access-form {
-  width: 100%;
-  max-width: 400px;
-}
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   VERIFIED STATE (CONTENT)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-/* Content state: show chapter */
 .reader-access-gate--content {
-  padding: 2rem 0;
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-height: auto;
 }
 
 .reader-access-gate__article {
-  line-height: 1.8;
-  color: var(--color-text, #000);
-  font-size: 1.1rem;
+  width: 100%;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--space-6);
 }
 
 .reader-access-gate__title {
   font-size: 2rem;
   font-weight: 700;
-  margin-bottom: 2rem;
-  line-height: 1.2;
+  line-height: 1.3;
+  margin: 0 0 var(--space-6) 0;
+  color: hsl(var(--foreground));
 }
 
 .reader-access-gate__body {
-  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: hsl(var(--foreground));
 }
 
 .reader-access-gate__body p {
-  margin-bottom: 1.5rem;
+  margin: 0 0 var(--space-4) 0;
 }
 
-.reader-access-gate__body h2,
-.reader-access-gate__body h3,
-.reader-access-gate__body h4 {
-  margin-top: 2rem;
-  margin-bottom: 1rem;
-  font-weight: 600;
+.reader-access-gate__body p:last-child {
+  margin-bottom: 0;
 }
 
-.reader-access-gate__body h2 {
-  font-size: 1.5rem;
+@media (max-width: 767px) {
+  .reader-access-gate__article {
+    padding: var(--space-4);
+  }
+
+  .reader-access-gate__title {
+    font-size: 1.5rem;
+  }
+
+  .reader-access-gate__body {
+    font-size: 0.95rem;
+  }
 }
 
-.reader-access-gate__body h3 {
-  font-size: 1.3rem;
-}
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   ERROR STATES
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-.reader-access-gate__body blockquote {
-  margin: 1.5rem 0;
-  padding-left: 1.5rem;
-  border-left: 3px solid var(--color-border, #ddd);
-  font-style: italic;
-  color: var(--color-text-secondary, #666);
-}
-
-.reader-access-gate__body ol,
-.reader-access-gate__body ul {
-  margin: 1.5rem 0;
-  padding-left: 2rem;
-}
-
-.reader-access-gate__body li {
-  margin-bottom: 0.75rem;
-}
-
-/* Error states: content-unavailable, provider-failure, etc */
 .reader-access-gate--content-unavailable,
 .reader-access-gate--provider-failure {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 60vh;
 }
 
 .reader-access-gate__state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  max-width: 32rem;
   text-align: center;
-  max-width: 500px;
-  padding: 2rem;
 }
 
 .reader-access-gate__state-title {
   font-size: 1.5rem;
   font-weight: 600;
-  margin-bottom: 1rem;
+  line-height: 1.4;
+  margin: 0;
+  color: hsl(var(--foreground));
 }
 
 .reader-access-gate__state-message {
-  font-size: 1.1rem;
-  color: var(--color-text-secondary, #666);
-  margin-bottom: 2rem;
+  font-size: 1rem;
   line-height: 1.6;
+  margin: 0;
+  color: hsl(var(--muted-foreground));
 }
 
 .reader-access-gate__action {
-  padding: 0.75rem 1.5rem;
-  font-size: 1rem;
+  display: inline-block;
+  padding: var(--space-3) var(--space-6);
+  min-height: 2.75rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  color: #fff;
-  background-color: var(--color-focus, #0066cc);
+  color: hsl(var(--accent-foreground));
+  background-color: hsl(var(--accent));
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius);
   cursor: pointer;
-  transition: background-color 150ms ease;
+  transition: opacity 150ms, transform 100ms;
+  font-family: inherit;
 }
 
 .reader-access-gate__action:hover {
-  background-color: #0052a3;
+  opacity: 0.9;
+}
+
+.reader-access-gate__action:active {
+  transform: scale(0.98);
+}
+
+.reader-access-gate__action:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
 }
 
 .reader-access-gate__error {
-  margin-top: 1rem;
-  padding: 0.75rem 1rem;
-  font-size: 0.95rem;
-  color: var(--color-error, #d32f2f);
-  background-color: rgba(211, 47, 47, 0.08);
-  border: 1px solid var(--color-error, #d32f2f);
-  border-radius: 4px;
+  margin-top: var(--space-4);
+  font-size: 0.875rem;
+  color: hsl(var(--destructive));
+  text-align: center;
 }
 
-@media (prefers-color-scheme: dark) {
-  .reader-access-gate__error {
-    background-color: rgba(255, 107, 107, 0.08);
-  }
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .reader-access-gate {
-    padding: 1.5rem;
-    margin: 1.5rem auto;
-  }
-
-  .reader-access-gate__title {
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .reader-access-gate__article {
-    font-size: 1rem;
-  }
-
-  .reader-access-gate__body {
-    font-size: 1rem;
-  }
-
-  .reader-access-gate--request {
-    padding: 1.5rem;
-  }
-
-  .reader-access-gate__state {
-    padding: 1.5rem;
-  }
-
+@media (max-width: 767px) {
   .reader-access-gate__state-title {
-    font-size: 1.3rem;
+    font-size: 1.25rem;
   }
 
   .reader-access-gate__state-message {
-    font-size: 1rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .reader-access-gate {
-    padding: 1rem;
-    margin: 1rem auto;
-  }
-
-  .reader-access-gate__title {
-    font-size: 1.3rem;
-  }
-
-  .reader-access-gate__article {
     font-size: 0.95rem;
   }
-
-  .reader-access-gate__state {
-    padding: 1rem;
-  }
 }
 
-/* Dark mode support */
-@media (prefers-color-scheme: dark) {
-  .reader-access-gate {
-    --color-text: var(--color-text-primary-dark, #fff);
-    --color-text-secondary: var(--color-text-secondary-dark, #aaa);
-    --color-border: var(--color-border-dark, #444);
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   REDUCED MOTION
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+@media (prefers-reduced-motion: reduce) {
+  .reader-access-gate__action {
+    transition: none;
   }
 }
