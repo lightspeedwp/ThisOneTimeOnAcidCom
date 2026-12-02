@@ -1,0 +1,14 @@
+// SCSS Design System Entry Point
+// Compiles all SCSS partials into a single CSS output
+
+@import './tokens';
+@import './default-shadcn-theme.css';
+@import './animations.css';
+@import './fonts.css';
+@import './globals.css';
+@import './theme.css';
+@import './design-tokens.css';
+@import './tailwind.css';
+
+// Component styles
+@import './components/navigation.css';
