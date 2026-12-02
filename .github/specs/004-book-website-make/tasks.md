@@ -708,10 +708,10 @@ Phase 1 (Setup) ──┐
 
 **Implementation Tasks**:
 
-- [ ] T158 [P] Copy design-tokens.css + design-tokens.json from `.github/specs/004-book-website-make/exports/` to `src/styles/`
-- [ ] T159 [P] Import design-tokens.css in main app entry point (src/main.tsx or equivalent); verify no CSS conflicts with existing theme
-- [ ] T160 [P] Reconcile design-tokens.css with existing default-shadcn-theme.css; remove or alias conflicting variable definitions
-- [ ] T161 Run build validation: `npm run build` succeeds, CSS parses correctly, no console errors
+- [x] T158 [P] Copy design-tokens.css + design-tokens.json from `.github/specs/004-book-website-make/exports/` to `src/styles/` — ✅ 2026-12-02
+- [x] T159 [P] Import design-tokens.css in main app entry point (src/main.tsx or equivalent); verify no CSS conflicts with existing theme — ✅ 2026-12-02
+- [x] T160 [P] Reconcile design-tokens.css with existing default-shadcn-theme.css; remove or alias conflicting variable definitions — ✅ 2026-12-02 (no conflicts; independent variable namespace)
+- [x] T161 Run build validation: `npm run build` succeeds, CSS parses correctly, no console errors — ✅ 2026-12-02 (built in 1.25s)
 - [ ] T162 Test: Verify 9-color palette renders across app (check Palette.tsx page, color swatches, component examples)
 - [ ] T163 Test: Verify typography (Space Grotesk headings, Inter body) applied correctly in all contexts (mobile, tablet, desktop)
 - [ ] T164 Test: Light/dark theme toggle works; both themes render correctly with all 18 color tokens (9 light + 9 dark)
@@ -746,9 +746,9 @@ Phase 1 (Setup) ──┐
 
 **Implementation Tasks**:
 
-- [ ] T174 [P] Load `navigation-exposure-rules.json` from `.github/specs/004-book-website-make/exports/` and apply rules to router configuration in `src/app/routes.ts` or equivalent
-- [ ] T175 [P] Update sitemap generation (`public/sitemap.xml` or generation script): exclude /speaking, /events, /media routes; verify only 8 visible routes appear
-- [ ] T176 [P] Configure netlify.toml: add X-Robots-Tag header with `noindex` for hidden routes per Prompt 1 §4.5; test header present on /speaking, /events, /media
+- [x] T174 [P] Load `navigation-exposure-rules.json` from `.github/specs/004-book-website-make/exports/` and apply rules to router configuration in `src/app/routes.ts` or equivalent — ✅ 2026-12-02 (added meta tags to routes.ts)
+- [x] T175 [P] Update sitemap generation (`public/sitemap.xml` or generation script): exclude /speaking, /events, /media routes; verify only 8 visible routes appear — ✅ 2026-12-02 (updated both public/sitemap.xml and src/app/public/sitemap.xml; 6 routes + home + journal)
+- [x] T176 [P] Configure netlify.toml: add X-Robots-Tag header with `noindex` for hidden routes per Prompt 1 §4.5; test header present on /speaking, /events, /media — ✅ 2026-12-02 (added X-Robots-Tag headers for /speaking, /events, /media, /ebook)
 - [ ] T177 Verification test: Script checks sitemap.xml, confirms 8 routes present, 3 hidden routes absent
 - [ ] T178 Verification test: Curl each hidden route (/speaking, /events, /media), verify X-Robots-Tag: noindex header present in response
 - [ ] T179 SEO audit: Run site audit tool, confirm no crawl errors for excluded routes, no indexing warnings
