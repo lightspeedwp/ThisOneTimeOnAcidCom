@@ -15,7 +15,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from '../../lib/router';
-import { Header } from './Header';
+import HeaderV2 from './HeaderV2';
 import { Footer } from './Footer';
 import { PWAInstallPrompt } from './PWAInstallPrompt';
 import { OfflineIndicator } from './OfflineIndicator';
@@ -238,7 +238,7 @@ export function RootLayout() {
           "aria-label": "Form submission status"
         }
       ),
-      React.createElement(Header, null),
+      React.createElement(HeaderV2, null),
       React.createElement(AutoBreadcrumbs, null),
       React.createElement(
         React.Suspense,
