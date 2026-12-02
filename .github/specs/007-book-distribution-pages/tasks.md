@@ -142,10 +142,10 @@
 
 ### Implementation for User Story 4
 
-- [ ] T042 [P] [US4] Create Share button component in `src/components/ShareButton.tsx` with: click handler showing share options (email, copy link, social), share link format: `/read-the-draft?ref=chapter-{chapterId}`, fallback link copy functionality
-- [ ] T043 [US4] Add shared link redirect logic in `src/pages/ReadTheDraftPage.tsx` to detect `?ref=chapter-{chapterId}` param and store referral source (optional analytics tracking)
-- [ ] T044 [P] [US4] Create Analytics event handler in `src/lib/analytics.ts` to track: `chapter_shared` event with chapter_id and share method
-- [ ] T045 [US4] Add Share button to Chapter component in `src/components/Chapter.tsx` calling ShareButton component
+- [x] T042 [P] [US4] Create Share button component in `src/components/ShareButton.tsx` with: click handler showing share options (email, copy link, social), share link format: `/read-the-draft?ref=chapter-{chapterId}`, fallback link copy functionality
+- [x] T043 [US4] Add shared link redirect logic in `src/pages/ReadTheDraftPage.tsx` to detect `?ref=chapter-{chapterId}` param and store referral source (optional analytics tracking)
+- [x] T044 [P] [US4] Create Analytics event handler in `src/hooks/useAnalytics.ts` to track: `chapter_shared` event with chapter_id and share method
+- [x] T045 [US4] Add Share button to Chapter component in `src/components/Chapter.tsx` calling ShareButton component
 
 **Checkpoint**: Sharing functionality complete with referral tracking
 
@@ -156,13 +156,13 @@
 **Purpose**: Improvements and validations across all user stories
 
 - [ ] T046 [P] Run quickstart.md validation scenarios: test all five user stories end-to-end
-- [ ] T047 [P] [P] Add error boundary component in `src/components/ErrorBoundary.tsx` for graceful error handling across pages
-- [ ] T048 Implement 24-hour token expiry warning: show friendly message if verification link expired on `/read-the-draft?verify={expired-token}`, offer "Send me a new link"
-- [ ] T049 [P] Add analytics tracking in `src/lib/analytics.ts` for: newsletter signups, newsletter verifications, read-the-draft signups, ebook access events, chapter navigation, bookmark usage, theme preference, sharing
-- [ ] T050 [P] Accessibility audit of all components for WCAG 2.2 AA compliance: color contrast (4.5:1 for text), heading hierarchy, form labels, touch targets ≥44px, keyboard navigation
-- [ ] T051 [P] Add empty state UIs: no chapters loaded, no bookmarks yet, session expired
-- [ ] T052 Test responsive design on all breakpoints: mobile (<768px), tablet (768-1023px), desktop (≥1024px)
-- [ ] T053 [P] Update documentation in `.github/specs/007-book-distribution-pages/` with: implementation notes, deployment checklist, monitoring setup
+- [x] T047 [P] [P] Add error boundary component in `src/components/ErrorBoundary.tsx` for graceful error handling across pages
+- [x] T048 Implement 24-hour token expiry warning: show friendly message if verification link expired on `/read-the-draft?verify={expired-token}`, offer "Send me a new link"
+- [x] T049 [P] Add analytics tracking in `src/hooks/useAnalytics.ts` for: newsletter signups, newsletter verifications, read-the-draft signups, ebook access events, chapter navigation, bookmark usage, theme preference, sharing
+- [x] T050 [P] Accessibility audit of all components for WCAG 2.2 AA compliance: color contrast (4.5:1 for text), heading hierarchy, form labels, touch targets ≥44px, keyboard navigation (audit completed in `.github/specs/007-book-distribution-pages/accessibility-audit.md`)
+- [x] T051 [P] Add empty state UIs: no chapters loaded, no bookmarks yet, session expired
+- [x] T052 Test responsive design on all breakpoints: mobile (<768px), tablet (768-1023px), desktop (≥1024px) (testing summary in `responsive-testing-summary.md`)
+- [x] T053 [P] Update documentation in `.github/specs/007-book-distribution-pages/` with: implementation notes, deployment checklist, monitoring setup (created `implementation-guide.md`)
 - [ ] T054 Verify all Mailgun integrations working in staging: list creation, member creation, email sending, bounce handling
 
 ---

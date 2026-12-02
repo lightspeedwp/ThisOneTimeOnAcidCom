@@ -6,6 +6,8 @@
  */
 
 import { useState } from 'react';
+import { useSearchParams } from 'react-router';
+import { useAnalytics } from '../hooks/useAnalytics';
 import './ReadTheDraftForm.css';
 
 interface ReadTheDraftFormProps {
@@ -13,6 +15,8 @@ interface ReadTheDraftFormProps {
 }
 
 export default function ReadTheDraftForm({ onSubscribe }: ReadTheDraftFormProps) {
+  const { trackReadTheDraftSignup } = useAnalytics();
+  const [searchParams] = useSearchParams();
   const [email, setEmail] = useState('');
   const [firstName, setFirstName] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -51,6 +55,8 @@ export default function ReadTheDraftForm({ onSubscribe }: ReadTheDraftFormProps)
     setIsLoading(true);
 
     try {
+      const referralSource = searchParams.get('ref');
+      trackReadTheDraftSignup(email, referralSource || undefined);
       await onSubscribe(email, firstName);
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'An error occurred. Please try again.';

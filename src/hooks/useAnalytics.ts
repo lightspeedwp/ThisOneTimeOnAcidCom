@@ -14,6 +14,10 @@ export interface AnalyticsEvent {
   chapter_title?: string;
   share_method?: 'email' | 'copy_link' | 'twitter' | 'facebook';
   theme?: 'light' | 'dark' | 'system';
+  email?: string;
+  source?: 'newsletter' | 'read-the-draft' | 'shared-link';
+  referral_source?: string;
+  bookmark_count?: number;
   timestamp: number;
   session_token?: string;
 }
@@ -70,12 +74,78 @@ export function useAnalytics() {
     });
   }
 
+  function trackNewsletterSignup(email: string) {
+    trackEvent({
+      event_name: 'newsletter_signup',
+      email,
+      source: 'newsletter',
+    });
+  }
+
+  function trackNewsletterVerified(email: string) {
+    trackEvent({
+      event_name: 'newsletter_verified',
+      email,
+      source: 'newsletter',
+    });
+  }
+
+  function trackReadTheDraftSignup(email: string, referralSource?: string) {
+    trackEvent({
+      event_name: 'read_the_draft_signup',
+      email,
+      source: 'read-the-draft',
+      referral_source: referralSource,
+    });
+  }
+
+  function trackEbookAccess(email: string, source: 'newsletter' | 'read-the-draft' | 'shared-link') {
+    trackEvent({
+      event_name: 'ebook_access',
+      email,
+      source,
+    });
+  }
+
+  function trackChapterNavigation(direction: 'next' | 'prev', chapterId: string, chapterNumber: number) {
+    trackEvent({
+      event_name: 'chapter_navigation',
+      chapter_id: chapterId,
+      chapter_number: chapterNumber,
+      share_method: direction as any, // Reuse field for direction
+    });
+  }
+
+  function trackBookmarkRemoved(chapterId: string, chapterNumber: number, chapterTitle: string) {
+    trackEvent({
+      event_name: 'bookmark_removed',
+      chapter_id: chapterId,
+      chapter_number: chapterNumber,
+      chapter_title: chapterTitle,
+    });
+  }
+
+  function trackReadingSessionEnd(totalChaptersRead: number, totalTimeSeconds: number) {
+    trackEvent({
+      event_name: 'reading_session_end',
+      chapter_number: totalChaptersRead,
+      timestamp: Date.now() - totalTimeSeconds * 1000,
+    });
+  }
+
   return {
     trackEvent,
     trackChapterShared,
     trackChapterViewed,
     trackBookmarkAdded,
+    trackBookmarkRemoved,
     trackThemeChanged,
+    trackNewsletterSignup,
+    trackNewsletterVerified,
+    trackReadTheDraftSignup,
+    trackEbookAccess,
+    trackChapterNavigation,
+    trackReadingSessionEnd,
   };
 }
 

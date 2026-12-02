@@ -14,6 +14,7 @@
  */
 
 import { useState } from 'react';
+import { useAnalytics } from '../hooks/useAnalytics';
 import './NewsletterForm.css';
 
 interface NewsletterFormProps {
@@ -21,6 +22,7 @@ interface NewsletterFormProps {
 }
 
 export default function NewsletterForm({ onSubscribe }: NewsletterFormProps) {
+  const { trackNewsletterSignup } = useAnalytics();
   const [email, setEmail] = useState('');
   const [firstName, setFirstName] = useState('');
   const [emailError, setEmailError] = useState<string | null>(null);
@@ -66,6 +68,7 @@ export default function NewsletterForm({ onSubscribe }: NewsletterFormProps) {
     setIsLoading(true);
 
     try {
+      trackNewsletterSignup(email);
       await onSubscribe(email, firstName);
       setIsSubmitted(true);
     } catch (error) {
