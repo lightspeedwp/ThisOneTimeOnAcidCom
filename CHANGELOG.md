@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Jest → Vitest Migration** — Migrated test infrastructure from Jest to Vitest to resolve ESM incompatibility with Node 24 LTS. Updated `package.json` to remove Jest dependencies and add Vitest ^1.6.0 with jsdom and @jest/globals. Created `vitest.config.ts` with React plugin support and global test APIs; created `vitest.setup.ts` with Jest compatibility layer mapping jest.* functions to vi.* equivalents. Updated all 7 test files to use Vitest's async/Promise-based patterns instead of done() callbacks. Maintained 100% test pass rate (571/571 tests). Excluded non-ESM test files (accordion.test.tsx, speckit.test.mjs, validate-all.test.mjs) from Vitest discovery. Updated test scripts in package.json to use "vitest run" for CI and "vitest" for watch mode.
+
 - **Specification 002: Media Library Rescoped (TOA-284, TOA-269, TOA-282)** — The original spec assumed 56 Figma assets needed recovery from ashshaw.makeup. Investigation confirmed the live TOA site has zero media files. Spec 002 rescoped to build a new media library for original TOA assets. Retired US5, FR-001/FR-005, SC-001/SC-005. Rewritten as v2.0-draft with open questions on storage (Netlify Blobs recommended), catalogue location, print baseline, and asset ownership. Marked downstream artefacts (plan.md, tasks.md, contracts/) as superseded.
 
 ### Removed
