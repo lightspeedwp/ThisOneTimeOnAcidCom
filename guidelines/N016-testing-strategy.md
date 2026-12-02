@@ -1,8 +1,8 @@
 # N016: Testing Strategy Guidelines
 
-**Document ID:** N016  
-**Category:** Organization (Testing)  
-**Authority:** D4 (N-Document Approvals); Constitution VII (Jest ESM, Playwright E2E, Bats shell tests)  
+**Document ID:** N016
+**Category:** Organization (Testing)
+**Authority:** D4 (N-Document Approvals); Constitution VII (Jest ESM, Playwright E2E, Bats shell tests)
 **Last Updated:** 2026-11-09
 
 ## Purpose

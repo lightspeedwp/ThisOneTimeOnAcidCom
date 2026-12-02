@@ -1,8 +1,8 @@
 # Figma Make Prompt 1: Navigation Exposure
 
-**Status**: ✅ UNBLOCKED  
-**Priority**: P1  
-**Prompt ID**: 1  
+**Status**: ✅ UNBLOCKED
+**Priority**: P1
+**Prompt ID**: 1
 **Type**: navigation-exposure
 
 ---
@@ -31,7 +31,7 @@ From `.github/specs/004-book-website-make/references/03-author-decisions-launch-
 - Route enforcement for /speaking, /events, /media:
   - ✅ **Selected: Option A (Recommended)**: Noindex meta tags (primary) + Sitemap.xml exclusion (primary) + Robots.txt (optional)
   - (Alternative options available if different enforcement method chosen)
-  
+
   *(Blocking Decision 7: Route Enforcement Verification — Option A Selected — Noindex meta tags and sitemap exclusion are primary mechanisms; robots.txt is optional)*
 
 **No Changes To**:
@@ -117,11 +117,11 @@ Claude produces a **Markdown spec document** containing:
 
 ### Validation Criteria
 
-✅ Markdown spec is complete and valid  
-✅ All acceptance criteria (CR-1.1 through CR-1.6) explicitly addressed  
-✅ Navigation enforcement matches Decision 7 Option A  
-✅ No robots.txt `Disallow` rules suggested  
-✅ Implementation checklist is developer-ready  
+✅ Markdown spec is complete and valid
+✅ All acceptance criteria (CR-1.1 through CR-1.6) explicitly addressed
+✅ Navigation enforcement matches Decision 7 Option A
+✅ No robots.txt `Disallow` rules suggested
+✅ Implementation checklist is developer-ready
 
 ### Acceptance Criteria
 

@@ -482,7 +482,7 @@ Day 3-5:   US1 (Dev A)
            US5 (Dev E)
 Day 5-6:   Polish & Testing [2 devs]
 Day 6-7:   Final validation & deployment prep
-```
+```txt
 
 With 2 developers: Sequential phases, ~3-4 weeks total
 With 5 developers: Parallel phases, ~2-3 weeks total
@@ -663,7 +663,7 @@ After each phase, run quickstart.md validation scenarios:
 
 ---
 
-*Convergence Assessment completed 2026-11-20*  
-*Feature*: Reader Access Session Management (Phase 3)  
-*Branch*: `feat/phase-3-reader-access`  
+*Convergence Assessment completed 2026-11-20*
+*Feature*: Reader Access Session Management (Phase 3)
+*Branch*: `feat/phase-3-reader-access`
 *All 5 user stories + foundation verified; gaps identified and scoped for closure*

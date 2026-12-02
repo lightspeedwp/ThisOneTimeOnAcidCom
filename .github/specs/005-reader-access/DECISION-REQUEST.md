@@ -1,7 +1,7 @@
 # Spec 005: Decision Request for Ash Shaw
 
-**From**: Implementation team  
-**Date**: 2026-11-20  
+**From**: Implementation team
+**Date**: 2026-11-20
 **Subject**: Unlock Phases 3–7 of Spec 005 (Reader Access)
 
 ---
@@ -138,10 +138,10 @@ Each response updates `decision-gates.md` automatically.
 - [ ] B: Separate page
 - [ ] C: Other (explain)
 
-**Approved by**: Ash Shaw  
-**Date**: YYYY-MM-DD  
+**Approved by**: Ash Shaw
+**Date**: YYYY-MM-DD
 **Notes**: [any context or trade-off reasoning]
-```
+```txt
 
 ---
 
@@ -160,9 +160,9 @@ Each response updates `decision-gates.md` automatically.
 - [ ] B: Server invalidation only
 - [ ] C: Both + confirmation modal
 
-**Approved by**: Ash Shaw  
+**Approved by**: Ash Shaw
 **Date**: YYYY-MM-DD
-```
+```txt
 
 ---
 
@@ -186,9 +186,9 @@ Each response updates `decision-gates.md` automatically.
 - [ ] B: Email-specific
 - [ ] C: Conditional
 
-**Approved by**: Ash Shaw  
+**Approved by**: Ash Shaw
 **Date**: YYYY-MM-DD
-```
+```txt
 
 ---
 
@@ -207,9 +207,9 @@ Each response updates `decision-gates.md` automatically.
 - [ ] B: Daily
 - [ ] C: Weekly
 
-**Approved by**: Ash Shaw  
+**Approved by**: Ash Shaw
 **Date**: YYYY-MM-DD
-```
+```txt
 
 ---
 
@@ -223,9 +223,9 @@ Each response updates `decision-gates.md` automatically.
 - [ ] B: Domain not yet verified, needs DNS setup
 - [ ] C: Needs confirmation (checking now)
 
-**Status**: [Ready to proceed / Blocked until verified]  
+**Status**: [Ready to proceed / Blocked until verified]
 **Date**: YYYY-MM-DD
-```
+```txt
 
 ---
 

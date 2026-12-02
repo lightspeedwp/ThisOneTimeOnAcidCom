@@ -198,7 +198,7 @@ After signing up on `/newsletter`, subscriber receives verification email, click
 ### Pages to Build
 
 1. **`/newsletter`** - Newsletter signup landing page
-2. **`/newsletter/thank-you`** - Newsletter confirmation page  
+2. **`/newsletter/thank-you`** - Newsletter confirmation page
 3. **`/read-the-draft`** - Book preview and email capture landing page
 4. **`/read-the-draft/thank-you`** - Read the Draft confirmation page (optional)
 5. **`/ebook`** - Authenticated ebook reader with chapter navigation

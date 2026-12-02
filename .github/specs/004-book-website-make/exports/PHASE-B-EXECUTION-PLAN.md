@@ -1,7 +1,7 @@
 # Phase B: Reader Access Implementation Plan — Spec 004
 
-**Status**: ✅ Ready for Execution (All Decisions Approved)  
-**Date Confirmed**: 2026-11-19 (Ash confirmed Decision 5)  
+**Status**: ✅ Ready for Execution (All Decisions Approved)
+**Date Confirmed**: 2026-11-19 (Ash confirmed Decision 5)
 **Manuscript Approval**: Chapter 1 live; other chapters pending individual approval
 
 ---
@@ -30,7 +30,7 @@
 | **Decision Integration** | ✅ Ready    | Decisions 3, 4, 5, 6 all applied                       |
 | **Manuscript Ref**       | ✅ Updated  | "Chapter 1 and selected chapters" copy (early release) |
 
-**Spec 005 Handoff**: Email template specs, form wording, error messages handed to Spec 005 implementation  
+**Spec 005 Handoff**: Email template specs, form wording, error messages handed to Spec 005 implementation
 **Status**: ✅ All specifications complete; ready for Spec 005 implementation
 
 ---
@@ -45,7 +45,7 @@
 | **Error Handling**      | ✅ Complete | All failure scenarios documented                   |
 | **Manuscript Scenario** | ✅ Updated  | Recovery flow integrates with Chapter 1 live model |
 
-**Spec 005 Handoff**: Recovery flow specs, session handling, error scenarios handed to Spec 005 implementation  
+**Spec 005 Handoff**: Recovery flow specs, session handling, error scenarios handed to Spec 005 implementation
 **Status**: ✅ All specifications complete; ready for Spec 005 implementation
 
 ---
@@ -60,7 +60,7 @@
 | **User Actions**     | ✅ Complete | Retry, request new code, wait logic all defined          |
 | **Styling**          | ✅ Complete | Error borders, text color, icons per design baseline     |
 
-**Spec 005 Handoff**: Error state specs with Decision 3 messaging handed to Spec 005 implementation  
+**Spec 005 Handoff**: Error state specs with Decision 3 messaging handed to Spec 005 implementation
 **Status**: ✅ All specifications complete; ready for Spec 005 implementation
 
 ---
@@ -69,20 +69,20 @@
 
 ### Chapter 1 (Approved Now)
 
-✅ Available for immediate website display  
-✅ Available for e-reader preview  
+✅ Available for immediate website display
+✅ Available for e-reader preview
 ✅ Full content ready for verified readers
 
 ### Chapters 2–N (Pending Approval)
 
-📋 Markdown files ready for e-reader  
-📋 Awaiting Ash's individual approval for each chapter  
+📋 Markdown files ready for e-reader
+📋 Awaiting Ash's individual approval for each chapter
 📋 Reader-facing message: "More chapters coming as approved"
 
 ### Front Matter (Pending Approval)
 
-📋 Cover design, back matter, parts, index ready  
-📋 Awaiting Ash's approval  
+📋 Cover design, back matter, parts, index ready
+📋 Awaiting Ash's approval
 📋 Can be integrated into e-reader UI before final approval
 
 ### Copy References
@@ -105,7 +105,7 @@ All three prompts are handed off to [Spec 005: Reader Access](../../005-reader-a
 | **3B** (Recovery Flows)             | prompt-3b-execution-guide.md | ✅ Handed to Spec 005 |
 | **3C** (Error States)               | prompt-3c-execution-guide.md | ✅ Handed to Spec 005 |
 
-**Handoff Model**: All prompt specifications are source records for Spec 005, which owns the implementation flow, stages, and dependencies.  
+**Handoff Model**: All prompt specifications are source records for Spec 005, which owns the implementation flow, stages, and dependencies.
 **Status**: All 7 blocking decisions resolved; specifications ready for implementation.
 
 ### Phase B Part 2: Spec 005 Implementation & Testing (Target: 2026-11-21+)
@@ -120,11 +120,11 @@ All three prompts are handed off to [Spec 005: Reader Access](../../005-reader-a
 
 ## Blocking Items (None)
 
-✅ **Decision 1**: Recovered (Option A — recovery precedence)  
-✅ **Decision 2**: Resolved (Option A — 30-day session lifetime)  
-✅ **Decision 3**: Resolved (Option A — code expiry from generation)  
-✅ **Decision 4**: Resolved (SendGrid + Brevo)  
-✅ **Decision 5**: APPROVED (Early release — Chapter 1 now, others pending)  
+✅ **Decision 1**: Recovered (Option A — recovery precedence)
+✅ **Decision 2**: Resolved (Option A — 30-day session lifetime)
+✅ **Decision 3**: Resolved (Option A — code expiry from generation)
+✅ **Decision 4**: Resolved (SendGrid + Brevo)
+✅ **Decision 5**: APPROVED (Early release — Chapter 1 now, others pending)
 ✅ **Decision 6**: Resolved (Brevo newsletter link)
 
 ---

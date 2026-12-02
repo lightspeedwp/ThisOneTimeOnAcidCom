@@ -134,6 +134,6 @@ See N009: Responsive Design Patterns for media query usage.
 
 ---
 
-**Authority:** D4 (N-Document Approvals) | D3 (Design Authority)  
-**Last Updated:** 2026-11-09  
+**Authority:** D4 (N-Document Approvals) | D3 (Design Authority)
+**Last Updated:** 2026-11-09
 **Related:** N002: Accessibility Checklist · N003: Component Documentation · N009: Responsive Patterns

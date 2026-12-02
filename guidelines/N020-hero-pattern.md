@@ -1,8 +1,8 @@
 # N020: Hero Pattern
 
-**Document ID:** N020  
-**Category:** Patterns (Hero)  
-**Authority:** D4 (N-Document Approvals); D3 (Design Authority: WCAG 2.2 AAA)  
+**Document ID:** N020
+**Category:** Patterns (Hero)
+**Authority:** D4 (N-Document Approvals); D3 (Design Authority: WCAG 2.2 AAA)
 **Last Updated:** 2026-11-09
 
 ## Purpose

@@ -2,8 +2,8 @@
 
 > Task: Configure "No new test failures" as a required status check on `main` branch
 
-**Branch:** `ci/tests-required-check`  
-**Status:** 📋 In Progress  
+**Branch:** `ci/tests-required-check`
+**Status:** 📋 In Progress
 **Requires:** Repository admin access
 
 ---

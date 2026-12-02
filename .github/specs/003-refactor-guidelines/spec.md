@@ -10,9 +10,9 @@ completed: "2026-11-20"
 
 # Specification 003: Refactor Guidelines (TOA-358)
 
-**Status:** Phase 2 In Progress  
-**Issue:** [TOA-358](https://linear.app/lightspeedwp/issue/TOA-358) | [GitHub #416](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/issues/416)  
-**Branch:** `docs/spec-003-phase2-implementation`  
+**Status:** Phase 2 In Progress
+**Issue:** [TOA-358](https://linear.app/lightspeedwp/issue/TOA-358) | [GitHub #416](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/issues/416)
+**Branch:** `docs/spec-003-phase2-implementation`
 **Created:** 2026-10-24
 
 ## Overview

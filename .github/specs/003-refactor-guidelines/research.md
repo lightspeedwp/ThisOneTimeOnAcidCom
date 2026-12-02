@@ -1,7 +1,7 @@
 # Research: Guidelines Refactor (TOA-358)
 
-**Specification:** [Specification 003](./spec.md)  
-**Status:** Complete — All gates (D0–D8) RESOLVED with evidence recorded in [requirements.md](./checklists/requirements.md)  
+**Specification:** [Specification 003](./spec.md)
+**Status:** Complete — All gates (D0–D8) RESOLVED with evidence recorded in [requirements.md](./checklists/requirements.md)
 **Date:** 2026-10-24 | Updated 2026-10-25
 
 ---
@@ -46,7 +46,7 @@ This research phase resolves technical unknowns and documents evidence-pending d
 ```bash
 $ find guidelines -type f -name "*.md" | wc -l
 116
-```
+```txt
 
 **Status:** ✅ VERIFIED — No discrepancy between spec and actual repository
 

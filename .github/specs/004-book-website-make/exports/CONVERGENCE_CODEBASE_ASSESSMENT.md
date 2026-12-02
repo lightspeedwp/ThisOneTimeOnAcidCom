@@ -1,7 +1,7 @@
 # Convergence Codebase Assessment: Spec 004
 
-**Date**: 2026-12-01  
-**Assessment**: Implementation readiness baseline  
+**Date**: 2026-12-01
+**Assessment**: Implementation readiness baseline
 **Status**: ✅ Complete (see findings below)
 
 ---
@@ -20,8 +20,8 @@ Spec 004 specifications (Prompts 1, 2A, 2B) were delivered as documentation 2026
 - **NOT imported** into `src/styles/`
 - Existing theme: `src/styles/default-shadcn-theme.css` uses old shadcn/ui defaults (no Space Grotesk, Inter, 9-color palette)
 
-**Gap Type**: `missing`  
-**Severity**: CRITICAL  
+**Gap Type**: `missing`
+**Severity**: CRITICAL
 **Evidence**:
 - Grep for "design-tokens" in src/ returns only mock data references, no actual imports
 - `default-shadcn-theme.css` lacks: Space Grotesk font family, Inter font family, 9-color palette (uses generic shadcn/ui palette instead)
@@ -45,8 +45,8 @@ Spec 004 specifications (Prompts 1, 2A, 2B) were delivered as documentation 2026
 - **NOT implemented** in src/app/components
 - Existing Header.tsx (`src/app/components/common/Header.tsx`) does NOT follow Prompt 2B design
 
-**Gap Type**: `missing`  
-**Severity**: CRITICAL  
+**Gap Type**: `missing`
+**Severity**: CRITICAL
 **Evidence**:
 - Prompt 2B specifies: responsive row nav ≥768px, mobile drawer <768px, 8-item menu (existing order), #FF3AAE hover/active color
 - Current Header.tsx: single overlay menu at all widths (no responsive breakpoint logic)
@@ -71,8 +71,8 @@ Spec 004 specifications (Prompts 1, 2A, 2B) were delivered as documentation 2026
 - **NOT applied** to router or sitemap generation
 - Routes `/speaking`, `/events`, `/media` currently exposed; should be hidden from sitemap + marked `noindex`
 
-**Gap Type**: `missing`  
-**Severity**: CRITICAL  
+**Gap Type**: `missing`
+**Severity**: CRITICAL
 **Evidence**:
 - Prompt 1 output specifies: 8-item menu (remove Speaking, Events, Media); `/speaking`, `/events`, `/media` marked hidden
 - Current state: `src/app/routes.ts` exposes all routes; `public/sitemap.xml` includes hidden routes
@@ -90,8 +90,8 @@ Spec 004 specifications (Prompts 1, 2A, 2B) were delivered as documentation 2026
 
 ## Assessment Conclusions
 
-✅ **Specification Delivery**: Complete (all 3 prompts delivered as executable specs)  
-⏳ **Implementation Status**: Not started (gates approval + decisions pending)  
+✅ **Specification Delivery**: Complete (all 3 prompts delivered as executable specs)
+⏳ **Implementation Status**: Not started (gates approval + decisions pending)
 ❌ **Code Readiness**: 0 / 3 critical items implemented
 
 **Blocking Factors**:
