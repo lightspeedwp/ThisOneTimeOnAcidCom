@@ -88,12 +88,13 @@ const ROUTE_ALIASES: Record<string, string> = {
 function resolveActiveHref(pathname: string, items: readonly NavItem[]): string | null {
   let path = pathname.split(/[?#]/)[0] || '/';
   if (path.length > 1 && path.endsWith('/')) path = path.slice(0, -1);
-  path = ROUTE_ALIASES[path] ?? path;
+  path = ROUTE_ALIASES[path] ? ROUTE_ALIASES[path] : path;
 
   let best: string | null = null;
-  for (const item of items) {
-    const href = item.href;
-    const matches =
+  for (let i = 0; i < items.length; i = i + 1) {
+    var item = items[i];
+    var href = item.href;
+    var matches =
       href === '/'
         ? path === '/'
         : path === href || path.startsWith(href + '/');
@@ -174,17 +175,42 @@ export function Navigation(props: NavigationProps) {
     };
   }, [drawerState.status, drawerState.focusTarget]);
 
-  // Handle Escape key
+  // Handle keyboard navigation in drawer
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') {
         dispatch({ type: 'ESCAPE' });
+        return;
+      }
+
+      if (e.key !== 'Tab' || drawerState.status !== 'open') return;
+
+      var drawerElement = drawerRef.current;
+      var toggleElement = toggleRef.current;
+      if (!drawerElement || !toggleElement) return;
+
+      var focusableSelectors = 'a, button';
+      var focusableInDrawer = drawerElement.querySelectorAll(focusableSelectors);
+      var allFocusable = [toggleElement];
+      for (var i = 0; i < focusableInDrawer.length; i = i + 1) {
+        allFocusable.push(focusableInDrawer[i]);
+      }
+
+      var currentIndex = allFocusable.indexOf(document.activeElement);
+      var nextIndex = e.shiftKey ? currentIndex - 1 : currentIndex + 1;
+
+      if (nextIndex < 0) {
+        e.preventDefault();
+        allFocusable[allFocusable.length - 1].focus();
+      } else if (nextIndex >= allFocusable.length) {
+        e.preventDefault();
+        allFocusable[0].focus();
       }
     }
 
     if (drawerState.status === 'open') {
       document.addEventListener('keydown', handleKeyDown);
-      return () => document.removeEventListener('keydown', handleKeyDown);
+      return function() { document.removeEventListener('keydown', handleKeyDown); };
     }
   }, [drawerState.status]);
 
