@@ -104,7 +104,7 @@ Build five new pages (Newsletter, Newsletter Thank-You, Read the Draft, Read the
 │   ├── localstorage-schema.json           # localStorage structure
 │   └── shared-link-contract.json          # Shared link format
 └── tasks.md                          # Phase 2 output (from /speckit.tasks)
-```txt
+```text
 
 ### Source Code (repository root)
 
@@ -172,7 +172,7 @@ tests/
     ├── newsletter.spec.ts           # Playwright: full flow
     ├── read-the-draft.spec.ts       # Playwright: full flow
     └── ebook-reader.spec.ts         # Playwright: full flow
-```txt
+```text
 
 **Structure Decision:** Single repository (web application) with feature-based folders. No separate backend service needed (uses Netlify Blobs). Testing organized by type (unit, integration, E2E).
 
