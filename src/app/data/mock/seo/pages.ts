@@ -478,5 +478,4 @@ export var pageSEO: Record<string, SEOData> = {
       'Find out where Ash Shaw will be painting next. Upcoming festival appearances, UV makeup sessions, and creative collaborations.',
       robots: "noindex, nofollow",
   },
-    robots: "noindex, nofollow",
-  };
+};
