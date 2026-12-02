@@ -12,7 +12,7 @@ ThisOneTimeOnAcidCom repository.
 
 ## Skill Specifications
 
-This directory contains **six custom shared skills** and **ten Codex Spec Kit
+This directory contains **six custom shared skills** and **nine Codex Spec Kit
 skills**. Custom skills are the canonical source for Codex, Gemini and Claude
 Code. Claude discovers them through relative directory links in `.claude/skills/`.
 Spec Kit's generated Claude skills remain separate and installer-managed.
