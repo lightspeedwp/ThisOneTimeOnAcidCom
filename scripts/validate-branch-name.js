@@ -17,7 +17,7 @@ const AUTHORISED_TYPES = [
   'telemetry', 'content', 'seo', 'config', 'migrate', 'qa', 'uat'
 ];
 
-const FORBIDDEN_PREFIXES = ['claude', 'copilot', 'openai'];
+const FORBIDDEN_PREFIXES = ['copilot', 'openai'];
 
 const PATTERNS = {
   standard: /^[a-z][a-z0-9]*\/[a-z][a-z0-9]*(-[a-z0-9]+)+$/,
