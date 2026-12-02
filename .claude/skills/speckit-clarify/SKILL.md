@@ -1,1 +1,1 @@
-../../.agents/skills/speckit-clarify/SKILL.md
+404: Not Found

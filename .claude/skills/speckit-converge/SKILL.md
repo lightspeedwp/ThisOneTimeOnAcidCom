@@ -1,1 +1,1 @@
-../../.agents/skills/speckit-converge/SKILL.md
+404: Not Found

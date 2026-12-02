@@ -1,1 +1,1 @@
-../../.agents/skills/speckit-plan/SKILL.md
+404: Not Found
