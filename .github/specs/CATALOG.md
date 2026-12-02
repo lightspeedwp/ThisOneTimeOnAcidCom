@@ -15,6 +15,7 @@ ThisOneTimeOnAcidCom repository governance and feature development.
 | 004 | book-website-make | Book Website Figma Make Prompt Pack | Draft | @ashley | 2026-11-09 | 2026-11-09 | [.github/specs/004-book-website-make/](./004-book-website-make/) |
 | 005 | reader-access | Reader Access: Email Verification, Session Management, Recovery | In Progress (see tasks.md "Remaining to finish") | @ashley | 2026-11-12 | 2026-11-26 | [.github/specs/005-reader-access/](./005-reader-access/) |
 | 007 | book-distribution | Book Distribution Pages (Newsletter, Read the Draft, Ebook) | Draft | @ashley | 2026-12-01 | 2026-12-01 | [.github/specs/007-book-distribution-pages/](./007-book-distribution-pages/) |
+| 008 | sass-design-system | SASS Design System Migration | Draft | @ashley | 2026-12-02 | 2026-12-02 | [.github/specs/008-sass-design-system-migration/](./008-sass-design-system-migration/) |
 
 ---
 
@@ -40,7 +41,7 @@ structure:
 ```text
 
 **Numbering:** Specifications are numbered sequentially (001, 002, 003…) in the
-order they are created. The next new specification will be 005.
+order they are created. The next new specification will be 009.
 
 ---
 
@@ -91,4 +92,8 @@ catalog, moving the row to an "Archived Specifications" section below.
 ---
 
 *Last updated: 2026-12-02*
+<<<<<<< HEAD
 *Next specification number: 008*
+=======
+*Next specification number: 009*
+>>>>>>> a66c0c1 (feat(spec-008): Create SASS Design System Migration specification)
