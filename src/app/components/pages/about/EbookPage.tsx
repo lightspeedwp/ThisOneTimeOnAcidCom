@@ -305,9 +305,9 @@ export function EbookPage() {
       "author": {
         "@type": "Person",
         "name": "Ash Shaw",
-        "url": "https://ashshaw.com/about-ash"
+        "url": "https://thisonetimeonacid.com/about-ash"
       },
-      "url": "https://ashshaw.com/ebook",
+      "url": "https://thisonetimeonacid.com/ebook",
       "description": "Read the draft of Ash Shaw's hybrid memoir and creative-life guide about subculture, difference, freedom, reinvention, and becoming fully yourself.",
       "inLanguage": "en",
       "genre": ["Memoir", "Self-help", "Creative nonfiction"]

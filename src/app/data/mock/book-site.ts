@@ -1,13 +1,12 @@
 export var bookSiteData = {
   nav: [
     { label: "Home", href: "/" },
-    { label: "About Ash", href: "/about-ash" },
     { label: "The Book", href: "/the-book" },
+    { label: "Read the Draft", href: "/read-the-draft" },
+    { label: "About Ash", href: "/about-ash" },
+    { label: "Journal", href: "/journal" },
     { label: "Contact", href: "/contact" },
     { label: "Waitlist", href: "/waitlist" },
-    { label: "Journal", href: "/journal" },
-    { label: "Read the Draft", href: "/read-the-draft" },
-    { label: "Ebook", href: "/ebook" },
     { label: "Search", href: "/search" }
   ],
   footerGroups: [
