@@ -59,13 +59,19 @@ export default function ReadTheDraftPage() {
   const [verifyError, setVerifyError] = useState<string | null>(null);
   const [referralSource, setReferralSource] = useState<string | null>(null);
 
-  // If already authenticated, redirect to ebook
+  // If already authenticated, redirect to ebook (or specific chapter if ref param exists)
   useEffect(() => {
     if (isAuthenticated && sessionToken) {
-      navigate('/ebook');
+      const refParam = searchParams.get('ref');
+      if (refParam && refParam.startsWith('chapter-')) {
+        // Extract chapter ID and navigate directly to that chapter
+        navigate(`/ebook?chapter=${refParam.substring(8)}`);
+      } else {
+        navigate('/ebook');
+      }
       return;
     }
-  }, [isAuthenticated, sessionToken, navigate]);
+  }, [isAuthenticated, sessionToken, navigate, searchParams]);
 
   // Handle verification query param
   useEffect(() => {
@@ -103,8 +109,13 @@ export default function ReadTheDraftPage() {
       // Store session token in localStorage
       localStorage.setItem('toa_session_token', data.session_token);
 
-      // Redirect to ebook
-      navigate('/ebook');
+      // Redirect to ebook (or specific chapter if ref param exists)
+      const refParam = searchParams.get('ref');
+      if (refParam && refParam.startsWith('chapter-')) {
+        navigate(`/ebook?chapter=${refParam.substring(8)}`);
+      } else {
+        navigate('/ebook');
+      }
     } catch (error) {
       setVerifyError(error instanceof Error ? error.message : 'Verification failed. Please try again.');
     } finally {

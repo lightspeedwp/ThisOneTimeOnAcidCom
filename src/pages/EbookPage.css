@@ -235,6 +235,13 @@
   gap: 1rem;
 }
 
+.chapter-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
 .chapter-number {
   display: inline-block;
   font-size: 0.85rem;

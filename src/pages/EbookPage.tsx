@@ -8,7 +8,7 @@
  */
 
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import { useSessionAuth } from '../hooks/useSessionAuth';
 import { useReadingProgress } from '../hooks/useReadingProgress';
 import Chapter from '../components/Chapter';
@@ -52,10 +52,16 @@ The profound realization came not all at once...
 
 export default function EbookPage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { isAuthenticated, sessionToken } = useSessionAuth();
   const { progress, updateProgress } = useReadingProgress();
   const [currentChapterId, setCurrentChapterId] = useState<string>(() => {
-    // Restore last read chapter or default to ch1
+    // Check if chapter specified in query param (from shared link)
+    const chapterParam = searchParams.get('chapter');
+    if (chapterParam) {
+      return chapterParam;
+    }
+    // Otherwise restore last read chapter or default to ch1
     return progress?.chapterId || 'ch1';
   });
   const [showTOC, setShowTOC] = useState(false);
@@ -66,6 +72,17 @@ export default function EbookPage() {
       navigate('/read-the-draft');
     }
   }, [isAuthenticated, sessionToken, navigate]);
+
+  // Update progress when chapter loaded from shared link
+  useEffect(() => {
+    const chapterParam = searchParams.get('chapter');
+    if (chapterParam && currentChapterId === chapterParam) {
+      const chapter = CHAPTERS.find((ch) => ch.id === currentChapterId);
+      if (chapter) {
+        updateProgress(currentChapterId, chapter.number, chapter.title);
+      }
+    }
+  }, [searchParams, currentChapterId, updateProgress]);
 
   const currentChapter = CHAPTERS.find((ch) => ch.id === currentChapterId);
   const currentChapterIndex = CHAPTERS.findIndex((ch) => ch.id === currentChapterId);

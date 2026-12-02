@@ -11,6 +11,7 @@
 
 import { useState, useEffect } from 'react';
 import { useBookmarks } from '../hooks/useBookmarks';
+import ShareButton from './ShareButton';
 
 interface ChapterProps {
   chapter: {
@@ -52,14 +53,21 @@ export default function Chapter({ chapter }: ChapterProps) {
             <span className="chapter-number">Chapter {chapter.number}</span>
             <h1 className="chapter-title">{chapter.title}</h1>
           </div>
-          <button
-            className={`chapter-bookmark-btn ${bookmarked ? 'bookmarked' : ''}`}
-            onClick={handleBookmarkClick}
-            title={bookmarked ? 'Remove bookmark' : 'Add bookmark'}
-            aria-label={bookmarked ? 'Remove bookmark' : 'Add bookmark'}
-          >
-            {bookmarked ? '★' : '☆'}
-          </button>
+          <div className="chapter-header-actions">
+            <button
+              className={`chapter-bookmark-btn ${bookmarked ? 'bookmarked' : ''}`}
+              onClick={handleBookmarkClick}
+              title={bookmarked ? 'Remove bookmark' : 'Add bookmark'}
+              aria-label={bookmarked ? 'Remove bookmark' : 'Add bookmark'}
+            >
+              {bookmarked ? '★' : '☆'}
+            </button>
+            <ShareButton
+              chapterId={chapter.id}
+              chapterNumber={chapter.number}
+              chapterTitle={chapter.title}
+            />
+          </div>
         </div>
       </div>
 
