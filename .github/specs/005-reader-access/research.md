@@ -27,11 +27,11 @@ No provider, network, runtime or deployment check was run for this research.
 ## R-03 Protected edition source and delivery
 
 - **Status**: Owner decision (decision 2) with a technical constraint
-- **Decision (constraint)**: The protected edition must be readable only by the chapter function. It must not be matched by the eager `import.meta.glob` in `src/app/utils/bookContentLoader.ts`, which bundles every file matched by `BOOK_SOURCE_GLOBS` into the client.
+- **Decision (constraint)**: The protected edition must be readable only by the chapter function. It must not be matched by the eager `import.meta.glob` in `src/app/utils/bookContentLoader.ts`, which bundles every file matched by `BOOK_SOURCE_GLOBS` into the client. ⚠️ This repository is public: any files in `src/content/` are readable by cloning the repo. The design ensures they are not *exposed via the web application* (RA-001), but Git history preserves them forever (RA-004 scope: browser access only, not repository access).
 - **Current state (static inspection at `d3b0694`)**: `content/` has moved to `src/content/` (PR #608). `BOOK_SOURCE_GLOBS` in `src/app/utils/bookContentSource.ts` now matches only `/src/content/book/<dir>/*.md` for the six chapter directories (`00-front-matter` … `05-back-matter`), so the planning documents at the `src/content/book/` root are excluded, but the manuscript chapters in those directories are bundled.
-- **Proposed option**: keep the approved edition in a server-only location that no client glob matches, and ship it to the chapter function as function-only files. The exact location is an owner decision (decision 11); constitution IV still names `content/` as the home for editorial content.
-- **Alternatives considered**: storing chapters in the blob store (adds a publish step); keeping chapters in the client bundle behind UI gating (rejected: violates RA-001).
-- **Owner input needed**: edition manifest, source revision, rights, credits and publication approval (RA-010).
+- **Proposed option**: keep the approved edition in a server-only location that no client glob matches, and ship it to the chapter function as function-only files. The exact location is an owner decision (decision 11); constitution IV still names `content/` as the home for editorial content. Consider whether the repository visibility (public vs. private) affects the choice if full manuscript confidentiality is a requirement.
+- **Alternatives considered**: storing chapters in the blob store (adds a publish step); keeping chapters in the client bundle behind UI gating (rejected: violates RA-001); private repository (outside scope of this spec).
+- **Owner input needed**: edition manifest, source revision, rights, credits and publication approval (RA-010). Confirm whether repository visibility (public) aligns with edition confidentiality intent.
 
 ## R-04 Existing client paths that bypass verification
 
@@ -59,10 +59,10 @@ No provider, network, runtime or deployment check was run for this research.
 
 - **Status**: ✅ Proposal VALIDATED (2026-12-02)
 - **Decision (confirmed)**: an opaque random session identifier in an `HttpOnly`, `Secure`, `SameSite=Lax` first-party cookie; the email and reader identity stay server-side; sign-out deletes the server session and clears the cookie.
-- **Rationale**: Meets RA-005 (no email in the browser credential; sign-out invalidates server access) and scopes access to one browser profile (RA-004).
-- **Validation result** (RA-T024, PR #652): Netlify Functions fully support HttpOnly, Secure, SameSite cookie attributes. Session storage in Netlify Blobs allows server-side session revocation. Session rotation on renewal tested in session-rotate.test.ts. ✅ Proposal validated.
+- **Rationale**: Meets RA-005 (no email in the browser credential; sign-out invalidates server access). HttpOnly prevents script access to the cookie; Secure ensures transport over HTTPS; SameSite=Lax provides mitigation against CSRF but requires server-side verification. Scopes access to one browser profile (RA-004).
+- **Validation result** (RA-T024, PR #652): Netlify Functions fully support HttpOnly, Secure, SameSite cookie attributes (unit tests in session-cookie.test.ts). Session storage in Netlify Blobs allows server-side session revocation. Session rotation on renewal tested. Note: HttpOnly prevents *script* access but does not prevent XSS attacks (which are input-encoding concerns); SameSite helps but requires server-side CSRF token validation for complete protection. ✅ Proposal validated for Netlify platform support.
 - **Alternatives considered**: tokens in `localStorage` (readable by scripts; rejected); self-contained signed tokens (cannot be revoked server-side without a store).
-- **Implementation status**: Complete. See RA-T024, tests/reader-access/session-cookie.test.ts, netlify/lib/reader-access/session-cookie.ts (256-bit opaque token).
+- **Implementation status**: Complete (unit/mock tests). See RA-T024, tests/reader-access/session-cookie.test.ts, netlify/lib/reader-access/session-cookie.ts (256-bit opaque token). Production validation pending during Phase 2.
 
 ## R-08 Renewal and session lifetime
 
@@ -105,57 +105,75 @@ No provider, network, runtime or deployment check was run for this research.
 
 ---
 
-## 🎯 Decisions Summary (2026-12-02 Owner Interview)
+## 🎯 Decisions Summary (2026-12-02 Owner Interview + Pre-Decided Items)
 
-All 8 owner decisions resolved in systematic interview session. See decision-request-formatted.html for interview transcript.
+**8 owner decisions resolved in systematic interview.** **Decisions 3, 8, 9 pre-decided** (Clarifications Q2, Constraint Q1, Research 2026-11-19) noted for completeness.
 
-### Decision 1: Email Provider (R-10)
+### Decision 1 (Owner, 2026-12-02): Email Provider (R-10)
 - **Choice**: Resend
 - **Rationale**: Native Netlify integration, proven, modern docs, delivery confirmation, data-processing agreement
 - **Maps to**: RA-T005, R-10
 
-### Decision 2: Protected Edition Storage Location (R-03)
+### Decision 2 (Owner, 2026-12-02): Protected Edition Storage Location (R-03)
 - **Choice**: Option 1 (Separate directory outside glob match)
 - **Path**: `src/server/book/` (see Decision 11 for exact location)
 - **Rationale**: Cleanest separation of concerns; safe from glob accidents; Git-tracked; no publish step needed
+- **Note**: Repository is public; Git history will contain manuscript (RA-004 scope: application access, not repo access)
 - **Maps to**: RA-T028, R-03, Constitution IV
 
-### Decision 4: Recovery Mechanics (R-09)
+### Decision 3 (Clarifications Q2): Code Expiry Timing (R-06)
+- **Status**: Pre-decided via Clarifications
+- **Choice**: Validity starts at server-side code creation; expires 10 minutes later; wording says "within 10 minutes of requesting it"
+- **Maps to**: R-06
+
+### Decision 4 (Owner, 2026-12-02): Recovery Mechanics (R-09)
 - **Choice**:
   - Duration: 30 days (same as fresh verify)
   - Start event: Rolling from last activity
   - Linked tabs: Shared HttpOnly cookie with Broadcast Channel API sync
-  - Race handling: Tab 1 loss blocks Tab 2; Tab 2 must request fresh code
+  - Race handling: Recovery-first per Linear v1.13.0; Tab 1 loss blocks Tab 2 from claiming same code
 - **Rationale**: Consistency with fresh sessions; rolling inactivity timeout respects security; broadcast channels provide native sync
 - **Maps to**: RA-T007, RA-T048, R-09
 
-### Decision 5: Exact Session Lifetime (R-08)
+### Decision 5 (Owner, 2026-12-02): Exact Session Lifetime (R-08)
 - **Choice**: Rolling 30 days from last activity
 - **Rationale**: Active readers never expire mid-session; inactive readers lose access after 30 days of inactivity; consistent with recovery mechanics
 - **Maps to**: RA-T007, R-08
 
-### Decision 6: Resend Cooldown & Rate Limits (R-05)
+### Decision 6 (Owner, 2026-12-02): Resend Cooldown & Rate Limits (R-05)
 - **Choice**: Option D (Combination)
   - Email cooldown: 5 minutes per address
   - IP rate limit: 10 requests per hour
 - **Rationale**: Defense in depth; legitimate readers can resend if email delayed; stops single attacker from hammering endpoint; prevents email-list guessing attacks
 - **Maps to**: RA-T007, R-05
 
-### Decision 7: Cross-Tab Session Identity (R-09)
+### Decision 7 (Owner, 2026-12-02): Cross-Tab Session Identity (R-09)
 - **Choice**:
-  - Storage: HttpOnly Secure cookie (browser-wide, XSS-safe)
+  - Storage: HttpOnly Secure cookie (browser-wide; prevents *script* access to cookie)
   - Sync mechanism: Broadcast Channel API (native, low overhead)
-  - Race handling: Tab 1 loss blocks Tab 2 from claiming same code; Tab 2 must request fresh
-- **Rationale**: HttpOnly defeats XSS; Secure/SameSite prevents CSRF; Broadcast Channel provides native cross-tab messaging
+  - Race handling: Recovery-first per Linear v1.13.0; Tab 1 loss blocks Tab 2 from claiming same code; Tab 2 must request fresh
+- **Rationale**: HttpOnly prevents script access to cookie; Secure ensures transport-only; SameSite=Lax provides CSRF mitigation (requires server-side token validation for complete protection). Broadcast Channel provides native cross-tab messaging.
+- **Note**: HttpOnly prevents script access but does not prevent XSS attacks (which are input-encoding concerns). SameSite helps but is not complete CSRF protection alone.
 - **Maps to**: RA-T024, RA-T039, R-07 (proposal), R-09
 
-### Decision 10: Production Host & Deployment (R-12)
+### Decision 8 (Constraint, Clarifications Q1): Newsletter Separation (R-11)
+- **Status**: Pre-decided constraint
+- **Choice**: Reader-access functions never create a newsletter subscription; newsletter journey has separate destination and double opt-in
+- **Maps to**: R-11, Brevo
+
+### Decision 9 (Research, 2026-11-19): Privacy & Deletion (RA-021)
+- **Status**: Pre-decided via research review
+- **Choice**: Privacy reviewer: Ash; notice drafted at RA-T021, approved before Phase 1 ships; data controller: This One Time (Ash); support access: sole authorized operator, all access logged; deletion: scheduled cleanup (12-month inactivity TTL)
+- **Maps to**: RA-021
+
+### Decision 10 (Owner, 2026-12-02): Production Host & Deployment (R-12)
 - **Choice**: Netlify production + auto-deploy on `main`
-- **Rationale**: Already configured; auto-deploy standard for iterative implementation; single host
+- **Rationale**: Already configured in `netlify.toml`; auto-deploy standard for iterative implementation; single host
 - **Maps to**: RA-T019, RA-T052, R-12
 
-### Decision 11: Server-Only Edition Path (R-03)
+### Decision 11 (Owner, 2026-12-02): Server-Only Edition Path (R-03)
 - **Choice**: `src/server/book/`
 - **Rationale**: Clear server namespace; Git-tracked; easy function access; not accidentally bundled
 - **Guidance applied**: Keep inside `src/` per Constitution IV content location
+- **Note**: Repository is public; consider confidentiality implications if full manuscript must remain private
 - **Maps to**: RA-T028, RA-T054, R-03

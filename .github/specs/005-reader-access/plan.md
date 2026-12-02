@@ -148,12 +148,13 @@ markers. ✅ Extensive test coverage in place (Vitest, Jest, Playwright).
 | Cross-Tab Session Identity | HttpOnly cookie + Broadcast API | ✅ LOCKED | XSS-safe; CSRF-protected; native sync |
 | Production Host | Netlify + auto on `main` | ✅ LOCKED | Already configured; standard for iteration |
 
-### Proposals: Both Validated ✅
+### Proposals: Both Validated (Unit/Mock Tests) ✅
 
 | Proposal | Technology | Status | Evidence |
 |----------|-----------|--------|----------|
-| R-02 Storage | Netlify Blobs | ✅ VALIDATED | RA-T022: Atomic consume-once via `onlyIfNew`; concurrent tests pass |
-| R-07 Credential | HttpOnly Secure Cookie | ✅ VALIDATED | RA-T024: Netlify Functions support confirmed; session rotation tested |
+| R-02 Storage | Netlify Blobs | ✅ VALIDATED | RA-T022: Atomic consume-once via `onlyIfNew` in unit tests; concurrent mock tests pass |
+| R-07 Credential | HttpOnly Secure Cookie | ✅ VALIDATED | RA-T024: Netlify Functions support confirmed in unit tests; session rotation mock-tested |
+| **Note** | | | Unit/mock tests confirm Netlify platform support. Production validation pending during Phase 2 implementation. |
 
 ### Implementation Status by Phase
 
@@ -173,11 +174,11 @@ markers. ✅ Extensive test coverage in place (Vitest, Jest, Playwright).
 
 **Before any Phase 2 task starts:**
 
-1. ⏳ **RA-T017 (Spec Kit Regression Baseline)** — Required by Constitution I/VII. Command to run: `npm run <speckit-command>` (needs specification). Maps to spec 005 and overall governance validation.
+1. ⏳ **RA-T017 (Spec Kit Regression Baseline)** — Required by Constitution I/VII. Validates spec 005 against codebase. Run before Phase 2 implementation begins.
 
-2. ✅ **Decision 12 (Contract Authority)** — DEFERRED. Spec 006 US1 contract (201/401) conflicts with Spec 005 contract (200/400–429). Does not block Phase 2 implementation; affects RA-T031 contract test only. Ash to decide at implementation checkpoint.
+2. ⏸️ **Decision 12 (Contract Authority Conflict)** — Spec 006 US1 contract (201/401 HTTP codes) conflicts with Spec 005's [contract](contracts/reader-access-functions.md) (200/400–429 codes). Does not block Phase 2 implementation; affects RA-T031 contract test only. Owner decision deferred to implementation checkpoint.
 
-3. 📄 **Protected Edition Chapters** — Place approved chapters 1–4 in `src/server/book/`. Currently RA-T028/RA-T035 serve placeholder text. Unblocks full readability testing.
+3. 📄 **Protected Edition Chapters** — Place approved chapters 1–4 in `src/server/book/`. Currently RA-T028/RA-T035 serve placeholder text. Unblocks full readability E2E testing. Consider: repository is public, so Git history will contain the manuscript (RA-004 scope is browser/application access, not repository access).
 
 ### Path to Phase 2 Kickoff
 

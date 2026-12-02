@@ -59,26 +59,30 @@ Ash's selected directions from the `/speckit-clarify` session, recorded in full 
 
 ## 2026-12-02 Owner Decision Interview Summary
 
-**All 8 outstanding owner decisions resolved** in systematic interview (Decisions 1–11 excluding 3, 8, 9 which were pre-decided).
+**8 outstanding owner decisions resolved** in systematic interview. **Decisions 3, 8, 9 were pre-decided** (Clarifications Q2, R-11 constraint, privacy review 2026-11-19) and are marked here for completeness.
 
-| Decision | Item | Status | Maps to |
-|----------|------|--------|---------|
-| 1 | Email provider | ✅ Resend | R-10 |
-| 2 | Protected edition storage | ✅ Option 1: `src/server/book/` | R-03 |
-| 4 | Recovery mechanics | ✅ 30d rolling, shared cookie, Broadcast Channel | R-09 |
-| 5 | Session lifetime | ✅ Rolling 30d from last activity | R-08 |
-| 6 | Resend cooldown & rate limits | ✅ 5m email + 10/hr IP | R-05 |
-| 7 | Cross-tab session identity | ✅ HttpOnly cookie + Broadcast API | R-09 |
-| 10 | Production host & deployment | ✅ Netlify + auto on `main` | R-12 |
-| 11 | Server-only edition path | ✅ `src/server/book/` | R-03 |
+| Decision | Item | Decision Type | Status | Maps to |
+|----------|------|---|--------|---------|
+| 1 | Email provider | Owner (2026-12-02) | ✅ Resend | R-10 |
+| 2 | Protected edition storage | Owner (2026-12-02) | ✅ Option 1: `src/server/book/` | R-03 |
+| 3 | Code expiry timing | Clarifications (Q2) | ✅ Settled | R-06 |
+| 4 | Recovery mechanics | Owner (2026-12-02) | ✅ 30d rolling, shared cookie, Broadcast Channel | R-09 |
+| 5 | Session lifetime | Owner (2026-12-02) | ✅ Rolling 30d from last activity | R-08 |
+| 6 | Resend cooldown & rate limits | Owner (2026-12-02) | ✅ 5m email + 10/hr IP | R-05 |
+| 7 | Cross-tab session identity | Owner (2026-12-02) | ✅ HttpOnly cookie + Broadcast API | R-09 |
+| 8 | Newsletter separation | Constraint (Q1) | ✅ Noted | R-11 |
+| 9 | Privacy & deletion | Research (2026-11-19) | ✅ Noted | RA-021 |
+| 10 | Production host & deployment | Owner (2026-12-02) | ✅ Netlify + auto on `main` | R-12 |
+| 11 | Server-only edition path | Owner (2026-12-02) | ✅ `src/server/book/` | R-03 |
 
 **Proposals validated:**
-- ✅ R-02 Netlify Blobs (RA-T022: atomic consume-once confirmed, concurrent tests pass)
-- ✅ R-07 HttpOnly Secure cookie (RA-T024: Netlify Functions support confirmed, session rotation tested)
+- ✅ R-02 Netlify Blobs (RA-T022: atomic consume-once confirmed in unit tests; concurrent tests pass)
+- ✅ R-07 HttpOnly Secure cookie (RA-T024: Netlify Functions support confirmed in unit tests; session rotation tested)
 
 **Implementation gate status:** OPEN ✅
-- All owner decisions resolved
-- Both proposals validated
+- 8 owner decisions resolved (1, 2, 4, 5, 6, 7, 10, 11)
+- 3 pre-decided/clarified items noted (3, 8, 9)
+- Both proposals validated (unit/mock test level)
 - Spec Kit regression baseline (RA-T017) pending run
 
 ## Approval distinctions
