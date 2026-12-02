@@ -1,1 +1,1 @@
-../../.agents/skills/speckit-implement/SKILL.md
+404: Not Found

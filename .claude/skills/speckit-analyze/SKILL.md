@@ -1,1 +1,1 @@
-../../.agents/skills/speckit-analyze/SKILL.md
+404: Not Found

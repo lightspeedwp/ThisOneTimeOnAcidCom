@@ -1,1 +1,1 @@
-../../.agents/skills/speckit-constitution/SKILL.md
+404: Not Found
