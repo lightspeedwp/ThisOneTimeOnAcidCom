@@ -1,8 +1,8 @@
 # Gate 2 Sign-Off Summary — Book Website Figma Make
 
-> ⏳ **Status:** PENDING GATE 2 APPROVAL  
-> **Prepared for:** Ash (Project Owner)  
-> **Prepared by:** Claude Haiku 4.5  
+> ⏳ **Status:** PENDING GATE 2 APPROVAL
+> **Prepared for:** Ash (Project Owner)
+> **Prepared by:** Claude Haiku 4.5
 > **Date:** 2026-11-12
 
 ---
@@ -178,5 +178,5 @@ Before proceeding, confirm:
 
 ---
 
-**Prepared by:** Claude Haiku 4.5  
+**Prepared by:** Claude Haiku 4.5
 **Session:** https://claude.ai/code/session_01CADHZdmuF21u15xagD36aF

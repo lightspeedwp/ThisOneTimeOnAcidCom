@@ -1,7 +1,7 @@
 # Source File Inventory
 
-**Spec Reference**: FR-001 (System MUST analyze all six source specification files and create inventory)  
-**Inventory Date**: 2026-11-09  
+**Spec Reference**: FR-001 (System MUST analyze all six source specification files and create inventory)
+**Inventory Date**: 2026-11-09
 **Auditor**: Convergence Phase 8 (T056)
 
 ---
@@ -25,11 +25,11 @@ Complete documentation of six specification files in `references/` (moved from `
 
 ### File 01: Book Website Claude Code Specification and Prompt Pack
 
-**File Path**: `references/01-book-website-specification.md`  
-**Version**: 1.0.0  
-**Last Revised**: 2026-11-09 (Asia/Bangkok)  
-**Document Status**: Draft specification and prompts — stage execution separately approval-gated  
-**Authority**: Ash  
+**File Path**: `references/01-book-website-specification.md`
+**Version**: 1.0.0
+**Last Revised**: 2026-11-09 (Asia/Bangkok)
+**Document Status**: Draft specification and prompts — stage execution separately approval-gated
+**Authority**: Ash
 **Purpose**: Master execution contract for Claude Code staged prompt pack
 
 **Content Summary**:
@@ -45,19 +45,19 @@ Complete documentation of six specification files in `references/` (moved from `
 - 3. Reader access policy framework
 - 4. Design system baseline specification
 
-**Reconciliation Status**: ✓ AUTHORITATIVE BASE  
-**Conflicts with Other Files**: None identified  
+**Reconciliation Status**: ✓ AUTHORITATIVE BASE
+**Conflicts with Other Files**: None identified
 **Material Changes from Previous Version**: Version 1.0.0 (baseline; no prior versions in history)
 
 ---
 
 ### File 02: Figma Make Companion Session Plan
 
-**File Path**: `references/02-companion-session-plan.md`  
-**Version**: 1.0.4  
-**Last Revised**: 2026-11-09 (Asia/Bangkok)  
-**Document Status**: Working draft — companion planning only; implementation paused  
-**Authority**: Based on source briefs and decision register  
+**File Path**: `references/02-companion-session-plan.md`
+**Version**: 1.0.4
+**Last Revised**: 2026-11-09 (Asia/Bangkok)
+**Document Status**: Working draft — companion planning only; implementation paused
+**Authority**: Based on source briefs and decision register
 **Purpose**: Practical companion for session planning and next working steps
 
 **Content Summary**:
@@ -73,19 +73,19 @@ Complete documentation of six specification files in `references/` (moved from `
 - 3. Candidate evaluation summary
 - 4. Navigation and theme decisions
 
-**Reconciliation Status**: ✓ COMPANION PLANNING  
-**Conflicts with File 01**: None (complements base specification)  
+**Reconciliation Status**: ✓ COMPANION PLANNING
+**Conflicts with File 01**: None (complements base specification)
 **Conflicts with File 03**: Minor scope differences on author decisions; File 03 is authoritative for scope
 
 ---
 
 ### File 03: Book Website Brief — Author Decisions and Launch Scope
 
-**File Path**: `references/03-author-decisions-launch-scope.md`  
-**Version**: 1.3.0  
-**Last Revised**: 2026-11-09 (Asia/Bangkok)  
-**Document Status**: Planning document — implementation, editorial completion and launch readiness not established  
-**Authority**: Ash (author decisions documented 27 October and 3 November 2026)  
+**File Path**: `references/03-author-decisions-launch-scope.md`
+**Version**: 1.3.0
+**Last Revised**: 2026-11-09 (Asia/Bangkok)
+**Document Status**: Planning document — implementation, editorial completion and launch readiness not established
+**Authority**: Ash (author decisions documented 27 October and 3 November 2026)
 **Purpose**: Define intended website based on author decisions for book launch scope
 
 **Content Summary**:
@@ -101,19 +101,19 @@ Complete documentation of six specification files in `references/` (moved from `
 - 3. Author decisions (two dated decisions: 27 Oct, 3 Nov)
 - 4. Website edition specifications
 
-**Reconciliation Status**: ✓ AUTHORITATIVE SCOPE  
-**Conflicts with File 01**: None (File 01 is execution model; File 03 is scope)  
+**Reconciliation Status**: ✓ AUTHORITATIVE SCOPE
+**Conflicts with File 01**: None (File 01 is execution model; File 03 is scope)
 **Conflicts with File 06**: File 06 is provisional draft; File 03 is more recent (supersedes PRD v1.1.1 for scope decisions)
 
 ---
 
 ### File 04: Design Brief — Book Website and Verified Reading Experience
 
-**File Path**: `references/04-design-brief.md`  
-**Version**: 1.1.2  
-**Last Revised**: 2026-11-08 (Asia/Bangkok)  
-**Document Status**: Brief content approved for recording — design deliverables, acceptance and implementation not authorised  
-**Authority**: Ash (design and final editorial authority)  
+**File Path**: `references/04-design-brief.md`
+**Version**: 1.1.2
+**Last Revised**: 2026-11-08 (Asia/Bangkok)
+**Document Status**: Brief content approved for recording — design deliverables, acceptance and implementation not authorised
+**Authority**: Ash (design and final editorial authority)
 **Purpose**: Define design requirements and approved baseline for website and reader experience
 
 **Content Summary**:
@@ -130,8 +130,8 @@ Complete documentation of six specification files in `references/` (moved from `
 - 4. Responsive design requirements
 - 5. Reader experience design
 
-**Reconciliation Status**: ✓ AUTHORITATIVE DESIGN BASELINE  
-**Design Baseline Locked**: ✓ YES (v1.1.2 frozen for this feature; no changes during preflight)  
+**Reconciliation Status**: ✓ AUTHORITATIVE DESIGN BASELINE
+**Design Baseline Locked**: ✓ YES (v1.1.2 frozen for this feature; no changes during preflight)
 **Conflicts with Other Files**: None (File 04 is authoritative for design; other files reference it)
 
 **One Day Older**: File 04 last revised 2026-11-08 (vs. 2026-11-09 for Files 01, 02, 03, 05). Revision time does not affect authority; design baseline is stable and locked.
@@ -140,11 +140,11 @@ Complete documentation of six specification files in `references/` (moved from `
 
 ### File 05: Design and Reader Decision Register
 
-**File Path**: `references/05-design-reader-decision-register.md`  
-**Version**: 1.9.0  
-**Last Revised**: 2026-11-09 (Asia/Bangkok)  
-**Document Status**: Decision register draft; candidate specifications remain unapproved  
-**Authority**: Ash (design and final editorial/publication authority)  
+**File Path**: `references/05-design-reader-decision-register.md`
+**Version**: 1.9.0
+**Last Revised**: 2026-11-09 (Asia/Bangkok)
+**Document Status**: Decision register draft; candidate specifications remain unapproved
+**Authority**: Ash (design and final editorial/publication authority)
 **Purpose**: Record approved baseline, preserved candidate proposals, and unresolved decisions
 
 **Content Summary**:
@@ -161,8 +161,8 @@ Complete documentation of six specification files in `references/` (moved from `
 - 4. Decision register entries
 - 5. Validation summary
 
-**Reconciliation Status**: ✓ AUTHORITATIVE DECISION REGISTER  
-**Highest Version Number in Set**: v1.9.0 (File 05). Version numbers belong to separate documents and do not rank one document above another.  
+**Reconciliation Status**: ✓ AUTHORITATIVE DECISION REGISTER
+**Highest Version Number in Set**: v1.9.0 (File 05). Version numbers belong to separate documents and do not rank one document above another.
 **Conflicts with Other Files**: None (File 05 is authoritative for design decisions and candidates)
 
 **Special Status**: This file is the authoritative source for:
@@ -175,11 +175,11 @@ Complete documentation of six specification files in `references/` (moved from `
 
 ### File 06: PRD — Website and Reading Experience
 
-**File Path**: `references/06-website-reading-prd.md`  
-**Version**: 1.1.1  
-**Last Revised**: 2026-11-04 (Asia/Bangkok)  
-**Document Status**: Provisional draft; needs substantial revision; not implementation- or launch-ready  
-**Authority**: Ash (project lead, design and final editorial/publication authority)  
+**File Path**: `references/06-website-reading-prd.md`
+**Version**: 1.1.1
+**Last Revised**: 2026-11-04 (Asia/Bangkok)
+**Document Status**: Provisional draft; needs substantial revision; not implementation- or launch-ready
+**Authority**: Ash (project lead, design and final editorial/publication authority)
 **Purpose**: Product requirements and reading experience specification
 
 **Content Summary**:
@@ -195,9 +195,9 @@ Complete documentation of six specification files in `references/` (moved from `
 - 3. Access policy specifications
 - 4. Reader journey documentation
 
-**Reconciliation Status**: ⚠️ OLDER (last revised 5 days before the other files; provisional draft)  
-**Topic Precedence**: File 05 (decision register) takes precedence for reader access policy decisions because it is the decision register for that topic, not because of its version number  
-**Conflicts with File 05**: File 06 marked "provisional draft"; File 05 is more current decision source  
+**Reconciliation Status**: ⚠️ OLDER (last revised 5 days before the other files; provisional draft)
+**Topic Precedence**: File 05 (decision register) takes precedence for reader access policy decisions because it is the decision register for that topic, not because of its version number
+**Conflicts with File 05**: File 06 marked "provisional draft"; File 05 is more current decision source
 **Recommendation**: File 06 should be updated to v1.2.0 or v2.0.0 post-feature to reflect all decisions
 
 ---
@@ -285,7 +285,7 @@ File 05 (Decision Register) ← AUTHORITATIVE CURRENT SOURCE
   ├─ Builds on File 04 (Design Brief)
   ├─ Incorporates File 03 (Author Decisions)
   └─ Supersedes File 06 (Provisional Draft)
-```
+```txt
 
 ---
 

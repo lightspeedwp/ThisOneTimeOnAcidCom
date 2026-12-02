@@ -1,8 +1,8 @@
 # Figma Make Execution Guide — Spec 004 Phase B
 
-**Status**: Manual Figma Design Work (Figma Make environment not automated)  
-**Date**: 2026-11-19  
-**Designer**: [Assign designer name]  
+**Status**: Manual Figma Design Work (Figma Make environment not automated)
+**Date**: 2026-11-19
+**Designer**: [Assign designer name]
 **Timeline**: 45–60 minutes (parallel execution)
 
 ---

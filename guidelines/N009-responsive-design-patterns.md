@@ -100,6 +100,6 @@ a:focus-visible { outline: 2px solid blue; }
 
 ---
 
-**Authority:** D4 (N-Document Approvals)  
-**Last Updated:** 2026-11-09  
+**Authority:** D4 (N-Document Approvals)
+**Last Updated:** 2026-11-09
 **Related:** N001: Design Token Reference · N004: CSS & Styling Guide

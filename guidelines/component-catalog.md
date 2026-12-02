@@ -1,8 +1,8 @@
 # Component Reference Catalog (N005)
 
-**Version:** 1.0.0  
-**Status:** Canonical Reference  
-**Last Updated:** 2026-10-25  
+**Version:** 1.0.0
+**Status:** Canonical Reference
+**Last Updated:** 2026-10-25
 **Part of:** This One Time On Acid Design System
 
 ---
@@ -110,6 +110,6 @@ All components follow:
 
 ---
 
-**Last Updated:** 2026-10-25  
+**Last Updated:** 2026-10-25
 **Canonical Reference:** Yes
 

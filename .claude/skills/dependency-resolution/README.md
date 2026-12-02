@@ -45,7 +45,7 @@ Guide decision-making when work is blocked on external dependencies.
 
 When identifying a blocker, document it:
 
-```
+```txt
 ## Blocker: [Brief description]
 
 **Owner:** [Name/team]
@@ -61,7 +61,7 @@ When identifying a blocker, document it:
 **Workaround:** [If any, what's the trade-off?]
 
 **Contact:** [Owner's email/Slack]
-```
+```txt
 
 ---
 
@@ -94,35 +94,35 @@ When identifying a blocker, document it:
 
 ### Pattern: API Not Ready → Mock & Swap Later
 
-```
+```txt
 Stripe API delayed 2 weeks
   ↓ dependency-resolution (external-api state)
   "Mock API, request early access, or alternative?"
   → "Mock API; integrate real API when docs arrive"
   ↓ Implementation continues with mocks
   ↓ When API ready: 1-day integration cost
-```
+```txt
 
 ### Pattern: Legal Review Blocking → Interim Policy
 
-```
+```txt
 Legal review no ETA; deadline approaching
   ↓ dependency-resolution (external-decision state)
   "Expedite, interim policy, assumptions, or defer?"
   → "Interim policy; legal review planned for next sprint"
   ↓ Ship with conservative safeguards
   ↓ Revise once legal approves
-```
+```txt
 
 ### Pattern: Multiple Blockers → Critical Path
 
-```
+```txt
 3 blockers (API, legal, analytics); unclear priority
   ↓ dependency-resolution (multi-blocker state)
   "Create ownership map, identify critical path, escalate"
   → "API is critical path; focus escalation there"
   ↓ Parallel work on non-critical blockers
-```
+```txt
 
 ---
 
@@ -147,7 +147,7 @@ See `evals/` folder for 5 structured test prompts:
 
 ## File Structure
 
-```
+```txt
 dependency-resolution/
 ├─ SKILL.md (full documentation)
 ├─ README.md (this file)
@@ -157,7 +157,7 @@ dependency-resolution/
    ├─ team-dependency/
    ├─ infrastructure/
    └─ multi-blocker/
-```
+```txt
 
 ---
 

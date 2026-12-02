@@ -1,8 +1,8 @@
 # T153: Gate 2 Design Baseline Approval — Approval Recording
 
-**Date**: 2026-12-01  
-**Task**: T153 — Record Gate 2 Design Baseline approval  
-**Approver**: Ash (ashley@lightspeedwp.agency)  
+**Date**: 2026-12-01
+**Task**: T153 — Record Gate 2 Design Baseline approval
+**Approver**: Ash (ashley@lightspeedwp.agency)
 **Status**: ✅ APPROVED
 
 ---
@@ -56,16 +56,16 @@ With Gate 2 approved, the following implementation work can proceed:
 | Gap 2 | Header component (Prompt 2B specs) | 20-30 hours | 2 devs |
 | Gap 3 | Navigation rules application | 6-10 hours | 1 dev |
 
-**Total Estimated Effort**: 40-60 hours  
+**Total Estimated Effort**: 40-60 hours
 **Recommended Execution**: Gaps 1 & 3 in parallel; Gap 2 begins after Gap 1 completes
 
 ---
 
 ## Approval
 
-**Approver**: Ash  
-**Approved**: 2026-12-01 at 22:40 UTC  
-**Authority**: Project Owner  
+**Approver**: Ash
+**Approved**: 2026-12-01 at 22:40 UTC
+**Authority**: Project Owner
 
 ✅ **Gate 2 Design Baseline is APPROVED and LOCKED**
 

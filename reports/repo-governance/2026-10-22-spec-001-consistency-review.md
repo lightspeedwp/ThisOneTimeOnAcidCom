@@ -1,9 +1,9 @@
 # Specification 001 Consistency Review Report
 
-**File**: `reports/repo-governance/2026-10-22-spec-001-consistency-review.md`  
-**Date Prepared**: October 22, 2026  
-**Specification**: 001-repo-governance-layout-and-agentic-workflows  
-**Issue**: lightspeedwp/ThisOneTimeOnAcidCom#409  
+**File**: `reports/repo-governance/2026-10-22-spec-001-consistency-review.md`
+**Date Prepared**: October 22, 2026
+**Specification**: 001-repo-governance-layout-and-agentic-workflows
+**Issue**: lightspeedwp/ThisOneTimeOnAcidCom#409
 **Base SHA**: c9dd145fbb5ee59544393e91abb114806ad95a61 (develop)
 
 ---

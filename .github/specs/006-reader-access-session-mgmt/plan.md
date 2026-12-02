@@ -14,7 +14,7 @@ Implement user session lifecycle (creation, renewal, expiration, termination) wi
 
 **Language/Version**: TypeScript 5.x (Node.js runtime; Netlify Functions)
 
-**Primary Dependencies**: 
+**Primary Dependencies**:
 - @netlify/blobs (session persistence with strong consistency)
 - Node crypto module (session token generation + constant-time comparison)
 - Express/HTTP cookie handling (HttpOnly, Secure, SameSite)
@@ -27,17 +27,17 @@ Implement user session lifecycle (creation, renewal, expiration, termination) wi
 
 **Project Type**: Web service (Netlify-hosted SPA backend)
 
-**Performance Goals**: 
+**Performance Goals**:
 - Session creation: <200ms (acceptable: <500ms)
 - Session validation: <100ms per request (acceptable: <200ms)
 - Support 1000 concurrent readers with multiple sessions each
 
-**Constraints**: 
+**Constraints**:
 - <100ms p95 for chapter access latency (after session validation)
 - Zero grace period for expired sessions (immediate 401)
 - Constant-time comparison for token validation (timing attack prevention)
 
-**Scale/Scope**: 
+**Scale/Scope**:
 - Multi-device support (2-3 concurrent devices per reader)
 - 30-day session window
 - Activity tracking and audit logging

@@ -551,7 +551,7 @@ Phase 1 (Setup) ──┐
                   │                                  │
                   └──> Phase 5 (Recovery/Errors) ────┘
                        (historical: BLOCKED on Decisions 1–3; resolved 2026-11-13)
-```
+```txt
 
 ### Critical Path (Blocking Dependencies)
 
@@ -697,7 +697,7 @@ Phase 1 (Setup) ──┐
 
 **Status**: ✅ Authorization issued 2026-12-01. Ready for team assignment and immediate execution.
 
-**Total Effort**: 40–60 hours (3 developers, 2–3 weeks)  
+**Total Effort**: 40–60 hours (3 developers, 2–3 weeks)
 **Recommended Execution**: Gaps 1 & 3 in parallel (Phase A: 10 hours), then Gap 2 (Phase B: 30+ hours), then integration (Phase C)
 
 ### Gap 1: Design Tokens Import (4–6 hours, 1 dev)
@@ -802,13 +802,13 @@ Phase 1 (Setup) ──┐
 
 ## MVP Scope (Documentation-Only, No Code)
 
-✅ **Phase 1** (Setup): Ready now  
-✅ **Phase 2** (Decisions): Ready now (extract and document)  
-✅ **Phase 3** (US1): Ready now (design baseline documentation)  
-✅ **Phase 4** (US2): Ready now (reader access documentation)  
-➡️ **Phase 5** (US3): Decisions resolved 2026-11-13; remaining work moved to Spec 005  
-✅ **Phase 6** (US4): Ready after phases 3–4  
-✅ **Phase 7** (Polish): Ready after phase 6  
+✅ **Phase 1** (Setup): Ready now
+✅ **Phase 2** (Decisions): Ready now (extract and document)
+✅ **Phase 3** (US1): Ready now (design baseline documentation)
+✅ **Phase 4** (US2): Ready now (reader access documentation)
+➡️ **Phase 5** (US3): Decisions resolved 2026-11-13; remaining work moved to Spec 005
+✅ **Phase 6** (US4): Ready after phases 3–4
+✅ **Phase 7** (Polish): Ready after phase 6
 
 **No Code Implementation**: This feature generates documentation only. No code changes, commits, or deployments occur during task execution.
 

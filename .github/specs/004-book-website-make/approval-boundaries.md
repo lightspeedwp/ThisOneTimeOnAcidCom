@@ -1,7 +1,7 @@
 # Approval Boundaries Audit
 
-**Spec Reference**: SC-007 (All approval boundaries explicitly marked: approved ✓, unapproved candidates ~, unresolved decisions ❌)  
-**Audit Date**: 2026-11-09  
+**Spec Reference**: SC-007 (All approval boundaries explicitly marked: approved ✓, unapproved candidates ~, unresolved decisions ❌)
+**Audit Date**: 2026-11-09
 **Auditor**: Convergence Phase 8 (T055)
 
 ---

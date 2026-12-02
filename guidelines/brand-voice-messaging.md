@@ -1,8 +1,8 @@
 # Brand Voice & Messaging (N006)
 
-**Version:** 1.0.0  
-**Status:** Canonical Reference  
-**Last Updated:** 2026-10-25  
+**Version:** 1.0.0
+**Status:** Canonical Reference
+**Last Updated:** 2026-10-25
 **Part of:** This One Time On Acid
 
 ---
@@ -61,7 +61,7 @@ The original file is accessible as a pointer to this canonical reference.
 
 ---
 
-**Last Updated:** 2026-10-25  
-**Canonical Reference:** Yes  
+**Last Updated:** 2026-10-25
+**Canonical Reference:** Yes
 **N-Document ID:** N006 (Specification 003 - Guidelines Refactor)
 

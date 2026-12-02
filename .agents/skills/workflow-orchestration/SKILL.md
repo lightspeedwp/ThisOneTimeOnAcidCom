@@ -307,24 +307,24 @@ title: "Orchestrator: Modern React Migration"
 
 ## Overview
 
-Audit ThisOneTimeOnAcidCom's React codebase against modern best practices (ES5 bundler compat, 
+Audit ThisOneTimeOnAcidCom's React codebase against modern best practices (ES5 bundler compat,
 no Tailwind, BEM-only CSS). Four sub-audits run in parallel, then findings consolidate.
 
 ## Sub-Prompts
 
 ### 01-es5-react-audit.md
-Verify code conforms to Figma Make bundler restrictions (no optional chaining, nullish 
+Verify code conforms to Figma Make bundler restrictions (no optional chaining, nullish
 coalescing, import.meta.env, nested ternaries, for...of).
 
 ### 02-tailwind-violations-audit.md
 Identify remaining Tailwind utility classes; map to BEM equivalents.
 
 ### 03-css-architecture-alignment.md
-Verify all CSS follows semantic BEM; no inline styles; no !important; correct dark mode 
+Verify all CSS follows semantic BEM; no inline styles; no !important; correct dark mode
 selectors.
 
 ### 04-component-structure-audit.md
-Review component file organization; confirm protected files aren't modified; validate data 
+Review component file organization; confirm protected files aren't modified; validate data
 imports from mock/.
 
 ## Execution Order

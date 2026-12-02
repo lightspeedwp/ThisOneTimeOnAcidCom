@@ -1,8 +1,8 @@
 # RA-T052: Deployment Infrastructure Validation
 
-**Date:** 2026-11-19  
-**Reviewer:** Claude Haiku 4.5  
-**Gate:** Must complete before main→production push  
+**Date:** 2026-11-19
+**Reviewer:** Claude Haiku 4.5
+**Gate:** Must complete before main→production push
 **Decision:** Netlify is the production host ✅
 
 ---
@@ -19,8 +19,8 @@ Evidence:
 - ✅ Publish directory: `dist/`
 - ✅ Build environment variables set (Node 24, npm 10)
 
-**Production URL:** Determined by Netlify app configuration (not in repository)  
-**Preview Deployments:** Automatic on pull requests via Netlify GitHub integration  
+**Production URL:** Determined by Netlify app configuration (not in repository)
+**Preview Deployments:** Automatic on pull requests via Netlify GitHub integration
 **Deployment Trigger:** Push to `main` branch (implicit via netlify.toml)
 
 ---
@@ -36,7 +36,7 @@ Evidence:
   from = "/api/reader/*"
   to = "/.netlify/functions/reader-:splat"
   status = 200
-```
+```txt
 
 ✅ **Verified:**
 - Routes `/api/reader/*` to Netlify Functions
@@ -61,7 +61,7 @@ Evidence:
   from = "/*"
   to = "/index.html"
   status = 200
-```
+```txt
 
 ✅ **Verified:**
 - Fallback to index.html for all unmatched routes (React Router SPA)
@@ -72,10 +72,10 @@ Evidence:
 
 ## Build Configuration
 
-**Build Command:** `npm run build` (Vite)  
-**Output Directory:** `dist/`  
-**Node Version:** 24  
-**npm Version:** 10  
+**Build Command:** `npm run build` (Vite)
+**Output Directory:** `dist/`
+**Node Version:** 24
+**npm Version:** 10
 
 ✅ **Verified:**
 - Build succeeds locally: `npm run build` ✅
@@ -114,7 +114,7 @@ Evidence:
 [build.environment]
   NODE_VERSION = "24"
   NPM_VERSION = "10"
-```
+```txt
 
 ✅ **Verified:**
 - Node 24 available in Netlify build environment
@@ -133,7 +133,7 @@ Configured in Netlify UI (requires manual setup):
 
 ## Function Configuration
 
-**Location:** `netlify/functions/` directory  
+**Location:** `netlify/functions/` directory
 **Function Files:**
 1. ✅ `reader-code-request.ts` — Request verification code (POST)
 2. ✅ `reader-verify.ts` — Verify code, create session (POST)
@@ -141,8 +141,8 @@ Configured in Netlify UI (requires manual setup):
 4. ✅ `reader-session.ts` — Session status and sign-out (GET/DELETE)
 5. ✅ `reader-retention.ts` — Scheduled data cleanup (GET/POST)
 
-**Function Runtime:** Netlify Functions (Node.js)  
-**Handler Export:** Default export async function(req: Request): Response  
+**Function Runtime:** Netlify Functions (Node.js)
+**Handler Export:** Default export async function(req: Request): Response
 **Timeout:** Netlify default (10 seconds for HTTP functions; 15 minutes for background functions)
 
 ✅ **Verified:**
@@ -173,9 +173,9 @@ Configured in Netlify UI (requires manual setup):
 
 ## Preview Deployments
 
-**Trigger:** Pull requests to this repository  
-**Preview URL:** `deploy-preview-{PR-number}--{site-name}.netlify.app`  
-**Function Access:** Functions work in preview deployments  
+**Trigger:** Pull requests to this repository
+**Preview URL:** `deploy-preview-{PR-number}--{site-name}.netlify.app`
+**Function Access:** Functions work in preview deployments
 **Verification:** Each PR automatically gets a Netlify preview
 
 ✅ **Status:** Enabled by default; no additional configuration needed
@@ -227,16 +227,16 @@ Before pushing to `main` for production deployment:
 
 **RA-T052 Completion:** ✅ Deployment infrastructure validated
 
-**Decision:** Netlify is the production host  
-**Configuration:** Valid and correct per netlify.toml  
-**Risk Level:** Low ✅  
-**Ready for Production:** Yes, pending RA-T051 completion  
+**Decision:** Netlify is the production host
+**Configuration:** Valid and correct per netlify.toml
+**Risk Level:** Low ✅
+**Ready for Production:** Yes, pending RA-T051 completion
 
-**Next Step:** Merge to main and deploy to production  
+**Next Step:** Merge to main and deploy to production
 **Validation:** Monitor Netlify build logs and function performance on first push
 
 ---
 
-**Validation Conducted By:** Claude Haiku 4.5  
-**Date:** 2026-11-19  
+**Validation Conducted By:** Claude Haiku 4.5
+**Date:** 2026-11-19
 **Authority:** RA-T052, Constitution V (deployment)

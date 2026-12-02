@@ -1,8 +1,8 @@
 # SC-004 Scope Change Proposal: Claude Direct Execution Model
 
-**Date**: 2026-11-20  
-**Author**: Claude Haiku 4.5  
-**For Review By**: Ash (Project Owner)  
+**Date**: 2026-11-20
+**Author**: Claude Haiku 4.5
+**For Review By**: Ash (Project Owner)
 **Status**: ✅ **APPROVED** (2026-11-20 05:30 UTC)
 
 ---
@@ -169,19 +169,19 @@ Recommend applying same Claude execution model to Spec 005 Prompts (3A, 3B, 3C):
 
 **Approach**: Pivot to Claude execution for Spec 004 + recommend for Spec 005
 
-**Effort**: 4.5 hours (through Phase 9 closure)  
-**Timeline**: Nov 20 (on schedule)  
-**Benefit**: Faster iteration, better continuity, version-controlled outputs  
+**Effort**: 4.5 hours (through Phase 9 closure)
+**Timeline**: Nov 20 (on schedule)
+**Benefit**: Faster iteration, better continuity, version-controlled outputs
 **Decision**: ✅ **RECOMMENDED**
 
 ### Option B: Hybrid (Figma Make + Claude)
 
 **Approach**: Keep Figma Make for visual design; use Claude for specs
 
-**Effort**: 6–8 hours (more coordination)  
-**Timeline**: Nov 20–21 (possible slip)  
-**Benefit**: Visual design lock via Figma  
-**Drawback**: Dual execution paths, complex handoff  
+**Effort**: 6–8 hours (more coordination)
+**Timeline**: Nov 20–21 (possible slip)
+**Benefit**: Visual design lock via Figma
+**Drawback**: Dual execution paths, complex handoff
 **Decision**: ❌ **NOT RECOMMENDED** — Unnecessary complexity
 
 ---
@@ -222,7 +222,7 @@ Recommend applying same Claude execution model to Spec 005 Prompts (3A, 3B, 3C):
 
 ---
 
-**Prepared by**: Claude Haiku 4.5  
-**Branch**: `feat/spec-004-claude-execution-model`  
+**Prepared by**: Claude Haiku 4.5
+**Branch**: `feat/spec-004-claude-execution-model`
 **Status**: Ready for Ash approval
 

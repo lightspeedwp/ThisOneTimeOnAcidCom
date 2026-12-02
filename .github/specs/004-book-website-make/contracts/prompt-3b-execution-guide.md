@@ -1,8 +1,8 @@
 # Figma Make Prompt 3B: Recovery Flows — Execution Guide
 
 **Status**: ➡️ HANDED OVER — reader-access work now continues in [Spec 005](../../005-reader-access/spec.md), which owns its flow, stages and dependencies. Decision 5 was revised on 2026-11-13 (early release; chapters published individually once Ash approves each), so manuscript approval no longer gates these screens. This contract is kept as a source record for Spec 005.
-**Scope**: Recovery flow specification and session restoration designs  
-**Approval Gate**: Gates 1, 2 ✅ COMPLETE  
+**Scope**: Recovery flow specification and session restoration designs
+**Approval Gate**: Gates 1, 2 ✅ COMPLETE
 **Dependencies**: Prompt 3A (Reader Access Copy & Forms) — Provides form baseline
 
 ---
@@ -125,7 +125,7 @@ Error Messaging: "Access restored from previous session" (no email sent)
 ```text
 Session Expired
 
-Your previous access has expired (30 days). 
+Your previous access has expired (30 days).
 Please verify your email to continue reading.
 
 [Request New Code] button
@@ -146,7 +146,7 @@ Please verify your email to continue reading.
 ```text
 Access Unavailable
 
-We couldn't restore your previous session. 
+We couldn't restore your previous session.
 Please verify your email to continue reading.
 
 [Request New Code] button

@@ -72,7 +72,7 @@ Present closure when:
 
 **Keep this concise.** Structure as:
 
-```
+```txt
 # Session Summary: [Session title/goal]
 
 ## Accomplished
@@ -91,13 +91,13 @@ Present closure when:
 
 ## Continuation
 Ready to resume in a new chat. See continuation prompt below.
-```
+```txt
 
 ### Continuation Prompt
 
 **Self-contained; copy directly into a new chat.** Structure as:
 
-```
+```txt
 # Continuation: [Work title]
 
 ## Goal
@@ -124,7 +124,7 @@ Ready to resume in a new chat. See continuation prompt below.
 
 ## How to Resume
 [Specific instruction: e.g., "Start by reviewing the spec in the first section above. Then move to the Design phase. If stuck on X, refer to the decision made earlier about Y. The key blocker is approval from Legal; once that arrives, we can proceed to implementation."]
-```
+```txt
 
 ## Examples
 
@@ -133,7 +133,7 @@ Ready to resume in a new chat. See continuation prompt below.
 **Situation:** Competitive analysis is done. Findings are documented. User wants to hand off to product team.
 
 **Session summary:**
-```
+```txt
 # Session Summary: Competitive Analysis
 
 ## Accomplished
@@ -152,10 +152,10 @@ Ready to resume in a new chat. See continuation prompt below.
 
 ## Continuation
 Ready to hand off to product team with full findings document.
-```
+```txt
 
 **Continuation prompt:**
-```
+```txt
 # Continuation: Payment Integration Roadmap
 
 ## Goal
@@ -187,14 +187,14 @@ Prioritisation: Start with mobile payment support based on user feedback and com
 
 ## How to Resume
 Start by reviewing the full competitive analysis. Use it to guide Thursday's stakeholder meeting — the prioritisation rationale is solid and backed by data. Once engineering confirms the estimate on Monday, create detailed API specs. The key blocker is stakeholder sign-off; everything else flows from that decision.
-```
+```txt
 
 ### Specification complete: Mid-project handoff
 
 **Situation:** Two-factor authentication spec is finalised. Implementation begins in a new session.
 
 **Session summary:**
-```
+```txt
 # Session Summary: 2FA Specification
 
 ## Accomplished
@@ -215,10 +215,10 @@ Start by reviewing the full competitive analysis. Use it to guide Thursday's sta
 
 ## Continuation
 Spec is finalised and ready for implementation. Next session should focus on technical design and engineering.
-```
+```txt
 
 **Continuation prompt:**
-```
+```txt
 # Continuation: 2FA Implementation — SMS First
 
 ## Goal
@@ -250,7 +250,7 @@ Start by reviewing the full specification from the prior chat. Then:
 2. Get engineering estimate and timeline
 3. Plan implementation in 2–3 week sprints, starting with enrollment flow
 4. Add tests for SMS delivery failure scenarios early
-```
+```txt
 
 ## Constraints
 

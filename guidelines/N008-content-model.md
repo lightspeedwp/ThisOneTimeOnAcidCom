@@ -79,6 +79,6 @@ model Tag {
 
 ---
 
-**Authority:** D4 (N-Document Approvals)  
-**Last Updated:** 2026-11-09  
+**Authority:** D4 (N-Document Approvals)
+**Last Updated:** 2026-11-09
 **Related:** N007: Publishing Workflow · N018: Backend Stack
