@@ -1,6 +1,9 @@
 import { lazy } from "react";
 import { createBrowserRouter } from "react-router";
+import * as Sentry from "@sentry/react";
 import { RootLayout } from "./components/common/RootLayout";
+
+var sentryCreateBrowserRouter = Sentry.wrapCreateBrowserRouterV7(createBrowserRouter);
 
 function lazyPage(loader: () => Promise<any>, name: string) {
   return lazy(() => loader().then((m) => ({ default: m[name] })));
@@ -39,10 +42,11 @@ var routeConfig = [
       { path: "waitlist",           Component: WaitlistPage },
       { path: "journal",            Component: JournalPage },
       { path: "journal/:slug",      Component: JournalSinglePage },
-      { path: "events",             Component: EventsPage },
-      { path: "speaking",           Component: SpeakingWorkshopsPage },
+      // HIDDEN from navigation: noindex, nofollow, sitemap excluded (Decision 7)
+      { path: "events",             Component: EventsPage, meta: { hidden: true, robots: "noindex, nofollow" } },
+      { path: "speaking",           Component: SpeakingWorkshopsPage, meta: { hidden: true, robots: "noindex, nofollow" } },
       { path: "contact",            Component: ContactPage },
-      { path: "media",              Component: MediaPressPage },
+      { path: "media",              Component: MediaPressPage, meta: { hidden: true, robots: "noindex, nofollow" } },
       { path: "search",             Component: SearchResultsPage },
       { path: "sitemap",            Component: SitemapPage },
       { path: "style-guide",        Component: StyleGuidePage },
@@ -51,4 +55,4 @@ var routeConfig = [
   }
 ];
 
-export var router = createBrowserRouter(routeConfig);
+export var router = sentryCreateBrowserRouter(routeConfig);

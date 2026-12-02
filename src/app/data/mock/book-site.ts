@@ -1,15 +1,13 @@
 export var bookSiteData = {
   nav: [
     { label: "Home", href: "/" },
-    { label: "The Book", href: "/the-book" },
-    { label: "Read the Draft", href: "/read-the-draft" },
     { label: "About Ash", href: "/about-ash" },
-    { label: "Journal", href: "/journal" },
-    { label: "Events", href: "/events" },
-    { label: "Speaking", href: "/speaking" },
-    { label: "Media", href: "/media" },
+    { label: "The Book", href: "/the-book" },
     { label: "Contact", href: "/contact" },
     { label: "Waitlist", href: "/waitlist" },
+    { label: "Journal", href: "/journal" },
+    { label: "Read the Draft", href: "/read-the-draft" },
+    { label: "Ebook", href: "/ebook" },
     { label: "Search", href: "/search" }
   ],
   footerGroups: [
@@ -23,12 +21,9 @@ export var bookSiteData = {
       ]
     },
     {
-      title: "Author & Press",
+      title: "Author",
       links: [
         { label: "About Ash", href: "/about-ash" },
-        { label: "Speaking & Workshops", href: "/speaking" },
-        { label: "Events", href: "/events" },
-        { label: "Media & Press", href: "/media" },
         { label: "Contact", href: "/contact" }
       ]
     },

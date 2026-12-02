@@ -3,21 +3,15 @@
  * @jest-environment node
  */
 
-import childProcess from 'child_process';
+import { execFileSync, spawnSync } from 'child_process';
 import * as gitUtils from './lib/git-merge-utils.js';
 import { vi } from 'vitest';
 
 vi.mock('child_process');
 
 describe('git-merge-utils', () => {
-  let execFileSync;
-  let spawnSync;
-
   beforeEach(() => {
     vi.clearAllMocks();
-    const { execFileSync: mockExecFileSync, spawnSync: mockSpawnSync } = vi.mocked(childProcess);
-    execFileSync = mockExecFileSync;
-    spawnSync = mockSpawnSync;
   });
 
   describe('getBaseRef', () => {

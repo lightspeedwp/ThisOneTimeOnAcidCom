@@ -1,433 +1,543 @@
-# Validation Checklist and Operational Runbook
+# Validation Checklist & Operational Runbook
 
-**Purpose**: Define validation approach (visual comparison, broken-reference detection, metadata completeness) and operational publishing guidance so recovered assets are verified before migration and the team has a runbook for ongoing maintenance.
+**Version**: 2.0 | **Updated**: 2026-12-01 | **Status**: Ready for Implementation (TOA-282, TOA-286)
 
-**Input**: Specification from [spec.md](../spec.md) (FR-014–017), catalogue schema from [catalogue-schema.json](catalogue-schema.json), data model from [data-model.md](../data-model.md)
+## Purpose
 
-**Scope**: This document defines validation *process* and *criteria*. It does NOT execute validation (TOA-282 performs pilot validation; TOA-286 handles operational handover).
+Define validation approach (provenance check, duplicate detection, metadata completeness, format validation, broken reference detection) so assets are verified before publication and the team has a runbook for ongoing maintenance (FR-014–017, US4).
 
-**Phase**: 1 Design (US4: Validation and Handoff)
+**Scope**: This document defines:
+1. Validation _process_ and _criteria_ (Sections 1-3)
+2. Operational guidance for adding, publishing, retiring assets (Sections 4-5)
 
----
+It does NOT execute validation (TOA-282 performs pilot validation; TOA-286 handles operational handover and training).
 
-## Pre-Migration Validation Approach
-
-### 1. Visual Comparison (FR-014)
-
-Verify recovered assets match originals in quality, format, and visual fidelity.
-
-**What to Compare**:
-- Recovered asset vs. Original website screenshot or render
-- Recovered asset vs. Original Figma file
-- Multiple format variants (original + derivatives)
-
-**Test Cases**:
-
-| Asset Type | Comparison Method | Pass Criteria | Severity if Fail |
-|---|---|---|---|
-| **SVG Vector Logo** | Original Figma file vs. Figma Make recovered SVG | Paths intact, no distortion, colour/stroke preserved | Critical |
-| **PNG Web Export** | Website screenshot vs. Recovered PNG | Pixel dimensions match, no visual degradation, colour accuracy | High |
-| **Print-Quality TIFF** | Original archive scan vs. Recovered TIFF | Resolution ≥300 DPI, colour space (RGB/CMYK) preserved, no compression artefacts | Critical if print MVP |
-| **Multi-Format Variant** | Original vs. all format variants (e.g. SVG + PNG + PDF) | Each variant matches intent, no unintended format conversion | High |
-| **Colour-Critical Asset** | Side-by-side RGB vs CMYK renderings | Colour shift within acceptable tolerance; ICC profile correct | High if print |
-
-**Procedure**:
-
-1. Download recovered asset from catalogue storage
-2. Open original asset (Figma file or archived source)
-3. Place side-by-side or use diff tool (e.g., image diff, SVG diff)
-4. Check for:
-   - Dimensional accuracy (width, height, aspect ratio)
-   - Colour fidelity (RGB vs. CMYK if applicable)
-   - Vector distortion (for SVG/EPS)
-   - Text preservation (fonts, kerning)
-   - Metadata (EXIF, colour profiles)
-5. Record finding in ValidationResult (see data-model.md § ValidationResult)
-   - `status`: "pass" | "fail" | "partial" | "unverifiable"
-   - `severity`: "critical" | "high" | "low"
-   - `details`: Specific finding (e.g. "slight colour shift in CMYK conversion; acceptable")
+**Input**: Specification from [spec.md](../spec.md) v2.0 (FR-014–017), catalogue schema from [catalogue-schema.json](catalogue-schema.json), data model from [data-model.md](../data-model.md)
 
 ---
 
-### 2. Broken-Reference Detection (FR-014)
+## 1. Validation Checks (Before Publication)
 
-Verify that assets referenced in live website and internal documentation point to valid recovered asset IDs.
+For an asset to move from `draft` to `published`, it MUST pass all checks below. Checks are run in sequence; stop on critical failure.
 
-**What to Check**:
-- Old asset paths (e.g. `/assets/hero.png`) → Map to new recovered asset IDs
-- Internal documentation links (wiki, README, design files)
-- Website code (HTML, CSS, CMS records)
+### Check 1: Provenance Validation (Critical)
 
-**Test Cases**:
+**Purpose**: Reject any asset whose provenance references non-TOA sources (FR-019, US2 scenario 3).
 
-| Context | Old Reference | Recovery Action | Validation Pass Criterion |
-|---|---|---|---|
-| **Website HTML** | `<img src="/assets/old-hero.png">` | Map to new asset ID (e.g. `asset_figma_hero_001`) | New reference exists and asset is recovered |
-| **Figma File** | Placed image on design page | Replace with recovered asset from catalogue | Reference resolves to recovered asset |
-| **Markdown Docs** | `![Alt](../assets/diagram.png)` | Map to catalogue asset ID | Reference is valid in final catalogue |
-| **CMS Media Library** | Old media ID (e.g. attachment #123) | Map to new asset ID | New ID resolves without 404 |
-| **CSS Background Image** | `background-image: url(/assets/bg.jpg)` | Map to new asset ID | Reference resolves post-migration |
+**Rule**: Provenance MUST reference a TOA source only.
 
-**Procedure**:
+**Reject if** `provenance` contains:
+- `ashshaw.makeup` or its variants
+- External stock photo platforms (Unsplash, Pexels, Shutterstock, Getty Images, Pixabay, Depositphotos, Adobe Stock, etc.)
+- Third-party design tools or repositories not owned by TOA (Figma, Canva, Adobe Creative Cloud, without TOA creator noted)
+- Generic placeholders ("unknown origin", "stock image", "from the internet")
+- Non-English text that translates to "unknown" or placeholder
 
-1. Generate reference map (old path → new asset ID) from current website
-2. For each old reference:
-   a. Check if corresponding recovered asset exists
-   b. Verify asset recovery status is "recovered" or "partial_recovery"
-   c. Test resolution of new reference (does it return valid asset?)
-3. Flag any references with no corresponding recovered asset:
-   - `severity`: "critical" (website will show 404)
-   - `status`: "fail"
-   - `details`: "Old reference `/assets/missing-img.png` has no recovered asset"
-4. Record findings in ValidationResult
+**Accept if** `provenance` reads:
+- "Original TOA artwork" or specific creator (Ash Shaw, collaborators)
+- "Commissioned from [verified individual/vendor]" with vendor name
+- "Photographed by [TOA team member]"
+- "Created in [tool] by [TOA creator]"
+- "Public domain" (if confirmed)
 
----
+**Action on Fail**:
+- Set `status: "fail"`, `severity: "critical"`, `details: "Provenance references non-TOA source: [source]. Entry rejected per FR-019."`
+- **Block publication**; content owner must correct provenance or reject upload
+- Do not proceed to other checks
 
-### 3. Metadata Completeness (FR-015)
-
-Verify all required catalogue fields are populated or marked as unknown/unrecoverable (non-invention rule per FR-008).
-
-**Required Fields** (from catalogue-schema.json):
-- `asset_id`, `original_or_derivative`, `provenance`, `format`, `dimensions`, `print_suitable`, `recovery_status`, `recovery_method`, `created_at`, `updated_at`
-
-**Recommended Fields** (should be populated or marked unknown):
-- `alt_text`, `caption`, `credits`, `rights_notes`, `usages`
-
-**Test Cases**:
-
-| Field | Required? | Pass Criteria | Fail Example |
-|---|---|---|---|
-| `asset_id` | **Yes** | Non-empty, unique, valid format | `asset_id` is null or duplicated |
-| `provenance` | **Yes** | Explicit source (never blank); mark "unknown" if unverifiable | `provenance` says "unknown" but no reasoning in recovery_notes |
-| `format` | **Yes** | ≥1 format; valid enum (PNG, SVG, etc.) | `format` is empty array or invalid |
-| `dimensions` | **Yes** | Numeric width/height with unit, or null+note; include DPI for print | `dimensions` missing and `print_suitable` = true |
-| `print_suitable` | **Yes** | Boolean or null (unknown); if true, `print_notes` explains | `print_suitable` missing (not even null) |
-| `recovery_status` | **Yes** | One of: recovered, partial_recovery, manual_export_required, unrecoverable | `recovery_status` is arbitrary string |
-| `alt_text` | **No** | String, "unknown", or null; max 250 chars; never fabricated | `alt_text` is fabricated placeholder ("TODO alt text") |
-| `credits` | **No** | Attribution, "unknown", or null; never fabricated | `credits` is blank (should be "unknown" if unverified) |
-| `rights_notes` | **No** | Licensing/restrictions, "unknown", or null; never fabricated | `rights_notes` is blank (should be "unknown") |
-
-**Procedure**:
-
-1. For each recovered asset, retrieve catalogue record
-2. For each required field:
-   a. Check field is populated OR explicitly null per schema (dimensions, print_suitable may be null if unknown)
-   b. Verify value is plausible (matches data type, enum, max length)
-   c. For "unknown"/"unrecoverable" string marks, confirm there is a reason in recovery_notes
-3. For each recommended field:
-   a. Check field is populated, marked "unknown", or explicitly null
-   b. If value appears fabricated or inconsistent, flag as violation of FR-008 (non-invention)
-4. Record findings:
-   - `check_type`: "metadata_completeness"
-   - `status`: "pass" (all required fields valid) | "fail" (required field missing/invalid) | "partial" (recommended fields missing but recoverable)
-   - `severity`: "critical" if required field missing; "high" if recommended missing; "low" if just formatting
+**Action on Pass**:
+- Set `status: "pass"`, `severity: "low"`, `details: "Provenance verified as TOA source: [source]."`
+- Proceed to Check 2
 
 ---
 
-### 4. Format Validation (FR-014)
+### Check 2: Duplicate Detection (High Priority)
 
-Verify file format integrity and compatibility.
+**Purpose**: Flag identical files before storing a new asset (FR-020, US1 scenario 3).
 
-**Test Cases**:
+**Rule**: Compare SHA-256 hash of incoming asset against all existing catalogue entries.
 
-| Format | Validation Check | Pass Criterion | Severity |
-|---|---|---|---|
-| **SVG** | Parse XML; validate viewBox, path elements; check for embedded fonts | Parses without error; viewBox present; fonts embedded or accessible | High |
-| **PNG** | Verify PNG header; check dimensions; validate colour space (RGB/Indexed) | File opens in image viewer; dimensions ≥200×200 px; colour space matches metadata | High |
-| **PDF** | Verify PDF header; check embedded fonts and images; validate page count | File opens in PDF reader; fonts subset or embedded; images render | Critical if print |
-| **JPEG** | Check JPEG markers; validate metadata (EXIF); check for corruption | Opens without error; EXIF preserved (if present); no visual artefacts | High |
-| **TIFF** | Verify TIFF header; check DPI metadata; validate colour space (RGB/CMYK) | Opens in image editor; DPI ≥300 if print; colour profile preserved | Critical if print |
+**Method**:
+1. Compute `content_hash = SHA-256(incoming_file)`
+2. Query catalogue: `SELECT asset_id FROM assets WHERE content_hash = incoming_hash`
+3. If match found: proceed to Flag action below
+4. If no match: proceed to Check 3
 
-**Procedure**:
+**Action on Match Found**:
+- Set `status: "fail"`, `severity: "high"`, `details: "Duplicate content_hash detected. Existing asset: [asset_id]. Content owner must decide: variant (new asset_id + relationship) or reject upload."`
+- **Do not block publication**; flag for content owner review
+- Content owner decides:
+  - **Variant**: Accept upload as `asset_id: NEW_UUID`, create `AssetRelationship(source_asset_id: EXISTING, target_asset_id: NEW, relationship_type: "variant_of")`
+  - **Reject**: Discard upload; do not create catalogue entry
 
-1. For each recovered asset, download file
-2. Run format validator (file utility, ImageMagick identify, PDF parser, etc.)
-3. Check for:
-   - Valid file header signature
-   - Declared vs. actual dimensions match
-   - Metadata (EXIF, colour profile) intact
-   - Embedded resources (fonts, images) present
-4. Record findings:
-   - `check_type`: "format_validation"
-   - `status`: "pass" (format valid) | "fail" (format corrupted or incompatible)
-   - `severity`: "critical" if file is unreadable; "high" if metadata lost; "low" if minor issue
+**Action on No Match**:
+- Set `status: "pass"`, `severity: "low"`, `details: "No duplicate content_hash found in catalogue."`
+- Proceed to Check 3
 
 ---
 
-## Validation Workflow
+### Check 3: Metadata Completeness (High Priority)
 
-### Phase 1: Pre-Migration Audit
+**Purpose**: Verify all mandatory fields are populated or explicitly marked `"unknown"` (FR-015, US2).
 
-**Participants**: Content team, technical lead, designer (if print-quality check needed)
+**Mandatory Fields**:
+- `asset_id`: assigned (UUID v4) ✓
+- `content_hash`: present (64 hex chars) ✓
+- `original_or_derivative`: one of `"original"`, `"derivative"`, `"variant"` ✓
+- `provenance`: present and TOA source (see Check 1) ✓
+- `format`: present MIME type (e.g., `"image/png"`) ✓
+- `dimensions`: object with `{width, height, unit}` OR literal string `"unknown"` ✓
+- `print_suitable`: boolean (`true` or `false`) ✓
+- `alt_text`: non-empty string OR literal string `"unknown"` ✓
+- `lifecycle_status`: at least `"draft"` ✓
 
-**Input**: 12+ pilot recovered assets from TOA-280 / TOA-282
+**Method**:
+1. For each mandatory field, check: is it populated OR explicitly `"unknown"`?
+2. Count: `mandatory_fields_populated`, `mandatory_fields_missing`, `mandatory_fields_unknown`
+3. If any field is `null` / empty string / falsy (excluding `false`): FAIL
+
+**Action on Fail**:
+- Set `status: "fail"`, `severity: "high"`, `details: "Mandatory field missing: [field_name]. Populate or mark 'unknown' per FR-008."`
+- **Block publication**; content owner must correct or defer field (mark `"unknown"`)
+
+**Action on Pass**:
+- Set `status: "pass"`, `severity: "low"`, `details: "All mandatory fields populated or marked unknown. Metadata completeness: [X]/9 fields populated, [Y] marked unknown."`
+- Proceed to Check 4
+
+---
+
+### Check 4: Format Validation (High Priority)
+
+**Purpose**: Verify MIME type, dimensions, and file integrity (FR-004, FR-006).
+
+**Method**:
+1. **MIME Type Check**: Does `format` match a standard MIME type (image/*, application/pdf, etc.)?
+2. **Dimension Check**: If dimensions is an object, are `width`, `height`, and `unit` all present and numeric (width > 0, height > 0)?
+3. **File Integrity Check**: Does the stored file (in `storage_ref`) exist and have matching `content_hash`? (Verify during Blobs upload)
+
+**Action on Fail**:
+- Set `status: "fail"`, `severity: "critical"`, `details: "Format validation failed. Issue: [MIME type unsupported / dimensions invalid / file corrupted]"`
+- **Block publication**; content owner must fix format or dimensions
+
+**Action on Pass**:
+- Set `status: "pass"`, `severity: "low"`, `details: "Format valid. MIME: [format], dimensions: [width]x[height] [unit], file integrity verified."`
+- Proceed to Check 5
+
+---
+
+### Check 5: Broken Reference Detection (Conditional)
+
+**Purpose**: Verify that published asset IDs referenced by website or book pages actually exist in the catalogue (FR-014).
+
+**Scope**: This check applies ONLY if the asset is already referenced by website or book (i.e., moving from `draft` to `published` with existing usage). For new assets being added for future use, this check is skipped.
+
+**Method**:
+1. Scan website source (`src/`) and book config for references to this `asset_id` (e.g., `{assetId}`, `asset_id`, `src="assets/{id}"`)
+2. For each reference found, confirm: `asset_id` exists in catalogue AND `lifecycle_status` ≠ `"draft"`
+3. If reference found but `asset_id` doesn't exist: FAIL
+4. If reference found but `lifecycle_status` = `"draft"`: PARTIAL (warning, not critical)
+
+**Action on Fail**:
+- Set `status: "fail"`, `severity: "critical"`, `details: "Broken reference detected. Asset [asset_id] referenced by [page/component] but catalogue entry missing or draft. Resolve reference before publish."`
+- **Block publication**
+
+**Action on Pass / N/A**:
+- Set `status: "pass"`, `severity: "low"`, `details: "No broken references found (or asset not yet referenced)."`
+- Proceed to Check 6
+
+---
+
+### Check 6: Alt Text Verification (Mandatory for Published)
+
+**Purpose**: Verify accessibility compliance (WCAG 2.2 AA) before publication.
+
+**Method**:
+1. If `lifecycle_status` → `"published"`: `alt_text` MUST be present and meaningful, not generic
+2. If `alt_text` = `"unknown"`: content owner must complete before moving to published, OR explicitly defer (keep as `"draft"` for now)
+3. Check length: max 125 characters (WCAG guideline); longer alt text suggests over-description or caption misuse
+
+**Action on Fail**:
+- Set `status: "fail"`, `severity: "high"`, `details: "Alt text missing or marked 'unknown'. Complete before publishing or keep asset as 'draft'."`
+- **Block publication to `published` state**
+
+**Action on Pass**:
+- Set `status: "pass"`, `severity: "low"`, `details: "Alt text present and meets WCAG 2.2 AA guidelines: '[alt_text]'."`
+- Asset ready for publication
+
+---
+
+## 2. Validation Workflow (Sequence & Decision Tree)
+
+```text
+┌─────────────────────────────────────────┐
+│ Asset Staged for Publication Review     │
+└──────────────┬──────────────────────────┘
+               │
+               ▼
+         ┌──────────────┐
+         │ Provenance   │  (Critical)
+         │ Check        │
+         └──┬───────┬───┘
+            │       │
+         Pass│      │Fail
+            │       └──────────────────────────┐
+            │                                  │
+            ▼                                  ▼
+       ┌──────────────┐              [Block Publication]
+       │ Duplicate    │              Log: FR-019 violation
+       │ Detection    │              Owner Action: Correct or Reject
+       └──┬───────┬───┘
+          │       │
+       Pass│      │Match
+          │       └───────────────┐
+          │                       │
+          ▼                       ▼
+     ┌──────────────┐    [Flag for Review]
+     │ Metadata     │    Decision: Variant or Reject
+     │ Completeness │    Log: Duplicate detected
+     └──┬───────┬───┘    Proceed: Assuming Variant accepted
+        │       │
+     Pass│      │Fail
+        │       └──────────────────────────┐
+        │                                  │
+        ▼                                  ▼
+   ┌──────────────┐              [Block Publication]
+   │ Format       │              Log: Mandatory field missing
+   │ Validation   │              Owner Action: Complete or Defer
+   └──┬───────┬───┘
+      │       │
+   Pass│      │Fail
+      │       └──────────────────────────┐
+      │                                  │
+      ▼                                  ▼
+ ┌──────────────┐              [Block Publication]
+ │ Broken       │              Log: Format/integrity issue
+ │ Reference    │              Owner Action: Reformat or Reupload
+ └──┬───────┬───┘
+    │       │
+ Pass│      │Fail (if refs exist)
+    │       └──────────────────────────┐
+    │                                  │
+    ▼                                  ▼
+┌──────────────┐              [Block Publication]
+│ Alt Text     │              Log: Broken reference
+│ Verification │              Owner Action: Resolve reference
+└──┬───────┬───┘
+   │       │
+Pass│      │Fail
+   │       └──────────────────────────┐
+   │                                  │
+   ▼                                  ▼
+┌──────────────────────┐  [Block Publication to Published]
+│ ✅ Ready to Publish  │  Log: Alt text missing
+│                      │  Owner Action: Complete alt text
+│ lifecycle_status →   │                or Keep as Draft
+│ "published"          │
+└──────────────────────┘
+```
+
+---
+
+## 3. Validation Result Logging
+
+Each check creates a `ValidationResult` record (see data-model.md § ValidationResult). Record structure:
+
+```json
+{
+  "result_id": "UUID",
+  "asset_id": "asset-UUID",
+  "check_type": "provenance_check | duplicate_detection | metadata_completeness | format_validation | broken_reference | alt_text_verification",
+  "status": "pass | fail | partial",
+  "severity": "critical | high | low",
+  "details": "Human-readable explanation",
+  "timestamp": "ISO-8601",
+  "run_id": "batch-identifier (optional)"
+}
+```
+
+**Stored In**: Git-tracked JSON file (e.g., `.github/assets/validation-reports.json` or per-asset reports)
+
+---
+
+## 4. Operational Runbook: Asset Lifecycle
+
+### 4.1 Adding a New Asset (Intake)
+
+**Actors**: Content Owner (Ash Shaw)
+
+**Prerequisites**:
+- Asset file ready (image, vector, etc.)
+- Metadata prepared: provenance, dimensions, alt_text, credits, rights_notes (if known)
+- Catalogue schema accessible: [catalogue-schema.json](catalogue-schema.json)
 
 **Steps**:
 
-1. **Visual Comparison Pass**
-   - Compare all pilot assets against originals (Figma, website screenshots, archives)
-   - Flag any degraded or incorrect assets
-   - Document findings in validation report
+1. **Prepare Asset File**
+   - Export or finalize image file (PNG, SVG, JPEG, WebP, PDF)
+   - Verify file integrity (not corrupted)
+   - Record dimensions (width × height in pixels, or unit)
+   - Compute or note content hash (will be computed at upload)
 
-2. **Reference Map Generation**
-   - Identify all old asset paths in website code, CMS, documentation
-   - Create mapping table (old path → new recovered asset ID)
-   - Verify each old reference has a recovered asset counterpart
+2. **Gather Metadata** (Fill in template)
+   ```text
+   - Provenance: [TOA source or commissioned from X]
+   - Format: [MIME type, e.g., image/png]
+   - Dimensions: { width: N, height: M, unit: "px" }
+   - Print Suitable: [true/false] (default: false for web)
+   - Alt Text: [125 char description or "unknown" to defer]
+   - Caption: [optional label]
+   - Credits: [creator name or "unknown"]
+   - Rights Notes: [license or "unknown"]
+   - Usages: [optional contexts, e.g., website.hero]
+   ```
 
-3. **Broken-Reference Detection Pass**
-   - Test each reference mapping
-   - Identify any unrecovered assets that will break on migration
-   - Flag for manual recovery attempt or content deprecation
+3. **Upload Asset to Netlify Blobs** (Phase 1: CLI)
+   ```bash
+   netlify blobs:set toamedia:ASSET_FILENAME asset_file_path
+   # Returns: storage_ref (note it)
+   ```
 
-4. **Metadata Completeness Check**
-   - Audit all recovered assets against catalogue schema
-   - Flag missing or invalid fields
-   - Verify non-invention rule (no fabricated credits, rights, provenance)
+4. **Generate Asset ID**
+   ```bash
+   asset_id=$(uuidgen)  # Generates UUID v4
+   content_hash=$(sha256sum asset_file_path | cut -d' ' -f1)
+   ```
 
-5. **Format Validation Pass**
-   - Run format validators on all recovered assets
-   - Flag corrupted or incompatible files
-   - For print assets, verify DPI and colour space
+5. **Create Catalogue Entry**
+   - Add record to `.github/assets/catalogue.json`:
+   ```json
+   {
+     "asset_id": "UUID",
+     "content_hash": "SHA-256",
+     "original_or_derivative": "original",
+     "provenance": "...",
+     "format": "image/png",
+     "dimensions": { "width": 1920, "height": 1080, "unit": "px" },
+     "print_suitable": false,
+     "alt_text": "unknown",
+     "caption": "...",
+     "credits": "...",
+     "rights_notes": "...",
+     "usages": [],
+     "lifecycle_status": "draft",
+     "storage_ref": "netlify-blobs://toamedia/ASSET_FILENAME",
+     "created_at": "ISO-8601 now",
+     "updated_at": "ISO-8601 now"
+   }
+   ```
 
-6. **Validation Report**
-   - Summarise findings by severity (critical, high, low)
-   - List blocking issues (critical) that must resolve before migration
-   - List advisory issues (high/low) that can resolve post-launch if needed
-   - Calculate completion score: (assets passed / total assets) × 100%
+6. **Commit and Open PR**
+   ```bash
+   git add .github/assets/catalogue.json
+   git commit -m "Add asset: [caption or asset_id]"
+   git push origin feature/add-asset-{date}
+   # Open PR for review
+   ```
+
+7. **Review & Approve** (maintainer)
+   - Verify provenance is TOA source
+   - Check metadata completeness
+   - Approve and merge to `main`
+   - Asset is now `draft` in production
 
 ---
 
-### Phase 2: Remediation
+### 4.2 Publishing an Asset (Transition to Published)
 
-**For Critical Findings**:
-- Attempt manual recovery (TOA-8 scope)
-- Re-export from Figma with corrected settings
-- Verify fix with visual comparison
-- Update catalogue record
+**Actors**: Content Owner (Ash Shaw) + Maintainer (team lead)
 
-**For High Findings**:
-- Attempt to populate missing metadata from external sources
-- For missing credits/rights, mark "unknown" (non-invention rule)
-- Update catalogue with verified fields
-
-**For Low Findings**:
-- Log for post-launch resolution
-- May be deferred if migration timeline is tight
-
----
-
-### Phase 3: Sign-Off
-
-**Gate**: All critical findings resolved; high findings documented with remediation plan; validation report signed off
-
----
-
-## Operational Runbook
-
-### Common Asset Management Tasks
-
-#### Task 1: Add a New Asset to Catalogue
-
-**Scenario**: New asset created post-launch (e.g. updated logo, new article image)
+**Prerequisites**:
+- Asset is in `draft` state in catalogue
+- All validation checks passed (see Section 1)
+- Alt text completed or explicitly deferred
 
 **Steps**:
 
-1. **Prepare Asset**
-   - Save in required formats (PNG, SVG if vector; PDF if print)
-   - Verify resolution ≥72 DPI for web, 300 DPI for print
-   - Confirm colour space (RGB for web; RGB or CMYK for print)
+1. **Run Pre-Publish Validation** (automated or manual)
+   - Execute all validation checks (1-6 above)
+   - Review results; ensure all pass
+   - If any critical checks fail, return to asset owner for correction
 
-2. **Create Catalogue Record**
-   - Generate unique `asset_id` (format: `asset_<type>_<description>_<date>`)
-   - Populate required fields:
-     - `asset_id`: Unique stable identifier
-     - `original_or_derivative`: "original" (first entry) or "derivative"
-     - `provenance`: Where asset came from (e.g., "Created in Figma 2026-10-20 by Ash Shaw")
-     - `format`: Array of formats (e.g., ["SVG", "PNG"])
-     - `dimensions`: {width, height, unit} or null if unknown
-     - `print_suitable`: true/false/null
-     - `recovery_status`: "recovered"
-     - `recovery_method`: "manual_export" or source
-     - `created_at`: ISO 8601 timestamp
-     - `updated_at`: ISO 8601 timestamp
-   - Populate recommended fields:
-     - `alt_text`: Accessibility description (max 125 chars)
-     - `caption`: Human-readable label
-     - `credits`: Creator/source attribution
-     - `rights_notes`: Licensing or usage restrictions
-   - Mark unknown fields appropriately:
-     - String fields (provenance, alt_text, credits, rights_notes): use "unknown" or "unrecoverable" string
-     - Non-string fields (dimensions, print_suitable): use null
-     - Never leave fields blank
+2. **Update Catalogue Entry**
+   - Change `lifecycle_status`: `"draft"` → `"published"`
+   - Verify `updated_at` timestamp is current
 
-3. **Upload to Storage**
-   - Upload file(s) to provider (per TOA-284 provider choice)
-   - Obtain provider's asset ID or URL
-   - Record in catalogue under provider_ref (if applicable)
+3. **Commit and PR**
+   ```bash
+   git add .github/assets/catalogue.json
+   git commit -m "Publish asset: [asset_id or caption]"
+   git push origin feature/publish-asset-{date}
+   # Open PR; request approval from maintainer
+   ```
 
-4. **Validate**
-   - Visual comparison: Review against original (if derivative)
-   - Format validation: Verify file integrity
-   - Metadata check: Confirm all required fields present
-   - Reference test: If asset is used on website, test retrieval
+4. **Approval & Merge**
+   - Maintainer confirms validation results in PR
+   - Merges to `main`
+   - Deploy to production: asset now live
 
-5. **Publish**
-   - Merge catalogue record to version control (if Git-stored)
-   - Notify team of new asset availability
-   - Update any referencing pages/docs
+5. **Verification**
+   - Confirm asset is served via `/api/assets/{asset_id}` endpoint (TOA-284)
+   - Verify alt text renders in HTML output
+   - Check website/book references resolve (broken reference detection)
 
 ---
 
-#### Task 2: Update Asset Metadata
+### 4.3 Retiring an Asset (Transition to Retired)
 
-**Scenario**: Asset credits/rights discovered post-recovery; missing alt text needs to be added
+**Actors**: Content Owner (Ash Shaw) + Maintainer (team lead)
+
+**Triggers**:
+- Asset is superseded by newer version
+- Asset has accessibility or legal issues
+- Asset format no longer supported
+
+**Prerequisites**:
+- Asset is currently `published`
+- All website/book references catalogued (see Check 5: Broken Reference Detection)
 
 **Steps**:
 
-1. Locate catalogue record by `asset_id`
-2. Update field (e.g., `credits`, `rights_notes`, `alt_text`)
-3. Bump `updated_at` timestamp
-4. For materials in production, test that update doesn't break references
-5. Commit changes; notify team if change is material (e.g., rights update)
+1. **Identify References**
+   - Scan codebase for all asset_id references (search `src/` and config files)
+   - Log references in validation report or asset notes
+
+2. **Plan Migration**
+   - For each reference:
+     - Is there a replacement asset? (create or update it)
+     - If not, what should the placeholder be? (e.g., default image, text fallback)
+   - Document migration plan in PR description
+
+3. **Update Catalogue Entry**
+   - Change `lifecycle_status`: `"published"` → `"retired"`
+   - Add note to `rights_notes` or PR: "Retired on [date]; references migrated to [replacement asset]"
+   - Verify `updated_at` timestamp is current
+
+4. **Update References**
+   - In website source (`src/`), replace `asset_id` with:
+     - `replacement_asset_id` (if replacement exists), OR
+     - Placeholder (e.g., default image), OR
+     - Remove reference (if no longer needed)
+   - Verify no broken references remain
+
+5. **Commit and PR**
+   ```bash
+   git add .github/assets/catalogue.json src/...
+   git commit -m "Retire asset [asset_id]; migrate to [replacement or note]"
+   git push origin feature/retire-asset-{date}
+   # Open PR with migration plan
+   ```
+
+6. **Review & Merge**
+   - Maintainer confirms all references migrated
+   - Merges to `main`
+   - Deploy to production
+
+7. **Post-Retirement**
+   - Asset remains in catalogue for audit trail (do not delete)
+   - If restore is needed within X days (migration window), `restore_asset()` can move back to `published`
+   - After migration window (e.g., 30 days), asset can be archived or deleted (decided in TOA-286)
 
 ---
 
-#### Task 3: Tag and Search Assets
+### 4.4 Restoring an Asset (Optional; Transition from Retired to Published)
 
-**Scenario**: Content team needs to find all "hero" assets for website homepage refresh
+**Actors**: Maintainer (team lead) only
+
+**Prerequisites**:
+- Asset is currently `retired`
+- Restoration was decided (e.g., migration completed, decision reversed)
+- Fallback plan was tested (no broken references)
 
 **Steps**:
 
-1. **Via Storage Provider UI** (if visual editing available):
-   - Log into provider's visual editing UI
-   - Use search/filter by tags, metadata fields
-   - Create collection or saved search for "hero" assets
+1. **Verify Migration Completion**
+   - Confirm that all previous references have been migrated to replacement assets
+   - Run broken reference detection to ensure no dangling references to this asset
 
-2. **Via Catalogue** (if Git-stored):
-   - Query catalogue JSON by `usages` field
-   - Filter by `usages` = "website hero"
-   - Retrieve asset IDs and provider references
+2. **Update Catalogue Entry**
+   - Change `lifecycle_status`: `"retired"` → `"published"` (or `"draft"` if still under review)
+   - Add note to `rights_notes`: "Restored on [date]; reason: [brief explanation]"
+   - Verify `updated_at` timestamp is current
 
-3. **Batch Operations**:
-   - Use provider's API (if available) to bulk-tag assets
-   - Example: Tag all SVG logos with `tag:logo`, `category:branding`
+3. **Commit and PR**
+   ```bash
+   git add .github/assets/catalogue.json
+   git commit -m "Restore asset [asset_id]: [reason]"
+   git push origin feature/restore-asset-{date}
+   # Open PR; justify restoration
+   ```
 
----
-
-#### Task 4: Retire or Deprecate Asset
-
-**Scenario**: Old logo design no longer in use; new version is current
-
-**Steps**:
-
-1. Update original asset's catalogue record:
-   - Add `status` field (if tracking): "deprecated" | "current"
-   - Update `rights_notes` to note deprecation date
-   - Link to replacement via AssetRelationship (type: "replaced_by")
-
-2. Create new asset record for replacement:
-   - `asset_id`: New unique ID (e.g., `asset_logo_v3_2026`)
-   - `original_or_derivative`: Depends on source
-   - Link back to old asset via AssetRelationship
-
-3. In website code, update references:
-   - Old reference: `/assets/logo-old.svg` → `/assets/logo-new.svg`
-   - Or use redirect if provider supports it
-
-4. Validate:
-   - Test new references on website
-   - Verify old references don't break or trigger 404s (if not deprecated yet)
+4. **Review & Merge**
+   - Maintainer confirms restoration reasoning
+   - Merges to `main`
+   - Deploy to production
 
 ---
 
-#### Task 5: Recover from Backup
+## 5. Troubleshooting & Escalation
 
-**Scenario**: Asset accidentally deleted; need to restore from backup
+### Issue: "Provenance references non-TOA source"
+**Resolution**:
+- Asset owner confirms the actual source; if TOA, update provenance to correct value
+- If non-TOA, reject upload; asset cannot be added to TOA catalogue (FR-019)
 
-**Steps**:
+### Issue: "Duplicate content_hash detected"
+**Resolution**:
+- Asset owner decides:
+  - **Variant**: Upload as new asset_id; create `AssetRelationship(variant_of)`
+  - **Reject**: Discard; use existing asset instead
 
-1. Confirm backup/versioning available in storage provider
-   - GitHub (LFS): Check git history, recover from earlier commit
-   - Cloudinary: Check deletion log, restore from trash/backup
-   - Other provider: Check retention policy and recovery procedures
+### Issue: "Mandatory field missing"
+**Resolution**:
+- Asset owner populates missing field, OR
+- Explicitly marks field as `"unknown"` (acceptable if approved)
+- Resubmit asset for validation
 
-2. Restore asset to provider storage
-3. Update catalogue `updated_at` timestamp (mark recovery event)
-4. Validate restored file:
-   - Format validation (file integrity)
-   - Visual comparison (matches pre-deletion state)
-5. Notify team of recovery
+### Issue: "Alt text missing"
+**Resolution**:
+- Asset owner writes alt text before publication
+- Or keeps asset in `draft` state until alt text ready
+- Cannot publish without alt text (WCAG 2.2 AA compliance)
 
----
+### Issue: "Broken reference detected"
+**Resolution**:
+- Identify which website/book page references the asset
+- Confirm reference is correct (asset_id match)
+- If reference is wrong, correct it in source
+- If asset is correct but page is under development, keep asset `draft` until page is ready
 
-#### Task 6: Handle Metadata Dispute (Rights/Credits)
+### Issue: "File upload failed or corrupted"
+**Resolution**:
+- Recompute content_hash and storage_ref
+- Check file integrity (file not truncated, still readable)
+- Re-upload to Netlify Blobs
+- If persistent, escalate to infrastructure team
 
-**Scenario**: External party claims copyright or requests credit change
-
-**Escalation Path**:
-
-1. **Triage** (Content Lead):
-   - Confirm claim validity (is requester authorized?)
-   - Review current `credits` and `rights_notes` in catalogue
-   - Assess urgency (immediate takedown risk vs. administrative correction)
-
-2. **Investigate** (Technical Lead):
-   - Trace asset's provenance (where did it originate?)
-   - Check Figma file, archive, external references for credit/rights info
-   - Determine if catalogue record is incorrect or claim is unfounded
-
-3. **Resolve** (Project Owner Decision):
-   - If credit missing or incorrect: Update catalogue, notify team, publish correction
-   - If rights dispute: Escalate per project governance; may require asset removal pending resolution
-   - Document decision in `rights_notes` or log
-
-4. **Implement**:
-   - Update website references if needed (remove, replace, or add credit)
-   - Update catalogue; bump version if public-facing
-   - Notify original requester of resolution
-
-5. **Document**:
-   - Add entry to rights/credits audit log
-   - Update catalogue with resolution outcome
+### Escalation Path
+1. Asset owner → Content owner (Ash Shaw): metadata/provenance issues
+2. Content owner → Maintainer (team lead): validation failures, reference conflicts
+3. Maintainer → Infrastructure team: storage/delivery issues (TOA-284 owner)
 
 ---
 
-## Validation Metrics
+## 6. Maintenance Schedule
 
-**Completion Score**: (Assets passed all validations / Total assets) × 100%
+### Weekly
+- Monitor for failed uploads or validation errors
+- Respond to asset owner questions
 
-**Target Thresholds**:
-- ✅ Green (≥95%): Ready for migration to production
-- 🟡 Yellow (80–94%): Migration permitted with known issues; plan remediation
-- 🔴 Red (<80%): Too many failures; resolve blocking issues before migration
+### Monthly
+- Run catalogue-wide validation (all published assets)
+- Export/backup catalogue and assets (FR-022, TOA-286)
+- Review retired assets; decide on permanent deletion or archival
 
-**Critical Blockers** (must resolve):
-- Broken references in live website (404 risk)
-- Corrupted or unreadable files
-- Missing required catalogue fields (asset_id, provenance, format)
-- Print assets without DPI/colour-space validation
-
-**Tracking**:
-- Validation run ID (e.g., "validation_run_20261017_pilot")
-- Run date, run count (attempt #1, #2 if retesting)
-- Assets passed/failed per check type
-- Remediation actions taken
+### Quarterly
+- Review asset usage and engagement
+- Plan seasonal content (new campaigns, book updates)
+- Assess storage usage vs. limits
 
 ---
 
-## Traceability
+**Version**: 2.0 | **Updated**: 2026-12-01 | **Status**: Ready for Pilot Validation (TOA-282) and Operational Handover (TOA-286)
 
-**Functional Requirements**:
-- FR-014 (Validation workflow) → Visual comparison, broken-reference detection, metadata checks
-- FR-015 (Metadata completeness) → Metadata completeness check; non-invention rule enforced
-- FR-016 (Operational runbook) → Common task procedures (add, update, tag, retire, recover, dispute)
-- FR-017 (Maintenance procedures) → Escalation paths and ongoing operational practices
-
-**Related Linear Issues**:
-- TOA-279 → This document; validation approach definition
-- TOA-282 → Performs validation (using this checklist)
-- TOA-286 → Operational handover and training (uses runbook section)
-
----
-
-**Version**: 1.0-phase1 | **Phase**: 1 Design (US4) | **Status**: Ready for pilot validation (TOA-282)
+**Reference**: `.github/specs/002-media-library/spec.md` v2.0 (FR-014–017, US4)

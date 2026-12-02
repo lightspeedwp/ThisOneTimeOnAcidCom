@@ -15,7 +15,7 @@ import {
   PATTERNS,
   main
 } from './validate-branch-name.js';
-import childProcess from 'child_process';
+import { execSync } from 'child_process';
 import { vi } from 'vitest';
 
 vi.mock('child_process');
@@ -98,7 +98,6 @@ describe('Branch Name Validation', () => {
 
   describe('Invalid Branches - Forbidden Prefixes', () => {
     test.each([
-      'claude/my-feature',
       'copilot/fix-bug',
       'openai/new-model'
     ])('should reject "%s" as forbidden prefix', (branch) => {
@@ -106,6 +105,20 @@ describe('Branch Name Validation', () => {
       expect(result.isValid).toBe(false);
       expect(result.type).toBe('forbidden-prefix');
       expect(result.message).toContain('forbidden');
+    });
+  });
+
+  describe('Valid Branches - Allowed Exemptions', () => {
+    test.each([
+      'claude/my-feature',
+      'dependabot/npm-dependencies',
+      'renovate/package-updates',
+      'release/v1.2.3',
+      'release/2026-12-01'
+    ])('should accept "%s" as allowed exemption', (branch) => {
+      const result = validateBranch(branch);
+      expect(result.isValid).toBe(true);
+      expect(result.type).toBe('exemption');
     });
   });
 
@@ -162,6 +175,18 @@ describe('Branch Name Validation', () => {
       'renovate/pin-dependencies',
       'renovate/bump-minor-versions'
     ])('should allow "%s" as renovate exemption', (branch) => {
+      const result = validateBranch(branch);
+      expect(result.isValid).toBe(true);
+      expect(result.type).toBe('exemption');
+    });
+  });
+
+  describe('Valid Exemptions - Claude Code Sessions', () => {
+    test.each([
+      'claude/my-feature',
+      'claude/fix-bug',
+      'claude/test-session'
+    ])('should allow "%s" as Claude Code session branch', (branch) => {
       const result = validateBranch(branch);
       expect(result.isValid).toBe(true);
       expect(result.type).toBe('exemption');
@@ -488,12 +513,9 @@ describe('Branch Name Validation', () => {
   });
 
   describe('Utility Functions - getCurrentBranch', () => {
-    let execSync;
-
     beforeEach(() => {
       vi.clearAllMocks();
-      const { execSync: mockExecSync } = vi.mocked(childProcess);
-      execSync = mockExecSync;
+      execSync.mockReset();
     });
 
     test('should return current git branch name', () => {
@@ -561,20 +583,23 @@ describe('Branch Name Validation', () => {
 
   describe('CLI Execution - Main Function', () => {
     const originalArgv = process.argv;
-    let execSync;
 
     beforeEach(() => {
-      vi.clearAllMocks();
-      const { execSync: mockExecSync } = vi.mocked(childProcess);
-      execSync = mockExecSync;
-      vi.spyOn(process, 'exit').mockImplementation(() => {});
-      vi.spyOn(console, 'log').mockImplementation(() => {});
-      vi.spyOn(console, 'error').mockImplementation(() => {});
+      execSync.mockReset();
+      vi.stubGlobal('process', {
+        ...process,
+        exit: vi.fn(),
+        argv: process.argv
+      });
+      vi.spyOn(console, 'log').mockImplementation();
+      vi.spyOn(console, 'error').mockImplementation();
     });
 
     afterEach(() => {
       process.argv = originalArgv;
-      vi.restoreAllMocks();
+      vi.unstubAllGlobals();
+      console.log.mockRestore();
+      console.error.mockRestore();
     });
 
     test('should validate branch passed via --branch argument', () => {

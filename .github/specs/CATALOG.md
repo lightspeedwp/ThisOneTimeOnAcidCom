@@ -1,22 +1,29 @@
 # Specification Catalog
 
-Complete index of all active and archived specifications for ThisOneTimeOnAcidCom repository governance and feature development.
+Complete index of all active and archived specifications for
+ThisOneTimeOnAcidCom repository governance and feature development.
 
 ---
 
 ## Active Specifications
 
 | ID | Feature | Title | Status | Owner | Created | Updated | Link |
-|---|---|---|---|---|---|---|---|
-| 001 | repo-governance-toa-241 | Repository Governance, Layout and Agentic Workflows | Implementation | @ashley | 2026-10-17 | 2026-10-17 | [.github/specs/001-repo-governance-layout-and-agentic-workflows/](./001-repo-governance-layout-and-agentic-workflows/) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 001 | repo-governance-toa-241 | Repository Governance, Layout and Agentic Workflows | Complete | @ashley | 2026-10-17 | 2026-11-09 | [.github/specs/001-repo-governance-layout-and-agentic-workflows/](./001-repo-governance-layout-and-agentic-workflows/) |
+| 002 | media-library | TOA Media Library Strategy and Asset Recovery | Draft | @ashley | 2026-10-17 | 2026-10-18 | [.github/specs/002-media-library/](./002-media-library/) |
+| 003 | guidelines-refactor | Guidelines Refactor (TOA-358) | Implemented | @ashley | 2026-10-24 | 2026-10-24 | [.github/specs/003-refactor-guidelines/](./003-refactor-guidelines/) |
+| 004 | book-website-make | Book Website Figma Make Prompt Pack | Draft | @ashley | 2026-11-09 | 2026-11-09 | [.github/specs/004-book-website-make/](./004-book-website-make/) |
+| 005 | reader-access | Reader Access: Email Verification, Session Management, Recovery | In Progress (see tasks.md "Remaining to finish") | @ashley | 2026-11-12 | 2026-11-26 | [.github/specs/005-reader-access/](./005-reader-access/) |
+| 007 | book-distribution | Book Distribution Pages (Newsletter, Read the Draft, Ebook) | Draft | @ashley | 2026-12-01 | 2026-12-01 | [.github/specs/007-book-distribution-pages/](./007-book-distribution-pages/) |
 
 ---
 
 ## Specification Template
 
-Each specification lives in `.github/specs/{NNN-feature-slug}/` with this structure:
+Each specification lives in `.github/specs/{NNN-feature-slug}/` with this
+structure:
 
-```
+```text
 .github/specs/{NNN-feature-slug}/
 ├── spec.md               ← Requirements, user stories, acceptance criteria
 ├── plan.md               ← Technical design, architecture, technology choices
@@ -29,9 +36,11 @@ Each specification lives in `.github/specs/{NNN-feature-slug}/` with this struct
 ├── contracts/            ← (Optional) API specs, interfaces, test contracts
 ├── data-model.md         ← (Optional) Entity definitions and relationships
 └── quickstart.md         ← (Optional) Integration scenarios and setup guide
-```
 
-**Numbering:** Specifications are numbered sequentially (001, 002, 003…) in the order they are created. The next new specification will be 002.
+```text
+
+**Numbering:** Specifications are numbered sequentially (001, 002, 003…) in the
+order they are created. The next new specification will be 005.
 
 ---
 
@@ -40,27 +49,36 @@ Each specification lives in `.github/specs/{NNN-feature-slug}/` with this struct
 ### Find a Specification
 
 1. **Browse the Active Specifications table** above to find by feature name, status, or owner
-2. **Click the link** in the rightmost column to open the specification directory
-3. **Start with `spec.md`** — it defines requirements and acceptance criteria
+
+1. **Click the link** in the rightmost column to open the specification directory
+
+1. **Start with `spec.md`** — it defines requirements and acceptance criteria
 
 ### Create a New Specification
 
 Run the Spec Kit workflow in Claude Code:
 
-```
+```text
 /speckit-specify
-```
+
+```text
 
 This will:
-1. Create a new numbered directory (`.github/specs/{NNN-new-feature}/`)
-2. Generate `spec.md` with your requirements
-3. Output the path and next steps
 
-Then continue with `/speckit-clarify`, `/speckit-plan`, and `/speckit-tasks` as needed.
+1. Create a new numbered directory (`.github/specs/{NNN-new-feature}/`)
+
+1. Generate `spec.md` with your requirements
+
+1. Output the path and next steps
+
+Then continue with `/speckit-clarify`, `/speckit-plan`, and `/speckit-tasks` as
+needed.
 
 ### Archive a Specification
 
-When a specification is complete and delivered (merged to main), move its directory to `.github/specs/archive/{NNN-feature-slug}/` and update this catalog, moving the row to an "Archived Specifications" section below.
+When a specification is complete and delivered (merged to main), move its
+directory to `.github/specs/archive/{NNN-feature-slug}/` and update this
+catalog, moving the row to an "Archived Specifications" section below.
 
 ---
 
@@ -72,5 +90,5 @@ When a specification is complete and delivered (merged to main), move its direct
 
 ---
 
-*Last updated: 2026-10-17*
-*Next specification number: 002*
+*Last updated: 2026-12-01*
+*Next specification number: 008*

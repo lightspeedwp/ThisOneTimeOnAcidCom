@@ -2,11 +2,11 @@
  * test-server-handler.test.js — Tests for HTTP server handler functions.
  */
 
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import fs from 'fs';
 import path from 'path';
 import os from 'os';
 import * as handler from './test-server-handler.js';
+import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
 
 describe('test-server-handler', () => {
   let mockRes;

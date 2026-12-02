@@ -13,21 +13,66 @@ import {
   main
 } from './validate-push-branch.js';
 import { Readable } from 'stream';
-import childProcess from 'child_process';
+import { execSync, execFileSync } from 'child_process';
 import * as fs from 'fs';
 import { vi } from 'vitest';
 
 vi.mock('child_process');
 
 describe('validate-push-branch', () => {
-  let execSync;
-  let execFileSync;
-
   beforeEach(() => {
     vi.clearAllMocks();
-    const { execSync: mockExecSync, execFileSync: mockExecFileSync } = vi.mocked(childProcess);
-    execSync = mockExecSync;
-    execFileSync = mockExecFileSync;
+
+    // Default mock for execSync: return valid branch name or throw for detached HEAD
+    execSync.mockImplementation((cmd, options) => {
+      if (cmd.includes('symbolic-ref')) {
+        throw new Error('fatal: symbolic-ref returned');
+      }
+      if (cmd.includes('rev-parse')) {
+        return 'feat/default-branch\n';
+      }
+      return '';
+    });
+
+    // Default mock for execFileSync: implement branch validation logic
+    execFileSync.mockImplementation((cmd, args) => {
+      if (Array.isArray(args) && args.length > 2) {
+        const branch = args[args.length - 1];
+
+        // Check forbidden prefixes
+        if (branch.startsWith('claude/') || branch.startsWith('copilot/') || branch.startsWith('openai/')) {
+          const error = new Error(`Invalid branch name: ${branch}`);
+          error.status = 1;
+          throw error;
+        }
+
+        // Check if base branch (exempt)
+        if (['main', 'develop', 'staging', 'production'].includes(branch)) {
+          return '';
+        }
+
+        // Check special branches
+        if (branch.startsWith('dependabot/') || branch.startsWith('renovate/')) {
+          return '';
+        }
+
+        // Check standard branch pattern: type/name(-additional-parts)
+        // Example: feat/my-feature, fix/bug-123, docs/readme
+        const standardPattern = /^[a-z][a-z0-9]*\/[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
+        const releaseVersionPattern = /^release\/v\d+\.\d+\.\d+(-[a-z0-9]+(\.[a-z0-9]+)*)?$/;
+        const releaseDatePattern = /^release\/\d{4}-\d{2}-\d{2}$/;
+
+        if (standardPattern.test(branch) || releaseVersionPattern.test(branch) || releaseDatePattern.test(branch)) {
+          return '';
+        }
+
+        // Invalid branch pattern
+        const error = new Error(`Invalid branch name: ${branch}`);
+        error.status = 1;
+        throw error;
+      }
+      return '';
+    });
   });
 
   describe('extractBranchName', () => {
@@ -62,38 +107,6 @@ describe('validate-push-branch', () => {
   });
 
   describe('validateBranch', () => {
-    beforeEach(() => {
-      // Set up mock to validate branches by calling the actual validation script
-      execFileSync.mockImplementation((cmd, args) => {
-        // Simulate the validation script's behavior
-        const branch = args[2];
-        // Check forbidden prefixes
-        if (branch?.startsWith('claude/') || branch?.startsWith('openai/') || branch?.startsWith('copilot/')) {
-          const error = new Error('Branch validation failed');
-          error.status = 1;
-          throw error;
-        }
-        // Check exemptions (dependabot, renovate)
-        if (/^(dependabot|renovate)\//.test(branch)) {
-          return '';
-        }
-        // Check release versions
-        if (/^release\/v\d+\.\d+\.\d+/.test(branch)) {
-          return '';
-        }
-        if (/^release\/\d{4}-\d{2}-\d{2}$/.test(branch)) {
-          return '';
-        }
-        // Standard pattern: type/description-with-hyphens (at least one hyphen required)
-        if (!/^[a-z][a-z0-9]*\/[a-z][a-z0-9]*(-[a-z0-9]+)+$/.test(branch)) {
-          const error = new Error('Invalid branch name pattern');
-          error.status = 1;
-          throw error;
-        }
-        return '';
-      });
-    });
-
     test('returns valid result for allowed branches', () => {
       const result = validateBranch('feat/my-feature');
       expect(result.valid).toBe(true);
@@ -130,37 +143,6 @@ describe('validate-push-branch', () => {
   });
 
   describe('integration scenarios', () => {
-    beforeEach(() => {
-      // Set up mock validation
-      execFileSync.mockImplementation((cmd, args) => {
-        const branch = args[2];
-        // Check forbidden prefixes
-        if (branch?.startsWith('claude/') || branch?.startsWith('openai/') || branch?.startsWith('copilot/')) {
-          const error = new Error('Branch validation failed');
-          error.status = 1;
-          throw error;
-        }
-        // Check exemptions (dependabot, renovate)
-        if (/^(dependabot|renovate)\//.test(branch)) {
-          return '';
-        }
-        // Check release versions
-        if (/^release\/v\d+\.\d+\.\d+/.test(branch)) {
-          return '';
-        }
-        if (/^release\/\d{4}-\d{2}-\d{2}$/.test(branch)) {
-          return '';
-        }
-        // Standard pattern: type/description-with-hyphens (at least one hyphen required)
-        if (!/^[a-z][a-z0-9]*\/[a-z][a-z0-9]*(-[a-z0-9]+)+$/.test(branch)) {
-          const error = new Error('Invalid branch name pattern');
-          error.status = 1;
-          throw error;
-        }
-        return '';
-      });
-    });
-
     test('validates release branches', () => {
       const result = validateBranch('release/v2.0.0');
       expect(result.valid).toBe(true);
@@ -267,11 +249,6 @@ describe('validate-push-branch', () => {
   });
 
   describe('getCurrentBranch', () => {
-    beforeEach(() => {
-      // Set up mock to return current branch
-      execSync.mockReturnValue('feat/current-branch\n');
-    });
-
     test('returns current branch name or null', () => {
       const branch = getCurrentBranch();
       // Should either return a branch name or null in detached HEAD state
@@ -295,40 +272,6 @@ describe('validate-push-branch', () => {
   });
 
   describe('processPushLines', () => {
-    beforeEach(() => {
-      // Reset mock for each test
-      execFileSync.mockClear();
-      execSync.mockClear();
-      // Set up proper validation mock
-      execFileSync.mockImplementation((cmd, args) => {
-        const branch = args[2];
-        // Check forbidden prefixes
-        if (branch?.startsWith('claude/') || branch?.startsWith('openai/') || branch?.startsWith('copilot/')) {
-          const error = new Error('Branch validation failed');
-          error.status = 1;
-          throw error;
-        }
-        // Check exemptions (dependabot, renovate)
-        if (/^(dependabot|renovate)\//.test(branch)) {
-          return '';
-        }
-        // Check release versions
-        if (/^release\/v\d+\.\d+\.\d+/.test(branch)) {
-          return '';
-        }
-        if (/^release\/\d{4}-\d{2}-\d{2}$/.test(branch)) {
-          return '';
-        }
-        // Standard pattern: type/description-with-hyphens (at least one hyphen required)
-        if (!/^[a-z][a-z0-9]*\/[a-z][a-z0-9]*(-[a-z0-9]+)+$/.test(branch)) {
-          const error = new Error('Invalid branch name pattern');
-          error.status = 1;
-          throw error;
-        }
-        return '';
-      });
-    });
-
     test('resolves and validates the current branch for a HEAD push', () => {
       const currentBranch = 'feat/current-branch';
       execSync.mockReturnValue(`refs/heads/${currentBranch}\n`);
@@ -479,39 +422,6 @@ describe('validate-push-branch', () => {
   });
 
   describe('error paths and recovery', () => {
-    beforeEach(() => {
-      // Set up execSync mock for getCurrentBranch calls
-      execSync.mockReturnValue('feat/current-branch\n');
-      // Set up mock validation for error path tests
-      execFileSync.mockImplementation((cmd, args) => {
-        const branch = args[2];
-        // Check forbidden prefixes
-        if (branch?.startsWith('claude/') || branch?.startsWith('openai/') || branch?.startsWith('copilot/')) {
-          const error = new Error('Branch validation failed');
-          error.status = 1;
-          throw error;
-        }
-        // Check exemptions (dependabot, renovate)
-        if (/^(dependabot|renovate)\//.test(branch)) {
-          return '';
-        }
-        // Check release versions
-        if (/^release\/v\d+\.\d+\.\d+/.test(branch)) {
-          return '';
-        }
-        if (/^release\/\d{4}-\d{2}-\d{2}$/.test(branch)) {
-          return '';
-        }
-        // Standard pattern: type/description-with-hyphens (at least one hyphen required)
-        if (!/^[a-z][a-z0-9]*\/[a-z][a-z0-9]*(-[a-z0-9]+)+$/.test(branch)) {
-          const error = new Error('Invalid branch name pattern');
-          error.status = 1;
-          throw error;
-        }
-        return '';
-      });
-    });
-
     test('validateBranch handles copilot forbidden prefix', () => {
       const result = validateBranch('copilot/feature');
       expect(result.valid).toBe(false);

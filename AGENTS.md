@@ -1,41 +1,131 @@
 # Agent instructions — ThisOneTimeOnAcid
 
 > Repository-specific instructions for AI coding agents working on
-> [lightspeedwp/ThisOneTimeOnAcidCom](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom).
+>
+[lightspeedwp/ThisOneTimeOnAcidCom](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom).
 > Human contributors should also read [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Every statement in this file is meant to be checkable against the repository. Where the repository contradicts itself, the contradiction is recorded under [Unresolved decisions](#unresolved-decisions-owner-confirmation-required) rather than settled here.
+Every statement in this file is meant to be checkable against the repository.
+Where the repository contradicts itself, the contradiction is recorded under
+[Unresolved decisions](#unresolved-decisions-owner-confirmation-required) rather
+than settled here.
 
-> **Note:** This file was updated 16 October 2026 to reflect current test infrastructure and validated command baseline. Previous version (from 3 October 2026) claimed testing infrastructure did not exist; it does. See [Commands validated so far](#commands-validated-so-far) for current status.
+> **Note:** This file was updated 16 October 2026 to reflect current test
+> infrastructure and validated command baseline. Previous version (from
+> 3 October 2026) claimed testing infrastructure did not exist; it does. See
+> [Commands validated so far](#commands-validated-so-far) for current status.
 
 ## Sources of truth
 
-All authoritative design and development guidance lives in [`guidelines/`](guidelines/). Agents must read it before making changes. These files define their own reading order, so follow that rather than inventing one:
+All authoritative design and development guidance lives in
+[`guidelines/`](guidelines/). Agents must read it before making changes. These
+files define their own reading order, so follow that rather than inventing one:
 
-1. **[guidelines/README.md](guidelines/README.md)** — directory index and the **required reading order** (Steps 1–7).
-2. **[guidelines/Guidelines.md](guidelines/Guidelines.md)** — Step 1 of that order: critical rules, bundler workarounds, folder conventions and the default AI workflow.
-3. **[guidelines/ARCHITECTURE.md](guidelines/ARCHITECTURE.md)** — component taxonomy and file-location mapping.
-4. **[guidelines/css-architecture.md](guidelines/css-architecture.md)** — BEM CSS rules. See the [Tailwind contradiction](#unresolved-decisions-owner-confirmation-required) below.
-5. **[guidelines/changelog.md](guidelines/changelog.md)** — changelog format and protection rules.
+1. **[guidelines/README.md](guidelines/README.md)** — directory index and the
+   **required reading order** (Steps 1–7).
+
+1. **[guidelines/Guidelines.md](guidelines/Guidelines.md)** — Step 1 of that
+   order: critical rules, bundler workarounds, folder conventions and the
+   default AI workflow.
+
+1. **[guidelines/ARCHITECTURE.md](guidelines/ARCHITECTURE.md)** — component
+   taxonomy and file-location mapping.
+
+1. **[guidelines/css-architecture.md](guidelines/css-architecture.md)** — BEM
+   CSS rules. See the [Tailwind
+   contradiction](#unresolved-decisions-owner-confirmation-required) below.
+
+1. **[guidelines/changelog.md](guidelines/changelog.md)** — changelog format and
+   protection rules.
 
 ### Design tokens and theme
 
-- **[guidelines/design-tokens/](guidelines/design-tokens/)** — colours, typography, spacing and animations
-- **[guidelines/dark-mode-implementation.md](guidelines/dark-mode-implementation.md)** — light/dark theme system
-- **[guidelines/component-dark-mode.md](guidelines/component-dark-mode.md)** — per-component theme patterns
+- **[guidelines/design-tokens/](guidelines/design-tokens/)** — colours,
+  typography, spacing and animations
+- **[Design Token Reference](guidelines/design-token-reference.md)** (D4 Decision) — approved token taxonomy, naming conventions, and component usage patterns per Ash Shaw's design system
+- **[guidelines/dark-mode-implementation.md](guidelines/dark-mode-implementation.md)**
+  — light/dark theme system
+- **[guidelines/component-dark-mode.md](guidelines/component-dark-mode.md)** —
+  per-component theme patterns
 
 ### Data system
 
-- **[src/app/data/README.md](src/app/data/README.md)** — centralised mock data. All UI content must come from `src/app/data/mock/` (written as `/data/mock` in the guidelines), never hardcoded. Editorial content (journal entries, articles, manuscript chapters) resides in `content/`.
+- **[src/app/data/README.md](src/app/data/README.md)** — centralised mock data.
+  All UI content must come from `src/app/data/mock/` (written as `/data/mock` in
+  the guidelines), never hardcoded. Editorial content (journal entries,
+  articles, manuscript chapters) resides in `content/`.
 
 ### Spec Kit (spec-driven development)
 
 - **[.specify/](.specify/)** — Spec Kit templates, scripts and workflows
 - **[.gemini/commands/](.gemini/commands/)** — Gemini CLI Spec Kit commands (`.toml` files)
+- **[.agents/skills/](.agents/skills/)** — Codex Spec Kit skills (`$speckit-specify`)
+- **[.claude/skills/](.claude/skills/)** — Claude Code Spec Kit skills (`/speckit-specify`)
+- **[.codex/README.md](.codex/README.md)** — configuration and integration maintenance
+
+**Spec location:** Create all feature specifications, plans, tasks and related
+artefacts under `.github/specs/<NNN-short-name>/`, never a root `specs/` folder.
+Read `.specify/init-options.json` → `specifyFeatureDirectory` as the repository's
+spec root (`.github/specs`). Scan that directory for existing feature numbers;
+`001`, `002`, and `003` (Guidelines Refactor — TOA-358) already exist. Reuse
+the appropriate existing directory when continuing a feature. Persist the full
+feature directory in `.specify/feature.json` so downstream commands resolve the
+same location. Root `specs/` defaults in upstream documentation do not override
+this repository rule. An explicit `SPECIFY_FEATURE_DIRECTORY` must also resolve
+beneath the configured `.github/specs/` root. Before any artifact or feature-state
+write, canonicalize the root and candidate (including `..` segments and symlinks
+in existing ancestors), require containment by path components, and reject write
+paths redirected outside the feature directory by artifact symlinks. Reject
+out-of-root paths unless the user explicitly approves an intentional exception
+whose destination and validation coverage have been defined and verified. A path
+override alone is not approval. Apply this gate in every specify workflow.
+Spec directory numbering never determines the Git branch.
+
+### Shared skills and agent roles
+
+Custom skills live in [.agents/skills/](.agents/skills/). Shared agent role
+instructions live in [.agents/roles/](.agents/roles/); native definitions in
+`.claude/agents/`, `.gemini/agents/` and `.codex/agents/` load them before acting.
+Claude's custom skill directories link to the shared source. Keep Spec Kit's
+generated skills and manifests in their installer-managed locations.
+See [.agents/README.md](.agents/README.md) for discovery and maintenance.
+
+### Branch check before every task
+
+Before editing files or running a workflow that writes files:
+
+1. Inspect `git status --short` and `git branch --show-current`.
+2. Read [.agents/skills/branch-validation/SKILL.md](.agents/skills/branch-validation/SKILL.md)
+   and [.agents/roles/branches-agent.md](.agents/roles/branches-agent.md).
+   Codex can invoke this skill explicitly with `$branch-validation`.
+3. Use a task branch whose exact name Ash supplied or approved. If none was
+   supplied, propose a meaningful `{type}/{scope}-{title}` name and obtain
+   approval before creating or switching branches. Do not default to `codex/`
+   or generate an agent/session branch name. An existing valid name alone does
+   not authorise putting unrelated work on that branch.
+4. Validate the proposed name with
+   `npm run validate:branch-name -- --branch <approved-name>` before creation,
+   then run `npm run validate:branch-name` on the checked-out branch before
+   edits. Stop on failure. Do not edit on `main` or detached HEAD.
+5. Preserve uncommitted work when switching. Never stash, discard, rename or
+   delete branches without authorisation. Use the branch agent's base-branch
+   policy: all work branches derive from `main` (the repository's default and deployment branch).
+
+The deterministic authority is `scripts/validate-branch-name.js`. The existing
+Lefthook pre-commit and pre-push checks provide local enforcement; ensure hooks
+are installed with `npm exec -- lefthook install` after dependency installation.
+Never bypass them using `--no-verify` or `LEFTHOOK=0` to get an invalid name through.
+
+These rules also apply to Spec Kit. Numbered `specs/NNN-name` directories and
+`BRANCH_NAME` output from `create-new-feature.sh` identify features; they are not
+permission to create a Git branch. Keep spec numbering independent of the
+approved Git branch. Do not install or invoke a branch-creating extension as a
+way around this check.
 
 ### Path convention used in the guidelines
 
-The guidelines were written for Figma Make and use root-style paths. In this repository they map as follows:
+The guidelines were written for Figma Make and use root-style paths. In this
+repository they map as follows:
 
 | Path in guidelines | Actual repository path |
 |---|---|
@@ -54,35 +144,69 @@ The guidelines were written for Figma Make and use root-style paths. In this rep
 |---|---|---|
 | Framework | React 18.3.1 (peer dependency) + Vite 6 | `package.json`, `vite.config.ts` |
 | Language | TypeScript | `typescript` dev dependency, `src/app/tsconfig.json` |
-| Styling | Semantic BEM CSS per the guidelines; Tailwind CSS v4 is still installed and loaded | `src/styles/`, `vite.config.ts` |
+| Runtime | Node.js 24 LTS target | `.nvmrc`, `engines.node` in `package.json`, `src/app/netlify.toml` |
+| Styling | Semantic BEM CSS (Tailwind removed) | `src/styles/` (BEM blocks, components, effects, patterns, tokens), `postcss.config.mjs` empty, `guidelines/css-architecture.md` |
 | UI primitives | Radix UI, shadcn/ui patterns, MUI | `package.json` |
 | Icons | Phosphor, Lucide | `package.json` |
 | Animation | Motion | `package.json` |
 | Routing | React Router v7 | `package.json` |
-| Data | Static mock data — no backend, no Supabase | `src/app/data/` |
-| Hosting | Netlify (static SPA) | Netlify site build settings |
-| Package manager | **npm** (see below) | `package-lock.json`, Netlify build command |
+| Data | Static mock data (current); canonical backend stack defined below | `src/app/data/` |
+| Hosting | Netlify (static SPA, current deployment) | Netlify site build settings |
+| Package manager | **npm** (npm-only) | `package-lock.json`, no pnpm/yarn lockfiles, Netlify build command |
+
+**Canonical Backend Stack (D6 Decision):** For future integration, the approved backend architecture is:
+- **Serverless:** Vercel Functions (AWS Lambda runtime, auto-scaling)
+- **Database:** Supabase PostgreSQL (managed, real-time subscriptions)
+- **API Layer:** tRPC with Next.js API routes (type-safe RPCs)
+- **Deployment:** Vercel + GitHub Actions (continuous deployment)
+- **ORM:** Prisma (type-safe database access)
+
+See [Backend Integration & Deployment](guidelines/backend-integration-deployment.md) for canonical stack, documented alternatives, and integration patterns per D6 decision.
 
 ### Package manager
 
-The current evidence points to **npm**:
+## npm is the only package manager for this repository
 
-- `package-lock.json` (lockfile v3) is the only lockfile committed. There is no `pnpm-lock.yaml` or `yarn.lock`.
-- The Netlify site's build command is `npm run build`.
-- The root [README.md](README.md) tells contributors to run `npm i` and `npm run dev`.
-- The dependency-validation workflow pairs `package.json` with `package-lock.json`.
+- `package-lock.json` (lockfile v3) is the only lockfile committed. There is no
+  `pnpm-lock.yaml` or `yarn.lock`.
+- The Netlify site's build command is `npm run build` (updated in
+  `src/app/netlify.toml` on 18 Oct 2026).
+- The root [README.md](README.md) tells contributors to run `npm ci` and `npm
+  run dev`.
+- The dependency-validation workflow pairs `package.json` with
+  `package-lock.json`.
 
-Some leftover pnpm configuration remains: `pnpm-workspace.yaml`, a `pnpm.overrides` block in `package.json` (pinning `vite` to 6.3.5) and `command = "pnpm run build"` in `src/app/netlify.toml`. npm ignores `pnpm.overrides`, and `package-lock.json` resolves `vite` to 6.4.3. Do not add a second lockfile or switch managers without owner confirmation.
+All pnpm artefacts have been removed (18 October 2026):
+
+- ✅ Deleted `pnpm-workspace.yaml`
+- ✅ Deleted `pnpm-lock.yaml` (replaced by `package-lock.json`)
+- ✅ Removed `pnpm.overrides` block from `package.json`
+- ✅ Updated `src/app/netlify.toml` to use `npm run build` and Node 24, npm 11
+
+Do not add a second lockfile or switch managers without owner confirmation.
 
 ### Node.js runtime
 
-The repository does **not** pin a Node.js version. There is no `.nvmrc`, no `.node-version` and no `engines` field. `src/app/netlify.toml` sets `NODE_VERSION = "18"`, but Netlify does not read that file (see [Deployment](#deployment-netlify)). This file therefore makes no claim about a minimum Node version. Check a production deploy log to see which version Netlify actually uses.
+**Node.js 24 LTS is the intended runtime** (18 October 2026, T012 — Phase 2
+Foundational):
+
+- ✅ `.nvmrc` contains `24`; contributors using nvm select it with `nvm use`
+- ✅ `package.json` has `engines.node` field: `">=24"`
+- ✅ `src/app/netlify.toml` sets `NODE*VERSION = "24"` and `NPM*VERSION = "11"`
+- ✅ README.md documents the Node.js 24 requirement
+
+The `.nvmrc` file is an opt-in selector; it does not enforce the runtime.
+`engines.node: ">=24"` allows Node.js 24 and later major versions. npm normally
+warns on an incompatible version rather than rejecting installation unless
+`engine-strict` is enabled. The Netlify version setting applies when that
+configuration file is active (see [Deployment](#deployment-netlify)).
 
 ---
 
 ## Available scripts
 
-These scripts are **defined** in [`package.json`](package.json) and have been validated.
+These scripts are **defined** in [`package.json`](package.json) and have been
+validated.
 
 | Script | Command | Purpose | Status |
 |---|---|---|---|
@@ -92,9 +216,9 @@ These scripts are **defined** in [`package.json`](package.json) and have been va
 | `journal:validate` | `tsx scripts/parse-journal-markdown.ts --validate-only` | Validate journal markdown without writing output | ✅ Working |
 | `journal:check-links` | `tsx scripts/check-journal-links.ts` | Check journal link integrity | ✅ Working |
 | `test` | `npm run test:unit && npm run test:build && npm run test:e2e` | Run all test suites (unit, build, e2e) | ⚠️ Partial |
-| `test:unit` | `jest` | Jest unit tests | ⚠️ Config issue |
-| `test:unit:watch` | `jest --watch` | Jest in watch mode | ⚠️ Config issue |
-| `test:unit:coverage` | `jest --coverage` | Jest with coverage report | ⚠️ Config issue |
+| `test:unit` | `jest` | Jest unit tests | ✅ Working |
+| `test:unit:watch` | `jest --watch` | Jest in watch mode | ✅ Working |
+| `test:unit:coverage` | `jest --coverage` | Jest with coverage report | ✅ Working |
 | `test:build` | `npm run build && bats tests/build.bats` | Build verification with Bats | ✅ Working |
 | `test:e2e` | `playwright test` | Playwright end-to-end tests | ⚠️ Browser install needed |
 | `test:e2e:debug` | `playwright test --debug` | Playwright in debug mode | ⚠️ Browser install needed |
@@ -105,23 +229,87 @@ Run them with npm, for example `npm run build`.
 
 ## Commands validated so far
 
-**Baseline validation run on 16 October 2026, commit `070b296`, Node 24.21.0, npm 11.19.0.** Lock file was out of sync with package.json and has been updated.
+**Baseline validation run on 18 October 2026, commit
+build/repo-governance-continue-spec-001, Node 22.22.0, npm 10.9.4.** Jest ESM
+configuration validated; Vitest fallback added; pnpm cleaned; Node.js 24 pinning
+complete.
+
+### Test Infrastructure Baseline
+
+| Test Runner | Framework | Status | Baseline | Config |
+|---|---|---|---|---|
+| Jest | @swc/jest | ✅ Working | 588 tests passing (11 suites) | `jest.config.js` with ESM via @swc/core |
+| Vitest | `vitest` | ✅ Installed | Fallback runner; no UI package declared | `vitest.config.ts` with matching Jest discovery patterns |
+| Speckit | node --test | ⚠️ 103/104 | 103 pass, 1 fail (acceptance) | Regression test suite for spec creation → plan → tasks pipeline |
+| Bats | shell tests | ✅ Working | Build verification | `tests/build.bats` validates Vite build output |
+| Playwright | e2e tests | ⚠️ Requires setup | Command structure valid | Browser not installed in CI agent env |
+
+### Commands Validation
 
 | Command | Result | Notes |
 |---|---|---|
-| `npm ls --depth=0` | ✅ Passed | No missing or invalid packages after lock file sync |
-| `npm run build` | ✅ Passed (8.28s) | Production build succeeds; bundle sizes normal |
-| `npm run validate:branch-name -- --branch epic/repo-governance-toa-241` | ✅ Passed | Branch naming validation working |
-| `npm run test:build` | ✅ Passed | Bats build tests pass; validates Vite build integrity |
-| `node --test tests/speckit.test.mjs` | ⚠️ 103 pass, 1 fail | Previously 93 pass, 11 fail. Improvement from lock file update. Single failure: template resolution precedence test |
-| `npm run test:unit` | ❌ Failed | Jest config: ESM import syntax error in `scripts/validate-branch-name.test.js`. Needs Jest ESM or CommonJS transpile configuration |
-| `npm run test:e2e` | ⚠️ Requires setup | Playwright browser not installed in agent environment; command structure valid |
-| `npm run journal:validate` | ✅ Passed | Validates 8 files successfully; paths fixed from `journal-content/` to `content/journal/` |
-| `npm run journal:check-links` | ✅ Passed (after fix) | At `070b296`, script read absent `journal-content/` directory; passed after path fix in commit `a20c268`. Checks 9 files, finds 2 internal links (valid), 0 external; all checks pass |
-| `npm run journal:parse` | ✅ Passed | Parses 8 files, exports JSON to `export/journal/`; wordcount and metadata extraction working |
-| Type-checking, linting, browser and accessibility checks | ℹ️ Not applicable | No npm scripts exist for these; manual review against guidelines is current practice |
+| `npm ls --depth=0` | ✅ Passed | No missing packages; vitest added |
+| `npm run build` | ✅ Passed | Production build succeeds |
+| `npm run validate:branch-name -- --branch build/repo-governance-continue-spec-001` | ✅ Passed | Branch validation working |
+| `npm run test:build` | ✅ Passed | Bats build tests pass |
+| `node --test tests/speckit.test.mjs` | ✅ 103/104 | Accepted baseline (1 known failure: template precedence) |
+| `npm run test:unit` | ✅ 588 tests | Jest ESM (@swc/jest) working; all test suites pass |
+| `npm run test:e2e` | ⚠️ Requires setup | Playwright structure valid; browser not in agent env |
+| `npm run journal:validate` | ✅ Passed | Content validation working |
+| `npm run journal:check-links` | ✅ Passed | Link integrity checking working |
+| `npm run journal:parse` | ✅ Passed | Markdown parsing and export working |
 
-**When you change code, report which of these you actually ran. Never claim validation you did not perform.**
+### Cleanup and Verification Completed
+
+#### Phase 2 Foundational Tasks (T008-T015, completed 18 October 2026)
+
+- ✅ **T008**: Jest ESM configuration verified (588 tests passing)
+- ✅ **T009**: Vitest fallback installed (`vitest@1.6.1` added to
+  devDependencies)
+- ✅ **T010**: Test baseline documented above (this section)
+- ✅ **T011**: pnpm artefacts removed (workspace.yaml, lock.yaml, pnpm.overrides
+  block, netlify.toml command)
+- ✅ **T012**: Node.js 24 pinning complete (.nvmrc, engines field, README,
+  netlify.toml updated)
+- ✅ **T013-T015**: Tailwind removed completely
+- No tailwindcss or @tailwindcss packages in dependencies
+- No Tailwind config files (tailwind.config.*, .postcssrc)
+- postcss.config.mjs is empty (no Tailwind plugins)
+- BEM CSS fully in place: `src/styles/` (blocks, components, effects, patterns,
+  tokens)
+- Guidelines document BEM-only requirement (`guidelines/css-architecture.md`)
+
+#### Phase 4 Testing Infrastructure Tasks (T025-T030, completed 19 October 2026)
+
+- ✅ **T025**: Jest ESM configuration verified and locked (11 suites, 588/588
+  tests pass with @swc/core)
+- ✅ **T026**: Bats build verification confirmed (12/12 tests pass; validates
+  output integrity)
+- ✅ **T027**: Playwright e2e configured (structure valid; requires browser
+  install for execution)
+- ✅ **T028**: Comprehensive testing guide created (`docs/TESTING.md`; covers all
+  suites, troubleshooting, CI/CD)
+- ✅ **T029**: PR labeling workflow active (fetches canonical labeler.yml from
+  lightspeedwp/.github; applies labels by branch type)
+- ✅ **T030**: Test command status updated (above tables in this section)
+
+**When you change code, report which of these you actually ran. Never claim
+validation you did not perform.**
+
+---
+
+## Design authority and accessibility
+
+**Design Authority:** Ash Shaw (site designer). All design decisions, visual hierarchy, and component specifications are subject to Ash's approval.
+
+**Accessibility Target (D3 Decision):** All user-facing work must validate **WCAG 2.2 AAA compliance** (not the industry-standard AA). This applies to:
+- Keyboard navigation on all interactive elements
+- Screen reader announcements and semantic HTML
+- Color contrast (7:1 for normal text, 4.5:1 for large text)
+- Form labels, error messages, and focus management
+- Touch targets and responsive behavior on all viewports
+
+See [Accessibility Checklist](guidelines/accessibility-checklist.md) for detailed WCAG 2.2 AAA requirements per D3 decision.
 
 ---
 
@@ -129,41 +317,55 @@ Run them with npm, for example `npm run build`.
 
 ### Bundler compatibility (Figma Make)
 
-The Figma Make bundler cannot parse some modern JS/TS syntax. Follow the full table in [Guidelines.md § Bundler Compatibility Rules](guidelines/Guidelines.md). The key forbidden patterns are:
+The Figma Make bundler cannot parse some modern JS/TS syntax. Follow the full
+table in [Guidelines.md § Bundler Compatibility
+Rules](guidelines/Guidelines.md). The key forbidden patterns are:
 
 - Optional chaining (`?.`) — use explicit null checks
 - Nullish coalescing (`??`) — use if/else
-- `import.meta.env` — do not use it (see the [contradiction](#unresolved-decisions-owner-confirmation-required) below)
+- `import.meta.env` — do not use it (see the
+  [contradiction](#unresolved-decisions-owner-confirmation-required) below)
 - Nested ternaries — convert to if/else
 - `for...of` loops — use classic `for` loops
 
-Use the helpers in `src/app/lib/router.tsx`: `grab()`, `arrayGet()` and `setProp()`.
+Use the helpers in `src/app/lib/router.tsx`: `grab()`, `arrayGet()` and
+`setProp()`.
 
 ### Image protection
 
-**Never replace existing images.** All `figma:asset/` imports, logo files and image references are protected. For new images, use `ImageWithFallback` from `src/app/components/figma/ImageWithFallback.tsx`. That file is protected, so do not modify it.
+**Never replace existing images.** All `figma:asset/` imports, logo files and
+image references are protected. For new images, use `ImageWithFallback` from
+`src/app/components/figma/ImageWithFallback.tsx`. That file is protected, so do
+not modify it.
 
 ### Supabase is not used
 
-`src/app/utils/supabase/` is a system-protected deployment artefact. Never import from it, never suggest Supabase integration, and always dismiss the `supabase_connect` tool if it is offered.
+`src/app/utils/supabase/` is a system-protected deployment artefact. Never
+import from it, never suggest Supabase integration, and always dismiss the
+`supabase_connect` tool if it is offered.
 
 ### Content rules
- 
-- **No hardcoded UI content** — all UI strings, page metadata and component assets come from `src/app/data/mock/`; editorial manuscript chapters, journal entries and articles reside in `content/`
+
+- **No hardcoded UI content** — all UI strings, page metadata and component
+  assets come from `src/app/data/mock/`; editorial manuscript chapters, journal
+  entries and articles reside in `content/`
 - **Sentence case** for all headings, titles, labels and navigation
 - **Pronouns:** Ash uses he/him exclusively
-- **Voice:** follow [guidelines/voice-and-tone.md](guidelines/voice-and-tone.md)
+- **Voice:** Follow [guidelines/voice-and-tone.md](guidelines/voice-and-tone.md) and [Brand Voice & Messaging](guidelines/brand-voice-messaging.md) (D1 Decision: Balanced Hybrid tone — professional yet conversational). All copy balances authority with accessibility; soften absolutes in user-facing writing; use encouraging, conversational language while preserving clarity
 
 ### Protected and locked files
 
 Do not modify these without explicit owner instruction:
 
-- `CHANGELOG.md` — never delete, move or rename it (see [guidelines/changelog.md](guidelines/changelog.md))
+- `CHANGELOG.md` — never delete, move or rename it (see
+  [guidelines/changelog.md](guidelines/changelog.md))
 - `ATTRIBUTIONS.md`
 - `src/app/components/figma/ImageWithFallback.tsx`
 - `src/app/utils/supabase/`
-- `.github/workflows/*` — centrally managed by `lightspeedwp/dependency-merge-controller`, and local edits are reverted
+- `.github/workflows/*` — centrally managed by
+  `lightspeedwp/dependency-merge-controller`, and local edits are reverted
 - `tasks/task-list.md` — never delete it
+- `guidelines/_archive/` — historical copies of consolidated guidelines (per D5 decision). Do not delete; see [Archive Strategy](guidelines/archive-strategy.md)
 
 ---
 
@@ -184,12 +386,16 @@ From [Guidelines.md § Mandatory Folder Conventions](guidelines/Guidelines.md):
 
 ## Default workflow
 
-When asked to audit, review or write a prompt, follow the four-step workflow in [Guidelines.md § Default AI Workflow](guidelines/Guidelines.md):
+When asked to audit, review or write a prompt, follow the four-step workflow in
+[Guidelines.md § Default AI Workflow](guidelines/Guidelines.md):
 
 1. Create a prompt in `prompts/`
-2. Run the audit described in the prompt
-3. Save findings to `reports/{topic}/`
-4. Extract actionable tasks to `tasks/`
+
+1. Run the audit described in the prompt
+
+1. Save findings to `reports/{topic}/`
+
+1. Extract actionable tasks to `tasks/`
 
 ---
 
@@ -204,16 +410,30 @@ These settings were read from the Netlify site configuration on 3 October 2026:
 | Build command | `npm run build` |
 | Publish directory | `dist` |
 
-Netlify reads `netlify.toml` according to this order: package directory (if set in the UI) → base directory → repository root. The base directory is the repository root, and there is **no root `netlify.toml`**. Confirm whether the package-directory UI setting is configured. If the package directory is set to `src/app/`, then **`src/app/netlify.toml` may be active**. If not, then `src/app/netlify.toml` is not read. The active build command and publish directory come from the Netlify site's UI settings. Do not assume configuration inactivity without verifying the package-directory setting in Netlify's dashboard.
+Netlify reads `netlify.toml` according to this order: package directory (if set
+in the UI) → base directory → repository root. The base directory is the
+repository root, and there is **no root `netlify.toml`**. Confirm whether the
+package-directory UI setting is configured. If the package directory is set to
+`src/app/`, then **`src/app/netlify.toml` may be active**. If not, then
+`src/app/netlify.toml` is not read. The active build command and publish
+directory come from the Netlify site's UI settings. Do not assume configuration
+inactivity without verifying the package-directory setting in Netlify's
+dashboard.
 
-The SPA fallback rule is in `public/_redirects/main.tsx`. Because `_redirects` is a directory rather than a plain file, Netlify may not pick that rule up. This is recorded for the owner and has not been changed.
+The SPA fallback rule is in `public/*redirects/main.tsx`. Because `*redirects`
+is a directory rather than a plain file, Netlify may not pick that rule up. This
+is recorded for the owner and has not been changed.
 
-Do not edit deployment settings, environment variables or Netlify configuration as part of documentation work.
+Do not edit deployment settings, environment variables or Netlify configuration
+as part of documentation work.
 
 ## Source vs generated output
 
-- **Source** is everything committed in the repository: `src/`, `guidelines/`, `scripts/`, `public/` and the root configuration files. Agents edit source.
-- **Generated output** is `dist/`. It is the Vite build output that Netlify publishes, and it is ignored by `.gitignore`. Never treat it as configuration, and never edit it by hand. `.netlify/` is also ignored local state.
+- **Source** is everything committed in the repository: `src/`, `guidelines/`,
+  `scripts/`, `public/` and the root configuration files. Agents edit source.
+- **Generated output** is `dist/`. It is the Vite build output that Netlify
+  publishes, and it is ignored by `.gitignore`. Never treat it as configuration,
+  and never edit it by hand. `.netlify/` is also ignored local state.
 
 ---
 
@@ -221,14 +441,61 @@ Do not edit deployment settings, environment variables or Netlify configuration 
 
 These items come from repository evidence. They are recorded here, not resolved:
 
-1. **Package manager.** npm is in use (lockfile, Netlify command, README), but `pnpm.overrides` in `package.json` still refers to pnpm. Confirm npm and decide whether to remove this remnant.
-2. **Node.js version.** No version is pinned. Confirm the intended runtime and whether to pin it (`.nvmrc`, `engines` or a Netlify setting).
-3. **Netlify configuration file.** `src/app/netlify.toml` is not read because the base directory is the repository root. Decide whether to move it to the root, set the base directory, or delete it, and whether its headers and redirect are still wanted.
-4. **BEM vs Tailwind.** The guidelines forbid Tailwind and say the migration is complete. However, `tailwindcss` and `@tailwindcss/vite` are dependencies, `vite.config.ts` loads the Tailwind plugin (with a comment saying it is required by Figma Make), `src/styles/globals.css`, `index.css` and `tailwind.css` import `tailwindcss`, and Guidelines.md § 2 still lists "Tailwind CSS V4 – Utility-first styling". Some components still contain utility-like class names. Follow BEM for new work, and do not remove Tailwind tooling without a decision.
-5. **`import.meta.env`.** The bundler table in Guidelines.md says it is "Completely removed", but Guidelines.md § 12 (Console Logging Policy) recommends `if (import.meta.env.DEV)`, and `src/app/components/common/ThemeToggleES5.tsx` still uses it. Until this is resolved, follow the bundler table and do not use `import.meta.env`.
-6. **Missing quality scripts.** Guidelines.md § 9 cites `npm run type-check` and `npm run verify`, which do not exist. `tests/` has no runner script, and `tests/accordion.test.tsx` needs `jsdom`, which is not installed.
-7. **Duplicate attribution files.** A root `ATTRIBUTIONS.md` and a separate `docs/Attributions.md` exist. The root-file exception in Guidelines.md permits `AGENTS.md` and `CONTRIBUTING.md` for agent and GitHub discoverability; this exception is already acknowledged. Clarify whether only one attribution file should exist and which name is canonical.
-8. **Changelog location.** [guidelines/changelog.md](guidelines/changelog.md) puts the changelog at the root `CHANGELOG.md`, and that is the only changelog in the repository. There is no `src/app/CHANGELOG.md`. Confirm whether documentation-only changes need an entry (issue #2 carries the `meta:no-changelog` label).
-9. **Broken links in the guidelines.** `guidelines/README.md` and `guidelines/Guidelines.md` link to `../data/README.md`, which does not exist. The actual file is `src/app/data/README.md`. The guidelines were not changed here.
-10. **PostCSS configuration.** Vite discovers PostCSS configuration from the project root, so the root `postcss.config.mjs` (an empty config) is the likely active file. `src/app/postcss.config.js` references `autoprefixer`, which is not a dependency. Confirm, and decide whether to remove one of them.
-11. **Branch and PR conventions.** The repository has no pull request template and no documented branch-prefix list. The `docs/` prefix comes from issue #2. Confirm the conventions, or point to organisation-level templates.
+1. **Package manager.** npm is in use (lockfile, Netlify command, README), but
+   `pnpm.overrides` in `package.json` still refers to pnpm. Confirm npm and
+   decide whether to remove this remnant. (Governance Decision PKG-001 pending
+   approval)
+
+1. **Node.js version.** Node 24 LTS selected via opt-in `.nvmrc`; `package.json`
+   `engines.node: ">=24"` permits later majors and is advisory by default
+   (Governance Decision NODE-001: Option B, implemented 2026-10-17).
+
+1. **Netlify configuration file.** `src/app/netlify.toml` is not read because
+   the base directory is the repository root. Decide whether to move it to the
+   root, set the base directory, or delete it, and whether its headers and
+   redirect are still wanted.
+
+1. **BEM vs Tailwind.** All site styling now uses semantic BEM classes
+   exclusively. Tailwind CSS and related dependencies have been completely
+   removed (Governance Decision STYLE-001: Enforce BEM-only, implemented
+   2026-10-17). Guidelines.md § 2 should be updated to remove references to
+   "Tailwind CSS V4".
+
+1. **`import.meta.env`.** The bundler table in Guidelines.md says it is
+   "Completely removed", but Guidelines.md § 12 (Console Logging Policy)
+   recommends `if (import.meta.env.DEV)`, and
+   `src/app/components/common/ThemeToggleES5.tsx` still uses it. Until this is
+   resolved, follow the bundler table and do not use `import.meta.env`.
+
+1. **Jest ESM and testing infrastructure.** Jest unit tests now working with
+@swc/jest transformer (Governance Decision TEST-001: Option B, implemented
+2026-10-17). Scripts `/scripts/**/*.test.js` pass 179 tests. Guidelines.md § 9
+still cites missing `npm run type-check` and `npm run verify` scripts, which do
+not exist. E2E tests in `tests/` need Playwright browser installation.
+
+1. **Duplicate attribution files.** A root `ATTRIBUTIONS.md` and a separate
+`docs/Attributions.md` exist. The root-file exception in Guidelines.md permits
+`AGENTS.md` and `CONTRIBUTING.md` for agent and GitHub discoverability; this
+exception is already acknowledged. Clarify whether only one attribution file
+should exist and which name is canonical.
+
+1. **Changelog location.** [guidelines/changelog.md](guidelines/changelog.md)
+puts the changelog at the root `CHANGELOG.md`, and that is the only changelog in
+the repository. There is no `src/app/CHANGELOG.md`. Confirm whether
+documentation-only changes need an entry (issue #2 carries the
+`meta:no-changelog` label).
+
+1. **Broken links in the guidelines.** `guidelines/README.md` and
+`guidelines/Guidelines.md` link to `../data/README.md`, which does not exist.
+The actual file is `src/app/data/README.md`. The guidelines were not changed
+here.
+
+1. **PostCSS configuration.** Vite discovers PostCSS configuration from the
+project root, so the root `postcss.config.mjs` (an empty config) is the likely
+active file. `src/app/postcss.config.js` references `autoprefixer`, which is not
+a dependency. Confirm, and decide whether to remove one of them.
+
+1. **Branch and PR conventions.** Branch naming is documented in the branch
+validation skill and branches agent and checked by
+`scripts/validate-branch-name.js`; follow the pre-task check above. PR templates
+and organisation policy remain subject to the live contribution guidance.

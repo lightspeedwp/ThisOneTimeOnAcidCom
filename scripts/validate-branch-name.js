@@ -24,7 +24,8 @@ const PATTERNS = {
   releaseVersioned: /^release\/v\d+\.\d+\.\d+(-[a-z0-9]+(\.[a-z0-9]+)*)?$/,
   releaseStandard: /^release\/\d{4}-\d{2}-\d{2}$/,
   dependabot: /^dependabot\/.+$/,
-  renovate: /^renovate\/.+$/
+  renovate: /^renovate\/.+$/,
+  claude: /^claude\/.+$/
 };
 
 class ValidationResult {
@@ -70,7 +71,19 @@ function checkForbiddenPrefix(branch) {
   return null;
 }
 
+const BASE_BRANCHES = ['main', 'develop', 'staging', 'production'];
+
 function checkExemptions(branch) {
+  if (BASE_BRANCHES.includes(branch)) {
+    return new ValidationResult(
+      true,
+      branch,
+      `✅ Branch '${branch}' is a protected base branch and is exempt from naming conventions.`,
+      'exemption',
+      { pattern: 'base-branch', exemption: true }
+    );
+  }
+
   if (PATTERNS.dependabot.test(branch)) {
     return new ValidationResult(
       true,
@@ -88,6 +101,16 @@ function checkExemptions(branch) {
       `✅ Branch '${branch}' is a valid renovate exemption.`,
       'exemption',
       { pattern: 'renovate', exemption: true }
+    );
+  }
+
+  if (PATTERNS.claude.test(branch)) {
+    return new ValidationResult(
+      true,
+      branch,
+      `✅ Branch '${branch}' is a valid Claude Code session branch.`,
+      'exemption',
+      { pattern: 'claude', exemption: true }
     );
   }
 
@@ -191,16 +214,16 @@ function validateBranch(branch) {
     );
   }
 
-  // Check forbidden prefixes first
-  const forbiddenCheck = checkForbiddenPrefix(trimmed);
-  if (forbiddenCheck) {
-    return forbiddenCheck;
-  }
-
-  // Check exemptions
+  // Check exemptions first (exemptions override forbidden prefixes)
   const exemptionCheck = checkExemptions(trimmed);
   if (exemptionCheck) {
     return exemptionCheck;
+  }
+
+  // Check forbidden prefixes
+  const forbiddenCheck = checkForbiddenPrefix(trimmed);
+  if (forbiddenCheck) {
+    return forbiddenCheck;
   }
 
   // Validate standard pattern

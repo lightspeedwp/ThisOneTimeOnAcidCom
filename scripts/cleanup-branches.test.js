@@ -26,7 +26,7 @@ import { REASON_CODES, PROTECTED_BRANCHES, AVG_STORAGE_BYTES_PER_COMMIT } from '
 import fs from 'fs';
 import path from 'path';
 import os from 'os';
-import childProcess from 'child_process';
+import { execFileSync, spawnSync } from 'child_process';
 import { vi } from 'vitest';
 
 vi.mock('child_process');
@@ -352,7 +352,7 @@ describe('buildExcludeRegex', () => {
   });
 
   it('handles invalid regex patterns', () => {
-    const consoleSpy = jest.spyOn(console, 'warn').mockImplementation();
+    const consoleSpy = vi.spyOn(console, 'warn').mockImplementation();
     const regex = buildExcludeRegex({ excludePatterns: '[invalid(', verbose: false });
 
     expect(consoleSpy).toHaveBeenCalledWith(expect.stringContaining('Invalid --excludePatterns regex'));
@@ -1092,12 +1092,9 @@ describe('Report formatting', () => {
 });
 
 describe('getRemoteBranches', () => {
-  let execFileSync;
-
   beforeEach(() => {
     vi.clearAllMocks();
-    const { execFileSync: mockExecFileSync } = vi.mocked(childProcess);
-    execFileSync = mockExecFileSync;
+    execFileSync.mockReset();
   });
 
   it('returns list of remote branches with origin/ prefix removed', () => {
@@ -1274,8 +1271,8 @@ describe('CLI Argument Parsing - parseBool', () => {
 
 describe('Logging Functions', () => {
   beforeEach(() => {
-    jest.spyOn(console, 'log').mockImplementation();
-    jest.spyOn(console, 'error').mockImplementation();
+    vi.spyOn(console, 'log').mockImplementation();
+    vi.spyOn(console, 'error').mockImplementation();
   });
 
   afterEach(() => {
@@ -1331,7 +1328,7 @@ describe('Logging Functions', () => {
 
   describe('logError', () => {
     it('calls log with error level', () => {
-      jest.spyOn(console, 'log').mockImplementation();
+      vi.spyOn(console, 'log').mockImplementation();
       logError('Error message');
       expect(console.log).toHaveBeenCalledWith(expect.stringContaining('❌'));
       expect(console.log).toHaveBeenCalledWith(expect.stringContaining('Error message'));
@@ -1390,14 +1387,6 @@ describe('Non-deletion verification', () => {
 });
 
 describe('Error handling and edge cases', () => {
-  let execFileSync;
-
-  beforeEach(() => {
-    vi.clearAllMocks();
-    const { execFileSync: mockExecFileSync } = vi.mocked(childProcess);
-    execFileSync = mockExecFileSync;
-  });
-
   it('handles invalid inactiveDays gracefully', () => {
     const argv = ['node', 'script.js', '--inactiveDays=invalid'];
     // Should use default when NaN
@@ -1485,8 +1474,8 @@ describe('Error handling and edge cases', () => {
   });
 
   it('logs error messages with and without verbose', () => {
-    const consoleSpy = jest.spyOn(console, 'log').mockImplementation();
-    const errorSpy = jest.spyOn(console, 'error').mockImplementation();
+    const consoleSpy = vi.spyOn(console, 'log').mockImplementation();
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation();
 
     logError('Test message', new Error('Details'), false);
     expect(consoleSpy).toHaveBeenCalledWith(expect.stringContaining('❌'));
@@ -1722,7 +1711,8 @@ describe('Verbose logging edge cases', () => {
   });
 
   afterEach(() => {
-    vi.restoreAllMocks();
+    console.log.mockRestore();
+    console.error.mockRestore();
   });
 
   it('logs with different levels consistently', () => {
@@ -1814,19 +1804,16 @@ describe('Storage calculation', () => {
 });
 
 describe('validateEnvironment', () => {
-  let originalProcessExit;
-  let spawnSync;
-
   beforeEach(() => {
     vi.clearAllMocks();
-    const { spawnSync: mockSpawnSync } = vi.mocked(childProcess);
-    spawnSync = mockSpawnSync;
-    originalProcessExit = process.exit;
-    process.exit = vi.fn();
+    vi.stubGlobal('process', {
+      ...process,
+      exit: vi.fn()
+    });
   });
 
   afterEach(() => {
-    process.exit = originalProcessExit;
+    vi.unstubAllGlobals();
   });
 
   it('validates git repository successfully', () => {
@@ -1892,36 +1879,24 @@ describe('validateEnvironment', () => {
 });
 
 describe('main function', () => {
-  let spawnSync, execFileSync;
-  let originalProcessExit, originalLog, consoleLogSpy, consoleErrorSpy;
+  let consoleLogSpy, consoleErrorSpy;
   let tempDir;
 
   beforeEach(() => {
     vi.clearAllMocks();
-    const mocked = vi.mocked(childProcess);
-    spawnSync = mocked.spawnSync;
-    execFileSync = mocked.execFileSync;
-    originalProcessExit = process.exit;
-    originalLog = console.log;
-    process.exit = vi.fn(() => {});
-    consoleLogSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
-    consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    tempDir = createTempReportDir();
-
-    // Default mock for execFileSync (used by getRemoteBranches)
-    execFileSync.mockImplementation((cmd, args) => {
-      if (cmd === 'git' && args[0] === 'for-each-ref') {
-        // Return empty list by default (can be overridden in tests)
-        return '';
-      }
-      return '';
+    vi.stubGlobal('process', {
+      ...process,
+      exit: vi.fn()
     });
+    consoleLogSpy = vi.spyOn(console, 'log').mockImplementation();
+    consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation();
+    tempDir = createTempReportDir();
   });
 
   afterEach(() => {
-    process.exit = originalProcessExit;
-    console.log = originalLog;
-    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+    consoleLogSpy.mockRestore();
+    consoleErrorSpy.mockRestore();
     if (tempDir) cleanupTempDir(tempDir);
   });
 
@@ -2016,23 +1991,25 @@ describe('Invalid inactiveDays handling', () => {
 });
 
 describe('Guard check and error handler', () => {
-  const originalExit = process.exit;
   let consoleErrorSpy;
 
   beforeEach(() => {
     vi.clearAllMocks();
-    process.exit = jest.fn();
-    consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation();
+    vi.stubGlobal('process', {
+      ...process,
+      exit: vi.fn()
+    });
+    consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation();
   });
 
   afterEach(() => {
-    process.exit = originalExit;
+    vi.unstubAllGlobals();
     consoleErrorSpy.mockRestore();
   });
 
   it('catches errors from main and logs them', async () => {
     const testError = new Error('Test error message');
-    const mockMain = jest.fn().mockRejectedValue(testError);
+    const mockMain = vi.fn().mockRejectedValue(testError);
 
     try {
       await mockMain();
