@@ -26,7 +26,9 @@
 }
 
 /* Section-scoped noise texture overlay for about content area */
+
 /* Uses an inline <svg> with feTurbulence in the DOM (AboutPage.tsx) */
+
 /* because url() in CSS triggers bundler module resolution via esm.sh. */
 .about-content__noise {
   position: absolute;
@@ -60,10 +62,7 @@
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  padding-top: calc(var(--wp--preset--spacing--section-vertical) + 5rem);
-  padding-bottom: var(--wp--preset--spacing--section-vertical);
-  padding-left: var(--wp--preset--spacing--section-horizontal);
-  padding-right: var(--wp--preset--spacing--section-horizontal);
+  padding: calc(var(--wp--preset--spacing--section-vertical) + 5rem) var(--wp--preset--spacing--section-horizontal) var(--wp--preset--spacing--section-vertical) var(--wp--preset--spacing--section-horizontal);
 }
 
 .about-loading-wrapper {
@@ -100,13 +99,12 @@
   border-radius: var(--wp--preset--border-radius--lg);
   border: 1px solid var(--wp--preset--color--neutral-200);
   backdrop-filter: blur(10px);
-  word-wrap: break-word;
   overflow-wrap: break-word;
 }
 
 .dark .about-technical-card {
-  background-color: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.1);
+  background-color: rgb(255 255 255 / 5%);
+  border-color: rgb(255 255 255 / 10%);
 }
 
 .about-technical-title {
@@ -143,32 +141,32 @@
   margin-top: var(--wp--preset--spacing--fluid-lg);
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .about-skills-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .about-skills-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
-@media (min-width: 1440px) {
+@media (width >= 1440px) {
   .about-skills-grid {
     grid-template-columns: repeat(4, 1fr);
   }
 }
 
-@media (min-width: 1768px) {
+@media (width >= 1768px) {
   .about-skills-grid {
     grid-template-columns: repeat(5, 1fr);
     gap: var(--wp--preset--spacing--fluid-lg);
   }
 }
 
-@media (min-width: 1920px) {
+@media (width >= 1920px) {
   .about-skills-grid {
     grid-template-columns: repeat(6, 1fr);
     gap: var(--wp--preset--spacing--fluid-xl);
@@ -189,7 +187,7 @@
 }
 
 .dark .about-skill-item {
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: rgb(255 255 255 / 3%);
   border-color: var(--wp--preset--color--neutral-800);
 }
 
@@ -199,7 +197,7 @@
 }
 
 .dark .about-skill-item:hover {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgb(255 255 255 / 8%);
 }
 
 /* ──────────────────────────────────────────────
@@ -224,7 +222,7 @@
   width: 1.75rem;
   height: 1.75rem;
   color: #fff;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 20%));
 }
 
 .dark .about-skill-icon {
@@ -236,61 +234,61 @@
 /* Color Theory: Pink → Purple */
 .about-skill-icon-wrap--pink-purple {
   background: linear-gradient(135deg, var(--wp--preset--color--neon-pink), var(--wp--preset--color--neon-purple));
-  box-shadow: 0 4px 15px rgba(255, 16, 240, 0.3);
+  box-shadow: 0 4px 15px rgb(255 16 240 / 30%);
 }
 
 .about-skill-item:hover .about-skill-icon-wrap--pink-purple {
-  box-shadow: 0 6px 25px rgba(255, 16, 240, 0.5);
+  box-shadow: 0 6px 25px rgb(255 16 240 / 50%);
 }
 
 /* Blending Mastery: Cyan → Blue */
 .about-skill-icon-wrap--cyan-blue {
   background: linear-gradient(135deg, var(--wp--preset--color--neon-cyan), var(--wp--preset--color--neon-blue));
-  box-shadow: 0 4px 15px rgba(0, 247, 255, 0.3);
+  box-shadow: 0 4px 15px rgb(0 247 255 / 30%);
 }
 
 .about-skill-item:hover .about-skill-icon-wrap--cyan-blue {
-  box-shadow: 0 6px 25px rgba(0, 247, 255, 0.5);
+  box-shadow: 0 6px 25px rgb(0 247 255 / 50%);
 }
 
 /* Texture Work: Green → Yellow */
 .about-skill-icon-wrap--green-yellow {
   background: linear-gradient(135deg, var(--wp--preset--color--neon-green), var(--wp--preset--color--neon-yellow));
-  box-shadow: 0 4px 15px rgba(57, 255, 20, 0.3);
+  box-shadow: 0 4px 15px rgb(57 255 20 / 30%);
 }
 
 .about-skill-item:hover .about-skill-icon-wrap--green-yellow {
-  box-shadow: 0 6px 25px rgba(57, 255, 20, 0.5);
+  box-shadow: 0 6px 25px rgb(57 255 20 / 50%);
 }
 
 /* UV Techniques: Purple → Pink */
 .about-skill-icon-wrap--purple-pink {
   background: linear-gradient(135deg, var(--wp--preset--color--neon-purple), var(--wp--preset--color--neon-pink));
-  box-shadow: 0 4px 15px rgba(190, 0, 254, 0.3);
+  box-shadow: 0 4px 15px rgb(190 0 254 / 30%);
 }
 
 .about-skill-item:hover .about-skill-icon-wrap--purple-pink {
-  box-shadow: 0 6px 25px rgba(190, 0, 254, 0.5);
+  box-shadow: 0 6px 25px rgb(190 0 254 / 50%);
 }
 
 /* Pigment Knowledge: Orange → Red */
 .about-skill-icon-wrap--orange-red {
   background: linear-gradient(135deg, var(--wp--preset--color--neon-orange), var(--wp--preset--color--neon-red));
-  box-shadow: 0 4px 15px rgba(255, 95, 31, 0.3);
+  box-shadow: 0 4px 15px rgb(255 95 31 / 30%);
 }
 
 .about-skill-item:hover .about-skill-icon-wrap--orange-red {
-  box-shadow: 0 6px 25px rgba(255, 95, 31, 0.5);
+  box-shadow: 0 6px 25px rgb(255 95 31 / 50%);
 }
 
 /* Creative Design: Blue → Green */
 .about-skill-icon-wrap--blue-green {
   background: linear-gradient(135deg, var(--wp--preset--color--neon-blue), var(--wp--preset--color--neon-green));
-  box-shadow: 0 4px 15px rgba(31, 81, 255, 0.3);
+  box-shadow: 0 4px 15px rgb(31 81 255 / 30%);
 }
 
 .about-skill-item:hover .about-skill-icon-wrap--blue-green {
-  box-shadow: 0 6px 25px rgba(31, 81, 255, 0.5);
+  box-shadow: 0 6px 25px rgb(31 81 255 / 50%);
 }
 
 /* Reduced motion: disable hover transforms */
@@ -333,7 +331,7 @@
   max-height: 50vw;
 }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .about-hero-orb-1,
   .about-hero-orb-2,
   .about-hero-orb-3 {
@@ -351,7 +349,7 @@
   animation: float 8s ease-in-out infinite;
 }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .about-hero-orb-1 {
     top: 10%;
     right: 10%;
@@ -369,7 +367,7 @@
   animation: float 10s ease-in-out infinite reverse;
 }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .about-hero-orb-2 {
     bottom: 20%;
     left: 5%;
@@ -387,7 +385,7 @@
   animation: pulse 6s ease-in-out infinite;
 }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .about-hero-orb-3 {
     top: 40%;
     left: 40%;
@@ -400,25 +398,22 @@
 
 /* Text Gradient Classes */
 .text-gradient-pink-rose {
-  background: linear-gradient(to right, rgb(236, 72, 153), rgb(244, 63, 94));
+  background: linear-gradient(to right, rgb(236 72 153), rgb(244 63 94));
   background-clip: text;
-  -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   font-style: italic;
 }
 
 .text-gradient-purple-violet {
-  background: linear-gradient(to right, rgb(168, 85, 247), rgb(139, 92, 246));
+  background: linear-gradient(to right, rgb(168 85 247), rgb(139 92 246));
   background-clip: text;
-  -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   font-style: italic;
 }
 
 .text-gradient-blue-cyan {
-  background: linear-gradient(to right, rgb(59, 130, 246), rgb(6, 182, 212));
+  background: linear-gradient(to right, rgb(59 130 246), rgb(6 182 212));
   background-clip: text;
-  -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   font-style: italic;
 }
@@ -453,29 +448,28 @@
   max-width: var(--wp--preset--layout--full-hd);
   margin-left: auto;
   margin-right: auto;
+
   /* Removed horizontal padding to fix double-padding with ContentSections */
-  padding-left: 0;
-  padding-right: 0;
-  padding-top: var(--wp--preset--spacing--fluid-md);
-  padding-bottom: var(--wp--preset--spacing--section-vertical);
+  padding: var(--wp--preset--spacing--fluid-md) 0 var(--wp--preset--spacing--section-vertical) 0;
   position: relative;
   width: 100%;
   overflow-x: hidden;
 }
 
-@media (min-width: 1280px) {
+@media (width >= 1280px) {
   .about-landing,
   .about-landing--fluid {
     grid-template-columns: 240px minmax(0, 1fr);
     gap: var(--wp--preset--spacing--fluid-lg);
     padding-top: var(--wp--preset--spacing--fluid-xl);
+
     /* Re-add padding only when sidebar is present to align with container */
     padding-left: var(--wp--preset--spacing--section-horizontal);
     padding-right: var(--wp--preset--spacing--section-horizontal);
   }
 }
 
-@media (min-width: 1600px) {
+@media (width >= 1600px) {
   .about-landing,
   .about-landing--fluid {
     grid-template-columns: 280px minmax(0, 1fr);
@@ -487,7 +481,7 @@
   display: none;
 }
 
-@media (min-width: 1280px) {
+@media (width >= 1280px) {
   .about-landing__nav {
     display: block;
     position: sticky;
@@ -509,7 +503,7 @@
 /* ── Mobile responsiveness: tighter spacing & contained content ── */
 
 /* Reduce vertical section padding on small screens within about-landing */
-@media (max-width: 767px) {
+@media (width <= 767px) {
   .about-landing .content-section {
     padding-top: var(--wp--preset--spacing--fluid-md);
     padding-bottom: var(--wp--preset--spacing--fluid-md);
@@ -538,7 +532,7 @@
 }
 
 /* Tablet (768px–1279px): cap content width for readability (no sidebar yet) */
-@media (min-width: 768px) and (max-width: 1279px) {
+@media (width >= 768px) and (width <= 1279px) {
   .about-landing__sections {
     max-width: var(--wp--preset--layout--content, 800px);
     margin-left: auto;
@@ -547,7 +541,7 @@
 }
 
 /* Delay SplitContent side-by-side until 1024px within about-landing */
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (width >= 768px) and (width <= 1023px) {
   .about-landing .split-layout {
     flex-direction: column;
   }
@@ -562,6 +556,7 @@
   background-color: var(--wp--preset--color--base);
   border-bottom: 1px solid var(--border);
   padding: var(--wp--preset--spacing--fluid-sm) var(--wp--preset--spacing--section-horizontal);
+
   /* Use viewport units for safety since parent no longer has padding */
   width: 100%;
 }
@@ -570,7 +565,7 @@
   background-color: var(--wp--preset--color--atomic-black);
 }
 
-@media (min-width: 1280px) {
+@media (width >= 1280px) {
   .about-landing__mobile-nav {
     display: none;
   }

@@ -43,7 +43,7 @@
 /* ── 1. Mobile Compact (320px – 419px) ──
    Smallest phones. Tight padding, compact but still readable.
    Single-page swipe mode. ~45-55 chars/line. */
-@media (min-width: 320px) and (max-width: 419px) {
+@media (width >= 320px) and (width <= 419px) {
   .ebook-reader {
     --ebook-body-size: 1.125rem;       /* 18px (up from 16px) */
     --ebook-body-lh: 1.75;
@@ -82,7 +82,7 @@
 /* ── 2. Mobile (420px – 767px) ──
    Standard smartphones. Room for generous body text.
    Single-page swipe mode. ~50-60 chars/line. */
-@media (min-width: 420px) and (max-width: 767px) {
+@media (width >= 420px) and (width <= 767px) {
   .ebook-reader {
     --ebook-body-size: 1.0625rem;      /* 17px (reduced from 20px) */
     --ebook-body-lh: 1.65;
@@ -122,7 +122,7 @@
    iPads in portrait. Full-width single page is very wide, so
    constrain line-length with max-width on content for comfort.
    Single-page swipe mode. ~55-70 chars/line via max-width. */
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (width >= 768px) and (width <= 1023px) {
   .ebook-reader {
     --ebook-body-size: 1.1875rem;      /* 19px (reduced from 22px) */
     --ebook-body-lh: 1.7;
@@ -175,7 +175,7 @@
 /* ── 4. Tablet Landscape / Small Desktop (1024px – 1279px) ──
    Two-page spread mode begins. Pages are ~half viewport, so
    text must be smaller. Book is narrower here. ~50-60 chars/line. */
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (width >= 1024px) and (width <= 1279px) {
   .ebook-reader {
     --ebook-body-size: 1.125rem;       /* 18px (up from 16px) */
     --ebook-body-lh: 1.8;
@@ -214,7 +214,7 @@
 /* ── 5. Desktop (1280px – 1439px) ──
    Wider spread with more breathing room per page.
    ~55-65 chars/line in each half-page. */
-@media (min-width: 1280px) and (max-width: 1439px) {
+@media (width >= 1280px) and (width <= 1439px) {
   .ebook-reader {
     --ebook-body-size: 1.0625rem;      /* 17px (reduced from 19px) */
     --ebook-body-lh: 1.7;
@@ -254,7 +254,7 @@
    Max-width reached. Spread at full 1400px book width,
    each page ~700px — generous for comfortable reading.
    ~60-75 chars/line. Optimal legibility. */
-@media (min-width: 1440px) {
+@media (width >= 1440px) {
   .ebook-reader {
     --ebook-body-size: 1.125rem;       /* 18px (reduced from 22px) */
     --ebook-body-lh: 1.75;
@@ -302,16 +302,16 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgb(0 0 0 / 50%);
   color: white;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgb(255 255 255 / 20%);
   cursor: pointer;
   backdrop-filter: blur(4px);
   transition: all 0.2s ease;
 }
 
 .ebook-reader__fullscreen-close:hover {
-  background: rgba(0, 0, 0, 0.7);
+  background: rgb(0 0 0 / 70%);
   transform: scale(1.1);
 }
 
@@ -335,25 +335,22 @@
   width: 3.5rem;
   height: 3.5rem;
   border-radius: 50%;
-  
   background: var(--wp--preset--color--neon-pink);
   color: white;
-  border: 2px solid rgba(255, 255, 255, 0.3);
+  border: 2px solid rgb(255 255 255 / 30%);
   box-shadow: 
-    0 4px 16px rgba(255, 16, 240, 0.4),
-    0 0 0 0 rgba(255, 16, 240, 0.4);
-  
+    0 4px 16px rgb(255 16 240 / 40%),
+    0 0 0 0 rgb(255 16 240 / 40%);
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  
   animation: floatingPulse 3s ease-in-out infinite;
 }
 
 .ebook-reader__floating-settings:hover {
   transform: scale(1.1) rotate(90deg);
   box-shadow: 
-    0 6px 24px rgba(255, 16, 240, 0.6),
-    0 0 0 8px rgba(255, 16, 240, 0.2);
+    0 6px 24px rgb(255 16 240 / 60%),
+    0 0 0 8px rgb(255 16 240 / 20%);
 }
 
 .ebook-reader__floating-settings:focus-visible {
@@ -364,20 +361,21 @@
 .dark .ebook-reader__floating-settings {
   background: var(--wp--preset--color--neon-pink);
   box-shadow: 
-    0 4px 20px rgba(255, 16, 240, 0.6),
-    0 0 40px rgba(255, 16, 240, 0.3);
+    0 4px 20px rgb(255 16 240 / 60%),
+    0 0 40px rgb(255 16 240 / 30%);
 }
 
 @keyframes floatingPulse {
   0%, 100% {
     transform: translateY(0) scale(1);
   }
+
   50% {
     transform: translateY(-8px) scale(1.05);
   }
 }
 
-@media (max-width: 767px) {
+@media (width <= 767px) {
   .ebook-reader__floating-settings {
     bottom: 1.5rem;
     right: 1.5rem;

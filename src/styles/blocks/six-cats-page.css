@@ -14,8 +14,8 @@
 .six-cats-page {
   --sc-accent: var(--neon-green, #39FF14);
   --sc-accent-alt: var(--neon-cyan, #00F0FF);
-  --sc-card-bg: rgba(255, 255, 255, 0.04);
-  --sc-card-border: rgba(255, 255, 255, 0.08);
+  --sc-card-bg: rgb(255 255 255 / 4%);
+  --sc-card-border: rgb(255 255 255 / 8%);
   --sc-memorial-accent: var(--neon-pink, #FF10F0);
 }
 
@@ -77,7 +77,7 @@
   gap: 1.5rem;
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .six-cats-page__vm-pair {
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
@@ -97,7 +97,7 @@
 }
 
 .six-cats-page__vm-text {
-  color: var(--text-secondary, rgba(255, 255, 255, 0.75));
+  color: var(--text-secondary, rgb(255 255 255 / 75%));
   line-height: 1.7;
 }
 
@@ -112,7 +112,7 @@
   max-width: var(--content-width, 72rem);
   margin: 0 auto 2rem;
   padding: 0 var(--gutter, 1.5rem);
-  color: var(--text-primary, #FFFFFF);
+  color: var(--text-primary, #FFF);
 }
 
 .six-cats-page__heading-icon {
@@ -138,13 +138,13 @@
   gap: 1.25rem;
 }
 
-@media (min-width: 640px) {
+@media (width >= 640px) {
   .six-cats-page__cats-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .six-cats-page__cats-grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -166,7 +166,7 @@
 }
 
 .six-cats-page__cat-card--memorial {
-  border-color: rgba(255, 16, 240, 0.2);
+  border-color: rgb(255 16 240 / 20%);
 }
 
 .six-cats-page__cat-card--memorial:hover {
@@ -185,20 +185,20 @@
 }
 
 .six-cats-page__cat-nickname {
-  color: var(--text-tertiary, rgba(255, 255, 255, 0.5));
+  color: var(--text-tertiary, rgb(255 255 255 / 50%));
 }
 
 .six-cats-page__cat-role {
   display: inline-block;
   padding: 0.2rem 0.6rem;
   border-radius: var(--radius-full, 999px);
-  background: rgba(57, 255, 20, 0.1);
+  background: rgb(57 255 20 / 10%);
   color: var(--sc-accent);
   align-self: flex-start;
 }
 
 .six-cats-page__cat-card--memorial .six-cats-page__cat-role {
-  background: rgba(255, 16, 240, 0.1);
+  background: rgb(255 16 240 / 10%);
   color: var(--sc-memorial-accent);
 }
 
@@ -207,11 +207,11 @@
 }
 
 .six-cats-page__cat-date {
-  color: var(--text-tertiary, rgba(255, 255, 255, 0.5));
+  color: var(--text-tertiary, rgb(255 255 255 / 50%));
 }
 
 .six-cats-page__cat-bio {
-  color: var(--text-secondary, rgba(255, 255, 255, 0.75));
+  color: var(--text-secondary, rgb(255 255 255 / 75%));
   line-height: 1.65;
 }
 
@@ -226,7 +226,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.625rem 1.25rem;
-  border: 1px solid rgba(255, 16, 240, 0.3);
+  border: 1px solid rgb(255 16 240 / 30%);
   border-radius: var(--radius-md, 8px);
   background: transparent;
   color: var(--sc-memorial-accent);
@@ -237,7 +237,7 @@
 
 .six-cats-page__memorial-toggle:hover,
 .six-cats-page__memorial-toggle:focus-visible {
-  background-color: rgba(255, 16, 240, 0.08);
+  background-color: rgb(255 16 240 / 8%);
 }
 
 .six-cats-page__memorial-icon {
@@ -298,7 +298,7 @@
   width: 3.5rem;
   height: 3.5rem;
   border-radius: var(--radius-md, 8px);
-  background: rgba(57, 255, 20, 0.1);
+  background: rgb(57 255 20 / 10%);
   color: var(--sc-accent);
   flex-shrink: 0;
 }
@@ -311,16 +311,16 @@
 }
 
 .six-cats-page__grade-name {
-  color: var(--text-primary, #FFFFFF);
+  color: var(--text-primary, #FFF);
 }
 
 .six-cats-page__grade-tagline {
-  color: var(--text-tertiary, rgba(255, 255, 255, 0.5));
+  color: var(--text-tertiary, rgb(255 255 255 / 50%));
 }
 
 .six-cats-page__grade-desc {
   padding: 0 1.5rem 1.5rem;
-  color: var(--text-secondary, rgba(255, 255, 255, 0.75));
+  color: var(--text-secondary, rgb(255 255 255 / 75%));
   line-height: 1.65;
 }
 
@@ -340,7 +340,7 @@
   gap: 1.25rem;
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .six-cats-page__cultivation-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -368,11 +368,11 @@
 }
 
 .six-cats-page__cultivation-title {
-  color: var(--text-primary, #FFFFFF);
+  color: var(--text-primary, #FFF);
 }
 
 .six-cats-page__cultivation-desc {
-  color: var(--text-secondary, rgba(255, 255, 255, 0.75));
+  color: var(--text-secondary, rgb(255 255 255 / 75%));
   line-height: 1.65;
 }
 
@@ -454,7 +454,7 @@
 }
 
 .six-cats-page__harvest-text {
-  color: var(--text-secondary, rgba(255, 255, 255, 0.75));
+  color: var(--text-secondary, rgb(255 255 255 / 75%));
   line-height: 1.65;
 }
 
@@ -474,7 +474,7 @@
   gap: 1.25rem;
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .six-cats-page__packaging-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -497,11 +497,11 @@
 }
 
 .six-cats-page__packaging-title {
-  color: var(--text-primary, #FFFFFF);
+  color: var(--text-primary, #FFF);
 }
 
 .six-cats-page__packaging-text {
-  color: var(--text-secondary, rgba(255, 255, 255, 0.75));
+  color: var(--text-secondary, rgb(255 255 255 / 75%));
   line-height: 1.65;
 }
 
@@ -522,13 +522,13 @@
   gap: 1rem;
 }
 
-@media (min-width: 640px) {
+@media (width >= 640px) {
   .six-cats-page__values-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .six-cats-page__values-grid {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -554,7 +554,7 @@
 }
 
 .six-cats-page__value-desc {
-  color: var(--text-secondary, rgba(255, 255, 255, 0.75));
+  color: var(--text-secondary, rgb(255 255 255 / 75%));
   line-height: 1.6;
 }
 
@@ -565,13 +565,13 @@
 [data-theme="light"] .six-cats-page {
   --sc-accent: #1a8f00;
   --sc-accent-alt: #007a8f;
-  --sc-card-bg: rgba(0, 0, 0, 0.03);
-  --sc-card-border: rgba(0, 0, 0, 0.08);
+  --sc-card-bg: rgb(0 0 0 / 3%);
+  --sc-card-border: rgb(0 0 0 / 8%);
   --sc-memorial-accent: #b0008f;
 }
 
 [data-theme="light"] .six-cats-page__harvest-number {
-  color: #FFFFFF;
+  color: #FFF;
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

@@ -1,0 +1,28 @@
+// ════════════════════════════════════════════════════════════════════════
+// SHADOWS — 15+ tokens
+// ════════════════════════════════════════════════════════════════════════
+// Organized by: utility scale → semantic → brand-specific effects
+
+// ─── UTILITY SCALE (depth layers)
+$shadow-xs: 0 1px 2px rgb(0 0 0 / 5%);
+$shadow-sm: 0 1px 3px rgb(0 0 0 / 10%);
+$shadow-md: 0 4px 6px rgb(0 0 0 / 10%);
+$shadow-lg: 0 10px 15px rgb(0 0 0 / 10%);
+$shadow-xl: 0 20px 25px rgb(0 0 0 / 10%);
+
+// ─── SEMANTIC SHADOWS
+$shadow-focus-ring: 0 0 0 3px rgb(255 16 240 / 40%);
+$shadow-card: 0 4px 20px rgb(0 0 0 / 50%), 0 0 0 1px rgb(255 255 255 / 4%);
+$shadow-card-hover: 0 8px 24px rgb(0 0 0 / 40%);
+
+// ─── ACTION BUTTON SHADOWS
+$shadow-action-btn: 0 4px 14px rgb(255 16 240 / 35%);
+$shadow-action-btn-glow: 0 0 20px rgb(255 16 240 / 50%), 0 4px 14px rgb(255 16 240 / 40%);
+$shadow-action-btn-hover: 0 6px 20px rgb(255 16 240 / 50%), 0 0 30px rgb(255 16 240 / 30%);
+
+// ─── NEON SHADOWS
+$shadow-neon-pink: 0 0 12px rgb(255 16 240 / 50%), 0 0 24px rgb(255 16 240 / 25%);
+$shadow-neon-blue: 0 0 12px rgb(31 81 255 / 50%), 0 0 24px rgb(31 81 255 / 25%);
+$shadow-neon-purple: 0 0 12px rgb(190 0 254 / 50%), 0 0 24px rgb(190 0 254 / 25%);
+$shadow-neon-sm: 0 0 8px rgb(255 16 240 / 35%);
+$shadow-neon-md: 0 0 20px rgb(255 16 240 / 40%), 0 0 40px rgb(255 16 240 / 20%);

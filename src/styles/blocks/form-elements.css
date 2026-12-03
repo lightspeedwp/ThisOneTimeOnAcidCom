@@ -89,7 +89,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: currentColor;
+  color: currentcolor;
 }
 
 .checkbox__indicator svg {
@@ -144,7 +144,7 @@
 }
 
 .radio-group-indicator svg {
-  fill: currentColor;
+  fill: currentcolor;
   height: 0.5rem;
   width: 0.5rem;
 }
@@ -370,7 +370,7 @@
 
 .slider-thumb:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(190, 0, 254, 0.3);
+  box-shadow: 0 0 0 3px rgb(190 0 254 / 30%);
 }
 
 .slider-thumb:disabled {
@@ -417,7 +417,7 @@
   width: 1rem;
   border-radius: 50%;
   background-color: var(--wp--preset--color--base);
-  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 20%);
   transition: transform 0.2s;
   transform: translateX(0);
 }

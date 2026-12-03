@@ -19,7 +19,6 @@
   overflow: hidden;
   border: 1px solid transparent;
   outline: none;
-  -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   transform: translateZ(0);
   -webkit-font-smoothing: antialiased;
@@ -60,7 +59,7 @@
 }
 
 .bg-social-youtube {
-  background-color: #FF0000;
+  background-color: #F00;
 }
 
 .bg-social-email {
@@ -69,14 +68,14 @@
 
 /* Variants */
 .social-links__link--clean {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgb(255 255 255 / 10%);
   color: var(--foreground);
   border: 1px solid var(--border);
 }
 
 .dark .social-links__link--clean {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.1);
+  background: rgb(255 255 255 / 5%);
+  border-color: rgb(255 255 255 / 10%);
 }
 
 .social-links__link--clean:hover {

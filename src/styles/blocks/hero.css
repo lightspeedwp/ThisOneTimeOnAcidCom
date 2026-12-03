@@ -4,12 +4,11 @@
   width: 100%;
   overflow: hidden;
   background-color: var(--wp--preset--color--base);
+
   /* Fluid padding: Top/Bottom 24px-32px (Visible) */
+
   /* Top includes 5rem (80px) header offset */
-  padding-top: calc(5rem + clamp(1.5rem, 1.35rem + 0.714vw, 2rem));
-  padding-bottom: clamp(1.5rem, 1.35rem + 0.714vw, 2rem);
-  padding-left: var(--wp--preset--spacing--section-horizontal);
-  padding-right: var(--wp--preset--spacing--section-horizontal);
+  padding: calc(5rem + clamp(1.5rem, 1.35rem + 0.714vw, 2rem)) var(--wp--preset--spacing--section-horizontal) clamp(1.5rem, 1.35rem + 0.714vw, 2rem) var(--wp--preset--spacing--section-horizontal);
   min-height: 80vh; /* Default min-height */
   display: flex;
   align-items: center;
@@ -122,6 +121,7 @@
 }
 
 /* Split Layout */
+
 /* Mobile: images above text */
 .hero__content--split .hero__text-column {
   order: 2;
@@ -131,7 +131,7 @@
   order: 1;
 }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .hero__content--split {
     flex-direction: row;
     align-items: center;
@@ -163,7 +163,6 @@
   font-weight: 700;
   line-height: 1.1;
   color: var(--foreground);
-  word-wrap: break-word;
   overflow-wrap: break-word;
 }
 
@@ -191,11 +190,12 @@
 
 @keyframes neon-word-pulse {
   0%, 100% {
-    text-shadow: 0 0 4px currentColor, 0 0 8px currentColor;
+    text-shadow: 0 0 4px currentcolor, 0 0 8px currentcolor;
     opacity: 1;
   }
+
   50% {
-    text-shadow: 0 0 12px currentColor, 0 0 24px currentColor, 0 0 40px currentColor;
+    text-shadow: 0 0 12px currentcolor, 0 0 24px currentcolor, 0 0 40px currentcolor;
     opacity: 0.92;
   }
 }
@@ -257,7 +257,6 @@
    Animation defined in /styles/animations.css                               */
 
 .hero__subtitle--neon {
-  -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   background-size: 200% 200%;
@@ -387,7 +386,6 @@
    Example: class="neon-text-gradient neon-text-gradient--cyan"    */
 
 .neon-text-gradient {
-  -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   background-size: 200% 200%;
@@ -434,13 +432,12 @@
 .hero__actions {
   margin-top: 1rem;
   display: flex;
-  flex-direction: row;
+  flex-flow: row wrap;
   align-items: center;
   gap: 1rem;
-  flex-wrap: wrap;
 }
 
-@media (max-width: 1023px) {
+@media (width <= 1023px) {
   .hero__actions {
     justify-content: center;
   }
@@ -473,7 +470,7 @@
   grid-template-rows: repeat(12, 1fr);
 }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .hero__media-wrapper {
     flex: 1;
     height: 100%;
@@ -500,13 +497,13 @@
 }
 
 .dark .hero__mosaic-image {
-  border-color: rgba(255, 255, 255, 0.1);
+  border-color: rgb(255 255 255 / 10%);
 }
 
 .hero__mosaic-image:hover {
   transform: scale(1.05);
   z-index: var(--wp--preset--z-index--20);
-  box-shadow: 0 30px 60px rgba(190, 0, 254, 0.3);
+  box-shadow: 0 30px 60px rgb(190 0 254 / 30%);
   border-color: var(--wp--preset--color--neon-pink);
 }
 
@@ -576,7 +573,6 @@
     var(--wp--preset--color--neon-pink) 100%
   );
   background-size: 200% 100%;
-  -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: holographicShimmer 4s ease-in-out infinite;

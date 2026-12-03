@@ -107,7 +107,7 @@
 }
 
 .ebook-theme-toggle:focus {
-  outline: 2px solid rgba(255, 255, 255, 0.3);
+  outline: 2px solid rgb(255 255 255 / 30%);
   outline-offset: 2px;
 }
 
@@ -132,7 +132,7 @@
 }
 
 .toc-title {
-  margin: 0 0 1rem 0;
+  margin: 0 0 1rem;
   font-size: 1rem;
   font-weight: 600;
   color: #000;
@@ -172,7 +172,7 @@
 
 .toc-link-active {
   background-color: #e6f2ff;
-  color: #0066cc;
+  color: #06c;
   font-weight: 600;
 }
 
@@ -184,7 +184,7 @@
 }
 
 .toc-link-active .toc-number {
-  color: #0066cc;
+  color: #06c;
 }
 
 .toc-title-text {
@@ -271,8 +271,8 @@
 }
 
 .chapter-bookmark-btn:hover {
-  border-color: #0066cc;
-  color: #0066cc;
+  border-color: #06c;
+  color: #06c;
   background-color: #e6f2ff;
 }
 
@@ -307,6 +307,7 @@
     transform: translateY(20px);
     opacity: 0;
   }
+
   to {
     transform: translateY(0);
     opacity: 1;
@@ -348,7 +349,7 @@
 }
 
 .chapter-content p {
-  margin: 0 0 1.5em 0;
+  margin: 0 0 1.5em;
   text-align: justify;
 }
 
@@ -387,7 +388,7 @@
   min-height: 44px;
   font-size: 0.95rem;
   font-weight: 600;
-  background-color: #0066cc;
+  background-color: #06c;
   color: #fff;
   border: none;
   border-radius: 4px;
@@ -397,7 +398,7 @@
 
 .ebook-nav-button:hover:not(:disabled) {
   background-color: #0052a3;
-  box-shadow: 0 2px 8px rgba(0, 102, 204, 0.3);
+  box-shadow: 0 2px 8px rgb(0 102 204 / 30%);
 }
 
 .ebook-nav-button:disabled {
@@ -415,7 +416,7 @@
 }
 
 /* Mobile */
-@media (max-width: 767px) {
+@media (width <= 767px) {
   .ebook-menu-toggle {
     display: block;
   }
@@ -453,7 +454,7 @@
 }
 
 /* Tablet */
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (width >= 768px) and (width <= 1023px) {
   .ebook-toc-desktop {
     display: block;
   }
@@ -468,7 +469,7 @@
 }
 
 /* Desktop */
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .ebook-toc-desktop {
     display: block;
     width: 320px;

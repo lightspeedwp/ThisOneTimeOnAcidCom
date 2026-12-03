@@ -23,10 +23,10 @@
 }
 
 .ebook-page--cover .ebook-page__title {
-  font-family: 'Vampiro One', 'Righteous', cursive;
+  font-family: 'Vampiro One', Righteous, cursive;
   font-size: var(--ebook-cover-title-size);
   color: var(--wp--preset--color--neon-yellow);
-  text-shadow: 0 0 20px rgba(255, 229, 0, 0.6);
+  text-shadow: 0 0 20px rgb(255 229 0 / 60%);
   line-height: 1.2;
   transform: rotate(-2deg);
 }
@@ -34,7 +34,7 @@
 .ebook-page--cover .ebook-page__subtitle {
   font-family: var(--wp--preset--font-family--brand-body);
   font-size: var(--ebook-cover-subtitle-size);
-  color: rgba(255, 255, 255, 0.85);
+  color: rgb(255 255 255 / 85%);
   letter-spacing: 0.05em;
 }
 
@@ -44,7 +44,7 @@
   color: var(--wp--preset--color--neon-yellow);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  text-shadow: 0 0 12px rgba(255, 229, 0, 0.5);
+  text-shadow: 0 0 12px rgb(255 229 0 / 50%);
 }
 
 .ebook-page--cover .ebook-page__status {
@@ -55,8 +55,8 @@
   letter-spacing: 0.08em;
   padding: 0.2rem 0.6rem;
   border-radius: var(--wp--preset--border-radius--full);
-  background: rgba(0, 0, 0, 0.25);
-  color: rgba(255, 255, 255, 0.9);
+  background: rgb(0 0 0 / 25%);
+  color: rgb(255 255 255 / 90%);
 }
 
 /* ── Back Cover ── */
@@ -76,7 +76,7 @@
 .ebook-page--back-cover .ebook-page__blurb {
   font-family: var(--wp--preset--font-family--brand-body);
   font-size: var(--ebook-blurb-size);
-  color: rgba(255, 255, 255, 0.9);
+  color: rgb(255 255 255 / 90%);
   line-height: 1.6;
   font-style: italic;
 }
@@ -85,7 +85,7 @@
   font-family: var(--wp--preset--font-family--brand-title);
   font-size: var(--ebook-back-title-size);
   color: var(--wp--preset--color--neon-yellow);
-  text-shadow: 0 0 12px rgba(255, 229, 0, 0.4);
+  text-shadow: 0 0 12px rgb(255 229 0 / 40%);
 }
 
 /* ── Inside Front ── */
@@ -123,7 +123,7 @@
 
 .dark .ebook-page--title .ebook-page__title {
   color: var(--wp--preset--color--neon-pink);
-  text-shadow: 0 0 16px rgba(255, 16, 240, 0.3);
+  text-shadow: 0 0 16px rgb(255 16 240 / 30%);
 }
 
 .ebook-page--title .ebook-page__subtitle {
@@ -397,7 +397,7 @@
   text-transform: uppercase;
   letter-spacing: 0.2em;
   color: var(--wp--preset--color--neon-pink);
-  text-shadow: 0 0 16px rgba(255, 16, 240, 0.4);
+  text-shadow: 0 0 16px rgb(255 16 240 / 40%);
 }
 
 .ebook-page--part-title .ebook-page__title,
@@ -405,7 +405,7 @@
   font-family: var(--wp--preset--font-family--brand-title);
   font-size: var(--ebook-part-title-size);
   color: var(--wp--preset--color--neon-yellow);
-  text-shadow: 0 0 20px rgba(255, 229, 0, 0.5);
+  text-shadow: 0 0 20px rgb(255 229 0 / 50%);
   line-height: 1.2;
 }
 
@@ -413,7 +413,7 @@
 .ebook-page--appendix-title .ebook-page__subtitle {
   font-family: var(--wp--preset--font-family--brand-body);
   font-size: var(--ebook-part-subtitle-size);
-  color: rgba(255, 255, 255, 0.7);
+  color: rgb(255 255 255 / 70%);
   font-style: italic;
 }
 

@@ -19,8 +19,8 @@ html.light {
   --ebook-border-secondary: #cbd5e0;
   --ebook-hover-bg: #f7fafc;
   --ebook-active-bg: #e6f2ff;
-  --ebook-active-text: #0066cc;
-  --ebook-link: #0066cc;
+  --ebook-active-text: #06c;
+  --ebook-link: #06c;
   --ebook-error: #e53e3e;
   --ebook-success: #38a169;
 }
@@ -73,8 +73,8 @@ html.dark {
     --ebook-border-secondary: #cbd5e0;
     --ebook-hover-bg: #f7fafc;
     --ebook-active-bg: #e6f2ff;
-    --ebook-active-text: #0066cc;
-    --ebook-link: #0066cc;
+    --ebook-active-text: #06c;
+    --ebook-link: #06c;
     --ebook-error: #e53e3e;
     --ebook-success: #38a169;
   }
@@ -181,14 +181,14 @@ html.dark .chapter {
 /* Buttons */
 html[data-theme="dark"] .ebook-nav-button,
 html.dark .ebook-nav-button {
-  background-color: #0066cc;
+  background-color: #06c;
   color: #fff;
 }
 
 html[data-theme="dark"] .ebook-nav-button:hover:not(:disabled),
 html.dark .ebook-nav-button:hover:not(:disabled) {
   background-color: #0052a3;
-  box-shadow: 0 2px 8px rgba(0, 102, 204, 0.3);
+  box-shadow: 0 2px 8px rgb(0 102 204 / 30%);
 }
 
 html[data-theme="dark"] .ebook-nav-button:disabled,

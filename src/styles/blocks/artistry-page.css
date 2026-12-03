@@ -30,7 +30,7 @@
   align-items: center;
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .artistry-hero__inner {
     grid-template-columns: 1fr 1fr;
   }
@@ -50,7 +50,6 @@
     var(--wp--preset--color--neon-cyan)
   );
   background-clip: text;
-  -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   line-height: 1.05;
 }
@@ -96,16 +95,16 @@
   height: auto;
   border-radius: var(--wp--preset--border-radius--lg);
   box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.3),
-    0 0 60px rgba(255, 16, 240, 0.15),
-    0 0 120px rgba(0, 247, 255, 0.1);
+    0 8px 32px rgb(0 0 0 / 30%),
+    0 0 60px rgb(255 16 240 / 15%),
+    0 0 120px rgb(0 247 255 / 10%);
 }
 
 .dark .artistry-hero__image {
   box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.5),
-    0 0 80px rgba(255, 16, 240, 0.2),
-    0 0 160px rgba(0, 247, 255, 0.12);
+    0 8px 32px rgb(0 0 0 / 50%),
+    0 0 80px rgb(255 16 240 / 20%),
+    0 0 160px rgb(0 247 255 / 12%);
 }
 
 /* ── Content wrapper ── */
@@ -131,4 +130,5 @@
 }
 
 /* artistry-page.css cleaned up — moved to about-page.css */
+
 /* Removed duplicate definitions for .about-skills-grid, .about-technical-card, etc. */
