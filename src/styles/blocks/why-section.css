@@ -44,25 +44,25 @@
 }
 
 /* Responsive grid gap scaling for ultra-wide displays */
-@media (min-width: 1440px) {
+@media (width >= 1440px) {
   .why-section__grid {
     gap: var(--wp--preset--spacing--fluid-lg);
   }
 }
 
-@media (min-width: 1568px) {
+@media (width >= 1568px) {
   .why-section__grid {
     gap: var(--wp--preset--spacing--fluid-xl);
   }
 }
 
-@media (min-width: 1800px) {
+@media (width >= 1800px) {
   .why-section__grid {
     gap: calc(var(--wp--preset--spacing--fluid-xl) * 1.15);
   }
 }
 
-@media (min-width: 1920px) {
+@media (width >= 1920px) {
   .why-section__grid {
     gap: var(--wp--preset--spacing--fluid-2xl);
   }
@@ -105,8 +105,8 @@
 }
 
 .dark .why-section__nav-button {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.2);
+  background-color: rgb(255 255 255 / 10%);
+  border-color: rgb(255 255 255 / 20%);
   color: #fff;
   box-shadow: none;
 }
@@ -167,7 +167,7 @@
 }
 
 /* Hide nav arrows on mobile — swipe / dots only */
-@media (max-width: 767px) {
+@media (width <= 767px) {
   .why-section__nav-button {
     display: none;
   }
@@ -194,7 +194,7 @@
 
 .dark .why-section__dot {
   border: none;
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: rgb(255 255 255 / 20%);
 }
 
 .why-section__dot--active {
@@ -212,7 +212,7 @@
 }
 
 .dark .why-section__dot--inactive:hover {
-  background-color: rgba(255, 255, 255, 0.4);
+  background-color: rgb(255 255 255 / 40%);
 }
 
 /* ──────────────────────────────────────────────
@@ -235,18 +235,18 @@
 }
 
 .dark .feature-card {
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: rgb(255 255 255 / 3%);
   border-color: var(--wp--preset--color--neutral-800);
 }
 
 .feature-card:hover {
   transform: translateY(-5px);
   border-color: var(--wp--preset--color--neon-purple);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 10%);
 }
 
 .dark .feature-card:hover {
-  box-shadow: 0 10px 30px rgba(190, 0, 254, 0.1);
+  box-shadow: 0 10px 30px rgb(190 0 254 / 10%);
 }
 
 .feature-card__icon-wrapper {
@@ -322,7 +322,7 @@
 }
 
 /* Responsive Footer */
-@media (max-width: 767px) {
+@media (width <= 767px) {
   .why-section__footer {
     flex-direction: column;
     align-items: center;

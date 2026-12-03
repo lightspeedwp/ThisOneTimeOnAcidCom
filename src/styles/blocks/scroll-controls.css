@@ -18,21 +18,21 @@
 }
 
 /* Tablet: Increase bottom spacing to prevent button overlay */
-@media (max-width: 1023px) {
+@media (width <= 1023px) {
   .scroll-down-arrow {
     bottom: 12rem;
   }
 }
 
 /* Mobile: Even more spacing to clear button and text */
-@media (max-width: 767px) {
+@media (width <= 767px) {
   .scroll-down-arrow {
     bottom: 16rem;
   }
 }
 
 /* Mobile Compact: Maximum spacing for very small screens */
-@media (max-width: 420px) {
+@media (width <= 420px) {
   .scroll-down-arrow {
     bottom: 18rem;
   }
@@ -42,12 +42,12 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  border: 1px solid rgb(0 0 0 / 10%);
   transition: all 0.3s ease;
 }
 
 .dark .scroll-down-arrow__border {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: rgb(255 255 255 / 20%);
 }
 
 .scroll-down-arrow:hover .scroll-down-arrow__border {

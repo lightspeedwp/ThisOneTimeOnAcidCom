@@ -11,6 +11,7 @@
 import { useEffect, useState } from 'react';
 import { ReaderAccessForm } from '../../ui/ReaderAccessForm';
 import { getReaderStateCopy } from '../../../data/mock/reader-access';
+import '../../../../styles/blocks/reader-access-gate.css';
 
 interface Chapter {
   id: string;
@@ -96,7 +97,8 @@ export function ReaderAccessGate({ chapterId = 'chapter-1', onChapterLoaded }: R
       <div className="reader-access-gate reader-access-gate--request">
         <ReaderAccessForm
           onCodeVerified={() => {
-            // After verification, reload chapter
+            // After verification, session cookie is set by the API
+            // Reload chapter to pick up the new session
             setState('loading');
           }}
         />

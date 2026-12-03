@@ -92,7 +92,7 @@
   background-color: var(--popover);
   border: 1px solid var(--border);
   border-radius: 0.5rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 6px rgb(0 0 0 / 10%);
   min-width: 160px;
   z-index: 50;
 }
@@ -102,13 +102,13 @@
 }
 
 /* Responsive design */
-@media (max-width: 768px) {
+@media (width <= 768px) {
   .sidebar {
     position: absolute;
     left: 0;
     top: 100%;
     height: calc(100vh - 100%);
-    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.1);
+    box-shadow: 2px 0 4px rgb(0 0 0 / 10%);
   }
 
   .headerContent {

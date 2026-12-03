@@ -1,0 +1,20 @@
+// ════════════════════════════════════════════════════════════════════════
+// SCSS DESIGN TOKENS — This One Time on Acid
+// ════════════════════════════════════════════════════════════════════════
+//
+// Source of Truth: All design values organized by category
+// Naming Convention: See src/styles/TOKEN_NAMING_CONVENTION.md
+// Status: Phase 1, Milestone 1.3 (SCSS Integration)
+// Architecture: Modular token partials for maintainability (180+ tokens)
+//
+// Import order: colors → spacing → typography → shadows → dimensions
+// This ensures all primitives are defined before dependents.
+//
+// ════════════════════════════════════════════════════════════════════════
+
+// Import organized token partials
+@import './colors';
+@import './spacing';
+@import './typography';
+@import './shadows';
+@import './dimensions';

@@ -109,7 +109,7 @@
   background:
     linear-gradient(
       180deg,
-      rgba(var(--accent-rgb), 0.03) 0%,
+      rgb(var(--accent-rgb), 0.03) 0%,
       transparent 100%
     );
 }
@@ -118,17 +118,18 @@
   background:
     linear-gradient(
       180deg,
-      rgba(var(--accent-rgb), 0.06) 0%,
+      rgb(var(--accent-rgb), 0.06) 0%,
       transparent 100%
     );
 }
 
 /* Lucy exception: two-stop gradient with cyan → purple */
 .about-subpage--lucy .about-subpage__hero {
-  background: linear-gradient(180deg, rgba(0, 243, 255, 0.03) 0%, rgba(190, 0, 254, 0.02) 50%, transparent 100%);
+  background: linear-gradient(180deg, rgb(0 243 255 / 3%) 0%, rgb(190 0 254 / 2%) 50%, transparent 100%);
 }
+
 .dark .about-subpage--lucy .about-subpage__hero {
-  background: linear-gradient(180deg, rgba(0, 243, 255, 0.06) 0%, rgba(190, 0, 254, 0.04) 50%, transparent 100%);
+  background: linear-gradient(180deg, rgb(0 243 255 / 6%) 0%, rgb(190 0 254 / 4%) 50%, transparent 100%);
 }
 
 .about-subpage__hero-content {
@@ -154,8 +155,8 @@
   padding: 0.25rem 1rem;
   border-radius: var(--wp--preset--border-radius--full);
   color: var(--accent-text);
-  background: rgba(var(--accent-rgb), 0.08);
-  border: 1px solid rgba(var(--accent-rgb), 0.15);
+  background: rgb(var(--accent-rgb), 0.08);
+  border: 1px solid rgb(var(--accent-rgb), 0.15);
   white-space: nowrap;
   margin-top: 1rem;
   margin-bottom: 1rem;
@@ -163,16 +164,16 @@
 
 .dark .about-subpage__hero-badge {
   color: var(--accent-full);
-  background: rgba(var(--accent-rgb), 0.12);
-  border-color: rgba(var(--accent-rgb), 0.3);
+  background: rgb(var(--accent-rgb), 0.12);
+  border-color: rgb(var(--accent-rgb), 0.3);
 }
 
 .about-subpage__hero-desc {
   max-width: 38rem;
   color: var(--wp--preset--color--neutral-600);
   margin-bottom: 0;
+
   /* Animated neon gradient text using page accent + complementary colours */
-  -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   background-image: linear-gradient(
@@ -267,7 +268,7 @@
   gap: var(--wp--preset--spacing--fluid-sm);
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .about-subpage__facts {
     grid-template-columns: repeat(5, 1fr);
   }
@@ -286,7 +287,7 @@
 
 .dark .about-subpage__fact {
   border-color: var(--wp--preset--color--neutral-800);
-  background: rgba(20, 20, 20, 0.5);
+  background: rgb(20 20 20 / 50%);
 }
 
 .about-subpage__fact-label {
@@ -335,18 +336,18 @@
 }
 
 .about-subpage__step:hover {
-  border-color: rgba(var(--accent-rgb), 0.3);
-  box-shadow: 0 2px 12px rgba(var(--accent-rgb), 0.06);
+  border-color: rgb(var(--accent-rgb), 0.3);
+  box-shadow: 0 2px 12px rgb(var(--accent-rgb), 0.06);
 }
 
 .dark .about-subpage__step {
   border-color: var(--wp--preset--color--neutral-800);
-  background: rgba(20, 20, 20, 0.5);
+  background: rgb(20 20 20 / 50%);
 }
 
 .dark .about-subpage__step:hover {
-  border-color: rgba(var(--accent-rgb), 0.4);
-  box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.08);
+  border-color: rgb(var(--accent-rgb), 0.4);
+  box-shadow: 0 0 16px rgb(var(--accent-rgb), 0.08);
 }
 
 .about-subpage__step-number {
@@ -360,14 +361,14 @@
   font-family: var(--wp--preset--font-family--brand-heading);
   font-size: var(--wp--preset--font-size--300);
   color: var(--accent-text);
-  background: rgba(var(--accent-rgb), 0.08);
-  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  background: rgb(var(--accent-rgb), 0.08);
+  border: 1px solid rgb(var(--accent-rgb), 0.2);
 }
 
 .dark .about-subpage__step-number {
   color: var(--accent-full);
-  background: rgba(var(--accent-rgb), 0.12);
-  border-color: rgba(var(--accent-rgb), 0.3);
+  background: rgb(var(--accent-rgb), 0.12);
+  border-color: rgb(var(--accent-rgb), 0.3);
 }
 
 .about-subpage__step-body {
@@ -414,8 +415,8 @@
   gap: var(--wp--preset--spacing--fluid-sm);
   padding: var(--wp--preset--spacing--fluid-lg);
   box-shadow:
-    0 8px 40px rgba(255, 16, 240, 0.35),
-    0 0 80px rgba(255, 16, 240, 0.2);
+    0 8px 40px rgb(255 16 240 / 35%),
+    0 0 80px rgb(255 16 240 / 20%);
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -423,15 +424,15 @@
 
 .dark .book-cover {
   box-shadow:
-    0 8px 40px rgba(255, 16, 240, 0.35),
-    0 0 80px rgba(255, 16, 240, 0.2);
+    0 8px 40px rgb(255 16 240 / 35%),
+    0 0 80px rgb(255 16 240 / 20%);
 }
 
 .book-cover__title {
-  font-family: 'Vampiro One', 'Righteous', cursive;
+  font-family: 'Vampiro One', Righteous, cursive;
   font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
   color: var(--wp--preset--color--neon-yellow);
-  text-shadow: 0 0 20px rgba(255, 229, 0, 0.6);
+  text-shadow: 0 0 20px rgb(255 229 0 / 60%);
   line-height: 1.2;
   transform: rotate(-2deg);
 }
@@ -439,7 +440,7 @@
 .book-cover__subtitle {
   font-family: var(--wp--preset--font-family--brand-body);
   font-size: var(--wp--preset--font-size--100);
-  color: rgba(255, 255, 255, 0.85);
+  color: rgb(255 255 255 / 85%);
   letter-spacing: 0.05em;
 }
 
@@ -449,7 +450,7 @@
   color: var(--wp--preset--color--neon-yellow);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  text-shadow: 0 0 12px rgba(255, 229, 0, 0.5);
+  text-shadow: 0 0 12px rgb(255 229 0 / 50%);
 }
 
 .book-cover__status {
@@ -460,8 +461,8 @@
   letter-spacing: 0.08em;
   padding: 0.25rem 0.75rem;
   border-radius: var(--wp--preset--border-radius--full);
-  background: rgba(0, 0, 0, 0.25);
-  color: rgba(255, 255, 255, 0.9);
+  background: rgb(0 0 0 / 25%);
+  color: rgb(255 255 255 / 90%);
 }
 
 /* ── Book Chapter Previews (accent-driven) ── */
@@ -496,18 +497,18 @@
 }
 
 .about-subpage__chapter:hover {
-  border-color: rgba(var(--accent-rgb), 0.3);
-  box-shadow: 0 2px 12px rgba(var(--accent-rgb), 0.06);
+  border-color: rgb(var(--accent-rgb), 0.3);
+  box-shadow: 0 2px 12px rgb(var(--accent-rgb), 0.06);
 }
 
 .dark .about-subpage__chapter {
   border-color: var(--wp--preset--color--neutral-800);
-  background: rgba(20, 20, 20, 0.5);
+  background: rgb(20 20 20 / 50%);
 }
 
 .dark .about-subpage__chapter:hover {
-  border-color: rgba(var(--accent-rgb), 0.4);
-  box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.1);
+  border-color: rgb(var(--accent-rgb), 0.4);
+  box-shadow: 0 0 16px rgb(var(--accent-rgb), 0.1);
 }
 
 .about-subpage__chapter-number {
@@ -521,14 +522,14 @@
   font-family: var(--wp--preset--font-family--brand-heading);
   font-size: var(--wp--preset--font-size--200);
   color: var(--accent-text);
-  background: rgba(var(--accent-rgb), 0.08);
-  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  background: rgb(var(--accent-rgb), 0.08);
+  border: 1px solid rgb(var(--accent-rgb), 0.2);
 }
 
 .dark .about-subpage__chapter-number {
   color: var(--accent-full);
-  background: rgba(var(--accent-rgb), 0.12);
-  border-color: rgba(var(--accent-rgb), 0.3);
+  background: rgb(var(--accent-rgb), 0.12);
+  border-color: rgb(var(--accent-rgb), 0.3);
 }
 
 .about-subpage__chapter-body {
@@ -570,13 +571,13 @@
   gap: var(--wp--preset--spacing--fluid-sm);
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .about-subpage__destinations {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .about-subpage__destinations {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -594,18 +595,18 @@
 }
 
 .about-subpage__destination:hover {
-  border-color: rgba(var(--accent-rgb), 0.3);
-  box-shadow: 0 2px 12px rgba(var(--accent-rgb), 0.06);
+  border-color: rgb(var(--accent-rgb), 0.3);
+  box-shadow: 0 2px 12px rgb(var(--accent-rgb), 0.06);
 }
 
 .dark .about-subpage__destination {
   border-color: var(--wp--preset--color--neutral-800);
-  background: rgba(20, 20, 20, 0.5);
+  background: rgb(20 20 20 / 50%);
 }
 
 .dark .about-subpage__destination:hover {
-  border-color: rgba(var(--accent-rgb), 0.4);
-  box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.08);
+  border-color: rgb(var(--accent-rgb), 0.4);
+  box-shadow: 0 0 16px rgb(var(--accent-rgb), 0.08);
 }
 
 .about-subpage__destination-name {
@@ -621,6 +622,7 @@
 .about-subpage--aquarius .about-subpage__destination-name {
   color: var(--accent-text);
 }
+
 .dark .about-subpage--aquarius .about-subpage__destination-name {
   color: var(--accent-full);
 }
@@ -680,7 +682,7 @@
 
 .dark .about-subpage__pull-quote-text {
   color: var(--accent-full);
-  text-shadow: 0 0 20px rgba(var(--accent-rgb), 0.15);
+  text-shadow: 0 0 20px rgb(var(--accent-rgb), 0.15);
 }
 
 /* ══════════════════════════════════════
@@ -699,6 +701,7 @@
   height: 1.25rem;
   color: var(--accent-text);
 }
+
 .dark .about-subpage__ep-icon {
   color: var(--accent-full);
 }
@@ -719,14 +722,14 @@
   flex-direction: column;
   gap: var(--wp--preset--spacing--fluid-sm);
   padding: var(--wp--preset--spacing--fluid-md);
-  border-left: 3px solid rgba(255, 16, 240, 0.3);
+  border-left: 3px solid rgb(255 16 240 / 30%);
   border-radius: 0 var(--wp--preset--border-radius--md) var(--wp--preset--border-radius--md) 0;
-  background: rgba(255, 16, 240, 0.02);
+  background: rgb(255 16 240 / 2%);
 }
 
 .dark .about-subpage__ebook-excerpt {
-  border-left-color: rgba(255, 16, 240, 0.5);
-  background: rgba(255, 16, 240, 0.04);
+  border-left-color: rgb(255 16 240 / 50%);
+  background: rgb(255 16 240 / 4%);
 }
 
 /* ══════════════════════════════════════

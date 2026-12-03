@@ -26,7 +26,7 @@
 
 .pattern-card:hover {
   border-color: var(--color-neon-blue);
-  box-shadow: 0 8px 32px rgba(31, 81, 255, 0.2);
+  box-shadow: 0 8px 32px rgb(31 81 255 / 20%);
 }
 
 .pattern-card__preview {

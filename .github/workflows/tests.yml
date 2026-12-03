@@ -22,6 +22,32 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  lint-css:
+    name: Lint CSS/SCSS (Token Enforcement)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --prefer-offline --no-audit --no-fund
+
+      - name: Run CSS/SCSS linting (Token Enforcement)
+        run: npm run lint:css:check
+        continue-on-error: false
+
   scope:
     name: Detect test scope
     runs-on: ubuntu-latest
