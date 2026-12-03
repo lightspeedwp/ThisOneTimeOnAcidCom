@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **EbookPage dynamic chapter routing** — Added `/ebook/:chapterId` dynamic route to enable RESTful chapter access for E2E tests. Maps between URL format (`chapter-1`) and internal ID format (`ch1`) via `mapChapterIdToInternal()` and `mapChapterIdToUrl()`. Component reads URL params via `useParams()`, syncs chapter state when URL changes, and updates URL on chapter navigation. Maintains backward compatibility with existing `/ebook` route and query parameter support.
+
 ### Added
 
 - **Specification 005 Phase 8A: Governance & Security Foundation (RA-T053, RA-T054, RA-T061)** — Completed Phase 8A remediation establishing governance and security foundation for reader access feature. RA-T053: Updated Constitution v1.0.1 (2026-11-19) to reflect `src/content/` as canonical editorial content location per PR #608 decision; Principle IV now documents the unified source location separating editorial content from application code integration. RA-T054: Restricted chapter bundling by setting `BOOK_SOURCE_DIRECTORIES = []` in `src/app/utils/bookContentSource.ts` to prevent protected chapters from entering client bundle; enforces server-only delivery via `/api/reader/chapters/{chapterId}` with session validation, ensuring authorization checks always apply. RA-T061: Verified clean build with zero chapter content files bundled (only page components like EbookPage bundled); created `PHASE-8-CONTINUATION.md` documenting bundling restriction rationale, security principle, and unblock strategy for when RA-T035/RA-T037 (server-side chapter delivery) and RA-T066 (session validation) are production-ready. Phase 8A is production-ready governance foundation blocking live deployment until Phase 8B (recovery restoration) and 8C (protected delivery) complete integration testing. Security impact: protected chapters now served exclusively via authenticated endpoints; bundling restriction enforced at build time; Constitution aligned with actual codebase structure.
