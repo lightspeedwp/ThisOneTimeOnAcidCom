@@ -1,11 +1,11 @@
 .theme-switcher {
   display: flex;
   align-items: center;
-  background-color: var(--color-surface-elevated, rgba(255, 255, 255, 0.05));
+  background-color: var(--color-surface-elevated, rgb(255 255 255 / 5%));
   border-radius: 9999px;
   padding: 4px;
   gap: 2px;
-  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.1));
+  border: 1px solid var(--color-border, rgb(255 255 255 / 10%));
 }
 
 .theme-switcher__option {
@@ -24,13 +24,13 @@
 
 .theme-switcher__option:hover {
   color: var(--color-text-primary, #fff);
-  background-color: var(--color-surface-hover, rgba(255, 255, 255, 0.1));
+  background-color: var(--color-surface-hover, rgb(255 255 255 / 10%));
 }
 
 .theme-switcher__option--active {
   color: var(--color-atomic-black, #000);
   background-color: var(--color-neon-pink, #FF10F0);
-  box-shadow: 0 0 10px rgba(255, 16, 240, 0.5);
+  box-shadow: 0 0 10px rgb(255 16 240 / 50%);
 }
 
 [data-theme="light"] .theme-switcher__option--active {
@@ -58,7 +58,7 @@
 }
 
 [data-theme="brutalist"] .theme-switcher__option--active {
-  background-color: var(--color-neon-yellow, #FFFF00);
+  background-color: var(--color-neon-yellow, #FF0);
   color: #000;
   box-shadow: 4px 4px 0 #000;
   transform: translate(-2px, -2px);

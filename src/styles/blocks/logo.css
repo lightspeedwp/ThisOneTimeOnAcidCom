@@ -20,7 +20,7 @@
 .logo--header .logo__image { width: 140px; } /* Custom for header */
 .logo--mobile-sm .logo__image { width: 100px; }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .logo--header .logo__image { width: 180px; }
 }
 
@@ -59,7 +59,7 @@
   font-weight: 400;
   font-size: 32px;
   letter-spacing: 0.4em;
-  fill: rgba(255, 255, 255, 0.8);
+  fill: rgb(255 255 255 / 80%);
 }
 
 /* Light mode overrides for text if needed, 

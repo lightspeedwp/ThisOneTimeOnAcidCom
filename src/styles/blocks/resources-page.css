@@ -77,20 +77,20 @@
   gap: var(--wp--preset--spacing--fluid-md);
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .resources-tips-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (min-width: 1280px) {
+@media (width >= 1280px) {
   .resources-tips-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
 .resources-tip-card {
-  background: rgba(15, 15, 15, 0.6);
+  background: rgb(15 15 15 / 60%);
   border: 1px solid var(--wp--preset--color--neutral-800);
   border-radius: var(--wp--preset--border-radius--xl);
   padding: var(--wp--preset--spacing--fluid-lg);
@@ -100,7 +100,7 @@
 .resources-tip-card:hover {
   border-color: var(--wp--preset--color--neon-green);
   transform: translateY(-3px);
-  box-shadow: 0 0 20px rgba(0, 255, 65, 0.08);
+  box-shadow: 0 0 20px rgb(0 255 65 / 8%);
 }
 
 .resources-tip-card__number {
@@ -110,7 +110,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: rgba(0, 255, 65, 0.12);
+  background: rgb(0 255 65 / 12%);
   color: var(--wp--preset--color--neon-green);
   font-size: 0.85rem;
   font-weight: 700;
@@ -135,14 +135,14 @@
   gap: var(--wp--preset--spacing--fluid-lg);
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .resources-kit-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 .resources-kit-card {
-  background: rgba(15, 15, 15, 0.6);
+  background: rgb(15 15 15 / 60%);
   border: 1px solid var(--wp--preset--color--neutral-800);
   border-radius: var(--wp--preset--border-radius--xl);
   padding: var(--wp--preset--spacing--fluid-lg);
@@ -160,7 +160,7 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: rgba(255, 0, 128, 0.1);
+  background: rgb(255 0 128 / 10%);
   color: var(--wp--preset--color--neon-pink);
   margin-bottom: var(--wp--preset--spacing--fluid-sm);
 }
@@ -184,7 +184,7 @@
 
 .resources-kit-card__item {
   padding: 6px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgb(255 255 255 / 6%);
   color: var(--wp--preset--color--neutral-300);
   font-size: 0.88rem;
   line-height: 1.5;
@@ -210,20 +210,20 @@
   gap: var(--wp--preset--spacing--fluid-lg);
 }
 
-@media (min-width: 600px) {
+@media (width >= 600px) {
   .resources-brands-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (min-width: 1280px) {
+@media (width >= 1280px) {
   .resources-brands-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
 .resources-brand-card {
-  background: rgba(15, 15, 15, 0.6);
+  background: rgb(15 15 15 / 60%);
   border: 1px solid var(--wp--preset--color--neutral-800);
   border-radius: var(--wp--preset--border-radius--xl);
   padding: var(--wp--preset--spacing--fluid-lg);
@@ -235,7 +235,7 @@
 .resources-brand-card:hover {
   border-color: var(--wp--preset--color--neon-orange);
   transform: translateY(-3px);
-  box-shadow: 0 0 20px rgba(255, 140, 0, 0.08);
+  box-shadow: 0 0 20px rgb(255 140 0 / 8%);
 }
 
 .resources-brand-card__name {
@@ -262,7 +262,7 @@
   font-size: 0.85rem;
   line-height: 1.5;
   padding-top: var(--wp--preset--spacing--fluid-sm);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgb(255 255 255 / 6%);
   margin-top: auto;
 }
 
@@ -302,7 +302,7 @@
   align-items: flex-start;
   gap: 12px;
   padding: var(--wp--preset--spacing--fluid-sm) 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgb(255 255 255 / 6%);
   color: var(--wp--preset--color--neutral-300);
   line-height: 1.6;
 }
@@ -325,7 +325,7 @@
   margin-top: var(--wp--preset--spacing--fluid-xl);
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .resources-cross-links {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -334,7 +334,7 @@
 .resources-cross-link {
   display: block;
   text-decoration: none;
-  background: rgba(15, 15, 15, 0.6);
+  background: rgb(15 15 15 / 60%);
   border: 1px solid var(--wp--preset--color--neutral-800);
   border-radius: var(--wp--preset--border-radius--xl);
   padding: var(--wp--preset--spacing--fluid-lg);

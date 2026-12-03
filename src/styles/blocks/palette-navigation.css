@@ -4,7 +4,7 @@
    ═══════════════════════════════════════════════ */
 
 /* ── Desktop: Sticky Sidebar ── */
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .palette-navigation {
     position: sticky;
     top: 80px;
@@ -18,7 +18,7 @@
   }
 
   .dark .palette-navigation {
-    border-right-color: rgba(255, 255, 255, 0.15);
+    border-right-color: rgb(255 255 255 / 15%);
   }
 
   .palette-navigation__inner {
@@ -40,7 +40,7 @@
     border: 1px solid transparent;
     line-height: 1.3;
     white-space: normal;
-    word-wrap: break-word;
+    overflow-wrap: break-word;
   }
 
   .dark .palette-navigation__link {
@@ -48,35 +48,35 @@
   }
 
   .palette-navigation__link:hover {
-    background-color: rgba(190, 0, 254, 0.08);
+    background-color: rgb(190 0 254 / 8%);
     border-color: var(--wp--preset--color--neon-purple);
     color: var(--wp--preset--color--neon-purple);
   }
 
   .dark .palette-navigation__link:hover {
-    background-color: rgba(255, 16, 240, 0.12);
+    background-color: rgb(255 16 240 / 12%);
     border-color: var(--wp--preset--color--neon-pink);
     color: var(--wp--preset--color--neon-pink);
-    box-shadow: 0 0 16px rgba(255, 16, 240, 0.3);
+    box-shadow: 0 0 16px rgb(255 16 240 / 30%);
   }
 
   .palette-navigation__link--active {
-    background: linear-gradient(135deg, rgba(190, 0, 254, 0.15), rgba(31, 81, 255, 0.15));
+    background: linear-gradient(135deg, rgb(190 0 254 / 15%), rgb(31 81 255 / 15%));
     border-color: var(--wp--preset--color--neon-purple);
     color: var(--wp--preset--color--neon-purple);
     font-weight: 600;
   }
 
   .dark .palette-navigation__link--active {
-    background: linear-gradient(135deg, rgba(255, 16, 240, 0.2), rgba(31, 81, 255, 0.2));
+    background: linear-gradient(135deg, rgb(255 16 240 / 20%), rgb(31 81 255 / 20%));
     border-color: var(--wp--preset--color--neon-pink);
     color: var(--wp--preset--color--neon-pink);
-    box-shadow: 0 0 20px rgba(255, 16, 240, 0.4);
+    box-shadow: 0 0 20px rgb(255 16 240 / 40%);
   }
 }
 
 /* ── Mobile: Horizontal Scroll ── */
-@media (max-width: 1023px) {
+@media (width <= 1023px) {
   .palette-navigation {
     position: sticky;
     top: 60px;
@@ -91,7 +91,7 @@
 
   .dark .palette-navigation {
     background-color: var(--wp--preset--color--atomic-black);
-    border-bottom-color: rgba(255, 255, 255, 0.15);
+    border-bottom-color: rgb(255 255 255 / 15%);
   }
 
   .palette-navigation__inner {
@@ -119,38 +119,38 @@
 
   .dark .palette-navigation__link {
     color: var(--wp--preset--color--neutral-200);
-    background-color: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.2);
+    background-color: rgb(255 255 255 / 8%);
+    border-color: rgb(255 255 255 / 20%);
   }
 
   .palette-navigation__link:hover {
-    background-color: rgba(190, 0, 254, 0.1);
+    background-color: rgb(190 0 254 / 10%);
     border-color: var(--wp--preset--color--neon-purple);
     color: var(--wp--preset--color--neon-purple);
   }
 
   .dark .palette-navigation__link:hover {
-    background-color: rgba(255, 16, 240, 0.15);
+    background-color: rgb(255 16 240 / 15%);
     border-color: var(--wp--preset--color--neon-pink);
     color: var(--wp--preset--color--neon-pink);
   }
 
   .palette-navigation__link--active {
-    background: linear-gradient(135deg, rgba(190, 0, 254, 0.2), rgba(31, 81, 255, 0.2));
+    background: linear-gradient(135deg, rgb(190 0 254 / 20%), rgb(31 81 255 / 20%));
     border-color: var(--wp--preset--color--neon-purple);
     color: var(--wp--preset--color--neon-purple);
     font-weight: 600;
   }
 
   .dark .palette-navigation__link--active {
-    background: linear-gradient(135deg, rgba(255, 16, 240, 0.25), rgba(31, 81, 255, 0.25));
+    background: linear-gradient(135deg, rgb(255 16 240 / 25%), rgb(31 81 255 / 25%));
     border-color: var(--wp--preset--color--neon-pink);
     color: var(--wp--preset--color--neon-pink);
   }
 }
 
 /* ── Scrollbar Styling (Mobile) ── */
-@media (max-width: 1023px) {
+@media (width <= 1023px) {
   .palette-navigation::-webkit-scrollbar {
     height: 4px;
   }
@@ -160,7 +160,7 @@
   }
 
   .dark .palette-navigation::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgb(255 255 255 / 10%);
   }
 
   .palette-navigation::-webkit-scrollbar-thumb {

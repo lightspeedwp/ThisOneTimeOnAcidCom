@@ -21,38 +21,38 @@
 }
 
 .dark .color-copy-button {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
-  border-color: rgba(255, 255, 255, 0.2);
+  background: linear-gradient(135deg, rgb(255 255 255 / 8%), rgb(255 255 255 / 4%));
+  border-color: rgb(255 255 255 / 20%);
   color: var(--wp--preset--color--neutral-200);
 }
 
 .color-copy-button:hover {
   border-color: var(--wp--preset--color--neon-purple);
-  background: linear-gradient(135deg, rgba(190, 0, 254, 0.1), rgba(190, 0, 254, 0.05));
+  background: linear-gradient(135deg, rgb(190 0 254 / 10%), rgb(190 0 254 / 5%));
   color: var(--wp--preset--color--neon-purple);
   transform: translateY(-2px);
-  box-shadow: 0 2px 8px rgba(190, 0, 254, 0.2);
+  box-shadow: 0 2px 8px rgb(190 0 254 / 20%);
 }
 
 .dark .color-copy-button:hover {
   border-color: var(--wp--preset--color--neon-pink);
-  background: linear-gradient(135deg, rgba(255, 16, 240, 0.15), rgba(255, 16, 240, 0.08));
+  background: linear-gradient(135deg, rgb(255 16 240 / 15%), rgb(255 16 240 / 8%));
   color: var(--wp--preset--color--neon-pink);
-  box-shadow: 0 0 15px rgba(255, 16, 240, 0.3);
+  box-shadow: 0 0 15px rgb(255 16 240 / 30%);
 }
 
 .color-copy-button--copied {
   border-color: var(--wp--preset--color--neon-green);
-  background: linear-gradient(135deg, rgba(57, 255, 20, 0.15), rgba(57, 255, 20, 0.08));
+  background: linear-gradient(135deg, rgb(57 255 20 / 15%), rgb(57 255 20 / 8%));
   color: var(--wp--preset--color--neon-green);
-  box-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
+  box-shadow: 0 0 20px rgb(57 255 20 / 40%);
 }
 
 .dark .color-copy-button--copied {
   border-color: var(--wp--preset--color--neon-green);
-  background: linear-gradient(135deg, rgba(57, 255, 20, 0.2), rgba(57, 255, 20, 0.1));
+  background: linear-gradient(135deg, rgb(57 255 20 / 20%), rgb(57 255 20 / 10%));
   color: var(--wp--preset--color--neon-green);
-  box-shadow: 0 0 25px rgba(57, 255, 20, 0.5);
+  box-shadow: 0 0 25px rgb(57 255 20 / 50%);
 }
 
 /* ── Reduced Motion ── */
