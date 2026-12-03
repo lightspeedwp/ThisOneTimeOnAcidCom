@@ -15,8 +15,13 @@ Netlify Functions on the existing host for code issue, verification, session
 handling and protected chapter delivery; a code expires ten minutes after the
 function creates it; each fresh-code verification or renewal grants up to thirty
 days on that device/profile, repeatable without an overall ceiling. Newsletter
-consent stays a separate journey. Provider, storage, manuscript readiness,
-recovery mechanics, concurrency and privacy operations remain open.
+consent stays a separate journey. 
+
+**Owner decisions (2026-12-02):** Resend for email; Netlify Blobs for protected
+edition storage; 30-day rolling session lifetime from last activity; HttpOnly
+Secure SameSite=Lax cookie for cross-tab recovery; Broadcast Channel API for
+session sync; 5-minute email cooldown + 10/hour IP rate limit; Netlify
+production with auto-deploy on `main`.
 
 ## Constraints
 
@@ -31,10 +36,11 @@ newsletter, purpose-limited records and no launch offline manuscript access.
 ## Technical Context
 
 **Language/Version**: TypeScript; Node.js 24 (`package.json` engines `>=24`; `netlify.toml` `NODE_VERSION = "24"`)
-**Primary Dependencies**: React 19.3.1, React Router 8, Vite 8 (verified in `package.json`; AGENTS.md still records React 18/Vite 6). Netlify Functions runtime — selected direction (RA-T019 ✅). Email provider — ✅ RESOLVED: **Resend** (decision 1 / 2026-12-02).
-**Storage**: Code, access-record and session storage — ✅ RESOLVED: **Netlify Blobs** (R-02 validated 2026-12-02; RA-T022). Supabase excluded.
+**Primary Dependencies**: React 19.3.1, React Router 8, Vite 8 (verified in `package.json`; AGENTS.md still records React 18/Vite 6). Netlify Functions runtime — selected direction (RA-T019 ✅). Email provider — ✅ LOCKED: **Resend** (Decision 1 / 2026-12-02).
+**Storage**: Code, access-record and session storage — ✅ LOCKED: **Netlify Blobs** (R-02 validated 2026-12-02; RA-T022). Edition storage — ✅ LOCKED: **Netlify Blobs, server-only** (Decision 11 / 2026-12-02). Supabase excluded.
+**Session Credential**: ✅ LOCKED: **HttpOnly Secure SameSite=Lax cookie** with opaque 256-bit token (Decision 4 / 2026-12-02); Broadcast Channel API for cross-tab sync.
 **Testing**: Vitest 5 and Jest 30 (unit), Playwright (end-to-end), Bats (shell), Spec Kit regression baseline
-**Target Platform**: Netlify (`netlify.toml` at repository root; existing edge function `deny-source-maps`). Vercel builds previews only (GitHub App). Production host — ✅ RESOLVED: **Netlify + auto-deploy on `main`** (decision 10 / 2026-12-02).
+**Target Platform**: Netlify (`netlify.toml` at repository root; existing edge function `deny-source-maps`). Vercel builds previews only (GitHub App). Production host — ✅ LOCKED: **Netlify + auto-deploy on `main`** (Decision 10 / 2026-12-02).
 **Project Type**: Single-page web application with server-side functions added for this feature
 **Performance Goals**: Not specified by the spec (no latency targets recorded)
 **Constraints**: Protected chapter text must never enter the public client bundle (RA-001, SC-004); browser credential contains no email (RA-005); code validity starts at server-side creation (RA-003); Figma Make bundler rules apply to client code; BEM-only styling; UI strings from `src/app/data/mock/`
