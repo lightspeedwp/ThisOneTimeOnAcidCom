@@ -61,16 +61,16 @@
 .hero__bg-effect--1 {
   top: -10%;
   left: -10%;
-  width: 50vw;
-  height: 50vw;
+  width: 50%;
+  height: 50%;
   background: var(--wp--preset--color--neon-pink);
 }
 
 .hero__bg-effect--2 {
   bottom: 10%;
   right: -10%;
-  width: 60vw;
-  height: 60vw;
+  width: 60%;
+  height: 60%;
   background: var(--wp--preset--color--neon-purple);
   opacity: 0.15;
 }
@@ -79,8 +79,8 @@
   top: 40%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 40vw;
-  height: 40vw;
+  width: 40%;
+  height: 40%;
   background: var(--wp--preset--color--neon-blue);
   opacity: 0.1;
 }
