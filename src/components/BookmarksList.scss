@@ -2,10 +2,13 @@
  * BookmarksList Component Styling
  *
  * Display and management UI for saved bookmarks.
- * Tokens: Uses design system SCSS variables for all values
+ * Tokens: Uses design system SCSS variables from token partials
  */
 
-@import '../styles/tokens';
+// Import token partials (following src/styles/_tokens.scss pattern)
+@import '../styles/_spacing';
+@import '../styles/_colors';
+@import '../styles/_typography';
 
 // Local semantic tokens for this component (mapping gray scale to available palette)
 $bookmarks-bg-hover-light: rgba($color-deepest-dark, 0.03);
