@@ -20,7 +20,7 @@ import type { PortfolioEntry } from '../data/types/portfolio';
    CONSTANTS
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-const SITE_URL = 'https://ashshaw.com';
+const SITE_URL = 'https://thisonetimeonacid.com';
 const SITE_NAME = 'Ash Shaw | Neon & UV Makeup Art';
 
 const ASH_SHAW_PERSON = {

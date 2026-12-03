@@ -84,10 +84,7 @@ body.ebook-reading .footer {
 
 body.ebook-fullscreen .ebook-reader {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   z-index: 9999;
 }
 
@@ -194,7 +191,7 @@ body.ebook-fullscreen .ebook-reader__hero {
   left: 0;
   background: linear-gradient(
     90deg,
-    rgba(255, 20, 147, 0.1) 0%,
+    rgb(255 20 147 / 10%) 0%,
     transparent 100%
   );
 }
@@ -203,7 +200,7 @@ body.ebook-fullscreen .ebook-reader__hero {
   right: 0;
   background: linear-gradient(
     270deg,
-    rgba(20, 255, 255, 0.1) 0%,
+    rgb(20 255 255 / 10%) 0%,
     transparent 100%
   );
 }
@@ -213,7 +210,7 @@ body.ebook-fullscreen .ebook-reader__hero {
 }
 
 /* Mobile-specific swipe zone adjustments */
-@media (max-width: 767px) {
+@media (width <= 767px) {
   .ebook-reader__swipe-zone {
     width: 25%;
     max-width: 100px;
@@ -228,7 +225,7 @@ body.ebook-fullscreen .ebook-reader__hero {
   display: none;
 }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .ebook-reader__book-wrapper {
     display: flex;
     flex: 1;
@@ -246,11 +243,11 @@ body.ebook-fullscreen .ebook-reader__hero {
   height: 100%;
   max-width: 1440px;
   perspective: 2500px;
-  filter: drop-shadow(0 8px 40px rgba(0, 0, 0, 0.15));
+  filter: drop-shadow(0 8px 40px rgb(0 0 0 / 15%));
 }
 
 .dark .ebook-reader__book {
-  filter: drop-shadow(0 8px 40px rgba(0, 0, 0, 0.5));
+  filter: drop-shadow(0 8px 40px rgb(0 0 0 / 50%));
 }
 
 /* ── Spine visual ── */
@@ -263,9 +260,9 @@ body.ebook-fullscreen .ebook-reader__hero {
   height: 100%;
   background: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.08) 0%,
-    rgba(0, 0, 0, 0.15) 50%,
-    rgba(0, 0, 0, 0.08) 100%
+    rgb(0 0 0 / 8%) 0%,
+    rgb(0 0 0 / 15%) 50%,
+    rgb(0 0 0 / 8%) 100%
   );
   z-index: 20;
   pointer-events: none;
@@ -275,9 +272,9 @@ body.ebook-fullscreen .ebook-reader__hero {
 .dark .ebook-reader__spine {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.04) 0%,
-    rgba(255, 255, 255, 0.08) 50%,
-    rgba(255, 255, 255, 0.04) 100%
+    rgb(255 255 255 / 4%) 0%,
+    rgb(255 255 255 / 8%) 50%,
+    rgb(255 255 255 / 4%) 100%
   );
 }
 
@@ -326,21 +323,21 @@ body.ebook-fullscreen .ebook-reader__hero {
 }
 
 /* Inner shadow on the spine edge (spread mode only) */
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .ebook-reader__page--left .ebook-reader__page-inner {
-    box-shadow: inset -8px 0 16px -8px rgba(0, 0, 0, 0.06);
+    box-shadow: inset -8px 0 16px -8px rgb(0 0 0 / 6%);
   }
 
   .ebook-reader__page--right .ebook-reader__page-inner {
-    box-shadow: inset 8px 0 16px -8px rgba(0, 0, 0, 0.06);
+    box-shadow: inset 8px 0 16px -8px rgb(0 0 0 / 6%);
   }
 
   .dark .ebook-reader__page--left .ebook-reader__page-inner {
-    box-shadow: inset -8px 0 16px -8px rgba(255, 255, 255, 0.03);
+    box-shadow: inset -8px 0 16px -8px rgb(255 255 255 / 3%);
   }
 
   .dark .ebook-reader__page--right .ebook-reader__page-inner {
-    box-shadow: inset 8px 0 16px -8px rgba(255, 255, 255, 0.03);
+    box-shadow: inset 8px 0 16px -8px rgb(255 255 255 / 3%);
   }
 }
 
@@ -356,6 +353,7 @@ body.ebook-fullscreen .ebook-reader__hero {
   visibility: hidden !important;
   pointer-events: none !important;
   z-index: -1;
+
   /* Inherit page-inner font + padding for accurate paragraph height measurement */
 }
 
@@ -364,12 +362,15 @@ body.ebook-fullscreen .ebook-reader__hero {
   .ebook-reader__single-track--animating {
     transition: none !important;
   }
+
   .ebook-reader__progress-fill {
     transition: none !important;
   }
+
   .ebook-reader__single-page {
     transition: none !important;
   }
+
   .ebook-reader__single-wrapper,
   .ebook-reader__book-wrapper {
     transition: none !important;
@@ -400,7 +401,7 @@ body.ebook-fullscreen .ebook-reader__hero {
 .ebook-page--cover .ebook-reader__page-number,
 .ebook-page--back-cover .ebook-reader__page-number {
   background: var(--wp--preset--color--neon-pink);
-  color: rgba(255, 255, 255, 0.5);
+  color: rgb(255 255 255 / 50%);
 }
 
 .ebook-page--part-title .ebook-reader__page-number,

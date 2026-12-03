@@ -25,14 +25,7 @@ var bookPages = [
   { path: "/about-ash", label: "About Ash", icon: User, desc: "The author's story and background" },
   { path: "/waitlist", label: "Waitlist", icon: Heart, desc: "Join the book launch waitlist" },
   { path: "/journal", label: "Journal", icon: Newspaper, desc: "Author's thoughts and updates" },
-  { path: "/events", label: "Events", icon: Calendar, desc: "Book launches and speaking events" },
-  { path: "/speaking", label: "Speaking & workshops", icon: Microphone, desc: "Keynotes and workshop bookings" },
   { path: "/contact", label: "Contact", icon: Envelope, desc: "Get in touch with Ash" },
-  { path: "/thank-you", label: "Thank you", icon: Heart, desc: "Appreciation page" },
-  { path: "/media", label: "Media & press", icon: Newspaper, desc: "Press kit and media resources" },
-  { path: "/draft-viewer", label: "Draft viewer", icon: BookOpen, desc: "Interactive draft reading experience" },
-  { path: "/ebook", label: "Ebook reader", icon: Book, desc: "Digital book reader" },
-  { path: "/style-guide", label: "Style guide", icon: Palette, desc: "Design system documentation" },
   { path: "/sitemap", label: "Sitemap", icon: FileText, desc: "You are here" }
 ];
 

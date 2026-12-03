@@ -32,7 +32,6 @@
   margin-left: auto;
   margin-right: auto;
   background: var(--wp--preset--gradient--cyberpunk);
-  -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
@@ -95,7 +94,7 @@
 }
 
 .dark .chip {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgb(255 255 255 / 10%);
   color: var(--wp--preset--color--neutral-300);
 }
 
@@ -138,7 +137,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--wp--preset--spacing--fluid-sm);
-  background-color: rgba(255, 255, 255, 0.9);
+  background-color: rgb(255 255 255 / 90%);
   border-radius: var(--wp--preset--border-radius--full);
   padding: var(--wp--preset--spacing--fluid-md);
   font-size: var(--wp--preset--font-size--100);
@@ -152,15 +151,15 @@
 
 .breadcrumb-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%);
   color: var(--wp--preset--color--neon-purple);
   border-color: var(--wp--preset--color--neon-purple);
 }
 
 .dark .breadcrumb-btn {
-  background-color: rgba(15, 15, 15, 0.8);
+  background-color: rgb(15 15 15 / 80%);
   color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgb(255 255 255 / 10%);
 }
 
 /* Story Section */
@@ -176,12 +175,14 @@
 }
 
 /* Legacy Hero Styles (Removed/Cleaned up) */
+
 /* Kept minimal required structural styles if any overlap, but largely replaced */
 
 /* Gallery Section */
 .gallery-main-image {
   position: relative;
   width: 100%;
+
   /* aspect-ratio: 21/9; Removed fixed ratio */
   border-radius: var(--wp--preset--border-radius--xl);
   overflow: hidden;
@@ -209,7 +210,7 @@
 .gallery-main-image__overlay {
   position: absolute;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.3);
+  background-color: rgb(0 0 0 / 30%);
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -228,14 +229,14 @@
 }
 
 .gallery-main-image__icon-wrapper {
-  background-color: rgba(255, 255, 255, 0.9);
+  background-color: rgb(255 255 255 / 90%);
   border-radius: var(--wp--preset--border-radius--full);
   padding: var(--wp--preset--spacing--fluid-md);
   color: var(--wp--preset--color--neutral-900);
 }
 
 .dark .gallery-main-image__icon-wrapper {
-  background-color: rgba(15, 15, 15, 0.85);
+  background-color: rgb(15 15 15 / 85%);
   color: var(--wp--preset--color--neutral-100);
 }
 
@@ -258,9 +259,10 @@
   gap: var(--wp--preset--spacing--block-gap);
 }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .portfolio-gallery-wrapper {
     display: grid;
+
     /* Left (Thumbnails) | Center (Main Image) | Right (Spacer for symmetry) */
     grid-template-columns: 100px 1fr 100px;
     align-items: start;
@@ -316,7 +318,7 @@
 .gallery-thumbnail__overlay {
   position: absolute;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.4);
+  background-color: rgb(0 0 0 / 40%);
 }
 
 /* Event Info Card */
@@ -337,7 +339,7 @@
   gap: var(--wp--preset--spacing--fluid-lg);
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .event-info-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -486,7 +488,7 @@
   gap: var(--wp--preset--spacing--fluid-lg);
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .tags-share-container {
     grid-template-columns: 1fr auto;
   }
@@ -504,10 +506,11 @@
   color: #fff;
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .share-section .section-label {
     justify-content: flex-end;
   }
+
   .share-section .share-buttons {
     display: flex;
     justify-content: flex-end;

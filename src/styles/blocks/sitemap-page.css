@@ -48,6 +48,7 @@
   0%, 100% {
     opacity: 0.8;
   }
+
   50% {
     opacity: 1;
   }
@@ -63,7 +64,7 @@
   height: 120px;
   background: linear-gradient(
     180deg,
-    rgba(255, 16, 240, 0.08) 0%,
+    rgb(255 16 240 / 8%) 0%,
     transparent 100%
   );
   pointer-events: none;
@@ -73,8 +74,8 @@
 .dark .sitemap-page__hero::after {
   background: linear-gradient(
     180deg,
-    rgba(255, 16, 240, 0.2) 0%,
-    rgba(244, 255, 60, 0.1) 50%,
+    rgb(255 16 240 / 20%) 0%,
+    rgb(244 255 60 / 10%) 50%,
     transparent 100%
   );
 }
@@ -92,6 +93,7 @@
     opacity: 0;
     transform: translateY(-30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -109,9 +111,8 @@
     var(--wp--preset--color--neon-yellow) 100%
   );
   background-clip: text;
-  -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 40px rgba(255, 16, 240, 0.4);
+  text-shadow: 0 0 40px rgb(255 16 240 / 40%);
 }
 
 .sitemap-page__desc {
@@ -141,6 +142,7 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -157,15 +159,15 @@
 }
 
 .dark .sitemap-section__title {
-  border-bottom-color: rgba(255, 16, 240, 0.3);
+  border-bottom-color: rgb(255 16 240 / 30%);
   color: var(--wp--preset--color--neon-pink);
-  text-shadow: 0 0 20px rgba(255, 16, 240, 0.5);
+  text-shadow: 0 0 20px rgb(255 16 240 / 50%);
 }
 
 .sitemap-section__title svg {
   flex-shrink: 0;
   color: var(--wp--preset--color--neon-pink);
-  filter: drop-shadow(0 0 8px currentColor);
+  filter: drop-shadow(0 0 8px currentcolor);
 }
 
 /* ── Book Grid Layout ── */
@@ -178,19 +180,19 @@
   gap: 1.5rem;
 }
 
-@media (min-width: 600px) {
+@media (width >= 600px) {
   .sitemap-list--book-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .sitemap-list--book-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
-@media (min-width: 1440px) {
+@media (width >= 1440px) {
   .sitemap-list--book-grid {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -206,6 +208,7 @@
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -242,26 +245,26 @@
   transition: all 0.3s ease;
   cursor: pointer;
   min-height: 200px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
 }
 
 .dark .sitemap-book-card {
-  background-color: rgba(15, 15, 15, 0.8);
-  border-color: rgba(255, 16, 240, 0.3);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  background-color: rgb(15 15 15 / 80%);
+  border-color: rgb(255 16 240 / 30%);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 50%);
 }
 
 .sitemap-book-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 15%);
 }
 
 .dark .sitemap-book-card:hover {
-  background-color: rgba(15, 15, 15, 0.95);
+  background-color: rgb(15 15 15 / 95%);
   border-color: var(--wp--preset--color--neon-pink);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6),
-              0 0 40px rgba(255, 16, 240, 0.4),
-              0 0 20px rgba(244, 255, 60, 0.2);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 60%),
+              0 0 40px rgb(255 16 240 / 40%),
+              0 0 20px rgb(244 255 60 / 20%);
 }
 
 .sitemap-book-card:focus-visible {
@@ -271,8 +274,8 @@
 }
 
 .dark .sitemap-book-card:focus-visible {
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6),
-              0 0 40px rgba(255, 16, 240, 0.6);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 60%),
+              0 0 40px rgb(255 16 240 / 60%);
 }
 
 .sitemap-book-card__icon-wrapper {
@@ -288,11 +291,11 @@
 }
 
 .dark .sitemap-book-card__icon-wrapper {
-  border-color: rgba(255, 16, 240, 0.5);
+  border-color: rgb(255 16 240 / 50%);
   background: linear-gradient(
     135deg,
-    rgba(255, 16, 240, 0.1) 0%,
-    rgba(244, 255, 60, 0.05) 100%
+    rgb(255 16 240 / 10%) 0%,
+    rgb(244 255 60 / 5%) 100%
   );
 }
 
@@ -305,11 +308,11 @@
   border-color: var(--wp--preset--color--neon-yellow);
   background: linear-gradient(
     135deg,
-    rgba(255, 16, 240, 0.2) 0%,
-    rgba(244, 255, 60, 0.2) 100%
+    rgb(255 16 240 / 20%) 0%,
+    rgb(244 255 60 / 20%) 100%
   );
-  box-shadow: 0 0 30px rgba(255, 16, 240, 0.6),
-              0 0 20px rgba(244, 255, 60, 0.4);
+  box-shadow: 0 0 30px rgb(255 16 240 / 60%),
+              0 0 20px rgb(244 255 60 / 40%);
 }
 
 .sitemap-book-card__icon {
@@ -323,7 +326,7 @@
 
 .sitemap-book-card:hover .sitemap-book-card__icon {
   transform: scale(1.1);
-  filter: drop-shadow(0 0 8px currentColor);
+  filter: drop-shadow(0 0 8px currentcolor);
 }
 
 .dark .sitemap-book-card:hover .sitemap-book-card__icon {
@@ -355,7 +358,6 @@
     var(--wp--preset--color--neon-yellow) 100%
   );
   background-clip: text;
-  -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 

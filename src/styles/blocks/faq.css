@@ -4,10 +4,7 @@
    ============================================ */
 
 .faq-section {
-  padding-top: var(--wp--preset--spacing--fluid-lg);
-  padding-bottom: var(--wp--preset--spacing--fluid-lg);
-  padding-left: var(--wp--preset--spacing--fluid-md);
-  padding-right: var(--wp--preset--spacing--fluid-md);
+  padding: var(--wp--preset--spacing--fluid-lg) var(--wp--preset--spacing--fluid-md) var(--wp--preset--spacing--fluid-lg) var(--wp--preset--spacing--fluid-md);
   max-width: var(--wp--preset--layout--wide);
   margin: 0 auto;
 }
@@ -21,39 +18,39 @@
   padding: var(--wp--preset--spacing--fluid-md);
   border-radius: var(--wp--preset--border-radius--xl, 1.5rem);
   background: linear-gradient(135deg,
-    rgba(190, 0, 254, 0.03) 0%,
-    rgba(31, 81, 255, 0.03) 50%,
-    rgba(57, 255, 20, 0.02) 100%
+    rgb(190 0 254 / 3%) 0%,
+    rgb(31 81 255 / 3%) 50%,
+    rgb(57 255 20 / 2%) 100%
   );
 }
 
 .faq-section--hero .faq-layout {
   background: linear-gradient(135deg,
-    rgba(190, 0, 254, 0.08) 0%,
-    rgba(31, 81, 255, 0.08) 50%,
-    rgba(57, 255, 20, 0.05) 100%
+    rgb(190 0 254 / 8%) 0%,
+    rgb(31 81 255 / 8%) 50%,
+    rgb(57 255 20 / 5%) 100%
   );
-  border: 1px solid rgba(190, 0, 254, 0.15);
+  border: 1px solid rgb(190 0 254 / 15%);
 }
 
 .dark .faq-layout {
   background: linear-gradient(135deg,
-    rgba(190, 0, 254, 0.06) 0%,
-    rgba(31, 81, 255, 0.06) 50%,
-    rgba(57, 255, 20, 0.03) 100%
+    rgb(190 0 254 / 6%) 0%,
+    rgb(31 81 255 / 6%) 50%,
+    rgb(57 255 20 / 3%) 100%
   );
 }
 
 .dark .faq-section--hero .faq-layout {
   background: linear-gradient(135deg,
-    rgba(190, 0, 254, 0.12) 0%,
-    rgba(31, 81, 255, 0.12) 50%,
-    rgba(57, 255, 20, 0.08) 100%
+    rgb(190 0 254 / 12%) 0%,
+    rgb(31 81 255 / 12%) 50%,
+    rgb(57 255 20 / 8%) 100%
   );
-  border: 1px solid rgba(190, 0, 254, 0.3);
+  border: 1px solid rgb(190 0 254 / 30%);
 }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .faq-layout {
     flex-direction: row;
     align-items: stretch;
@@ -75,14 +72,14 @@
 }
 
 .dark .faq-card {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgb(255 255 255 / 2%);
   border-color: var(--wp--preset--color--neutral-800);
-  box-shadow: 0 0 15px rgba(190, 0, 254, 0.05);
+  box-shadow: 0 0 15px rgb(190 0 254 / 5%);
 }
 
 .dark .faq-card:hover {
-  border-color: rgba(190, 0, 254, 0.3);
-  box-shadow: 0 0 25px rgba(190, 0, 254, 0.1);
+  border-color: rgb(190 0 254 / 30%);
+  box-shadow: 0 0 25px rgb(190 0 254 / 10%);
 }
 
 /* ── Sticker Graphic Column ── */
@@ -90,7 +87,7 @@
   display: none;
 }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .faq-sticker {
     display: flex;
     align-items: center;
@@ -127,8 +124,8 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(190, 0, 254, 0.15) 0%,
-    rgba(31, 81, 255, 0.1) 40%,
+    rgb(190 0 254 / 15%) 0%,
+    rgb(31 81 255 / 10%) 40%,
     transparent 70%
   );
   z-index: 0;
@@ -139,8 +136,8 @@
 .dark .faq-sticker__glow {
   background: radial-gradient(
     circle,
-    rgba(190, 0, 254, 0.25) 0%,
-    rgba(31, 81, 255, 0.15) 40%,
+    rgb(190 0 254 / 25%) 0%,
+    rgb(31 81 255 / 15%) 40%,
     transparent 70%
   );
 }
@@ -164,7 +161,7 @@
 }
 
 .dark .faq-header {
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: rgb(255 255 255 / 3%);
 }
 
 .faq-title {
@@ -199,7 +196,7 @@
 }
 
 .dark .faq-item:hover {
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: rgb(255 255 255 / 3%);
 }
 
 .faq-button {
@@ -240,7 +237,7 @@
 }
 
 .dark .faq-button:hover {
-  background-color: rgba(190, 0, 254, 0.1);
+  background-color: rgb(190 0 254 / 10%);
 }
 
 .faq-button__text {
@@ -274,7 +271,7 @@
 }
 
 .faq-answer {
-  padding: 0 1.5rem 1.5rem 1.5rem;
+  padding: 0 1.5rem 1.5rem;
   color: var(--wp--preset--color--neutral-500);
   font-size: 1rem;
   line-height: 1.6;

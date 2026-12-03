@@ -1,6 +1,7 @@
 // POST /api/reader/code-requests
 // Create verification code and send via email
 // Resend invalidates previous code for same email
+// Rate limited: 5 min cooldown per email + 10/hour per IP (RA-T030)
 
 import { createJsonResponse, responses } from '../lib/reader-access/responses';
 import { createVerificationCode, generateCode } from '../lib/reader-access/codes';
@@ -8,6 +9,20 @@ import { storeCode, deleteCode } from '../lib/reader-access/store';
 import { MailgunMailer } from '../lib/reader-access/mailer';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Rate limit tracking: email -> last request time
+export const emailRateLimits = new Map<string, number>();
+// Rate limit tracking: IP -> request count + window start
+export const ipRateLimits = new Map<string, { count: number; resetAt: number }>();
+const EMAIL_COOLDOWN_MS = 5 * 60 * 1000; // 5 minutes
+const IP_MAX_PER_HOUR = 10;
+const IP_WINDOW_MS = 60 * 60 * 1000; // 1 hour
+
+function getClientIp(req: Request): string {
+  return req.headers.get('x-forwarded-for')?.split(',')[0].trim() ||
+         req.headers.get('cf-connecting-ip') ||
+         '0.0.0.0';
+}
 
 export default async function handler(
   req: Request
@@ -29,6 +44,26 @@ export default async function handler(
     if (!EMAIL_REGEX.test(email)) {
       return createJsonResponse(responses.invalid(), 400);
     }
+
+    // Check email-based rate limit (5-minute cooldown)
+    const normalizedEmail = email.toLowerCase().trim();
+    const lastEmailRequest = emailRateLimits.get(normalizedEmail);
+    if (lastEmailRequest && Date.now() - lastEmailRequest < EMAIL_COOLDOWN_MS) {
+      return createJsonResponse(responses.limited(), 429);
+    }
+
+    // Check IP-based rate limit (10 per hour)
+    const clientIp = getClientIp(req);
+    const ipLimit = ipRateLimits.get(clientIp) || { count: 0, resetAt: Date.now() + IP_WINDOW_MS };
+    if (Date.now() > ipLimit.resetAt) {
+      ipLimit.count = 0;
+      ipLimit.resetAt = Date.now() + IP_WINDOW_MS;
+    }
+    if (ipLimit.count >= IP_MAX_PER_HOUR) {
+      return createJsonResponse(responses.limited(), 429);
+    }
+    ipLimit.count++;
+    ipRateLimits.set(clientIp, ipLimit);
 
     // Delete previous code for this email (recovery: invalidate old)
     await deleteCode(email).catch(() => {
@@ -62,6 +97,8 @@ export default async function handler(
 
     // Return response based on email result
     if (emailResult.status === 'accepted') {
+      // Track rate limit on successful request
+      emailRateLimits.set(normalizedEmail, Date.now());
       return createJsonResponse(
         responses.received(verificationCode.expiresAt),
         202

@@ -15,7 +15,7 @@
   background:
     linear-gradient(
       180deg,
-      rgba(255, 229, 0, 0.06) 0%,
+      rgb(255 229 0 / 6%) 0%,
       transparent 100%
     );
 }
@@ -33,9 +33,9 @@
 .history-page__hero-badge {
   display: inline-block;
   padding: 0.25rem 1rem;
-  background: rgba(255, 229, 0, 0.12);
+  background: rgb(255 229 0 / 12%);
   color: var(--wp--preset--color--neon-yellow);
-  border: 1px solid rgba(255, 229, 0, 0.3);
+  border: 1px solid rgb(255 229 0 / 30%);
   border-radius: var(--wp--preset--border-radius--full);
   font-family: var(--wp--preset--font-family--brand-body);
   font-size: var(--wp--preset--font-size--100);
@@ -101,22 +101,22 @@
 .history-page__filter-chip--active {
   border-color: var(--wp--preset--color--neon-cyan);
   color: var(--wp--preset--color--neon-cyan);
-  background: rgba(0, 247, 255, 0.08);
+  background: rgb(0 247 255 / 8%);
 }
 
 /* Per-category active chip colours */
-.history-page__filter-chip--active[data-category="makeup"] { border-color: var(--wp--preset--color--neon-pink); color: var(--wp--preset--color--neon-pink); background: rgba(255, 16, 240, 0.08); }
-.history-page__filter-chip--active[data-category="cycling"] { border-color: var(--wp--preset--color--neon-green); color: var(--wp--preset--color--neon-green); background: rgba(57, 255, 20, 0.08); }
-.history-page__filter-chip--active[data-category="fitness"] { border-color: var(--wp--preset--color--neon-cyan); color: var(--wp--preset--color--neon-cyan); background: rgba(0, 247, 255, 0.08); }
-.history-page__filter-chip--active[data-category="music"] { border-color: var(--wp--preset--color--neon-purple); color: var(--wp--preset--color--neon-purple); background: rgba(190, 0, 254, 0.08); }
-.history-page__filter-chip--active[data-category="travel"] { border-color: var(--wp--preset--color--neon-orange); color: var(--wp--preset--color--neon-orange); background: rgba(255, 95, 31, 0.08); }
-.history-page__filter-chip--active[data-category="lightspeed"] { border-color: var(--wp--preset--color--neon-blue); color: var(--wp--preset--color--neon-blue); background: rgba(31, 81, 255, 0.08); }
-.history-page__filter-chip--active[data-category="education"] { border-color: var(--wp--preset--color--neon-yellow); color: var(--wp--preset--color--neon-yellow); background: rgba(255, 229, 0, 0.08); }
-.history-page__filter-chip--active[data-category="sixcats"] { border-color: var(--wp--preset--color--neon-green); color: var(--wp--preset--color--neon-green); background: rgba(57, 255, 20, 0.08); }
-.history-page__filter-chip--active[data-category="berlin"] { border-color: var(--wp--preset--color--neon-pink); color: var(--wp--preset--color--neon-pink); background: rgba(255, 16, 240, 0.08); }
-.history-page__filter-chip--active[data-category="adhd"] { border-color: var(--wp--preset--color--neon-cyan); color: var(--wp--preset--color--neon-cyan); background: rgba(0, 247, 255, 0.08); }
-.history-page__filter-chip--active[data-category="personal"] { border-color: var(--wp--preset--color--neon-red); color: var(--wp--preset--color--neon-red); background: rgba(255, 49, 49, 0.08); }
-.history-page__filter-chip--active[data-category="book"] { border-color: var(--wp--preset--color--neon-yellow); color: var(--wp--preset--color--neon-yellow); background: rgba(255, 229, 0, 0.08); }
+.history-page__filter-chip--active[data-category="makeup"] { border-color: var(--wp--preset--color--neon-pink); color: var(--wp--preset--color--neon-pink); background: rgb(255 16 240 / 8%); }
+.history-page__filter-chip--active[data-category="cycling"] { border-color: var(--wp--preset--color--neon-green); color: var(--wp--preset--color--neon-green); background: rgb(57 255 20 / 8%); }
+.history-page__filter-chip--active[data-category="fitness"] { border-color: var(--wp--preset--color--neon-cyan); color: var(--wp--preset--color--neon-cyan); background: rgb(0 247 255 / 8%); }
+.history-page__filter-chip--active[data-category="music"] { border-color: var(--wp--preset--color--neon-purple); color: var(--wp--preset--color--neon-purple); background: rgb(190 0 254 / 8%); }
+.history-page__filter-chip--active[data-category="travel"] { border-color: var(--wp--preset--color--neon-orange); color: var(--wp--preset--color--neon-orange); background: rgb(255 95 31 / 8%); }
+.history-page__filter-chip--active[data-category="lightspeed"] { border-color: var(--wp--preset--color--neon-blue); color: var(--wp--preset--color--neon-blue); background: rgb(31 81 255 / 8%); }
+.history-page__filter-chip--active[data-category="education"] { border-color: var(--wp--preset--color--neon-yellow); color: var(--wp--preset--color--neon-yellow); background: rgb(255 229 0 / 8%); }
+.history-page__filter-chip--active[data-category="sixcats"] { border-color: var(--wp--preset--color--neon-green); color: var(--wp--preset--color--neon-green); background: rgb(57 255 20 / 8%); }
+.history-page__filter-chip--active[data-category="berlin"] { border-color: var(--wp--preset--color--neon-pink); color: var(--wp--preset--color--neon-pink); background: rgb(255 16 240 / 8%); }
+.history-page__filter-chip--active[data-category="adhd"] { border-color: var(--wp--preset--color--neon-cyan); color: var(--wp--preset--color--neon-cyan); background: rgb(0 247 255 / 8%); }
+.history-page__filter-chip--active[data-category="personal"] { border-color: var(--wp--preset--color--neon-red); color: var(--wp--preset--color--neon-red); background: rgb(255 49 49 / 8%); }
+.history-page__filter-chip--active[data-category="book"] { border-color: var(--wp--preset--color--neon-yellow); color: var(--wp--preset--color--neon-yellow); background: rgb(255 229 0 / 8%); }
 
 /* ── Category Legend ── */
 .history-page__legend {

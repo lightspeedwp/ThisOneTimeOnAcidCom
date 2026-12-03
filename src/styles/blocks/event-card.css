@@ -17,8 +17,8 @@
 }
 
 .dark .event-card {
-  background: rgba(255, 255, 255, 0.03);
-  border-color: rgba(255, 255, 255, 0.08);
+  background: rgb(255 255 255 / 3%);
+  border-color: rgb(255 255 255 / 8%);
 }
 
 .event-card:hover {
@@ -28,7 +28,7 @@
 
 .dark .event-card:hover {
   border-color: var(--wp--preset--color--neon-green);
-  box-shadow: 0 0 20px rgba(57, 255, 20, 0.1);
+  box-shadow: 0 0 20px rgb(57 255 20 / 10%);
 }
 
 .event-card:focus-visible {
@@ -71,16 +71,16 @@
   justify-content: center;
   background: linear-gradient(
     135deg,
-    rgba(57, 255, 20, 0.08) 0%,
-    rgba(0, 247, 255, 0.08) 100%
+    rgb(57 255 20 / 8%) 0%,
+    rgb(0 247 255 / 8%) 100%
   );
 }
 
 .dark .event-card__image-placeholder {
   background: linear-gradient(
     135deg,
-    rgba(57, 255, 20, 0.12) 0%,
-    rgba(0, 247, 255, 0.12) 100%
+    rgb(57 255 20 / 12%) 0%,
+    rgb(0 247 255 / 12%) 100%
   );
 }
 
@@ -108,7 +108,7 @@
   letter-spacing: 0.05em;
   padding: 0.25rem 0.75rem;
   border-radius: var(--wp--preset--border-radius--full);
-  background: rgba(15, 15, 15, 0.7);
+  background: rgb(15 15 15 / 70%);
   color: var(--wp--preset--color--neon-green);
   backdrop-filter: blur(8px);
 }
