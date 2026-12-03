@@ -32,7 +32,7 @@ Update Constitution v1.0.1 Principle IV to reflect `src/content/` as canonical e
 2. **Locate current Principle IV text** (should reference `content/` or be outdated)
 
 3. **Replace with:**
-   ```
+   ```text
    **Principle IV: Editorial Content Location**
    
    Editorial content (characters, narratives, metadata, book assets) is maintained 
@@ -310,12 +310,12 @@ Remove `.skip` from recovery contract tests that were disabled in PR #653, re-en
    ```
 
 2. **For each skipped test, remove `.skip`**
-   
+
    Example: Change this:
    ```typescript
    test.skip('should store recovery attempt on code consumption', async () => {
    ```
-   
+
    To this:
    ```typescript
    test('should store recovery attempt on code consumption', async () => {

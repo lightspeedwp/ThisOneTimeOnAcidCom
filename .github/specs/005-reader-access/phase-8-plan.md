@@ -19,7 +19,7 @@ Phase 8 implementation follows a **4-phase sequential approach** delivering reme
 
 ## Milestone Structure
 
-```
+```text
 Phase 8: Remediation & Delivery Completion
 ├── Milestone 8A: Governance & Security (1-2h)
 │   ├── Task 8A-1: Amend Constitution IV
@@ -236,7 +236,7 @@ Restore recovery functionality by reinstatating RecoveryAttempt persistence and 
 **What to do:**
 1. Create Playwright E2E test: `e2e/reader-recovery.spec.ts` or add to existing reader-access E2E
 2. Test scenario: **Browser Close → Auto-Recovery**
-   ```
+   ```text
    Step 1: Visit reader flow, request code, verify code
    Step 2: Get session cookie (verify Set-Cookie header)
    Step 3: Close browser tab (simulate by clearing session storage)
@@ -246,7 +246,7 @@ Restore recovery functionality by reinstatating RecoveryAttempt persistence and 
    Step 7: Verify chapter accessible
    ```
 3. Add second scenario: **Recovery Expiry**
-   ```
+   ```text
    Step 1-3: Same as above
    Step 4: Mock time advance 5 hours (past 4-hour window)
    Step 5: Revisit reader flow
@@ -345,7 +345,7 @@ Complete protected chapter delivery by serving real chapter content instead of p
 1. Open `netlify/functions/reader-chapter.ts`
 2. Locate session validation logic (should check cookie or session ID)
 3. Verify flow:
-   ```
+   ```text
    GET /api/reader/chapters/ch-01-part-1 (with session cookie)
    → Extract session from HttpOnly cookie
    → Validate session not expired
@@ -384,7 +384,7 @@ Complete protected chapter delivery by serving real chapter content instead of p
 **What to do:**
 1. Create Playwright E2E test: `e2e/reader-delivery.spec.ts` or add to existing reader-access E2E
 2. Test scenario: **Request → Verify → Access Chapter**
-   ```
+   ```text
    Step 1: Visit reader flow
    Step 2: Request code (POST /api/reader/code-requests)
    Step 3: Verify code (POST /api/reader/verify)
@@ -394,7 +394,7 @@ Complete protected chapter delivery by serving real chapter content instead of p
    Step 7: Verify chapter renders in reader UI
    ```
 3. Add second scenario: **Unauthorized Access Blocked**
-   ```
+   ```text
    Step 1: Try to access chapter without session (GET /api/reader/chapters/ch-01-part-1)
    Step 2: Verify 401 response
    Step 3: Confirm chapter not delivered
@@ -476,7 +476,7 @@ Validate all regressions fixed, run full test suite, and confirm production read
 **What to do:**
 1. Create Playwright E2E test: `e2e/reader-integration.spec.ts`
 2. Test scenario: **Full Reader Journey (Recovery + Delivery)**
-   ```
+   ```text
    Step 1: Request code and verify
    Step 2: Get session, navigate to chapter
    Step 3: Close browser (simulate recovery)
@@ -552,7 +552,7 @@ Validate all regressions fixed, run full test suite, and confirm production read
 
 ## Critical Path & Dependencies
 
-```
+```text
 Phase 8A (Governance): 1-2h
     ↓ (Must complete before 8C)
 Phase 8B (Recovery): 2-3h (can run parallel with 8C)
