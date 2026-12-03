@@ -48,7 +48,7 @@
 }
 
 .bookmarks-empty {
-  margin: 1rem 0 0;
+  margin: 1rem 0 0 0;
   font-size: 0.9rem;
   color: #718096;
   line-height: 1.6;
@@ -92,7 +92,7 @@
 
 .bookmark-link-active {
   background-color: #e6f2ff;
-  color: #06c;
+  color: #0066cc;
   font-weight: 600;
 }
 
@@ -104,7 +104,7 @@
 }
 
 .bookmark-link-active .bookmark-number {
-  color: #06c;
+  color: #0066cc;
 }
 
 .bookmark-title {
@@ -139,7 +139,7 @@
 }
 
 .bookmarks-count {
-  margin: 1rem 0 0;
+  margin: 1rem 0 0 0;
   font-size: 0.85rem;
   color: #718096;
   text-align: center;
