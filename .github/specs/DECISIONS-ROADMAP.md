@@ -119,7 +119,7 @@ Four decision-capture documents are now ready for Ash's review:
 
 ## 🔗 Decision Cascade Flow
 
-```
+```text
 Week 2: Spec 005 (5 decisions)
          ↓
 Week 3: Spec 006 (5 decisions, cascade-dependent)
@@ -131,7 +131,7 @@ Week 4: Spec 008 (6 decisions, cascade-dependent)
 Week 5: Consolidated PR (all specs regenerated)
          ↓
 Week 5: Merge to main
-```
+```text
 
 **Key principle:** No decision cascades until upstream decisions are locked. This prevents rework and ensures consistency.
 
@@ -210,7 +210,7 @@ Week 5: Merge to main
 
 ## 🚀 Current Status
 
-```
+```text
 Branch: claude/intelligent-einstein-gvg6rm
 Commits: 2
   ✅ docs: prepare Spec 005 decision capture for Ash review
@@ -223,7 +223,7 @@ Files created:
   ✅ .github/specs/008-performance-scale/DECISIONS.md (77 lines)
 
 Next step: Ash reviews Spec 005 decisions
-```
+```text
 
 ---
 

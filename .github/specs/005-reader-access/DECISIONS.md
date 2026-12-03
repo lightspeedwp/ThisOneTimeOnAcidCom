@@ -47,9 +47,9 @@ This document captures 5 core decisions required to finalize Spec 005: Reader Ac
 **Ash Signature:** ___________
 
 **Rationale for choice:**
-```
+```text
 [Ash: explain your decision and any constraints]
-```
+```text
 
 ---
 
@@ -70,7 +70,7 @@ This document captures 5 core decisions required to finalize Spec 005: Reader Ac
 
 ### Role Descriptions (Standard Model)
 
-```
+```text
 📖 Reader
   - View published content
   - Leave comments (pre-moderated)
@@ -93,7 +93,7 @@ This document captures 5 core decisions required to finalize Spec 005: Reader Ac
   - Manage users, roles, settings
   - View analytics dashboard
   - Configure DRM, pricing, policies
-```
+```text
 
 ### Decision Framework
 
@@ -107,9 +107,9 @@ This document captures 5 core decisions required to finalize Spec 005: Reader Ac
 **Ash Signature:** ___________
 
 **Rationale for choice:**
-```
+```text
 [Ash: explain your decision]
-```
+```text
 
 **Note on Spec 006–007:** This role model may expand in Spec 006 (add "Editor" for collaborative drafting) or Spec 007 (add "TeamAdmin" for workspace management).
 
@@ -167,14 +167,14 @@ This document captures 5 core decisions required to finalize Spec 005: Reader Ac
 **Ash Signature:** ___________
 
 **Rationale for choice:**
-```
+```text
 [Ash: explain your decision & any IP/legal constraints]
-```
+```text
 
 **IP/Legal Concerns?**
-```
+```text
 [Ash: note any specific content protection concerns]
-```
+```text
 
 ---
 
@@ -218,9 +218,9 @@ If you choose "Free → Freemium," which paywall model?
 **Ash Signature:** ___________
 
 **Rationale for choice:**
-```
+```text
 [Ash: explain your decision & revenue expectations]
-```
+```text
 
 **If choosing Freemium/Subscription:**
 
@@ -232,9 +232,9 @@ Preferred paywall model for Spec 006:
 - [ ] Undecided (defer to Spec 006)
 
 **Revenue target?**
-```
+```text
 [Ash: monthly revenue expectations? user targets?]
-```
+```text
 
 ---
 
@@ -283,14 +283,14 @@ Preferred paywall model for Spec 006:
 **Ash Signature:** ___________
 
 **Rationale for choice:**
-```
+```text
 [Ash: explain your decision & moderation capacity]
-```
+```text
 
 **Moderation Capacity?**
-```
+```text
 [Ash: how much moderation can you handle? Is Spec 006 adding moderators?]
-```
+```text
 
 ---
 
@@ -310,14 +310,14 @@ Preferred paywall model for Spec 006:
 
 Your choices above will cascade to downstream specs:
 
-```
+```text
 Spec 005 (Reader Access)
   ├─ Auth model → Spec 006 (adds OAuth/Magic Links in Phase 2)
   ├─ RBAC → Spec 007 (may add Editor/TeamAdmin roles)
   ├─ Monetization → Spec 006 (freemium pricing model)
   ├─ Comments → Spec 007 (collaborative annotations)
   └─ All → Spec 008 (analytics & moderation dashboard)
-```
+```text
 
 ---
 
