@@ -12,7 +12,7 @@
   justify-content: space-between;
   align-items: center;
   padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--30);
-  background: rgba(0, 0, 0, 0.2);
+  background: rgb(0 0 0 / 20%);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -34,7 +34,7 @@
 
 .code-exporter__tab--active {
   color: var(--color-neon-pink);
-  background: rgba(255, 16, 240, 0.1);
+  background: rgb(255 16 240 / 10%);
 }
 
 .code-exporter__actions {

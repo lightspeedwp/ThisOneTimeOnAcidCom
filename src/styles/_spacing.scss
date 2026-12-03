@@ -1,0 +1,44 @@
+// ════════════════════════════════════════════════════════════════════════
+// SPACING — 20+ tokens
+// ════════════════════════════════════════════════════════════════════════
+// Organized by: base scale → extended scale → fluid/responsive → semantic
+
+// ─── BASE SCALE (8px unit)
+$spacing-0: 0;
+$spacing-1: 0.25rem;   // 4px
+$spacing-2: 0.5rem;    // 8px
+$spacing-3: 0.75rem;   // 12px
+$spacing-4: 1rem;      // 16px
+$spacing-6: 1.5rem;    // 24px
+$spacing-8: 2rem;      // 32px
+
+// ─── EXTENDED SCALE (WordPress presets)
+$spacing-10: 0.5rem;   // 8px
+$spacing-20: 1rem;     // 16px
+$spacing-30: 1.5rem;   // 24px
+$spacing-40: 2rem;     // 32px
+$spacing-50: 2.5rem;   // 40px
+$spacing-60: 3rem;     // 48px
+$spacing-70: 4rem;     // 64px
+$spacing-80: 5rem;     // 80px
+$spacing-90: 5.5rem;   // 88px
+$spacing-100: 6rem;    // 96px
+
+// ─── FLUID/RESPONSIVE SPACING
+$spacing-fluid-xs: clamp(0.25rem, 1vw, 0.5rem);
+$spacing-fluid-sm: clamp(0.5rem, 1.5vw, 1rem);
+$spacing-fluid-md: clamp(1rem, 3vw, 2rem);
+$spacing-fluid-lg: clamp(2rem, 5vw, 4rem);
+$spacing-fluid-xl: clamp(3rem, 7vw, 6rem);
+$spacing-fluid-2xl: clamp(4rem, 10vw, 8rem);
+$spacing-fluid-3xl: clamp(6rem, 14vw, 12rem);
+
+// ─── SECTION SPACING
+$spacing-block-gap: 2rem;
+$spacing-section-horizontal: clamp(1.5rem, 6vw, 4rem);
+$spacing-section-vertical: clamp(3rem, 8vw, 6rem);
+
+// ─── SEMANTIC ALIASES (for component mixins)
+$spacing-md: $spacing-4;      // 16px - medium (default component padding)
+$spacing-lg: $spacing-6;      // 24px - large (expanded component spacing)
+$spacing-xl: $spacing-8;      // 32px - extra-large (section padding)

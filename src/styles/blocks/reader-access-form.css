@@ -1,246 +1,247 @@
 /**
- * @block reader-access-form
- * @description Two-step email verification form for protected chapter access
- * @tokens spacing, typography, colors from default-shadcn-theme
- * @responsive mobile-first: 320px+ base, tablet 768px+, desktop 1024px+
- * @accessibility WCAG 2.2 AA: focus-visible, contrast 4.5:1+ text, error announce via role="alert"
+ * Reader Access Form Styles
+ *
+ * BEM Block: reader-access-form
+ * Elements:
+ *   - __fieldset: form fieldset
+ *   - __legend: fieldset legend
+ *   - __group: label + input group
+ *   - __label: form label
+ *   - __input: text/email input
+ *   - __timer: countdown timer display
+ *   - __error: error message
+ *   - __actions: button group
+ *   - __submit: primary submit button
+ *   - __link: secondary action button
+ *
+ * Modifiers:
+ *   - --verify: verify code state (enter-code)
  */
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   FORM CONTAINER & FIELDSET
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.reader-access-form {
+  --color-text: var(--color-text-primary, #000);
+  --color-text-secondary: var(--color-text-secondary, #666);
+  --color-border: var(--color-border-light, #ddd);
+  --color-background: var(--color-background-light, #fafafa);
+  --color-error: var(--color-error, #d32f2f);
+  --color-focus: var(--color-focus, #06c);
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .reader-access-form {
+    --color-text: var(--color-text-primary-dark, #fff);
+    --color-text-secondary: var(--color-text-secondary-dark, #aaa);
+    --color-border: var(--color-border-dark, #444);
+    --color-background: var(--color-background-dark, #1a1a1a);
+    --color-error: var(--color-error-dark, #ff6b6b);
+  }
+}
 
 .reader-access-form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-  width: 100%;
-  max-width: 32rem;
-  margin: 0 auto;
-  padding: var(--space-6);
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--color-text);
 }
 
 .reader-access-form__fieldset {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-  border: 1px solid hsl(var(--border));
-  border-radius: var(--radius);
-  padding: var(--space-8);
-  background-color: hsl(var(--background));
-}
-
-@media (max-width: 767px) {
-  .reader-access-form {
-    padding: var(--space-4);
-  }
-
-  .reader-access-form__fieldset {
-    padding: var(--space-6);
-    gap: var(--space-4);
-  }
-}
-
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   LEGEND & TYPOGRAPHY
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-
-.reader-access-form__legend {
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1.4;
-  color: hsl(var(--foreground));
+  border: none;
+  padding: 0;
   margin: 0;
 }
 
-@media (max-width: 767px) {
-  .reader-access-form__legend {
-    font-size: 1.25rem;
-  }
+.reader-access-form__legend {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: var(--space-md);
+  padding: 0;
 }
-
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   FORM GROUPS (FIELD CONTAINERS)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 .reader-access-form__group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+  margin-bottom: var(--space-md);
 }
-
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   LABELS
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 .reader-access-form__label {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: hsl(var(--foreground));
   display: block;
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-bottom: var(--space-sm);
+  color: var(--color-text);
 }
-
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   INPUTS
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 .reader-access-form__input {
   display: block;
   width: 100%;
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-sm) var(--space-md);
   font-size: 1rem;
-  line-height: 1.5;
-  color: hsl(var(--foreground));
-  background-color: hsl(var(--background));
-  border: 1px solid hsl(var(--input));
-  border-radius: var(--radius);
   font-family: inherit;
-  transition: border-color 150ms, box-shadow 150ms;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+  box-sizing: border-box;
 }
 
-.reader-access-form__input::placeholder {
-  color: hsl(var(--muted-foreground));
+.reader-access-form__input:hover:not(:disabled) {
+  border-color: var(--color-text-secondary);
 }
 
-.reader-access-form__input:focus-visible {
+.reader-access-form__input:focus {
   outline: none;
-  border-color: hsl(var(--ring));
-  box-shadow: 0 0 0 3px hsl(var(--ring) / 0.1);
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px rgb(0 102 204 / 10%);
 }
 
 .reader-access-form__input:disabled {
-  opacity: 0.5;
+  background-color: var(--color-border);
+  color: var(--color-text-secondary);
   cursor: not-allowed;
 }
 
+/* Code input: monospace, centered for 6-digit display */
 .reader-access-form__input--code {
   font-family: 'Courier New', monospace;
   font-size: 1.5rem;
-  letter-spacing: 0.5em;
+  letter-spacing: 0.25em;
   text-align: center;
-  font-weight: 600;
+  max-width: 200px;
 }
-
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   ERROR STATES
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-
-.reader-access-form__error {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  background-color: hsl(var(--destructive) / 0.1);
-  border: 1px solid hsl(var(--destructive) / 0.3);
-  border-radius: var(--radius);
-  color: hsl(var(--destructive));
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   TIMER (CODE EXPIRY)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 .reader-access-form__timer {
-  font-size: 0.875rem;
-  color: hsl(var(--muted-foreground));
-  font-family: 'Courier New', monospace;
-  font-weight: 500;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  margin-top: var(--space-sm);
+  line-height: 1.4;
 }
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   BUTTONS & ACTIONS
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-
-.reader-access-form__submit {
-  display: block;
-  width: 100%;
-  padding: var(--space-3) var(--space-4);
-  min-height: 2.75rem;
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.5;
-  color: hsl(var(--accent-foreground));
-  background-color: hsl(var(--accent));
-  border: none;
-  border-radius: var(--radius);
-  cursor: pointer;
-  transition: opacity 150ms, transform 100ms;
-  font-family: inherit;
+.reader-access-form__error {
+  padding: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-md);
+  font-size: 0.95rem;
+  color: var(--color-error);
+  background-color: rgb(211 47 47 / 8%);
+  border: 1px solid var(--color-error);
+  border-radius: 4px;
+  line-height: 1.4;
 }
 
-.reader-access-form__submit:hover:not(:disabled) {
-  opacity: 0.9;
-}
-
-.reader-access-form__submit:active:not(:disabled) {
-  transform: scale(0.98);
-}
-
-.reader-access-form__submit:focus-visible {
-  outline: 2px solid hsl(var(--ring));
-  outline-offset: 2px;
-}
-
-.reader-access-form__submit:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.reader-access-form__link {
-  display: block;
-  width: 100%;
-  padding: var(--space-3);
-  font-size: 0.875rem;
-  font-weight: 500;
-  text-decoration: underline;
-  color: hsl(var(--foreground));
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  transition: opacity 150ms;
-  font-family: inherit;
-}
-
-.reader-access-form__link:hover:not(:disabled) {
-  opacity: 0.7;
-}
-
-.reader-access-form__link:focus-visible {
-  outline: 2px solid hsl(var(--ring));
-  outline-offset: 2px;
-}
-
-.reader-access-form__link:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+@media (prefers-color-scheme: dark) {
+  .reader-access-form__error {
+    background-color: rgb(255 107 107 / 8%);
+  }
 }
 
 .reader-access-form__actions {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: center;
+  margin-top: var(--space-lg);
 }
 
-@media (min-width: 768px) {
+.reader-access-form__submit {
+  padding: var(--space-sm) var(--space-lg);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--color-focus);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 150ms ease, opacity 150ms ease;
+  line-height: 1.4;
+}
+
+.reader-access-form__submit:hover:not(:disabled) {
+  background-color: #0052a3;
+}
+
+.reader-access-form__submit:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(0 102 204 / 30%);
+}
+
+.reader-access-form__submit:active:not(:disabled) {
+  opacity: 0.9;
+}
+
+.reader-access-form__submit:disabled {
+  background-color: var(--color-border);
+  color: var(--color-text-secondary);
+  cursor: not-allowed;
+}
+
+/* Secondary action button (request new code, resend, etc.) */
+.reader-access-form__link {
+  padding: var(--space-sm) 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-focus);
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease;
+  line-height: 1.4;
+}
+
+.reader-access-form__link:hover:not(:disabled) {
+  color: #0052a3;
+  border-bottom-color: #0052a3;
+}
+
+.reader-access-form__link:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgb(0 102 204 / 30%);
+  border-radius: 2px;
+}
+
+.reader-access-form__link:disabled {
+  color: var(--color-text-secondary);
+  cursor: not-allowed;
+}
+
+/* Responsive adjustments */
+@media (width <= 640px) {
+  .reader-access-form__legend {
+    font-size: 1.1rem;
+  }
+
+  .reader-access-form__input {
+    font-size: 16px; /* Prevent zoom on mobile */
+  }
+
+  .reader-access-form__input--code {
+    max-width: 100%;
+  }
+
   .reader-access-form__actions {
-    flex-direction: row;
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  .reader-access-form__actions .reader-access-form__submit {
-    flex: 1;
+  .reader-access-form__submit {
+    width: 100%;
   }
 
-  .reader-access-form__actions .reader-access-form__link {
-    flex: 1;
+  .reader-access-form__link {
+    text-align: center;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .reader-access-form__input,
-  .reader-access-form__submit,
-  .reader-access-form__link {
-    transition: none;
-  }
+/* Verify state: may have different styling */
+.reader-access-form--verify {
+  /* Base styling applies; can add verify-specific overrides here if needed */
+}
+
+/* Focus visible for keyboard navigation */
+.reader-access-form__input:focus-visible,
+.reader-access-form__submit:focus-visible,
+.reader-access-form__link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }

@@ -11,7 +11,6 @@
   --color-atomic-black: #FFFBFE; /* Soft pink tint */
   --color-dark-charcoal: #FFF5FC; /* Light pink blush */
   --color-dark-panel: #F0F8FF; /* Soft cyan tint */
-  
   --color-surface-base: #FFFBFE;
   --color-surface-elevated: #FFF5FC;
   --color-surface-hover: #FFE8F7; /* Pink on hover */
@@ -57,7 +56,7 @@
   --color-hot-red: #D00000;
   
   /* Royal Blue: Bright cobalt (9.1:1 contrast, AAA) */
-  --color-royal-blue: #0044DD;
+  --color-royal-blue: #04D;
   
   /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
      NEUTRAL PALETTE - Colorful neutrals with neon tints
@@ -75,7 +74,7 @@
   --wp--preset--color--neutral-900: #2A1A2A;
   
   /* White and Black constants */
-  --wp--preset--color--white: #000000; /* Inverted for light mode */
+  --wp--preset--color--white: #000; /* Inverted for light mode */
   --wp--preset--color--black: #FFFBFE; /* Inverted for light mode */
   --wp--preset--color--atomic-black: #FFFBFE;
   
@@ -91,10 +90,10 @@
      SHADOWS - Colorful neon-tinted shadows
      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
   
-  --shadow-sm: 0 1px 2px rgba(224, 0, 122, 0.08);
-  --shadow-md: 0 4px 6px rgba(224, 0, 122, 0.12);
-  --shadow-lg: 0 10px 15px rgba(224, 0, 122, 0.15);
-  --shadow-xl: 0 20px 25px rgba(224, 0, 122, 0.2);
+  --shadow-sm: 0 1px 2px rgb(224 0 122 / 8%);
+  --shadow-md: 0 4px 6px rgb(224 0 122 / 12%);
+  --shadow-lg: 0 10px 15px rgb(224 0 122 / 15%);
+  --shadow-xl: 0 20px 25px rgb(224 0 122 / 20%);
   
   /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
      EBOOK READER - Enhanced Contrast for Light Mode
@@ -139,15 +138,15 @@
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 :root:not(.dark) .header {
-  background: linear-gradient(135deg, rgba(255, 251, 254, 0.98) 0%, rgba(255, 245, 252, 0.98) 100%);
+  background: linear-gradient(135deg, rgb(255 251 254 / 98%) 0%, rgb(255 245 252 / 98%) 100%);
   border-bottom: 2px solid #FFD0EE;
   backdrop-filter: blur(10px);
-  box-shadow: 0 2px 8px rgba(224, 0, 122, 0.1);
+  box-shadow: 0 2px 8px rgb(224 0 122 / 10%);
 }
 
 :root:not(.dark) .header__logo {
   color: #E0007A;
-  text-shadow: 0 1px 2px rgba(224, 0, 122, 0.2);
+  text-shadow: 0 1px 2px rgb(224 0 122 / 20%);
 }
 
 :root:not(.dark) .header__nav-link {
@@ -156,7 +155,7 @@
 
 :root:not(.dark) .header__nav-link:hover {
   color: #E0007A;
-  text-shadow: 0 0 8px rgba(224, 0, 122, 0.4);
+  text-shadow: 0 0 8px rgb(224 0 122 / 40%);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -164,9 +163,9 @@
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 :root:not(.dark) .mobile-menu {
-  background: linear-gradient(135deg, rgba(255, 251, 254, 0.98) 0%, rgba(255, 245, 252, 0.98) 100%);
+  background: linear-gradient(135deg, rgb(255 251 254 / 98%) 0%, rgb(255 245 252 / 98%) 100%);
   backdrop-filter: blur(20px);
-  box-shadow: 0 4px 16px rgba(224, 0, 122, 0.15);
+  box-shadow: 0 4px 16px rgb(224 0 122 / 15%);
 }
 
 :root:not(.dark) .mobile-menu__link {
@@ -185,19 +184,19 @@
 
 :root:not(.dark) .button--primary {
   background: linear-gradient(135deg, #E0007A, #6200DD);
-  color: #FFFFFF;
+  color: #FFF;
   border: none;
-  box-shadow: 0 4px 12px rgba(224, 0, 122, 0.25);
+  box-shadow: 0 4px 12px rgb(224 0 122 / 25%);
 }
 
 :root:not(.dark) .button--primary:hover {
   background: linear-gradient(135deg, #C00068, #5000BB);
-  box-shadow: 0 6px 16px rgba(224, 0, 122, 0.4);
+  box-shadow: 0 6px 16px rgb(224 0 122 / 40%);
   transform: translateY(-1px);
 }
 
 :root:not(.dark) .button--secondary {
-  background: linear-gradient(135deg, #FFE8F7, #FFFFFF);
+  background: linear-gradient(135deg, #FFE8F7, #FFF);
   color: #E0007A;
   border: 2px solid #FFD0EE;
 }
@@ -215,7 +214,7 @@
 }
 
 :root:not(.dark) .button--ghost:hover {
-  background: linear-gradient(90deg, rgba(224, 0, 122, 0.15), rgba(98, 0, 221, 0.15));
+  background: linear-gradient(90deg, rgb(224 0 122 / 15%), rgb(98 0 221 / 15%));
   color: #C00068;
 }
 
@@ -227,8 +226,8 @@
 
 :root:not(.dark) .button--outline:hover {
   background: linear-gradient(135deg, #E0007A, #6200DD);
-  color: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(224, 0, 122, 0.3);
+  color: #FFF;
+  box-shadow: 0 4px 12px rgb(224 0 122 / 30%);
 }
 
 :root:not(.dark) .button:disabled,
@@ -262,7 +261,7 @@
 :root:not(.dark) input,
 :root:not(.dark) textarea,
 :root:not(.dark) select {
-  background: linear-gradient(135deg, #FFFFFF, #FFF5FC);
+  background: linear-gradient(135deg, #FFF, #FFF5FC);
   border: 2px solid #FFD0EE;
   color: #2A1A2A;
 }
@@ -271,8 +270,8 @@
 :root:not(.dark) textarea:focus,
 :root:not(.dark) select:focus {
   border-color: #E0007A;
-  box-shadow: 0 0 0 3px rgba(224, 0, 122, 0.2);
-  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgb(224 0 122 / 20%);
+  background: #FFF;
 }
 
 :root:not(.dark) input::placeholder,
@@ -293,17 +292,17 @@
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 :root:not(.dark) .card {
-  background: linear-gradient(135deg, #FFFFFF, #FFF5FC);
+  background: linear-gradient(135deg, #FFF, #FFF5FC);
   border: 2px solid #FFD0EE;
   color: #2A1A2A;
-  box-shadow: 0 2px 8px rgba(224, 0, 122, 0.12);
+  box-shadow: 0 2px 8px rgb(224 0 122 / 12%);
 }
 
 :root:not(.dark) .card:hover {
   border-color: #E0007A;
-  box-shadow: 0 8px 20px rgba(224, 0, 122, 0.25);
+  box-shadow: 0 8px 20px rgb(224 0 122 / 25%);
   transform: translateY(-2px);
-  background: linear-gradient(135deg, #FFFFFF, #FFE8F7);
+  background: linear-gradient(135deg, #FFF, #FFE8F7);
 }
 
 :root:not(.dark) .card__title {
@@ -320,13 +319,13 @@
 
 :root:not(.dark) a {
   color: #E0007A;
-  text-decoration-color: rgba(224, 0, 122, 0.3);
+  text-decoration-color: rgb(224 0 122 / 30%);
 }
 
 :root:not(.dark) a:hover {
   color: #C00068;
   text-decoration-color: #E0007A;
-  text-shadow: 0 0 4px rgba(224, 0, 122, 0.3);
+  text-shadow: 0 0 4px rgb(224 0 122 / 30%);
 }
 
 :root:not(.dark) a:visited {
@@ -349,7 +348,7 @@
 
 :root:not(.dark) .footer__link:hover {
   color: #C00068;
-  text-shadow: 0 0 4px rgba(224, 0, 122, 0.3);
+  text-shadow: 0 0 4px rgb(224 0 122 / 30%);
 }
 
 :root:not(.dark) .footer__tagline {
@@ -444,7 +443,7 @@
 
 :root:not(.dark) ::selection {
   background-color: #D4008C;
-  color: #FFFFFF;
+  color: #FFF;
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -453,13 +452,13 @@
 
 :root:not(.dark) .modal,
 :root:not(.dark) .overlay {
-  background-color: rgba(255, 255, 255, 0.98);
+  background-color: rgb(255 255 255 / 98%);
   border: 1px solid #E5E5E5;
   box-shadow: var(--shadow-xl);
 }
 
 :root:not(.dark) .modal__backdrop {
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgb(0 0 0 / 50%);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -476,15 +475,15 @@
 :root:not(.dark) .badge--primary,
 :root:not(.dark) .tag--primary {
   background-color: #D4008C;
-  color: #FFFFFF;
+  color: #FFF;
   border-color: #D4008C;
 }
 
 :root:not(.dark) .badge--secondary,
 :root:not(.dark) .tag--secondary {
-  background-color: #5500CC;
-  color: #FFFFFF;
-  border-color: #5500CC;
+  background-color: #50C;
+  color: #FFF;
+  border-color: #50C;
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -517,6 +516,6 @@
 
 :root:not(.dark) .alert--info {
   background-color: #E6F0FF;
-  border-color: #0033CC;
-  color: #002299;
+  border-color: #03C;
+  color: #029;
 }

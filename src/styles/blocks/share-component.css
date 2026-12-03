@@ -46,7 +46,7 @@
   border-width: 0;
 }
 
-@media (min-width: 640px) {
+@media (width >= 640px) {
   .share-component__label--responsive {
     position: static;
     width: auto;

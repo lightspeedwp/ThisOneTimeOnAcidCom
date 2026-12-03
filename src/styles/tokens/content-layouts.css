@@ -12,13 +12,13 @@
   width: 100%;
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .content-grid {
     grid-template-columns: 2fr 1fr;
   }
 }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .content-grid {
     grid-template-columns: 3fr 1fr;
     gap: var(--wp--preset--spacing--fluid-xl);
@@ -42,7 +42,7 @@
   width: 100%;
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .split-layout {
     grid-template-columns: 1fr 1fr;
   }
@@ -70,7 +70,7 @@
 }
 
 /* Reverse order: image on right (desktop only) */
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .split-layout--right .split-layout__image {
     order: 2;
   }
@@ -88,7 +88,7 @@
   width: 100%;
 }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .sidebar-layout {
     grid-template-columns: 240px 1fr;
     gap: var(--wp--preset--spacing--fluid-xl);
@@ -99,7 +99,7 @@
   min-width: 0;
 }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .sidebar-layout__nav {
     position: sticky;
     top: calc(var(--wp--preset--spacing--80) + var(--wp--preset--spacing--20));
@@ -175,7 +175,7 @@
 }
 
 .dark .content-section--aside {
-  background-color: rgba(30, 30, 30, 0.4);
+  background-color: rgb(30 30 30 / 40%);
 }
 
 .content-section__header {
@@ -196,7 +196,6 @@
   font-size: var(--wp--preset--font-size--section);
   font-weight: 700;
   line-height: 1.2;
-  word-wrap: break-word;
   overflow-wrap: break-word;
 }
 
@@ -254,22 +253,22 @@
 }
 
 .dark .chapter-nav__link:hover {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgb(255 255 255 / 8%);
 }
 
 .chapter-nav__item--active .chapter-nav__link {
   color: var(--wp--preset--color--neon-purple-text);
-  background-color: rgba(190, 0, 254, 0.08);
+  background-color: rgb(190 0 254 / 8%);
   font-weight: 600;
 }
 
 .dark .chapter-nav__item--active .chapter-nav__link {
   color: var(--wp--preset--color--neon-purple);
-  background-color: rgba(190, 0, 254, 0.15);
+  background-color: rgb(190 0 254 / 15%);
 }
 
 /* Desktop: vertical sidebar layout */
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .chapter-nav__list {
     flex-direction: column;
     overflow-x: visible;

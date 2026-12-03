@@ -6,7 +6,7 @@
 .music-page {
   --music-accent: var(--neon-blue);
   --spotify-accent: #1ED760;
-  --soundcloud-accent: #FF5500;
+  --soundcloud-accent: #F50;
 }
 
 /* ==========================================================================
@@ -17,9 +17,9 @@
   position: relative;
   padding-top: calc(5rem + 5rem);
   padding-bottom: 5rem;
-  background: linear-gradient(180deg, rgba(190, 0, 254, 0.05) 0%, transparent 100%);
+  background: linear-gradient(180deg, rgb(190 0 254 / 5%) 0%, transparent 100%);
   overflow: hidden;
-  border-bottom: 1px solid rgba(190, 0, 254, 0.1);
+  border-bottom: 1px solid rgb(190 0 254 / 10%);
 }
 
 .music-hero__container {
@@ -31,7 +31,7 @@
   align-items: center;
 }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .music-hero__container {
     grid-template-columns: 7fr 3fr;
   }
@@ -70,7 +70,7 @@
   height: 100%;
   transform: rotateX(60deg) rotateZ(-45deg);
   transform-style: preserve-3d;
-  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.5));
+  filter: drop-shadow(0 20px 30px rgb(0 0 0 / 50%));
 }
 
 .music-hero__grid-plane {
@@ -83,7 +83,7 @@
 }
 
 .eq-bar:hover {
-  filter: brightness(1.5) drop-shadow(0 0 10px currentColor);
+  filter: brightness(1.5) drop-shadow(0 0 10px currentcolor);
 }
 
 .eq-bar--delay-0 { animation-delay: 0.1s; animation-duration: 1.2s; }
@@ -122,13 +122,13 @@
   margin-top: 1.5rem;
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .music-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .music-grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -137,17 +137,20 @@
 .music-grid--artists {
   gap: 1rem;
 }
-@media (min-width: 768px) {
+
+@media (width >= 768px) {
   .music-grid--artists {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-@media (min-width: 1024px) {
+
+@media (width >= 1024px) {
   .music-grid--artists {
     grid-template-columns: repeat(3, 1fr);
   }
 }
-@media (min-width: 1280px) {
+
+@media (width >= 1280px) {
   .music-grid--artists {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -172,7 +175,7 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 50%), transparent);
   transform: translateX(-100%);
   transition: transform 0.6s ease;
   z-index: 5;
@@ -185,12 +188,12 @@
 .music-card:hover {
   transform: translateY(-4px) perspective(1000px) rotateX(2deg);
   border-color: var(--music-accent);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3), 0 0 15px rgba(0, 195, 255, 0.15);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 30%), 0 0 15px rgb(0 195 255 / 15%);
 }
 
 .music-card--spotify:hover {
   border-color: var(--spotify-accent);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3), 0 0 15px rgba(30, 215, 96, 0.15);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 30%), 0 0 15px rgb(30 215 96 / 15%);
 }
 
 .music-card--spotify .music-card__overlay-icon {
@@ -209,7 +212,7 @@
 
 .music-card--soundcloud:hover {
   border-color: var(--soundcloud-accent);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3), 0 0 15px rgba(255, 85, 0, 0.15);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 30%), 0 0 15px rgb(255 85 0 / 15%);
 }
 
 .music-card__title {
@@ -237,7 +240,7 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem 1rem;
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: rgb(255 255 255 / 3%);
   border-radius: var(--radius-md);
   font-family: var(--font-body);
   font-size: 0.95rem;
@@ -247,11 +250,11 @@
 }
 
 .music-list-item:hover {
-  background-color: rgba(0, 243, 255, 0.05);
-  border-color: rgba(0, 243, 255, 0.3);
+  background-color: rgb(0 243 255 / 5%);
+  border-color: rgb(0 243 255 / 30%);
   color: var(--neon-cyan);
   transform: translateX(4px);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 20%);
 }
 
 .music-list-item__icon {
@@ -274,18 +277,19 @@
   font-size: 0.875rem;
   background-color: transparent;
 }
+
 .music-list-item--small:hover {
-  background-color: rgba(255, 85, 0, 0.05);
-  border-color: rgba(255, 85, 0, 0.3);
+  background-color: rgb(255 85 0 / 5%);
+  border-color: rgb(255 85 0 / 30%);
   color: var(--soundcloud-accent);
 }
 
 .music-group-section {
   margin-bottom: 4rem;
   padding: 2rem;
-  background-color: rgba(255, 255, 255, 0.02);
+  background-color: rgb(255 255 255 / 2%);
   border-radius: var(--radius-xl);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgb(255 255 255 / 5%);
 }
 
 .music-group-header {
@@ -344,6 +348,6 @@
 }
 
 .music-btn--soundcloud:hover {
-  background-color: #ff6600;
+  background-color: #f60;
   transform: scale(1.02);
 }

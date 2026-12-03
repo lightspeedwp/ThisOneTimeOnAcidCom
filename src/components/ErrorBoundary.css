@@ -17,7 +17,7 @@
 .error-boundary-content {
   background: #fff;
   border-radius: 8px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 8%);
   padding: 3rem 2rem;
   max-width: 500px;
   text-align: center;
@@ -30,7 +30,7 @@
 }
 
 .error-title {
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 0.5rem;
   font-size: 1.75rem;
   font-weight: 700;
   color: #1a202c;
@@ -38,7 +38,7 @@
 }
 
 .error-message {
-  margin: 0 0 2rem 0;
+  margin: 0 0 2rem;
   font-size: 1rem;
   color: #718096;
   line-height: 1.6;
@@ -64,7 +64,7 @@
 }
 
 .error-stack {
-  margin: 1rem 0 0 0;
+  margin: 1rem 0 0;
   padding: 1rem;
   background-color: #f7fafc;
   border: 1px solid #e2e8f0;
@@ -76,7 +76,7 @@
 }
 
 .error-stack code {
-  font-family: 'Monaco', 'Courier New', monospace;
+  font-family: Monaco, 'Courier New', monospace;
 }
 
 .error-actions {
@@ -101,13 +101,13 @@
 }
 
 .error-button-primary {
-  background-color: #0066cc;
+  background-color: #06c;
   color: #fff;
 }
 
 .error-button-primary:hover {
   background-color: #0052a3;
-  box-shadow: 0 2px 8px rgba(0, 102, 204, 0.3);
+  box-shadow: 0 2px 8px rgb(0 102 204 / 30%);
 }
 
 .error-button-primary:active {
@@ -128,7 +128,7 @@
 }
 
 /* Mobile */
-@media (max-width: 767px) {
+@media (width <= 767px) {
   .error-boundary-content {
     padding: 2rem 1rem;
   }
@@ -158,7 +158,7 @@
 
   .error-boundary-content {
     background: #2d3748;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 30%);
   }
 
   .error-title {

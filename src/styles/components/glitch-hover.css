@@ -20,7 +20,7 @@
 }
 
 .glitch-hover--active::after {
-  color: var(--wp--preset--color--neon-cyan, #00FFFF);
+  color: var(--wp--preset--color--neon-cyan, #0FF);
   animation: glitchAfter 0.3s steps(2) infinite 0.1s;
 }
 

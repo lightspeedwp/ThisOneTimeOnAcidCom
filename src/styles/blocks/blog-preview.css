@@ -43,8 +43,8 @@
 }
 
 .dark .blog-preview__nav-button {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.2);
+  background-color: rgb(255 255 255 / 10%);
+  border-color: rgb(255 255 255 / 20%);
   color: #fff;
   box-shadow: none;
 }
@@ -73,10 +73,11 @@
   right: -1rem;
 }
 
-@media (min-width: 1440px) {
+@media (width >= 1440px) {
   .blog-preview__nav-button--prev {
     left: -2rem;
   }
+
   .blog-preview__nav-button--next {
     right: -2rem;
   }
@@ -88,7 +89,7 @@
 }
 
 /* Hide nav buttons on mobile */
-@media (max-width: 768px) {
+@media (width <= 768px) {
   .blog-preview__nav-button {
     display: none;
   }
@@ -104,6 +105,7 @@
 .blog-preview__track {
   display: flex;
   transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+
   /* Desktop Default: 3 columns */
   transform: translateX(calc(var(--slide-index, 0) * -33.333%));
 }
@@ -118,21 +120,23 @@
 }
 
 /* Responsive Logic */
-@media (max-width: 1280px) {
+@media (width <= 1280px) {
   .blog-preview__track {
     /* Tablet: 2 columns */
     transform: translateX(calc(var(--slide-index, 0) * -50%));
   }
+
   .blog-preview__slide {
     flex: 0 0 50%;
   }
 }
 
-@media (max-width: 768px) {
+@media (width <= 768px) {
   .blog-preview__track {
     /* Mobile: 1 column */
     transform: translateX(calc(var(--slide-index, 0) * -100%));
   }
+
   .blog-preview__slide {
     flex: 0 0 100%;
   }
@@ -212,12 +216,9 @@
 
 .blog-preview .blog-card__category {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  bottom: auto;
-  left: auto;
+  inset: 12px 12px auto auto;
   z-index: 2;
-  background: rgba(15, 15, 15, 0.7);
+  background: rgb(15 15 15 / 70%);
   color: #fff;
   backdrop-filter: blur(4px);
   margin-bottom: 0;
@@ -286,7 +287,7 @@
 
 .dark .blog-preview__dot {
   border: none;
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: rgb(255 255 255 / 20%);
 }
 
 .blog-preview__dot--active {
@@ -304,7 +305,7 @@
 }
 
 .dark .blog-preview__dot--inactive:hover {
-  background-color: rgba(255, 255, 255, 0.4);
+  background-color: rgb(255 255 255 / 40%);
 }
 
 /* CTA Button Container */
@@ -321,13 +322,13 @@
   gap: var(--wp--preset--spacing--block-gap);
 }
 
-@media (max-width: 1024px) {
+@media (width <= 1024px) {
   .blog-preview__grid-loading {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 768px) {
+@media (width <= 768px) {
   .blog-preview__grid-loading {
     grid-template-columns: 1fr;
   }
@@ -375,6 +376,7 @@
 .text-blog-description {
   color: var(--wp--preset--color--neutral-500);
 }
+
 .dark .text-blog-description {
   color: var(--color-text-muted); /* #CFC7BB - 10.2:1 contrast (WCAG AAA) - FIXED */
 }

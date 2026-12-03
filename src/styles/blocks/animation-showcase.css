@@ -16,7 +16,7 @@
 
 .showcase-header {
   text-align: center;
-  border-bottom: 2px solid rgba(255, 16, 240, 0.2);
+  border-bottom: 2px solid rgb(255 16 240 / 20%);
 }
 
 .showcase-subtitle {
@@ -38,8 +38,8 @@
 }
 
 .demo-nav-button {
-  background: rgba(15, 15, 15, 0.6);
-  border: 2px solid rgba(255, 16, 240, 0.2);
+  background: rgb(15 15 15 / 60%);
+  border: 2px solid rgb(255 16 240 / 20%);
   border-radius: 8px;
   padding: 24px;
   text-align: left;
@@ -49,15 +49,15 @@
 
 .demo-nav-button:hover {
   border-color: var(--wp--preset--color--neon-pink);
-  background: rgba(255, 16, 240, 0.1);
+  background: rgb(255 16 240 / 10%);
   transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(255, 16, 240, 0.2);
+  box-shadow: 0 8px 24px rgb(255 16 240 / 20%);
 }
 
 .demo-nav-button--active {
   border-color: var(--wp--preset--color--neon-pink);
-  background: rgba(255, 16, 240, 0.15);
-  box-shadow: 0 0 20px rgba(255, 16, 240, 0.3);
+  background: rgb(255 16 240 / 15%);
+  box-shadow: 0 0 20px rgb(255 16 240 / 30%);
 }
 
 .demo-nav-title {
@@ -78,8 +78,8 @@
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 .demo-stage {
-  background: rgba(15, 15, 15, 0.8);
-  border: 2px solid rgba(255, 16, 240, 0.3);
+  background: rgb(15 15 15 / 80%);
+  border: 2px solid rgb(255 16 240 / 30%);
   border-radius: 12px;
   padding: 60px 40px;
   min-height: 400px;
@@ -166,7 +166,7 @@
 .demo-code-block {
   margin-top: 40px;
   background: var(--color-atomic-black);
-  border: 1px solid rgba(255, 16, 240, 0.2);
+  border: 1px solid rgb(255 16 240 / 20%);
   border-radius: 8px;
   padding: 32px;
 }
@@ -179,12 +179,12 @@
 }
 
 .demo-code {
-  background: #000000;
-  border: 1px solid rgba(255, 16, 240, 0.1);
+  background: #000;
+  border: 1px solid rgb(255 16 240 / 10%);
   border-radius: 4px;
   padding: 24px;
   overflow-x: auto;
-  font-family: 'Space Mono', 'Menlo', monospace;
+  font-family: 'Space Mono', Menlo, monospace;
   font-size: 14px;
   line-height: 1.6;
 }
@@ -198,7 +198,7 @@
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 .showcase-stats {
-  border-top: 2px solid rgba(255, 16, 240, 0.2);
+  border-top: 2px solid rgb(255 16 240 / 20%);
 }
 
 .stats-grid {
@@ -210,8 +210,8 @@
 .stat-card {
   text-align: center;
   padding: 40px 20px;
-  background: rgba(15, 15, 15, 0.6);
-  border: 2px solid rgba(255, 16, 240, 0.2);
+  background: rgb(15 15 15 / 60%);
+  border: 2px solid rgb(255 16 240 / 20%);
   border-radius: 12px;
   transition: all 0.3s ease;
 }
@@ -219,7 +219,7 @@
 .stat-card:hover {
   transform: translateY(-8px);
   border-color: var(--wp--preset--color--neon-pink);
-  box-shadow: 0 12px 32px rgba(255, 16, 240, 0.3);
+  box-shadow: 0 12px 32px rgb(255 16 240 / 30%);
 }
 
 .stat-number {
@@ -240,7 +240,7 @@
    RESPONSIVE
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-@media (max-width: 768px) {
+@media (width <= 768px) {
   .demo-stage {
     padding: 40px 20px;
   }

@@ -69,6 +69,7 @@
 }
 
 .md__h1 { font-size: var(--md-h1-size); }
+
 .md__h2 {
   font-size: var(--md-h2-size);
   border-bottom: var(--md-h2-border);
