@@ -8,7 +8,7 @@
  */
 
 import { useEffect, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router';
+import { useNavigate, useSearchParams, useParams } from 'react-router';
 import { useSessionAuth } from '../hooks/useSessionAuth';
 import { useReadingProgress } from '../hooks/useReadingProgress';
 import Chapter from '../components/Chapter';
@@ -52,10 +52,30 @@ The profound realization came not all at once...
 
 export default function EbookPage() {
   const navigate = useNavigate();
+  const params = useParams();
   const [searchParams] = useSearchParams();
   const { isAuthenticated, sessionToken } = useSessionAuth();
   const { progress, updateProgress } = useReadingProgress();
+
+  // Map URL format (chapter-1) to internal ID (ch1)
+  const mapChapterIdToInternal = (urlId: string | undefined): string => {
+    if (!urlId) return 'ch1';
+    // Convert "chapter-1" → "ch1", "chapter-2" → "ch2", etc.
+    const match = urlId.match(/chapter-(\d+)/);
+    return match ? `ch${match[1]}` : urlId;
+  };
+
+  // Map internal ID (ch1) to URL format (chapter-1)
+  const mapChapterIdToUrl = (internalId: string): string => {
+    const match = internalId.match(/ch(\d+)/);
+    return match ? `chapter-${match[1]}` : internalId;
+  };
+
   const [currentChapterId, setCurrentChapterId] = useState<string>(() => {
+    // Check if chapter specified in URL param (highest priority)
+    if (params.chapterId) {
+      return mapChapterIdToInternal(params.chapterId);
+    }
     // Check if chapter specified in query param (from shared link)
     const chapterParam = searchParams.get('chapter');
     if (chapterParam) {
@@ -73,30 +93,38 @@ export default function EbookPage() {
     }
   }, [isAuthenticated, sessionToken, navigate]);
 
-  // Update progress when chapter loaded from shared link
+  // Sync chapter ID when URL param changes
   useEffect(() => {
-    const chapterParam = searchParams.get('chapter');
-    if (chapterParam && currentChapterId === chapterParam) {
-      const chapter = CHAPTERS.find((ch) => ch.id === currentChapterId);
-      if (chapter) {
-        updateProgress(currentChapterId, chapter.number, chapter.title);
-      }
+    if (params.chapterId) {
+      setCurrentChapterId(mapChapterIdToInternal(params.chapterId));
     }
-  }, [searchParams, currentChapterId, updateProgress]);
+  }, [params.chapterId]);
+
+  // Update progress when chapter loaded (from URL param or shared link)
+  useEffect(() => {
+    const chapter = CHAPTERS.find((ch) => ch.id === currentChapterId);
+    if (chapter) {
+      updateProgress(currentChapterId, chapter.number, chapter.title);
+    }
+  }, [currentChapterId, updateProgress]);
 
   const currentChapter = CHAPTERS.find((ch) => ch.id === currentChapterId);
   const currentChapterIndex = CHAPTERS.findIndex((ch) => ch.id === currentChapterId);
 
   function handlePreviousChapter() {
     if (currentChapterIndex > 0) {
-      setCurrentChapterId(CHAPTERS[currentChapterIndex - 1].id);
+      const newChapterId = CHAPTERS[currentChapterIndex - 1].id;
+      setCurrentChapterId(newChapterId);
+      navigate(`/ebook/${mapChapterIdToUrl(newChapterId)}`);
       window.scrollTo(0, 0);
     }
   }
 
   function handleNextChapter() {
     if (currentChapterIndex < CHAPTERS.length - 1) {
-      setCurrentChapterId(CHAPTERS[currentChapterIndex + 1].id);
+      const newChapterId = CHAPTERS[currentChapterIndex + 1].id;
+      setCurrentChapterId(newChapterId);
+      navigate(`/ebook/${mapChapterIdToUrl(newChapterId)}`);
       window.scrollTo(0, 0);
     }
   }
@@ -105,6 +133,7 @@ export default function EbookPage() {
     const chapter = CHAPTERS.find((ch) => ch.id === chapterId);
     if (chapter) {
       setCurrentChapterId(chapterId);
+      navigate(`/ebook/${mapChapterIdToUrl(chapterId)}`);
       updateProgress(chapterId, chapter.number, chapter.title);
       setShowTOC(false);
       window.scrollTo(0, 0);

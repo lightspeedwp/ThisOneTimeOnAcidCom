@@ -26,7 +26,7 @@
   margin: 2rem 0;
   background: linear-gradient(
     to right,
-    rgba(0, 143, 0, 0.04),
+    rgb(0 143 0 / 4%),
     transparent
   );
   border-radius: 0 1rem 1rem 0;
@@ -58,11 +58,11 @@
   color: var(--wp--preset--color--neutral-300);
   background: linear-gradient(
     to right,
-    rgba(0, 255, 0, 0.06),
-    rgba(0, 243, 255, 0.02),
+    rgb(0 255 0 / 6%),
+    rgb(0 243 255 / 2%),
     transparent
   );
-  box-shadow: -5px 0 15px -5px rgba(0, 255, 0, 0.15);
+  box-shadow: -5px 0 15px -5px rgb(0 255 0 / 15%);
 }
 
 /* ── Story Quote: unique override — brand heading font ── */
@@ -92,7 +92,7 @@
 
 .dark .portfolio-rich-text strong {
   color: #fff;
-  text-shadow: 0 0 8px rgba(0, 255, 0, 0.25);
+  text-shadow: 0 0 8px rgb(0 255 0 / 25%);
 }
 
 .portfolio-rich-text em {
@@ -118,7 +118,7 @@
 .dark .portfolio-rich-text h2 {
   color: #fff;
   background: linear-gradient(to right, var(--wp--preset--color--neon-green), var(--wp--preset--color--neon-cyan));
-  -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -148,7 +148,7 @@
 
 .dark .portfolio-rich-text h3 {
   color: var(--wp--preset--color--neon-purple);
-  text-shadow: 0 0 10px rgba(190, 0, 254, 0.4);
+  text-shadow: 0 0 10px rgb(190 0 254 / 40%);
 }
 
 .portfolio-rich-text h4 {

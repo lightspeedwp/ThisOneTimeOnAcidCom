@@ -11,7 +11,7 @@
   text-decoration: none;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
-  background: rgba(190, 0, 254, 0.05);
+  background: rgb(190 0 254 / 5%);
   border: 1px solid var(--wp--preset--color--neon-purple);
   padding: clamp(0.5rem, 1.25vw, 0.75rem) clamp(0.875rem, 2.5vw, 1.25rem);
   border-radius: var(--wp--preset--border-radius--full);
@@ -20,11 +20,11 @@
 
 .read-more-btn:hover {
   background: var(--wp--preset--color--neon-purple);
-  color: #ffffff;
+  color: #fff;
   border-color: var(--wp--preset--color--neon-purple);
   gap: 0.75rem; /* Expands gap on hover */
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(190, 0, 254, 0.3);
+  box-shadow: 0 4px 12px rgb(190 0 254 / 30%);
 }
 
 .read-more-btn:focus {

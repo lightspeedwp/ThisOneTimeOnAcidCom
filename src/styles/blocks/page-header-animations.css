@@ -83,7 +83,6 @@
     var(--wp--preset--color--neon-pink) 100%
   );
   background-size: 200% 100%;
-  -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: holographicShimmer 4s ease-in-out infinite;

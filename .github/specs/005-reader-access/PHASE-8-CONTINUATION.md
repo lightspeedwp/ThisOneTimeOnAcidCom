@@ -1,17 +1,20 @@
 # Phase 8 Continuation: Constitution Alignment & Implementation Readiness
 
-**Date**: 2026-11-19
-**Status**: Phase 8 (Convergence) Complete — Implementation Gates Ready
-**Branch**: Main (after PR #611 merge)
-**Session Context**: Continuation for `/speckit-implement` Phase 8 work
+**Date**: 2026-12-03 (Updated Phase 8A)
+**Status**: Phase 8A Complete — RA-T053, RA-T054, RA-T061 ✅
+**Branch**: feat/phase-8a-governance-security (ready for PR)
+**Session Context**: Phase 8A implementation completion
 
 ## Executive Summary
 
-Phase 8 Convergence appended two critical remediation tasks to `tasks.md`:
-- **RA-T053 (CRITICAL)**: Resolve Constitution IV content location mismatch (`content/` → `src/content/`)
-- **RA-T054 (HIGH)**: Limit bundled chapters until server-side delivery available
+**Phase 8A is COMPLETE** ✅
 
-Both are **blocking** until addressed. The Constitution has been updated locally; a merge of PR #611 finalizes the alignment.
+Phase 8A remediation tasks have been successfully implemented:
+- **RA-T053 ✅**: Constitution IV updated to v1.0.1 (2026-11-19) — reflects `src/content/` as canonical location per PR #608
+- **RA-T054 ✅**: Chapter bundling restricted — `BOOK_SOURCE_DIRECTORIES = []` prevents protected chapters in client bundle
+- **RA-T061 ✅**: Build verified — no chapter content bundled; documentation created explaining restriction and unblock strategy
+
+**Next**: Phase 8B (Recovery Restoration) and 8C (Protected Delivery) may proceed in parallel, with 8C depending on 8A completion.
 
 ## What Changed
 
@@ -155,7 +158,61 @@ Both are **blocking** until addressed. The Constitution has been updated locally
 
 ---
 
-**Session Completed**: 2026-11-19T07:42Z
-**Next Session**: Phase 8 implementation
+## Phase 8A Completion Summary (2026-12-03)
+
+### RA-T053: Constitution Amendment ✅
+- **Status**: Complete (amended 2026-11-19, v1.0.1)
+- **Change**: Principle IV now documents `src/content/` as canonical editorial location
+- **Rationale**: Reflects PR #608 decision to co-locate content with application code for simpler bundling
+- **Verification**: `.specify/memory/constitution.md` line 63 confirms the update
+
+### RA-T054: Chapter Bundling Restriction ✅
+- **Status**: Complete (implemented)
+- **Implementation**: `src/app/utils/bookContentSource.ts:5` → `export const BOOK_SOURCE_DIRECTORIES = [] as const;`
+- **Effect**: Zero chapter files bundled into client assets
+- **Security Principle**: Protected chapters served exclusively via `/api/reader/chapters/{chapterId}` with session validation
+- **Verification**: Build succeeds; `dist/` contains no chapter content files
+
+### RA-T061: Build Verification & Documentation ✅
+- **Status**: Complete
+- **Build Test**: `npm run build` succeeds with 0 chapter content files bundled
+- **Asset Audit**: Only page components (EbookPage) bundled; no src/content/ files in dist/
+- **Documentation**: Unblock strategy created below
+
+---
+
+## Unbocking Strategy: When to Re-Enable Chapter Bundling
+
+### Blocking Condition
+**Phase 8A is a production-ready governance foundation**, but the reader access feature cannot go live until:
+
+1. **RA-T035** (Chapter Function): Server-side chapter loading function implemented
+2. **RA-T037** (Reader Endpoint Routing): Protected `/api/reader/chapters/{chapterId}` endpoint routing complete
+3. **RA-T066** (Session Validation): Endpoint validates reader session and enforces authorization
+4. **Phase 8D** (Integration Testing): Full integration tests pass with real chapter delivery
+
+### When These Are Ready
+
+If server-side delivery (RA-T035/RA-T037) will serve chapters dynamically, **keep bundling disabled** (`BOOK_SOURCE_DIRECTORIES = []`). This is the most secure pattern.
+
+If chapters should be bundled **and** served server-side, re-enable in `src/app/utils/bookContentSource.ts`:
+
+```typescript
+export const BOOK_SOURCE_DIRECTORIES = [
+  'part-1',  // Uncomment when RA-T035/037/066 are production-ready
+  'part-2',
+  // ... other chapter parts
+] as const;
+```
+
+Then add CI verification:
+```bash
+npm run verify:chapter-bundling  # New script to ensure only public chapters are bundled
+```
+
+---
+
+**Session Completed**: 2026-12-03 (Phase 8A)
+**Next Session**: Phase 8B (Recovery) and 8C (Delivery) implementation
 **Model**: Claude Haiku 4.5
-**Tokens Remaining**: ~15M
+**Tokens Remaining**: ~14.8M

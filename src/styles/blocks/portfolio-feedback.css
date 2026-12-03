@@ -7,16 +7,16 @@
 .portfolio-feedback-section {
   padding: var(--wp--preset--spacing--fluid-lg) var(--wp--preset--spacing--section-horizontal);
   background: linear-gradient(135deg,
-    rgba(255, 16, 240, 0.02) 0%,
-    rgba(190, 0, 254, 0.02) 50%,
+    rgb(255 16 240 / 2%) 0%,
+    rgb(190 0 254 / 2%) 50%,
     transparent 100%
   );
 }
 
 .dark .portfolio-feedback-section {
   background: linear-gradient(135deg,
-    rgba(255, 16, 240, 0.05) 0%,
-    rgba(190, 0, 254, 0.04) 50%,
+    rgb(255 16 240 / 5%) 0%,
+    rgb(190 0 254 / 4%) 50%,
     transparent 100%
   );
 }
@@ -38,7 +38,7 @@
   gap: var(--wp--preset--spacing--fluid-md);
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .portfolio-feedback__grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -62,22 +62,22 @@
 }
 
 .dark .portfolio-feedback__card {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgb(255 255 255 / 2%);
   border-color: var(--wp--preset--color--neutral-800);
 }
 
 .dark .portfolio-feedback__card:hover {
   border-color: var(--wp--preset--color--neon-pink);
-  box-shadow: 0 0 15px rgba(255, 16, 240, 0.1);
+  box-shadow: 0 0 15px rgb(255 16 240 / 10%);
 }
 
 .portfolio-feedback__card--featured {
-  border-color: rgba(255, 16, 240, 0.2);
+  border-color: rgb(255 16 240 / 20%);
 }
 
 .dark .portfolio-feedback__card--featured {
-  border-color: rgba(255, 16, 240, 0.35);
-  box-shadow: 0 0 10px rgba(255, 16, 240, 0.06);
+  border-color: rgb(255 16 240 / 35%);
+  box-shadow: 0 0 10px rgb(255 16 240 / 6%);
 }
 
 .portfolio-feedback__quote-icon {
@@ -96,7 +96,7 @@
 
 .dark .portfolio-feedback__card--featured .portfolio-feedback__quote-icon {
   color: var(--wp--preset--color--neon-pink);
-  filter: drop-shadow(0 0 4px rgba(255, 16, 240, 0.4));
+  filter: drop-shadow(0 0 4px rgb(255 16 240 / 40%));
 }
 
 .portfolio-feedback__quote {
@@ -134,7 +134,7 @@
 .dark .portfolio-feedback__star--filled {
   color: var(--wp--preset--color--neon-yellow, #FFE500);
   fill: var(--wp--preset--color--neon-yellow, #FFE500);
-  filter: drop-shadow(0 0 3px rgba(255, 229, 0, 0.35));
+  filter: drop-shadow(0 0 3px rgb(255 229 0 / 35%));
 }
 
 .portfolio-feedback__author {

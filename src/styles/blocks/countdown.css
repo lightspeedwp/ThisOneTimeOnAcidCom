@@ -19,8 +19,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background-color: rgba(255, 255, 0, 0.1);
-  border: 1px solid rgba(255, 255, 0, 0.3);
+  background-color: rgb(255 255 0 / 10%);
+  border: 1px solid rgb(255 255 0 / 30%);
   padding: 0.5rem 1rem;
   border-radius: var(--wp--preset--border-radius--full);
   color: var(--wp--preset--color--neon-yellow);
@@ -28,7 +28,7 @@
   font-size: 0.875rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  box-shadow: 0 0 15px rgba(255, 255, 0, 0.2);
+  box-shadow: 0 0 15px rgb(255 255 0 / 20%);
 }
 
 .festival-countdown__grid {
@@ -39,7 +39,7 @@
   margin: 0 auto 3rem;
 }
 
-@media (min-width: 640px) {
+@media (width >= 640px) {
   .festival-countdown__grid {
     grid-template-columns: repeat(4, 1fr);
     gap: 2rem;
@@ -61,14 +61,14 @@
 }
 
 .dark .festival-timer-card {
-  background-color: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.1);
+  background-color: rgb(255 255 255 / 5%);
+  border-color: rgb(255 255 255 / 10%);
   backdrop-filter: blur(10px);
 }
 
 .dark .festival-timer-card:hover {
   border-color: var(--wp--preset--color--neon-pink);
-  box-shadow: 0 0 20px rgba(236, 72, 153, 0.3);
+  box-shadow: 0 0 20px rgb(236 72 153 / 30%);
   transform: translateY(-2px);
 }
 
@@ -79,7 +79,7 @@
   font-weight: 700;
   color: var(--wp--preset--color--neon-pink);
   margin-bottom: 0.5rem;
-  text-shadow: 0 0 10px rgba(236, 72, 153, 0.3);
+  text-shadow: 0 0 10px rgb(236 72 153 / 30%);
 }
 
 .festival-timer-card__label {
@@ -111,8 +111,8 @@
 }
 
 .dark .festival-card {
-  background-color: rgba(255, 255, 255, 0.03);
-  border-color: rgba(255, 255, 255, 0.1);
+  background-color: rgb(255 255 255 / 3%);
+  border-color: rgb(255 255 255 / 10%);
 }
 
 .festival-card:hover {
@@ -124,34 +124,40 @@
 .festival-card--purple {
   border-top: 4px solid var(--wp--preset--color--neon-purple);
 }
+
 .festival-card--purple:hover {
-  box-shadow: 0 10px 30px rgba(190, 0, 254, 0.15);
+  box-shadow: 0 10px 30px rgb(190 0 254 / 15%);
 }
+
 .dark .festival-card--purple:hover {
   border-color: var(--wp--preset--color--neon-purple);
-  box-shadow: 0 0 25px rgba(190, 0, 254, 0.4);
+  box-shadow: 0 0 25px rgb(190 0 254 / 40%);
 }
 
 .festival-card--green {
   border-top: 4px solid var(--wp--preset--color--neon-green);
 }
+
 .festival-card--green:hover {
-  box-shadow: 0 10px 30px rgba(57, 255, 20, 0.15);
+  box-shadow: 0 10px 30px rgb(57 255 20 / 15%);
 }
+
 .dark .festival-card--green:hover {
   border-color: var(--wp--preset--color--neon-green);
-  box-shadow: 0 0 25px rgba(57, 255, 20, 0.4);
+  box-shadow: 0 0 25px rgb(57 255 20 / 40%);
 }
 
 .festival-card--amber {
   border-top: 4px solid var(--wp--preset--color--neon-orange);
 }
+
 .festival-card--amber:hover {
-  box-shadow: 0 10px 30px rgba(255, 95, 31, 0.15);
+  box-shadow: 0 10px 30px rgb(255 95 31 / 15%);
 }
+
 .dark .festival-card--amber:hover {
   border-color: var(--wp--preset--color--neon-orange);
-  box-shadow: 0 0 25px rgba(255, 95, 31, 0.4);
+  box-shadow: 0 0 25px rgb(255 95 31 / 40%);
 }
 
 /* Background Pattern */
@@ -229,8 +235,8 @@
 }
 
 .dark .festival-card__timer-box {
-  background-color: rgba(0, 0, 0, 0.3);
-  border-color: rgba(255, 255, 255, 0.1);
+  background-color: rgb(0 0 0 / 30%);
+  border-color: rgb(255 255 255 / 10%);
 }
 
 .festival-card__timer-number {
@@ -327,7 +333,7 @@
   align-self: center;
 }
 
-@media (min-width: 640px) {
+@media (width >= 640px) {
   .festival-countdown__meta-divider {
     display: block;
   }
@@ -353,7 +359,7 @@
   gap: 1rem;
 }
 
-@media (min-width: 640px) {
+@media (width >= 640px) {
   .festival-countdown__buttons {
     flex-direction: row;
   }
@@ -367,7 +373,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background-color: rgba(255, 255, 0, 0.1);
+  background-color: rgb(255 255 0 / 10%);
   color: var(--wp--preset--color--neon-yellow); /* Changed to neon yellow for visibility */
   padding: 0.5rem 1rem;
   border-radius: var(--wp--preset--border-radius--full);
@@ -387,8 +393,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background-color: rgba(57, 255, 20, 0.1);
-  border: 1px solid rgba(57, 255, 20, 0.3);
+  background-color: rgb(57 255 20 / 10%);
+  border: 1px solid rgb(57 255 20 / 30%);
   padding: 0.5rem 1rem;
   border-radius: var(--wp--preset--border-radius--full);
   color: var(--wp--preset--color--neon-green);

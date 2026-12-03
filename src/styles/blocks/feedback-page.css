@@ -69,18 +69,18 @@
 .feedback-page__search-input:focus {
   outline: none;
   border-color: var(--wp--preset--color--neon-pink);
-  box-shadow: 0 0 12px rgba(255, 16, 240, 0.25);
+  box-shadow: 0 0 12px rgb(255 16 240 / 25%);
 }
 
 .dark .feedback-page__search-input {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgb(255 255 255 / 4%);
   border-color: var(--wp--preset--color--neutral-700);
   color: var(--wp--preset--color--neutral-100);
 }
 
 .dark .feedback-page__search-input:focus {
   border-color: var(--wp--preset--color--neon-pink);
-  box-shadow: 0 0 16px rgba(255, 16, 240, 0.35);
+  box-shadow: 0 0 16px rgb(255 16 240 / 35%);
 }
 
 .dark .feedback-page__search-input::placeholder {
@@ -94,7 +94,7 @@
   gap: 6px;
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .feedback-page__filters {
     flex-direction: row;
     align-items: center;
@@ -140,20 +140,20 @@
 .feedback-page__chip:hover {
   border-color: var(--wp--preset--color--neon-pink);
   color: var(--wp--preset--color--neon-pink-text);
-  box-shadow: 0 0 8px rgba(255, 16, 240, 0.15);
+  box-shadow: 0 0 8px rgb(255 16 240 / 15%);
 }
 
 .feedback-page__chip--active {
   background: var(--wp--preset--color--neon-pink);
   border-color: var(--wp--preset--color--neon-pink);
-  color: #ffffff;
-  box-shadow: 0 0 12px rgba(255, 16, 240, 0.3);
+  color: #fff;
+  box-shadow: 0 0 12px rgb(255 16 240 / 30%);
 }
 
 .feedback-page__chip--active:hover {
   background: #d00cd0;
   border-color: #d00cd0;
-  color: #ffffff;
+  color: #fff;
 }
 
 .dark .feedback-page__chip {
@@ -169,8 +169,8 @@
 .dark .feedback-page__chip--active {
   background: var(--wp--preset--color--neon-pink);
   border-color: var(--wp--preset--color--neon-pink);
-  color: #ffffff;
-  box-shadow: 0 0 16px rgba(255, 16, 240, 0.5);
+  color: #fff;
+  box-shadow: 0 0 16px rgb(255 16 240 / 50%);
 }
 
 .feedback-page__chip-count {
@@ -195,26 +195,26 @@
   gap: var(--wp--preset--spacing--fluid-md);
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .feedback-page__grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (min-width: 1280px) {
+@media (width >= 1280px) {
   .feedback-page__grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
-@media (min-width: 1768px) {
+@media (width >= 1768px) {
   .feedback-page__grid {
     grid-template-columns: repeat(4, 1fr);
     gap: var(--wp--preset--spacing--fluid-lg);
   }
 }
 
-@media (min-width: 1920px) {
+@media (width >= 1920px) {
   .feedback-page__grid {
     grid-template-columns: repeat(5, 1fr);
     gap: var(--wp--preset--spacing--fluid-xl);
@@ -242,26 +242,26 @@
 }
 
 .dark .feedback-card {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgb(255 255 255 / 2%);
   border-color: var(--wp--preset--color--neutral-800);
-  box-shadow: 0 0 10px rgba(255, 16, 240, 0.04);
+  box-shadow: 0 0 10px rgb(255 16 240 / 4%);
 }
 
 .dark .feedback-card:hover {
   border-color: var(--wp--preset--color--neon-pink);
-  box-shadow: 0 0 20px rgba(255, 16, 240, 0.15);
+  box-shadow: 0 0 20px rgb(255 16 240 / 15%);
 }
 
 /* Featured card */
 .feedback-card--featured {
-  border-color: rgba(255, 16, 240, 0.3);
-  background: linear-gradient(135deg, rgba(255, 16, 240, 0.02), rgba(190, 0, 254, 0.02));
+  border-color: rgb(255 16 240 / 30%);
+  background: linear-gradient(135deg, rgb(255 16 240 / 2%), rgb(190 0 254 / 2%));
 }
 
 .dark .feedback-card--featured {
-  border-color: rgba(255, 16, 240, 0.4);
-  background: linear-gradient(135deg, rgba(255, 16, 240, 0.06), rgba(190, 0, 254, 0.04));
-  box-shadow: 0 0 15px rgba(255, 16, 240, 0.08);
+  border-color: rgb(255 16 240 / 40%);
+  background: linear-gradient(135deg, rgb(255 16 240 / 6%), rgb(190 0 254 / 4%));
+  box-shadow: 0 0 15px rgb(255 16 240 / 8%);
 }
 
 /* Quote mark */
@@ -284,7 +284,7 @@
 
 .dark .feedback-card--featured .feedback-card__quote-icon {
   color: var(--wp--preset--color--neon-pink);
-  filter: drop-shadow(0 0 6px rgba(255, 16, 240, 0.4));
+  filter: drop-shadow(0 0 6px rgb(255 16 240 / 40%));
 }
 
 /* Quote text */
@@ -324,7 +324,7 @@
 .dark .feedback-card__star--filled {
   color: var(--wp--preset--color--neon-yellow, #FFE500);
   fill: var(--wp--preset--color--neon-yellow, #FFE500);
-  filter: drop-shadow(0 0 4px rgba(255, 229, 0, 0.4));
+  filter: drop-shadow(0 0 4px rgb(255 229 0 / 40%));
 }
 
 /* Footer: author + meta */
@@ -379,7 +379,7 @@
 
 .dark .feedback-card__event {
   color: var(--wp--preset--color--neon-pink);
-  text-shadow: 0 0 6px rgba(255, 16, 240, 0.3);
+  text-shadow: 0 0 6px rgb(255 16 240 / 30%);
 }
 
 .feedback-card__date {
@@ -440,7 +440,7 @@
 
 .dark .feedback-page__empty-icon {
   color: var(--wp--preset--color--neon-pink);
-  filter: drop-shadow(0 0 8px rgba(255, 16, 240, 0.4));
+  filter: drop-shadow(0 0 8px rgb(255 16 240 / 40%));
 }
 
 .feedback-page__empty-text {
