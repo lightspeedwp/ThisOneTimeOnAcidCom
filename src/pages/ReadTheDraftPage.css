@@ -18,7 +18,7 @@
   background: #fff;
   border-radius: 8px;
   padding: 2rem 1.5rem;
-  box-shadow: 0 10px 40px rgb(0 0 0 / 10%);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
   width: 100%;
   max-width: 900px;
   overflow-y: auto;
@@ -45,7 +45,7 @@
   align-items: center;
   justify-content: center;
   font-size: 3rem;
-  box-shadow: 0 10px 30px rgb(102 126 234 / 30%);
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
   flex-shrink: 0;
 }
 
@@ -55,7 +55,7 @@
 }
 
 .rtd-pitch h1 {
-  margin: 0 0 1rem;
+  margin: 0 0 1rem 0;
   font-size: 1.75rem;
   font-weight: 700;
   color: #000;
@@ -63,7 +63,7 @@
 }
 
 .rtd-subtitle {
-  margin: 0 0 1rem;
+  margin: 0 0 1rem 0;
   font-size: 1.1rem;
   color: #718096;
   line-height: 1.6;
@@ -88,7 +88,7 @@
 }
 
 .rtd-error p {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.5rem 0;
   color: #c53030;
   font-size: 0.95rem;
   line-height: 1.5;
@@ -116,7 +116,7 @@
 }
 
 .rtd-teaser h2 {
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.5rem 0;
   font-size: 1.5rem;
   font-weight: 600;
   color: #000;
@@ -165,7 +165,7 @@
   line-height: 1.6;
 }
 
-.rtd-info li::before {
+.rtd-info li:before {
   content: '✓ ';
   color: #48bb78;
   font-weight: bold;
@@ -173,7 +173,7 @@
 }
 
 /* Tablet */
-@media (width >= 768px) {
+@media (min-width: 768px) {
   .read-the-draft-page {
     padding: 3rem 1rem;
   }
@@ -208,7 +208,7 @@
 }
 
 /* Desktop */
-@media (width >= 1024px) {
+@media (min-width: 1024px) {
   .read-the-draft-page {
     padding: 4rem 2rem;
   }
@@ -240,7 +240,7 @@
 
   .rtd-container {
     background: #2d3748;
-    box-shadow: 0 10px 40px rgb(0 0 0 / 50%);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
   }
 
   .rtd-pitch h1 {
