@@ -15,8 +15,7 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: auto hidden;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none; /* Firefox */
 }
@@ -57,11 +56,11 @@
 .chapter-nav__link:hover {
   color: var(--wp--preset--color--neon-purple);
   border-color: var(--wp--preset--color--neon-purple);
-  background-color: rgba(190, 0, 254, 0.05);
+  background-color: rgb(190 0 254 / 5%);
 }
 
 .dark .chapter-nav__link:hover {
-  background-color: rgba(190, 0, 254, 0.1);
+  background-color: rgb(190 0 254 / 10%);
 }
 
 /* Active chapter */
@@ -72,13 +71,13 @@
 }
 
 .dark .chapter-nav__item--active .chapter-nav__link {
-  box-shadow: 0 0 16px rgba(190, 0, 254, 0.4);
+  box-shadow: 0 0 16px rgb(190 0 254 / 40%);
 }
 
 /* ==========================================================================
    Desktop: Vertical sidebar layout
    ========================================================================== */
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .chapter-nav {
     /* Base desktop layout — not sticky by default */
   }
@@ -103,11 +102,12 @@
 /* ==========================================================================
    Sticky modifier — opt-in sticky sidebar (About Journey layout only)
    ========================================================================== */
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .chapter-nav--sticky {
     position: sticky;
     top: calc(var(--header-height, 4rem) + 2rem);
     align-self: flex-start;
+
     /* Constrain max-height so it never exceeds the viewport */
     max-height: calc(100vh - var(--header-height, 4rem) - 4rem);
     overflow-y: auto;

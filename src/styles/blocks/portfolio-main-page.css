@@ -15,6 +15,7 @@
 .portfolio-page-header {
   /* Top: 80px (header) + 24-32px fluid padding */
   padding-top: calc(5rem + clamp(1.5rem, 1.35rem + 0.714vw, 2rem));
+
   /* Bottom: 24-32px fluid padding */
   padding-bottom: clamp(1.5rem, 1.35rem + 0.714vw, 2rem);
   text-align: center;
@@ -37,7 +38,6 @@
     var(--wp--preset--color--neon-pink)
   );
   background-size: 300% 100%;
-  -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: subtitleRainbowShift 6s linear infinite;
@@ -224,7 +224,7 @@
   font-size: 0.875rem; /* text-sm */
   font-family: var(--wp--preset--font-family--brand-body);
   font-weight: 500; /* font-medium */
-  background: rgba(255, 255, 255, 0.8); /* bg-white/80 */
+  background: rgb(255 255 255 / 80%); /* bg-white/80 */
   border: 1px solid var(--wp--preset--color--neutral-300);
   border-radius: var(--wp--preset--border-radius--md);
   color: var(--wp--preset--color--neutral-700);
@@ -241,7 +241,7 @@
 }
 
 .dark .pagination-nav-button {
-  background: rgba(20, 20, 20, 0.8);
+  background: rgb(20 20 20 / 80%);
   border-color: var(--wp--preset--color--neutral-700);
   color: var(--wp--preset--color--neutral-300);
 }
@@ -249,7 +249,7 @@
 .dark .pagination-nav-button:hover:not(:disabled) {
   border-color: var(--wp--preset--color--neon-purple);
   color: var(--wp--preset--color--neon-purple);
-  box-shadow: 0 0 10px rgba(190, 0, 254, 0.3);
+  box-shadow: 0 0 10px rgb(190 0 254 / 30%);
 }
 
 .pagination-nav-button:disabled {
@@ -288,7 +288,7 @@
   text-align: center;
   background: linear-gradient(
     180deg,
-    rgba(190, 0, 254, 0.04) 0%,
+    rgb(190 0 254 / 4%) 0%,
     transparent 100%
   );
 }
@@ -296,7 +296,7 @@
 .dark .portfolio-main__header {
   background: linear-gradient(
     180deg,
-    rgba(190, 0, 254, 0.08) 0%,
+    rgb(190 0 254 / 8%) 0%,
     transparent 100%
   );
 }
@@ -317,7 +317,7 @@
 
 .dark .portfolio-main__header-icon {
   color: var(--wp--preset--color--neon-purple);
-  filter: drop-shadow(0 0 8px rgba(190, 0, 254, 0.4));
+  filter: drop-shadow(0 0 8px rgb(190 0 254 / 40%));
 }
 
 /* Entry count text */

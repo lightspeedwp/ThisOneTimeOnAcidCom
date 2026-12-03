@@ -56,7 +56,7 @@ export function ReaderAccessForm({
     setIsLoading(true);
 
     try {
-      const response = await fetch('/api/reader/code-requests', {
+      const response = await fetch('/.netlify/functions/reader-code-request', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
@@ -85,8 +85,9 @@ export function ReaderAccessForm({
     setIsLoading(true);
 
     try {
-      const response = await fetch('/api/reader/verifications', {
+      const response = await fetch('/.netlify/functions/reader-verify', {
         method: 'POST',
+        credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, code }),
       });
@@ -110,7 +111,7 @@ export function ReaderAccessForm({
     setIsLoading(true);
 
     try {
-      const response = await fetch('/api/reader/code-requests', {
+      const response = await fetch('/.netlify/functions/reader-code-request', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),

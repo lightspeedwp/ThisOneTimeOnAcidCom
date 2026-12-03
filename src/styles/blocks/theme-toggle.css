@@ -20,36 +20,36 @@
   align-items: center;
   justify-content: center;
   border: 2px solid var(--wp--preset--color--neon-pink);  /* Neon pink border for visibility */
-  background-color: #FFFFFF;
+  background-color: #FFF;
   color: #0F0F0F;  /* Dark text for contrast */
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   overflow: hidden;
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(255, 16, 240, 0.2), 0 0 12px rgba(255, 16, 240, 0.15);
+  box-shadow: 0 2px 8px rgb(255 16 240 / 20%), 0 0 12px rgb(255 16 240 / 15%);
 }
 
 /* ── Dark Mode Styling ── */
 .dark .theme-toggle {
-  background-color: rgba(15, 15, 15, 0.8);
-  border-color: rgba(255, 16, 240, 0.4);  /* Neon pink border */
+  background-color: rgb(15 15 15 / 80%);
+  border-color: rgb(255 16 240 / 40%);  /* Neon pink border */
   color: var(--wp--preset--color--neon-pink);
-  box-shadow: 0 0 12px rgba(255, 16, 240, 0.2);
+  box-shadow: 0 0 12px rgb(255 16 240 / 20%);
 }
 
 /* ── Hover States ── */
 .theme-toggle:hover {
   transform: rotate(15deg) scale(1.05);
   border-color: var(--wp--preset--color--neon-pink);
-  box-shadow: 0 0 20px rgba(255, 16, 240, 0.3);
+  box-shadow: 0 0 20px rgb(255 16 240 / 30%);
 }
 
 .dark .theme-toggle:hover {
   border-color: var(--wp--preset--color--neon-yellow);
-  background-color: rgba(15, 15, 15, 0.95);
+  background-color: rgb(15 15 15 / 95%);
   box-shadow: 
-    0 0 20px rgba(255, 16, 240, 0.4),
-    0 0 10px rgba(244, 255, 60, 0.3);
+    0 0 20px rgb(255 16 240 / 40%),
+    0 0 10px rgb(244 255 60 / 30%);
 }
 
 /* ── Focus State ── */
@@ -65,7 +65,7 @@
 
 .dark .theme-toggle:focus-visible {
   outline-color: var(--wp--preset--color--neon-yellow);
-  box-shadow: 0 0 20px rgba(244, 255, 60, 0.5);
+  box-shadow: 0 0 20px rgb(244 255 60 / 50%);
 }
 
 /* ── Icon Styling ── */
@@ -81,7 +81,7 @@
 /* Sun Icon (Light Mode) */
 .theme-toggle__icon--sun {
   color: #0F0F0F;  /* Atomic black for maximum contrast on white */
-  filter: drop-shadow(0 0 2px rgba(15, 15, 15, 0.3));
+  filter: drop-shadow(0 0 2px rgb(15 15 15 / 30%));
 }
 
 .theme-toggle:hover .theme-toggle__icon--sun {
@@ -138,7 +138,7 @@
 }
 
 /* ── Mobile Adjustments ── */
-@media (max-width: 768px) {
+@media (width <= 768px) {
   .theme-toggle {
     width: 2.5rem;
     height: 2.5rem;

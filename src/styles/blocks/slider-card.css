@@ -21,8 +21,8 @@
 }
 
 .dark .slider-card {
-  background-color: rgba(20, 20, 20, 0.6);
-  border-color: rgba(255, 255, 255, 0.1);
+  background-color: rgb(20 20 20 / 60%);
+  border-color: rgb(255 255 255 / 10%);
   backdrop-filter: blur(10px);
 }
 
@@ -32,8 +32,8 @@
 }
 
 .dark .slider-card:hover {
-  border-color: rgba(190, 0, 254, 0.5);
-  box-shadow: 0 0 20px rgba(190, 0, 254, 0.2);
+  border-color: rgb(190 0 254 / 50%);
+  box-shadow: 0 0 20px rgb(190 0 254 / 20%);
 }
 
 .slider-card:focus-visible {
@@ -61,32 +61,32 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: rgba(0, 0, 0, 0.2);
+  background-color: rgb(0 0 0 / 20%);
   transition: background-color 0.3s ease;
   z-index: 5;
 }
 
 .slider-card:hover .slider-card__video-overlay {
-  background-color: rgba(0, 0, 0, 0.4);
+  background-color: rgb(0 0 0 / 40%);
 }
 
 .slider-card__play-button {
   width: 3.5rem;
   height: 3.5rem;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: rgb(255 255 255 / 20%);
   backdrop-filter: blur(4px);
-  border: 2px solid rgba(255, 255, 255, 0.8);
+  border: 2px solid rgb(255 255 255 / 80%);
   display: flex;
   align-items: center;
   justify-content: center;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
 }
 
 .slider-card:hover .slider-card__play-button {
   transform: scale(1.1);
-  background-color: rgba(255, 255, 255, 0.3);
+  background-color: rgb(255 255 255 / 30%);
   border-color: #fff;
   box-shadow: var(--wp--preset--shadow--neon-purple);
 }
@@ -95,7 +95,7 @@
   width: 1.5rem;
   height: 1.5rem;
   color: #fff;
-  fill: currentColor;
+  fill: currentcolor;
   margin-left: 0.25rem;
 }
 
@@ -106,7 +106,7 @@
   position: absolute;
   top: 12px;
   right: 12px;
-  background-color: rgba(15, 15, 15, 0.7);
+  background-color: rgb(15 15 15 / 70%);
   backdrop-filter: blur(4px);
   color: #fff;
   padding: 4px 12px;
@@ -138,7 +138,7 @@
   display: none;
 }
 
-@media (min-width: 640px) {
+@media (width >= 640px) {
   .slider-card__nav-btn-container {
     display: block;
   }
@@ -148,7 +148,7 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background-color: rgba(0, 0, 0, 0.4);
+  background-color: rgb(0 0 0 / 40%);
   color: #fff;
   border: none;
   border-radius: 50%;
@@ -170,7 +170,7 @@
 .slider-card__nav-btn:hover {
   background-color: var(--wp--preset--color--neon-purple);
   transform: translateY(-50%) scale(1.1);
-  box-shadow: 0 0 10px rgba(190, 0, 254, 0.5);
+  box-shadow: 0 0 10px rgb(190 0 254 / 50%);
 }
 
 .slider-card__nav-icon {
@@ -188,7 +188,7 @@
   bottom: 1rem;
   left: 50%;
   transform: translateX(-50%);
-  background-color: rgba(0, 0, 0, 0.6);
+  background-color: rgb(0 0 0 / 60%);
   padding: 0.25rem 0.75rem;
   border-radius: var(--wp--preset--border-radius--full);
   color: #fff;
@@ -198,7 +198,7 @@
   display: block;
 }
 
-@media (min-width: 640px) {
+@media (width >= 640px) {
   .slider-card__swipe-indicator {
     display: none;
   }
@@ -244,7 +244,7 @@
 }
 
 .slider-card__dot--inactive {
-  background-color: rgba(255, 255, 255, 0.4);
+  background-color: rgb(255 255 255 / 40%);
 }
 
 /* Image Counter (desktop hover) */
@@ -252,7 +252,7 @@
   position: absolute;
   top: 1rem;
   left: 1rem;
-  background-color: rgba(0, 0, 0, 0.6);
+  background-color: rgb(0 0 0 / 60%);
   color: #fff;
   padding: 0.25rem 0.5rem;
   border-radius: var(--wp--preset--border-radius--md);
@@ -321,7 +321,7 @@
 }
 
 .dark .slider-card__footer {
-  border-color: rgba(255, 255, 255, 0.1);
+  border-color: rgb(255 255 255 / 10%);
 }
 
 .slider-card__footer-content {
@@ -345,7 +345,7 @@
 
 .dark .slider-card__date {
   color: var(--wp--preset--color--neon-pink);
-  text-shadow: 0 0 10px rgba(255, 16, 240, 0.35);
+  text-shadow: 0 0 10px rgb(255 16 240 / 35%);
 }
 
 .slider-card__date-icon {
@@ -379,7 +379,7 @@
 .dark .slider-card__action-btn {
   color: var(--wp--preset--color--neon-purple);
   border-color: var(--wp--preset--color--neon-purple);
-  box-shadow: 0 0 10px rgba(190, 0, 254, 0.2);
+  box-shadow: 0 0 10px rgb(190 0 254 / 20%);
 }
 
 .slider-card__action-btn:hover {
@@ -398,7 +398,7 @@
 .slider-card__action-icon {
   width: 14px;
   height: 14px;
-  stroke: currentColor;
+  stroke: currentcolor;
   transition: transform 0.2s ease;
 }
 
@@ -425,5 +425,6 @@
 /* ── Fragment Replacement Wrapper ── */
 .slider-card__nav-controls {
   /* No styles needed - transparent wrapper to replace React.Fragment */
+
   /* All child elements are absolutely positioned, so this wrapper is invisible */
 }

@@ -18,7 +18,7 @@
   background: #fff;
   border-radius: 8px;
   padding: 2rem 1.5rem;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 40px rgb(0 0 0 / 10%);
   width: 100%;
   max-width: 600px;
 }
@@ -29,7 +29,7 @@
 }
 
 .newsletter-header h1 {
-  margin: 0 0 0.75rem 0;
+  margin: 0 0 0.75rem;
   font-size: 1.75rem;
   font-weight: 700;
   color: #000;
@@ -54,7 +54,7 @@
 }
 
 .newsletter-error p {
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 0.5rem;
   color: #c53030;
   font-size: 0.95rem;
   line-height: 1.5;
@@ -90,7 +90,7 @@
 }
 
 /* Tablet */
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .newsletter-page {
     padding: 3rem 1rem;
   }
@@ -110,7 +110,7 @@
 }
 
 /* Desktop */
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .newsletter-page {
     padding: 4rem 2rem;
   }
@@ -136,7 +136,7 @@
 
   .newsletter-container {
     background: #2d3748;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 10px 40px rgb(0 0 0 / 50%);
   }
 
   .newsletter-header h1 {

@@ -29,9 +29,9 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 80% 60% at 30% 20%, rgba(255, 16, 240, 0.12) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 50% at 70% 60%, rgba(0, 68, 255, 0.1) 0%, transparent 70%),
-    radial-gradient(ellipse 50% 40% at 50% 80%, rgba(57, 255, 20, 0.06) 0%, transparent 70%);
+    radial-gradient(ellipse 80% 60% at 30% 20%, rgb(255 16 240 / 12%) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 70% 60%, rgb(0 68 255 / 10%) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 50% 80%, rgb(57 255 20 / 6%) 0%, transparent 70%);
   pointer-events: none;
   z-index: 0;
 }
@@ -54,7 +54,7 @@
   text-transform: uppercase;
   letter-spacing: 0.2em;
   color: var(--wp--preset--color--neon-green);
-  text-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
+  text-shadow: 0 0 20px rgb(57 255 20 / 40%);
   animation: hiddenAboutPulse 3s ease-in-out infinite alternate;
 }
 
@@ -67,7 +67,6 @@
     var(--wp--preset--color--neon-yellow) 50%,
     var(--wp--preset--color--neon-cyan) 100%
   );
-  -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
@@ -77,8 +76,8 @@
   font-size: clamp(1rem, 0.85rem + 0.5vw, 1.35rem);
   max-width: 36rem;
   line-height: 1.5;
+
   /* Animated neon gradient — pink (About accent) + complements */
-  -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   background-image: linear-gradient(
@@ -151,7 +150,7 @@
   font-family: var(--wp--preset--font-family--brand-heading);
   font-size: clamp(1.25rem, 1rem + 0.75vw, 1.75rem);
   color: var(--wp--preset--color--neon-pink);
-  text-shadow: 0 0 16px rgba(255, 16, 240, 0.25);
+  text-shadow: 0 0 16px rgb(255 16 240 / 25%);
   margin-bottom: clamp(1rem, 0.75rem + 0.5vw, 1.5rem);
 }
 
@@ -187,7 +186,6 @@
     var(--wp--preset--color--neon-cyan),
     var(--wp--preset--color--neon-blue)
   );
-  -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
@@ -205,13 +203,13 @@
   gap: clamp(1rem, 0.75rem + 0.5vw, 1.5rem);
 }
 
-@media (min-width: 520px) {
+@media (width >= 520px) {
   .hidden-about__media-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .hidden-about__media-grid {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -227,7 +225,7 @@
   padding: clamp(1.25rem, 1rem + 0.75vw, 2rem);
   border-radius: var(--wp--preset--border-radius--lg);
   border: 1px solid var(--wp--preset--color--neutral-800);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgb(255 255 255 / 2%);
   text-decoration: none;
   color: inherit;
   transition: border-color 250ms ease, box-shadow 250ms ease, transform 250ms ease;
@@ -244,20 +242,23 @@
 
 /* Accent border on hover per accent */
 .hidden-about__media-card--red:hover {
-  border-color: rgba(255, 40, 40, 0.5);
-  box-shadow: 0 0 24px rgba(255, 40, 40, 0.1);
+  border-color: rgb(255 40 40 / 50%);
+  box-shadow: 0 0 24px rgb(255 40 40 / 10%);
 }
+
 .hidden-about__media-card--cyan:hover {
-  border-color: rgba(0, 255, 245, 0.5);
-  box-shadow: 0 0 24px rgba(0, 255, 245, 0.1);
+  border-color: rgb(0 255 245 / 50%);
+  box-shadow: 0 0 24px rgb(0 255 245 / 10%);
 }
+
 .hidden-about__media-card--pink:hover {
-  border-color: rgba(255, 16, 240, 0.5);
-  box-shadow: 0 0 24px rgba(255, 16, 240, 0.1);
+  border-color: rgb(255 16 240 / 50%);
+  box-shadow: 0 0 24px rgb(255 16 240 / 10%);
 }
+
 .hidden-about__media-card--orange:hover {
-  border-color: rgba(255, 140, 0, 0.5);
-  box-shadow: 0 0 24px rgba(255, 140, 0, 0.1);
+  border-color: rgb(255 140 0 / 50%);
+  box-shadow: 0 0 24px rgb(255 140 0 / 10%);
 }
 
 .hidden-about__media-icon {
@@ -268,12 +269,15 @@
 .hidden-about__media-card--red .hidden-about__media-icon {
   color: var(--wp--preset--color--neon-red);
 }
+
 .hidden-about__media-card--cyan .hidden-about__media-icon {
   color: var(--wp--preset--color--neon-cyan);
 }
+
 .hidden-about__media-card--pink .hidden-about__media-icon {
   color: var(--wp--preset--color--neon-pink);
 }
+
 .hidden-about__media-card--orange .hidden-about__media-icon {
   color: var(--wp--preset--color--neon-orange);
 }
@@ -329,7 +333,6 @@
     var(--wp--preset--color--neon-orange),
     var(--wp--preset--color--neon-yellow)
   );
-  -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
@@ -347,19 +350,19 @@
   gap: clamp(0.75rem, 0.5rem + 0.5vw, 1.25rem);
 }
 
-@media (min-width: 520px) {
+@media (width >= 520px) {
   .hidden-about__subpages-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .hidden-about__subpages-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
-@media (min-width: 1280px) {
+@media (width >= 1280px) {
   .hidden-about__subpages-grid {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -373,7 +376,7 @@
   padding: clamp(0.85rem, 0.7rem + 0.4vw, 1.25rem);
   border-radius: var(--wp--preset--border-radius--md);
   border: 1px solid var(--wp--preset--color--neutral-800);
-  background: rgba(255, 255, 255, 0.015);
+  background: rgb(255 255 255 / 1.5%);
   text-decoration: none;
   color: inherit;
   transition: border-color 250ms ease, box-shadow 250ms ease, transform 250ms ease, background 250ms ease;
@@ -381,7 +384,7 @@
 
 .hidden-about__card:hover {
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgb(255 255 255 / 3%);
 }
 
 .hidden-about__card:focus-visible {
@@ -390,14 +393,14 @@
 }
 
 /* Accent glow on hover */
-.hidden-about__card--pink:hover { border-color: rgba(255, 16, 240, 0.45); box-shadow: 0 0 20px rgba(255, 16, 240, 0.08); }
-.hidden-about__card--blue:hover { border-color: rgba(0, 68, 255, 0.45); box-shadow: 0 0 20px rgba(0, 68, 255, 0.08); }
-.hidden-about__card--green:hover { border-color: rgba(57, 255, 20, 0.45); box-shadow: 0 0 20px rgba(57, 255, 20, 0.08); }
-.hidden-about__card--purple:hover { border-color: rgba(190, 0, 254, 0.45); box-shadow: 0 0 20px rgba(190, 0, 254, 0.08); }
-.hidden-about__card--cyan:hover { border-color: rgba(0, 255, 245, 0.45); box-shadow: 0 0 20px rgba(0, 255, 245, 0.08); }
-.hidden-about__card--orange:hover { border-color: rgba(255, 140, 0, 0.45); box-shadow: 0 0 20px rgba(255, 140, 0, 0.08); }
-.hidden-about__card--yellow:hover { border-color: rgba(255, 229, 0, 0.45); box-shadow: 0 0 20px rgba(255, 229, 0, 0.08); }
-.hidden-about__card--red:hover { border-color: rgba(255, 40, 40, 0.45); box-shadow: 0 0 20px rgba(255, 40, 40, 0.08); }
+.hidden-about__card--pink:hover { border-color: rgb(255 16 240 / 45%); box-shadow: 0 0 20px rgb(255 16 240 / 8%); }
+.hidden-about__card--blue:hover { border-color: rgb(0 68 255 / 45%); box-shadow: 0 0 20px rgb(0 68 255 / 8%); }
+.hidden-about__card--green:hover { border-color: rgb(57 255 20 / 45%); box-shadow: 0 0 20px rgb(57 255 20 / 8%); }
+.hidden-about__card--purple:hover { border-color: rgb(190 0 254 / 45%); box-shadow: 0 0 20px rgb(190 0 254 / 8%); }
+.hidden-about__card--cyan:hover { border-color: rgb(0 255 245 / 45%); box-shadow: 0 0 20px rgb(0 255 245 / 8%); }
+.hidden-about__card--orange:hover { border-color: rgb(255 140 0 / 45%); box-shadow: 0 0 20px rgb(255 140 0 / 8%); }
+.hidden-about__card--yellow:hover { border-color: rgb(255 229 0 / 45%); box-shadow: 0 0 20px rgb(255 229 0 / 8%); }
+.hidden-about__card--red:hover { border-color: rgb(255 40 40 / 45%); box-shadow: 0 0 20px rgb(255 40 40 / 8%); }
 
 /* ── Icon dot ── */
 .hidden-about__card-dot {
@@ -416,21 +419,21 @@
 }
 
 /* Per-accent dot backgrounds + icon color */
-.hidden-about__card--pink .hidden-about__card-dot { background: rgba(255, 16, 240, 0.12); }
+.hidden-about__card--pink .hidden-about__card-dot { background: rgb(255 16 240 / 12%); }
 .hidden-about__card--pink .hidden-about__card-dot-icon { color: var(--wp--preset--color--neon-pink); }
-.hidden-about__card--blue .hidden-about__card-dot { background: rgba(0, 68, 255, 0.12); }
+.hidden-about__card--blue .hidden-about__card-dot { background: rgb(0 68 255 / 12%); }
 .hidden-about__card--blue .hidden-about__card-dot-icon { color: var(--wp--preset--color--neon-blue); }
-.hidden-about__card--green .hidden-about__card-dot { background: rgba(57, 255, 20, 0.12); }
+.hidden-about__card--green .hidden-about__card-dot { background: rgb(57 255 20 / 12%); }
 .hidden-about__card--green .hidden-about__card-dot-icon { color: var(--wp--preset--color--neon-green); }
-.hidden-about__card--purple .hidden-about__card-dot { background: rgba(190, 0, 254, 0.12); }
+.hidden-about__card--purple .hidden-about__card-dot { background: rgb(190 0 254 / 12%); }
 .hidden-about__card--purple .hidden-about__card-dot-icon { color: var(--wp--preset--color--neon-purple); }
-.hidden-about__card--cyan .hidden-about__card-dot { background: rgba(0, 255, 245, 0.12); }
+.hidden-about__card--cyan .hidden-about__card-dot { background: rgb(0 255 245 / 12%); }
 .hidden-about__card--cyan .hidden-about__card-dot-icon { color: var(--wp--preset--color--neon-cyan); }
-.hidden-about__card--orange .hidden-about__card-dot { background: rgba(255, 140, 0, 0.12); }
+.hidden-about__card--orange .hidden-about__card-dot { background: rgb(255 140 0 / 12%); }
 .hidden-about__card--orange .hidden-about__card-dot-icon { color: var(--wp--preset--color--neon-orange); }
-.hidden-about__card--yellow .hidden-about__card-dot { background: rgba(255, 229, 0, 0.12); }
+.hidden-about__card--yellow .hidden-about__card-dot { background: rgb(255 229 0 / 12%); }
 .hidden-about__card--yellow .hidden-about__card-dot-icon { color: var(--wp--preset--color--neon-yellow); }
-.hidden-about__card--red .hidden-about__card-dot { background: rgba(255, 40, 40, 0.12); }
+.hidden-about__card--red .hidden-about__card-dot { background: rgb(255 40 40 / 12%); }
 .hidden-about__card--red .hidden-about__card-dot-icon { color: var(--wp--preset--color--neon-red); }
 
 /* ── Card text ── */

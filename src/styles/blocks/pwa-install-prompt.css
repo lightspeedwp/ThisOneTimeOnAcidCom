@@ -7,10 +7,7 @@
 /* Block: PWA Install Prompt */
 .pwa-install-prompt {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   z-index: var(--wp--preset--z-index--toast);
   display: flex;
   align-items: flex-end;
@@ -22,11 +19,8 @@
 /* Element: Overlay */
 .pwa-install-prompt__overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(15, 15, 15, 0.8);
+  inset: 0;
+  background: rgb(15 15 15 / 80%);
   backdrop-filter: blur(4px);
   animation: fadeIn 0.3s ease-out;
 }
@@ -41,13 +35,13 @@
   padding: var(--wp--preset--spacing--fluid-lg);
   max-width: 500px;
   width: 100%;
-  box-shadow: 0 0 40px rgba(190, 0, 254, 0.3),
-              0 20px 60px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 40px rgb(190 0 254 / 30%),
+              0 20px 60px rgb(0 0 0 / 50%);
   animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .dark .pwa-install-prompt__container {
-  background: rgba(15, 15, 15, 0.95);
+  background: rgb(15 15 15 / 95%);
   border-color: var(--wp--preset--color--neon-purple);
 }
 
@@ -70,7 +64,7 @@
 
 .pwa-install-prompt__close:hover {
   color: var(--wp--preset--color--neon-pink);
-  background: rgba(255, 0, 85, 0.1);
+  background: rgb(255 0 85 / 10%);
 }
 
 .pwa-install-prompt__close:focus-visible {
@@ -116,7 +110,6 @@
     var(--wp--preset--color--neon-pink) 0%,
     var(--wp--preset--color--neon-purple) 50%,
     var(--wp--preset--color--neon-blue) 100%);
-  -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
@@ -138,7 +131,7 @@
 /* Element: Features List */
 .pwa-install-prompt__features {
   list-style: none;
-  margin: 0 0 2rem 0;
+  margin: 0 0 2rem;
   padding: 0;
   display: flex;
   flex-direction: column;
@@ -191,12 +184,12 @@
     var(--wp--preset--color--neon-purple) 50%,
     var(--wp--preset--color--neon-blue) 100%);
   color: white;
-  box-shadow: 0 4px 20px rgba(190, 0, 254, 0.3);
+  box-shadow: 0 4px 20px rgb(190 0 254 / 30%);
 }
 
 .pwa-install-prompt__button--primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(190, 0, 254, 0.5);
+  box-shadow: 0 8px 30px rgb(190 0 254 / 50%);
 }
 
 .pwa-install-prompt__button--primary:active {
@@ -223,7 +216,7 @@
 .pwa-install-prompt__button--secondary:hover {
   border-color: var(--wp--preset--color--neon-purple);
   color: var(--wp--preset--color--neon-purple);
-  background: rgba(190, 0, 254, 0.05);
+  background: rgb(190 0 254 / 5%);
 }
 
 .pwa-install-prompt__button--secondary:focus-visible {
@@ -235,7 +228,7 @@
    RESPONSIVE DESIGN
    ============================================ */
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .pwa-install-prompt {
     align-items: center;
   }
