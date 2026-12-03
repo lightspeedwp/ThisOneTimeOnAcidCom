@@ -141,7 +141,7 @@ Recovery → Session Created (recovery_timestamp)
 ```
 
 ### Expiry Check Logic
-```
+```python
 access_session(session_id):
   session = db.get(session_id)
   if (now > session.expiry_timestamp):
