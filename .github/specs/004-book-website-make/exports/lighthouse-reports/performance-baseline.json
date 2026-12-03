@@ -1,0 +1,182 @@
+{
+  "timestamp": "2026-12-02T17:25:09.977Z",
+  "baseUrl": "http://localhost:5173",
+  "routes": {
+    "home": {
+      "desktop": {
+        "url": "http://localhost:5173/",
+        "device": "desktop",
+        "metrics": {
+          "pageSize": {
+            "html": 1866,
+            "css": 0,
+            "js": 29766351,
+            "images": 0,
+            "total": 29679769
+          },
+          "navigationTiming": {
+            "dns": 0,
+            "tcp": 0,
+            "ttfb": 184,
+            "domContentLoaded": 2195,
+            "load": 2208
+          }
+        },
+        "timestamp": "2026-12-02T17:25:10.183Z"
+      },
+      "mobile": {
+        "url": "http://localhost:5173/",
+        "device": "mobile",
+        "metrics": {
+          "pageSize": {
+            "html": 933,
+            "css": 0,
+            "js": 27604539,
+            "images": 0,
+            "total": 27597589
+          },
+          "navigationTiming": {
+            "dns": 0,
+            "tcp": 1,
+            "ttfb": 5,
+            "domContentLoaded": 1665,
+            "load": 1669
+          }
+        },
+        "timestamp": "2026-12-02T17:25:13.809Z"
+      }
+    },
+    "the-book": {
+      "desktop": {
+        "url": "http://localhost:5173/the-book",
+        "device": "desktop",
+        "metrics": {
+          "pageSize": {
+            "html": 933,
+            "css": 0,
+            "js": 27555994,
+            "images": 0,
+            "total": 27556927
+          },
+          "navigationTiming": {
+            "dns": 0,
+            "tcp": 1,
+            "ttfb": 5,
+            "domContentLoaded": 1672,
+            "load": 1678
+          }
+        },
+        "timestamp": "2026-12-02T17:25:15.615Z"
+      },
+      "mobile": {
+        "url": "http://localhost:5173/the-book",
+        "device": "mobile",
+        "metrics": {
+          "pageSize": {
+            "html": 933,
+            "css": 0,
+            "js": 27555994,
+            "images": 0,
+            "total": 27556927
+          },
+          "navigationTiming": {
+            "dns": 0,
+            "tcp": 1,
+            "ttfb": 5,
+            "domContentLoaded": 1690,
+            "load": 1695
+          }
+        },
+        "timestamp": "2026-12-02T17:25:17.415Z"
+      }
+    },
+    "read-the-draft": {
+      "desktop": {
+        "url": "http://localhost:5173/read-the-draft",
+        "device": "desktop",
+        "metrics": {
+          "pageSize": {
+            "html": 933,
+            "css": 0,
+            "js": 27519773,
+            "images": 0,
+            "total": 27520706
+          },
+          "navigationTiming": {
+            "dns": 0,
+            "tcp": 0,
+            "ttfb": 4,
+            "domContentLoaded": 1584,
+            "load": 1589
+          }
+        },
+        "timestamp": "2026-12-02T17:25:19.247Z"
+      },
+      "mobile": {
+        "url": "http://localhost:5173/read-the-draft",
+        "device": "mobile",
+        "metrics": {
+          "pageSize": {
+            "html": 933,
+            "css": 0,
+            "js": 27553238,
+            "images": 0,
+            "total": 27520706
+          },
+          "navigationTiming": {
+            "dns": 0,
+            "tcp": 0,
+            "ttfb": 4,
+            "domContentLoaded": 1790,
+            "load": 1795
+          }
+        },
+        "timestamp": "2026-12-02T17:25:20.972Z"
+      }
+    },
+    "style-guide": {
+      "desktop": {
+        "url": "http://localhost:5173/style-guide",
+        "device": "desktop",
+        "metrics": {
+          "pageSize": {
+            "html": 933,
+            "css": 0,
+            "js": 27561748,
+            "images": 0,
+            "total": 27562681
+          },
+          "navigationTiming": {
+            "dns": 0,
+            "tcp": 0,
+            "ttfb": 4,
+            "domContentLoaded": 1727,
+            "load": 1733
+          }
+        },
+        "timestamp": "2026-12-02T17:25:22.905Z"
+      },
+      "mobile": {
+        "url": "http://localhost:5173/style-guide",
+        "device": "mobile",
+        "metrics": {
+          "pageSize": {
+            "html": 933,
+            "css": 0,
+            "js": 27561748,
+            "images": 0,
+            "total": 27562681
+          },
+          "navigationTiming": {
+            "dns": 0,
+            "tcp": 1,
+            "ttfb": 5,
+            "domContentLoaded": 1760,
+            "load": 1764
+          }
+        },
+        "timestamp": "2026-12-02T17:25:24.789Z"
+      }
+    }
+  }
+}
