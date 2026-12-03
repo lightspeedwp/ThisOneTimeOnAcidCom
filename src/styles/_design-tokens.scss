@@ -272,3 +272,49 @@
    RT2 Reader typography controls
    C1  Reader continuity / progress tracking
 */
+
+/* ═════════════════════════════════════════════════════════════════════════
+   BACKWARD COMPATIBILITY LAYER
+   Maps Spec 004 design tokens to existing WordPress/shadcn variables
+   ═════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* WordPress Color Aliases (backward compatibility) */
+  --wp--preset--color--atomic-black: var(--color-deepest-dark);
+  --wp--preset--color--dark-charcoal: var(--color-dark-purple);
+  --wp--preset--color--dark-panel: var(--color-lighter-dark);
+  --wp--preset--color--text-light: var(--color-warm-cream);
+  --wp--preset--color--text-muted: var(--color-warm-tan);
+  --wp--preset--color--text-fine: var(--color-warm-brown);
+  --wp--preset--color--neon-pink: var(--color-accent-pink);
+  --wp--preset--color--neon-yellow: var(--color-accent-yellow);
+  --wp--preset--color--uv-violet: var(--color-accent-purple);
+
+  /* WordPress Font Family Aliases (backward compatibility) */
+  --wp--preset--font-family--heading: var(--font-heading);
+  --wp--preset--font-family--body: var(--font-body);
+
+  /* Semantic color aliases */
+  --wp--preset--color--primary: var(--color-accent-pink);
+  --wp--preset--color--base: var(--color-deepest-dark);
+  --wp--preset--color--contrast: var(--color-warm-cream);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]),
+  :root[data-theme="dark"] {
+    /* Ensure dark theme variables are active for shadcn compatibility */
+    --foreground: var(--color-primary-text-dark);
+    --background: var(--color-primary-bg-dark);
+    --card: var(--color-secondary-bg-dark);
+    --accent: var(--color-accent-pink-dark);
+  }
+}
+
+:root[data-theme="light"] {
+  /* Light theme shadcn variables (pending approval) */
+  --foreground: var(--color-primary-text-light);
+  --background: var(--color-primary-bg-light);
+  --card: var(--color-secondary-bg-light);
+  --accent: var(--color-accent-pink-light);
+}
