@@ -65,7 +65,11 @@
 /// @param {string} $theme - 'dark' or 'light'
 /// @param {string} $role - 'primary', 'secondary', or 'panel'
 @mixin bg-color($theme: 'dark', $role: 'primary') {
-  background-color: var(--color-#{$role}-bg-#{$theme});
+  @if $role == 'panel' {
+    background-color: var(--color-panel-#{$theme});
+  } @else {
+    background-color: var(--color-#{$role}-bg-#{$theme});
+  }
 }
 
 /// High-contrast text overlay (white on dark, dark on light)
@@ -96,8 +100,15 @@
 /// @param {string} $color - 'pink', 'blue', or 'purple'
 /// @param {string} $intensity - 'sm', 'md' (optional intensity multiplier)
 @mixin neon-glow($color: 'pink', $intensity: 'md') {
-  box-shadow: var(--shadow-neon-#{$color}#{if($intensity != '', '-' + $intensity, '')});
-  filter: drop-shadow(0 0 8px rgba(255, 16, 240, 0.3));
+  @if $color == 'pink' and $intensity == 'sm' {
+    box-shadow: $shadow-neon-sm;
+  } @else if $color == 'pink' and $intensity == 'md' {
+    box-shadow: $shadow-neon-md;
+  } @else if $color == 'blue' {
+    box-shadow: $shadow-neon-blue;
+  } @else if $color == 'purple' {
+    box-shadow: $shadow-neon-purple;
+  }
 }
 
 // ════════════════════════════════════════════════════════════════════════
@@ -303,8 +314,10 @@
 /// @param {string} $duration - 'fast', 'base', or 'slow'
 /// @param {string} $easing - 'linear', 'ease', 'ease-in', 'ease-out', 'ease-in-out'
 /// @param {string} $property - Properties to transition (default: all)
-@mixin transition-tokens($duration: 'base', $easing: 'ease-out', $property: 'all') {
-  transition: $property var(--transition-#{$duration}) var(--easing-#{$easing});
+@mixin transition-tokens($duration: 'base', $easing: 'ease-out', $property: all) {
+  $dur: if($duration == 'fast', $transition-fast, if($duration == 'slow', $transition-slow, $transition-base));
+  $ease: if($easing == 'linear', linear, if($easing == 'ease-in', ease-in, if($easing == 'ease-out', ease-out, if($easing == 'ease-in-out', ease-in-out, ease))));
+  transition: #{$property} $dur $ease;
 }
 
 /// Apply animation with duration and easing
@@ -312,8 +325,10 @@
 /// @param {string} $duration - 'fast', 'base', or 'slow'
 /// @param {string} $easing - 'linear', 'ease', 'ease-in', 'ease-out', 'ease-in-out'
 /// @param {string} $count - Iteration count (default: infinite)
-@mixin animation($name, $duration: 'base', $easing: 'ease-out', $count: 'infinite') {
-  animation: $name var(--transition-#{$duration}) var(--easing-#{$easing}) #{$count};
+@mixin animation($name, $duration: 'base', $easing: 'ease-out', $count: infinite) {
+  $dur: if($duration == 'fast', $transition-fast, if($duration == 'slow', $transition-slow, $transition-base));
+  $ease: if($easing == 'linear', linear, if($easing == 'ease-in', ease-in, if($easing == 'ease-out', ease-out, if($easing == 'ease-in-out', ease-in-out, ease))));
+  animation: $name $dur $ease $count;
 }
 
 // ════════════════════════════════════════════════════════════════════════
@@ -336,7 +351,7 @@
   z-index: $z-index-toast;
 
   padding: $spacing-md $spacing-lg;
-  background-color: $color-accent-pink;
+  background-color: $color-warm-cream;
   color: $color-deepest-dark;
 
   font-weight: 700;
@@ -392,9 +407,9 @@
 }
 
 /// Mobile-first media query
-/// @param {string} $breakpoint - Breakpoint value (e.g., '768px', '1024px')
+/// @param {string} $breakpoint - Breakpoint value (e.g., '768px', '1024px' or 768px without quotes)
 @mixin media($breakpoint) {
-  @media (min-width: $breakpoint) {
+  @media (min-width: #{$breakpoint}) {
     @content;
   }
 }
@@ -402,7 +417,8 @@
 /// Respects prefers-reduced-motion preference
 @mixin respect-motion-preference {
   @media (prefers-reduced-motion: reduce) {
-    * {
+    &,
+    & * {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
@@ -415,10 +431,10 @@
 // ════════════════════════════════════════════════════════════════════════
 
 /// Center content using flexbox
-/// @param {string} $direction - 'row' or 'column' (default: row)
-@mixin flex-center($direction: 'row') {
+/// @param {string} $direction - 'row' or 'column' or unquoted row/column (default: row)
+@mixin flex-center($direction: row) {
   display: flex;
-  flex-direction: $direction;
+  flex-direction: #{$direction};
   align-items: center;
   justify-content: center;
 }
@@ -431,10 +447,10 @@
 }
 
 /// Grid with auto columns
-/// @param {string} $min-width - Minimum column width
-@mixin grid-auto($min-width: '300px') {
+/// @param {string} $min-width - Minimum column width (default: 300px)
+@mixin grid-auto($min-width: 300px) {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax($min-width, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(#{$min-width}, 1fr));
   gap: $spacing-lg;
 }
 

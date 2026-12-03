@@ -103,14 +103,35 @@ $form-input-border-focused-dark
 
 #### Base Scale (8px unit)
 ```scss
-$spacing-0  through  $spacing-100    // 0 to 6rem in 0.5rem increments
+// Core scale (defined)
+$spacing-0    // 0
 $spacing-1    // 4px
 $spacing-2    // 8px
+$spacing-3    // 12px
 $spacing-4    // 16px
 $spacing-6    // 24px
 $spacing-8    // 32px
-// ...
+```
+
+#### Extended Scale (WordPress presets)
+```scss
+$spacing-10   // 8px
+$spacing-20   // 16px
+$spacing-30   // 24px
+$spacing-40   // 32px
+$spacing-50   // 40px
+$spacing-60   // 48px
+$spacing-70   // 64px
+$spacing-80   // 80px
+$spacing-90   // 88px
 $spacing-100  // 96px
+```
+
+#### Semantic Aliases (component defaults)
+```scss
+$spacing-md   // 16px — Medium padding
+$spacing-lg   // 24px — Large padding
+$spacing-xl   // 32px — Extra-large padding
 ```
 
 #### Fluid/Responsive (clamp-based)
@@ -345,7 +366,7 @@ line-height: $line-height-normal;
 
 // Shadows
 box-shadow: $shadow-card;
-filter: drop-shadow($shadow-neon-pink);
+box-shadow: $shadow-neon-pink;  // For neon effects
 
 // Radius
 border-radius: $radius-lg;

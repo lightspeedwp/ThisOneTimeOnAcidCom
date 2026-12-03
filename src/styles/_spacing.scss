@@ -37,3 +37,8 @@ $spacing-fluid-3xl: clamp(6rem, 14vw, 12rem);
 $spacing-block-gap: 2rem;
 $spacing-section-horizontal: clamp(1.5rem, 6vw, 4rem);
 $spacing-section-vertical: clamp(3rem, 8vw, 6rem);
+
+// ─── SEMANTIC ALIASES (for component mixins)
+$spacing-md: $spacing-4;      // 16px - medium (default component padding)
+$spacing-lg: $spacing-6;      // 24px - large (expanded component spacing)
+$spacing-xl: $spacing-8;      // 32px - extra-large (section padding)
