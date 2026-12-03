@@ -1,0 +1,49 @@
+---
+# Lefthook configuration for pre-commit hooks
+# Enforces code quality standards before commits are made
+
+fail: stage
+
+# Global environment variables passed to all hooks
+env:
+  TERM: xterm-256color
+
+# Pre-commit hooks — run BEFORE git commit
+pre-commit:
+  commands:
+    # Branch name validation
+    branch-name:
+      glob: '*.{ts,tsx,js,jsx,json,css,scss,md}'
+      run: npm run validate:branch-name -- --branch {branch}
+      skip: merge
+      description: 'Validate branch name follows repository pattern'
+      stage_fixed: true
+
+    # Token enforcement via stylelint
+    css-tokens:
+      glob: 'src/**/*.{css,scss}'
+      run: npx stylelint {staged_files}
+      skip: merge
+      description: 'Enforce CSS/SCSS token compliance'
+      stage_fixed: true
+
+    # Build validation
+    build-check:
+      glob: '{src/**/*,package.json}'
+      run: npm run build
+      skip: merge
+      description: 'Ensure code builds successfully'
+      stage_fixed: true
+      exclude:
+        - 'docs/**'
+        - '**.md'
+        - 'CONTRIBUTING.md'
+
+# Commit-msg hooks — run AFTER git commit
+commit-msg:
+  commands:
+    # Optional: validate commit message format
+    # Uncomment if you add commit message validation
+    # validate-commit-msg:
+    #   run: node scripts/validate-commit-message.js {1}
+    #   description: 'Validate commit message format'
