@@ -166,7 +166,7 @@ Enforce **maximum 5 concurrent devices per reader** to balance personal use (pho
 ```
 
 ### Device Limit Check Logic
-```
+```python
 recovery_flow(reader_id, device_fingerprint):
   device_id = get_or_create_device(reader_id, device_fingerprint)
   active_sessions = db.count(
@@ -192,7 +192,7 @@ recovery_flow(reader_id, device_fingerprint):
 ```
 
 ### Device Management UI
-```
+```text
 My Devices
 ─────────────────────────────────────
 ✓ Chrome on macOS (This device)

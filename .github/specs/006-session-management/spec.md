@@ -132,7 +132,7 @@ Implement **time-bound session management** for reader access. Sessions expire 3
 ```
 
 ### Session Lifecycle
-```
+```text
 Recovery → Session Created (recovery_timestamp)
          → Session Active (checks < expiry)
          → Session Expired (time >= expiry)
