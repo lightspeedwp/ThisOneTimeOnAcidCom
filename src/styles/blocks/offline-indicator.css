@@ -18,10 +18,7 @@
 
 /* Modifier: Online (Toast-style in top-right) */
 .offline-indicator--online {
-  top: 2rem;
-  right: 2rem;
-  left: auto;
-  bottom: auto;
+  inset: 2rem 2rem auto auto;
   transform: translateX(0) translateY(0);
   animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -42,31 +39,31 @@
 
 /* Element: Content */
 .offline-indicator__content {
-  background: rgba(15, 15, 15, 0.95);
+  background: rgb(15 15 15 / 95%);
   border: 2px solid var(--wp--preset--color--neon-green);
   border-radius: var(--wp--preset--border-radius--300);
   padding: 1rem 1.5rem;
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  box-shadow: 0 0 30px rgba(0, 255, 157, 0.3),
-              0 10px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 30px rgb(0 255 157 / 30%),
+              0 10px 40px rgb(0 0 0 / 50%);
   backdrop-filter: blur(8px);
 }
 
 /* Modifier: Online Content (Smaller, Toast-style) */
 .offline-indicator--online .offline-indicator__content {
   padding: 0.75rem 1.25rem;
-  box-shadow: 0 0 20px rgba(0, 255, 157, 0.2),
-              0 4px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 20px rgb(0 255 157 / 20%),
+              0 4px 12px rgb(0 0 0 / 30%);
   border-width: 1px;
 }
 
 /* Modifier: Offline */
 .offline-indicator--offline .offline-indicator__content {
   border-color: var(--wp--preset--color--neon-red);
-  box-shadow: 0 0 30px rgba(255, 0, 85, 0.3),
-              0 10px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 30px rgb(255 0 85 / 30%),
+              0 10px 40px rgb(0 0 0 / 50%);
 }
 
 /* Element: Icon */
@@ -115,6 +112,7 @@
     opacity: 0;
     transform: translateX(30px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -125,7 +123,7 @@
    RESPONSIVE DESIGN
    ============================================ */
 
-@media (max-width: 768px) {
+@media (width <= 768px) {
   .offline-indicator {
     bottom: 1rem;
     left: 1rem;
@@ -135,10 +133,7 @@
 
   /* Online toast stays in top-right on mobile too */
   .offline-indicator--online {
-    top: 1rem;
-    right: 1rem;
-    left: auto;
-    bottom: auto;
+    inset: 1rem 1rem auto auto;
     max-width: calc(100% - 2rem);
   }
 

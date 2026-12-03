@@ -27,13 +27,13 @@
 .dark .ebook-page h1,
 .dark .ebook-page h2,
 .dark .ebook-page h3 {
-  color: #FFFFFF; /* Pure white for headings (12.6:1 = AAA+) */
+  color: #FFF; /* Pure white for headings (12.6:1 = AAA+) */
 }
 
 /* Cover Page Titles: Neon yellow with enhanced contrast */
 .dark .ebook-cover__title {
-  color: #FFFF00; /* Pure yellow (10.4:1 on var(--color-surface-elevated, #1A1A1A)) */
-  text-shadow: 0 0 20px rgba(255, 255, 0, 0.6), 0 0 40px rgba(255, 255, 0, 0.3);
+  color: #FF0; /* Pure yellow (10.4:1 on var(--color-surface-elevated, #1A1A1A)) */
+  text-shadow: 0 0 20px rgb(255 255 0 / 60%), 0 0 40px rgb(255 255 0 / 30%);
 }
 
 .dark .ebook-cover__subtitle,
@@ -47,7 +47,7 @@
 }
 
 .dark .ebook-chapter-start__title {
-  color: #FFFFFF; /* Maximum contrast */
+  color: #FFF; /* Maximum contrast */
 }
 
 .dark .ebook-chapter-start__subtitle {
@@ -56,7 +56,7 @@
 
 /* Table of Contents: Enhanced readability */
 .dark .ebook-toc__title {
-  color: #FFFFFF;
+  color: #FFF;
 }
 
 .dark .ebook-toc__item {
@@ -64,8 +64,8 @@
 }
 
 .dark .ebook-toc__item:hover {
-  color: #FFFF00; /* Bright yellow on hover */
-  text-shadow: 0 0 10px rgba(255, 255, 0, 0.4);
+  color: #FF0; /* Bright yellow on hover */
+  text-shadow: 0 0 10px rgb(255 255 0 / 40%);
 }
 
 .dark .ebook-toc__page-number {
@@ -78,7 +78,7 @@
 }
 
 .dark .ebook-part__title {
-  color: #FFFFFF;
+  color: #FFF;
 }
 
 .dark .ebook-part__subtitle {
@@ -140,14 +140,14 @@
 :root:not(.dark) .ebook-page h1,
 :root:not(.dark) .ebook-page h2,
 :root:not(.dark) .ebook-page h3 {
-  color: #000000; /* Pure black (21:1 = AAA+) */
+  color: #000; /* Pure black (21:1 = AAA+) */
 }
 
 /* Cover Page: Darkened neon colors for light mode */
 :root:not(.dark) .ebook-cover__title,
 :root:not(.dark) .ebook-cover__title {
   color: #8C7A00; /* Dark yellow (7.1:1 = AAA) */
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  text-shadow: 0 2px 4px rgb(0 0 0 / 10%);
 }
 
 :root:not(.dark) .ebook-cover__subtitle,
@@ -165,7 +165,7 @@
 
 :root:not(.dark) .ebook-chapter-start__title,
 :root:not(.dark) .ebook-chapter-start__title {
-  color: #000000;
+  color: #000;
 }
 
 :root:not(.dark) .ebook-chapter-start__subtitle,
@@ -176,7 +176,7 @@
 /* Table of Contents: Dark colors for light mode */
 :root:not(.dark) .ebook-toc__title,
 :root:not(.dark) .ebook-toc__title {
-  color: #000000;
+  color: #000;
 }
 
 :root:not(.dark) .ebook-toc__item,
@@ -203,7 +203,7 @@
 
 :root:not(.dark) .ebook-part__title,
 :root:not(.dark) .ebook-part__title {
-  color: #000000;
+  color: #000;
 }
 
 :root:not(.dark) .ebook-part__subtitle,
@@ -239,7 +239,7 @@
    MOBILE ENHANCEMENTS - Extra Contrast for Small Screens
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-@media (max-width: 767px) {
+@media (width <= 767px) {
   /* Dark Mode Mobile: Even higher contrast */
   .dark .ebook-page__body,
   .dark .ebook-page__text,
@@ -258,7 +258,7 @@
   :root:not(.dark) .ebook-page__body,
   :root:not(.dark) .ebook-page__text,
   :root:not(.dark) .ebook-page p {
-    color: #000000; /* Pure black for mobile (21:1 = AAA+) */
+    color: #000; /* Pure black for mobile (21:1 = AAA+) */
   }
 }
 
@@ -275,7 +275,7 @@
 
 .dark .ebook-reader__nav-btn:hover {
   background: #3A3A3A;
-  color: #FFFFFF;
+  color: #FFF;
   border-color: var(--color-neon-yellow);
 }
 
@@ -288,7 +288,7 @@
 /* Light Mode Navigation */
 :root:not(.dark) .ebook-reader__nav-btn,
 :root:not(.dark) .ebook-reader__nav-btn {
-  background: #FFFFFF;
+  background: #FFF;
   color: var(--color-surface-elevated, #1A1A1A);
   border: 1px solid #D0D0D0;
 }
@@ -296,7 +296,7 @@
 :root:not(.dark) .ebook-reader__nav-btn:hover,
 :root:not(.dark) .ebook-reader__nav-btn:hover {
   background: #F5F5F5;
-  color: #000000;
+  color: #000;
   border-color: #8C7A00;
 }
 
@@ -317,7 +317,7 @@
 }
 
 .dark .ebook-drawer__title {
-  color: #FFFFFF;
+  color: #FFF;
   border-bottom: 1px solid #404040;
 }
 
@@ -337,13 +337,13 @@
 
 :root:not(.dark) .ebook-drawer,
 :root:not(.dark) .ebook-drawer {
-  background: #FFFFFF;
+  background: #FFF;
   border-left: 1px solid #D0D0D0;
 }
 
 :root:not(.dark) .ebook-drawer__title,
 :root:not(.dark) .ebook-drawer__title {
-  color: #000000;
+  color: #000;
   border-bottom: 1px solid #D0D0D0;
 }
 

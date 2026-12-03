@@ -34,6 +34,7 @@
   .book-hero__title {
     animation: none !important;
   }
+
   .book-card-grid .card {
     opacity: 1 !important;
     transform: none !important;

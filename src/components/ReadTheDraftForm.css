@@ -49,8 +49,8 @@
 
 .rtd-input:focus {
   outline: none;
-  border-color: #0066cc;
-  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+  border-color: #06c;
+  box-shadow: 0 0 0 3px rgb(0 102 204 / 10%);
 }
 
 .rtd-input:disabled {
@@ -88,7 +88,7 @@
   padding: 0.875rem 2rem;
   font-size: 1rem;
   font-weight: 600;
-  background-color: #0066cc;
+  background-color: #06c;
   color: #fff;
   border: none;
   border-radius: 4px;
@@ -102,12 +102,12 @@
 
 .rtd-submit-button:hover:not(:disabled) {
   background-color: #0052a3;
-  box-shadow: 0 2px 8px rgba(0, 102, 204, 0.3);
+  box-shadow: 0 2px 8px rgb(0 102 204 / 30%);
 }
 
 .rtd-submit-button:focus {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.3);
+  box-shadow: 0 0 0 3px rgb(0 102 204 / 30%);
 }
 
 .rtd-submit-button:disabled {
@@ -130,7 +130,7 @@
 }
 
 /* Tablet */
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .read-the-draft-form {
     max-width: 600px;
   }
@@ -151,7 +151,7 @@
 }
 
 /* Desktop */
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .read-the-draft-form {
     max-width: 700px;
   }
@@ -180,7 +180,7 @@
 
   .rtd-input:focus {
     border-color: #90cdf4;
-    box-shadow: 0 0 0 3px rgba(144, 205, 244, 0.2);
+    box-shadow: 0 0 0 3px rgb(144 205 244 / 20%);
   }
 
   .rtd-input:disabled {
@@ -204,7 +204,7 @@
   }
 
   .rtd-submit-button {
-    background-color: #0066cc;
+    background-color: #06c;
   }
 
   .rtd-submit-button:hover:not(:disabled) {

@@ -16,10 +16,10 @@
 
 .press-section {
     padding: var(--wp--preset--spacing--fluid-xl);
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgb(255 255 255 / 3%);
+    border: 1px solid rgb(255 255 255 / 10%);
     border-radius: var(--wp--preset--border-radius--xl);
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 20px rgb(0 0 0 / 50%);
     backdrop-filter: blur(10px);
 }
 
@@ -38,7 +38,7 @@
     gap: var(--wp--preset--spacing--fluid-xl);
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
     .press-bio-grid {
         grid-template-columns: 1fr 1fr;
     }
@@ -51,7 +51,7 @@
 }
 
 .press-bio-card__body {
-    background: rgba(0, 0, 0, 0.3);
+    background: rgb(0 0 0 / 30%);
     padding: var(--wp--preset--spacing--fluid-md);
     border-radius: var(--wp--preset--border-radius--lg);
     border-left: 3px solid var(--wp--preset--color--neon-purple);
@@ -65,14 +65,14 @@
     gap: var(--wp--preset--spacing--fluid-xl);
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
     .press-assets-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
 .press-asset-category {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgb(255 255 255 / 5%);
     padding: var(--wp--preset--spacing--fluid-lg);
     border-radius: var(--wp--preset--border-radius--lg);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -80,7 +80,7 @@
 
 .press-asset-category:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 50%);
     border: 1px solid var(--wp--preset--color--neon-cyan);
 }
 
@@ -102,7 +102,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(0, 0, 0, 0.2);
+    background: rgb(0 0 0 / 20%);
     padding: var(--wp--preset--spacing--fluid-sm) var(--wp--preset--spacing--fluid-md);
     border-radius: var(--wp--preset--border-radius--md);
     border: 1px solid transparent;
@@ -131,7 +131,7 @@
 .press-contact {
     margin-top: var(--wp--preset--spacing--fluid-3xl);
     padding: var(--wp--preset--spacing--fluid-xl);
-    background: linear-gradient(135deg, rgba(255, 0, 128, 0.1) 0%, rgba(0, 0, 0, 0) 100%);
+    background: linear-gradient(135deg, rgb(255 0 128 / 10%) 0%, rgb(0 0 0 / 0%) 100%);
     border-radius: var(--wp--preset--border-radius--xl);
     border: 1px solid var(--wp--preset--color--neon-pink);
     text-align: center;

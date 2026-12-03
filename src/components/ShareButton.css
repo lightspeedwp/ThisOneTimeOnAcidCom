@@ -14,7 +14,7 @@
   min-width: 48px;
   min-height: 48px;
   padding: 0.5rem 1rem;
-  background-color: #0066cc;
+  background-color: #06c;
   color: #fff;
   border: none;
   border-radius: 4px;
@@ -29,20 +29,17 @@
 
 .share-button:hover {
   background-color: #0052a3;
-  box-shadow: 0 2px 8px rgba(0, 102, 204, 0.3);
+  box-shadow: 0 2px 8px rgb(0 102 204 / 30%);
 }
 
 .share-button:focus {
-  outline: 2px solid rgba(0, 102, 204, 0.5);
+  outline: 2px solid rgb(0 102 204 / 50%);
   outline-offset: 2px;
 }
 
 .share-menu-backdrop {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   z-index: 999;
 }
 
@@ -53,7 +50,7 @@
   background: #fff;
   border: 1px solid #cbd5e0;
   border-radius: 8px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
   z-index: 1000;
   min-width: 280px;
   overflow: hidden;
@@ -95,7 +92,7 @@
 
 .share-option:hover {
   background-color: #f7fafc;
-  color: #0066cc;
+  color: #06c;
 }
 
 .share-option:active {
@@ -122,7 +119,7 @@
 }
 
 .share-link-label {
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 0.5rem;
   font-size: 0.75rem;
   font-weight: 600;
   color: #718096;
@@ -139,7 +136,7 @@
   font-size: 0.75rem;
   color: #2d3748;
   word-break: break-all;
-  font-family: 'Monaco', 'Courier New', monospace;
+  font-family: Monaco, 'Courier New', monospace;
   overflow-wrap: break-word;
 }
 
@@ -186,7 +183,7 @@
 }
 
 /* Mobile */
-@media (max-width: 767px) {
+@media (width <= 767px) {
   .share-menu {
     position: fixed;
     top: 50%;

@@ -67,11 +67,13 @@
   .waitlist-success {
     animation: none;
   }
+
   .waitlist-success__icon svg path {
     animation: none;
     stroke-dashoffset: 0;
     opacity: 1;
   }
+
   .confetti-container {
     display: none;
   }
