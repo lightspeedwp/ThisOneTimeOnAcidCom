@@ -68,6 +68,8 @@ async function globalSetup(config: FullConfig) {
 
     if (blobsTest.status() === 202 || blobsTest.status() === 200) {
       console.log('✓ Netlify Blobs storage accessible');
+    } else if (process.env.SKIP_BLOBS_CHECK === 'true') {
+      console.log('⚠️  Netlify Blobs not configured (skipped for local testing)');
     } else {
       throw new Error(`Blobs storage check failed: ${blobsTest.status()}`);
     }
