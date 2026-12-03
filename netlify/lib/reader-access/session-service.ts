@@ -156,14 +156,16 @@ async function createSessionUnserialised(
       throw error;
     }
 
-    // Generate cryptographically secure session token
+    // Generate cryptographically secure session token and reader ID
     const sessionId = generateSessionToken();
+    const readerId = generateSessionToken(32); // 256-bit reader ID (RA-T034)
 
     // Create session record with 30-day expiry
     const expiresAt = new Date(now.getTime() + SESSION_LIFETIME_DAYS * 24 * 60 * 60 * 1000);
 
     const session: Session = {
       sessionId,
+      readerId,
       email,
       deviceId,
       createdAt: now.toISOString(),
@@ -178,8 +180,10 @@ async function createSessionUnserialised(
 
     // RA-T034: Store ReaderAccessRecord with 12-month delete_after TTL (RA-006)
     // This enables data retention and audit trail per RA-T050 (retention cleanup)
-    const readerId = generateSessionToken(32); // 256-bit reader ID
-    await storeReaderRecord(email, readerId);
+    // Non-fatal: storage failure should not block session creation
+    await storeReaderRecord(email, readerId).catch(err => {
+      console.error('ReaderAccessRecord storage failed:', err);
+    });
 
     return session;
   } finally {

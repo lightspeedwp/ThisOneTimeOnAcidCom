@@ -15,6 +15,9 @@ export interface Session {
   /** Unique session identifier (UUID/ULID, 256-bit minimum) */
   sessionId: string;
 
+  /** Reader's internal opaque identifier (links to ReaderAccessRecord via email) */
+  readerId: string;
+
   /** Reader's verified email (from Phase 2 verification) */
   email: string;
 
