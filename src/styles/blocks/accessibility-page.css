@@ -6,7 +6,7 @@
 }
 
 .accessibility-page__content {
-    background: rgba(0, 0, 0, 0.4);
+    background: rgb(0 0 0 / 40%);
     backdrop-filter: blur(10px);
     border: 1px solid var(--wp--preset--color--neutral-800);
     border-radius: var(--wp--preset--border-radius--xl);

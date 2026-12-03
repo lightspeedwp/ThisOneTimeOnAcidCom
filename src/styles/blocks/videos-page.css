@@ -17,6 +17,7 @@
 .videos-header {
   /* Top: 80px (header) + 24-32px fluid padding */
   padding-top: calc(5rem + clamp(1.5rem, 1.35rem + 0.714vw, 2rem));
+
   /* Bottom: 24-32px fluid padding */
   padding-bottom: clamp(1.5rem, 1.35rem + 0.714vw, 2rem);
   text-align: center;
@@ -46,8 +47,9 @@
   background-color: #000;
   border-radius: var(--wp--preset--border-radius--xl);
   overflow: hidden;
-  box-shadow: 0 0 30px rgba(190, 0, 254, 0.3);
+  box-shadow: 0 0 30px rgb(190 0 254 / 30%);
   border: 1px solid var(--wp--preset--color--neon-purple);
+
   /* Pulse animation on the border/shadow for featured video */
   animation: neonPulsePurple 3s infinite alternate;
 }
@@ -73,28 +75,28 @@
   margin: 0 auto var(--wp--preset--spacing--section-vertical);
 }
 
-@media (min-width: 600px) {
+@media (width >= 600px) {
   .videos-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: var(--wp--preset--spacing--fluid-lg);
   }
 }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .videos-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: var(--wp--preset--spacing--fluid-lg);
   }
 }
 
-@media (min-width: 1440px) {
+@media (width >= 1440px) {
   .videos-grid {
     grid-template-columns: repeat(4, 1fr);
     gap: var(--wp--preset--spacing--fluid-xl);
   }
 }
 
-@media (min-width: 1800px) {
+@media (width >= 1800px) {
   .videos-grid {
     grid-template-columns: repeat(5, 1fr);
     gap: var(--wp--preset--spacing--fluid-2xl);
@@ -124,7 +126,7 @@
 
 .video-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 0 20px rgba(0, 243, 255, 0.4); /* Neon Blue Glow */
+  box-shadow: 0 0 20px rgb(0 243 255 / 40%); /* Neon Blue Glow */
   border-color: var(--wp--preset--color--neon-blue);
 }
 
@@ -155,7 +157,7 @@
   transform: translate(-50%, -50%);
   width: 60px;
   height: 60px;
-  background-color: rgba(0, 0, 0, 0.6);
+  background-color: rgb(0 0 0 / 60%);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -170,6 +172,7 @@
   border-color: var(--wp--preset--color--neon-pink);
   transform: translate(-50%, -50%) scale(1.1);
   box-shadow: 0 0 15px var(--wp--preset--color--neon-pink);
+
   /* Add Neon Pulse Animation on Hover */
   animation: neonPulsePink 1.5s infinite alternate;
 }
@@ -223,7 +226,7 @@
   position: absolute;
   bottom: 0.5rem;
   right: 0.5rem;
-  background-color: rgba(0, 0, 0, 0.8);
+  background-color: rgb(0 0 0 / 80%);
   padding: 0.25rem 0.5rem;
   border-radius: var(--wp--preset--border-radius--sm);
   font-size: 0.75rem;
@@ -270,17 +273,14 @@
 
 .dark .video-card__read-more:hover {
   color: var(--wp--preset--color--neon-pink);
-  text-shadow: 0 0 8px rgba(255, 16, 240, 0.4);
+  text-shadow: 0 0 8px rgb(255 16 240 / 40%);
 }
 
 /* Video Modal */
 .video-modal-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.9);
+  inset: 0;
+  background-color: rgb(0 0 0 / 90%);
   z-index: var(--wp--preset--z-index--modal);
   display: flex;
   align-items: center;
@@ -296,7 +296,7 @@
   background-color: #000;
   border-radius: var(--wp--preset--border-radius--lg);
   overflow: hidden;
-  box-shadow: 0 0 50px rgba(190, 0, 254, 0.5);
+  box-shadow: 0 0 50px rgb(190 0 254 / 50%);
   position: relative;
   animation: scaleIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   border: 1px solid var(--wp--preset--color--neon-purple);
@@ -347,7 +347,7 @@
 }
 
 .dark .video-detail__player-wrap {
-  box-shadow: 0 0 30px rgba(236, 72, 153, 0.2),
+  box-shadow: 0 0 30px rgb(236 72 153 / 20%),
     var(--wp--preset--shadow--lg);
 }
 
@@ -385,7 +385,7 @@
 
 .dark .video-rich-text strong {
   color: #fff;
-  text-shadow: 0 0 8px rgba(0, 243, 255, 0.3);
+  text-shadow: 0 0 8px rgb(0 243 255 / 30%);
 }
 
 .video-rich-text em {
@@ -411,7 +411,7 @@
 .dark .video-rich-text h2 {
   color: #fff;
   background: linear-gradient(to right, var(--wp--preset--color--neon-blue), var(--wp--preset--color--neon-pink));
-  -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -425,7 +425,7 @@
   border-radius: 2px;
   background: repeating-linear-gradient(
     to right,
-    var(--wp--preset--color--neon-blue) 0px,
+    var(--wp--preset--color--neon-blue) 0,
     var(--wp--preset--color--neon-blue) 8px,
     transparent 8px,
     transparent 12px
@@ -446,7 +446,7 @@
 
 .dark .video-rich-text h3 {
   color: var(--wp--preset--color--neon-blue);
-  text-shadow: 0 0 10px rgba(0, 243, 255, 0.4);
+  text-shadow: 0 0 10px rgb(0 243 255 / 40%);
 }
 
 .video-rich-text h4 {
@@ -550,7 +550,7 @@
   margin: 2.5rem 0;
   background: linear-gradient(
     to right,
-    rgba(236, 72, 153, 0.05),
+    rgb(236 72 153 / 5%),
     transparent
   );
   border-radius: 0 1rem 1rem 0;
@@ -560,11 +560,11 @@
   color: var(--wp--preset--color--neutral-300);
   background: linear-gradient(
     to right,
-    rgba(236, 72, 153, 0.08),
-    rgba(0, 243, 255, 0.03),
+    rgb(236 72 153 / 8%),
+    rgb(0 243 255 / 3%),
     transparent
   );
-  box-shadow: -5px 0 15px -5px rgba(236, 72, 153, 0.2);
+  box-shadow: -5px 0 15px -5px rgb(236 72 153 / 20%);
 }
 
 /* Code */
@@ -590,7 +590,7 @@
   gap: 6px;
   padding: 4px 14px;
   border-radius: var(--wp--preset--border-radius--full);
-  background: rgba(0, 243, 255, 0.08);
+  background: rgb(0 243 255 / 8%);
   color: var(--wp--preset--color--neon-blue-text);
   font-family: var(--wp--preset--font-family--brand-body);
   font-size: var(--wp--preset--font-size--100);
@@ -603,18 +603,18 @@
 .video-detail__category-link:hover {
   background: var(--wp--preset--color--neon-blue);
   color: #000;
-  box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+  box-shadow: 0 0 15px rgb(0 243 255 / 40%);
 }
 
 .dark .video-detail__category-link {
-  background: rgba(0, 243, 255, 0.06);
+  background: rgb(0 243 255 / 6%);
   color: var(--wp--preset--color--neon-blue);
 }
 
 .dark .video-detail__category-link:hover {
   background: var(--wp--preset--color--neon-blue);
   color: #000;
-  box-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+  box-shadow: 0 0 20px rgb(0 243 255 / 50%);
 }
 
 /* Tags + Share footer */

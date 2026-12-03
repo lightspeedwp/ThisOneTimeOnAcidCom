@@ -51,6 +51,7 @@ var routeConfig = [
       { path: "newsletter/thank-you", Component: NewsletterThankYouPage },
       // Spec 007: Ebook reader (Phase 4: US2)
       { path: "ebook",              Component: EbookPage },
+      { path: "ebook/:chapterId",   Component: EbookPage },
       { path: "about-ash",          Component: AboutAshPage },
       { path: "waitlist",           Component: WaitlistPage },
       { path: "journal",            Component: JournalPage },

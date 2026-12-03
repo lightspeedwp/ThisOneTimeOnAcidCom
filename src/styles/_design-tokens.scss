@@ -61,15 +61,18 @@
   --color-primary-bg-dark: var(--color-deepest-dark);
   --color-secondary-text-dark: var(--color-warm-tan);
   --color-secondary-bg-dark: var(--color-dark-purple);
+
   /* D-1 (owner decision 2026-11-26): tan, 11.72:1 on the page background (AAA). Hierarchy comes from size/weight. */
   --color-tertiary-text-dark: var(--color-warm-tan);
   --color-panel-dark: var(--color-lighter-dark);
   --color-accent-pink-dark: var(--color-accent-pink);
   --color-accent-yellow-dark: var(--color-accent-yellow);
+
   /* D-4 (owner decision 2026-11-26): purple is 4.96:1 — large text (24px+) and non-text only. */
   --color-accent-purple-dark: var(--color-accent-purple);
 
   /* ===== LIGHT THEME ROLES (9, ⚠️ PENDING APPROVAL) ===== */
+
   /* Preserves existing light support. Role mapping is not approved.
      ⚠️ Tertiary text uses lighter-dark because warm-brown is 2.69:1 on cream (fails AA). */
   --color-primary-text-light: var(--color-deepest-dark);
@@ -83,6 +86,7 @@
   --color-accent-purple-light: var(--color-accent-purple);
 
   /* ===== BUTTON — dark ===== */
+
   /* D-3 (owner decision 2026-11-26): dark fill, cream label (17.59:1 AAA), 2px pink border.
      Hover uses the panel fill; a pink fill would drop the label to 6.05:1. */
   --button-bg-primary-dark: var(--color-deepest-dark);
@@ -96,6 +100,7 @@
   --button-text-disabled-dark: var(--color-warm-brown);
 
   /* ===== BUTTON — light (⚠️ pending) ===== */
+
   /* D-3 applied to light: dark fill, cream label (17.59:1); pink border is decorative on cream. */
   --button-bg-primary-light: var(--color-deepest-dark);
   --button-bg-primary-hover-light: var(--color-lighter-dark);
@@ -111,15 +116,15 @@
   --card-bg-dark: var(--color-dark-purple);
   --card-border-dark: var(--color-lighter-dark);
   --card-border-hover-dark: var(--color-accent-pink);
-  --card-shadow-dark: 0 2px 8px rgba(0, 0, 0, 0.3);
-  --card-shadow-hover-dark: 0 4px 12px rgba(255, 58, 174, 0.15);
+  --card-shadow-dark: 0 2px 8px rgb(0 0 0 / 30%);
+  --card-shadow-hover-dark: 0 4px 12px rgb(255 58 174 / 15%);
 
   /* ===== CARD — light (⚠️ pending) ===== */
   --card-bg-light: var(--color-warm-cream);
   --card-border-light: var(--color-warm-tan);
   --card-border-hover-light: var(--color-lighter-dark);
-  --card-shadow-light: 0 2px 8px rgba(11, 11, 16, 0.1);
-  --card-shadow-hover-light: 0 4px 12px rgba(11, 11, 16, 0.18);
+  --card-shadow-light: 0 2px 8px rgb(11 11 16 / 10%);
+  --card-shadow-hover-light: 0 4px 12px rgb(11 11 16 / 18%);
 
   /* ===== NAVIGATION — shared ===== */
   --nav-underline-thickness: 2px;
@@ -130,6 +135,7 @@
 
   /* ===== NAVIGATION — dark ===== */
   --nav-link-color-dark: var(--color-warm-cream);
+
   /* Pink text is 6.05:1 on deepest (below the AAA 7:1 target). Hover/active keep cream
      text and signal state with the pink underline and weight. */
   --nav-link-color-hover-dark: var(--color-warm-cream);
@@ -137,9 +143,10 @@
   --nav-underline-active-dark: var(--color-accent-pink);
   --nav-focus-ring-dark: var(--color-accent-pink);
   --nav-surface-dark: var(--color-deepest-dark);
-  --nav-overlay-bg-dark: rgba(11, 11, 16, 0.7);
+  --nav-overlay-bg-dark: rgb(11 11 16 / 70%);
 
   /* ===== NAVIGATION — light (⚠️ pending) ===== */
+
   /* ⚠️ Pink text is 2.91:1 on cream (fails AA). Light hover/active keep dark text and
      signal state with the underline and weight, not colour. */
   --nav-link-color-light: var(--color-deepest-dark);
@@ -148,21 +155,25 @@
   --nav-underline-active-light: var(--color-accent-pink);
   --nav-focus-ring-light: var(--color-deepest-dark);
   --nav-surface-light: var(--color-warm-cream);
-  --nav-overlay-bg-light: rgba(11, 11, 16, 0.5);
+  --nav-overlay-bg-light: rgb(11 11 16 / 50%);
 
   /* ===== FORM INPUT — dark ===== */
+
   /* Border uses warm-brown (5.93:1 on the input fill) to meet WCAG 1.4.11 (3:1). */
   --form-input-bg-dark: var(--color-lighter-dark);
   --form-input-border-dark: var(--color-warm-brown);
   --form-input-border-focused-dark: var(--color-accent-pink);
   --form-input-text-dark: var(--color-warm-cream);
   --form-input-error-border-dark: var(--color-accent-pink);
+
   /* D-2 (owner decision 2026-11-26): cream error text (17.59:1 AAA); pink icon and border carry the cue. */
   --form-input-error-text-dark: var(--color-warm-cream);
+
   /* Placeholder: 10.61:1 on the input fill (AAA). */
   --form-input-placeholder-dark: var(--color-warm-tan);
 
   /* ===== FORM INPUT — light (⚠️ pending) ===== */
+
   /* ⚠️ No on-palette pink passes AA as text on cream; error text uses deepest-dark
      and relies on the error icon and message. Placeholder uses lighter-dark (15.92:1, AAA). */
   --form-input-bg-light: var(--color-warm-cream);
@@ -185,7 +196,6 @@
   --color-secondary-bg: var(--color-secondary-bg-dark);
   --color-tertiary-text: var(--color-tertiary-text-dark);
   --color-panel: var(--color-panel-dark);
-
   --button-bg-primary: var(--button-bg-primary-dark);
   --button-text-primary: var(--button-text-primary-dark);
   --button-bg-primary-hover: var(--button-bg-primary-hover-dark);
@@ -195,13 +205,11 @@
   --button-border-secondary: var(--button-border-secondary-dark);
   --button-bg-disabled: var(--button-bg-disabled-dark);
   --button-text-disabled: var(--button-text-disabled-dark);
-
   --card-bg: var(--card-bg-dark);
   --card-border: var(--card-border-dark);
   --card-border-hover: var(--card-border-hover-dark);
   --card-shadow: var(--card-shadow-dark);
   --card-shadow-hover: var(--card-shadow-hover-dark);
-
   --nav-link-color: var(--nav-link-color-dark);
   --nav-link-color-hover: var(--nav-link-color-hover-dark);
   --nav-link-color-active: var(--nav-link-color-active-dark);
@@ -209,7 +217,6 @@
   --nav-focus-ring: var(--nav-focus-ring-dark);
   --nav-surface: var(--nav-surface-dark);
   --nav-overlay-bg: var(--nav-overlay-bg-dark);
-
   --form-input-bg: var(--form-input-bg-dark);
   --form-input-border: var(--form-input-border-dark);
   --form-input-border-focused: var(--form-input-border-focused-dark);
@@ -229,7 +236,6 @@
   --color-secondary-bg: var(--color-secondary-bg-light);
   --color-tertiary-text: var(--color-tertiary-text-light);
   --color-panel: var(--color-panel-light);
-
   --button-bg-primary: var(--button-bg-primary-light);
   --button-text-primary: var(--button-text-primary-light);
   --button-bg-primary-hover: var(--button-bg-primary-hover-light);
@@ -239,13 +245,11 @@
   --button-border-secondary: var(--button-border-secondary-light);
   --button-bg-disabled: var(--button-bg-disabled-light);
   --button-text-disabled: var(--button-text-disabled-light);
-
   --card-bg: var(--card-bg-light);
   --card-border: var(--card-border-light);
   --card-border-hover: var(--card-border-hover-light);
   --card-shadow: var(--card-shadow-light);
   --card-shadow-hover: var(--card-shadow-hover-light);
-
   --nav-link-color: var(--nav-link-color-light);
   --nav-link-color-hover: var(--nav-link-color-hover-light);
   --nav-link-color-active: var(--nav-link-color-active-light);
@@ -253,7 +257,6 @@
   --nav-focus-ring: var(--nav-focus-ring-light);
   --nav-surface: var(--nav-surface-light);
   --nav-overlay-bg: var(--nav-overlay-bg-light);
-
   --form-input-bg: var(--form-input-bg-light);
   --form-input-border: var(--form-input-border-light);
   --form-input-border-focused: var(--form-input-border-focused-light);

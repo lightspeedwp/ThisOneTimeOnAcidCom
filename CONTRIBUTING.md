@@ -134,11 +134,13 @@ These scripts are defined in [`package.json`](package.json):
 |---|---|
 | `npm run dev` | Start the Vite development server |
 | `npm run build` | Production build to `dist/` |
+| `npm run lint:css` | Lint CSS/SCSS with auto-fix |
+| `npm run lint:css:check` | Lint CSS/SCSS (check only, no changes) |
 | `npm run journal:parse` | Parse journal markdown into JSON |
 | `npm run journal:validate` | Validate journal markdown (no output written) |
 | `npm run journal:check-links` | Check journal link integrity |
 
-There are **no** `test`, `lint`, `typecheck`, `type-check` or `verify` scripts.
+There are **no** `test`, `typecheck`, `type-check` or `verify` scripts.
 Older guidance mentions `npm run type-check` and `npm run verify`, but these do
 not exist.
 
@@ -154,6 +156,36 @@ Before opening a pull request, run the checks that apply to your change and
 npm run build
 
 ```text
+
+### CSS/SCSS Token Enforcement
+
+All CSS and SCSS files must use design tokens for colors, spacing, and font sizes. The repository uses stylelint with custom token-enforcement rules to catch hardcoded values.
+
+**Before committing**, run the CSS linter locally:
+
+```bash
+
+# Check for token violations (without auto-fix)
+npm run lint:css:check
+
+# Auto-fix token violations where possible
+npm run lint:css
+
+```text
+
+**Common violations and fixes:**
+
+| Violation | Example | Fix |
+|-----------|---------|-----|
+| Hardcoded color | `color: #000;` | `color: $color-deepest-dark;` |
+| Hardcoded spacing | `margin: 1rem;` | `margin: $spacing-base;` |
+| Hardcoded font size | `font-size: 16px;` | `font-size: $font-size-base;` |
+
+**Token reference:** See [`src/styles/TOKEN_NAMING_CONVENTION.md`](src/styles/TOKEN_NAMING_CONVENTION.md) for the complete token taxonomy and naming conventions.
+
+If you have a valid use case for a hardcoded value (e.g. a third-party library's stylesheet), document the exception in a comment and open an issue to discuss adding a new token if needed.
+
+**CI/CD enforcement:** Pull requests will fail CI if CSS/SCSS violates token constraints. Pre-commit hooks block commits with violations (run `git commit` to test).
 
 If you change journal content, also run:
 
@@ -179,8 +211,7 @@ failing tests (104 in total), all in the "template resolution" suite.
 > `tests/accordion.test.tsx` needs `jsdom`, which is not installed, so it cannot
 currently run.
 
-No automated linting, type-checking, browser or accessibility checks are
-configured. Manual review against the guidelines is the current quality gate. Do
+Manual review against the guidelines is the current quality gate for accessibility and design consistency. Do
 not describe these checks as passed unless you actually performed them.
 
 ## Using Spec Kit

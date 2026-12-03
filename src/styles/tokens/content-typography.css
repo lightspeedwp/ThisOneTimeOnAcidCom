@@ -246,8 +246,8 @@
   background: linear-gradient(
     to bottom,
     transparent 60%,
-    rgba(255, 16, 240, 0.2) 60%,
-    rgba(255, 16, 240, 0.2) 90%,
+    rgb(255 16 240 / 20%) 60%,
+    rgb(255 16 240 / 20%) 90%,
     transparent 90%
   );
 }
@@ -256,8 +256,8 @@
   background: linear-gradient(
     to bottom,
     transparent 60%,
-    rgba(255, 16, 240, 0.35) 60%,
-    rgba(255, 16, 240, 0.35) 90%,
+    rgb(255 16 240 / 35%) 60%,
+    rgb(255 16 240 / 35%) 90%,
     transparent 90%
   );
 }
@@ -266,8 +266,8 @@
   background: linear-gradient(
     to bottom,
     transparent 60%,
-    rgba(57, 255, 20, 0.2) 60%,
-    rgba(57, 255, 20, 0.2) 90%,
+    rgb(57 255 20 / 20%) 60%,
+    rgb(57 255 20 / 20%) 90%,
     transparent 90%
   );
 }
@@ -276,8 +276,8 @@
   background: linear-gradient(
     to bottom,
     transparent 60%,
-    rgba(57, 255, 20, 0.35) 60%,
-    rgba(57, 255, 20, 0.35) 90%,
+    rgb(57 255 20 / 35%) 60%,
+    rgb(57 255 20 / 35%) 90%,
     transparent 90%
   );
 }
@@ -286,8 +286,8 @@
   background: linear-gradient(
     to bottom,
     transparent 60%,
-    rgba(31, 81, 255, 0.2) 60%,
-    rgba(31, 81, 255, 0.2) 90%,
+    rgb(31 81 255 / 20%) 60%,
+    rgb(31 81 255 / 20%) 90%,
     transparent 90%
   );
 }
@@ -296,8 +296,8 @@
   background: linear-gradient(
     to bottom,
     transparent 60%,
-    rgba(31, 81, 255, 0.35) 60%,
-    rgba(31, 81, 255, 0.35) 90%,
+    rgb(31 81 255 / 35%) 60%,
+    rgb(31 81 255 / 35%) 90%,
     transparent 90%
   );
 }
