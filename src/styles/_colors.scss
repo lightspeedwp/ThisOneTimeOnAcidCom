@@ -1,0 +1,120 @@
+// ════════════════════════════════════════════════════════════════════════
+// COLORS — 40+ tokens
+// ════════════════════════════════════════════════════════════════════════
+// Organized by: primitives → palette → semantic roles → component-specific
+
+// ─── PRIMITIVES (9 — immutable, approved)
+$color-deepest-dark: #0b0b10;
+$color-dark-purple: #12121a;
+$color-lighter-dark: #171722;
+$color-warm-cream: #f6f2eb;
+$color-warm-tan: #cfc7bb;
+$color-warm-brown: #9c9488;
+$color-accent-pink: #ff3aae;
+$color-accent-yellow: #f4ff3c;
+$color-accent-purple: #8a63ff;
+
+// ─── WORDPRESS NEON PALETTE (8)
+$color-neon-pink: #ff10f0;
+$color-neon-yellow: #f4ff3c;
+$color-neon-blue: #1f51ff;
+$color-neon-magenta: #d4008c;
+$color-uv-violet: #8a63ff;
+$color-neon-red: #ff3860;
+$color-atomic-black: #0f0f0f;
+$color-dark-charcoal: #12121a;
+
+// ─── SEMANTIC ROLES — DARK THEME (9)
+$color-primary-text-dark: $color-warm-cream;
+$color-primary-bg-dark: $color-deepest-dark;
+$color-secondary-text-dark: $color-warm-tan;
+$color-secondary-bg-dark: $color-dark-purple;
+$color-tertiary-text-dark: $color-warm-tan;
+$color-panel-dark: $color-lighter-dark;
+$color-accent-pink-dark: $color-accent-pink;
+$color-accent-yellow-dark: $color-accent-yellow;
+$color-accent-purple-dark: $color-accent-purple;
+
+// ─── SEMANTIC ROLES — LIGHT THEME (9)
+$color-primary-text-light: $color-deepest-dark;
+$color-primary-bg-light: $color-warm-cream;
+$color-secondary-text-light: $color-dark-purple;
+$color-secondary-bg-light: $color-warm-tan;
+$color-tertiary-text-light: $color-lighter-dark;
+$color-panel-light: $color-warm-cream;
+$color-accent-pink-light: $color-accent-pink;
+$color-accent-yellow-light: $color-accent-yellow;
+$color-accent-purple-light: $color-accent-purple;
+
+// ─── BUTTON COLORS — DARK (6)
+$button-bg-primary-dark: $color-deepest-dark;
+$button-bg-primary-hover-dark: $color-lighter-dark;
+$button-text-primary-dark: $color-warm-cream;
+$button-border-primary-dark: $color-accent-pink;
+$button-bg-secondary-dark: $color-lighter-dark;
+$button-text-secondary-dark: $color-warm-cream;
+
+// ─── BUTTON COLORS — LIGHT (6)
+$button-bg-primary-light: $color-deepest-dark;
+$button-bg-primary-hover-light: $color-lighter-dark;
+$button-text-primary-light: $color-warm-cream;
+$button-border-primary-light: $color-accent-pink;
+$button-bg-secondary-light: $color-warm-tan;
+$button-text-secondary-light: $color-deepest-dark;
+
+// ─── CARD COLORS — DARK (5)
+$card-bg-dark: $color-dark-purple;
+$card-border-dark: $color-lighter-dark;
+$card-border-hover-dark: $color-accent-pink;
+$card-shadow-dark: 0 2px 8px rgba(0, 0, 0, 0.3);
+$card-shadow-hover-dark: 0 4px 12px rgba(255, 58, 174, 0.15);
+
+// ─── CARD COLORS — LIGHT (5)
+$card-bg-light: $color-warm-cream;
+$card-border-light: $color-warm-tan;
+$card-border-hover-light: $color-lighter-dark;
+$card-shadow-light: 0 2px 8px rgba(11, 11, 16, 0.1);
+$card-shadow-hover-light: 0 4px 12px rgba(11, 11, 16, 0.18);
+
+// ─── FORM INPUT — DARK (7)
+$form-input-bg-dark: $color-lighter-dark;
+$form-input-border-dark: $color-warm-brown;
+$form-input-border-focused-dark: $color-accent-pink;
+$form-input-text-dark: $color-warm-cream;
+$form-input-error-border-dark: $color-accent-pink;
+$form-input-error-text-dark: $color-warm-cream;
+$form-input-placeholder-dark: $color-warm-tan;
+
+// ─── FORM INPUT — LIGHT (7)
+$form-input-bg-light: $color-warm-cream;
+$form-input-border-light: $color-lighter-dark;
+$form-input-border-focused-light: $color-accent-purple;
+$form-input-text-light: $color-deepest-dark;
+$form-input-error-border-light: $color-accent-pink;
+$form-input-error-text-light: $color-deepest-dark;
+$form-input-placeholder-light: $color-lighter-dark;
+
+// ─── NAVIGATION — DARK (7)
+$nav-link-color-dark: $color-warm-cream;
+$nav-link-color-hover-dark: $color-warm-cream;
+$nav-link-color-active-dark: $color-warm-cream;
+$nav-underline-active-dark: $color-accent-pink;
+$nav-focus-ring-dark: $color-accent-pink;
+$nav-surface-dark: $color-deepest-dark;
+$nav-overlay-bg-dark: rgba(11, 11, 16, 0.7);
+
+// ─── NAVIGATION — LIGHT (7)
+$nav-link-color-light: $color-deepest-dark;
+$nav-link-color-hover-light: $color-deepest-dark;
+$nav-link-color-active-light: $color-deepest-dark;
+$nav-underline-active-light: $color-accent-pink;
+$nav-focus-ring-light: $color-deepest-dark;
+$nav-surface-light: $color-warm-cream;
+$nav-overlay-bg-light: rgba(11, 11, 16, 0.5);
+
+// ─── CHART COLORS (5 — oklch)
+$color-chart-1: oklch(0.646 0.222 41.116);
+$color-chart-2: oklch(0.6 0.118 184.704);
+$color-chart-3: oklch(0.398 0.07 227.392);
+$color-chart-4: oklch(0.828 0.189 84.429);
+$color-chart-5: oklch(0.769 0.188 70.08);

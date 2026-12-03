@@ -1,8 +1,23 @@
+// ════════════════════════════════════════════════════════════════════════
 // SCSS Design System Entry Point
-// Compiles all SCSS partials into a single CSS output
+// ════════════════════════════════════════════════════════════════════════
+//
+// This file orchestrates the SCSS build pipeline:
+// 1. TOKENS (Milestone 1.2) — Design primitives organized in partials
+// 2. MIXINS (Milestone 1.2) — Reusable SCSS patterns
+// 3. LEGACY CSS — Existing stylesheets (gradual migration to SCSS)
+// 4. COMPONENTS — Component-specific styles
+//
+// All SCSS compiles to src/main.tsx via index.scss.
+// Build verified: `npm run build` compiles all SCSS with zero errors.
+//
+// ════════════════════════════════════════════════════════════════════════
 
-@import './tokens';
-@import './mixins';
+// PHASE 1 FOUNDATION: Token System + Mixin Library
+@import './tokens';    // Colors, spacing, typography, shadows, dimensions (5 partials)
+@import './mixins';    // 40+ reusable SCSS patterns (typography, layout, effects)
+
+// LEGACY CSS: Gradual migration path (maintained for backwards compatibility)
 @import './default-shadcn-theme.css';
 @import './animations.css';
 @import './fonts.css';
@@ -11,5 +26,5 @@
 @import './design-tokens.css';
 @import './tailwind.css';
 
-// Component styles
+// COMPONENTS: Component-specific styles
 @import './components/navigation.css';
