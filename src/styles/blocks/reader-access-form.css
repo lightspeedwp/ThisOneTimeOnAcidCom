@@ -24,7 +24,7 @@
   --color-border: var(--color-border-light, #ddd);
   --color-background: var(--color-background-light, #fafafa);
   --color-error: var(--color-error, #d32f2f);
-  --color-focus: var(--color-focus, #0066cc);
+  --color-focus: var(--color-focus, #06c);
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
@@ -93,7 +93,7 @@
 .reader-access-form__input:focus {
   outline: none;
   border-color: var(--color-focus);
-  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+  box-shadow: 0 0 0 3px rgb(0 102 204 / 10%);
 }
 
 .reader-access-form__input:disabled {
@@ -123,7 +123,7 @@
   margin-bottom: var(--space-md);
   font-size: 0.95rem;
   color: var(--color-error);
-  background-color: rgba(211, 47, 47, 0.08);
+  background-color: rgb(211 47 47 / 8%);
   border: 1px solid var(--color-error);
   border-radius: 4px;
   line-height: 1.4;
@@ -131,7 +131,7 @@
 
 @media (prefers-color-scheme: dark) {
   .reader-access-form__error {
-    background-color: rgba(255, 107, 107, 0.08);
+    background-color: rgb(255 107 107 / 8%);
   }
 }
 
@@ -162,7 +162,7 @@
 
 .reader-access-form__submit:focus {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.3);
+  box-shadow: 0 0 0 3px rgb(0 102 204 / 30%);
 }
 
 .reader-access-form__submit:active:not(:disabled) {
@@ -196,7 +196,7 @@
 
 .reader-access-form__link:focus {
   outline: none;
-  box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.3);
+  box-shadow: 0 0 0 2px rgb(0 102 204 / 30%);
   border-radius: 2px;
 }
 
@@ -206,7 +206,7 @@
 }
 
 /* Responsive adjustments */
-@media (max-width: 640px) {
+@media (width <= 640px) {
   .reader-access-form__legend {
     font-size: 1.1rem;
   }

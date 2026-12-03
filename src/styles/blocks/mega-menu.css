@@ -13,7 +13,7 @@
   transform: translateX(-50%);
   width: min(72rem, calc(100vw - 2rem));
   padding: 0;
-  background: rgba(255, 255, 255, 0.97);
+  background: rgb(255 255 255 / 97%);
   backdrop-filter: blur(20px);
   border: 1px solid var(--wp--preset--color--neutral-200);
   border-radius: var(--wp--preset--border-radius--lg);
@@ -26,10 +26,10 @@
 }
 
 .dark .mega-menu {
-  background: rgba(15, 15, 15, 0.96);
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6),
-              0 0 1px rgba(255, 255, 255, 0.06);
+  background: rgb(15 15 15 / 96%);
+  border-color: rgb(255 255 255 / 8%);
+  box-shadow: 0 12px 48px rgb(0 0 0 / 60%),
+              0 0 1px rgb(255 255 255 / 6%);
 }
 
 /* ── Portfolio variant ── */
@@ -123,6 +123,7 @@
 
 .mega-menu__col {
   padding: var(--wp--preset--spacing--fluid-sm);
+
   /* Staggered column fade-in */
   opacity: 0;
   animation: megaMenuColIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -160,7 +161,7 @@
 }
 
 .dark .mega-menu__col + .mega-menu__col {
-  border-left-color: rgba(255, 255, 255, 0.06);
+  border-left-color: rgb(255 255 255 / 6%);
 }
 
 /* Column heading */
@@ -198,27 +199,27 @@
 }
 
 .dark .mega-menu__featured-btn {
-  border-color: rgba(255, 255, 255, 0.08);
+  border-color: rgb(255 255 255 / 8%);
 }
 
 /* Portfolio hover: green-cyan neon glow */
 .mega-menu--portfolio .mega-menu__featured-btn:hover {
   border-color: var(--wp--preset--color--neon-green);
-  box-shadow: 0 0 16px rgba(57, 255, 20, 0.15);
+  box-shadow: 0 0 16px rgb(57 255 20 / 15%);
 }
 
 .dark .mega-menu--portfolio .mega-menu__featured-btn:hover {
-  box-shadow: 0 0 24px rgba(57, 255, 20, 0.25);
+  box-shadow: 0 0 24px rgb(57 255 20 / 25%);
 }
 
 /* Blog hover: pink-purple neon glow */
 .mega-menu--blog .mega-menu__featured-btn:hover {
   border-color: var(--wp--preset--color--neon-pink);
-  box-shadow: 0 0 16px rgba(255, 16, 240, 0.15);
+  box-shadow: 0 0 16px rgb(255 16 240 / 15%);
 }
 
 .dark .mega-menu--blog .mega-menu__featured-btn:hover {
-  box-shadow: 0 0 24px rgba(255, 16, 240, 0.25);
+  box-shadow: 0 0 24px rgb(255 16 240 / 25%);
 }
 
 .mega-menu__featured-btn:focus-visible {
@@ -253,7 +254,7 @@
   background: linear-gradient(
     180deg,
     transparent 40%,
-    rgba(57, 255, 20, 0.08) 100%
+    rgb(57 255 20 / 8%) 100%
   );
   pointer-events: none;
   transition: opacity 0.3s ease;
@@ -268,7 +269,7 @@
   background: linear-gradient(
     180deg,
     transparent 40%,
-    rgba(255, 16, 240, 0.08) 100%
+    rgb(255 16 240 / 8%) 100%
   );
 }
 
@@ -389,19 +390,19 @@
 }
 
 .mega-menu__recent-link:hover {
-  background: rgba(57, 255, 20, 0.04);
+  background: rgb(57 255 20 / 4%);
 }
 
 .mega-menu--blog .mega-menu__recent-link:hover {
-  background: rgba(255, 16, 240, 0.04);
+  background: rgb(255 16 240 / 4%);
 }
 
 .dark .mega-menu__recent-link:hover {
-  background: rgba(57, 255, 20, 0.08);
+  background: rgb(57 255 20 / 8%);
 }
 
 .dark .mega-menu--blog .mega-menu__recent-link:hover {
-  background: rgba(255, 16, 240, 0.08);
+  background: rgb(255 16 240 / 8%);
 }
 
 .mega-menu__recent-link:focus-visible {
@@ -461,7 +462,7 @@
 }
 
 .dark .mega-menu__recent-thumb {
-  border-color: rgba(255, 255, 255, 0.06);
+  border-color: rgb(255 255 255 / 6%);
 }
 
 .mega-menu__recent-link:hover .mega-menu__recent-thumb {
@@ -528,7 +529,7 @@
 .mega-menu__view-all:hover {
   background: var(--wp--preset--color--neon-green);
   color: #0F0F0F;
-  box-shadow: 0 0 12px rgba(57, 255, 20, 0.3);
+  box-shadow: 0 0 12px rgb(57 255 20 / 30%);
 }
 
 .mega-menu__view-all--blog {
@@ -539,7 +540,7 @@
 .mega-menu__view-all--blog:hover {
   background: var(--wp--preset--color--neon-pink);
   color: #0F0F0F;
-  box-shadow: 0 0 12px rgba(255, 16, 240, 0.3);
+  box-shadow: 0 0 12px rgb(255 16 240 / 30%);
 }
 
 .dark .mega-menu__view-all {
@@ -616,7 +617,7 @@
   align-items: center;
   gap: 0.5rem;
   width: 100%;
-  padding: 0.5rem 0.5rem;
+  padding: 0.5rem;
   background: none;
   border: none;
   border-radius: var(--wp--preset--border-radius--sm);
@@ -626,11 +627,11 @@
 }
 
 .mega-menu__cat-link:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgb(255 255 255 / 6%);
 }
 
 .dark .mega-menu__cat-link:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgb(255 255 255 / 4%);
 }
 
 .mega-menu__cat-link:focus-visible {
@@ -688,7 +689,7 @@
 }
 
 .dark .mega-menu__cat-count {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgb(255 255 255 / 6%);
   color: var(--wp--preset--color--neutral-500);
 }
 
@@ -716,6 +717,7 @@
   .mega-menu {
     animation: none !important;
     opacity: 1 !important;
+
     /* Preserve the centering transform */
     transform: translateX(-50%) !important;
   }
@@ -741,7 +743,7 @@
    RESPONSIVE: hide mega menu below desktop
    ══════════════════════════════════════ */
 
-@media (max-width: 1023px) {
+@media (width <= 1023px) {
   .mega-menu {
     display: none;
   }

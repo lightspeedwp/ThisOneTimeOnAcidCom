@@ -56,9 +56,9 @@
  * Used by: Hero sections, decorative elements
  */
 @keyframes float {
-  0% { transform: translateY(0px); }
+  0% { transform: translateY(0); }
   50% { transform: translateY(-20px); }
-  100% { transform: translateY(0px); }
+  100% { transform: translateY(0); }
 }
 
 /**
@@ -79,6 +79,7 @@
     opacity: 0; 
     transform: translateY(20px); 
   }
+
   to { 
     opacity: 1; 
     transform: translateY(0); 
@@ -94,6 +95,7 @@
     opacity: 0; 
     transform: translateY(10px); 
   }
+
   to { 
     opacity: 1; 
     transform: translateY(0); 
@@ -120,6 +122,7 @@
     transform: scale(0.9); 
     opacity: 0; 
   }
+
   to { 
     transform: scale(1); 
     opacity: 1; 
@@ -162,6 +165,7 @@
     box-shadow: 0 0 5px var(--glow-color), 
                 0 0 10px var(--glow-color); 
   }
+
   to { 
     box-shadow: 0 0 10px var(--glow-color), 
                 0 0 20px var(--glow-color); 
@@ -174,11 +178,12 @@
  */
 @keyframes neonPulsePurple {
   from { 
-    box-shadow: 0 0 20px rgba(190, 0, 254, 0.3); 
-    border-color: rgba(190, 0, 254, 0.5); 
+    box-shadow: 0 0 20px rgb(190 0 254 / 30%); 
+    border-color: rgb(190 0 254 / 50%); 
   }
+
   to { 
-    box-shadow: 0 0 40px rgba(190, 0, 254, 0.6); 
+    box-shadow: 0 0 40px rgb(190 0 254 / 60%); 
     border-color: var(--wp--preset--color--neon-purple); 
   }
 }
@@ -191,6 +196,7 @@
   from { 
     box-shadow: 0 0 10px var(--wp--preset--color--neon-pink); 
   }
+
   to { 
     box-shadow: 0 0 25px var(--wp--preset--color--neon-pink); 
   }
@@ -205,6 +211,7 @@
     transform: scale(0.8); 
     opacity: 0.8; 
   }
+
   100% { 
     transform: scale(1.5); 
     opacity: 0; 
@@ -243,6 +250,7 @@
     height: 0; 
     opacity: 0; 
   }
+
   to { 
     height: var(--radix-collapsible-content-height); 
     opacity: 1; 
@@ -258,6 +266,7 @@
     height: var(--radix-collapsible-content-height); 
     opacity: 1; 
   }
+
   to { 
     height: 0; 
     opacity: 0; 
@@ -291,6 +300,7 @@
   0%, 100% {
     opacity: 1;
   }
+
   50% {
     opacity: 0.4;
   }
@@ -323,15 +333,19 @@
     opacity: 0;
     transform: translateY(10px);
   }
+
   20% { 
     opacity: 0.3;
   }
+
   40% {
     opacity: 0.6;
   }
+
   60% {
     opacity: 0.8;
   }
+
   100% { 
     opacity: 1;
     transform: translateY(0);
@@ -348,10 +362,12 @@
     background-position: 0% 50%;
     filter: hue-rotate(0deg);
   }
+
   50% {
     background-position: 100% 50%;
     filter: hue-rotate(30deg);
   }
+
   100% {
     background-position: 0% 50%;
     filter: hue-rotate(0deg);
@@ -365,8 +381,9 @@
  */
 @keyframes floatGentle {
   0%, 100% { 
-    transform: translateY(0px);
+    transform: translateY(0);
   }
+
   50% { 
     transform: translateY(-15px);
   }
@@ -382,6 +399,7 @@
     opacity: 0;
     transform: translateY(30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -398,13 +416,14 @@
     box-shadow: 
       0 0 5px var(--wp--preset--color--neon-pink),
       0 0 10px var(--wp--preset--color--neon-pink),
-      0 0 15px rgba(255, 16, 240, 0.4);
+      0 0 15px rgb(255 16 240 / 40%);
   }
+
   50% {
     box-shadow: 
       0 0 10px var(--wp--preset--color--neon-pink),
       0 0 20px var(--wp--preset--color--neon-pink),
-      0 0 30px rgba(255, 16, 240, 0.6);
+      0 0 30px rgb(255 16 240 / 60%);
   }
 }
 
@@ -417,15 +436,16 @@
   0%, 100% {
     border-color: #39FF14;
     box-shadow: 
-      0 0 5px rgba(57, 255, 20, 0.3),
-      0 0 10px rgba(57, 255, 20, 0.2);
+      0 0 5px rgb(57 255 20 / 30%),
+      0 0 10px rgb(57 255 20 / 20%);
   }
+
   50% {
     border-color: #39FF14;
     box-shadow: 
-      0 0 15px rgba(57, 255, 20, 0.5),
-      0 0 25px rgba(57, 255, 20, 0.3),
-      0 0 35px rgba(57, 255, 20, 0.2);
+      0 0 15px rgb(57 255 20 / 50%),
+      0 0 25px rgb(57 255 20 / 30%),
+      0 0 35px rgb(57 255 20 / 20%);
   }
 }
 
@@ -438,9 +458,11 @@
   0%, 100% {
     transform: translateX(0);
   }
+
   10%, 30%, 50%, 70%, 90% {
     transform: translateX(-8px);
   }
+
   20%, 40%, 60%, 80% {
     transform: translateX(8px);
   }
@@ -474,7 +496,7 @@
 
 @keyframes confettiFall {
   0% { transform: translate(0, -20px) rotate(0deg); opacity: 1; }
-  100% { transform: translate(var(--tx, 0px), 220px) rotate(var(--rot, 360deg)); opacity: 0; }
+  100% { transform: translate(var(--tx, 0), 220px) rotate(var(--rot, 360deg)); opacity: 0; }
 }
 
 @keyframes cursorBlink {
@@ -505,9 +527,9 @@
 }
 
 @keyframes terminalScanSweep {
-  from { top: -4px; opacity: 0.4; }
+  0% { top: -4px; opacity: 0.4; }
   80% { opacity: 0.3; }
-  to { top: 100%; opacity: 0; }
+  100% { top: 100%; opacity: 0; }
 }
 
 @keyframes cursorDotFade {
@@ -526,14 +548,16 @@
     box-shadow: 0 0 0 0 var(--color-neon-pink);
     opacity: 1;
   }
+
   50% {
     width: 20px; height: 20px;
     box-shadow:
       0 0 60px 60px var(--color-neon-pink),
-      0 0 120px 100px rgba(244, 255, 60, 0.4),
-      0 0 180px 140px rgba(255, 16, 240, 0.2);
+      0 0 120px 100px rgb(244 255 60 / 40%),
+      0 0 180px 140px rgb(255 16 240 / 20%);
     opacity: 0.8;
   }
+
   100% {
     width: 20px; height: 20px;
     box-shadow: 0 0 200px 200px transparent;
@@ -546,7 +570,7 @@
    Reduce animation complexity on mobile devices
    ============================================ */
 
-@media (max-width: 768px) {
+@media (width <= 768px) {
   /* Slow down gradient animations to reduce CPU usage */
   @keyframes gradientShift {
     0% { background-position: 0% 50%; }
@@ -560,6 +584,7 @@
       box-shadow: 0 0 3px var(--glow-color), 
                   0 0 6px var(--glow-color); 
     }
+
     to { 
       box-shadow: 0 0 6px var(--glow-color), 
                   0 0 12px var(--glow-color); 
