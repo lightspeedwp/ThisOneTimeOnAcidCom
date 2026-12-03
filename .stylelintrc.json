@@ -1,4 +1,5 @@
 {
+  "plugins": ["./scripts/stylelint-token-rules.js"],
   "overrides": [
     {
       "files": ["**/*.scss"],
@@ -11,12 +12,21 @@
     "block-no-empty": true,
     "property-no-unknown": null,
     "selector-pseudo-element-no-unknown": true,
-    "at-rule-no-unknown": null
+    "at-rule-no-unknown": null,
+    "token/enforce-tokens": [
+      true,
+      {
+        "enforceColors": true,
+        "enforceSpacing": true,
+        "enforceFontSize": true
+      }
+    ]
   },
   "ignoreFiles": [
     "node_modules/**",
     "dist/**",
     "build/**",
-    ".next/**"
+    ".next/**",
+    "src/styles/**"
   ]
 }
