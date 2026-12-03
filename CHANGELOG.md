@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **EbookPage dynamic chapter routing** — Added `/ebook/:chapterId` dynamic route to enable RESTful chapter access for E2E tests. Maps between URL format (`chapter-1`) and internal ID format (`ch1`) via `mapChapterIdToInternal()` and `mapChapterIdToUrl()`. Component reads URL params via `useParams()`, syncs chapter state when URL changes, and updates URL on chapter navigation. Maintains backward compatibility with existing `/ebook` route and query parameter support.
+
 ### Added
 
 - **Specification 007: Book Distribution Pages (Complete Implementation - 54/54 Tasks)** — Full end-to-end implementation of three book distribution channels with email-driven access and reading experience. All 5 user stories complete: (US1) Newsletter signup with Mailgun integration and 24-hour email verification; (US2) Ebook access via Read the Draft landing page with chapter reader, 30-day sessions, and TOC navigation; (US3) Complete reading experience with bookmarks, theme toggle (light/dark), and persistent reading progress; (US4) Chapter sharing with referral tracking and analytics; (US5) Email verification flow with token expiry handling. Implemented 10+ custom React hooks (session auth, bookmarks, theme, progress, analytics), 15+ components (forms, readers, navigation, sharing, error boundary), Netlify Functions APIs, responsive CSS with dark mode, and comprehensive documentation. Quality: WCAG 2.2 AA accessible (4.5:1 contrast, 44×44px touch targets, full keyboard navigation), responsive on mobile/tablet/desktop, error boundary with graceful handling, analytics tracking infrastructure, production-ready. Documentation: quickstart validation (5 end-to-end scenarios), accessibility audit, analytics implementation guide, responsive testing checklist, deployment checklist with Mailgun verification.
