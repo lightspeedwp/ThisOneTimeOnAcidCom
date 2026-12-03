@@ -15,7 +15,7 @@ Netlify Functions on the existing host for code issue, verification, session
 handling and protected chapter delivery; a code expires ten minutes after the
 function creates it; each fresh-code verification or renewal grants up to thirty
 days on that device/profile, repeatable without an overall ceiling. Newsletter
-consent stays a separate journey. 
+consent stays a separate journey.
 
 **Owner decisions (2026-12-02):** Resend for email; Netlify Blobs for protected
 edition storage; 30-day rolling session lifetime from last activity; HttpOnly
