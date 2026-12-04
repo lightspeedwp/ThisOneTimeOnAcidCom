@@ -907,7 +907,7 @@ This document breaks down the 4-phase implementation plan into actionable tasks 
   /// Use $color-primary-500 for standard state
   /// Use $color-primary-700 for hover/active state
   $color-primary-500: #0070f3;
-  ```
+```text
 - Enable IDE tooltips to show comments on hover
 - Test in VS Code (hover should show comment)
 
@@ -963,7 +963,7 @@ This document breaks down the 4-phase implementation plan into actionable tasks 
   /// Removal target: 2027-12-02 (12 months from now)
   /// Reason: Explicit scale naming for consistency
   $color-primary: #0070f3;
-  ```
+```text
 - Create `src/styles/DEPRECATIONS.md` template
 
 **Deliverable:** Deprecation guide & template  
@@ -1327,29 +1327,46 @@ This document breaks down the 4-phase implementation plan into actionable tasks 
 ## Task Summary Table
 
 | Phase | Milestone | Task Count | Total Hours | Total SP |
+
 |-------|-----------|-----------|-------------|----------|
+
 | **1** | 1.1 | 3 | 5–8 | 3 |
+
 | **1** | 1.2 | 4 | 10–12 | 5–6 |
+
 | **1** | 1.3 | 4 | 8–10 | 4–5 |
+
 | **1** | 1.4 | 4 | 5–8 | 3–4 |
+
 | **2** | 2.1 | 5 | 8–10 | 4–5 |
+
 | **2** | 2.2 | 4 | 8–10 | 4–5 |
+
 | **2** | 2.3 | 4 | 8–10 | 4–5 |
+
 | **3** | 3.1 | 3 | 5–6 | 2–3 |
+
 | **3** | 3.2 | 3 | 6–8 | 3–4 |
+
 | **3** | 3.3 | 3 | 4–5 | 2 |
+
 | **3** | 3.4 | 2 | 2–3 | 1 |
+
 | **4** | 4.1 | 3 | 5–6 | 2–3 |
+
 | **4** | 4.2 | 3 | 3–4 | 2 |
+
 | **4** | 4.3 | 3 | 3–4 | 2 |
+
 | **4** | 4.4 | 3 | 2–3 | 1–2 |
+
 | **TOTAL** | - | **54** | **120–140 hours** | **~65 SP** |
 
 ---
 
 ## Dependency Graph
 
-```
+```text
 Phase 1: Foundation
 ├── M1.1 (Tooling) [3–5 days]
 │   ├── Task 1.1.1 ✓
@@ -1434,7 +1451,7 @@ Phase 4: Launch [Depends: Phase 1–3]
     ├── Task 4.4.1 ✓
     ├── Task 4.4.2 ✓
     └── Task 4.4.3 ✓
-```
+```text
 
 ---
 

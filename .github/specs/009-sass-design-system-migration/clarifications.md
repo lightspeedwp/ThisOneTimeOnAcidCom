@@ -49,7 +49,7 @@ The project uses **Tailwind CSS**, not raw CSS files. This means:
 **Implementation:**
 ```bash
 npm install --save-dev sass@latest
-```
+```text
 
 ---
 
@@ -78,7 +78,7 @@ npm install --save-dev sass@latest
 // build script: scripts/extract-tokens.ts
 // Parses _tokens.scss → generates src/tokens/index.ts
 // Output: export const colorPrimary = '#0070f3'; etc.
-```
+```text
 
 **For Now (Phase 1):**
 - Use SCSS variables in stylesheets
@@ -110,24 +110,24 @@ npm install --save-dev sass@latest
   - Better code organization
 
 **Architecture (Phase 1):**
-```
+```text
 src/styles/
 ├── _tokens.scss           ← All token definitions
 ├── _mixins.scss           ← Reusable patterns
 ├── _base.scss             ← Global resets
 ├── default-shadcn-theme.scss  ← Compiled from above
 └── README.md
-```
+```text
 
 **Future (Phase 2+):**
-```
+```text
 src/styles/
 ├── components/
 │   ├── button.module.scss
 │   ├── card.module.scss
 │   └── ...
 └── ...
-```
+```text
 
 **Implementation:**
 - Keep all tokens in `_tokens.scss` (single source of truth)
@@ -159,7 +159,7 @@ src/styles/
 $color-primary: #0070f3;
 
 $color-primary-500: #0070f3;  // New standard
-```
+```text
 
 **Process:**
 1. Mark deprecated tokens with `@deprecated` comment
@@ -174,19 +174,27 @@ $color-primary-500: #0070f3;  // New standard
 # Deprecated Tokens
 
 | Old Token | New Token | Reason | Removal Date |
+
 |-----------|-----------|--------|--------------|
+
 | $color-primary | $color-primary-500 | Explicit scale naming | 2027-Q2 |
-```
+
+```text
 
 ---
 
 ## Summary of Decisions
 
 | Question | Decision | Phase | Reasoning |
+
 |----------|----------|-------|-----------|
+
 | **1. SASS Compiler** | Use `sass` (Dart) | MVP (1) | Official, Vite support, modern |
+
 | **2. JS Token Export** | Yes, Phase 2 | 2 | Improves DX; not critical for MVP |
+
 | **3. Component Scoping** | Global SCSS (Phase 1) | 1 | Simpler migration; modularize in Phase 2 |
+
 | **4. Deprecation** | Comments + migration guide | 1 | Simple, effective, linter-friendly |
 
 ---

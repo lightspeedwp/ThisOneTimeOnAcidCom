@@ -118,3 +118,17 @@ $color-chart-2: oklch(60% 0.118 184.704deg);
 $color-chart-3: oklch(39.8% 0.07 227.392deg);
 $color-chart-4: oklch(82.8% 0.189 84.429deg);
 $color-chart-5: oklch(76.9% 0.188 70.08deg);
+
+// ─── ERROR STATES — LIGHT (4)
+$color-error-bg-light: #fff5f5;
+$color-error-border-light: #feb2b2;
+$color-error-accent-light: #e53e3e;
+$color-error-text-light: #c53030;
+
+// ─── ERROR STATES — DARK (5)
+$color-error-bg-dark: #742a2a;
+$color-error-border-dark: #fc8181;
+$color-error-accent-dark: #c53030;
+$color-error-accent-dark-hover: #9b2c2c;
+$color-error-text-dark: #fed7d7;
+$color-error-actions-dark: #5a2626;
