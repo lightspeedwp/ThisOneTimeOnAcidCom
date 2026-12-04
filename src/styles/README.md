@@ -270,11 +270,30 @@ button:focus-visible {
 }
 ```
 
+## Developer Workflow & Onboarding
+
+### Phase 3 M3.3 — Developer Workflow Guide
+
+New to the token system? Start here:
+
+- **[Developer Workflow Guide](./DEVELOPER-WORKFLOW.md)** – Token discovery, IDE snippet usage, best practices, troubleshooting
+- **[Component Migration Guide](./COMPONENT-MIGRATION.md)** – Step-by-step guide for refactoring components to use tokens (before/after examples, verification checklist)
+- **[Onboarding Guide](../.claude/ONBOARDING-M3.md)** – Quick start for new developers, setup verification, common workflows
+
+### IDE Integration (Phase 3 M3.2)
+
+VS Code is pre-configured with 25+ snippets for rapid token insertion:
+
+- **[IDE Integration Guide](../.vscode/SNIPPETS.md)** – Snippet list, keyboard shortcuts, autocomplete patterns
+- Snippets prefixed with `tok-` for easy discovery
+- Customize keybindings in `.vscode/settings.json`
+
 ## Related Documentation
 
 - **Specification:** `.github/specs/009-sass-design-system-migration/`
 - **Phase 3 Specification:** `.github/specs/009-sass-design-system-migration/PHASE-3-SPECIFICATION.md`
 - **Token Taxonomy:** [`TOKEN_TAXONOMY.md`](./TOKEN_TAXONOMY.md) (complete reference)
+- **Developer Onboarding:** [`ONBOARDING-M3.md`](../.claude/ONBOARDING-M3.md)
 - **Contributing:** `CONTRIBUTING.md`
 
 ---
