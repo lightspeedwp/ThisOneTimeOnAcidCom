@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-03
 
-**Status**: Draft (cascade from Specs 005–007 locked decisions)
+**Status**: Ready for Implementation (all owner decisions confirmed 2026-12-04)
 
 **Input**: Specs 005–007 decisions locked. Document performance and infrastructure cascade: Netlify Blobs storage optimization, email delivery at scale (Resend), session management scalability, ebook reader performance, and monitoring/alerting for production reliability.
 
@@ -62,6 +62,17 @@
 - Newsletter confirmation emails (double opt-in via Brevo workflows)
 - Potential rate-limiting: 5-minute cooldown, 10/hour IP limit
 
+<<<<<<< HEAD
+**Owner decision (confirmed)**:
+- Email delivery SLA: **< 30 seconds** (non-blocking on user journey, acceptable latency for verification flow)
+
+**Implementation approach**:
+- Resend for transactional (verification codes)
+- Brevo for newsletters (double opt-in, list management)
+- Queueing strategy: in-memory + Netlify Edge Functions for immediate delivery, Blobs for retry state
+- Monitoring: delivery rate (target 99.5%), bounce rate (alert > 5%), complaint rate
+- Fallback: implement retry logic with Blobs state tracking if Resend quota exceeded
+=======
 **Decisions needed**:
 - Resend account limits (deliverability, rate limits, bounce handling)
 - Fallback strategy if Resend quota exceeded
@@ -73,6 +84,7 @@
 - Brevo for newsletters (double opt-in, list management)
 - Monitoring: delivery rate, bounce rate, complaint rate
 - Queueing strategy: in-memory + Netlify Edge Functions for immediate delivery, Blobs for retry state
+>>>>>>> origin/main
 
 ---
 
@@ -83,6 +95,16 @@
 - 30-day rolling window (activity-based expiry)
 - Broadcast Channel sync across browser tabs
 
+<<<<<<< HEAD
+**Owner decisions (confirmed)**:
+- Activity event write frequency: **sampled every 30 seconds** (reduces Blobs write volume, acceptable accuracy)
+- Stale session cleanup strategy: **batch cleanup via hourly Netlify Functions job** (reduces per-request latency)
+
+**Implementation approach**:
+- Session record: `{sessionId, deviceId, email, createdAt, lastActivityAt, expiresAt}`
+- Activity sampling: log activity every 30 seconds (reduce write volume, acceptable for session extension logic)
+- Concurrent cleanup: background job on Netlify Functions (hourly, removes expired sessions)
+=======
 **Decisions needed**:
 - Session storage volume growth (expected readers × devices × 30 days)
 - Concurrent session query performance (device limit checks)
@@ -93,6 +115,7 @@
 - Session record: `{sessionId, deviceId, email, createdAt, lastActivityAt, expiresAt}`
 - Activity sampling: log activity every 30 seconds (reduce write volume)
 - Concurrent cleanup: background job on Netlify Functions (hourly, removes expired)
+>>>>>>> origin/main
 - Device limit: query session count per reader (< 5ms p95 latency target)
 
 ---
@@ -105,6 +128,16 @@
 - Theme/bookmark persistence (localStorage + potential backend sync)
 - Page responsiveness (mobile 768px, tablet 1024px, desktop)
 
+<<<<<<< HEAD
+**Owner decisions (confirmed)**:
+- Bookmark persistence: **localStorage only for MVP** (simplifies Phase 1, no backend dependency; multi-device sync deferred to future)
+- CDN cache TTL for chapters: **7 days** (high cache hit ratio, acceptable for infrequent updates; emergency edits require manual cache purge)
+
+**Implementation approach**:
+- Chapters: static HTML + CSS, cached at CDN with 7-day TTL (purge on chapter updates)
+- Pagination: full chapter in initial request (typical chapter <100KB for fast load)
+- Bookmarks: localStorage primary (no backend sync for MVP)
+=======
 **Decisions needed**:
 - Chapter content delivery: static pages, CDN cache headers, or dynamic API
 - Pagination strategy: full chapter in one request or progressive loading
@@ -115,6 +148,7 @@
 - Chapters: static HTML + CSS, cached at CDN (long TTL, purge on chapter updates)
 - Pagination: full chapter in initial request (typical chapter <100KB)
 - Bookmarks: localStorage primary, optional backend sync for multi-device readers (future)
+>>>>>>> origin/main
 - Performance targets: LCP < 2.5s, INP < 100ms, CLS < 0.1 (desktop/mobile)
 
 ---
@@ -127,6 +161,16 @@
 - Code consumption (success/expiry/invalid attempts)
 - Netlify Blobs performance (latency, quota usage)
 
+<<<<<<< HEAD
+**Owner decision (confirmed)**:
+- Monitoring platform: **Netlify built-in observability** (included in production, adequate for MVP; third-party integration deferred to scale phase)
+
+**Implementation approach**:
+- Logging: Netlify built-in functions logging + Blobs metrics
+- Alert thresholds: Netlify Functions timeout, Resend quota 80%+, verification failure rate > 5%, Blobs quota 80%+
+- Dashboard: reader activity heatmap, session distribution, email delivery metrics, function cold start tracking
+- Tracing: OpenTelemetry-compatible (future instrument via Netlify Observability on scale phase)
+=======
 **Decisions needed**:
 - Logging destination (Netlify built-in, third-party, or custom)
 - Alert thresholds (email bounce rate, Blobs quota %, session expiry lag)
@@ -138,6 +182,7 @@
 - Alerts: Netlify Functions timeout, Resend quota 80%+, verification failure rate > 5%
 - Dashboard: reader activity heatmap, session distribution, email delivery metrics
 - Tracing: OpenTelemetry-compatible (future instrument via Netlify Observability)
+>>>>>>> origin/main
 
 ---
 
@@ -149,6 +194,15 @@
 - Edge caching via CDN (content delivery acceleration)
 - Blobs storage region (default or configurable)
 
+<<<<<<< HEAD
+**Owner decision (confirmed)**:
+- Blobs region: **default us-east-1** (simplest for MVP, adequate for North American launch; multi-region deferred to scale phase)
+
+**Implementation approach**:
+- CDN cache: chapter HTML 7 days, assets 30 days, auth endpoints cache=no-store
+- Functions: 30s timeout, 1GB memory (default adequate for Blobs I/O)
+- Blobs region: default us-east-1 (monitor latency; adjust if global expansion needed)
+=======
 **Decisions needed**:
 - CDN cache headers for static content (chapters, assets)
 - Functions timeout and memory allocation (code/session handlers)
@@ -159,6 +213,7 @@
 - CDN cache: chapter HTML 7 days, assets 30 days, auth endpoints cache=no-store
 - Functions: 30s timeout, 1GB memory (default adequate for Blobs I/O)
 - Blobs region: default (us-east-1) or closest to readers (needs monitoring)
+>>>>>>> origin/main
 - Preview deployments: remain on Vercel for fast PR feedback
 
 ---
@@ -252,6 +307,20 @@
 
 ---
 
+<<<<<<< HEAD
+## Owner Decisions (Confirmed 2026-12-04)
+
+| ID | Decision | Confirmed |
+|---|----------|-----------|
+| **C1** | Email delivery SLA | < 30 seconds (non-blocking on user journey) ✅ |
+| **C2** | Session activity logging | Sampled every 30 seconds (reduces Blobs write volume) ✅ |
+| **C3** | Target concurrent readers | 100 concurrent at launch (medium scale, requires monitoring) ✅ |
+| **C4** | Bookmark persistence | localStorage only for MVP (backend sync deferred to future) ✅ |
+| **C5** | Monitoring platform | Netlify built-in observability (third-party deferred to scale phase) ✅ |
+| **C6** | CDN cache TTL for chapters | 7 days (high cache hit, acceptable for infrequent updates) ✅ |
+| **C7** | Blobs region | Default us-east-1 (simplest for MVP, multi-region deferred) ✅ |
+| **C8** | Session cleanup strategy | Batch cleanup hourly via Netlify Functions (reduces per-request latency) ✅ |
+=======
 ## Clarifications Needed
 
 - **C1**: What is acceptable email delivery latency for verification codes? (Recommended: < 30s, non-blocking on user journey)
@@ -270,6 +339,7 @@
 4. **CDN TTL**: 7 days for chapters (suitable for infrequent updates), or shorter for agility?
 5. **Monitoring platform**: Netlify built-in sufficient, or integrate third-party (Datadog, New Relic, Grafana)?
 6. **Bookmark backend sync**: MVP scope (localStorage only) or include backend persistence?
+>>>>>>> origin/main
 
 ---
 
@@ -283,4 +353,10 @@
 ---
 
 *Specification cascade documented 2026-12-03*
+<<<<<<< HEAD
+*Owner decisions confirmed 2026-12-04*
+*Status: Ready for Implementation*
+*Next: Proceed to plan.md review, then task breakdown and implementation Phase 1*
+=======
 *Status: Draft - awaiting clarification and decision authorization*
+>>>>>>> origin/main
