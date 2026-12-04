@@ -91,9 +91,9 @@
      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
   
   --shadow-sm: 0 1px 2px rgb(224 0 122 / 8%);
-  --shadow-md: 0 4px 6px rgb(224 0 122 / 12%);
+  --shadow-md: 0 var(--spacing-xs) 6px rgb(224 0 122 / 12%);
   --shadow-lg: 0 10px 15px rgb(224 0 122 / 15%);
-  --shadow-xl: 0 20px 25px rgb(224 0 122 / 20%);
+  --shadow-xl: 0 var(--font-size-xl) 25px rgb(224 0 122 / 20%);
   
   /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
      EBOOK READER - Enhanced Contrast for Light Mode
@@ -141,7 +141,7 @@
   background: linear-gradient(135deg, rgb(255 251 254 / 98%) 0%, rgb(255 245 252 / 98%) 100%);
   border-bottom: 2px solid #FFD0EE;
   backdrop-filter: blur(10px);
-  box-shadow: 0 2px 8px rgb(224 0 122 / 10%);
+  box-shadow: 0 2px var(--spacing-sm) rgb(224 0 122 / 10%);
 }
 
 :root:not(.dark) .header__logo {
@@ -155,7 +155,7 @@
 
 :root:not(.dark) .header__nav-link:hover {
   color: #E0007A;
-  text-shadow: 0 0 8px rgb(224 0 122 / 40%);
+  text-shadow: 0 0 var(--spacing-sm) rgb(224 0 122 / 40%);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -164,8 +164,8 @@
 
 :root:not(.dark) .mobile-menu {
   background: linear-gradient(135deg, rgb(255 251 254 / 98%) 0%, rgb(255 245 252 / 98%) 100%);
-  backdrop-filter: blur(20px);
-  box-shadow: 0 4px 16px rgb(224 0 122 / 15%);
+  backdrop-filter: blur(var(--font-size-xl));
+  box-shadow: 0 var(--spacing-xs) var(--spacing-md) rgb(224 0 122 / 15%);
 }
 
 :root:not(.dark) .mobile-menu__link {
@@ -186,12 +186,12 @@
   background: linear-gradient(135deg, #E0007A, #6200DD);
   color: #FFF;
   border: none;
-  box-shadow: 0 4px 12px rgb(224 0 122 / 25%);
+  box-shadow: 0 var(--spacing-xs) var(--font-size-xs) rgb(224 0 122 / 25%);
 }
 
 :root:not(.dark) .button--primary:hover {
   background: linear-gradient(135deg, #C00068, #5000BB);
-  box-shadow: 0 6px 16px rgb(224 0 122 / 40%);
+  box-shadow: 0 6px var(--spacing-md) rgb(224 0 122 / 40%);
   transform: translateY(-1px);
 }
 
@@ -227,7 +227,7 @@
 :root:not(.dark) .button--outline:hover {
   background: linear-gradient(135deg, #E0007A, #6200DD);
   color: #FFF;
-  box-shadow: 0 4px 12px rgb(224 0 122 / 30%);
+  box-shadow: 0 var(--spacing-xs) var(--font-size-xs) rgb(224 0 122 / 30%);
 }
 
 :root:not(.dark) .button:disabled,
@@ -295,12 +295,12 @@
   background: linear-gradient(135deg, #FFF, #FFF5FC);
   border: 2px solid #FFD0EE;
   color: #2A1A2A;
-  box-shadow: 0 2px 8px rgb(224 0 122 / 12%);
+  box-shadow: 0 2px var(--spacing-sm) rgb(224 0 122 / 12%);
 }
 
 :root:not(.dark) .card:hover {
   border-color: #E0007A;
-  box-shadow: 0 8px 20px rgb(224 0 122 / 25%);
+  box-shadow: 0 var(--spacing-sm) var(--font-size-xl) rgb(224 0 122 / 25%);
   transform: translateY(-2px);
   background: linear-gradient(135deg, #FFF, #FFE8F7);
 }
@@ -325,7 +325,7 @@
 :root:not(.dark) a:hover {
   color: #C00068;
   text-decoration-color: #E0007A;
-  text-shadow: 0 0 4px rgb(224 0 122 / 30%);
+  text-shadow: 0 0 var(--spacing-xs) rgb(224 0 122 / 30%);
 }
 
 :root:not(.dark) a:visited {
@@ -348,7 +348,7 @@
 
 :root:not(.dark) .footer__link:hover {
   color: #C00068;
-  text-shadow: 0 0 4px rgb(224 0 122 / 30%);
+  text-shadow: 0 0 var(--spacing-xs) rgb(224 0 122 / 30%);
 }
 
 :root:not(.dark) .footer__tagline {
@@ -410,7 +410,7 @@
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 :root:not(.dark) blockquote {
-  border-left: 4px solid #D4008C;
+  border-left: var(--spacing-xs) solid #D4008C;
   background-color: #F5F5F5;
   color: #4A4A4A;
 }
@@ -420,8 +420,8 @@
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 :root:not(.dark) ::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
+  width: var(--font-size-xs);
+  height: var(--font-size-xs);
 }
 
 :root:not(.dark) ::-webkit-scrollbar-track {

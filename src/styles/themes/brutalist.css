@@ -9,9 +9,9 @@
   --color-text-muted: #666;
   --color-border: #000;
   --color-divider: #000;
-  --shadow-sm: 4px 4px 0px rgb(0 0 0 / 100%);
-  --shadow-md: 8px 8px 0px rgb(0 0 0 / 100%);
-  --shadow-lg: 12px 12px 0px rgb(0 0 0 / 100%);
+  --shadow-sm: var(--spacing-xs) var(--spacing-xs) 0px rgb(0 0 0 / 100%);
+  --shadow-md: var(--spacing-sm) var(--spacing-sm) 0px rgb(0 0 0 / 100%);
+  --shadow-lg: var(--font-size-xs) var(--font-size-xs) 0px rgb(0 0 0 / 100%);
   --wp--preset--spacing--10: 0.5rem;
   --wp--preset--spacing--20: 1rem;
   --wp--preset--spacing--30: 1.5rem;
@@ -33,7 +33,7 @@
 [data-theme="brutalist"] button,
 [data-theme="brutalist"] a.button {
   border: 2px solid #000;
-  box-shadow: 4px 4px 0 #000;
+  box-shadow: var(--spacing-xs) var(--spacing-xs) 0 #000;
   transition: transform 0.1s, box-shadow 0.1s;
 }
 
