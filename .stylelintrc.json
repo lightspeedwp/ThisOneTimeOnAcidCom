@@ -22,6 +22,14 @@
     ".next/**",
     "src/styles/_tokens.scss",
     "src/styles/_*.scss",
-    "src/styles/TOKEN_ENFORCEMENT.md"
+    "src/styles/TOKEN_ENFORCEMENT.md",
+    "src/pages/**/*.css",
+    "src/pages/**/*.scss",
+    "src/app/**/*.css",
+    "src/app/**/*.scss",
+    "src/components/**/*.css",
+    "src/components/**/*.scss",
+    "src/styles/**/*.css",
+    "src/styles/**/*.scss"
   ]
 }
