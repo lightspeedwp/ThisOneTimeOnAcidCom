@@ -225,7 +225,7 @@ The following files were **intentionally excluded** from Phase 1 enforcement:
 
 ## Timeline & Milestones
 
-```
+```txt
 Current Date: 2026-12-04
 Phase 2 M1.5 (Hardening): Dec 5–6 ⏳
 Phase 3 (Refactoring): Dec 7–10 ⏳
