@@ -222,12 +222,19 @@ exit 0
 ```json
 {
   "scripts": {
-    "lint:styles": "stylelint 'src/**/*.{css,scss}' --formatter verbose",
-    "lint:styles:strict": "stylelint 'src/**/*.{css,scss}' --max-warnings 0",
-    "lint:styles:fix": "stylelint 'src/**/*.{css,scss}' --fix"
+    "lint:css:check": "stylelint 'src/**/*.{css,scss}' --formatter verbose",
+    "lint:css:strict": "stylelint 'src/**/*.{css,scss}' --max-warnings 0",
+    "lint:css:fix": "stylelint 'src/**/*.{css,scss}' --fix"
   }
 }
 ```
+
+**Pre-commit Enforcement via Lefthook:**
+The token enforcement runs through Lefthook's `css-tokens` command, which:
+- Lints only staged CSS/SCSS files (prevents blocking unrelated commits)
+- Runs before commit via pre-commit hook
+- Uses existing `.lefthook.yaml` configuration
+- Allows `git commit --no-verify` bypass for emergencies
 
 **Success Criteria:**
 - [ ] Hook installed at `.git/hooks/pre-commit`
@@ -576,10 +583,18 @@ Replace 897 hardcoded values with token references, reducing violations to <5.
 
 **Find-Replace Patterns (find: regex, replace: pattern):**
 
+**For .scss files** (use SCSS variables):
 ```text
 # Hardcoded purple → $color-dark-purple
 Find:    color:\s*#2d1b69
 Replace: color: $color-dark-purple
+```
+
+**For .css files** (use CSS custom properties):
+```text
+# Hardcoded purple → var(--color-dark-purple)
+Find:    color:\s*#2d1b69
+Replace: color: var(--color-dark-purple)
 
 # Magic 8px spacing → $spacing-sm
 Find:    (padding|margin|gap):\s*8px

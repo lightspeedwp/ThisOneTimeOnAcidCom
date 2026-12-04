@@ -64,45 +64,33 @@ npm run lint:css:check
 
 Expected: Passes (since Spec 008 set it up). This is the baseline.
 
-#### **Step 2: Create Pre-commit Hook Script** (45 min)
+#### **Step 2: Enable Token Enforcement via Lefthook** (10 min)
 
-```bash
-mkdir -p .git/hooks
-cat > .git/hooks/pre-commit << 'HOOK'
-#!/bin/bash
-# Token Enforcement Pre-commit Hook
-# Prevents non-compliant CSS/SCSS from being committed
+The token enforcement hook is already configured in `.lefthook.yaml` via the `css-tokens` command. This runs stylelint on staged CSS/SCSS files only, preventing violations without blocking unrelated commits.
 
-echo "🔍 Checking CSS token compliance..."
-
-# Run stylelint on changed CSS/SCSS files
-npm run lint:css:check -- --allow-empty-input
-
-LINT_STATUS=$?
-
-if [ $LINT_STATUS -ne 0 ]; then
-  echo ""
-  echo "❌ CSS linting failed. Token violations detected:"
-  echo ""
-  echo "   Run: npm run lint:css:fix (auto-fixes most issues)"
-  echo "   Or:  npm run lint:css:check (see detailed report)"
-  echo ""
-  echo "   To bypass (not recommended):"
-  echo "   git commit --no-verify"
-  echo ""
-  echo "   Why blocked? Pre-commit enforcement prevents violations from"
-  echo "   entering the codebase. This protects design system compliance."
-  echo ""
-  exit 1
-fi
-
-echo "✅ CSS tokens compliant. Proceeding with commit."
-exit 0
-HOOK
-chmod +x .git/hooks/pre-commit
+The existing configuration:
+```yaml
+css-tokens:
+  glob: 'src/**/*.{css,scss}'
+  run: npx stylelint {staged_files}
+  skip: merge
+  description: 'Enforce CSS/SCSS token compliance'
+  stage_fixed: true
 ```
 
-#### **Step 3: Verify Hook Works** (25 min)
+**To enable it:** No changes needed—Lefthook is already integrated via `npm run postinstall`. The hook will:
+- Run stylelint on staged CSS/SCSS files only (prevents blocking docs-only commits)
+- Block commits with token violations
+- Allow `git commit --no-verify` for emergencies
+- Work alongside existing branch-name and build-check hooks
+
+Verify Lefthook is active:
+```bash
+npx lefthook install
+npx lefthook list
+```
+
+#### **Step 3: Verify Token Enforcement** (15 min)
 
 ```bash
 # Test by trying to commit a violation (create temporary test file)
@@ -112,18 +100,21 @@ TEST
 
 git add src/styles/test-violation.scss
 
-# Try to commit — should be blocked
+# Try to commit — Lefthook should block it
 git commit -m "test: This should fail"
 
-# Expected: Pre-commit hook blocks it ✅
+# Expected: Lefthook CSS enforcement blocks it ✅
 # Remove the test file
 git reset HEAD src/styles/test-violation.scss
 rm src/styles/test-violation.scss
+
+# Verify Lefthook configuration
+npx lefthook list
 ```
 
 #### **Step 4: Document the Bypass Policy** (10 min)
 
-Create `.git/hooks/PRE_COMMIT_BYPASS.md`:
+Create `docs/TOKEN_ENFORCEMENT_BYPASS_POLICY.md`:
 
 ```markdown
 # Pre-commit Hook Bypass Policy
@@ -162,23 +153,56 @@ The hook will reject your commit. Options:
 2. **Stash & bypass:** `git stash`, then `git commit --no-verify`, then `git stash pop`
 3. **Ask for help:** Violations may be false positives (new tokens not in stylelint yet)
 
-#### **Step 5: Commit Hook** (5 min)
+#### **Step 5: Commit Bypass Policy Documentation** (5 min)
+
+Add bypass policy documentation to tracked files:
 
 ```bash
-git add .git/hooks/pre-commit
-git add .git/hooks/PRE_COMMIT_BYPASS.md
-git commit -m "feat(spec-009): Add pre-commit hook for token enforcement
+# Create bypass policy documentation
+mkdir -p docs
+cat > docs/TOKEN_ENFORCEMENT_BYPASS_POLICY.md << 'POLICY'
+# CSS Token Enforcement Bypass Policy
+
+Pre-commit hooks block commits with CSS token violations via Lefthook. In emergencies only, you can bypass:
+
+```bash
+git commit --no-verify
+```
+
+**Use cases (rare):**
+- Production hotfix that must ship without refactoring
+- Reverting a commit that introduced violations
+- Working on a temporary branch (will be fixed before PR)
+
+**Never use for:**
+- Convenience (use `npm run lint:css:fix` instead)
+- Skipping mandatory design system compliance
+- Getting around team standards
+
+## Monitoring
+
+Commits with `--no-verify` can be found in git history:
+```bash
+git log --all --oneline | grep -i "no-verify"
+```
+
+Excessive bypasses should trigger team review.
+
+---
+
+**More info:** See `.lefthook.yaml` for the `css-tokens` hook configuration.
+POLICY
+
+git add docs/TOKEN_ENFORCEMENT_BYPASS_POLICY.md
+git commit -m "docs(spec-009): Add CSS token enforcement bypass policy
 
 Implements Phase 1 Milestone M1.4
 
-Pre-commit hook now blocks commits with CSS token violations.
-- Runs stylelint before each commit
-- Prevents hardcoded colors, spacing values, font sizes
-- --no-verify bypass available for emergencies only
-- Audit trail documented in PRE_COMMIT_BYPASS.md
-
-This ensures no violations enter the codebase while development
-continues on stylesheet refactoring (Phase 3).
+Documents when and how to bypass CSS token enforcement via Lefthook:
+- Bypass mechanism: git commit --no-verify
+- Intended for emergencies only
+- Team review recommended for excessive bypasses
+- Lefthook css-tokens hook enforces staged file scanning
 
 Co-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01CADHZhSt75SRFmLWQ6ABKX"
@@ -190,14 +214,15 @@ Claude-Session: https://claude.ai/code/session_01CADHZhSt75SRFmLWQ6ABKX"
 
 After completing Phase 1 M1.4, verify:
 
-- [ ] Pre-commit hook script exists: `.git/hooks/pre-commit`
-- [ ] Hook is executable: `ls -la .git/hooks/pre-commit` shows `x` flag
-- [ ] `npm run lint:css:check` passes
-- [ ] Hook blocks commits with violations
-- [ ] Hook allows compliant commits
-- [ ] `--no-verify` bypass works
-- [ ] Bypass documentation clear and committed
+- [ ] Lefthook is active: `npx lefthook list` shows `css-tokens` command
+- [ ] `.lefthook.yaml` has `css-tokens` configured for staged files only
+- [ ] `npm run lint:css:check` passes (global check)
+- [ ] Hook blocks staged violations: test with temporary violation file
+- [ ] Hook allows compliant staged commits
+- [ ] `git commit --no-verify` bypass works
+- [ ] Bypass policy documented: `docs/TOKEN_ENFORCEMENT_BYPASS_POLICY.md` committed
 - [ ] Commit on `feat/spec-009-sass-token-implementation` branch
+- [ ] `.stylelintrc.json` excludes component CSS until Phase 2/3 refactor
 
 ---
 

@@ -29,6 +29,9 @@
     ".next/**",
     "src/styles/_tokens.scss",
     "src/styles/_*.scss",
-    "src/styles/TOKEN_ENFORCEMENT.md"
+    "src/styles/TOKEN_ENFORCEMENT.md",
+    "src/**/*.css",
+    "src/**/*.module.css",
+    "src/app/**"
   ]
 }
