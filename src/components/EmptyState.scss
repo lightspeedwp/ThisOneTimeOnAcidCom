@@ -5,20 +5,25 @@
  * Responsive and accessible with clear visual hierarchy.
  */
 
+@import '../styles/spacing';
+@import '../styles/typography';
+@import '../styles/colors';
+@import '../styles/dimensions';
+
 .empty-state {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 3rem 2rem;
+  padding: $spacing-12 $spacing-8;
   min-height: 400px;
-  color: #2d3748;
+  color: $color-secondary-text-dark;
 }
 
 .empty-state-icon {
-  font-size: 3.5rem;
-  margin-bottom: 1.5rem;
+  font-size: $font-heading-size-48;
+  margin-bottom: $spacing-12;
   display: block;
   animation: float 3s ease-in-out infinite;
 }
@@ -40,26 +45,26 @@
 }
 
 .empty-state-title {
-  margin: 0 0 0.75rem 0;
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: #1a202c;
-  line-height: 1.2;
+  margin: 0 0 $spacing-6 0;
+  font-size: $font-heading-size-40;
+  font-weight: $font-heading-weight-700;
+  color: $color-primary-text-dark;
+  line-height: $line-height-tight;
 }
 
 .empty-state-message {
-  margin: 0 0 1rem 0;
-  font-size: 1.0625rem;
-  color: #718096;
-  line-height: 1.6;
+  margin: 0 0 $spacing-8 0;
+  font-size: $font-body-size-18;
+  color: $color-secondary-text-dark;
+  line-height: $line-height-normal;
   max-width: 400px;
 }
 
 .empty-state-hint {
-  margin: 0 0 2rem 0;
-  font-size: 0.95rem;
-  color: #a0aec0;
-  line-height: 1.5;
+  margin: 0 0 $spacing-16 0;
+  font-size: $font-body-size-14;
+  color: $color-tertiary-text-dark;
+  line-height: $line-height-normal;
   max-width: 400px;
   font-style: italic;
 }
@@ -67,54 +72,54 @@
 .empty-state-action {
   display: flex;
   justify-content: center;
-  gap: 1rem;
+  gap: $spacing-8;
   flex-wrap: wrap;
 }
 
 .empty-state-button {
   min-width: 200px;
-  min-height: 44px;
-  padding: 0.875rem 1.5rem;
-  background-color: #0066cc;
-  color: #fff;
+  min-height: $spacing-20;
+  padding: $spacing-6 $spacing-12;
+  background-color: $color-accent-pink;
+  color: $color-warm-cream;
   border: none;
-  border-radius: 4px;
-  font-size: 1rem;
-  font-weight: 600;
+  border-radius: $border-radius-small;
+  font-size: $font-body-size-16;
+  font-weight: $font-ui-weight-600;
   cursor: pointer;
   text-decoration: none;
-  transition: all 0.2s;
+  transition: all $transition-duration-normal;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
 .empty-state-button:hover {
-  background-color: #0052a3;
-  box-shadow: 0 2px 8px rgba(0, 102, 204, 0.3);
+  background-color: lighten($color-accent-pink, 15%);
+  box-shadow: $shadow-depth-2;
 }
 
 .empty-state-button:active {
-  background-color: #004a94;
+  background-color: darken($color-accent-pink, 10%);
 }
 
 /* Mobile */
 @media (max-width: 767px) {
   .empty-state {
-    padding: 2rem 1rem;
+    padding: $spacing-12 $spacing-8;
     min-height: 300px;
   }
 
   .empty-state-icon {
-    font-size: 3rem;
+    font-size: $font-heading-size-48;
   }
 
   .empty-state-title {
-    font-size: 1.5rem;
+    font-size: $font-heading-size-32;
   }
 
   .empty-state-message {
-    font-size: 1rem;
+    font-size: $font-body-size-16;
   }
 
   .empty-state-button {
@@ -126,18 +131,18 @@
 /* Dark Mode */
 @media (prefers-color-scheme: dark) {
   .empty-state {
-    color: #cbd5e0;
+    color: $color-secondary-text-dark;
   }
 
   .empty-state-title {
-    color: #e2e8f0;
+    color: $color-primary-text-dark;
   }
 
   .empty-state-message {
-    color: #a0aec0;
+    color: $color-secondary-text-dark;
   }
 
   .empty-state-hint {
-    color: #718096;
+    color: $color-tertiary-text-dark;
   }
 }
