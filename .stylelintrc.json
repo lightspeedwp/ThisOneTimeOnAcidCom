@@ -27,7 +27,8 @@
     "dist/**",
     "build/**",
     ".next/**",
-    "src/styles/**",
-    "src/**/*.css"
+    "src/styles/_tokens.scss",
+    "src/styles/_*.scss",
+    "src/styles/TOKEN_ENFORCEMENT.md"
   ]
 }
