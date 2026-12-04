@@ -6,8 +6,16 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// Design token mappings
+// Design token mappings (ordered by priority: typography → colors → spacing)
 const TOKEN_MAPPINGS = {
+  // Note: 16px and 24px are intentionally omitted to avoid ambiguity with spacing tokens
+  // In cases where 16px or 24px are used as font-size, manual updates may be needed
+  typography: {
+    '12px': 'var(--font-size-xs)',
+    '14px': 'var(--font-size-sm)',
+    '18px': 'var(--font-size-lg)',
+    '20px': 'var(--font-size-xl)',
+  },
   colors: {
     '#1a1a2e': 'var(--color-deepest-dark)',
     '#16213e': 'var(--color-dark-purple)',
@@ -35,19 +43,49 @@ function migrateFile(filePath) {
     let originalContent = content;
     let changes = 0;
 
-    // Apply token mappings
-    for (const [oldValue, newValue] of Object.entries(TOKEN_MAPPINGS.colors)) {
-      const regex = new RegExp(oldValue.replace(/#/g, '\\#'), 'g');
+    // FIX #3: Process in priority order (typography → colors → spacing)
+    // This prevents font-size values like 16px from being replaced as spacing tokens
+
+    // 1. Typography tokens (highest priority)
+    for (const [oldValue, newValue] of Object.entries(TOKEN_MAPPINGS.typography)) {
+      const escapedValue = oldValue.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      // Match complete values only: not preceded/followed by digits
+      const regex = new RegExp(`(?<!\\d)${escapedValue}(?!\\d)`, 'g');
       if (regex.test(content)) {
         content = content.replace(regex, newValue);
         changes++;
       }
     }
 
+    // 2. Color tokens (FIX #1: add lookahead for hex digits to prevent 8-digit color matching)
+    for (const [oldValue, newValue] of Object.entries(TOKEN_MAPPINGS.colors)) {
+      // Escape # and add negative lookahead for hex digits to avoid matching as prefix of #1a1a2eff
+      const regex = new RegExp(oldValue.replace(/#/g, '\\#') + '(?![0-9a-f])', 'g');
+      if (regex.test(content)) {
+        content = content.replace(regex, newValue);
+        changes++;
+      }
+    }
+
+    // 3. Negative spacing values (FIX #4: convert -8px to calc(-1 * var(...)) instead of -var(...))
     for (const [oldValue, newValue] of Object.entries(TOKEN_MAPPINGS.spacing)) {
-      // Use negative lookbehind/lookahead to avoid matching within larger numbers (e.g., 8px in 768px)
+      // Match negative spacing: -4px, -8px, etc. and replace with calc(-1 * var(...))
+      const negValue = '-' + oldValue;
+      const escapedValue = negValue.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const negRegex = new RegExp(escapedValue, 'g');
+      if (negRegex.test(content)) {
+        const calcValue = `calc(-1 * ${newValue})`;
+        content = content.replace(negRegex, calcValue);
+        changes++;
+      }
+    }
+
+    // 4. Positive spacing tokens (FIX #2: use complete boundary matching with lookbehind/lookahead)
+    for (const [oldValue, newValue] of Object.entries(TOKEN_MAPPINGS.spacing)) {
       const escapedValue = oldValue.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const regex = new RegExp(`(?<!\\d)${escapedValue}(?!\\d)`, 'g');
+      // Negative lookbehind/lookahead prevents matching within larger numbers (e.g., 8px in 768px)
+      // Also prevents matching the negative value we just handled (-8px)
+      const regex = new RegExp(`(?<!\\d|-)${escapedValue}(?!\\d)`, 'g');
       if (regex.test(content)) {
         content = content.replace(regex, newValue);
         changes++;
