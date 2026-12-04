@@ -45,7 +45,9 @@ export async function logDeliveryMetric(metric: DeliveryMetric): Promise<void> {
   const now = new Date();
   const expiresAt = new Date(now.getTime() + METRICS_TTL_MS);
 
-  const key = `email-metrics/${metric.timestamp}/${metric.messageId}`;
+  const dateStr = metric.timestamp.split('T')[0];
+  const uniqueId = `${metric.messageId}_${metric.status}_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+  const key = `email-metrics/${dateStr}/${uniqueId}`;
   await store.setWithTtl(key, metric, expiresAt);
 }
 
@@ -158,12 +160,12 @@ export async function getDeliveryStats(date: Date): Promise<DeliveryStats> {
     ? Math.round((slaMetrics.length / delivered) * 100)
     : undefined;
 
-  const bounceRate = delivered > 0
-    ? Math.round((bounced / delivered) * 100)
+  const bounceRate = total > 0
+    ? Math.round((bounced / total) * 100)
     : undefined;
 
-  const complaintRate = delivered > 0
-    ? Math.round((complained / delivered) * 100)
+  const complaintRate = total > 0
+    ? Math.round((complained / total) * 100)
     : undefined;
 
   return {
