@@ -25,11 +25,13 @@
 }
 
 /* Intensity variants */
+/* Intensity variants */
 .glitch-hover--subtle::before  { opacity: 0.5; }
 .glitch-hover--subtle::after   { opacity: 0.5; }
 .glitch-hover--strong::before  { opacity: 1; }
 .glitch-hover--strong::after   { opacity: 1; }
 
+/* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   .glitch-hover--active::before,
   .glitch-hover--active::after {

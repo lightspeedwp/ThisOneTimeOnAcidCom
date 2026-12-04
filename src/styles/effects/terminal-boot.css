@@ -25,6 +25,8 @@
   animation: terminalScanSweep 1.2s linear forwards;
 }
 
+/* Dark Mode - handled via CSS custom property theme switching */
+
 /* Terminal text reveal — clip-path wipe for key headings */
 @keyframes terminalReveal {
   0% {
