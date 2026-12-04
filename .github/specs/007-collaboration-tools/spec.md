@@ -243,7 +243,7 @@ See `.github/specs/007-collaboration-tools/DECISIONS.md` for detailed cascade im
 ### Decision 1: Multi-Author Model → **CO-AUTHOR INVITE (MVP)**
 
 **Selected Option**: Co-author invite model  
-**Rationale**: 
+**Rationale**:
 - Aligns with Spec 005 4-role RBAC (Owner invites Editor-role users)
 - Respects Spec 006 device limits (each co-author maintains separate session)
 - Manageable Phase 1 scope (single owner, multiple invitees)

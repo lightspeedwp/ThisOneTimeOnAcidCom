@@ -10,7 +10,7 @@
 
 ## Task Execution Flow
 
-```
+```text
 Milestone 1.1 (Invite System)
   ├─ 1.1.1: Invite token schema & generation
   ├─ 1.1.2: Invite acceptance API endpoint
@@ -773,7 +773,7 @@ Milestone 1.5 (Testing) [depends on 1.1–1.4 ✓]
 ## Task Sequencing & Parallelization
 
 **Critical Path** (sequential, blocks other work):
-```
+```text
 1.1.1 → 1.1.2 → 1.1.3 → 1.1.4 → (1.2.1–1.2.5 start)
                                   → (1.3.1–1.3.5 start)
                                   → (1.4.1–1.4.4 start)

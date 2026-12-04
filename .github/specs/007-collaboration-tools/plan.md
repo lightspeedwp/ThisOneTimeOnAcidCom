@@ -277,7 +277,7 @@ Collaboration Tools is implemented in **3 phases**, each building on verified Sp
 
 ## Dependency Map
 
-```
+```text
 Spec 005 (Reader Access)        Spec 006 (Session Management)
       ↓                                ↓
    RBAC Model ─────────────→ Co-Author Access Control
@@ -367,7 +367,7 @@ The critical path (longest chain of dependencies) is:
 
 ## Timeline & Milestones
 
-```
+```text
 Week 1–2:   Phase 1.1 (Invite System)
 Week 3–5:   Phase 1.2 (4-State Workflow) [depends on 1.1]
 Week 6–8:   Phase 1.3 (Editing) [depends on 1.1, 1.2]
