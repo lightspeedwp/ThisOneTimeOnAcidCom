@@ -28,8 +28,6 @@
     "build/**",
     ".next/**",
     "src/styles/**",
-    "src/components/**/*.css",
-    "src/pages/**/*.css",
-    "src/app/**/*.css"
+    "src/**/*.css"
   ]
 }
