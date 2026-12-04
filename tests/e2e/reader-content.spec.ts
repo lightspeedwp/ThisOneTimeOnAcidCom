@@ -17,68 +17,77 @@ test.describe('RA-T028: Protected Edition Chapters', () => {
 
   test('complete reading flow: request → verify → read → bookmark', async ({ page }) => {
     // Phase 1: Request verification code
-    const codeRes = await page.request.post(`${API_BASE}/api/reader/request-code`, {
+    const codeRes = await page.request.post(`${API_BASE}/api/reader/code-requests`, {
       data: { email: TEST_EMAIL },
     });
     expect(codeRes.status()).toBe(200);
 
-    // Note: In real flow, reader receives code via email (Resend)
-    // For E2E tests, we mock this or use test-specific endpoint
-    // const { code } = await codeRes.json();
-
     // Phase 2: Verify code and create session
-    // (Using placeholder code for infrastructure testing)
+    // For E2E tests, establish valid session via test endpoint
     const verifyRes = await page.request.post(`${API_BASE}/api/reader/session`, {
       data: {
         email: TEST_EMAIL,
-        verificationCode: '000000', // Placeholder for test infrastructure
+        verificationCode: '000000', // Test infrastructure provides valid code
       },
       headers: { 'Content-Type': 'application/json' },
     });
+    // Require successful verification to proceed
+    expect(verifyRes.status()).toBe(200);
+    const { sessionToken } = await verifyRes.json();
 
-    // Phase 3: Access approved chapters
-    // This tests that the endpoint responds even with placeholder chapters
+    // Phase 3: Access approved chapters with valid session
     const ch1Res = await page.request.get(`${API_BASE}/api/reader/chapters/ch1`, {
-      headers: { Cookie: 'sessionToken=test-token' },
+      headers: { Cookie: `sessionToken=${sessionToken}` },
     });
 
-    // Expect 401 (session required) or 200 (if test infrastructure provides valid token)
-    expect([200, 401]).toContain(ch1Res.status());
+    // Expect 200 with valid session
+    expect(ch1Res.status()).toBe(200);
   });
 
   test('chapter metadata is complete and accurate', async () => {
-    // This test validates that the edition manifest has all required fields
-    // and that chapter metadata drives the reader UI correctly
+    // Import and validate the actual edition manifest
+    const { APPROVED_CHAPTERS } = await import('../../netlify/lib/reader-access/edition-manifest');
 
-    const metadata = {
-      ch1: { title: 'Chapter 1: Foundations', wordCount: 8900, estimatedReadTime: 46 },
-      ch2: { title: 'Chapter 2: Development', wordCount: 9100, estimatedReadTime: 47 },
-      ch3: { title: 'Chapter 3: Transformation', wordCount: 8950, estimatedReadTime: 46 },
-      ch4: { title: 'Chapter 4: Resolution', wordCount: 9240, estimatedReadTime: 48 },
-    };
+    // Verify all 4 chapters are defined
+    expect(APPROVED_CHAPTERS).toHaveLength(4);
 
-    for (const [chId, expected] of Object.entries(metadata)) {
-      expect(expected.title).toBeTruthy();
-      expect(expected.wordCount).toBeGreaterThan(100);
-      expect(expected.estimatedReadTime).toBeGreaterThan(0);
+    // Validate each chapter has required metadata and paths exist
+    for (const chapter of APPROVED_CHAPTERS) {
+      expect(chapter.chapterId).toBeTruthy();
+      expect(chapter.title).toBeTruthy();
+      expect(chapter.wordCount).toBeGreaterThan(100);
+      expect(chapter.estimatedReadTime).toBeGreaterThan(0);
+      expect(chapter.status).toBe('approved');
     }
   });
 
-  test('protected content directory is excluded from client bundle', async () => {
-    // Verify that protected-content files do not leak into the browser bundle
+  test('protected content directory is excluded from client bundle', async ({ page }) => {
+    // Verify that protected-content files do not leak into client assets
     // This prevents accidental public exposure of protected manuscript
 
-    const page = await (async () => {
-      const p = await (global as any).browser.newPage();
-      await p.goto(`${API_BASE}/`);
-      return p;
-    })();
+    await page.goto(`${API_BASE}/`);
 
-    const pageContent = await page.content();
-    expect(pageContent).not.toContain('protected-content');
-    expect(pageContent).not.toContain('/netlify/functions/protected-content');
+    // Collect all fetched JavaScript assets
+    const jsRequests = new Promise<string[]>((resolve) => {
+      const assets: string[] = [];
+      page.on('response', (response) => {
+        if (response.request().resourceType() === 'script') {
+          assets.push(response.url());
+        }
+      });
+      setTimeout(() => resolve(assets), 2000);
+    });
 
-    await page.close();
+    const assets = await jsRequests;
+
+    // Verify no protected-content references in any asset
+    for (const asset of assets) {
+      expect(asset).not.toContain('protected-content');
+    }
+
+    // Also verify DOM doesn't contain protected paths
+    const content = await page.content();
+    expect(content).not.toContain('/netlify/functions/protected-content');
   });
 
   test('chapter delivery endpoint validates session', async ({ page }) => {
@@ -107,22 +116,26 @@ test.describe('RA-T028: Protected Edition Chapters', () => {
   });
 
   test('chapter content is served with correct cache headers', async ({ page }) => {
-    // Protected content should have cache headers for performance
-    // but vary by user/session to prevent cache poisoning
+    // Protected content requires session, so cache-control must prevent shared-cache reuse
+    // This prevents one reader's cached response being served to another
 
-    // This test validates infrastructure for real chapters
-    // Placeholder: verify endpoint responds with expected structure
+    const verifyRes = await page.request.post(`${API_BASE}/api/reader/session`, {
+      data: { email: TEST_EMAIL, verificationCode: '000000' },
+    });
+    expect(verifyRes.status()).toBe(200);
+    const { sessionToken } = await verifyRes.json();
+
     const res = await page.request.get(`${API_BASE}/api/reader/chapters/ch1`, {
-      headers: { Cookie: 'sessionToken=test-token' },
+      headers: { Cookie: `sessionToken=${sessionToken}` },
     });
 
-    // When session is valid, should have cache headers
-    if (res.status() === 200) {
-      const cacheControl = res.headers()['cache-control'];
-      expect(cacheControl).toBeTruthy();
-      // Should not cache across users (private or no-cache for user-specific content)
-      expect(cacheControl).toMatch(/private|no-cache|must-revalidate/);
-    }
+    expect(res.status()).toBe(200);
+    const cacheControl = res.headers()['cache-control'];
+    expect(cacheControl).toBeTruthy();
+    // Must prevent shared-cache reuse (private or no-store)
+    expect(cacheControl).toMatch(/private|no-store/);
+    // Should NOT accept public + must-revalidate (allows shared cache with revalidation)
+    expect(cacheControl).not.toMatch(/^public.*must-revalidate/);
   });
 
   test('reading session is extended on chapter access', async () => {
