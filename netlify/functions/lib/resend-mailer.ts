@@ -47,7 +47,7 @@ const QUEUE_TTL_MS = 24 * 60 * 60 * 1000; // 24-hour queue retention
 export async function sendEmailViaResend(request: EmailRequest): Promise<EmailDeliveryResult> {
   const resendApiKey = process.env.RESEND_API_KEY;
   if (!resendApiKey) {
-    throw new Error('RESEND_API_KEY not configured');
+    return queueEmailForRetry(request);
   }
 
   try {

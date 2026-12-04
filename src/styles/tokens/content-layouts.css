@@ -162,7 +162,7 @@
 }
 
 .content-section--callout {
-  border-left: 4px solid transparent;
+  border-left: var(--spacing-xs) solid transparent;
   border-radius: var(--wp--preset--border-radius--lg);
   margin: var(--wp--preset--spacing--fluid-lg) 0;
 }
