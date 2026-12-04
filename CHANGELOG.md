@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **EbookPage ReaderAccessGate integration** — Refactored EbookPage to use ReaderAccessGate component for access control. Unauthenticated users now see the email verification form (request-pending state) instead of being redirected. Component handles URL params via `useParams()` to extract chapterId and passes it to ReaderAccessGate, which manages session validation, chapter loading, and display. Enables E2E test coverage for the reader access flow by properly displaying the access form for unauthenticated users.
 - **EbookPage dynamic chapter routing** — Added `/ebook/:chapterId` dynamic route to enable RESTful chapter access for E2E tests. Maps between URL format (`chapter-1`) and internal ID format (`ch1`) via `mapChapterIdToInternal()` and `mapChapterIdToUrl()`. Component reads URL params via `useParams()`, syncs chapter state when URL changes, and updates URL on chapter navigation. Maintains backward compatibility with existing `/ebook` route and query parameter support.
 
 ### Added
