@@ -188,7 +188,7 @@ html.dark .ebook-nav-button {
 html[data-theme="dark"] .ebook-nav-button:hover:not(:disabled),
 html.dark .ebook-nav-button:hover:not(:disabled) {
   background-color: #0052a3;
-  box-shadow: 0 2px 8px rgba(0, 102, 204, 0.3);
+  box-shadow: 0 2px var(--spacing-sm) rgba(0, 102, 204, 0.3);
 }
 
 html[data-theme="dark"] .ebook-nav-button:disabled,
