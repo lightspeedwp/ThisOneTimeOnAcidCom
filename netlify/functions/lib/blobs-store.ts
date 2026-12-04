@@ -185,7 +185,8 @@ export function getStore(): BlobsStore {
 export const TTL = {
   VERIFICATION_TOKEN: 24 * 60 * 60, // 24 hours
   SESSION_TOKEN: 30 * 24 * 60 * 60, // 30 days
-  TEMPORARY_DATA: 60 * 60, // 1 hour (for temp records)} as const;
+  TEMPORARY_DATA: 60 * 60, // 1 hour (for temp records)
+} as const;
 
 /**
  * Key format helpers for consistent namespacing.
