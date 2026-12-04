@@ -158,6 +158,17 @@
   to = "/index.html"
   status = 200
 
+# Spec 008 P2: Email queue processor scheduled functions
+# Business hours: every 5 minutes (9am–5pm, Mon–Fri)
+[[functions]]
+  name = "process-email-queue"
+  schedule = "*/5 9-17 * * 1-5"
+
+# Off-hours: every 30 minutes (rest of day + weekends)
+[[functions]]
+  name = "process-email-queue"
+  schedule = "*/30 * * * *"
+
 # Optimize images
 [build.processing]
   skip_processing = false

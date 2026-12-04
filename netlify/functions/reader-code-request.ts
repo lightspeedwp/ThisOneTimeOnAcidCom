@@ -6,7 +6,8 @@
 import { createJsonResponse, responses } from '../lib/reader-access/responses';
 import { createVerificationCode, generateCode } from '../lib/reader-access/codes';
 import { storeCode, deleteCode } from '../lib/reader-access/store';
-import { MailgunMailer } from '../lib/reader-access/mailer';
+import { sendEmailViaResend } from '../lib/reader-access/resend-mailer';
+import { buildVerificationEmail } from '../lib/reader-access/email-templates';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -86,14 +87,24 @@ export default async function handler(
       maxAttempts: verificationCode.maxAttempts,
     });
 
-    // Send via Mailgun
-    const mailer = new MailgunMailer({
-      apiKey: process.env.MAILGUN_API_KEY || '',
-      domain: process.env.MAILGUN_DOMAIN || '',
-      fromAddress: process.env.MAILGUN_FROM || 'noreply@thisonetimeonacidcom.com',
+    // Build verification email with 10-minute expiry (matches code TTL)
+    const emailBody = buildVerificationEmail({
+      recipientEmail: email,
+      verificationLink: `https://thisonetimeonacid.com/verify?code=${code}`,
+      expiryMinutes: 10,
     });
 
-    const emailResult = await mailer.sendVerificationCode(email, code, '10 minutes');
+    // Send via Resend (with automatic queue fallback on failure)
+    const emailResult = await sendEmailViaResend({
+      to: email,
+      subject: emailBody.subject,
+      html: emailBody.html,
+      text: emailBody.text,
+      tags: {
+        type: 'verification',
+        source: 'reader-access',
+      },
+    });
 
     // Return response based on email result
     if (emailResult.status === 'accepted') {
@@ -103,10 +114,15 @@ export default async function handler(
         responses.received(verificationCode.expiresAt),
         202
       );
-    } else if (emailResult.status === 'uncertain') {
-      return createJsonResponse(responses.uncertain(), 502);
+    } else if (emailResult.status === 'queued') {
+      // Email queued for retry (Resend rate limited or temporarily unavailable)
+      emailRateLimits.set(normalizedEmail, Date.now());
+      return createJsonResponse(
+        responses.received(verificationCode.expiresAt),
+        202
+      );
     } else {
-      return createJsonResponse(responses.invalid(), 400);
+      return createJsonResponse(responses.uncertain(), 502);
     }
   } catch (err) {
     if (err instanceof SyntaxError) {
