@@ -1,0 +1,72 @@
+{
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "[scss]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.stylelint": true
+    }
+  },
+  "scss.lint.enable": true,
+  "scss.validate": true,
+  "scss.showErrors": true,
+  "[css]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.stylelint": true
+    }
+  },
+  "css.lint.enable": true,
+  "css.validate": true,
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/.git": true
+  },
+  "files.associations": {
+    "*.scss": "scss",
+    "*.css": "css"
+  },
+  "[SCSS]": {
+    "editor.suggest.showKeywords": true,
+    "editor.suggest.showIcons": true
+  },
+  "editor.suggest.snippetsPreventQuickSuggestions": false,
+  "editor.quickSuggestions": {
+    "other": true,
+    "comments": false,
+    "strings": false
+  },
+  "emmet.syntaxProfiles": {
+    "scss": "css",
+    "css": "css"
+  },
+  "emmet.preferences": {
+    "bem.enabled": true,
+    "output.format": "html"
+  },
+  "diffEditor.ignoreTrimWhitespace": false,
+  "editor.trimAutoWhitespace": true,
+  "editor.renderWhitespace": "selection",
+  "files.trimFinalNewlines": true,
+  "files.trimTrailingWhitespace": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.stylelint": true,
+    "source.fixAll.prettier": true
+  },
+  "stylelint.enable": true,
+  "stylelint.validate": [
+    "css",
+    "scss"
+  ],
+  "stylelint.packageManager": "npm",
+  "css.lint.validProperties": [
+    "composes"
+  ],
+  "scss.showErrors": true,
+  "editor.linkedEditing": true,
+  "editor.formatOnPaste": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode"
+}
