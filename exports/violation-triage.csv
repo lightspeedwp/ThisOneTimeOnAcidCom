@@ -1,0 +1,11 @@
+File Path,Total Violations,Hardcoded Colors,Magic Numbers,Font References,Shadows,Borders,Spacing,Font Size,Other,Severity (Errors),Severity (Warnings),Effort Hours,Priority Level,Priority Score,Assigned To,Status,Notes
+src/components/BookmarksList.scss,0,0,0,0,0,0,0,0,0,0,0,0,P3,0.0,,Backlog,Phase 1 compliant - monitor for M1.5 rules
+src/components/DuplicateSubscriptionError.css,0,0,0,0,0,0,0,0,0,0,0,0,P3,0.0,,Backlog,Phase 1 excluded from enforcement - review in Phase 3
+src/components/ShareButton.css,0,0,0,0,0,0,0,0,0,0,0,0,P3,0.0,,Backlog,Phase 1 excluded from enforcement - review in Phase 3
+src/styles/_colors.scss,0,0,0,0,0,0,0,0,0,0,0,0,P3,0.0,,Backlog,Token definitions - excluded from enforcement
+src/styles/_spacing.scss,0,0,0,0,0,0,0,0,0,0,0,0,P3,0.0,,Backlog,Token definitions - excluded from enforcement
+src/styles/_typography.scss,0,0,0,0,0,0,0,0,0,0,0,0,P3,0.0,,Backlog,Token definitions - excluded from enforcement
+src/styles/blocks/button.css,0,0,0,0,0,0,0,0,0,0,0,0,P3,0.0,,Backlog,Phase 1 excluded from enforcement - review in Phase 3
+src/styles/blocks/header.css,0,0,0,0,0,0,0,0,0,0,0,0,P3,0.0,,Backlog,Phase 1 excluded from enforcement - review in Phase 3
+src/styles/blocks/footer.css,0,0,0,0,0,0,0,0,0,0,0,0,P3,0.0,,Backlog,Phase 1 excluded from enforcement - review in Phase 3
+src/styles/components/navigation.css,0,0,0,0,0,0,0,0,0,0,0,0,P3,0.0,,Backlog,Phase 1 excluded from enforcement - review in Phase 3

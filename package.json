@@ -32,6 +32,7 @@
     "validate:push-branch": "node scripts/validate-push-branch.js",
     "lint:css": "stylelint 'src/**/*.{css,scss}' --fix",
     "lint:css:check": "stylelint 'src/**/*.{css,scss}'",
+    "audit:tokens": "node scripts/token-audit.js",
     "postinstall": "git rev-parse --git-dir >/dev/null 2>&1 || exit 0; lefthook install"
   },
   "dependencies": {

@@ -18,7 +18,11 @@
       {
         "enforceColors": true,
         "enforceSpacing": true,
-        "enforceFontSize": true
+        "enforceFontSize": true,
+        "enforceShadows": true,
+        "enforceBorders": true,
+        "enforceZIndex": true,
+        "enforceTransitions": true
       }
     ]
   },
