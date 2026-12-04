@@ -39,14 +39,14 @@
     },
     {
       "search": "padding: 16px",
-      "replace": "padding: var(--spacing-lg)",
+      "replace": "padding: var(--spacing-md)",
       "category": "padding",
       "context": "Card padding",
       "files": ["Card.jsx", "Modal.jsx"]
     },
     {
       "search": "gap: 8px",
-      "replace": "gap: var(--spacing-md)",
+      "replace": "gap: var(--spacing-sm)",
       "category": "gap",
       "context": "Flex gap between items",
       "files": ["Button.jsx", "Form.jsx"]

@@ -32,10 +32,11 @@ function migrateFile(filePath) {
     .filter(rule => !rule.files || rule.files.includes(fileName));
 
   for (const rule of allReplacements) {
-    // Convert search string to regex with word boundaries (escape special regex chars)
+    // Convert search string to regex with CSS-aware boundaries (escape special regex chars)
     const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const escapedSearch = escapeRegex(rule.search);
-    const searchRegex = new RegExp(`\\b${escapedSearch}\\b`, 'g');
+    // Use CSS-aware boundaries: match when surrounded by whitespace, punctuation, or CSS syntax
+    const searchRegex = new RegExp(`(?<![\\w\\-#])${escapedSearch}(?![\\w\\-#])`, 'g');
 
     if (searchRegex.test(content)) {
       const count = (content.match(searchRegex) || []).length;
