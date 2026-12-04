@@ -115,30 +115,47 @@ A single source of truth for design tokens (colors, spacing, typography, shadows
 ### Functional Criteria
 
 | # | Criterion | Measurement | Pass/Fail |
+
 |---|-----------|-------------|-----------|
+
 | 1 | All CSS generated from SASS | No hand-written CSS rules outside token system | ✓ |
+
 | 2 | Zero visual regression | Pixel-perfect visual match with current shadcn theme | ✓ |
+
 | 3 | Tokens centralized | All design values live in `src/styles/_tokens.scss` | ✓ |
+
 | 4 | Build fails on non-compliance | CI rejects CSS with hardcoded values or missing tokens | ✓ |
+
 | 5 | Linting enforced | Pre-commit hook runs stylelint; developers can't bypass | ✓ |
+
 | 6 | Token taxonomy documented | README explains naming conventions and usage patterns | ✓ |
 
 ### Non-Functional Criteria
 
 | # | Criterion | Target | Notes |
+
 |---|-----------|--------|-------|
+
 | 7 | Build time impact | ≤ 2% increase | Compilation overhead acceptable |
+
 | 8 | Bundle size | ≤ 2% change | Generated CSS should not bloat |
+
 | 9 | TypeScript integration | Optional; nice-to-have | Allow tokens in JS as `const` exports |
+
 | 10 | Accessibility preserved | WCAG 2.2 AA | No contrast or semantic changes |
 
 ### Developer Experience
 
 | # | Criterion | Implementation |
+
 |---|-----------|----------------|
+
 | 11 | Clear guidelines | Docs explain how to use tokens vs. create new ones |
+
 | 12 | Easy to extend | Adding a color takes < 2 minutes (add to `_tokens.scss`, done) |
+
 | 13 | Discoverable tokens | Token list in README or generated docs site |
+
 | 14 | IDE support | SCSS variables autocomplete in editor |
 
 ---
@@ -171,11 +188,17 @@ A single source of truth for design tokens (colors, spacing, typography, shadows
 ### Dependencies
 
 | Dependency | Type | Status | Notes |
+
 |------------|------|--------|-------|
+
 | Node.js / npm | Infrastructure | ✓ | Already in place |
+
 | SASS compiler | Build | ⚠️ Required | `sass` or `node-sass` package |
+
 | stylelint | Build | ⚠️ Required | CSS linting validation |
+
 | GitHub Actions CI | Infrastructure | ✓ | Needed for build validation |
+
 | shadcn/ui theme values | Data | ✓ | Extract from current CSS |
 
 ---
@@ -184,7 +207,7 @@ A single source of truth for design tokens (colors, spacing, typography, shadows
 
 ### High-Level Architecture
 
-```
+```text
 src/styles/
 ├── _tokens.scss           ← Central token definitions
 │   ├── colors
@@ -197,7 +220,7 @@ src/styles/
 ├── components/            ← Component-specific styles (future)
 ├── default-shadcn-theme.scss  ← Compiled from tokens
 └── README.md              ← Token documentation
-```
+```text
 
 ### Token File Example Structure
 
@@ -226,7 +249,7 @@ $font-size-base: 1rem;
 $shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
 $shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
 // ...
-```
+```text
 
 ### Implementation Phases
 
@@ -256,12 +279,19 @@ $shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
 ## Success Metrics & KPIs
 
 | Metric | Target | Measurement |
+
 |--------|--------|-------------|
+
 | **CSS Lines Removed** | > 30% reduction in hand-written CSS | Line count before/after |
+
 | **Build Pass Rate** | 100% | CI/CD enforces token compliance |
+
 | **Visual Regression** | 0 bugs | QA verification + visual testing |
+
 | **Developer Satisfaction** | > 80% find it easier to extend styles | Team survey post-launch |
+
 | **Token Reuse Rate** | > 95% of CSS values come from tokens | Linter audit |
+
 | **Build Time Impact** | ≤ 2% increase | Benchmark before/after |
 
 ---
@@ -269,11 +299,17 @@ $shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
 ## Risks & Mitigation
 
 | Risk | Impact | Likelihood | Mitigation |
+
 |------|--------|------------|-----------|
+
 | Visual regression during migration | High | Medium | Pixel-perfect QA testing; side-by-side comparison |
+
 | Build tool incompatibility | Medium | Low | Test SCSS compilation with current build setup first |
+
 | Developer resistance to new system | Medium | Low | Clear documentation + examples; pair programming during launch |
+
 | Performance regression | Low | Low | Bundle size analysis; benchmark before/after |
+
 | Token naming conflicts | Low | Medium | Establish clear naming convention early; document |
 
 ---

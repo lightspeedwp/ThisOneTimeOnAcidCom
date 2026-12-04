@@ -92,9 +92,9 @@
 ## Branch & PR Guidance
 
 ### Branch Naming
-```
+```text
 feat/spec-008-phase2-governance
-```
+```text
 
 **Pattern:** `{type}/{scope}-{title}`
 - Type: `feat` (new feature/phase)
@@ -130,7 +130,7 @@ Implement CI/CD integration for token enforcement and comprehensive validation t
 - Updated documentation
 EOF
 )" --draft
-```
+```text
 
 **Base branch:** `main` (Phase 1 merged)
 
@@ -210,13 +210,13 @@ All commits will validate:
 
 **Commit as you go (not squashed):**
 
-```
+```text
 1. M2.3-CI-integration: Add stylelint to GitHub Actions workflows
 2. M2.3-lefthook: Add pre-commit hook for token enforcement
 3. M2.3-docs: Update CONTRIBUTING.md with token enforcement section
 4. M2.4-validation: Test token enforcement with hardcoded values
 5. M2.4-results: Document validation test results
-```
+```text
 
 **All commits will be squashed on PR merge to main.**
 
@@ -283,7 +283,7 @@ gh pr create --draft --title "Spec 008 Phase 2: CI/CD Integration & Validation"
 # 8. Final commit
 git commit -m "M2.4: Validation testing complete"
 git push
-```
+```text
 
 ---
 
