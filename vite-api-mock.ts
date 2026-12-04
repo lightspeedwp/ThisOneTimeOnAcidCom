@@ -99,9 +99,12 @@ export function setupApiMockMiddleware(server: ViteDevServer) {
       return;
     }
 
-    // GET /api/reader/chapter/*
-    if (pathname.startsWith('/api/reader/chapter/') && req.method === 'GET') {
-      const chapterId = pathname.split('/api/reader/chapter/')[1];
+    // GET /api/reader/chapters/* (plural - used by ReaderAccessGate)
+    // GET /api/reader/chapter/* (singular - legacy support)
+    if ((pathname.startsWith('/api/reader/chapters/') || pathname.startsWith('/api/reader/chapter/')) && req.method === 'GET') {
+      const chapterId = pathname.includes('/chapters/')
+        ? pathname.split('/api/reader/chapters/')[1]
+        : pathname.split('/api/reader/chapter/')[1];
 
       // Extract session cookie
       const cookies = (req.headers.cookie || '')
@@ -136,8 +139,12 @@ export function setupApiMockMiddleware(server: ViteDevServer) {
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(
         JSON.stringify({
-          chapter: chapterId,
-          content: `Content for chapter ${chapterId}`,
+          state: 'verified',
+          chapter: {
+            id: chapterId,
+            title: `Chapter ${chapterId}`,
+            content: `<p>This is mock content for chapter ${chapterId}. Full chapter content would be loaded from protected-content directory in production.</p>`,
+          },
           sessionId,
         })
       );
