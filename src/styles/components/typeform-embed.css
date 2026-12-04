@@ -85,7 +85,7 @@
 /* Focus styles for accessibility */
 .typeform-embed:focus-within {
   outline: 2px solid var(--wp--preset--color--neon-purple);
-  outline-offset: 4px;
+  outline-offset: var(--spacing-xs);
 }
 
 .dark .typeform-embed:focus-within {
