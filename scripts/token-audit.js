@@ -245,16 +245,12 @@ function processResults(stylelintResults) {
 /**
  * Calculate effort estimates per file
  */
-function estimateEffort(violations) {
+function estimateEffort(count) {
   // Estimate based on violation count
   // ~2-3 minutes per violation for manual review and fix
   const minutesPerViolation = 2.5;
-  const effort = (count) => {
-    const minutes = count * minutesPerViolation;
-    return Math.ceil(minutes / 60 * 10) / 10; // Round to nearest 0.1 hour
-  };
-
-  return effort;
+  const minutes = count * minutesPerViolation;
+  return Math.ceil(minutes / 60 * 10) / 10; // Round to nearest 0.1 hour
 }
 
 /**
@@ -405,7 +401,7 @@ ${violations.slice(0, 50)
 
 ## Refactoring Recommendations
 
-1. **Phase 3.1 (Critical):** Fix P1 files (${files.filter(f => f.priorityLevel === 'P1').reduce((sum, f) => sum + f.effortHours, 0).toFixed(1)}h estimated)
+1. **Phase 3.1 (Critical):** Fix P1 files (${Number(files.filter(f => f.priorityLevel === 'P1').reduce((sum, f) => sum + (Number(f.effortHours) || 0), 0) || 0).toFixed(1)}h estimated)
 2. **Phase 3.2 (High):** Fix P2 files
 3. **Phase 3.3 (Fine-tuning):** Fix remaining P3 violations
 
