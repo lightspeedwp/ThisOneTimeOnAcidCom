@@ -1,17 +1,17 @@
 /**
- * E2E tests for reader content access flow (RA-T028)
+ * E2E tests for reader content access infrastructure (RA-T028)
  *
- * Tests the complete reading journey:
- * 1. Request verification code
- * 2. Verify email with code
- * 3. Access protected chapter
- * 4. Read and scroll chapter
- * 5. Create and persist bookmarks
+ * Tests the protected edition delivery infrastructure:
+ * 1. Session verification and code validation
+ * 2. Chapter metadata completeness
+ * 3. Protected content build isolation
+ * 4. Session-based access control
+ * 5. Cache policy enforcement
  */
 
 import { test, expect } from '@playwright/test';
 
-test.describe('RA-T028: Protected Edition Chapters', () => {
+test.describe('RA-T028: Protected Edition Infrastructure', () => {
   const API_BASE = 'http://localhost:3000';
   const TEST_EMAIL = `reader-${Date.now()}@example.test`;
 
@@ -46,7 +46,7 @@ test.describe('RA-T028: Protected Edition Chapters', () => {
 
   test('chapter metadata is complete and accurate', async () => {
     // Import and validate the actual edition manifest
-    const { APPROVED_CHAPTERS } = await import('../../netlify/lib/reader-access/edition-manifest');
+    const { APPROVED_CHAPTERS } = await import('../netlify/lib/reader-access/edition-manifest');
 
     // Verify all 4 chapters are defined
     expect(APPROVED_CHAPTERS).toHaveLength(4);
@@ -65,29 +65,32 @@ test.describe('RA-T028: Protected Edition Chapters', () => {
     // Verify that protected-content files do not leak into client assets
     // This prevents accidental public exposure of protected manuscript
 
-    await page.goto(`${API_BASE}/`);
+    // Register response listener BEFORE navigation to catch all responses
+    const assets: string[] = [];
+    const responseHandler = (response: any) => {
+      if (response.request().resourceType() === 'script') {
+        assets.push(response.url());
+      }
+    };
 
-    // Collect all fetched JavaScript assets
-    const jsRequests = new Promise<string[]>((resolve) => {
-      const assets: string[] = [];
-      page.on('response', (response) => {
-        if (response.request().resourceType() === 'script') {
-          assets.push(response.url());
-        }
-      });
-      setTimeout(() => resolve(assets), 2000);
-    });
+    page.on('response', responseHandler);
 
-    const assets = await jsRequests;
+    try {
+      await page.goto(`${API_BASE}/`);
+      // Allow time for scripts to load
+      await page.waitForTimeout(2000);
 
-    // Verify no protected-content references in any asset
-    for (const asset of assets) {
-      expect(asset).not.toContain('protected-content');
+      // Verify no protected-content references in any asset
+      for (const asset of assets) {
+        expect(asset).not.toContain('protected-content');
+      }
+
+      // Also verify DOM doesn't contain protected paths
+      const content = await page.content();
+      expect(content).not.toContain('/netlify/functions/protected-content');
+    } finally {
+      page.removeListener('response', responseHandler);
     }
-
-    // Also verify DOM doesn't contain protected paths
-    const content = await page.content();
-    expect(content).not.toContain('/netlify/functions/protected-content');
   });
 
   test('chapter delivery endpoint validates session', async ({ page }) => {
