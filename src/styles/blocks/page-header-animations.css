@@ -76,11 +76,11 @@
 .page-header__title--holographic {
   background: linear-gradient(
     90deg,
-    var(--wp--preset--color--neon-pink) 0%,
-    var(--wp--preset--color--neon-purple) 25%,
-    var(--wp--preset--color--neon-cyan) 50%,
-    var(--wp--preset--color--neon-yellow) 75%,
-    var(--wp--preset--color--neon-pink) 100%
+    var(--color-neon-pink) 0%,
+    var(--color-uv-violet) 25%,
+    var(--color-neon-cyan) 50%,
+    var(--color-neon-yellow) 75%,
+    var(--color-neon-pink) 100%
   );
   background-size: 200% 100%;
   background-clip: text;
@@ -109,6 +109,6 @@
     animation: none !important;
     -webkit-text-fill-color: initial;
     background: none;
-    color: var(--wp--preset--color--neon-pink);
+    color: var(--color-neon-pink);
   }
 }

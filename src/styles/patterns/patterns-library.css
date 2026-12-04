@@ -19,7 +19,7 @@
 .pattern-card {
   background: var(--color-surface-elevated);
   border: 1px solid var(--color-border);
-  border-radius: var(--wp--preset--spacing--20);
+  border-radius: var(--border-radius-md);
   overflow: hidden;
   transition: all 0.2s ease;
 }
