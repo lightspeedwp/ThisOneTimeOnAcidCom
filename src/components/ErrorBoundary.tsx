@@ -8,7 +8,7 @@
  */
 
 import { Component, ReactNode } from 'react';
-import './ErrorBoundary.css';
+import './ErrorBoundary.scss';
 
 interface ErrorBoundaryProps {
   children: ReactNode;

@@ -7,7 +7,7 @@
  * User Story: US3 - Reading Progress
  */
 
-import './EmptyState.css';
+import './EmptyState.scss';
 
 export default function EmptyStateBookmarks() {
   return (
