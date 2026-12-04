@@ -281,7 +281,7 @@
 | **C6** | CDN cache TTL for chapters | 7 days (high cache hit, acceptable for infrequent updates) ✅ |
 | **C7** | Blobs region | Default us-east-1 (simplest for MVP, multi-region deferred) ✅ |
 | **C8** | Session cleanup strategy | Batch cleanup hourly via Netlify Functions (reduces per-request latency) ✅ |
-=======
+
 ## Clarifications Needed
 
 - **C1**: What is acceptable email delivery latency for verification codes? (Recommended: < 30s, non-blocking on user journey)

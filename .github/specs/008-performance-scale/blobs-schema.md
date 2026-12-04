@@ -26,7 +26,7 @@
 **Key Format**: `codes/{email}_{timestamp}_{hash}`
 
 **Example**:
-```
+```text
 codes/alice@example.com_1701686400000_a3f9e2c1
 ```
 
@@ -60,7 +60,7 @@ interface VerificationCode {
 **Key Format**: `sessions/{email}_{deviceId}_{sessionId}`
 
 **Example**:
-```
+```text
 sessions/alice@example.com_device-abc-123_sess-def-456
 ```
 
@@ -104,7 +104,7 @@ interface Session {
 **Key Format**: `activities/{sessionId}/{timestamp}_{eventType}_{eventId}`
 
 **Example**:
-```
+```text
 activities/sess-def-456/1701686400000_created_evt-001
 activities/sess-def-456/1701686500000_renewed_evt-002
 activities/sess-def-456/1701686600000_terminated_evt-003
