@@ -12,7 +12,7 @@
 .portfolio-blockquote-base,
 .story-quote,
 .portfolio-rich-text blockquote {
-  border-width: 0 0 0 4px;
+  border-width: 0 0 0 var(--spacing-xs);
   border-style: solid;
   border-image: linear-gradient(
     to bottom,
@@ -49,7 +49,7 @@
 .dark .story-quote::before,
 .dark .portfolio-rich-text blockquote::before {
   color: var(--wp--preset--color--neon-green);
-  text-shadow: 0 0 8px var(--wp--preset--color--neon-green);
+  text-shadow: 0 0 var(--spacing-sm) var(--wp--preset--color--neon-green);
 }
 
 .dark .portfolio-blockquote-base,
@@ -92,7 +92,7 @@
 
 .dark .portfolio-rich-text strong {
   color: #fff;
-  text-shadow: 0 0 8px rgb(0 255 0 / 25%);
+  text-shadow: 0 0 var(--spacing-sm) rgb(0 255 0 / 25%);
 }
 
 .portfolio-rich-text em {
@@ -135,7 +135,7 @@
 
 .dark .portfolio-rich-text h2::after {
   color: var(--wp--preset--color--neon-green);
-  text-shadow: 0 0 8px var(--wp--preset--color--neon-green);
+  text-shadow: 0 0 var(--spacing-sm) var(--wp--preset--color--neon-green);
 }
 
 .portfolio-rich-text h3 {
@@ -233,7 +233,7 @@
 
 .dark .portfolio-rich-text a:hover {
   border-bottom-color: var(--wp--preset--color--neon-green);
-  text-shadow: 0 0 8px var(--wp--preset--color--neon-green);
+  text-shadow: 0 0 var(--spacing-sm) var(--wp--preset--color--neon-green);
 }
 
 /* ── Rich Text: Code ── */

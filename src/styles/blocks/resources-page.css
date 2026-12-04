@@ -19,7 +19,7 @@
 
 .resources-page__hero-badge {
   display: inline-block;
-  padding: 4px 16px;
+  padding: var(--spacing-xs) var(--spacing-md);
   border: 1px solid var(--wp--preset--color--neon-green);
   border-radius: 50px;
   color: var(--wp--preset--color--neon-green);
@@ -107,8 +107,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: var(--spacing-xl);
+  height: var(--spacing-xl);
   border-radius: 50%;
   background: rgb(0 255 65 / 12%);
   color: var(--wp--preset--color--neon-green);
@@ -157,8 +157,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: var(--spacing-2xl);
+  height: var(--spacing-2xl);
   border-radius: 50%;
   background: rgb(255 0 128 / 10%);
   color: var(--wp--preset--color--neon-pink);
@@ -190,7 +190,7 @@
   line-height: 1.5;
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: var(--spacing-sm);
 }
 
 .resources-kit-card__item:last-child {
@@ -273,7 +273,7 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: var(--spacing-xs);
 }
 
 .resources-brand-card__link {
@@ -365,7 +365,7 @@
 }
 
 .resources-cross-link:hover .resources-cross-link__arrow {
-  transform: translateX(4px);
+  transform: translateX(var(--spacing-xs));
 }
 
 /* ── Reduced motion ── */

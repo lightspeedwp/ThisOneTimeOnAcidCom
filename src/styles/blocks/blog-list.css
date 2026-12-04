@@ -19,10 +19,10 @@
 
 /* Header */
 .blog-list-header {
-  /* Top: 80px (header) + 24-32px fluid padding */
+  /* Top: 80px (header) + 24-var(--spacing-xl) fluid padding */
   padding-top: calc(5rem + clamp(1.5rem, 1.35rem + 0.714vw, 2rem));
 
-  /* Bottom: 24-32px fluid padding */
+  /* Bottom: 24-var(--spacing-xl) fluid padding */
   padding-bottom: clamp(1.5rem, 1.35rem + 0.714vw, 2rem);
   text-align: center;
 }
@@ -161,7 +161,7 @@
 }
 
 .blog-card__content {
-  padding: 16px;
+  padding: var(--spacing-md);
   display: flex;
   flex-direction: column;
   gap: var(--wp--preset--spacing--fluid-sm);
@@ -172,7 +172,7 @@
   position: absolute;
   bottom: 12px;
   left: 12px;
-  padding: 4px 12px;
+  padding: var(--spacing-xs) 12px;
   font-size: var(--wp--preset--font-size--100);
   font-weight: 600;
   text-transform: uppercase;
@@ -183,13 +183,13 @@
   /* Light mode */
   background-color: rgb(255 255 255 / 92%);
   color: var(--wp--preset--color--neutral-800);
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(var(--spacing-xs));
 }
 
 .dark .blog-card__category {
   background-color: rgb(15 15 15 / 85%);
   color: var(--wp--preset--color--neon-purple);
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(var(--spacing-xs));
 }
 
 .blog-card__title {

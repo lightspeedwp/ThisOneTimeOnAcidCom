@@ -55,7 +55,7 @@
   text-align: left;
   margin: 0;
   padding-left: var(--wp--preset--spacing--fluid-lg);
-  border-width: 0 0 0 4px;
+  border-width: 0 0 0 var(--spacing-xs);
   border-style: solid;
   border-color: var(--wp--preset--color--neon-pink);
   color: var(--wp--preset--color--neutral-700);
@@ -386,7 +386,7 @@
 }
 
 .related-post-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-var(--spacing-xs));
   box-shadow: var(--wp--preset--shadow--card-hover);
   border-color: var(--wp--preset--color--neon-purple);
 }

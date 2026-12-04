@@ -417,7 +417,7 @@
   width: 1rem;
   border-radius: 50%;
   background-color: var(--wp--preset--color--base);
-  box-shadow: 0 2px 4px rgb(0 0 0 / 20%);
+  box-shadow: 0 2px var(--spacing-xs) rgb(0 0 0 / 20%);
   transition: transform 0.2s;
   transform: translateX(0);
 }

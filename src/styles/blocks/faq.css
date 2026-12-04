@@ -221,7 +221,7 @@
   left: 0;
   top: 0;
   bottom: 0;
-  width: 4px;
+  width: var(--spacing-xs);
   background: var(--wp--preset--color--neon-purple);
   opacity: 0;
   transition: opacity 0.2s ease;

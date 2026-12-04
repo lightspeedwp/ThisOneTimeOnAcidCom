@@ -234,7 +234,7 @@
 /* Color Theory: Pink → Purple */
 .about-skill-icon-wrap--pink-purple {
   background: linear-gradient(135deg, var(--wp--preset--color--neon-pink), var(--wp--preset--color--neon-purple));
-  box-shadow: 0 4px 15px rgb(255 16 240 / 30%);
+  box-shadow: 0 var(--spacing-xs) 15px rgb(255 16 240 / 30%);
 }
 
 .about-skill-item:hover .about-skill-icon-wrap--pink-purple {
@@ -244,7 +244,7 @@
 /* Blending Mastery: Cyan → Blue */
 .about-skill-icon-wrap--cyan-blue {
   background: linear-gradient(135deg, var(--wp--preset--color--neon-cyan), var(--wp--preset--color--neon-blue));
-  box-shadow: 0 4px 15px rgb(0 247 255 / 30%);
+  box-shadow: 0 var(--spacing-xs) 15px rgb(0 247 255 / 30%);
 }
 
 .about-skill-item:hover .about-skill-icon-wrap--cyan-blue {
@@ -254,7 +254,7 @@
 /* Texture Work: Green → Yellow */
 .about-skill-icon-wrap--green-yellow {
   background: linear-gradient(135deg, var(--wp--preset--color--neon-green), var(--wp--preset--color--neon-yellow));
-  box-shadow: 0 4px 15px rgb(57 255 20 / 30%);
+  box-shadow: 0 var(--spacing-xs) 15px rgb(57 255 20 / 30%);
 }
 
 .about-skill-item:hover .about-skill-icon-wrap--green-yellow {
@@ -264,7 +264,7 @@
 /* UV Techniques: Purple → Pink */
 .about-skill-icon-wrap--purple-pink {
   background: linear-gradient(135deg, var(--wp--preset--color--neon-purple), var(--wp--preset--color--neon-pink));
-  box-shadow: 0 4px 15px rgb(190 0 254 / 30%);
+  box-shadow: 0 var(--spacing-xs) 15px rgb(190 0 254 / 30%);
 }
 
 .about-skill-item:hover .about-skill-icon-wrap--purple-pink {
@@ -274,7 +274,7 @@
 /* Pigment Knowledge: Orange → Red */
 .about-skill-icon-wrap--orange-red {
   background: linear-gradient(135deg, var(--wp--preset--color--neon-orange), var(--wp--preset--color--neon-red));
-  box-shadow: 0 4px 15px rgb(255 95 31 / 30%);
+  box-shadow: 0 var(--spacing-xs) 15px rgb(255 95 31 / 30%);
 }
 
 .about-skill-item:hover .about-skill-icon-wrap--orange-red {
@@ -284,7 +284,7 @@
 /* Creative Design: Blue → Green */
 .about-skill-icon-wrap--blue-green {
   background: linear-gradient(135deg, var(--wp--preset--color--neon-blue), var(--wp--preset--color--neon-green));
-  box-shadow: 0 4px 15px rgb(31 81 255 / 30%);
+  box-shadow: 0 var(--spacing-xs) 15px rgb(31 81 255 / 30%);
 }
 
 .about-skill-item:hover .about-skill-icon-wrap--blue-green {

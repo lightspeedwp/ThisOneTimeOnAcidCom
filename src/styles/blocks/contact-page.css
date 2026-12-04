@@ -54,10 +54,10 @@
   max-width: var(--wp--preset--layout--wide);
   margin: 0 auto;
 
-  /* Top: 80px (header) + 24-32px fluid padding */
+  /* Top: 80px (header) + 24-var(--spacing-xl) fluid padding */
   padding: calc(5rem + clamp(1.5rem, 1.35rem + 0.714vw, 2rem)) var(--wp--preset--spacing--section-horizontal) clamp(1.5rem, 1.35rem + 0.714vw, 2rem) var(--wp--preset--spacing--section-horizontal);
 
-  /* Bottom: 24-32px fluid padding */
+  /* Bottom: 24-var(--spacing-xl) fluid padding */
 }
 
 /* Header */
@@ -144,7 +144,7 @@
 
 .contact-page-logo:focus-visible {
   outline: 2px solid var(--wp--preset--color--neon-purple);
-  outline-offset: 4px;
+  outline-offset: var(--spacing-xs);
   border-radius: var(--wp--preset--border-radius--md);
 }
 
@@ -288,8 +288,8 @@
 
 .contact-page-footer-logo:focus {
   outline: 2px solid var(--wp--preset--color--neon-purple);
-  outline-offset: 4px;
-  border-radius: 8px;
+  outline-offset: var(--spacing-xs);
+  border-radius: var(--spacing-sm);
 }
 
 /* Animation moved to /styles/animations.css */

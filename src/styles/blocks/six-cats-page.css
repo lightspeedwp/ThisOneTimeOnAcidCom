@@ -30,7 +30,7 @@
   margin-top: 1.5rem;
   padding: 0.625rem 1.25rem;
   border: 1px solid var(--sc-accent);
-  border-radius: var(--radius-md, 8px);
+  border-radius: var(--radius-md, var(--spacing-sm));
   color: var(--sc-accent);
   text-decoration: none;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -227,7 +227,7 @@
   gap: 0.5rem;
   padding: 0.625rem 1.25rem;
   border: 1px solid rgb(255 16 240 / 30%);
-  border-radius: var(--radius-md, 8px);
+  border-radius: var(--radius-md, var(--spacing-sm));
   background: transparent;
   color: var(--sc-memorial-accent);
   cursor: pointer;
@@ -297,7 +297,7 @@
   justify-content: center;
   width: 3.5rem;
   height: 3.5rem;
-  border-radius: var(--radius-md, 8px);
+  border-radius: var(--radius-md, var(--spacing-sm));
   background: rgb(57 255 20 / 10%);
   color: var(--sc-accent);
   flex-shrink: 0;

@@ -26,7 +26,7 @@
 .dark .contact-mini {
   background: rgb(15 15 15 / 96%);
   border-color: rgb(255 255 255 / 8%);
-  box-shadow: 0 12px 48px rgb(0 0 0 / 60%),
+  box-shadow: 0 12px var(--spacing-2xl) rgb(0 0 0 / 60%),
               0 0 1px rgb(255 255 255 / 6%);
 }
 
@@ -37,7 +37,7 @@
 @keyframes contactMiniPop {
   0%   {
     opacity: 0;
-    transform: translateY(-8px) scale(0.96);
+    transform: translateY(-var(--spacing-sm)) scale(0.96);
     border-color: var(--wp--preset--color--neon-cyan);
     box-shadow: 0 0 20px rgb(0 255 255 / 20%);
   }
@@ -62,9 +62,9 @@
 @keyframes contactMiniPopDark {
   0%   {
     opacity: 0;
-    transform: translateY(-8px) scale(0.96);
+    transform: translateY(-var(--spacing-sm)) scale(0.96);
     border-color: var(--wp--preset--color--neon-cyan);
-    box-shadow: 0 0 24px rgb(0 255 255 / 30%);
+    box-shadow: 0 0 var(--spacing-lg) rgb(0 255 255 / 30%);
   }
 
   50%  {
@@ -76,7 +76,7 @@
     opacity: 1;
     transform: translateY(0) scale(1);
     border-color: rgb(255 255 255 / 8%);
-    box-shadow: 0 12px 48px rgb(0 0 0 / 60%),
+    box-shadow: 0 12px var(--spacing-2xl) rgb(0 0 0 / 60%),
                 0 0 1px rgb(255 255 255 / 6%);
   }
 }

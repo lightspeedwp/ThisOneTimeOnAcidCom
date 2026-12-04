@@ -8,7 +8,7 @@
   white-space: nowrap;
   border-radius: var(--wp--preset--border-radius--full);
 
-  /* Fluid font size targeting 32px max (2rem) */
+  /* Fluid font size targeting var(--spacing-xl) max (2rem) */
   font-size: clamp(1.25rem, 0.8rem + 1.6vw, 2rem);
   font-weight: 500;
   font-family: var(--wp--preset--font-family--brand-body);
@@ -120,7 +120,7 @@
   background-color: transparent;
   color: var(--wp--preset--color--primary);
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: var(--spacing-xs);
   padding: 0;
   font-size: inherit;
 }
@@ -153,8 +153,8 @@
 .btn--neon-primary:hover {
   box-shadow:
     0 0 12px rgb(255 16 240 / 50%),
-    0 0 24px rgb(31 81 255 / 35%),
-    0 4px 16px rgb(255 16 240 / 25%);
+    0 0 var(--spacing-lg) rgb(31 81 255 / 35%),
+    0 var(--spacing-xs) var(--spacing-md) rgb(255 16 240 / 25%);
   transform: translateY(-2px);
 }
 
@@ -194,7 +194,7 @@
   transform: translateY(-2px);
   box-shadow:
     0 0 12px rgb(255 16 240 / 40%),
-    0 0 24px rgb(31 81 255 / 25%);
+    0 0 var(--spacing-lg) rgb(31 81 255 / 25%);
 }
 
 .btn--neon-outline:hover::before {
@@ -242,7 +242,7 @@
 }
 
 .btn--sm {
-  /* Scale down relative to the 32px base */
+  /* Scale down relative to the var(--spacing-xl) base */
   font-size: clamp(0.875rem, 0.75rem + 0.5vw, 1.25rem);
   padding: clamp(0.5rem, 1vw, 0.625rem) clamp(1rem, 2.5vw, 1.5rem);
   border-radius: var(--wp--preset--border-radius--md);
