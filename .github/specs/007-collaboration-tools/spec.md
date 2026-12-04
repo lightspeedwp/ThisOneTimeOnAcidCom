@@ -224,28 +224,144 @@ The following are upstream-scoped by Specs 005–006. Decisions below require ow
 ## Success Criteria
 
 - **SC-001**: All requirements map to Spec 005–006 or are labelled new/Phase 2
-- **SC-002**: RBAC from Spec 005.2 is extended (not replaced) for collaboration
-- **SC-003**: Session lifecycle from Spec 006.1 cleanly gates co-author access
-- **SC-004**: Comment moderation from Spec 005.5 handles collaboration feedback
-- **SC-005**: Workflow states align with Spec 005.4 visibility rules
-- **SC-006**: 7 open decisions documented; Ash approvals required before implementation
-- **SC-007**: Freemium paywall impact documented; pending Phase 2 monetization spec
+- **SC-002**: RBAC from Spec 005.2 is extended (not replaced)—4-role model confirmed for collaboration
+- **SC-003**: Session lifecycle from Spec 006.1 cleanly gates co-author access—30-day rolling window + expiry revokes edit rights
+- **SC-004**: Comment moderation from Spec 005.5 handles collaboration feedback—moderation queue applies to co-author comments
+- **SC-005**: Workflow states align with Spec 005.4 visibility rules—4-state (Draft/Review/Scheduled/Published) selected
+- **SC-006**: 7 decisions clarified with provisional MVP recommendations; owner approval required before implementation
+- **SC-007**: Freemium paywall deferred to Phase 2; free tier confirmed for MVP collaboration features
+- **SC-008**: Per-device sessions (not shared workspace) selected—respects Spec 006 concurrent device limits
+- **SC-009**: Manual-only collaborator discovery selected for MVP; personalization-based discovery deferred to Phase 2
+- **SC-010**: Last-write-wins conflict resolution selected for MVP; merge/queue deferred to Phase 2 UX refinement
 
 ---
 
-## Open Decisions Requiring Approval
+## Clarified Decisions (Provisional — Awaiting Owner Approval)
 
-See `.github/specs/007-collaboration-tools/DECISIONS.md` for detailed cascade impacts.
+See `.github/specs/007-collaboration-tools/DECISIONS.md` for detailed cascade impacts and rationale.
 
-| # | Decision | Options | Constraint | Recommendation |
-|---|----------|---------|-----------|-----------------|
-| 1 | Multi-author model | Single / Co-invite / Teams | Extend Spec 005 RBAC | Co-invite (MVP) |
-| 2 | Paywall tier | Free / Premium / Hybrid | Defer paywall until Phase 2 | Free (MVP) |
-| 3 | Edit model | Full / Comment-only / Hybrid | Moderation queue capacity | Full editing (MVP) |
-| 4 | Workflow states | 3 / 4 / 5-state | Align Spec 005.4 visibility | 4-state (MVP) |
-| 5 | Collaborator discovery | Manual / Personalized / Hybrid | Privacy constraints (Spec 006) | Manual (MVP) |
-| 6 | Session inheritance | Shared workspace / Per-device | Respect Spec 006 limits | Per-device sessions (MVP) |
-| 7 | Conflict resolution | Last-write-wins / Merge / Queue | Complexity vs. UX tradeoff | Last-write-wins (MVP) |
+### Decision 1: Multi-Author Model → **CO-AUTHOR INVITE (MVP)**
+
+**Selected Option**: Co-author invite model  
+**Rationale**: 
+- Aligns with Spec 005 4-role RBAC (Owner invites Editor-role users)
+- Respects Spec 006 device limits (each co-author maintains separate session)
+- Manageable Phase 1 scope (single owner, multiple invitees)
+- Team workspaces deferred to Phase 2 (requires new session tier)
+
+**Implications**:
+- Owner sends time-limited invite token (24–48 hours)
+- Invitee accepts; creates co-author session within 30-day rolling window
+- Revoke via session termination (Spec 006 model)
+
+---
+
+### Decision 2: Collaboration Paywall Tier → **FREE (MVP)**
+
+**Selected Option**: Collaboration is free tier feature  
+**Rationale**:
+- MVP must ship without paywall complexity (Spec 005 also free in Phase 1)
+- Paywall gating deferred to Phase 2 monetization spec
+- Enables immediate co-author testing and feedback
+- No premium tier infrastructure required for Phase 1
+
+**Implications**:
+- All verified readers can be invited as co-authors
+- No subscription check at invite acceptance
+- Phase 2 may add premium tier with unlimited invites
+
+---
+
+### Decision 3: Edit Model → **FULL COLLABORATIVE EDITING (MVP)**
+
+**Selected Option**: Co-authors with Editor role can edit content directly  
+**Rationale**:
+- Moderation queue (Spec 005.5) established and ready for feedback
+- Full editing provides immediate collaborative value
+- Comments used for async reviewer feedback (asynchronous workflow)
+- Conflict detection: last-write-wins (MVP simplicity)
+- Merge/queue strategies deferred to Phase 2 UX refinement
+
+**Implications**:
+- Editor-role co-authors edit content directly (not comment-only)
+- Comments by any user (Editor/Commenter/Reader) enter moderation queue
+- Simultaneous edits: last-write-wins (no merge logic)
+- Editor activity logged per Spec 006 audit trail
+
+---
+
+### Decision 4: Workflow States → **4-STATE WORKFLOW (MVP)**
+
+**Selected Option**: Draft → Review → Scheduled → Published  
+**Rationale**:
+- Aligns with Spec 005.4 base states (Draft/Review/Published)
+- Adds Scheduled state (content approved, queued for publication)
+- Clear separation: Collaborated (Draft) → Peer feedback (Review) → Ready (Scheduled) → Live (Published)
+- 4-state respects Spec 006 session visibility (state = access gate)
+
+**Workflow State Definitions**:
+- **Draft**: Collaborated content in progress. All co-authors can edit. Readers cannot access.
+- **Review**: Owner/Admin can view; reviewers (Commenter+ role) can comment. Editors can edit if reviewer approves.
+- **Scheduled**: Content approved; queued for publication. Only Admin can edit; comments disabled.
+- **Published**: Live content. Read-only for all; co-authors lose edit access (but retain read access per Spec 005).
+
+**State Transitions**:
+- Draft → Review: Any Editor (auto-escalate or explicit)
+- Review → Draft: Owner/Admin (request changes)
+- Review → Scheduled: Owner/Admin only
+- Scheduled → Published: Admin only (via publication trigger)
+
+---
+
+### Decision 5: Collaborator Discovery → **MANUAL INVITATION ONLY (MVP)**
+
+**Selected Option**: Manual email-based invitation  
+**Rationale**:
+- Personalization layer (Spec 006.2) may not be ready for MVP
+- Manual invites are simpler and privacy-respecting
+- Leverages existing email verification flow (Spec 005)
+- No unsolicited suggestions (privacy-first)
+- Personalized discovery deferred to Phase 2
+
+**Invitation Flow**:
+1. Owner searches collaborator by email
+2. Sends invite via UI (email token sent backend)
+3. Invite token valid 24–48 hours
+4. Invitee accepts; session created
+
+---
+
+### Decision 6: Session Inheritance → **PER-DEVICE SESSIONS (MVP)**
+
+**Selected Option**: Each co-author maintains per-device session (not shared workspace session)  
+**Rationale**:
+- Respects Spec 006 concurrent device limit (applies to each collaborator individually)
+- Simplifies session model (reuse Spec 006 infrastructure)
+- Cleaner access revocation (revoke = end session, not shared session)
+- Shared workspace sessions deferred to Phase 2 (may require new session tier)
+
+**Session Behavior**:
+- Co-author invites create new session on invitee's device (or reuse existing reader session)
+- Each co-author's session expires per Spec 006 (30-day rolling window)
+- Session expiry = auto-revoke edit access (content shifts to read-only for that device)
+- Concurrent edits on different devices are independent (last-write-wins)
+
+---
+
+### Decision 7: Conflict Resolution → **LAST-WRITE-WINS (MVP)**
+
+**Selected Option**: Simultaneous edits resolved via last-write-wins  
+**Rationale**:
+- Simplest MVP implementation (no merge logic or conflict detection)
+- Acceptable for draft workflow (async collaboration, not real-time co-editing)
+- Audit trail (Spec 006.5) logs all edits; can manual restore from history
+- Merge/queue strategies deferred to Phase 2 UX investment
+
+**Conflict Scenario**:
+- Co-author A edits section X at 14:00; saves
+- Co-Author B edits section X at 14:01 (working from cached version); saves
+- Result: Co-author B's version is current (last-write-wins)
+- Audit trail shows both changes; A can manually restore A's version if needed
 
 ---
 
