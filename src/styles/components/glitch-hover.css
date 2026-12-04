@@ -15,12 +15,12 @@
 }
 
 .glitch-hover--active::before {
-  color: var(--color-neon-pink);
+  color: var(--color-accent-pink);
   animation: glitchBefore 0.3s steps(2) infinite;
 }
 
 .glitch-hover--active::after {
-  color: var(--wp--preset--color--neon-cyan, #0FF);
+  color: var(--color-accent-purple);
   animation: glitchAfter 0.3s steps(2) infinite 0.1s;
 }
 
