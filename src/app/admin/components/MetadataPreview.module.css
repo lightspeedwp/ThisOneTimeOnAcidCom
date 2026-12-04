@@ -1,21 +1,21 @@
 /* MetadataPreview styles */
 
 .preview {
-  padding: 1.5rem;
+  padding: var(--spacing-lg);
   background-color: var(--card);
   border: 1px solid var(--border);
-  border-radius: 0.5rem;
+  border-radius: var(--border-radius-md);
   min-height: 300px;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: var(--spacing-lg);
 }
 
 .placeholder {
   color: var(--muted-foreground);
   font-style: italic;
   text-align: center;
-  padding: 2rem;
+  padding: var(--spacing-2xl);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -43,8 +43,8 @@
 .section {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  padding-bottom: 1rem;
+  gap: var(--spacing-sm);
+  padding-bottom: var(--spacing-md);
   border-bottom: 1px solid var(--border);
 }
 
@@ -55,7 +55,7 @@
 
 .heading {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: var(--font-size-sm);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -65,7 +65,7 @@
 .list {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 0.5rem 1rem;
+  gap: var(--spacing-sm) var(--spacing-md);
   margin: 0;
   padding: 0;
 }
@@ -73,22 +73,22 @@
 .list dt {
   font-weight: 500;
   color: var(--foreground);
-  font-size: 0.875rem;
+  font-size: var(--font-size-sm);
 }
 
 .list dd {
   margin: 0;
   color: var(--foreground);
-  font-size: 0.875rem;
+  font-size: var(--font-size-sm);
   word-break: break-word;
 }
 
 .monospace {
   font-family: 'Monaco', 'Courier New', monospace;
-  font-size: 0.75rem;
+  font-size: var(--font-size-xs);
   background-color: var(--muted);
-  padding: 0.25rem 0.5rem;
-  border-radius: 0.25rem;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-sm);
   word-break: break-all;
 }
 

@@ -9,11 +9,11 @@
 .headerContainer {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 var(--spacing-md);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
+  gap: var(--spacing-2xl);
   min-height: 60px;
 }
 
@@ -25,11 +25,11 @@
 .logoLink {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--spacing-sm);
   text-decoration: none;
   color: inherit;
   font-weight: 600;
-  font-size: 1.125rem;
+  font-size: var(--font-size-lg);
   transition: opacity 0.2s ease;
 }
 
@@ -70,7 +70,7 @@
 /* Navigation List (Desktop/Tablet) */
 .navList {
   display: flex;
-  gap: 1.5rem;
+  gap: var(--spacing-xl);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -81,8 +81,8 @@
 
 @media (width <= 1023px) {
   .navList {
-    gap: 1rem;
-    font-size: 0.875rem;
+    gap: var(--spacing-md);
+    font-size: var(--font-size-sm);
   }
 }
 
@@ -94,7 +94,7 @@
   text-decoration-thickness: 2px;
   transition: color 0.2s ease, text-decoration-color 0.2s ease;
   display: inline-block;
-  padding: 0.5rem 0;
+  padding: var(--spacing-sm) 0;
   white-space: nowrap;
 }
 
@@ -119,13 +119,13 @@
 .toggleButton {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.75rem;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-sm);
   border: 1px solid var(--color-border);
   background-color: transparent;
   color: inherit;
   font-family: inherit;
-  font-size: 1rem;
+  font-size: var(--font-size-base);
   cursor: pointer;
   border-radius: var(--spacing-xs);
   transition: background-color 0.2s ease;
@@ -157,7 +157,7 @@
 }
 
 .toggleText {
-  font-size: 0.875rem;
+  font-size: var(--font-size-sm);
 }
 
 /* Mobile Drawer Navigation */
@@ -191,7 +191,7 @@
   z-index: 101;
   animation: slideIn 0.3s ease;
   overflow-y: auto;
-  padding-top: 1rem;
+  padding-top: var(--spacing-md);
 }
 
 @keyframes slideIn {
@@ -213,7 +213,7 @@
 }
 
 .drawerLink {
-  padding: 1rem;
+  padding: var(--spacing-md);
   color: var(--nav-link-color, var(--color-text-primary));
   text-decoration: none;
   font-family: var(--font-ui);
@@ -257,7 +257,7 @@
   .headerContainer {
     flex-direction: column;
     align-items: flex-start;
-    gap: 1rem;
+    gap: var(--spacing-md);
     min-height: auto;
   }
 
@@ -267,7 +267,7 @@
 
   .navList {
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: var(--spacing-md);
   }
 }
 
