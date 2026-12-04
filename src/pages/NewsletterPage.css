@@ -10,53 +10,53 @@
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  padding: 2rem 1rem;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: var(--spacing-2xl) var(--spacing-md);
+  background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-muted) 100%);
 }
 
 .newsletter-container {
-  background: #fff;
+  background: var(--color-background);
   border-radius: var(--spacing-sm);
-  padding: 2rem 1.5rem;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  padding: var(--spacing-2xl) var(--spacing-xl);
+  box-shadow: var(--shadow-sm);
   width: 100%;
   max-width: 600px;
 }
 
 .newsletter-header {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: var(--spacing-2xl);
 }
 
 .newsletter-header h1 {
-  margin: 0 0 0.75rem 0;
-  font-size: 1.75rem;
+  margin: 0 0 var(--spacing-sm) 0;
+  font-size: var(--font-size-xl);
   font-weight: 700;
-  color: #000;
+  color: var(--color-foreground);
   line-height: 1.2;
 }
 
 .newsletter-subtitle {
   margin: 0;
-  font-size: 1rem;
-  color: #718096;
+  font-size: var(--font-size-base);
+  color: var(--color-muted-foreground);
   line-height: 1.6;
 }
 
 /* Error Section */
 .newsletter-error {
-  background-color: #fff5f5;
-  border: 1px solid #feb2b2;
-  border-left: var(--spacing-xs) solid #e53e3e;
-  padding: 1rem;
+  background-color: var(--color-secondary);
+  border: 1px solid var(--color-border);
+  border-left: var(--spacing-xs) solid var(--color-destructive);
+  padding: var(--spacing-md);
   border-radius: var(--spacing-xs);
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--spacing-xl);
 }
 
 .newsletter-error p {
-  margin: 0 0 0.5rem 0;
-  color: #c53030;
-  font-size: 0.95rem;
+  margin: 0 0 var(--spacing-sm) 0;
+  color: var(--color-destructive);
+  font-size: var(--font-size-sm);
   line-height: 1.5;
 }
 
@@ -65,106 +65,70 @@
 }
 
 .newsletter-error-hint {
-  font-size: 0.875rem;
-  color: #9b2c2c;
+  font-size: var(--font-size-xs);
+  color: var(--color-destructive);
 }
 
 /* Form Wrapper */
 .newsletter-form-wrapper {
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--spacing-xl);
 }
 
 /* Info Section */
 .newsletter-info {
   text-align: center;
-  margin-top: 1.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid #e2e8f0;
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-xl);
+  border-top: 1px solid var(--color-border);
 }
 
 .newsletter-info p {
   margin: 0;
-  font-size: 0.85rem;
-  color: #718096;
+  font-size: var(--font-size-xs);
+  color: var(--color-muted-foreground);
   line-height: 1.6;
 }
 
 /* Tablet */
 @media (min-width: 768px) {
   .newsletter-page {
-    padding: 3rem 1rem;
+    padding: var(--spacing-3xl) var(--spacing-md);
   }
 
   .newsletter-container {
-    padding: 3rem;
+    padding: var(--spacing-3xl);
   }
 
   .newsletter-header h1 {
-    font-size: 2rem;
-    margin-bottom: 1rem;
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--spacing-md);
   }
 
   .newsletter-subtitle {
-    font-size: 1.1rem;
+    font-size: var(--font-size-lg);
   }
 }
 
 /* Desktop */
 @media (min-width: 1024px) {
   .newsletter-page {
-    padding: 4rem 2rem;
+    padding: var(--spacing-4xl) var(--spacing-xl);
   }
 
   .newsletter-container {
-    padding: 4rem;
+    padding: var(--spacing-4xl);
   }
 
   .newsletter-header h1 {
-    font-size: 2.25rem;
+    font-size: var(--font-size-xl);
   }
 
   .newsletter-subtitle {
-    font-size: 1.125rem;
+    font-size: var(--font-size-lg);
   }
 }
 
-/* Dark Mode */
+/* Dark Mode - handled via CSS custom property theme switching */
 @media (prefers-color-scheme: dark) {
-  .newsletter-page {
-    background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
-  }
-
-  .newsletter-container {
-    background: #2d3748;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-  }
-
-  .newsletter-header h1 {
-    color: #e2e8f0;
-  }
-
-  .newsletter-subtitle {
-    color: #a0aec0;
-  }
-
-  .newsletter-info {
-    border-top-color: #4a5568;
-  }
-
-  .newsletter-info p {
-    color: #a0aec0;
-  }
-
-  .newsletter-error {
-    background-color: #742a2a;
-    border-color: #fc8181;
-  }
-
-  .newsletter-error p {
-    color: #fc8181;
-  }
-
-  .newsletter-error-hint {
-    color: #fed7d7;
-  }
+  /* All colors already use CSS custom properties that switch via :root.dark */
 }
