@@ -1,0 +1,132 @@
+{
+  "Color Primary Dark": {
+    "prefix": "color-bg-primary-dark",
+    "body": "var(--color-bg-primary-dark)",
+    "description": "Primary dark background color (#0a0e27)"
+  },
+  "Color Primary Light": {
+    "prefix": "color-bg-primary-light",
+    "body": "var(--color-bg-primary-light)",
+    "description": "Primary light background color (#f5f1e8)"
+  },
+  "Color Text Primary Dark": {
+    "prefix": "color-text-primary-dark",
+    "body": "var(--color-text-primary-dark)",
+    "description": "Primary text color on dark backgrounds"
+  },
+  "Color Text Primary Light": {
+    "prefix": "color-text-primary-light",
+    "body": "var(--color-text-primary-light)",
+    "description": "Primary text color on light backgrounds"
+  },
+  "Color Accent Pink": {
+    "prefix": "color-accent-pink",
+    "body": "var(--color-accent-pink)",
+    "description": "Primary accent color for CTAs (#e94b8e)"
+  },
+  "Color Accent Pink Hover": {
+    "prefix": "color-accent-pink-hover",
+    "body": "var(--color-accent-pink-hover)",
+    "description": "Pink color on hover state"
+  },
+  "Color Accent Purple": {
+    "prefix": "color-accent-purple",
+    "body": "var(--color-accent-purple)",
+    "description": "Secondary accent color (#9b59b6)"
+  },
+  "Color Status Success": {
+    "prefix": "color-status-success",
+    "body": "var(--color-status-success)",
+    "description": "Success state color (#27ae60)"
+  },
+  "Color Status Error": {
+    "prefix": "color-status-error",
+    "body": "var(--color-status-error)",
+    "description": "Error state color (#e74c3c)"
+  },
+  "Color Border Primary": {
+    "prefix": "color-border-primary",
+    "body": "var(--color-border-primary)",
+    "description": "Primary border color"
+  },
+  "Spacing XS": {
+    "prefix": "spacing-xs",
+    "body": "var(--spacing-xs)",
+    "description": "Extra small spacing (4px / 0.25rem)"
+  },
+  "Spacing Small": {
+    "prefix": "spacing-sm",
+    "body": "var(--spacing-sm)",
+    "description": "Small spacing (8px / 0.5rem)"
+  },
+  "Spacing Medium": {
+    "prefix": "spacing-md",
+    "body": "var(--spacing-md)",
+    "description": "Medium spacing (16px / 1rem)"
+  },
+  "Spacing Large": {
+    "prefix": "spacing-lg",
+    "body": "var(--spacing-lg)",
+    "description": "Large spacing (24px / 1.5rem)"
+  },
+  "Spacing XL": {
+    "prefix": "spacing-xl",
+    "body": "var(--spacing-xl)",
+    "description": "Extra large spacing (32px / 2rem)"
+  },
+  "Font Size Base": {
+    "prefix": "font-size-base",
+    "body": "var(--font-size-base)",
+    "description": "Base font size (16px / 1rem)"
+  },
+  "Font Size Large": {
+    "prefix": "font-size-lg",
+    "body": "var(--font-size-lg)",
+    "description": "Large font size (18px / 1.125rem)"
+  },
+  "Font Size 2XL": {
+    "prefix": "font-size-2xl",
+    "body": "var(--font-size-2xl)",
+    "description": "2XL font size (24px / 1.5rem)"
+  },
+  "Font Weight Bold": {
+    "prefix": "font-weight-bold",
+    "body": "var(--font-weight-bold)",
+    "description": "Bold font weight (700)"
+  },
+  "Shadow Medium": {
+    "prefix": "shadow-md",
+    "body": "var(--shadow-md)",
+    "description": "Medium shadow elevation"
+  },
+  "Shadow Large": {
+    "prefix": "shadow-lg",
+    "body": "var(--shadow-lg)",
+    "description": "Large shadow elevation"
+  },
+  "Border Radius Medium": {
+    "prefix": "border-radius-md",
+    "body": "var(--border-radius-md)",
+    "description": "Medium border radius (8px)"
+  },
+  "Transition Base": {
+    "prefix": "transition-base",
+    "body": "var(--transition-base)",
+    "description": "Base transition duration (300ms)"
+  },
+  "Complete Import Statement": {
+    "prefix": "tokens-import",
+    "body": "@import 'src/styles/_tokens-colors';\n@import 'src/styles/_tokens-spacing';\n@import 'src/styles/_tokens-typography';\n@import 'src/styles/_tokens-shadows';\n@import 'src/styles/_tokens-borders';\n@import 'src/styles/_tokens-z-index';\n@import 'src/styles/_tokens-transitions';\n@import 'src/styles/_tokens-easing';",
+    "description": "Complete import of all token files"
+  },
+  "Token Color Pattern": {
+    "prefix": "token-color",
+    "body": "color: var(--color-${1|bg,text,accent,border,status|}-${2});",
+    "description": "Template for color token usage"
+  },
+  "Token Spacing Pattern": {
+    "prefix": "token-spacing",
+    "body": "$1: var(--spacing-${2|xs,sm,md,lg,xl,2xl|});",
+    "description": "Template for spacing token usage"
+  }
+}

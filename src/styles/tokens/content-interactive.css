@@ -163,42 +163,42 @@
 /* Dot color accents */
 .timeline--pink .timeline__dot {
   background-color: var(--wp--preset--color--neon-pink);
-  box-shadow: 0 0 8px rgb(255 16 240 / 40%);
+  box-shadow: 0 0 var(--spacing-sm) rgb(255 16 240 / 40%);
 }
 
 .timeline--green .timeline__dot {
   background-color: var(--wp--preset--color--neon-green);
-  box-shadow: 0 0 8px rgb(57 255 20 / 40%);
+  box-shadow: 0 0 var(--spacing-sm) rgb(57 255 20 / 40%);
 }
 
 .timeline--blue .timeline__dot {
   background-color: var(--wp--preset--color--neon-blue);
-  box-shadow: 0 0 8px rgb(31 81 255 / 40%);
+  box-shadow: 0 0 var(--spacing-sm) rgb(31 81 255 / 40%);
 }
 
 .timeline--purple .timeline__dot {
   background-color: var(--wp--preset--color--neon-purple);
-  box-shadow: 0 0 8px rgb(190 0 254 / 40%);
+  box-shadow: 0 0 var(--spacing-sm) rgb(190 0 254 / 40%);
 }
 
 .timeline--yellow .timeline__dot {
   background-color: var(--wp--preset--color--neon-yellow);
-  box-shadow: 0 0 8px rgb(255 229 0 / 40%);
+  box-shadow: 0 0 var(--spacing-sm) rgb(255 229 0 / 40%);
 }
 
 .timeline--orange .timeline__dot {
   background-color: var(--wp--preset--color--neon-orange);
-  box-shadow: 0 0 8px rgb(255 107 0 / 40%);
+  box-shadow: 0 0 var(--spacing-sm) rgb(255 107 0 / 40%);
 }
 
 .timeline--red .timeline__dot {
   background-color: var(--wp--preset--color--neon-red);
-  box-shadow: 0 0 8px rgb(255 0 50 / 40%);
+  box-shadow: 0 0 var(--spacing-sm) rgb(255 0 50 / 40%);
 }
 
 .timeline--cyan .timeline__dot {
   background-color: var(--wp--preset--color--neon-cyan);
-  box-shadow: 0 0 8px rgb(0 247 255 / 40%);
+  box-shadow: 0 0 var(--spacing-sm) rgb(0 247 255 / 40%);
 }
 
 .timeline__dot-icon {
@@ -268,14 +268,14 @@
 }
 
 /* --- Timeline v2: Per-event dot colour overrides --- */
-.timeline__dot--pink { background-color: var(--wp--preset--color--neon-pink); box-shadow: 0 0 8px rgb(255 16 240 / 40%); }
-.timeline__dot--green { background-color: var(--wp--preset--color--neon-green); box-shadow: 0 0 8px rgb(57 255 20 / 40%); }
-.timeline__dot--blue { background-color: var(--wp--preset--color--neon-blue); box-shadow: 0 0 8px rgb(31 81 255 / 40%); }
-.timeline__dot--purple { background-color: var(--wp--preset--color--neon-purple); box-shadow: 0 0 8px rgb(190 0 254 / 40%); }
-.timeline__dot--yellow { background-color: var(--wp--preset--color--neon-yellow); box-shadow: 0 0 8px rgb(255 229 0 / 40%); }
-.timeline__dot--orange { background-color: var(--wp--preset--color--neon-orange); box-shadow: 0 0 8px rgb(255 107 0 / 40%); }
-.timeline__dot--red { background-color: var(--wp--preset--color--neon-red); box-shadow: 0 0 8px rgb(255 0 50 / 40%); }
-.timeline__dot--cyan { background-color: var(--wp--preset--color--neon-cyan); box-shadow: 0 0 8px rgb(0 247 255 / 40%); }
+.timeline__dot--pink { background-color: var(--wp--preset--color--neon-pink); box-shadow: 0 0 var(--spacing-sm) rgb(255 16 240 / 40%); }
+.timeline__dot--green { background-color: var(--wp--preset--color--neon-green); box-shadow: 0 0 var(--spacing-sm) rgb(57 255 20 / 40%); }
+.timeline__dot--blue { background-color: var(--wp--preset--color--neon-blue); box-shadow: 0 0 var(--spacing-sm) rgb(31 81 255 / 40%); }
+.timeline__dot--purple { background-color: var(--wp--preset--color--neon-purple); box-shadow: 0 0 var(--spacing-sm) rgb(190 0 254 / 40%); }
+.timeline__dot--yellow { background-color: var(--wp--preset--color--neon-yellow); box-shadow: 0 0 var(--spacing-sm) rgb(255 229 0 / 40%); }
+.timeline__dot--orange { background-color: var(--wp--preset--color--neon-orange); box-shadow: 0 0 var(--spacing-sm) rgb(255 107 0 / 40%); }
+.timeline__dot--red { background-color: var(--wp--preset--color--neon-red); box-shadow: 0 0 var(--spacing-sm) rgb(255 0 50 / 40%); }
+.timeline__dot--cyan { background-color: var(--wp--preset--color--neon-cyan); box-shadow: 0 0 var(--spacing-sm) rgb(0 247 255 / 40%); }
 
 /* --- Timeline v2: Significance levels --- */
 .timeline__event--major .timeline__dot {
@@ -351,7 +351,7 @@
 }
 
 .hover-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(calc(-1 * var(--spacing-xs)));
   box-shadow: var(--wp--preset--shadow--card-hover);
 }
 
@@ -378,7 +378,7 @@
 /* --- Scroll Reveal --- */
 .scroll-reveal {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(var(--font-size-xl));
   transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
