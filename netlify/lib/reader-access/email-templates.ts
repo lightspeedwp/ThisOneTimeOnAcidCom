@@ -1,11 +1,11 @@
 /**
- * T008: Email Template Builder
+ * Spec 008 P2.2: Email Template Builder
  *
  * HTML email templates for verification emails and transactional messages.
  * All templates include plaintext fallback for email clients without HTML support.
  *
  * Template types:
- * - Verification email (24-hour link expiry)
+ * - Verification email (24-hour code expiry)
  * - Other transactional emails (future phases)
  */
 
@@ -13,7 +13,7 @@ export interface EmailTemplateContext {
   recipientName?: string;
   recipientEmail: string;
   verificationLink: string;
-  expiryMinutes?: number;
+  expiryHours?: number;
   source?: 'newsletter' | 'read-the-draft' | 'waitlist';
 }
 
@@ -22,7 +22,7 @@ export interface EmailTemplateContext {
  * Includes fallback plaintext and clear expiry messaging.
  */
 export function buildVerificationEmailHtml(context: EmailTemplateContext): string {
-  const { recipientName, recipientEmail, verificationLink, expiryMinutes = 10 } = context;
+  const { recipientName, recipientEmail, verificationLink, expiryHours = 24 } = context;
 
   const displayName = recipientName && recipientName.trim() ? recipientName : recipientEmail;
 
@@ -133,7 +133,7 @@ export function buildVerificationEmailHtml(context: EmailTemplateContext): strin
     </div>
 
     <div class="expiry-notice">
-      <strong>⏰ This code expires in ${expiryMinutes} minutes.</strong> If you don't verify your email within this time, you'll need to request a new code.
+      <strong>⏰ This code expires in ${expiryHours} hours.</strong> If you don't verify your email within this time, you'll need to request a new code.
     </div>
 
     <p>
@@ -159,7 +159,7 @@ export function buildVerificationEmailHtml(context: EmailTemplateContext): strin
  * Used as fallback for email clients without HTML support.
  */
 export function buildVerificationEmailText(context: EmailTemplateContext): string {
-  const { recipientName, recipientEmail, verificationLink, expiryMinutes = 10 } = context;
+  const { recipientName, recipientEmail, verificationLink, expiryHours = 24 } = context;
 
   const displayName = recipientName && recipientName.trim() ? recipientName : recipientEmail;
 
@@ -169,7 +169,7 @@ Thanks for joining us! To access your content, please verify your email address 
 
 ${verificationLink}
 
-This code expires in ${expiryMinutes} minutes. If you don't verify your email within this time, you'll need to request a new code.
+This code expires in ${expiryHours} hours. If you don't verify your email within this time, you'll need to request a new code.
 
 If you didn't request this email, you can safely ignore it.
 

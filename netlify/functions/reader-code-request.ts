@@ -87,11 +87,11 @@ export default async function handler(
       maxAttempts: verificationCode.maxAttempts,
     });
 
-    // Build verification email with 10-minute expiry (matches code TTL)
+    // Build verification email with 24-hour expiry
     const emailBody = buildVerificationEmail({
       recipientEmail: email,
       verificationLink: `https://thisonetimeonacid.com/verify?code=${code}`,
-      expiryMinutes: 10,
+      expiryHours: 24,
     });
 
     // Send via Resend (with automatic queue fallback on failure)
