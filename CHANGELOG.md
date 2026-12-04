@@ -5,6 +5,24 @@ All notable changes to the Ash Shaw Makeup Portfolio will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0] - 2026-12-04
+
+**Specification 004: Book Website Navigation — Complete ✅**
+**Plus M1.5 Hardening: Token Enforcement Rules & CSS Audit Baseline**
+
+### Deliverables
+
+**Spec 004 Deliverables:**
+1. ✅ Navigation Exposure Rules (Prompt 1)
+2. ✅ Design System v2.0.0 (Prompt 2A)
+3. ✅ Navigation Component (Prompt 2B)
+
+**M1.5 Hardening Deliverables:**
+1. ✅ 7 Token Enforcement Rules (Phase 1 + M1.5)
+2. ✅ CSS/SCSS Audit Baseline (5,394 violations)
+3. ✅ Violation Reports & Prioritization (P1/P2/P3)
+4. ✅ All 1,585 Unit Tests Passing
+
 ## [Unreleased]
 
 ### Fixed
