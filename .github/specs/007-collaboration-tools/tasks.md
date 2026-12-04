@@ -580,7 +580,7 @@ Milestone 1.5 (Testing) [depends on 1.1–1.4 ✓]
 - ✅ Accept page: "X invited you to collaborate on [Content]. Accept?"
 - ✅ Accept button: Creates co-author session, redirects to content
 - ✅ Decline button: Marks invite as declined, redirects to home
-- ✅ Expired token: Show "Invite expired. Request a new one."
+- ✅ Expired invite link: Show "Invite link expired. Request a new one."
 - ✅ Already accepted: Show "You've already accepted this invite."
 - ✅ Flow: Accept → session created → content page loads → can edit
 
