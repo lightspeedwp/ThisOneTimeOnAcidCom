@@ -25,6 +25,7 @@
   animation: scanLineSweep var(--scan-speed, 2s) linear infinite;
 }
 
+/* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   .scan-line-overlay {
     display: none;

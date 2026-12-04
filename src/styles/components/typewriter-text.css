@@ -8,6 +8,7 @@
   animation: cursorBlink 0.8s steps(1) infinite;
 }
 
+/* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   .typewriter-cursor {
     animation: none;
