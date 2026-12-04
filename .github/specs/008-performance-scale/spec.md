@@ -62,7 +62,6 @@
 - Newsletter confirmation emails (double opt-in via Brevo workflows)
 - Potential rate-limiting: 5-minute cooldown, 10/hour IP limit
 
-<<<<<<< HEAD
 **Owner decision (confirmed)**:
 - Email delivery SLA: **< 30 seconds** (non-blocking on user journey, acceptable latency for verification flow)
 
@@ -72,19 +71,6 @@
 - Queueing strategy: in-memory + Netlify Edge Functions for immediate delivery, Blobs for retry state
 - Monitoring: delivery rate (target 99.5%), bounce rate (alert > 5%), complaint rate
 - Fallback: implement retry logic with Blobs state tracking if Resend quota exceeded
-=======
-**Decisions needed**:
-- Resend account limits (deliverability, rate limits, bounce handling)
-- Fallback strategy if Resend quota exceeded
-- Email template versioning (approval workflow for updates)
-- Bounce/complaint handling and list hygiene
-
-**Recommended approach**:
-- Resend for transactional (verification codes)
-- Brevo for newsletters (double opt-in, list management)
-- Monitoring: delivery rate, bounce rate, complaint rate
-- Queueing strategy: in-memory + Netlify Edge Functions for immediate delivery, Blobs for retry state
->>>>>>> origin/main
 
 ---
 
@@ -95,7 +81,6 @@
 - 30-day rolling window (activity-based expiry)
 - Broadcast Channel sync across browser tabs
 
-<<<<<<< HEAD
 **Owner decisions (confirmed)**:
 - Activity event write frequency: **sampled every 30 seconds** (reduces Blobs write volume, acceptable accuracy)
 - Stale session cleanup strategy: **batch cleanup via hourly Netlify Functions job** (reduces per-request latency)
@@ -104,18 +89,6 @@
 - Session record: `{sessionId, deviceId, email, createdAt, lastActivityAt, expiresAt}`
 - Activity sampling: log activity every 30 seconds (reduce write volume, acceptable for session extension logic)
 - Concurrent cleanup: background job on Netlify Functions (hourly, removes expired sessions)
-=======
-**Decisions needed**:
-- Session storage volume growth (expected readers × devices × 30 days)
-- Concurrent session query performance (device limit checks)
-- Activity event write frequency (every chapter load? every 30 seconds?)
-- Stale session cleanup strategy (batch, real-time, or lazy)
-
-**Recommended approach**:
-- Session record: `{sessionId, deviceId, email, createdAt, lastActivityAt, expiresAt}`
-- Activity sampling: log activity every 30 seconds (reduce write volume)
-- Concurrent cleanup: background job on Netlify Functions (hourly, removes expired)
->>>>>>> origin/main
 - Device limit: query session count per reader (< 5ms p95 latency target)
 
 ---
@@ -128,7 +101,6 @@
 - Theme/bookmark persistence (localStorage + potential backend sync)
 - Page responsiveness (mobile 768px, tablet 1024px, desktop)
 
-<<<<<<< HEAD
 **Owner decisions (confirmed)**:
 - Bookmark persistence: **localStorage only for MVP** (simplifies Phase 1, no backend dependency; multi-device sync deferred to future)
 - CDN cache TTL for chapters: **7 days** (high cache hit ratio, acceptable for infrequent updates; emergency edits require manual cache purge)
@@ -137,17 +109,6 @@
 - Chapters: static HTML + CSS, cached at CDN with 7-day TTL (purge on chapter updates)
 - Pagination: full chapter in initial request (typical chapter <100KB for fast load)
 - Bookmarks: localStorage primary (no backend sync for MVP)
-=======
-**Decisions needed**:
-- Chapter content delivery: static pages, CDN cache headers, or dynamic API
-- Pagination strategy: full chapter in one request or progressive loading
-- Bookmark sync: localStorage only vs. backend persistence
-- Performance targets (LCP, INP, CLS Core Web Vitals)
-
-**Recommended approach**:
-- Chapters: static HTML + CSS, cached at CDN (long TTL, purge on chapter updates)
-- Pagination: full chapter in initial request (typical chapter <100KB)
-- Bookmarks: localStorage primary, optional backend sync for multi-device readers (future)
 >>>>>>> origin/main
 - Performance targets: LCP < 2.5s, INP < 100ms, CLS < 0.1 (desktop/mobile)
 
