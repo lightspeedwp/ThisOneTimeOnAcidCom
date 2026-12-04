@@ -13,6 +13,7 @@ const { mockStoreCode, mockDeleteCode, mockSendVerificationCode, mockSendEmailVi
 }));
 
 vi.mock('../../netlify/lib/reader-access/codes', () => ({
+  CODE_EXPIRY_MINUTES: 24 * 60,
   createVerificationCode: vi.fn(() => ({
     codeHash: 'mock-hash',
     salt: 'mock-salt',
