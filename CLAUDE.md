@@ -74,7 +74,67 @@ enabled for commits and pushes.
 - ✅ CI checks passing
 - ⏱️ Vercel preview: deployment rate-limited (account limit, not code issue)
 
-**Next:** Human code review → merge to main
+**Decision:** ✅ **MERGE PR #699 TO MAIN** (Dec 3, 2026)  
+**Approval:** Locked (Claude + Ash)  
+**Next:** Merge PR #699 to main; tag v1.0.0
+
+---
+
+### Specification 002: Media Library — Provider Evaluation (Q1 2027)
+
+**Status:** 📋 Planning (evaluation Jan 13–27, 2027)  
+**Branch:** `feat/spec-002-provider-eval` (to create)  
+**Spec:** `.github/specs/002-media-library/`  
+**Decision Date:** Jan 25, 2027  
+**Timeline:** 15-day evaluation with 6 phases
+
+**Provider Decision (LOCKED):**
+- 🥇 **Primary:** Git LFS + CDN ($500–1K/year for 100GB)
+  - Cost leader (5–8x cheaper than alternatives)
+  - Version control audit trail (critical for Spec 005 reader access)
+  - Portable (no vendor lock-in)
+  - Team-familiar (Git-based workflow)
+  
+- 🥈 **Fallback:** Netlify Blobs ($5–8K/year for 100GB)
+  - Only if Git LFS team adoption friction unmanageable
+  - 48-hour pivot plan if LFS SLA/adoption fails
+  
+- 🥉 **Alternative:** Cloudinary (not recommended)
+  - Overkill for TOA use case; expensive ($2.5–3.5K/year)
+
+**Evaluation Framework:**
+- Phase 1 (Days 1–2): Framework setup + asset preparation
+- Phase 2 (Days 3–5): Git LFS+CDN testing (primary focus)
+- Phase 3 (Days 6–8): Netlify Blobs testing (fallback)
+- Phase 4 (Days 9–11): Cloudinary testing (alternative)
+- Phase 5 (Days 12–14): Analysis & recommendation lock
+- Phase 6 (Day 15): Spec 002 update + Phase 2b issues
+
+**Success Criteria:**
+- ✅ All 3 providers tested (upload, retrieval, cost, adoption)
+- ✅ Metrics normalized across providers
+- ✅ Decision locked by Jan 25
+- ✅ Spec 002 updated by Jan 27
+- ✅ Phase 2b issues filed for Feb start
+
+**Budget:** $1–2K/year (Git LFS+CDN primary) or $5–8K (Netlify fallback)
+
+---
+
+### Specification 005: Reader Access — Planning (Q1 2027)
+
+**Status:** 📋 Planning (research Feb 1–28, 2027)  
+**Timeline:** Spec 005 `spec.md` ready by Feb 28  
+**Implementation:** March 2027 start (after Spec 002 decision)
+
+**Research Questions:**
+- Authentication: GitHub login? Email? Anonymous?
+- Access control: Public read? Private chapters? Bookmarks?
+- Display format: Web view? PDF export? Print-friendly?
+- Metadata tracking: Reading progress? Annotations? Sharing?
+- Integration: With media library? Asset rendering in reader context?
+
+**Next:** Schedule Feb 1 research kickoff with Ash
 
 ---
 
@@ -177,10 +237,12 @@ All feature work follows this sequence:
 
 ### Recent Specifications
 
-| ID | Feature | Link | Status |
-|---|---------|------|--------|
-| 004 | Book Website Navigation | [Spec](./.github/specs/004-book-website-navigation/) | ✅ Complete (v1.0.0) |
-| 001 | Repository Governance & Agentic Workflows | [Spec](./.github/specs/001-repo-governance-layout-and-agentic-workflows/) | ✅ Complete (v1.0.0) |
+| ID | Feature | Link | Status | Decision |
+|---|---------|------|--------|----------|
+| 004 | Book Website Navigation | [Spec](./.github/specs/004-book-website-navigation/) | ✅ Complete (v1.0.0) | 🔒 Merge to main (Dec 3) |
+| 002 | Media Library | [Spec](./.github/specs/002-media-library/) | 📋 Evaluation (Jan 13–27) | 🔒 Git LFS+CDN primary |
+| 005 | Reader Access | [Spec](./.github/specs/005-reader-access/) | 📋 Planning (Feb 2027) | 🔒 Research Feb 1–28 |
+| 001 | Repository Governance & Agentic Workflows | [Spec](./.github/specs/001-repo-governance-layout-and-agentic-workflows/) | ✅ Complete (v1.0.0) | — |
 
 ## 🚀 Key Development Commands
 
@@ -254,23 +316,56 @@ This ensures:
 - ✅ Automatic sync with org-wide changes
 - ✅ No configuration drift
 
-## 🎯 Current Work
+## 🎯 Current Work & Locked Decisions
 
-### Specification 004 Implementation (Complete) ✅
+### Decision Approvals (Locked Dec 3, 2026)
 
-- ✅ Prompt 1: Navigation Exposure — merged to main
-- ✅ Prompt 2A: Design Baseline — merged to main
-- ✅ Prompt 2B: Navigation Component — PR #699 ready for merge
-- ✅ All CodeRabbit issues resolved (4/4 fixes verified)
-- ✅ All CI checks passing
-- ⏳ Awaiting human code review and merge approval
+| Decision | Status | Timeline | Details |
+|----------|--------|----------|---------|
+| **D1: Merge Spec 004** | ✅ **LOCKED** | Dec 3–5, 2026 | PR #699 → main, tag v1.0.0 |
+| **D2: Spec 002 Evaluation** | ✅ **LOCKED** | Jan 13–27, 2027 | 15-day provider evaluation |
+| **D2a: Primary Provider** | ✅ **LOCKED** | Jan 25, 2027 | Git LFS+CDN ($1–2K/year) |
+| **D2b: Fallback** | ✅ **LOCKED** | Jan 26, 2027 | Netlify Blobs (if friction) |
+| **D3: Spec 005 Planning** | ✅ **LOCKED** | Feb 1–28, 2027 | Research & spec draft |
+| **D8: Annual Budget** | ✅ **LOCKED** | — | $1–2K/year (Spec 002) |
+
+### Immediate Actions (This Week)
+
+1. **Merge Spec 004** (Dec 3–5)
+   - Review PR #699 (1–2 hrs)
+   - Merge to main
+   - Tag v1.0.0
+   - Update CHANGELOG.md
+   - Close related issues (#680–#690)
+
+2. **Prep Spec 002 Evaluation** (Dec 3–Jan 10)
+   - Set up provider sandboxes (GitHub LFS, Netlify, Cloudinary)
+   - Prepare test assets (5 files, ~1MB)
+   - Build evaluation harness (Node.js timing + cost calc)
+   - Document API credentials (secure vault)
+
+3. **Archive Old Work** (Dec 3)
+   - Close Phase 2 governance issues
+   - Close T011 Figma Make (superseded by Spec 002)
+   - Archive old decision working docs
 
 ### Next Steps
 
-After Spec 004 merges:
-1. Plan Spec 005 (Reader Access) implementation
-2. Plan Spec 002 (Media Library) Phase 2b
-3. Continue incremental feature delivery
+**Week 1 (Dec 3–10):**
+1. ✅ Merge Spec 004 to main
+2. ✅ Archive Phase 2 + T011
+3. ✅ Begin Spec 002 prep (provider sandboxes, test assets)
+
+**Week 2–4 (Dec 10–Jan 10):**
+4. ✅ Finalize evaluation harness
+5. ✅ Confirm team availability for Jan 13–27
+
+**Q1 2027 (Jan 13–Feb 28):**
+6. ✅ Execute Spec 002 evaluation (Jan 13–27, 15 days)
+7. ✅ Lock provider decision (Jan 25)
+8. ✅ Merge Spec 002 update + Phase 2b issues (Jan 27)
+9. ✅ Begin Spec 005 research (Feb 1–28)
+10. ✅ Start Phase 2b implementation (Feb 1, parallel to Spec 005)
 
 ## 📚 Related Documentation
 
@@ -284,5 +379,6 @@ After Spec 004 merges:
 
 ---
 
-*Maintained by Claude Haiku 4.5 and team*
-Last updated: 2026-12-02
+*Maintained by Claude Haiku 4.5 and team*  
+Last updated: 2026-12-03  
+Decisions locked: D1, D2, D2a, D2b, D3, D8
