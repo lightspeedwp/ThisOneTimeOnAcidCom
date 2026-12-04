@@ -9,6 +9,7 @@
 @import '../styles/typography';
 @import '../styles/colors';
 @import '../styles/dimensions';
+@import '../styles/shadows';
 
 .error-boundary {
   display: flex;
@@ -21,8 +22,8 @@
 
 .error-boundary-content {
   background: $color-warm-cream;
-  border-radius: $border-radius-medium;
-  box-shadow: $shadow-depth-2;
+  border-radius: $radius-md;
+  box-shadow: $shadow-md;
   padding: $spacing-12 $spacing-8;
   max-width: 500px;
   text-align: center;
@@ -60,7 +61,7 @@
   font-weight: $font-body-weight-500;
   padding: $spacing-6;
   background-color: lighten($color-warm-cream, 3%);
-  border-radius: $border-radius-small;
+  border-radius: $radius-sm;
   user-select: none;
 }
 
@@ -73,7 +74,7 @@
   padding: $spacing-8;
   background-color: lighten($color-warm-cream, 3%);
   border: $border-width-thin solid lighten($color-warm-cream, 7%);
-  border-radius: $border-radius-small;
+  border-radius: $radius-sm;
   font-size: $font-ui-size-12;
   color: $color-primary-text-dark;
   overflow-x: auto;
@@ -94,7 +95,7 @@
   min-height: $spacing-20;
   padding: $spacing-6 $spacing-12;
   border: none;
-  border-radius: $border-radius-small;
+  border-radius: $radius-sm;
   font-size: $font-body-size-16;
   font-weight: $font-ui-weight-600;
   cursor: pointer;
@@ -112,7 +113,7 @@
 
 .error-button-primary:hover {
   background-color: lighten($color-accent-pink, 10%);
-  box-shadow: $shadow-depth-2;
+  box-shadow: $shadow-md;
 }
 
 .error-button-primary:active {

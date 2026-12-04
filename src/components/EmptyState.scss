@@ -9,6 +9,7 @@
 @import '../styles/typography';
 @import '../styles/colors';
 @import '../styles/dimensions';
+@import '../styles/shadows';
 
 .empty-state {
   display: flex;
@@ -83,7 +84,7 @@
   background-color: $color-accent-pink;
   color: $color-warm-cream;
   border: none;
-  border-radius: $border-radius-small;
+  border-radius: $radius-sm;
   font-size: $font-body-size-16;
   font-weight: $font-ui-weight-600;
   cursor: pointer;
@@ -96,7 +97,7 @@
 
 .empty-state-button:hover {
   background-color: lighten($color-accent-pink, 15%);
-  box-shadow: $shadow-depth-2;
+  box-shadow: $shadow-md;
 }
 
 .empty-state-button:active {

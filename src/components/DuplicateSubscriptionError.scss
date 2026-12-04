@@ -8,13 +8,14 @@
 @import '../styles/typography';
 @import '../styles/colors';
 @import '../styles/dimensions';
+@import '../styles/shadows';
 
 .duplicate-subscription-error {
   background-color: $color-error-bg-light;
   border: $border-width-thin solid $color-error-border-light;
   border-left: $border-width-thick solid $color-error-accent-light;
   padding: $spacing-16;
-  border-radius: $border-radius-small;
+  border-radius: $radius-sm;
   text-align: center;
 }
 
@@ -48,7 +49,7 @@
   margin: $spacing-12 0;
   padding: $spacing-8;
   background-color: $color-warm-cream;
-  border-radius: $border-radius-small;
+  border-radius: $radius-sm;
 }
 
 .error-hint {
@@ -90,7 +91,7 @@
   font-size: $font-body-size-16;
   font-weight: $font-ui-weight-600;
   border: none;
-  border-radius: $border-radius-small;
+  border-radius: $radius-sm;
   cursor: pointer;
   text-decoration: none;
   transition: all $transition-duration-normal $transition-easing-ease-out;
@@ -106,12 +107,12 @@
 
 .button-primary:hover {
   background-color: lighten($color-error-accent-light, 10%);
-  box-shadow: $shadow-depth-2;
+  box-shadow: $shadow-md;
 }
 
 .button-primary:focus {
   outline: none;
-  box-shadow: $shadow-focus;
+  box-shadow: $shadow-focus-ring;
 }
 
 /* Tablet */
