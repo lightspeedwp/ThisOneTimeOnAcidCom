@@ -80,12 +80,12 @@
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 0.625rem;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+  box-shadow: 0 2px var(--spacing-sm) rgb(0 0 0 / 15%);
 }
 
 .dark .section-card__icon-wrap {
   box-shadow:
-    0 2px 8px rgb(0 0 0 / 30%),
+    0 2px var(--spacing-sm) rgb(0 0 0 / 30%),
     0 0 12px rgb(255 255 255 / 6%);
 }
 
@@ -153,7 +153,7 @@
   line-height: 1.4;
   font-style: italic;
   padding-left: 1.5rem;
-  border-left: 4px solid var(--section-accent, var(--wp--preset--color--neon-pink));
+  border-left: var(--spacing-xs) solid var(--section-accent, var(--wp--preset--color--neon-pink));
   margin-top: 1rem;
 }
 

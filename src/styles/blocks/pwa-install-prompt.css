@@ -21,7 +21,7 @@
   position: absolute;
   inset: 0;
   background: rgb(15 15 15 / 80%);
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(var(--spacing-xs));
   animation: fadeIn 0.3s ease-out;
 }
 
@@ -95,8 +95,8 @@
 }
 
 .pwa-install-prompt__icon svg {
-  width: 32px;
-  height: 32px;
+  width: var(--spacing-xl);
+  height: var(--spacing-xl);
 }
 
 /* Element: Title */
@@ -184,12 +184,12 @@
     var(--wp--preset--color--neon-purple) 50%,
     var(--wp--preset--color--neon-blue) 100%);
   color: white;
-  box-shadow: 0 4px 20px rgb(190 0 254 / 30%);
+  box-shadow: 0 var(--spacing-xs) 20px rgb(190 0 254 / 30%);
 }
 
 .pwa-install-prompt__button--primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgb(190 0 254 / 50%);
+  box-shadow: 0 var(--spacing-sm) 30px rgb(190 0 254 / 50%);
 }
 
 .pwa-install-prompt__button--primary:active {

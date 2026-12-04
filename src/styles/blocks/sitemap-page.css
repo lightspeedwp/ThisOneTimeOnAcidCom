@@ -167,7 +167,7 @@
 .sitemap-section__title svg {
   flex-shrink: 0;
   color: var(--wp--preset--color--neon-pink);
-  filter: drop-shadow(0 0 8px currentcolor);
+  filter: drop-shadow(0 0 var(--spacing-sm) currentcolor);
 }
 
 /* ── Book Grid Layout ── */
@@ -245,24 +245,24 @@
   transition: all 0.3s ease;
   cursor: pointer;
   min-height: 200px;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+  box-shadow: 0 2px var(--spacing-sm) rgb(0 0 0 / 8%);
 }
 
 .dark .sitemap-book-card {
   background-color: rgb(15 15 15 / 80%);
   border-color: rgb(255 16 240 / 30%);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 50%);
+  box-shadow: 0 2px var(--spacing-sm) rgb(0 0 0 / 50%);
 }
 
 .sitemap-book-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 12px 32px rgb(0 0 0 / 15%);
+  transform: translateY(-var(--spacing-sm));
+  box-shadow: 0 12px var(--spacing-xl) rgb(0 0 0 / 15%);
 }
 
 .dark .sitemap-book-card:hover {
   background-color: rgb(15 15 15 / 95%);
   border-color: var(--wp--preset--color--neon-pink);
-  box-shadow: 0 12px 32px rgb(0 0 0 / 60%),
+  box-shadow: 0 12px var(--spacing-xl) rgb(0 0 0 / 60%),
               0 0 40px rgb(255 16 240 / 40%),
               0 0 20px rgb(244 255 60 / 20%);
 }
@@ -270,11 +270,11 @@
 .sitemap-book-card:focus-visible {
   outline: 3px solid var(--wp--preset--color--neon-pink);
   outline-offset: 2px;
-  transform: translateY(-8px);
+  transform: translateY(-var(--spacing-sm));
 }
 
 .dark .sitemap-book-card:focus-visible {
-  box-shadow: 0 12px 32px rgb(0 0 0 / 60%),
+  box-shadow: 0 12px var(--spacing-xl) rgb(0 0 0 / 60%),
               0 0 40px rgb(255 16 240 / 60%);
 }
 
@@ -326,7 +326,7 @@
 
 .sitemap-book-card:hover .sitemap-book-card__icon {
   transform: scale(1.1);
-  filter: drop-shadow(0 0 8px currentcolor);
+  filter: drop-shadow(0 0 var(--spacing-sm) currentcolor);
 }
 
 .dark .sitemap-book-card:hover .sitemap-book-card__icon {

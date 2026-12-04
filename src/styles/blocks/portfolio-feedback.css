@@ -96,7 +96,7 @@
 
 .dark .portfolio-feedback__card--featured .portfolio-feedback__quote-icon {
   color: var(--wp--preset--color--neon-pink);
-  filter: drop-shadow(0 0 4px rgb(255 16 240 / 40%));
+  filter: drop-shadow(0 0 var(--spacing-xs) rgb(255 16 240 / 40%));
 }
 
 .portfolio-feedback__quote {

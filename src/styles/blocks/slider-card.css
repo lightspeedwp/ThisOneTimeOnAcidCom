@@ -27,7 +27,7 @@
 }
 
 .slider-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-var(--spacing-xs));
   box-shadow: var(--wp--preset--shadow--card-hover);
 }
 
@@ -75,13 +75,13 @@
   height: 3.5rem;
   border-radius: 50%;
   background-color: rgb(255 255 255 / 20%);
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(var(--spacing-xs));
   border: 2px solid rgb(255 255 255 / 80%);
   display: flex;
   align-items: center;
   justify-content: center;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+  box-shadow: 0 var(--spacing-xs) 12px rgb(0 0 0 / 20%);
 }
 
 .slider-card:hover .slider-card__play-button {
@@ -107,9 +107,9 @@
   top: 12px;
   right: 12px;
   background-color: rgb(15 15 15 / 70%);
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(var(--spacing-xs));
   color: #fff;
-  padding: 4px 12px;
+  padding: var(--spacing-xs) 12px;
   border-radius: var(--wp--preset--border-radius--full);
   font-size: 0.6875rem;
   font-weight: 600;
@@ -273,7 +273,7 @@
    Mirrors portfolio-card content with tighter spacing
    ========================================================================== */
 .slider-card__content {
-  padding: 16px;
+  padding: var(--spacing-md);
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -328,7 +328,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-sm);
 }
 
 /* ---------- Neon Date (hot pink, glows in dark mode) ---------- */
@@ -368,7 +368,7 @@
   border: 1.5px solid var(--wp--preset--color--neon-purple);
   -webkit-text-fill-color: initial;
   background-clip: border-box;
-  padding: 6px 16px;
+  padding: 6px var(--spacing-md);
   border-radius: var(--wp--preset--border-radius--full);
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);

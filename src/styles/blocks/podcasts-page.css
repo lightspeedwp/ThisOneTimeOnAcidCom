@@ -84,7 +84,7 @@
 
 .dark .podcast-card:hover {
   border-color: rgb(190 0 254 / 50%);
-  box-shadow: 0 0 24px rgb(190 0 254 / 20%);
+  box-shadow: 0 0 var(--spacing-lg) rgb(190 0 254 / 20%);
 }
 
 .podcast-card__image-wrap {
@@ -125,7 +125,7 @@
   position: absolute;
   top: 10px;
   left: 10px;
-  padding: 4px 10px;
+  padding: var(--spacing-xs) 10px;
   border-radius: var(--wp--preset--border-radius--full);
   background: var(--wp--preset--color--neon-pink);
   color: #fff;
@@ -159,13 +159,13 @@
 .podcast-card__meta {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-sm);
   font-size: 0.75rem;
   color: var(--wp--preset--color--neutral-400);
 }
 
 .podcast-card__category-chip {
-  padding: 2px 8px;
+  padding: 2px var(--spacing-sm);
   border-radius: var(--wp--preset--border-radius--full);
   background: var(--wp--preset--color--neutral-100);
   font-size: 0.7rem;
@@ -230,7 +230,7 @@
 .podcast-detail__meta-item {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--spacing-xs);
 }
 
 .podcast-detail__body {
@@ -259,7 +259,7 @@
 .podcast-detail__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--spacing-sm);
 }
 
 .podcast-detail__tag {
@@ -293,7 +293,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 16px;
+  padding: var(--spacing-sm) var(--spacing-md);
   border: 1px solid var(--wp--preset--color--neon-pink);
   border-radius: var(--wp--preset--border-radius--full);
   background: transparent;
@@ -334,8 +334,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: var(--spacing-2xl);
+  height: var(--spacing-2xl);
   border: none;
   border-radius: var(--wp--preset--border-radius--full);
   background: var(--wp--preset--gradient--cyberpunk);
@@ -353,7 +353,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--spacing-xs);
 }
 
 .audio-player__bar {
@@ -403,7 +403,7 @@
 
 .dark .podcast-rich-text strong {
   color: #fff;
-  text-shadow: 0 0 8px rgb(255 200 0 / 30%);
+  text-shadow: 0 0 var(--spacing-sm) rgb(255 200 0 / 30%);
 }
 
 .podcast-rich-text em {
@@ -538,12 +538,12 @@
 
 .dark .podcast-rich-text a:hover {
   border-bottom-color: var(--wp--preset--color--neon-cyan);
-  text-shadow: 0 0 8px var(--wp--preset--color--neon-cyan);
+  text-shadow: 0 0 var(--spacing-sm) var(--wp--preset--color--neon-cyan);
 }
 
 /* Blockquotes — "speaker quote" style with double-bar left border */
 .podcast-rich-text blockquote {
-  border-width: 0 0 0 4px;
+  border-width: 0 0 0 var(--spacing-xs);
   border-style: double;
   border-color: var(--wp--preset--color--neon-orange);
   padding: 1.5rem 2rem;
@@ -589,7 +589,7 @@
 .podcast-rich-text code {
   background-color: var(--wp--preset--color--neutral-200);
   padding: 0.2rem 0.4rem;
-  border-radius: 4px;
+  border-radius: var(--spacing-xs);
   font-family: monospace;
   font-size: 0.9em;
   color: var(--wp--preset--color--neon-orange-text);
@@ -606,7 +606,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 14px;
+  padding: var(--spacing-xs) 14px;
   border-radius: var(--wp--preset--border-radius--full);
   background: rgb(255 16 240 / 10%);
   color: var(--wp--preset--color--neon-pink-text);

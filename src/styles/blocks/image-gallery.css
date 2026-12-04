@@ -327,7 +327,7 @@
   background-color: rgb(255 255 255 / 15%);
   border: 2px solid rgb(255 255 255 / 50%);
   color: #fff;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(var(--spacing-xs));
   transition: transform 0.25s ease, background-color 0.25s ease;
 }
 

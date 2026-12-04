@@ -57,7 +57,7 @@
     background-color: rgb(255 16 240 / 12%);
     border-color: var(--wp--preset--color--neon-pink);
     color: var(--wp--preset--color--neon-pink);
-    box-shadow: 0 0 16px rgb(255 16 240 / 30%);
+    box-shadow: 0 0 var(--spacing-md) rgb(255 16 240 / 30%);
   }
 
   .palette-navigation__link--active {
@@ -152,7 +152,7 @@
 /* ── Scrollbar Styling (Mobile) ── */
 @media (width <= 1023px) {
   .palette-navigation::-webkit-scrollbar {
-    height: 4px;
+    height: var(--spacing-xs);
   }
 
   .palette-navigation::-webkit-scrollbar-track {

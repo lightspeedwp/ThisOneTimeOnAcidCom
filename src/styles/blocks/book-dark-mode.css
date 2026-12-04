@@ -48,8 +48,8 @@ body.dark .footer__title-btn {
     0 0 10px rgb(244 255 60 / 80%),
     0 0 20px rgb(244 255 60 / 60%),
     0 0 30px rgb(244 255 60 / 40%);
-  padding-top: 16px;
-  margin-top: 8px;
+  padding-top: var(--spacing-md);
+  margin-top: var(--spacing-sm);
 }
 
 /* Reduced motion: disable animation */
@@ -61,8 +61,8 @@ body.dark .footer__title-btn {
     animation: none;
     color: #F4FF3C !important;
     text-shadow: 0 0 10px rgb(244 255 60 / 60%);
-    padding-top: 16px;
-    margin-top: 8px;
+    padding-top: var(--spacing-md);
+    margin-top: var(--spacing-sm);
   }
 }
 
@@ -71,8 +71,8 @@ body.dark .footer__title-btn {
 .footer__title-btn {
   color: var(--wp--preset--color--dark-charcoal);
   font-weight: 700;
-  padding-top: 16px;
-  margin-top: 8px;
+  padding-top: var(--spacing-md);
+  margin-top: var(--spacing-sm);
 }
 
 .dark .header__nav-link,
@@ -171,7 +171,7 @@ body.dark .section .card,
 body.dark .hero .card {
   background-color: rgb(15 15 15 / 80%);
   border: 2px solid rgb(255 16 240 / 30%);
-  box-shadow: 0 4px 16px rgb(0 0 0 / 50%);
+  box-shadow: 0 var(--spacing-xs) var(--spacing-md) rgb(0 0 0 / 50%);
   color: white;
 }
 
@@ -182,10 +182,10 @@ body.dark .hero .card:hover {
   background-color: rgb(15 15 15 / 95%);
   border-color: #FF10F0;
   box-shadow: 
-    0 8px 24px rgb(0 0 0 / 60%),
+    0 var(--spacing-sm) var(--spacing-lg) rgb(0 0 0 / 60%),
     0 0 30px rgb(255 16 240 / 40%),
     0 0 15px rgb(244 255 60 / 20%);
-  transform: translateY(-4px);
+  transform: translateY(-var(--spacing-xs));
 }
 
 .dark .section .card h3,
@@ -227,7 +227,7 @@ body.dark .section .tag:hover {
 body.dark .tag-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--spacing-sm);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -238,8 +238,8 @@ body.dark .tag-list {
 body.dark .locked-content {
   background: linear-gradient(180deg, rgb(15 15 15 / 90%) 0%, rgb(18 18 26 / 50%) 100%);
   border: 2px solid rgb(255 16 240 / 30%);
-  padding: 48px 32px;
-  border-radius: 8px;
+  padding: var(--spacing-2xl) var(--spacing-xl);
+  border-radius: var(--spacing-sm);
 }
 
 .dark .locked-content .card,
@@ -258,16 +258,16 @@ body.dark .hero__visual {
   box-shadow: 
     0 20px 50px rgb(0 0 0 / 50%),
     0 0 30px rgb(255 16 240 / 40%);
-  border-radius: 8px;
-  padding: 64px 32px;
+  border-radius: var(--spacing-sm);
+  padding: 64px var(--spacing-xl);
 }
 
 .dark .book-cover__title,
 body.dark .book-cover__title {
   color: white;
-  font-size: 48px;
+  font-size: var(--spacing-2xl);
   font-weight: 700;
-  margin-bottom: 16px;
+  margin-bottom: var(--spacing-md);
 }
 
 .dark .book-cover__author,
@@ -306,13 +306,13 @@ body.dark .button--primary {
   background: linear-gradient(135deg, #FF10F0 0%, #8A63FF 100%);
   color: white;
   border: none;
-  box-shadow: 0 4px 16px rgb(255 16 240 / 30%);
+  box-shadow: 0 var(--spacing-xs) var(--spacing-md) rgb(255 16 240 / 30%);
 }
 
 .dark .button--primary:hover,
 body.dark .button--primary:hover {
   background: linear-gradient(135deg, #FF3AAE 0%, #9B74FF 100%);
-  box-shadow: 0 8px 25px rgb(255 16 240 / 50%);
+  box-shadow: 0 var(--spacing-sm) 25px rgb(255 16 240 / 50%);
   transform: translateY(-2px);
 }
 
@@ -383,7 +383,7 @@ body.dark .form__textarea:hover {
 body.dark .card {
   background-color: rgb(15 15 15 / 80%) !important;
   border: 1px solid rgb(255 16 240 / 20%) !important;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 30%);
+  box-shadow: 0 2px var(--spacing-sm) rgb(0 0 0 / 30%);
 }
 
 .dark .card:hover,
@@ -471,7 +471,7 @@ body.dark .button--primary {
   color: #FFF !important;
   border: 1px solid rgb(255 16 240 / 30%);
   box-shadow: 
-    0 4px 20px rgb(255 16 240 / 30%),
+    0 var(--spacing-xs) 20px rgb(255 16 240 / 30%),
     0 0 15px rgb(255 16 240 / 20%);
   font-weight: 600;
 }
@@ -562,7 +562,7 @@ body.dark .badge {
   background-color: rgb(255 16 240 / 10%) !important;
   border: 1px solid rgb(255 16 240 / 30%) !important;
   color: #FF10F0 !important;
-  padding: 4px 12px;
+  padding: var(--spacing-xs) 12px;
   border-radius: 20px;
   font-size: 12px;
   font-weight: 600;
@@ -621,7 +621,7 @@ body.dark .badge--green:hover {
 
 .dark .grid,
 body.dark .grid {
-  gap: 24px;
+  gap: var(--spacing-lg);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -659,9 +659,9 @@ body.dark pre {
 
 .dark pre,
 body.dark pre {
-  padding: 16px !important;
+  padding: var(--spacing-md) !important;
   overflow-x: auto;
-  border-radius: 8px;
+  border-radius: var(--spacing-sm);
 }
 
 .dark pre code,
@@ -683,8 +683,8 @@ body.dark blockquote {
   color: #CFC7BB !important;
   font-style: italic;
   background-color: rgb(255 16 240 / 5%);
-  padding: 16px 20px;
-  border-radius: 0 8px 8px 0;
+  padding: var(--spacing-md) 20px;
+  border-radius: 0 var(--spacing-sm) var(--spacing-sm) 0;
 }
 
 .dark blockquote p,

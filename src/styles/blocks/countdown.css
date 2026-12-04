@@ -122,7 +122,7 @@
 
 /* Festival Variants */
 .festival-card--purple {
-  border-top: 4px solid var(--wp--preset--color--neon-purple);
+  border-top: var(--spacing-xs) solid var(--wp--preset--color--neon-purple);
 }
 
 .festival-card--purple:hover {
@@ -135,7 +135,7 @@
 }
 
 .festival-card--green {
-  border-top: 4px solid var(--wp--preset--color--neon-green);
+  border-top: var(--spacing-xs) solid var(--wp--preset--color--neon-green);
 }
 
 .festival-card--green:hover {
@@ -148,7 +148,7 @@
 }
 
 .festival-card--amber {
-  border-top: 4px solid var(--wp--preset--color--neon-orange);
+  border-top: var(--spacing-xs) solid var(--wp--preset--color--neon-orange);
 }
 
 .festival-card--amber:hover {

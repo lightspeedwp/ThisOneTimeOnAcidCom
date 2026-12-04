@@ -45,7 +45,7 @@
 
 .faq-aggregate__search-icon {
   position: absolute;
-  left: 16px;
+  left: var(--spacing-md);
   top: 50%;
   transform: translateY(-50%);
   width: 18px;
@@ -56,7 +56,7 @@
 
 .faq-aggregate__search-input {
   width: 100%;
-  padding: 12px 16px 12px 44px;
+  padding: 12px var(--spacing-md) 12px 44px;
   border: 1px solid var(--wp--preset--color--neutral-300);
   border-radius: var(--wp--preset--border-radius--full);
   background: var(--background);
@@ -80,7 +80,7 @@
 
 .dark .faq-aggregate__search-input:focus {
   border-color: var(--wp--preset--color--neon-purple);
-  box-shadow: 0 0 16px rgb(190 0 254 / 35%);
+  box-shadow: 0 0 var(--spacing-md) rgb(190 0 254 / 35%);
 }
 
 .dark .faq-aggregate__search-input::placeholder {
@@ -91,14 +91,14 @@
 .faq-aggregate__categories {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--spacing-sm);
 }
 
 .faq-aggregate__chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 16px;
+  padding: var(--spacing-sm) var(--spacing-md);
   border: 1px solid var(--wp--preset--color--neutral-300);
   border-radius: var(--wp--preset--border-radius--full);
   background: transparent;
@@ -113,7 +113,7 @@
 .faq-aggregate__chip:hover {
   border-color: var(--wp--preset--color--neon-purple);
   color: var(--wp--preset--color--neon-purple-text);
-  box-shadow: 0 0 8px rgb(190 0 254 / 15%);
+  box-shadow: 0 0 var(--spacing-sm) rgb(190 0 254 / 15%);
 }
 
 .faq-aggregate__chip--active {
@@ -143,7 +143,7 @@
   background: var(--wp--preset--color--neon-purple);
   border-color: var(--wp--preset--color--neon-purple);
   color: #fff;
-  box-shadow: 0 0 16px rgb(190 0 254 / 50%);
+  box-shadow: 0 0 var(--spacing-md) rgb(190 0 254 / 50%);
 }
 
 .faq-aggregate__chip-count {
@@ -200,7 +200,7 @@
 }
 
 .dark .faq-aggregate__group-title::after {
-  box-shadow: 0 0 8px rgb(190 0 254 / 40%);
+  box-shadow: 0 0 var(--spacing-sm) rgb(190 0 254 / 40%);
 }
 
 .faq-aggregate__list {
@@ -228,14 +228,14 @@
 }
 
 .faq-aggregate__empty-icon {
-  width: 48px;
-  height: 48px;
+  width: var(--spacing-2xl);
+  height: var(--spacing-2xl);
   color: var(--wp--preset--color--neutral-400);
 }
 
 .dark .faq-aggregate__empty-icon {
   color: var(--wp--preset--color--neon-purple);
-  filter: drop-shadow(0 0 8px rgb(190 0 254 / 40%));
+  filter: drop-shadow(0 0 var(--spacing-sm) rgb(190 0 254 / 40%));
 }
 
 .faq-aggregate__empty-text {
