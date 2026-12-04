@@ -8,7 +8,7 @@
 @keyframes contentFadeUp {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(var(--spacing-lg));
   }
 
   to {

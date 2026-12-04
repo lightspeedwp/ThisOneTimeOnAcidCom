@@ -36,7 +36,7 @@
 
 /* Pull Quote — Neon Color Variants */
 .pull-quote--pink {
-  border-left: 4px solid var(--wp--preset--color--neon-pink);
+  border-left: var(--spacing-xs) solid var(--wp--preset--color--neon-pink);
 }
 
 .pull-quote--pink .pull-quote__mark {
@@ -44,7 +44,7 @@
 }
 
 .pull-quote--green {
-  border-left: 4px solid var(--wp--preset--color--neon-green);
+  border-left: var(--spacing-xs) solid var(--wp--preset--color--neon-green);
 }
 
 .pull-quote--green .pull-quote__mark {
@@ -52,7 +52,7 @@
 }
 
 .pull-quote--blue {
-  border-left: 4px solid var(--wp--preset--color--neon-blue);
+  border-left: var(--spacing-xs) solid var(--wp--preset--color--neon-blue);
 }
 
 .pull-quote--blue .pull-quote__mark {
@@ -60,7 +60,7 @@
 }
 
 .pull-quote--yellow {
-  border-left: 4px solid var(--wp--preset--color--neon-yellow);
+  border-left: var(--spacing-xs) solid var(--wp--preset--color--neon-yellow);
 }
 
 .pull-quote--yellow .pull-quote__mark {
@@ -68,7 +68,7 @@
 }
 
 .pull-quote--purple {
-  border-left: 4px solid var(--wp--preset--color--neon-purple);
+  border-left: var(--spacing-xs) solid var(--wp--preset--color--neon-purple);
 }
 
 .pull-quote--purple .pull-quote__mark {
@@ -76,7 +76,7 @@
 }
 
 .pull-quote--orange {
-  border-left: 4px solid var(--wp--preset--color--neon-orange);
+  border-left: var(--spacing-xs) solid var(--wp--preset--color--neon-orange);
 }
 
 .pull-quote--orange .pull-quote__mark {
@@ -84,7 +84,7 @@
 }
 
 .pull-quote--red {
-  border-left: 4px solid var(--wp--preset--color--neon-red);
+  border-left: var(--spacing-xs) solid var(--wp--preset--color--neon-red);
 }
 
 .pull-quote--red .pull-quote__mark {
@@ -92,7 +92,7 @@
 }
 
 .pull-quote--cyan {
-  border-left: 4px solid var(--wp--preset--color--neon-cyan);
+  border-left: var(--spacing-xs) solid var(--wp--preset--color--neon-cyan);
 }
 
 .pull-quote--cyan .pull-quote__mark {
@@ -107,8 +107,8 @@
 .pull-quote--center {
   text-align: center;
   border-left: none;
-  border-top: 4px solid var(--wp--preset--color--neon-pink);
-  border-bottom: 4px solid var(--wp--preset--color--neon-pink);
+  border-top: var(--spacing-xs) solid var(--wp--preset--color--neon-pink);
+  border-bottom: var(--spacing-xs) solid var(--wp--preset--color--neon-pink);
 }
 
 .pull-quote--center.pull-quote--green {
@@ -154,7 +154,7 @@
 .pull-quote--right {
   text-align: right;
   border-left: none;
-  border-right: 4px solid var(--wp--preset--color--neon-pink);
+  border-right: var(--spacing-xs) solid var(--wp--preset--color--neon-pink);
 }
 
 .pull-quote--right.pull-quote--green {
