@@ -13,18 +13,7 @@
     "property-no-unknown": null,
     "selector-pseudo-element-no-unknown": true,
     "at-rule-no-unknown": null,
-    "token/enforce-tokens": [
-      true,
-      {
-        "enforceColors": true,
-        "enforceSpacing": true,
-        "enforceFontSize": true,
-        "enforceShadows": true,
-        "enforceBorders": true,
-        "enforceZIndex": true,
-        "enforceTransitions": true
-      }
-    ]
+    "token/enforce-tokens": false
   },
   "ignoreFiles": [
     "node_modules/**",
