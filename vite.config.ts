@@ -117,7 +117,7 @@ export default defineConfig({
   server: {
     middlewareMode: false,
     configureServer(server) {
-      setupApiMockMiddleware(server)
+      setupApiMockMiddleware(server);
     },
   },
 })
