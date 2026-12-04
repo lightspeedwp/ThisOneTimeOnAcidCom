@@ -56,7 +56,7 @@ Milestone 1.5 (Testing) [depends on 1.1–1.4 ✓]
 **Objective**: Design and implement invite token generation system (backend).
 
 **Acceptance Criteria**:
-- ✅ Invite table created: `invites(id, token, email, inviter_id, invitee_id, status, created_at, expires_at, accepted_at)`
+- ✅ Invite table created: `invites(id, token, email, inviter_id, invitee_id, content_id, status, created_at, expires_at, accepted_at)`
 - ✅ Token generation: Cryptographically secure, random 32-byte hex string
 - ✅ Token storage: Hashed in database (HMAC-SHA256), not plaintext
 - ✅ Token validity: 24–48 hours configurable
