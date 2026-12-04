@@ -45,7 +45,7 @@
    Single-page swipe mode. ~45-55 chars/line. */
 @media (width >= 320px) and (width <= 419px) {
   .ebook-reader {
-    --ebook-body-size: 1.125rem;       /* 18px (up from 16px) */
+    --ebook-body-size: 1.125rem;       /* 18px (up from var(--spacing-md)) */
     --ebook-body-lh: 1.75;
     --ebook-heading-size: 1.25rem;
     --ebook-chapter-title-size: 1.5rem;
@@ -177,7 +177,7 @@
    text must be smaller. Book is narrower here. ~50-60 chars/line. */
 @media (width >= 1024px) and (width <= 1279px) {
   .ebook-reader {
-    --ebook-body-size: 1.125rem;       /* 18px (up from 16px) */
+    --ebook-body-size: 1.125rem;       /* 18px (up from var(--spacing-md)) */
     --ebook-body-lh: 1.8;
     --ebook-heading-size: 1.25rem;
     --ebook-chapter-title-size: 1.5rem;
@@ -306,7 +306,7 @@
   color: white;
   border: 1px solid rgb(255 255 255 / 20%);
   cursor: pointer;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(var(--spacing-xs));
   transition: all 0.2s ease;
 }
 
@@ -339,7 +339,7 @@
   color: white;
   border: 2px solid rgb(255 255 255 / 30%);
   box-shadow: 
-    0 4px 16px rgb(255 16 240 / 40%),
+    0 var(--spacing-xs) var(--spacing-md) rgb(255 16 240 / 40%),
     0 0 0 0 rgb(255 16 240 / 40%);
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -349,19 +349,19 @@
 .ebook-reader__floating-settings:hover {
   transform: scale(1.1) rotate(90deg);
   box-shadow: 
-    0 6px 24px rgb(255 16 240 / 60%),
-    0 0 0 8px rgb(255 16 240 / 20%);
+    0 6px var(--spacing-lg) rgb(255 16 240 / 60%),
+    0 0 0 var(--spacing-sm) rgb(255 16 240 / 20%);
 }
 
 .ebook-reader__floating-settings:focus-visible {
   outline: 3px solid var(--wp--preset--color--neon-yellow);
-  outline-offset: 4px;
+  outline-offset: var(--spacing-xs);
 }
 
 .dark .ebook-reader__floating-settings {
   background: var(--wp--preset--color--neon-pink);
   box-shadow: 
-    0 4px 20px rgb(255 16 240 / 60%),
+    0 var(--spacing-xs) 20px rgb(255 16 240 / 60%),
     0 0 40px rgb(255 16 240 / 30%);
 }
 
@@ -371,7 +371,7 @@
   }
 
   50% {
-    transform: translateY(-8px) scale(1.05);
+    transform: translateY(-var(--spacing-sm)) scale(1.05);
   }
 }
 

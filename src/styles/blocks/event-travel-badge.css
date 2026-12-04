@@ -50,7 +50,7 @@
   border-color: var(--wp--preset--color--neon-green);
   color: var(--wp--preset--color--neon-green);
   background: rgb(57 255 20 / 10%);
-  box-shadow: 0 0 8px rgb(57 255 20 / 15%);
+  box-shadow: 0 0 var(--spacing-sm) rgb(57 255 20 / 15%);
 }
 
 /* Subtle pulse animation on the bicycle badge in dark mode */
@@ -59,7 +59,7 @@
 }
 
 @keyframes travelBadgePulse {
-  0%, 100% { box-shadow: 0 0 8px rgb(57 255 20 / 15%); }
+  0%, 100% { box-shadow: 0 0 var(--spacing-sm) rgb(57 255 20 / 15%); }
   50%      { box-shadow: 0 0 14px rgb(57 255 20 / 30%); }
 }
 
@@ -157,6 +157,6 @@
 @media (prefers-reduced-motion: reduce) {
   .dark .travel-badge--bicycle {
     animation: none;
-    box-shadow: 0 0 8px rgb(57 255 20 / 15%);
+    box-shadow: 0 0 var(--spacing-sm) rgb(57 255 20 / 15%);
   }
 }

@@ -95,14 +95,14 @@
   height: auto;
   border-radius: var(--wp--preset--border-radius--lg);
   box-shadow:
-    0 8px 32px rgb(0 0 0 / 30%),
+    0 var(--spacing-sm) var(--spacing-xl) rgb(0 0 0 / 30%),
     0 0 60px rgb(255 16 240 / 15%),
     0 0 120px rgb(0 247 255 / 10%);
 }
 
 .dark .artistry-hero__image {
   box-shadow:
-    0 8px 32px rgb(0 0 0 / 50%),
+    0 var(--spacing-sm) var(--spacing-xl) rgb(0 0 0 / 50%),
     0 0 80px rgb(255 16 240 / 20%),
     0 0 160px rgb(0 247 255 / 12%);
 }

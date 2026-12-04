@@ -15,10 +15,10 @@
 
 /* Header */
 .videos-header {
-  /* Top: 80px (header) + 24-32px fluid padding */
+  /* Top: 80px (header) + 24-var(--spacing-xl) fluid padding */
   padding-top: calc(5rem + clamp(1.5rem, 1.35rem + 0.714vw, 2rem));
 
-  /* Bottom: 24-32px fluid padding */
+  /* Bottom: 24-var(--spacing-xl) fluid padding */
   padding-bottom: clamp(1.5rem, 1.35rem + 0.714vw, 2rem);
   text-align: center;
 }
@@ -180,10 +180,10 @@
 /* Animation moved to /styles/animations.css */
 
 .video-card__play-icon {
-  width: 24px;
-  height: 24px;
+  width: var(--spacing-lg);
+  height: var(--spacing-lg);
   fill: #fff;
-  margin-left: 4px; /* Optical adjustment */
+  margin-left: var(--spacing-xs); /* Optical adjustment */
 }
 
 .video-card__content {
@@ -251,7 +251,7 @@
 .video-card__read-more {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--spacing-xs);
   padding: 0;
   border: none;
   background: transparent;
@@ -264,7 +264,7 @@
 
 .video-card__read-more:hover {
   color: var(--wp--preset--color--neon-pink-text);
-  gap: 8px;
+  gap: var(--spacing-sm);
 }
 
 .dark .video-card__read-more {
@@ -273,7 +273,7 @@
 
 .dark .video-card__read-more:hover {
   color: var(--wp--preset--color--neon-pink);
-  text-shadow: 0 0 8px rgb(255 16 240 / 40%);
+  text-shadow: 0 0 var(--spacing-sm) rgb(255 16 240 / 40%);
 }
 
 /* Video Modal */
@@ -385,7 +385,7 @@
 
 .dark .video-rich-text strong {
   color: #fff;
-  text-shadow: 0 0 8px rgb(0 243 255 / 30%);
+  text-shadow: 0 0 var(--spacing-sm) rgb(0 243 255 / 30%);
 }
 
 .video-rich-text em {
@@ -420,20 +420,20 @@
   content: '';
   display: block;
   width: 80px;
-  height: 4px;
+  height: var(--spacing-xs);
   margin-top: 0.5rem;
   border-radius: 2px;
   background: repeating-linear-gradient(
     to right,
     var(--wp--preset--color--neon-blue) 0,
-    var(--wp--preset--color--neon-blue) 8px,
-    transparent 8px,
+    var(--wp--preset--color--neon-blue) var(--spacing-sm),
+    transparent var(--spacing-sm),
     transparent 12px
   );
 }
 
 .dark .video-rich-text h2::after {
-  box-shadow: 0 0 8px var(--wp--preset--color--neon-blue);
+  box-shadow: 0 0 var(--spacing-sm) var(--wp--preset--color--neon-blue);
 }
 
 .video-rich-text h3 {
@@ -531,12 +531,12 @@
 
 .dark .video-rich-text a:hover {
   border-bottom-color: var(--wp--preset--color--neon-blue);
-  text-shadow: 0 0 8px var(--wp--preset--color--neon-blue);
+  text-shadow: 0 0 var(--spacing-sm) var(--wp--preset--color--neon-blue);
 }
 
 /* Blockquotes — solar flare gradient left border */
 .video-rich-text blockquote {
-  border-width: 0 0 0 4px;
+  border-width: 0 0 0 var(--spacing-xs);
   border-style: solid;
   border-image: linear-gradient(
     to bottom,
@@ -571,7 +571,7 @@
 .video-rich-text code {
   background-color: var(--wp--preset--color--neutral-200);
   padding: 0.2rem 0.4rem;
-  border-radius: 4px;
+  border-radius: var(--spacing-xs);
   font-family: monospace;
   font-size: 0.9em;
   color: var(--wp--preset--color--neon-blue-text);
@@ -588,7 +588,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 14px;
+  padding: var(--spacing-xs) 14px;
   border-radius: var(--wp--preset--border-radius--full);
   background: rgb(0 243 255 / 8%);
   color: var(--wp--preset--color--neon-blue-text);

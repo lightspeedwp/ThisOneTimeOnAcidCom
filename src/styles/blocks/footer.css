@@ -86,7 +86,7 @@
 
 .footer__logo-btn:focus-visible {
   outline: 2px solid var(--wp--preset--color--neon-pink);
-  outline-offset: 4px;
+  outline-offset: var(--spacing-xs);
 }
 
 .footer__tagline {
@@ -337,7 +337,7 @@
 
 .footer__title-btn:focus-visible {
   outline: 2px solid var(--wp--preset--color--neon-pink);
-  outline-offset: 4px;
+  outline-offset: var(--spacing-xs);
 }
 
 /* ── Reduced Motion ── */
