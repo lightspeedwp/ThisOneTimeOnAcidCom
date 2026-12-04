@@ -152,7 +152,7 @@
 
 .demo-note {
   font-size: 0.875rem;
-  color: var(--wp--preset--color--text-muted);
+  color: var(--color-text-muted);
   font-style: italic;
   margin-top: 20px;
 }
