@@ -76,11 +76,11 @@
 .page-header__title--holographic {
   background: linear-gradient(
     90deg,
-    var(--wp--preset--color--neon-pink) 0%,
-    var(--wp--preset--color--neon-purple) 25%,
-    var(--wp--preset--color--neon-cyan) 50%,
-    var(--wp--preset--color--neon-yellow) 75%,
-    var(--wp--preset--color--neon-pink) 100%
+    var(--color-accent-pink) 0%,
+    var(--color-accent-purple) 25%,
+    var(--color-accent-purple) 50%,
+    var(--color-accent-yellow) 75%,
+    var(--color-accent-pink) 100%
   );
   background-size: 200% 100%;
   background-clip: text;
@@ -88,10 +88,7 @@
   animation: holographicShimmer 4s ease-in-out infinite;
 }
 
-/* ============================================
-   REDUCED MOTION SUPPORT
-   WCAG 2.1 Level AAA Compliance
-   ============================================ */
+/* Dark Mode - handled via CSS custom property theme switching */
 
 @media (prefers-reduced-motion: reduce) {
   .page-header--animated,
@@ -105,10 +102,9 @@
   }
 
   .page-header__title--holographic {
-    /* Keep gradient but remove animation */
     animation: none !important;
     -webkit-text-fill-color: initial;
     background: none;
-    color: var(--wp--preset--color--neon-pink);
+    color: var(--color-accent-pink);
   }
 }
