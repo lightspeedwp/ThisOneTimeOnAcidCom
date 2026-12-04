@@ -1,0 +1,5 @@
+// Test file with token violation
+.test-class {
+  color: #ff0000; // ❌ Hardcoded color (should trigger stylelint)
+  padding: 16px;  // ❌ Magic number spacing (should trigger stylelint)
+}
