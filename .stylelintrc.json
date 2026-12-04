@@ -27,6 +27,9 @@
     "dist/**",
     "build/**",
     ".next/**",
-    "src/styles/**"
+    "src/styles/**",
+    "src/components/**/*.css",
+    "src/pages/**/*.css",
+    "src/app/**/*.css"
   ]
 }
