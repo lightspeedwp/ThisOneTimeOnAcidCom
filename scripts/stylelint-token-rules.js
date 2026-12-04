@@ -144,10 +144,8 @@ function isColorProperty(prop) {
     'outline-color',
     'fill',
     'stroke',
-    'box-shadow',
-    'text-shadow',
     'background'
-  ].includes(prop) || prop.includes('color');
+  ].includes(prop) || (prop.includes('color') && !prop.includes('shadow'));
 }
 
 function isSpacingProperty(prop) {
