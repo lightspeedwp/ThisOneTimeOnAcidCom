@@ -1,0 +1,126 @@
+{
+  "colors": [
+    {
+      "search": "#7c3aed",
+      "replace": "var(--color-brand-primary-dark)",
+      "category": "brand-color",
+      "context": "Primary purple brand color",
+      "files": ["Button.jsx", "Link.jsx", "Badge.jsx"]
+    },
+    {
+      "search": "#ffffff",
+      "replace": "var(--color-brand-text-light)",
+      "category": "text-color",
+      "context": "White text on dark backgrounds",
+      "files": ["Button.jsx", "Card.jsx", "Modal.jsx"]
+    },
+    {
+      "search": "#1f2937",
+      "replace": "var(--color-primary-text-dark)",
+      "category": "text-color",
+      "context": "Dark gray text",
+      "files": ["Button.jsx", "Card.jsx", "Form.jsx"]
+    },
+    {
+      "search": "#e5e7eb",
+      "replace": "var(--card-bg-dark)",
+      "category": "background-color",
+      "context": "Light gray card background",
+      "files": ["Card.jsx"]
+    }
+  ],
+  "spacing": [
+    {
+      "search": "padding: 8px 16px",
+      "replace": "padding: var(--spacing-md) var(--spacing-lg)",
+      "category": "padding",
+      "context": "Button padding (8px top/bottom, 16px left/right)",
+      "files": ["Button.jsx", "Badge.jsx"]
+    },
+    {
+      "search": "padding: 16px",
+      "replace": "padding: var(--spacing-lg)",
+      "category": "padding",
+      "context": "Card padding",
+      "files": ["Card.jsx", "Modal.jsx"]
+    },
+    {
+      "search": "gap: 8px",
+      "replace": "gap: var(--spacing-md)",
+      "category": "gap",
+      "context": "Flex gap between items",
+      "files": ["Button.jsx", "Form.jsx"]
+    }
+  ],
+  "typography": [
+    {
+      "search": "font-size: 16px",
+      "replace": "font-size: var(--font-ui-size-16)",
+      "category": "font-size",
+      "context": "Body text 16px",
+      "files": ["Button.jsx", "Card.jsx", "Form.jsx"]
+    },
+    {
+      "search": "font-weight: 700",
+      "replace": "font-weight: var(--font-ui-weight-bold)",
+      "category": "font-weight",
+      "context": "Bold heading weight",
+      "files": ["Card.jsx", "Modal.jsx"]
+    },
+    {
+      "search": "line-height: 1.6",
+      "replace": "line-height: var(--line-height-relaxed)",
+      "category": "line-height",
+      "context": "Relaxed line height for body text",
+      "files": ["Card.jsx", "Form.jsx"]
+    }
+  ],
+  "shadows": [
+    {
+      "search": "box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1)",
+      "replace": "box-shadow: var(--shadow-sm)",
+      "category": "box-shadow",
+      "context": "Small shadow for subtle depth",
+      "files": ["Card.jsx", "Button.jsx"]
+    },
+    {
+      "search": "box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1)",
+      "replace": "box-shadow: var(--shadow-md)",
+      "category": "box-shadow",
+      "context": "Medium shadow for elevated elements",
+      "files": ["Card.jsx", "Modal.jsx"]
+    }
+  ],
+  "transitions": [
+    {
+      "search": "transition: all 0.2s ease-out",
+      "replace": "transition: all var(--transition-base) var(--ease-out)",
+      "category": "transition",
+      "context": "Standard smooth transition",
+      "files": ["Button.jsx", "Card.jsx", "Link.jsx"]
+    },
+    {
+      "search": "transition: border-color 0.15s linear",
+      "replace": "transition: border-color var(--transition-fast) var(--ease-linear)",
+      "category": "transition",
+      "context": "Fast border transition",
+      "files": ["Form.jsx", "Input.jsx"]
+    }
+  ],
+  "borderRadius": [
+    {
+      "search": "border-radius: 6px",
+      "replace": "border-radius: var(--radius-sm)",
+      "category": "border-radius",
+      "context": "Small border radius",
+      "files": ["Button.jsx", "Input.jsx", "Card.jsx"]
+    },
+    {
+      "search": "border-radius: 8px",
+      "replace": "border-radius: var(--radius-md)",
+      "category": "border-radius",
+      "context": "Medium border radius",
+      "files": ["Card.jsx", "Modal.jsx"]
+    }
+  ]
+}
