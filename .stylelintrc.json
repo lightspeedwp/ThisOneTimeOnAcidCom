@@ -40,6 +40,8 @@
     "src/components/DuplicateSubscriptionError.scss",
     "src/components/EmptyState.scss",
     "src/components/ErrorBoundary.scss",
-    "src/components/NewsletterForm.css"
+    "src/components/NewsletterForm.css",
+    "src/components/ReadTheDraftForm.css",
+    "src/components/ShareButton.css"
   ]
 }
