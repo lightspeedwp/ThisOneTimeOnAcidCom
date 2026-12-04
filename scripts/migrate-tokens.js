@@ -25,14 +25,17 @@ function migrateFile(filePath) {
   let content = fs.readFileSync(filePath, 'utf-8');
   const originalContent = content;
   const replacementLog = [];
+  const fileName = path.basename(filePath);
 
-  // Flatten all replacement rules
-  const allReplacements = Object.values(replacements).flat();
+  // Flatten all replacement rules and filter by file applicability
+  const allReplacements = Object.values(replacements).flat()
+    .filter(rule => !rule.files || rule.files.includes(fileName));
 
   for (const rule of allReplacements) {
-    // Convert search string to regex (escape special regex chars)
+    // Convert search string to regex with word boundaries (escape special regex chars)
     const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const searchRegex = new RegExp(escapeRegex(rule.search), 'g');
+    const escapedSearch = escapeRegex(rule.search);
+    const searchRegex = new RegExp(`\\b${escapedSearch}\\b`, 'g');
 
     if (searchRegex.test(content)) {
       const count = (content.match(searchRegex) || []).length;
