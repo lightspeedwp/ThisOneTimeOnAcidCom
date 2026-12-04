@@ -34,6 +34,8 @@
     "src/styles/_tokens.scss",
     "src/styles/_*.scss",
     "src/styles/TOKEN_ENFORCEMENT.md",
-    "src/styles/default-shadcn-theme.css"
+    "src/styles/default-shadcn-theme.css",
+    "src/styles/themes/dark-extended.css",
+    "src/styles/ebook-dark-mode.css"
   ]
 }
