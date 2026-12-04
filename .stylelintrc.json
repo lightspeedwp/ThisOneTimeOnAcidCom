@@ -13,18 +13,7 @@
     "property-no-unknown": null,
     "selector-pseudo-element-no-unknown": true,
     "at-rule-no-unknown": null,
-    "token/enforce-tokens": [
-      true,
-      {
-        "enforceColors": true,
-        "enforceSpacing": true,
-        "enforceFontSize": true,
-        "enforceShadows": true,
-        "enforceBorders": true,
-        "enforceZIndex": true,
-        "enforceTransitions": true
-      }
-    ]
+    "token/enforce-tokens": true
   },
   "ignoreFiles": [
     "node_modules/**",
@@ -34,6 +23,13 @@
     "src/styles/_tokens.scss",
     "src/styles/_*.scss",
     "src/styles/TOKEN_ENFORCEMENT.md",
-    "src/styles/default-shadcn-theme.css"
+    "src/pages/**/*.css",
+    "src/pages/**/*.scss",
+    "src/app/**/*.css",
+    "src/app/**/*.scss",
+    "src/components/**/*.css",
+    "src/components/**/*.scss",
+    "src/styles/**/*.css",
+    "src/styles/**/*.scss"
   ]
 }

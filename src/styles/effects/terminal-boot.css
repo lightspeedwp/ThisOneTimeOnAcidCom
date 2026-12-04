@@ -18,12 +18,14 @@
   background: linear-gradient(
     to bottom,
     transparent,
-    var(--color-neon-pink),
+    var(--color-accent-pink),
     transparent
   );
   opacity: 0.25;
   animation: terminalScanSweep 1.2s linear forwards;
 }
+
+/* Dark Mode - handled via CSS custom property theme switching */
 
 /* Terminal text reveal — clip-path wipe for key headings */
 @keyframes terminalReveal {

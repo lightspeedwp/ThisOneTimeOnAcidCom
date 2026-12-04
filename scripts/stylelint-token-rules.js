@@ -14,8 +14,9 @@ const rule = stylelint.createPlugin(
   (primaryOption = {}) => {
     return (root, result) => {
       root.walkDecls((decl) => {
-        // Skip vendor prefixes and custom properties
-        if (decl.prop.startsWith('-')) return;
+        // Skip vendor prefixes and custom properties (except our vendor-prefixed shadow/border handling)
+        // Vendor prefixes like -webkit-*, -moz-*, -ms-*, -o-* should be skipped globally
+        if (isVendorPrefixed(decl.prop)) return;
 
         // Rule 1: Colors must reference $color-* tokens (strict detection of hardcoded colors)
         if (
@@ -140,6 +141,18 @@ rule.ruleName = ruleName;
 rule.messages = {
   expected: 'Token enforcement failed'
 };
+
+// ════════════════════════════════════════════════════════════════════════
+// VENDOR PREFIX & PLATFORM GUARDS
+// ════════════════════════════════════════════════════════════════════════
+
+function isVendorPrefixed(prop) {
+  // Skip vendor-prefixed properties: -webkit-, -moz-, -ms-, -o-
+  return prop.startsWith('-webkit-') ||
+         prop.startsWith('-moz-') ||
+         prop.startsWith('-ms-') ||
+         prop.startsWith('-o-');
+}
 
 // ════════════════════════════════════════════════════════════════════════
 // PROPERTY DETECTORS
