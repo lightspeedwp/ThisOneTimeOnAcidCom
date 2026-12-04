@@ -207,7 +207,7 @@ The following are upstream-scoped by Specs 005–006. Decisions below require ow
 - **FR-002** (Spec 006.1): Co-author access expires when reader session expires (30-day rolling window)
 - **FR-003** (Spec 005.1): Email verification required before co-author invite accepted
 - **FR-004** (Spec 005.5): Comments by co-authors enter moderation queue per Spec 005 workflow
-- **FR-005** (Spec 006.4): Device limits from Spec 006 apply—inviting nth co-author on (n+1)th device fails if device limit exceeded
+- **FR-005** (Spec 006.4): Device limits from Spec 006 apply independently per collaborator—each co-author can use up to N devices per their own session limit (not cumulative across all co-authors)
 - **FR-006**: Invite token expires after 24–48 hours if not accepted
 - **FR-007**: Owner/Admin can revoke co-author access by terminating their session (per Spec 006 termination model)
 - **FR-008**: Workflow state transitions logged with change author, timestamp, and state delta
@@ -302,7 +302,7 @@ See `.github/specs/007-collaboration-tools/DECISIONS.md` for detailed cascade im
 **Workflow State Definitions**:
 - **Draft**: Collaborated content in progress. All co-authors can edit. Readers cannot access.
 - **Review**: Owner/Admin can view; reviewers (Commenter+ role) can comment. Editors can edit if reviewer approves.
-- **Scheduled**: Content approved; queued for publication. Only Admin can edit; comments disabled.
+- **Scheduled**: Content approved; queued for publication. Admins can edit scheduled content; Editors and Commenters cannot. Comments disabled.
 - **Published**: Live content. Read-only for all; co-authors lose edit access (but retain read access per Spec 005).
 
 **State Transitions**:

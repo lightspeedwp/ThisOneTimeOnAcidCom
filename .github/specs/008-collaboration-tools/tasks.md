@@ -1,10 +1,10 @@
-# Spec 007: Collaboration Tools — Task Breakdown
+# Spec 008: Collaboration Tools — Task Breakdown
 
 | Field | Value |
 | --- | --- |
-| Specification | 007: Collaboration Tools (MVP Phase 1) |
+| Specification | 008: Collaboration Tools (MVP Phase 1) |
 | Total Tasks | 24 actionable tasks |
-| Total Effort | ~380 engineering hours (~10 weeks, 2 FTE) |
+| Total Effort | ~440 engineering hours (~11 weeks, 2 FTE) |
 | Phase 1 Scope | Milestones 1.1–1.5 (MVP: Invite → Edit → Publish) |
 | Task Created | 2026-12-04 |
 
