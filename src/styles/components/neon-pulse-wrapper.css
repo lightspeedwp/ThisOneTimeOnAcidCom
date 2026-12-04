@@ -7,6 +7,7 @@
   animation-iteration-count: 3;
 }
 
+/* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   .neon-pulse-wrapper {
     animation: none;
