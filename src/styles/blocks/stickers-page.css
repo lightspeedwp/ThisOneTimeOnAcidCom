@@ -111,7 +111,7 @@
 
 .stickers-page__search-icon {
   position: absolute;
-  left: 16px;
+  left: var(--spacing-md);
   top: 50%;
   transform: translateY(-50%);
   width: 18px;
@@ -122,7 +122,7 @@
 
 .stickers-page__search-input {
   width: 100%;
-  padding: 10px 16px 10px 44px;
+  padding: 10px var(--spacing-md) 10px 44px;
   border: 1px solid var(--wp--preset--color--neutral-300);
   border-radius: var(--wp--preset--border-radius--full);
   background: var(--wp--preset--color--base);
@@ -154,14 +154,14 @@
 
 .dark .stickers-page__search-input:focus {
   border-color: var(--wp--preset--color--neon-pink);
-  box-shadow: 0 0 16px rgb(255 16 240 / 35%);
+  box-shadow: 0 0 var(--spacing-md) rgb(255 16 240 / 35%);
 }
 
 /* ── Random Button ── */
 .stickers-page__random-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-sm);
   padding: 10px 20px;
   border: 1px solid var(--wp--preset--color--neon-purple);
   border-radius: var(--wp--preset--border-radius--full);
@@ -195,8 +195,8 @@
 }
 
 .stickers-page__random-icon {
-  width: 16px;
-  height: 16px;
+  width: var(--spacing-md);
+  height: var(--spacing-md);
   transition: transform 400ms ease;
 }
 
@@ -208,7 +208,7 @@
 .stickers-page__themes {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--spacing-sm);
   align-items: center;
 }
 
@@ -228,7 +228,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 16px;
+  padding: 7px var(--spacing-md);
   border: 1px solid var(--wp--preset--color--neutral-300);
   border-radius: var(--wp--preset--border-radius--full);
   background: transparent;
@@ -243,7 +243,7 @@
 .stickers-page__chip:hover {
   border-color: var(--wp--preset--color--neon-purple);
   color: var(--wp--preset--color--neon-purple-text);
-  box-shadow: 0 0 8px rgb(190 0 254 / 12%);
+  box-shadow: 0 0 var(--spacing-sm) rgb(190 0 254 / 12%);
 }
 
 .stickers-page__chip:focus-visible {
@@ -256,7 +256,7 @@
   border-color: var(--wp--preset--color--neon-purple);
   color: #fff;
   box-shadow: 0 0 10px rgb(190 0 254 / 25%);
-  padding: 4px 12px;
+  padding: var(--spacing-xs) 12px;
 }
 
 .stickers-page__chip--active:hover {
@@ -282,7 +282,7 @@
   background: var(--wp--preset--color--neon-purple);
   border-color: var(--wp--preset--color--neon-purple);
   color: #fff;
-  box-shadow: 0 0 16px rgb(190 0 254 / 50%);
+  box-shadow: 0 0 var(--spacing-md) rgb(190 0 254 / 50%);
 }
 
 .stickers-page__chip-count {
@@ -371,7 +371,7 @@
   border-radius: 3px;
   box-shadow:
     0 1px 3px rgb(0 0 0 / 8%),
-    0 4px 12px rgb(0 0 0 / 5%);
+    0 var(--spacing-xs) 12px rgb(0 0 0 / 5%);
   cursor: pointer;
   transition: transform 300ms ease, box-shadow 300ms ease, outline 200ms ease;
   overflow: hidden;
@@ -382,10 +382,10 @@
 }
 
 .polaroid:hover {
-  transform: translateY(-4px) rotate(-0.8deg);
+  transform: translateY(-var(--spacing-xs)) rotate(-0.8deg);
   box-shadow:
-    0 8px 24px rgb(0 0 0 / 10%),
-    0 2px 8px rgb(0 0 0 / 6%);
+    0 var(--spacing-sm) var(--spacing-lg) rgb(0 0 0 / 10%),
+    0 2px var(--spacing-sm) rgb(0 0 0 / 6%);
   border-color: rgb(190 0 254 / 15%);
 }
 
@@ -408,7 +408,7 @@
   border-color: rgb(255 16 240 / 20%);
   box-shadow:
     0 12px 40px rgb(255 16 240 / 10%),
-    0 4px 16px rgb(0 0 0 / 30%);
+    0 var(--spacing-xs) var(--spacing-md) rgb(0 0 0 / 30%);
 }
 
 /* ── Image area ── */
@@ -473,7 +473,7 @@
   100% {
     box-shadow:
       0 1px 3px rgb(0 0 0 / 8%),
-      0 4px 12px rgb(0 0 0 / 5%);
+      0 var(--spacing-xs) 12px rgb(0 0 0 / 5%);
     transform: scale(1);
   }
 }
@@ -514,7 +514,7 @@
     animation: none;
     box-shadow:
       0 0 0 3px var(--wp--preset--color--neon-purple),
-      0 0 16px rgb(190 0 254 / 30%);
+      0 0 var(--spacing-md) rgb(190 0 254 / 30%);
   }
 }
 

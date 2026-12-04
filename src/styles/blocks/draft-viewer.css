@@ -17,7 +17,7 @@
     var(--color-neon-pink),
     var(--color-neon-yellow)
   );
-  box-shadow: 0 0 8px var(--color-neon-pink);
+  box-shadow: 0 0 var(--spacing-sm) var(--color-neon-pink);
   transition: width 0.3s ease;
 }
 

@@ -71,7 +71,7 @@
 }
 
 .dark .chapter-nav__item--active .chapter-nav__link {
-  box-shadow: 0 0 16px rgb(190 0 254 / 40%);
+  box-shadow: 0 0 var(--spacing-md) rgb(190 0 254 / 40%);
 }
 
 /* ==========================================================================

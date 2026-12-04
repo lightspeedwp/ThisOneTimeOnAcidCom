@@ -33,7 +33,7 @@
 /* ── Lightbox Polaroid ── */
 .sticker-lightbox__polaroid {
   background: #fff;
-  border-radius: 4px;
+  border-radius: var(--spacing-xs);
   box-shadow: 0 20px 60px rgb(0 0 0 / 50%);
   display: flex;
   flex-direction: column;
@@ -52,7 +52,7 @@
 }
 
 .sticker-lightbox__image-frame {
-  padding: 16px 16px 0;
+  padding: var(--spacing-md) var(--spacing-md) 0;
 }
 
 .sticker-lightbox__image {
@@ -64,7 +64,7 @@
 }
 
 .sticker-lightbox__label {
-  padding: 14px 16px 20px;
+  padding: 14px var(--spacing-md) 20px;
   text-align: center;
   font-family: var(--wp--preset--font-family--brand-body);
   font-size: var(--wp--preset--font-size--200);
@@ -149,7 +149,7 @@
 /* ── Close button ── */
 .sticker-lightbox__close {
   position: absolute;
-  top: -48px;
+  top: -var(--spacing-2xl);
   right: 0;
   width: 40px;
   height: 40px;

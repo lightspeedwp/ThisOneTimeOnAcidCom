@@ -20,7 +20,7 @@
   justify-content: center;
   padding: 1rem;
   background: rgb(15 15 15 / 85%);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(var(--spacing-sm));
   animation: fadeIn 200ms ease-out;
 }
 

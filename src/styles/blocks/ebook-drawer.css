@@ -38,12 +38,12 @@
   max-height: 75dvh;
   border-radius: var(--wp--preset--border-radius--lg) var(--wp--preset--border-radius--lg) 0 0;
   transform: translateY(100%);
-  box-shadow: 0 -4px 32px rgb(0 0 0 / 15%);
+  box-shadow: 0 -var(--spacing-xs) var(--spacing-xl) rgb(0 0 0 / 15%);
 }
 
 .dark .ebook-drawer {
   background: var(--wp--preset--color--atomic-black);
-  box-shadow: 0 -4px 32px rgb(0 0 0 / 50%);
+  box-shadow: 0 -var(--spacing-xs) var(--spacing-xl) rgb(0 0 0 / 50%);
 }
 
 .ebook-drawer--open {
@@ -172,8 +172,8 @@
 .ebook-drawer__item--active::before {
   content: '';
   display: inline-block;
-  width: 4px;
-  height: 4px;
+  width: var(--spacing-xs);
+  height: var(--spacing-xs);
   border-radius: var(--wp--preset--border-radius--full);
   background: var(--wp--preset--color--neon-pink);
   margin-right: 0.5rem;

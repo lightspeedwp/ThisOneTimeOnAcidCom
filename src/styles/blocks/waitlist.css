@@ -57,8 +57,8 @@
 
 .confetti-particle {
   position: absolute;
-  width: 8px;
-  height: 8px;
+  width: var(--spacing-sm);
+  height: var(--spacing-sm);
   border-radius: 2px;
   animation: confettiFall 3s ease-out forwards;
 }

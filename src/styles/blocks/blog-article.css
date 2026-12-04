@@ -105,7 +105,7 @@
   /* Use accessible color for background in light mode */
   background-color: var(--wp--preset--color--neon-purple-text);
   color: #fff;
-  padding: 4px 12px;
+  padding: var(--spacing-xs) 12px;
   border-radius: var(--wp--preset--border-radius--full);
   font-size: var(--wp--preset--font-size--100);
   font-weight: 700;
@@ -186,7 +186,7 @@
   color: var(--wp--preset--color--neutral-700);
   font-style: italic;
   padding: var(--wp--preset--spacing--fluid-md);
-  border-width: 0 0 0 4px;
+  border-width: 0 0 0 var(--spacing-xs);
   border-style: solid;
   border-color: var(--wp--preset--color--neon-pink);
   background-color: var(--wp--preset--color--neutral-50);
@@ -260,7 +260,7 @@
   content: '';
   display: block;
   width: 60px;
-  height: 4px;
+  height: var(--spacing-xs);
   background: var(--wp--preset--color--neon-pink);
   margin-top: 0.5rem;
   border-radius: 2px;
@@ -374,12 +374,12 @@
 
 .dark .rich-text-content a:hover {
   border-bottom-color: var(--wp--preset--color--neon-blue);
-  text-shadow: 0 0 8px var(--wp--preset--color--neon-blue);
+  text-shadow: 0 0 var(--spacing-sm) var(--wp--preset--color--neon-blue);
 }
 
 /* Blockquotes */
 .rich-text-content blockquote {
-  border-width: 0 0 0 4px;
+  border-width: 0 0 0 var(--spacing-xs);
   border-style: solid;
   border-color: var(--wp--preset--color--neon-green);
   padding: 1.5rem 2rem;
@@ -461,7 +461,7 @@
 .rich-text-content code {
   background-color: var(--wp--preset--color--neutral-200);
   padding: 0.2rem 0.4rem;
-  border-radius: 4px;
+  border-radius: var(--spacing-xs);
   font-family: monospace;
   font-size: 0.9em;
 
@@ -708,7 +708,7 @@
   position: fixed;
   top: 0;
   left: 0;
-  height: 4px;
+  height: var(--spacing-xs);
   background: var(--wp--preset--gradient--cyberpunk);
   z-index: var(--wp--preset--z-index--toast);
   transition: width 0.1s ease;
@@ -828,7 +828,7 @@
 
 .blog-back-button:focus {
   outline: none;
-  box-shadow: 0 0 0 4px rgb(236 72 153 / 20%);
+  box-shadow: 0 0 0 var(--spacing-xs) rgb(236 72 153 / 20%);
 }
 
 /* ── Reduced Motion ── */

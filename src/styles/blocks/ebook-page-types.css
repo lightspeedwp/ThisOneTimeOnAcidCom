@@ -123,7 +123,7 @@
 
 .dark .ebook-page--title .ebook-page__title {
   color: var(--wp--preset--color--neon-pink);
-  text-shadow: 0 0 16px rgb(255 16 240 / 30%);
+  text-shadow: 0 0 var(--spacing-md) rgb(255 16 240 / 30%);
 }
 
 .ebook-page--title .ebook-page__subtitle {
@@ -397,7 +397,7 @@
   text-transform: uppercase;
   letter-spacing: 0.2em;
   color: var(--wp--preset--color--neon-pink);
-  text-shadow: 0 0 16px rgb(255 16 240 / 40%);
+  text-shadow: 0 0 var(--spacing-md) rgb(255 16 240 / 40%);
 }
 
 .ebook-page--part-title .ebook-page__title,

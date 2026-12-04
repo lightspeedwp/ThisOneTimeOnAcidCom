@@ -31,7 +31,7 @@
   background: linear-gradient(135deg, rgb(190 0 254 / 10%), rgb(190 0 254 / 5%));
   color: var(--wp--preset--color--neon-purple);
   transform: translateY(-2px);
-  box-shadow: 0 2px 8px rgb(190 0 254 / 20%);
+  box-shadow: 0 2px var(--spacing-sm) rgb(190 0 254 / 20%);
 }
 
 .dark .color-copy-button:hover {

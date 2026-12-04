@@ -28,7 +28,7 @@
 .dark .mega-menu {
   background: rgb(15 15 15 / 96%);
   border-color: rgb(255 255 255 / 8%);
-  box-shadow: 0 12px 48px rgb(0 0 0 / 60%),
+  box-shadow: 0 12px var(--spacing-2xl) rgb(0 0 0 / 60%),
               0 0 1px rgb(255 255 255 / 6%);
 }
 
@@ -48,7 +48,7 @@
 
 /* Shared slide-in (fallback) */
 @keyframes megaMenuSlideIn {
-  from { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+  from { opacity: 0; transform: translateX(-50%) translateY(-var(--spacing-sm)); }
   to   { opacity: 1; transform: translateX(-50%) translateY(0); }
 }
 
@@ -61,7 +61,7 @@
 
 /* Blog: "Cascade Drop" — drop in from above with slight bounce */
 @keyframes megaMenuCascade {
-  0%   { opacity: 0; transform: translateX(-50%) translateY(-16px); }
+  0%   { opacity: 0; transform: translateX(-50%) translateY(-var(--spacing-md)); }
   70%  { opacity: 1; transform: translateX(-50%) translateY(2px); }
   100% { opacity: 1; transform: translateX(-50%) translateY(0); }
 }
@@ -131,7 +131,7 @@
 }
 
 @keyframes megaMenuColIn {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(var(--spacing-sm)); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
@@ -205,21 +205,21 @@
 /* Portfolio hover: green-cyan neon glow */
 .mega-menu--portfolio .mega-menu__featured-btn:hover {
   border-color: var(--wp--preset--color--neon-green);
-  box-shadow: 0 0 16px rgb(57 255 20 / 15%);
+  box-shadow: 0 0 var(--spacing-md) rgb(57 255 20 / 15%);
 }
 
 .dark .mega-menu--portfolio .mega-menu__featured-btn:hover {
-  box-shadow: 0 0 24px rgb(57 255 20 / 25%);
+  box-shadow: 0 0 var(--spacing-lg) rgb(57 255 20 / 25%);
 }
 
 /* Blog hover: pink-purple neon glow */
 .mega-menu--blog .mega-menu__featured-btn:hover {
   border-color: var(--wp--preset--color--neon-pink);
-  box-shadow: 0 0 16px rgb(255 16 240 / 15%);
+  box-shadow: 0 0 var(--spacing-md) rgb(255 16 240 / 15%);
 }
 
 .dark .mega-menu--blog .mega-menu__featured-btn:hover {
-  box-shadow: 0 0 24px rgb(255 16 240 / 25%);
+  box-shadow: 0 0 var(--spacing-lg) rgb(255 16 240 / 25%);
 }
 
 .mega-menu__featured-btn:focus-visible {
@@ -370,7 +370,7 @@
 }
 
 @keyframes megaMenuItemIn {
-  from { opacity: 0; transform: translateY(4px); }
+  from { opacity: 0; transform: translateY(var(--spacing-xs)); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
@@ -592,7 +592,7 @@
 }
 
 @keyframes megaMenuCatSlideGlow {
-  0%   { opacity: 0; transform: translateX(-8px); }
+  0%   { opacity: 0; transform: translateX(-var(--spacing-sm)); }
   70%  { opacity: 1; transform: translateX(2px); }
   100% { opacity: 1; transform: translateX(0); }
 }
@@ -603,12 +603,12 @@
 }
 
 @keyframes megaMenuCatCascade {
-  0%   { opacity: 0; transform: translateY(-8px) scale(0.97); }
+  0%   { opacity: 0; transform: translateY(-var(--spacing-sm)) scale(0.97); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes megaMenuCatIn {
-  from { opacity: 0; transform: translateY(4px); }
+  from { opacity: 0; transform: translateY(var(--spacing-xs)); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
@@ -696,7 +696,7 @@
 .mega-menu__cat-link:hover .mega-menu__cat-count {
   background: var(--neon-accent, var(--wp--preset--color--neon-pink));
   color: #0F0F0F;
-  box-shadow: 0 0 8px var(--neon-accent, var(--wp--preset--color--neon-pink));
+  box-shadow: 0 0 var(--spacing-sm) var(--neon-accent, var(--wp--preset--color--neon-pink));
 }
 
 /* Category description */
