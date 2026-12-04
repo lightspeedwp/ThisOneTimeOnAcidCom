@@ -2,8 +2,8 @@
 
 /* ════════════════════════════════════════════════════════════
    HOMEPAGE SECTION PADDING — Standard Fluid Values
-   Vertical:   clamp(3rem, 1.5rem + 4vw, 5rem)     → 48px – 80px
-   Horizontal: clamp(1.5rem, 1.35rem + 0.714vw, 2rem) → 24px – 32px
+   Vertical:   clamp(3rem, 1.5rem + 4vw, 5rem)     → var(--spacing-2xl) – 80px
+   Horizontal: clamp(1.5rem, 1.35rem + 0.714vw, 2rem) → var(--spacing-lg) – var(--spacing-xl)
    ════════════════════════════════════════════════════════════ */
 
 /* Standard padding for all content sections between hero and footer */

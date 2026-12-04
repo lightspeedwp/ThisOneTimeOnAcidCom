@@ -15,7 +15,7 @@
 
 /* Blurred placeholder while canvas is processing */
 .optimized-image--loading {
-  filter: blur(8px);
+  filter: blur(var(--spacing-sm));
   opacity: 0.6;
 }
 

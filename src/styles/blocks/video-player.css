@@ -41,7 +41,7 @@
 /* Progress Bar */
 .video-player__progress {
   width: 100%;
-  height: 4px;
+  height: var(--spacing-xs);
   background: rgb(255 255 255 / 30%);
   border-radius: 2px;
   cursor: pointer;
@@ -104,7 +104,7 @@
 
 .video-player__volume {
   width: 60px;
-  height: 4px;
+  height: var(--spacing-xs);
   background: rgb(255 255 255 / 30%);
   border-radius: 2px;
   appearance: none;
@@ -135,7 +135,7 @@
   width: 4rem;
   height: 4rem;
   background-color: rgb(0 0 0 / 50%);
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(var(--spacing-xs));
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -173,7 +173,7 @@
   font-family: var(--wp--preset--font-family--brand-heading);
   font-size: 1.125rem;
   font-weight: 600;
-  text-shadow: 0 2px 4px rgb(0 0 0 / 50%);
+  text-shadow: 0 2px var(--spacing-xs) rgb(0 0 0 / 50%);
 }
 
 /* Helper for spacer */

@@ -147,7 +147,7 @@
 :root:not(.dark) .ebook-cover__title,
 :root:not(.dark) .ebook-cover__title {
   color: #8C7A00; /* Dark yellow (7.1:1 = AAA) */
-  text-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+  text-shadow: 0 2px var(--spacing-xs) rgb(0 0 0 / 10%);
 }
 
 :root:not(.dark) .ebook-cover__subtitle,

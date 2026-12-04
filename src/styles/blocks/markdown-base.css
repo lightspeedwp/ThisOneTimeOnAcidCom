@@ -189,7 +189,7 @@
 
 /* ── Blockquote ── */
 .md__blockquote {
-  border-left: 4px solid var(--md-accent);
+  border-left: var(--spacing-xs) solid var(--md-accent);
   padding-left: 1.5rem;
   margin-left: 0;
   margin-bottom: 1.5rem;

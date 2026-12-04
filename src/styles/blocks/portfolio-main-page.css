@@ -13,10 +13,10 @@
 
 /* Header */
 .portfolio-page-header {
-  /* Top: 80px (header) + 24-32px fluid padding */
+  /* Top: 80px (header) + 24-var(--spacing-xl) fluid padding */
   padding-top: calc(5rem + clamp(1.5rem, 1.35rem + 0.714vw, 2rem));
 
-  /* Bottom: 24-32px fluid padding */
+  /* Bottom: 24-var(--spacing-xl) fluid padding */
   padding-bottom: clamp(1.5rem, 1.35rem + 0.714vw, 2rem);
   text-align: center;
 }
@@ -317,7 +317,7 @@
 
 .dark .portfolio-main__header-icon {
   color: var(--wp--preset--color--neon-purple);
-  filter: drop-shadow(0 0 8px rgb(190 0 254 / 40%));
+  filter: drop-shadow(0 0 var(--spacing-sm) rgb(190 0 254 / 40%));
 }
 
 /* Entry count text */
@@ -366,14 +366,14 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-sm);
 }
 
 /* Related tags section */
 .portfolio-main__related-tags {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--spacing-sm);
 }
 
 .portfolio-main__related-label {
@@ -391,7 +391,7 @@
 .portfolio-main__related-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--spacing-sm);
 }
 
 /* Divider between toolbar and grid */

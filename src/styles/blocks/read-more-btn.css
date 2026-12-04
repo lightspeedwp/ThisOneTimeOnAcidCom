@@ -24,12 +24,12 @@
   border-color: var(--wp--preset--color--neon-purple);
   gap: 0.75rem; /* Expands gap on hover */
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgb(190 0 254 / 30%);
+  box-shadow: 0 var(--spacing-xs) 12px rgb(190 0 254 / 30%);
 }
 
 .read-more-btn:focus {
   outline: 2px solid var(--wp--preset--color--neon-pink);
-  outline-offset: 4px;
+  outline-offset: var(--spacing-xs);
 }
 
 .read-more-btn__icon {
@@ -39,7 +39,7 @@
 }
 
 .read-more-btn:hover .read-more-btn__icon {
-  transform: translateX(4px);
+  transform: translateX(var(--spacing-xs));
 }
 
 /* ── Compact variant (blog cards with onClick handler) ── */

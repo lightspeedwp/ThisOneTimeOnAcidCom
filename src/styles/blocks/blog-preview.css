@@ -162,7 +162,7 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  padding: 16px 4px;
+  padding: var(--spacing-md) var(--spacing-xs);
 }
 
 .blog-card:hover {
@@ -198,7 +198,7 @@
 }
 
 .blog-preview .blog-card__content {
-  padding: 16px;
+  padding: var(--spacing-md);
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -207,7 +207,7 @@
 
 .blog-card__category {
   display: inline-block;
-  padding: 4px 12px;
+  padding: var(--spacing-xs) 12px;
   border-radius: var(--wp--preset--border-radius--full);
   font-size: var(--wp--preset--font-size--100);
   font-weight: 600;
@@ -220,7 +220,7 @@
   z-index: 2;
   background: rgb(15 15 15 / 70%);
   color: #fff;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(var(--spacing-xs));
   margin-bottom: 0;
 }
 

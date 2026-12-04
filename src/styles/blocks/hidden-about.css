@@ -150,7 +150,7 @@
   font-family: var(--wp--preset--font-family--brand-heading);
   font-size: clamp(1.25rem, 1rem + 0.75vw, 1.75rem);
   color: var(--wp--preset--color--neon-pink);
-  text-shadow: 0 0 16px rgb(255 16 240 / 25%);
+  text-shadow: 0 0 var(--spacing-md) rgb(255 16 240 / 25%);
   margin-bottom: clamp(1rem, 0.75rem + 0.5vw, 1.5rem);
 }
 
@@ -243,22 +243,22 @@
 /* Accent border on hover per accent */
 .hidden-about__media-card--red:hover {
   border-color: rgb(255 40 40 / 50%);
-  box-shadow: 0 0 24px rgb(255 40 40 / 10%);
+  box-shadow: 0 0 var(--spacing-lg) rgb(255 40 40 / 10%);
 }
 
 .hidden-about__media-card--cyan:hover {
   border-color: rgb(0 255 245 / 50%);
-  box-shadow: 0 0 24px rgb(0 255 245 / 10%);
+  box-shadow: 0 0 var(--spacing-lg) rgb(0 255 245 / 10%);
 }
 
 .hidden-about__media-card--pink:hover {
   border-color: rgb(255 16 240 / 50%);
-  box-shadow: 0 0 24px rgb(255 16 240 / 10%);
+  box-shadow: 0 0 var(--spacing-lg) rgb(255 16 240 / 10%);
 }
 
 .hidden-about__media-card--orange:hover {
   border-color: rgb(255 140 0 / 50%);
-  box-shadow: 0 0 24px rgb(255 140 0 / 10%);
+  box-shadow: 0 0 var(--spacing-lg) rgb(255 140 0 / 10%);
 }
 
 .hidden-about__media-icon {

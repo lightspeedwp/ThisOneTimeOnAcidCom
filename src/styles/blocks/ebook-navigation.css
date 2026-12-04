@@ -174,7 +174,7 @@
 
 .dark .ebook-reader__nav-btn:hover:not(:disabled) {
   border-color: rgb(255 16 240 / 50%);
-  box-shadow: 0 0 16px rgb(255 16 240 / 15%);
+  box-shadow: 0 0 var(--spacing-md) rgb(255 16 240 / 15%);
 }
 
 .ebook-reader__nav-icon {
@@ -243,5 +243,5 @@
 }
 
 .dark .ebook-reader__progress-fill {
-  box-shadow: 0 0 8px rgb(255 16 240 / 30%);
+  box-shadow: 0 0 var(--spacing-sm) rgb(255 16 240 / 30%);
 }

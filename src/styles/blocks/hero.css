@@ -5,7 +5,7 @@
   overflow: hidden;
   background-color: var(--wp--preset--color--base);
 
-  /* Fluid padding: Top/Bottom 24px-32px (Visible) */
+  /* Fluid padding: Top/Bottom var(--spacing-lg)-var(--spacing-xl) (Visible) */
 
   /* Top includes 5rem (80px) header offset */
   padding: calc(5rem + clamp(1.5rem, 1.35rem + 0.714vw, 2rem)) var(--wp--preset--spacing--section-horizontal) clamp(1.5rem, 1.35rem + 0.714vw, 2rem) var(--wp--preset--spacing--section-horizontal);
@@ -185,17 +185,17 @@
 
 /* Brand tagline subtitle — explicit size override */
 .hero__subtitle--brand-tagline {
-  font-size: 24px;
+  font-size: var(--spacing-lg);
 }
 
 @keyframes neon-word-pulse {
   0%, 100% {
-    text-shadow: 0 0 4px currentcolor, 0 0 8px currentcolor;
+    text-shadow: 0 0 var(--spacing-xs) currentcolor, 0 0 var(--spacing-sm) currentcolor;
     opacity: 1;
   }
 
   50% {
-    text-shadow: 0 0 12px currentcolor, 0 0 24px currentcolor, 0 0 40px currentcolor;
+    text-shadow: 0 0 12px currentcolor, 0 0 var(--spacing-lg) currentcolor, 0 0 40px currentcolor;
     opacity: 0.92;
   }
 }
@@ -493,7 +493,7 @@
   box-shadow: var(--wp--preset--shadow--2xl);
   transition: all 0.3s ease;
   cursor: pointer;
-  border: 4px solid #fff;
+  border: var(--spacing-xs) solid #fff;
 }
 
 .dark .hero__mosaic-image {

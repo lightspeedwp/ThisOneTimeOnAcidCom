@@ -44,7 +44,7 @@
     0deg,
     rgb(255 16 240 / 3%) 0,
     transparent 2px,
-    transparent 4px
+    transparent var(--spacing-xs)
   );
   pointer-events: none;
   z-index: 10;
@@ -137,7 +137,7 @@
   
   /* Container glow */
   border: 2px solid rgb(255 16 240 / 30%);
-  border-radius: 8px;
+  border-radius: var(--spacing-sm);
   background: rgb(15 15 15 / 80%);
   backdrop-filter: blur(10px);
   box-shadow: 
@@ -174,7 +174,7 @@
   font-weight: 700;
   color: var(--color-neon-yellow);
   opacity: 0.6;
-  text-shadow: 0 0 8px rgb(244 255 60 / 50%);
+  text-shadow: 0 0 var(--spacing-sm) rgb(244 255 60 / 50%);
   z-index: 1;
   pointer-events: none;
 }
@@ -264,7 +264,7 @@
     0 0 20px rgb(255 16 240 / 80%),
     0 0 40px rgb(255 16 240 / 40%),
     0 0 60px rgb(255 16 240 / 20%);
-  box-shadow: inset 4px 0 0 #FF10F0; /* Left neon bar */
+  box-shadow: inset var(--spacing-xs) 0 0 #FF10F0; /* Left neon bar */
 }
 
 /* Show arrow on hover */
@@ -305,7 +305,7 @@
 .mobile-menu__nav-link[aria-current="page"] {
   background: rgb(255 16 240 / 12%);
   color: #F4FF3C; /* Neon yellow */
-  box-shadow: inset 4px 0 0 #F4FF3C; /* Yellow left bar */
+  box-shadow: inset var(--spacing-xs) 0 0 #F4FF3C; /* Yellow left bar */
   text-shadow: 
     0 0 20px rgb(244 255 60 / 80%),
     0 0 40px rgb(244 255 60 / 40%);
@@ -352,7 +352,7 @@
   letter-spacing: 0.1em;
   box-shadow: 
     0 0 30px rgb(255 16 240 / 50%),
-    0 4px 20px rgb(0 0 0 / 40%) !important;
+    0 var(--spacing-xs) 20px rgb(0 0 0 / 40%) !important;
 }
 
 @keyframes mobile-menu-cta-fade-in {

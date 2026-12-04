@@ -6,12 +6,12 @@
 }
 
 .colorful-icon--sm {
-  width: 1.5rem; /* 24px */
+  width: 1.5rem; /* var(--spacing-lg) */
   height: 1.5rem;
 }
 
 .colorful-icon--md {
-  width: 3rem; /* 48px */
+  width: 3rem; /* var(--spacing-2xl) */
   height: 3rem;
 }
 
