@@ -384,7 +384,7 @@ Spec 008 cascades from Specs 005–007 locked decisions. Work is organized by su
 
 ## Critical Path & Dependencies
 
-```
+```text
 P1: Storage & Query Optimization (W1–W2)
   ↓
 P3: Session Scalability (W2–W4) [depends on P1]

@@ -12,7 +12,7 @@
 
 **Question**: How often should session `lastActivityAt` be updated—on every page/chapter load, or sampled (e.g., every 30 seconds)?
 
-**Impact**: 
+**Impact**:
 - Every load: Higher write volume to Netlify Blobs, more accurate activity tracking, higher cost
 - Sampled (30s): Lower write volume, acceptable accuracy, reduced latency impact
 

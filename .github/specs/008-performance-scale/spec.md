@@ -169,7 +169,7 @@
 
 **Test**: Deploy with 100 simultaneous readers accessing chapters, requesting verification codes.
 
-**Cascade impact**: 
+**Cascade impact**:
 - Spec 005: 100 verification requests → Resend delivery + Blobs storage
 - Spec 006: 100 sessions created → session query performance for device limits
 - Spec 007: 100 readers → chapter CDN cache hit rate, theme/bookmark load time
