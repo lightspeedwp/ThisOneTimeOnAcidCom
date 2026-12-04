@@ -206,7 +206,7 @@ Documents when and how to bypass CSS token enforcement via Lefthook:
 
 Co-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01CADHZhSt75SRFmLWQ6ABKX"
-```
+```bash
 
 ---
 
