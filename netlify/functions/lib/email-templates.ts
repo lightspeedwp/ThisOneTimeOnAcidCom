@@ -133,7 +133,7 @@ export function buildVerificationEmailHtml(context: EmailTemplateContext): strin
     </div>
 
     <div class="expiry-notice">
-      <strong>⏰ This link expires in ${expiryHours} hours.</strong> If you don't verify your email within this time, you'll need to sign up again.
+      <strong>⏰ This code expires in ${expiryHours} hours.</strong> If you don't verify your email within this time, you'll need to request a new code.
     </div>
 
     <p>
@@ -169,7 +169,7 @@ Thanks for joining us! To access your content, please verify your email address 
 
 ${verificationLink}
 
-This link expires in ${expiryHours} hours. If you don't verify your email within this time, you'll need to sign up again.
+This code expires in ${expiryHours} hours. If you don't verify your email within this time, you'll need to request a new code.
 
 If you didn't request this email, you can safely ignore it.
 

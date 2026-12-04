@@ -1,5 +1,5 @@
 // Unit tests for verification code generation and validation
-// RA-T029: Tests for code hashing, expiry (10 minutes), attempt limits (5 max)
+// RA-T029: Tests for code hashing, expiry (24 hours), attempt limits (5 max)
 // Maps RA-002/RA-003
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
@@ -116,12 +116,12 @@ describe('codes adapter', () => {
       expect(code.maxAttempts).toBe(5);
     });
 
-    it('sets expiresAt to 10 minutes after createdAt', () => {
+    it('sets expiresAt to 24 hours after createdAt', () => {
       const code = createVerificationCode();
       const created = new Date(code.createdAt);
       const expires = new Date(code.expiresAt);
       const differenceMs = expires.getTime() - created.getTime();
-      const expectedMs = 10 * 60 * 1000; // 10 minutes
+      const expectedMs = 24 * 60 * 60 * 1000; // 24 hours
       expect(Math.abs(differenceMs - expectedMs)).toBeLessThan(1000); // Within 1 second
     });
   });
