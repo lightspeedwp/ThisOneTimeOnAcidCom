@@ -28,7 +28,7 @@ const rule = stylelint.createPlugin(
               ruleName,
               result,
               node: decl,
-              message: `Color must reference a $color-* token (${reason}). Got: ${decl.value}`,
+              message: `Color value must reference a $color-* token (${reason}). Got: ${decl.value}`,
               severity: 'error'
             });
           }
@@ -45,7 +45,7 @@ const rule = stylelint.createPlugin(
               ruleName,
               result,
               node: decl,
-              message: `Spacing must reference a $spacing-* token (${reason}). Got: ${decl.value}`,
+              message: `Spacing value must reference a $spacing-* token (${reason}). Got: ${decl.value}`,
               severity: 'error'
             });
           }
@@ -63,6 +63,70 @@ const rule = stylelint.createPlugin(
               result,
               node: decl,
               message: `Font size must reference a $font-size-* token (${reason}). Got: ${decl.value}`,
+              severity: 'error'
+            });
+          }
+        }
+
+        // Rule 4: Shadows must reference $shadow-* tokens
+        if (
+          primaryOption.enforceShadows !== false &&
+          isShadowProperty(decl.prop)
+        ) {
+          if (!usesShadowToken(decl.value)) {
+            stylelint.utils.report({
+              ruleName,
+              result,
+              node: decl,
+              message: `Shadow value must reference a $shadow-* token (got: ${decl.value})`,
+              severity: 'error'
+            });
+          }
+        }
+
+        // Rule 5: Borders must reference $border-* tokens
+        if (
+          primaryOption.enforceBorders !== false &&
+          isBorderProperty(decl.prop)
+        ) {
+          if (!usesBorderToken(decl.value)) {
+            stylelint.utils.report({
+              ruleName,
+              result,
+              node: decl,
+              message: `Border value must reference a $border-* token (got: ${decl.value})`,
+              severity: 'error'
+            });
+          }
+        }
+
+        // Rule 6: Z-index must reference $z-index-* tokens
+        if (
+          primaryOption.enforceZIndex !== false &&
+          decl.prop === 'z-index'
+        ) {
+          if (!usesZIndexToken(decl.value)) {
+            stylelint.utils.report({
+              ruleName,
+              result,
+              node: decl,
+              message: `Z-index must reference a $z-index-* token (got: ${decl.value})`,
+              severity: 'error'
+            });
+          }
+        }
+
+        // Rule 7: Transitions must reference $transition-* tokens
+        if (
+          primaryOption.enforceTransitions !== false &&
+          isTransitionProperty(decl.prop)
+        ) {
+          if (!usesTransitionToken(decl.value)) {
+            stylelint.utils.report({
+              ruleName,
+              result,
+              node: decl,
+              message: `Transition value must reference a $transition-* token (got: ${decl.value})`,
               severity: 'error'
             });
           }
@@ -124,6 +188,46 @@ function isSpacingProperty(prop) {
   ].includes(prop);
 }
 
+function isShadowProperty(prop) {
+  return ['box-shadow', 'text-shadow', 'drop-shadow'].includes(prop);
+}
+
+function isBorderProperty(prop) {
+  return [
+    'border',
+    'border-radius',
+    'border-width',
+    'border-style',
+    'border-color',
+    'border-top',
+    'border-right',
+    'border-bottom',
+    'border-left',
+    'border-top-radius',
+    'border-right-radius',
+    'border-bottom-radius',
+    'border-left-radius',
+    'outline',
+    'outline-width',
+    'outline-style',
+    'outline-color'
+  ].includes(prop);
+}
+
+function isTransitionProperty(prop) {
+  return [
+    'transition',
+    'transition-property',
+    'transition-duration',
+    'transition-timing-function',
+    'transition-delay',
+    'animation',
+    'animation-duration',
+    'animation-timing-function',
+    'animation-delay'
+  ].includes(prop);
+}
+
 // ════════════════════════════════════════════════════════════════════════
 // TOKEN VALIDATORS
 // ════════════════════════════════════════════════════════════════════════
@@ -160,6 +264,62 @@ function usesFontSizeToken(value) {
   // Allow inheritance only (font-size scale is strict)
   const allowedKeywords = ['inherit', 'initial', 'unset', 'revert'];
   if (allowedKeywords.includes(value.toLowerCase())) return true;
+
+  return false;
+}
+
+function usesShadowToken(value) {
+  // Check if uses SCSS variable or CSS custom property
+  if (value.includes('$') || value.includes('var(')) return true;
+
+  // Allow keywords only
+  const allowedKeywords = ['none', 'inherit', 'initial', 'unset', 'revert'];
+  if (allowedKeywords.includes(value.toLowerCase())) return true;
+
+  // Allow calc() for shadow calculations
+  if (value.includes('calc(')) return true;
+
+  return false;
+}
+
+function usesBorderToken(value) {
+  // Check if uses SCSS variable or CSS custom property
+  if (value.includes('$') || value.includes('var(')) return true;
+
+  // Allow keywords only
+  const allowedKeywords = ['none', 'solid', 'dashed', 'dotted', 'double', 'groove', 'ridge', 'inset', 'outset', 'inherit', 'initial', 'unset', 'revert'];
+  if (allowedKeywords.includes(value.toLowerCase())) return true;
+
+  // Allow calc() for radius calculations
+  if (value.includes('calc(')) return true;
+
+  return false;
+}
+
+function usesZIndexToken(value) {
+  // Check if uses SCSS variable or CSS custom property
+  if (value.includes('$') || value.includes('var(')) return true;
+
+  // Allow keywords only
+  const allowedKeywords = ['auto', 'inherit', 'initial', 'unset', 'revert'];
+  if (allowedKeywords.includes(value.toLowerCase())) return true;
+
+  return false;
+}
+
+function usesTransitionToken(value) {
+  // Check if uses SCSS variable or CSS custom property
+  if (value.includes('$') || value.includes('var(')) return true;
+
+  // Allow keywords only
+  const allowedKeywords = ['none', 'all', 'inherit', 'initial', 'unset', 'revert', 'ease', 'ease-in', 'ease-out', 'ease-in-out', 'linear'];
+  if (allowedKeywords.includes(value.toLowerCase())) return true;
+
+  // Allow cubic-bezier() function
+  if (value.includes('cubic-bezier(')) return true;
+
+  // Allow calc() for duration calculations
+  if (value.includes('calc(')) return true;
 
   return false;
 }
