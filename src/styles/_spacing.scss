@@ -12,6 +12,10 @@ $spacing-4: 1rem;      // 16px
 $spacing-6: 1.5rem;    // 24px
 $spacing-8: 2rem;      // 32px
 
+// ─── INTERMEDIATE VALUES (for component refinement)
+$spacing-12: 0.75rem;  // 12px (alias for $spacing-3)
+$spacing-16: 1rem;     // 16px (alias for $spacing-4)
+
 // ─── EXTENDED SCALE (WordPress presets)
 $spacing-10: 0.5rem;   // 8px
 $spacing-20: 1rem;     // 16px

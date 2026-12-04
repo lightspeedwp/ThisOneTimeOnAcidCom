@@ -18,7 +18,11 @@
       {
         "enforceColors": true,
         "enforceSpacing": true,
-        "enforceFontSize": true
+        "enforceFontSize": true,
+        "enforceShadows": true,
+        "enforceBorders": true,
+        "enforceZIndex": true,
+        "enforceTransitions": true
       }
     ]
   },
@@ -30,8 +34,6 @@
     "src/styles/_tokens.scss",
     "src/styles/_*.scss",
     "src/styles/TOKEN_ENFORCEMENT.md",
-    "src/**/*.css",
-    "src/**/*.module.css",
-    "src/app/**"
+    "src/styles/default-shadcn-theme.css"
   ]
 }

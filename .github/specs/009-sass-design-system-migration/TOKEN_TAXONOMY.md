@@ -39,7 +39,7 @@
 color: var(--color-primary-text-dark);        /* Main body text */
 color: var(--color-secondary-text-dark);      /* Secondary info */
 font-size: var(--font-body-size-16);          /* Standard text */
-```
+```text
 
 **I need to style a button:**
 ```scss
@@ -47,26 +47,26 @@ background-color: var(--button-bg-primary-dark);
 color: var(--button-text-primary-dark);
 padding: var(--spacing-md) var(--spacing-lg);
 border-radius: var(--radius-md);
-```
+```text
 
 **I need spacing:**
 ```scss
 margin-bottom: var(--spacing-md);             /* 16px */
 padding: var(--spacing-lg);                   /* 24px */
 gap: var(--spacing-sm);                       /* 8px */
-```
+```text
 
 **I need a shadow:**
 ```scss
 box-shadow: var(--shadow-sm);                 /* Cards */
 box-shadow: var(--shadow-lg);                 /* Modals */
-```
+```text
 
 **I need animation:**
 ```scss
 transition: all var(--transition-fast) var(--ease-out-cubic);
 animation: spin 1s var(--ease-linear) infinite;
-```
+```text
 
 ---
 
@@ -75,26 +75,40 @@ animation: spin 1s var(--ease-linear) infinite;
 ### Token Count Summary
 
 | Category | Count | Range | Layer |
+
 |----------|-------|-------|-------|
+
 | **Color Primitives** | 9 | Deepest-dark → Accent-purple | Foundation |
+
 | **Color Roles** | 28 | Primary-text → Accent variants | Semantic |
+
 | **Color Components** | 46 | Button → Form input → Navigation | Component |
+
 | **Spacing** | 6 | 4px → 48px (8px base) | Foundation |
+
 | **Typography (Fonts)** | 3 | Heading → Body → UI | Foundation |
+
 | **Typography (Sizes)** | 10 | 12px → 48px | Foundation |
+
 | **Typography (Weights)** | 6 | 400 → 700 | Foundation |
+
 | **Shadows** | 8 | xs → 4xl (elevation) | Foundation |
+
 | **Border Radius** | 5 | 0px → full (pills) | Foundation |
+
 | **Z-Index** | 10 | 0 → 900 (layering) | Semantic |
+
 | **Transitions** | 5 | 150ms → 1000ms | Semantic |
+
 | **Easing** | 8 | Linear → Cubic curves | Semantic |
+
 | **TOTAL** | **180+** | — | — |
 
 ### Design Principle: Semantic Naming
 
 All tokens are named by **semantic purpose**, not visual value:
 
-```
+```text
 ❌ --color-blue                    (What color? Not semantic)
 ✅ --color-primary-text-dark       (Use case + theme: semantic)
 
@@ -103,7 +117,7 @@ All tokens are named by **semantic purpose**, not visual value:
 
 ❌ --font-24-bold                  (Technical values)
 ✅ --font-heading-size-24          (Semantic: heading size 24)
-```
+```text
 
 ---
 
@@ -114,15 +128,25 @@ All tokens are named by **semantic purpose**, not visual value:
 The foundation: raw color values organized by characteristic.
 
 | Token | Hex | RGB | Use Case | Layer |
+
 |-------|-----|-----|----------|-------|
+
 | `--color-deepest-dark` | #0b0b10 | rgb(11, 11, 16) | Primary dark background, highest contrast | Dark |
+
 | `--color-dark-purple` | #12121a | rgb(18, 18, 26) | Secondary dark background | Dark |
+
 | `--color-lighter-dark` | #171722 | rgb(23, 23, 34) | Tertiary dark, panel backgrounds | Dark |
+
 | `--color-warm-cream` | #f6f2eb | rgb(246, 242, 235) | Primary light text/background | Light |
+
 | `--color-warm-tan` | #cfc7bb | rgb(207, 199, 187) | Secondary light text | Light |
+
 | `--color-warm-brown` | #9c9488 | rgb(156, 148, 136) | Tertiary text, low emphasis | Neutral |
+
 | `--color-accent-pink` | #ff3aae | rgb(255, 58, 174) | Interactive highlights, hover states | Accent |
+
 | `--color-accent-yellow` | #f4ff3c | rgb(244, 255, 60) | Secondary accent, eye-catching | Accent |
+
 | `--color-accent-purple` | #8a63ff | rgb(138, 99, 255) | Form focus states, secondary interactive | Accent |
 
 ### Color Theme Roles (28 tokens)
@@ -183,12 +207,19 @@ Specific component usage:
 The 8px base unit system:
 
 | Token | Value | Usage | Rem | Frequency |
+
 |-------|-------|-------|-----|-----------|
+
 | `--spacing-xs` | 4px | Icon spacing, tiny gaps | 0.25 | Rare |
+
 | `--spacing-sm` | 8px | Form gaps, small spacing | 0.5 | Very Common |
+
 | `--spacing-md` | 16px | Standard padding, button padding | 1 | Most Common |
+
 | `--spacing-lg` | 24px | Section padding, large components | 1.5 | Very Common |
+
 | `--spacing-xl` | 32px | Major section gap | 2 | Common |
+
 | `--spacing-2xl` | 48px | Page section gap, major layout | 3 | Common |
 
 ### Responsive Spacing Patterns
@@ -207,7 +238,7 @@ Spacing does not scale automatically. Use media queries to adapt:
     padding: var(--spacing-sm);       /* Mobile: 8px */
   }
 }
-```
+```text
 
 ---
 
@@ -216,9 +247,13 @@ Spacing does not scale automatically. Use media queries to adapt:
 ### Font Families (3 tokens)
 
 | Token | Font Stack | Use Case |
+
 |-------|-----------|----------|
+
 | `--font-heading` | "Space Grotesk", system-ui, sans-serif | Headings (h1-h6), display text |
+
 | `--font-body` | "Inter", system-ui, sans-serif | Body paragraphs, long-form content |
+
 | `--font-ui` | "Inter", system-ui, sans-serif | UI text, buttons, labels |
 
 ### Font Sizes (10 tokens)
@@ -242,12 +277,19 @@ Spacing does not scale automatically. Use media queries to adapt:
 ### Font Weights (6 tokens)
 
 | Token | Weight | Use Case |
+
 |-------|--------|----------|
+
 | `--font-heading-weight-700` | 700 | Bold headings |
+
 | `--font-heading-weight-600` | 600 | Semi-bold subheadings |
+
 | `--font-body-weight-500` | 500 | Emphasized body text |
+
 | `--font-body-weight-400` | 400 | Regular body text |
+
 | `--font-ui-weight-600` | 600 | Bold UI, active states |
+
 | `--font-ui-weight-500` | 500 | Standard UI text |
 
 ---
@@ -259,63 +301,105 @@ Spacing does not scale automatically. Use media queries to adapt:
 Elevation-based shadow scale:
 
 | Token | Value | Elevation | Use |
+
 |-------|-------|-----------|-----|
+
 | `--shadow-xs` | 0 1px 2px rgba(11,11,16,0.08) | -1 | Subtle hover |
+
 | `--shadow-sm` | 0 2px 4px rgba(11,11,16,0.12) | 0 | Cards |
+
 | `--shadow-md` | 0 4px 8px rgba(11,11,16,0.16) | 1 | Buttons, standard |
+
 | `--shadow-lg` | 0 8px 16px rgba(11,11,16,0.20) | 2 | Dropdowns, modals |
+
 | `--shadow-xl` | 0 12px 24px rgba(11,11,16,0.24) | 3 | Large modals |
+
 | `--shadow-2xl` | 0 16px 32px rgba(11,11,16,0.28) | 4 | Popovers, sticky |
+
 | `--shadow-3xl` | 0 20px 40px rgba(11,11,16,0.32) | 5 | Overlay containers |
+
 | `--shadow-4xl` | 0 24px 48px rgba(11,11,16,0.36) | 6 | Full-screen overlays |
 
 ### Border Radius Tokens (5 tokens)
 
 | Token | Value | Use Case |
+
 |-------|-------|----------|
+
 | `--radius-none` | 0 | Sharp edges (rare) |
+
 | `--radius-xs` | 2px | Minimal rounding |
+
 | `--radius-sm` | 4px | Small components |
+
 | `--radius-md` | 8px | Standard rounding |
+
 | `--radius-lg` | 12px | Large components |
+
 | `--radius-full` | 9999px | Pills, circles |
 
 ### Z-Index Scale (10 tokens)
 
 | Token | Value | Purpose |
+
 |-------|-------|---------|
+
 | `--z-base` | 0 | Default content |
+
 | `--z-dropdown` | 100 | Dropdowns |
+
 | `--z-sticky` | 200 | Sticky positioning |
+
 | `--z-fixed` | 300 | Fixed navigation |
+
 | `--z-modal-backdrop` | 400 | Modal overlay background |
+
 | `--z-modal` | 500 | Modal dialogs |
+
 | `--z-popover` | 600 | Popovers |
+
 | `--z-toast` | 700 | Toast notifications |
+
 | `--z-dialog` | 800 | Alert dialogs |
+
 | `--z-tooltip` | 900 | Top-level tooltips |
 
 ### Transition Tokens (5 tokens)
 
 | Token | Duration | Use Case |
+
 |-------|----------|----------|
+
 | `--transition-fast` | 150ms | Hover states, focus indicators |
+
 | `--transition-base` | 200ms | Standard opacity/color changes |
+
 | `--transition-md` | 300ms | Component slides, expand/collapse |
+
 | `--transition-slow` | 500ms | Full-page transitions, modal entrance |
+
 | `--transition-crawl` | 1000ms | Emphasis animations, drawing attention |
 
 ### Easing Functions (8 tokens)
 
 | Token | Curve | Use Case |
+
 |-------|-------|----------|
+
 | `--ease-linear` | linear | Progress bars, loaders |
+
 | `--ease-out-quad` | cubic-bezier(0.25,0.46,0.45,0.94) | Snappy UI elements |
+
 | `--ease-out-cubic` | cubic-bezier(0.215,0.61,0.355,1) | Buttons, dropdowns |
+
 | `--ease-out-quart` | cubic-bezier(0.165,0.84,0.44,1) | Drawers, modals |
+
 | `--ease-in-out-quad` | cubic-bezier(0.455,0.03,0.515,0.955) | General animations |
+
 | `--ease-in-out-cubic` | cubic-bezier(0.645,0.045,0.355,1) | Complex movements |
+
 | `--ease-in-quad` | cubic-bezier(0.55,0.085,0.68,0.53) | Exiting animations |
+
 | `--ease-in-cubic` | cubic-bezier(0.55,0.055,0.675,0.19) | Smooth acceleration |
 
 ---
@@ -324,9 +408,9 @@ Elevation-based shadow scale:
 
 ### Naming Pattern
 
-```
+```text
 --{type}-{category}-{modifier}
-```
+```text
 
 **Example:** `--color-primary-text-dark`
 - Type: `color` (what it is)
@@ -336,14 +420,23 @@ Elevation-based shadow scale:
 ### Token Type Reference
 
 | Type | Pattern | Examples |
+
 |------|---------|----------|
+
 | `color` | `--color-{role}-{theme}` | `--color-primary-text-dark` |
+
 | `spacing` | `--spacing-{scale}` | `--spacing-md` |
+
 | `font` | `--font-{category}-{property}` | `--font-heading-size-48` |
+
 | `shadow` | `--shadow-{level}` | `--shadow-md` |
+
 | `radius` | `--radius-{size}` | `--radius-md` |
+
 | `z` | `--z-{layer}` | `--z-modal` |
+
 | `transition` | `--transition-{speed}` | `--transition-fast` |
+
 | `ease` | `--ease-{curve}` | `--ease-out-cubic` |
 
 ---
@@ -416,7 +509,7 @@ transition: all var(--transition-fast) var(--ease-out-cubic);
 &:hover {
   box-shadow: var(--shadow-md);
 }
-```
+```text
 
 **Card:**
 ```scss
@@ -430,7 +523,7 @@ box-shadow: var(--shadow-sm);
   box-shadow: var(--shadow-md);
   border-color: var(--card-border-hover-dark);
 }
-```
+```text
 
 **Form Input:**
 ```scss
@@ -450,7 +543,7 @@ font-size: var(--font-body-size-16);
 &.error {
   border-color: var(--form-input-error-border-dark);
 }
-```
+```text
 
 **Navigation Link:**
 ```scss
@@ -472,7 +565,7 @@ font-weight: var(--font-ui-weight-500);
 &:focus {
   outline: 2px solid var(--nav-focus-ring-dark);
 }
-```
+```text
 
 ---
 
@@ -490,7 +583,7 @@ button {
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(11, 11, 16, 0.12);
 }
-```
+```text
 
 **After:**
 ```scss
@@ -502,7 +595,7 @@ button {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
 }
-```
+```text
 
 **Benefits:**
 - ✅ Consistent design across components

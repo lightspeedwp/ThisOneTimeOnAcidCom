@@ -1,0 +1,173 @@
+/**
+ * DuplicateSubscriptionError Component Styling
+ *
+ * Error message display for duplicate email subscriptions.
+ */
+
+@import '../styles/spacing';
+@import '../styles/typography';
+@import '../styles/colors';
+@import '../styles/dimensions';
+@import '../styles/shadows';
+
+.duplicate-subscription-error {
+  background-color: $color-error-bg-light;
+  border: $border-width-thin solid $color-error-border-light;
+  border-left: $border-width-thick solid $color-error-accent-light;
+  padding: $spacing-16;
+  border-radius: $radius-sm;
+  text-align: center;
+}
+
+.error-icon {
+  font-size: $font-heading-size-40;
+  margin-bottom: $spacing-8;
+}
+
+.error-title {
+  margin: 0 0 $spacing-8 0;
+  font-size: $font-heading-size-32;
+  font-weight: $font-heading-weight-700;
+  color: $color-error-text-light;
+  line-height: $line-height-tight;
+}
+
+.error-message {
+  margin: 0 0 $spacing-12 0;
+  font-size: $font-body-size-16;
+  color: $color-error-text-light;
+  line-height: $line-height-normal;
+}
+
+.error-message strong {
+  font-weight: $font-body-weight-500;
+  word-break: break-all;
+}
+
+.error-actions {
+  text-align: left;
+  margin: $spacing-12 0;
+  padding: $spacing-8;
+  background-color: $color-warm-cream;
+  border-radius: $radius-sm;
+}
+
+.error-hint {
+  margin: 0 0 $spacing-8 0;
+  font-size: $font-body-size-14;
+  font-weight: $font-body-weight-500;
+  color: $color-deepest-dark;
+}
+
+.error-options {
+  margin: 0;
+  padding-left: $spacing-12;
+  color: $color-secondary-text-dark;
+  font-size: $font-body-size-14;
+  line-height: $line-height-relaxed;
+}
+
+.error-options li {
+  margin-bottom: $spacing-6;
+}
+
+.error-options li:last-child {
+  margin-bottom: 0;
+}
+
+.error-options strong {
+  color: $color-deepest-dark;
+  font-weight: $font-body-weight-500;
+}
+
+.error-cta {
+  margin-top: $spacing-12;
+}
+
+.error-button {
+  display: inline-block;
+  padding: $spacing-6 $spacing-16;
+  min-height: $spacing-20;
+  font-size: $font-body-size-16;
+  font-weight: $font-ui-weight-600;
+  border: none;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all $transition-duration-normal $transition-easing-ease-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button-primary {
+  background-color: $color-error-accent-light;
+  color: $color-warm-cream;
+}
+
+.button-primary:hover {
+  background-color: lighten($color-error-accent-light, 10%);
+  box-shadow: $shadow-md;
+}
+
+.button-primary:focus {
+  outline: none;
+  box-shadow: $shadow-focus-ring;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .duplicate-subscription-error {
+    padding: $spacing-20;
+    max-width: 592px; // Approximate 600px using spacing units
+    margin: 0 auto;
+  }
+
+  .error-title {
+    font-size: $font-heading-size-40;
+  }
+
+  .error-message {
+    font-size: $font-body-size-18;
+  }
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  .duplicate-subscription-error {
+    background-color: $color-error-bg-dark;
+    border-color: $color-error-border-dark;
+  }
+
+  .error-title {
+    color: $color-error-text-dark;
+  }
+
+  .error-message {
+    color: $color-error-text-dark;
+  }
+
+  .error-actions {
+    background-color: $color-error-actions-dark;
+  }
+
+  .error-hint {
+    color: $color-error-text-dark;
+  }
+
+  .error-options {
+    color: $color-secondary-text-dark;
+  }
+
+  .error-options strong {
+    color: $color-error-text-dark;
+  }
+
+  .button-primary {
+    background-color: $color-error-accent-dark;
+  }
+
+  .button-primary:hover {
+    background-color: $color-error-accent-dark-hover;
+  }
+}

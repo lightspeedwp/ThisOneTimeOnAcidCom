@@ -9,6 +9,7 @@
 @import '../styles/_spacing';
 @import '../styles/_colors';
 @import '../styles/_typography';
+@import '../styles/_dimensions';
 
 // Local semantic tokens for this component (mapping gray scale to available palette)
 $bookmarks-bg-hover-light: rgba($color-deepest-dark, 0.03);
@@ -41,10 +42,10 @@ $bookmarks-border-dark: $color-warm-brown;
   font-weight: $font-ui-weight-500;
   background: none;
   border: 1px solid $bookmarks-border-light;
-  border-radius: 3px;
+  border-radius: $radius-xs;
   color: $color-secondary-text-light;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all $transition-fast ease-in-out;
   min-height: $spacing-8;
 }
 
@@ -88,12 +89,12 @@ $bookmarks-border-dark: $color-warm-brown;
   padding: $spacing-3;
   background: none;
   border: none;
-  border-radius: 4px;
+  border-radius: $radius-sm;
   cursor: pointer;
   color: $color-secondary-text-light;
   font-size: $font-ui-size-14;
   text-align: left;
-  transition: all 0.2s;
+  transition: all $transition-fast ease-in-out;
   min-height: $spacing-8;
 }
 
@@ -134,12 +135,12 @@ $bookmarks-border-dark: $color-warm-brown;
   padding: 0;
   background: none;
   border: none;
-  border-radius: 3px;
+  border-radius: $radius-xs;
   color: $bookmarks-border-light;
   cursor: pointer;
   font-size: $font-body-size-16;
   font-weight: bold;
-  transition: all 0.2s;
+  transition: all $transition-fast ease-in-out;
   display: flex;
   align-items: center;
   justify-content: center;

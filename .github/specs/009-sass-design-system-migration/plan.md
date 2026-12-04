@@ -35,7 +35,7 @@ Migrate ThisOneTimeOnAcidCom's CSS to SASS/SCSS with strict design system govern
 - ✅ Zero visual regression verified
 
 #### Key Files
-```
+```text
 src/styles/
 ├── _tokens.scss           ← Colors, spacing, typography, shadows, etc.
 ├── _mixins.scss           ← Utility mixins (buttons, cards, responsive, etc.)
@@ -45,7 +45,7 @@ src/styles/
 ├── default-shadcn-theme.scss  ← Compiled from above (replaces .css)
 ├── index.scss             ← Import orchestration
 └── README.md              ← Token documentation (draft)
-```
+```text
 
 #### Milestones
 1. **M1.1:** SCSS tooling setup
@@ -88,12 +88,12 @@ src/styles/
 - ✅ CI/CD validation step added to workflows
 
 #### Key Files
-```
+```text
 .stylelintrc.json          ← Linting configuration
 scripts/stylelint-custom.js  ← Custom rules for token enforcement
 package.json               ← Scripts updated with lint commands
 .github/workflows/         ← CI/CD updated with validation step
-```
+```text
 
 #### Milestones
 1. **M2.1:** stylelint setup
@@ -137,12 +137,12 @@ package.json               ← Scripts updated with lint commands
 - ✅ Token reference documentation (generated or manual)
 
 #### Key Files
-```
+```text
 src/styles/README.md                      ← Comprehensive token guide
 src/styles/DEPRECATIONS.md                ← Deprecation tracker
 docs/DESIGN_SYSTEM.md                     ← Design system overview
 .vscode/scss.code-snippets               ← IDE snippets for common tokens
-```
+```text
 
 #### Milestones
 1. **M3.1:** Token taxonomy documentation
@@ -235,7 +235,7 @@ docs/DESIGN_SYSTEM.md                     ← Design system overview
 @import 'typography';    // Font definitions and text utilities
 @import 'utilities';     // CSS utility classes (if used)
 /* Additional imports as needed */
-```
+```text
 
 ### Token Naming Convention
 
@@ -270,7 +270,7 @@ $shadow-lg:             0 10px 15px rgba(0, 0, 0, 0.1);
 $radius-sm:             0.375rem;   // 6px
 $radius-md:             0.5rem;     // 8px
 $radius-lg:             0.75rem;    // 12px
-```
+```text
 
 ### Mixin Library (`_mixins.scss`)
 
@@ -306,7 +306,7 @@ $radius-lg:             0.75rem;    // 12px
 @mixin elevation($level: 1) {
   box-shadow: map-get($shadows, $level);
 }
-```
+```text
 
 ### Build Output
 
@@ -316,7 +316,7 @@ npm run build
 # dist/index.css  (compiled from src/styles/index.scss)
 # dist/app.js     (React app)
 # dist/assets/    (static assets)
-```
+```text
 
 ---
 
@@ -346,12 +346,19 @@ npm run build
 ## Risk Assessment & Mitigation
 
 | Risk | Impact | Likelihood | Mitigation |
+
 |------|--------|------------|-----------|
+
 | **Visual regression during SCSS migration** | High | Medium | Pixel-perfect QA testing (M1.4); side-by-side comparison of all pages |
+
 | **Build time increase due to SCSS compilation** | Medium | Low | Benchmark before/after; optimize if needed; acceptable if ≤2% |
+
 | **Linting rules too strict (blocks legitimate CSS)** | Medium | Medium | Carefully test custom rules (M2.2); collect dev feedback; refine |
+
 | **Developer confusion about token usage** | Low | Medium | Clear documentation (Phase 3); team training (M4.3); runbook for FAQs |
+
 | **Deprecation warnings spam CI/CD** | Low | Low | Implement deprecation carefully; set clear timelines; migrate gradually |
+
 | **Performance regression in generated CSS** | Low | Low | Bundle size analysis (M4.1); CSS minification validation |
 
 ---
@@ -423,7 +430,7 @@ npm run build
 
 ## Dependency Map & Critical Path
 
-```
+```text
 ┌─────────────────────────────────────────┐
 │ Phase 1: Token Extraction (Week 1-2)    │
 │ - M1.1: SCSS setup                      │
@@ -458,7 +465,7 @@ npm run build
 │ - M4.4: Merge & monitor                 │
 │ [CRITICAL PATH]                         │
 └─────────────────────────────────────────┘
-```
+```text
 
 **Critical Path:** Phase 1 → Phase 2 → Phase 4  
 **Parallel Track:** Phase 3 (docs) can start during Phase 2
@@ -496,12 +503,19 @@ After planning, these questions move to **tasks.md** for detailed task breakdown
 ## Success Metrics (from Spec 008)
 
 | Metric | Target | Measurement |
+
 |--------|--------|-------------|
+
 | **CSS Lines Removed** | > 30% reduction | Line count before/after |
+
 | **Build Pass Rate** | 100% | CI/CD enforces compliance |
+
 | **Visual Regression** | 0 bugs | QA verification |
+
 | **Developer Satisfaction** | > 80% find it easier | Team survey post-launch |
+
 | **Token Reuse Rate** | > 95% of CSS from tokens | Linter audit |
+
 | **Build Time Impact** | ≤ 2% increase | Benchmark |
 
 ---

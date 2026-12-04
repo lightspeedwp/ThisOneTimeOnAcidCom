@@ -8,7 +8,7 @@
  */
 
 import { Link } from 'react-router';
-import './EmptyState.css';
+import './EmptyState.scss';
 
 export default function EmptyStateSessionExpired() {
   return (

@@ -19,7 +19,10 @@ function loadModule(path, mocks) {
   const exports = {};
   runInNewContext(code, {
     exports,
-    require(id) { return Object.hasOwn(mocks, id) ? mocks[id] : require(id); },
+    require(id) {
+      if (/\.(css|scss)$/.test(id)) return {};
+      return Object.hasOwn(mocks, id) ? mocks[id] : require(id);
+    },
     console: mocks.console || console,
   });
   return exports;
