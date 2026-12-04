@@ -27,6 +27,7 @@
     "dist/**",
     "build/**",
     ".next/**",
-    "src/styles/**"
+    "src/styles/**",
+    "src/**/*.css"
   ]
 }
