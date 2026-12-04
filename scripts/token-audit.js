@@ -95,9 +95,9 @@ async function discoverStylesheets(fullAudit = false) {
  */
 function categorizeViolation(violation, filePath) {
   const { message, text } = violation;
-  const msgLower = message.toLowerCase();
+  const msgLower = (message || text || '').toLowerCase();
 
-  // Token enforcement violations
+  // Token enforcement violations (Phase 1 rules)
   if (msgLower.includes('color value must reference a $color-* token')) {
     return VIOLATION_CATEGORIES.HARDCODED_COLOR;
   }
@@ -108,17 +108,26 @@ function categorizeViolation(violation, filePath) {
     return VIOLATION_CATEGORIES.FONT_SIZE_VIOLATION;
   }
 
-  // Hardcoded values patterns
-  if (msgLower.includes('hex') || /^#[0-9a-f]{3,8}$/i.test(text)) {
+  // Token enforcement violations (M1.5 rules)
+  if (msgLower.includes('shadow value must reference a $shadow-* token')) {
+    return VIOLATION_CATEGORIES.SHADOW_VIOLATION;
+  }
+  if (msgLower.includes('border value must reference a $border-* token')) {
+    return VIOLATION_CATEGORIES.BORDER_VIOLATION;
+  }
+  if (msgLower.includes('z-index must reference a $z-index-* token')) {
+    return VIOLATION_CATEGORIES.OTHER; // Z-index category
+  }
+  if (msgLower.includes('transition value must reference a $transition-* token')) {
+    return VIOLATION_CATEGORIES.OTHER; // Transition category
+  }
+
+  // Pattern matching for other violations
+  if (msgLower.includes('hex') || msgLower.includes('color')) {
     return VIOLATION_CATEGORIES.HARDCODED_COLOR;
   }
   if (msgLower.includes('rgb') || msgLower.includes('hsl')) {
     return VIOLATION_CATEGORIES.HARDCODED_COLOR;
-  }
-
-  // Magic numbers (px, em, rem without token)
-  if (/^\d+p?x$/i.test(text) || /^\d+em$/i.test(text)) {
-    return VIOLATION_CATEGORIES.MAGIC_NUMBER;
   }
 
   // Font references
