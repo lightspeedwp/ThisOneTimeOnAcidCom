@@ -161,7 +161,6 @@ The hook will reject your commit. Options:
 1. **Fix the CSS:** Run `npm run lint:css:fix`, then commit
 2. **Stash & bypass:** `git stash`, then `git commit --no-verify`, then `git stash pop`
 3. **Ask for help:** Violations may be false positives (new tokens not in stylelint yet)
-```
 
 #### **Step 5: Commit Hook** (5 min)
 

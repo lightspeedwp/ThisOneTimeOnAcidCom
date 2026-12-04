@@ -21,7 +21,7 @@ Implement programmatic CSS token enforcement across ThisOneTimeOnAcidCom in 6 we
 
 ## Phase Breakdown
 
-```
+```text
 Week 1–2: Setup & Token Audit
   ├─ Phase 1: Token System Foundation
   └─ Phase 2: Violation Audit & Triage
@@ -302,7 +302,6 @@ When you encounter hardcoded values or old token names:
 1. Find the token in this reference
 2. Update your CSS to use the token
 3. If token doesn't exist, propose new one (see NAMING_CONVENTIONS.md)
-```
 
 **Success Criteria:**
 - [ ] All 116 tokens documented with examples
@@ -465,7 +464,7 @@ const report = {
 **Deliverable:** `exports/violation-triage.csv` with refactoring task breakdown
 
 **Spreadsheet Columns:**
-```
+```text
 File | Violations | Category | Severity | Effort (hrs) | Priority | Assigned | Status
 src/styles/button.scss | 45 | Hardcoded colors | High | 2 | P1 | — | Backlog
 src/styles/form.scss | 42 | Mixed violations | High | 2.5 | P1 | — | Backlog
@@ -577,7 +576,7 @@ Replace 897 hardcoded values with token references, reducing violations to <5.
 
 **Find-Replace Patterns (find: regex, replace: pattern):**
 
-```
+```text
 # Hardcoded purple → $color-dark-purple
 Find:    color:\s*#2d1b69
 Replace: color: $color-dark-purple
@@ -819,7 +818,6 @@ Restart VSCode or JetBrains IDE cache (Cmd+Shift+P → cache rebuild)
 
 ### "Token not found in list"
 Check `TOKENS.md` or run `npm run lint:styles` for suggestions
-```
 
 **Success Criteria:**
 - [ ] Documentation complete and comprehensive
@@ -1057,7 +1055,7 @@ See: .github/specs/009-sass-css-token-implementation/
 
 ## Cross-Phase Dependencies
 
-```
+```text
 Phase 1: Setup ✅
   ├─ BLOCKEDBY: Spec 008 Week 1 (SCSS structure)
   └─ BLOCKS: Phase 2 (need tokens.scss to audit)
@@ -1102,7 +1100,7 @@ Spec 008 (Parallel) ✅
 
 ## Timeline & Milestones
 
-```
+```text
 Q1 2027: Spec 009 Execution (Jan 13 – Feb 24)
 
 Week 1–2: Setup & Audit (Jan 13–24)

@@ -144,7 +144,7 @@ exit 0
 
 **Timeline:**
 
-```
+```text
 Week 1–2: Setup Phase (Parallel)
 ├─ Spec 008: Create SCSS structure + compile _tokens.scss
 └─ Spec 009: Finalize token naming + build audit script
@@ -242,7 +242,7 @@ Week 5–6: Final Push (Parallel)
 **When:** Jan 13, 2027 (Spec 009 Kickoff)
 
 **Message:**
-```
+```text
 🎯 Spec 009 Owner Decisions Approved
 
 All 4 owner decisions have been approved by Ashley:

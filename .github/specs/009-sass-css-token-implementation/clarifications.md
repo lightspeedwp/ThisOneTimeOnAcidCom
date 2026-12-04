@@ -104,7 +104,7 @@ Should Spec 008 (SASS Architecture) be completed before Spec 009 (Token Enforcem
 | **C: Spec 009 After** | Spec 009 starts after Spec 008 merges | Spec 008 is prerequisite; Spec 009 is layer on top | 8–10 weeks; sequential but efficient |
 
 **Recommendation:** **Option B (Parallel with Sync Points)**  
-Rationale: 
+Rationale:
 - Spec 008 creates `_tokens.scss` structure (Weeks 1–2)
 - Spec 009 begins Week 2 (once structure exists)
 - Token definitions stay in sync via shared source

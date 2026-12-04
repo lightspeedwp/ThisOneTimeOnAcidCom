@@ -350,7 +350,7 @@ Create detailed spreadsheet with file-by-file violation breakdown and refactorin
 - [ ] Can be imported to project management tool
 
 **CSV Structure:**
-```
+```csv
 File,Violations,Category,Severity,Effort_hrs,Priority,Status,Assigned
 src/styles/button.scss,45,Mixed,High,2,P1,Backlog,
 src/styles/form.scss,42,Mixed,High,2.5,P1,Backlog,
@@ -439,7 +439,7 @@ Fix hardcoded colors and magic numbers in highest-priority P1 files using find-r
 - [ ] Commits made for each file (atomic commits)
 
 **Find-Replace Patterns to Apply:**
-```
+```text
 # Hardcoded purple → $color-dark-purple
 Find:    color:\s*#2d1b69
 Replace: color: $color-dark-purple
@@ -488,7 +488,7 @@ Continue P1 refactoring with typography tokens, shadows, borders, and z-index.
 - [ ] Visual parity confirmed
 
 **Find-Replace Patterns:**
-```
+```text
 # Font family → token
 Find:    font-family:\s*['\"]?Space\s+Grotesk['\"]?
 Replace: font-family: $font-family-primary

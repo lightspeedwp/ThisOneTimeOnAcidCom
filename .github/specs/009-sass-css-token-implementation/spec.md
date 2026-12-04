@@ -206,7 +206,7 @@ A single source of truth for design tokens where compliance is **enforced at bui
 
 ### High-Level Architecture
 
-```
+```text
 src/styles/
 ├── _tokens.scss              ← Central token definitions (116 tokens)
 │   ├── colors/               ← 9-color palette + semantic colors
