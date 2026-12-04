@@ -785,7 +785,7 @@ $color-dark-purple: #2d1b69;
 - Aligns with design system strategy
 - Not a one-off or temporary value
 
-**To propose a new token:**
+**Proposing a new token**
 1. File issue with token name and usage rationale
 2. Wait for design system owner approval
 3. Add to `_tokens.scss`
