@@ -12,8 +12,7 @@
     "block-no-empty": true,
     "property-no-unknown": null,
     "selector-pseudo-element-no-unknown": true,
-    "at-rule-no-unknown": null,
-    "token/enforce-tokens": false
+    "at-rule-no-unknown": null
   },
   "ignoreFiles": [
     "node_modules/**",
