@@ -218,6 +218,20 @@ describe('Token Enforcement Rules', () => {
       expect(warnings[0].text).toContain('Shadow value must reference');
     });
 
+    it('✅ should skip: vendor-prefixed shadow property (-webkit-box-shadow)', async () => {
+      const warnings = await testRule('a { -webkit-box-shadow: 0 2px 4px rgba(0,0,0,0.1); }', {
+        enforceShadows: true
+      });
+      expect(warnings).toHaveLength(0);
+    });
+
+    it('✅ should skip: vendor-prefixed shadow property (-moz-box-shadow)', async () => {
+      const warnings = await testRule('a { -moz-box-shadow: 0 2px 4px rgba(0,0,0,0.1); }', {
+        enforceShadows: true
+      });
+      expect(warnings).toHaveLength(0);
+    });
+
   });
 
   describe('Rule 5: Border Tokens ($border-*)', () => {

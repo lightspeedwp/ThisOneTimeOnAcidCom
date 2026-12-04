@@ -15,21 +15,23 @@
 }
 
 .glitch-hover--active::before {
-  color: var(--color-neon-pink);
+  color: var(--color-accent-pink);
   animation: glitchBefore 0.3s steps(2) infinite;
 }
 
 .glitch-hover--active::after {
-  color: var(--wp--preset--color--neon-cyan, #0FF);
+  color: var(--color-accent-purple);
   animation: glitchAfter 0.3s steps(2) infinite 0.1s;
 }
 
+/* Intensity variants */
 /* Intensity variants */
 .glitch-hover--subtle::before  { opacity: 0.5; }
 .glitch-hover--subtle::after   { opacity: 0.5; }
 .glitch-hover--strong::before  { opacity: 1; }
 .glitch-hover--strong::after   { opacity: 1; }
 
+/* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   .glitch-hover--active::before,
   .glitch-hover--active::after {
