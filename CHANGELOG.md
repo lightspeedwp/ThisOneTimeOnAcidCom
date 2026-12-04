@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Specification 009 Phase 1: Token System Foundation** — Comprehensive token reference documentation (`src/styles/TOKENS.md`, 561 lines) covering all 116+ design tokens from Design System v2.0.0 organized by category (40+ colors, 20+ spacing, 25+ typography, shadows, borders, z-index, transitions). Includes usage examples (do's and don'ts), migration guide for hardcoded values, IDE setup instructions for token autocomplete, and compliance checklist. Completes Phase 1 M1.5. Builds on Spec 008 foundation (token file structure, naming conventions, stylelint enforcement, Lefthook pre-commit hook).
 - **Specification 005 Phase 2c: Protected Edition Chapters Infrastructure Prep (RA-T028)** — Edition manifest with 4 chapters, placeholder chapter files with YAML frontmatter, E2E test suite, and verified build isolation (36,190 words total).
 - **Specification 004 Phase D: Navigation Responsive Design & State Machine** — Responsive header with drawer state machine, mobile/tablet/desktop layouts, and WCAG 2.2 accessibility.
 - **Specification 002 Phase 2b: Media Library Phase 2 Development** — Asset upload workflow and admin interface foundation.
