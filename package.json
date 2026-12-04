@@ -33,6 +33,9 @@
     "lint:css": "stylelint 'src/**/*.{css,scss}' --fix",
     "lint:css:check": "stylelint 'src/**/*.{css,scss}'",
     "audit:tokens": "node scripts/token-audit.js",
+    "migrate:tokens": "node scripts/migrate-tokens.js",
+    "migrate:tokens:dry": "node scripts/migrate-tokens.js --dry-run",
+    "migrate:tokens:report": "node scripts/migrate-tokens.js --report",
     "postinstall": "git rev-parse --git-dir >/dev/null 2>&1 || exit 0; lefthook install"
   },
   "dependencies": {
