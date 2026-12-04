@@ -4,7 +4,7 @@
 // Rate limited: 5 min cooldown per email + 10/hour per IP (RA-T030)
 
 import { createJsonResponse, responses } from '../lib/reader-access/responses';
-import { createVerificationCode, generateCode } from '../lib/reader-access/codes';
+import { createVerificationCode, generateCode, CODE_EXPIRY_MINUTES } from '../lib/reader-access/codes';
 import { storeCode, deleteCode } from '../lib/reader-access/store';
 import { sendEmailViaResend } from '../lib/reader-access/resend-mailer';
 import { buildVerificationEmail } from '../lib/reader-access/email-templates';
@@ -87,11 +87,11 @@ export default async function handler(
       maxAttempts: verificationCode.maxAttempts,
     });
 
-    // Build verification email with 24-hour expiry
+    // Build verification email with expiry derived from CODE_EXPIRY_MINUTES
     const emailBody = buildVerificationEmail({
       recipientEmail: email,
       verificationLink: `https://thisonetimeonacid.com/verify?code=${code}`,
-      expiryHours: 24,
+      expiryHours: CODE_EXPIRY_MINUTES / 60,
     });
 
     // Send via Resend (with automatic queue fallback on failure)
