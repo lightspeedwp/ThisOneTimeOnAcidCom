@@ -15,16 +15,15 @@
 }
 
 .glitch-hover--active::before {
-  color: var(--color-accent-pink);
+  color: var(--color-neon-pink);
   animation: glitchBefore 0.3s steps(2) infinite;
 }
 
 .glitch-hover--active::after {
-  color: var(--color-accent-purple);
+  color: var(--color-neon-cyan);
   animation: glitchAfter 0.3s steps(2) infinite 0.1s;
 }
 
-/* Intensity variants */
 /* Intensity variants */
 .glitch-hover--subtle::before  { opacity: 0.5; }
 .glitch-hover--subtle::after   { opacity: 0.5; }
