@@ -4,7 +4,9 @@
 # scripts/netlify-hashed-asset-headers.mjs; do not add Cache-Control here.
 
 [build]
-  command = "npm run build"
+  # Guard: if the installed node_modules is stale and lacks the Sass compiler that
+  # Vite needs for the SCSS entry points, reinstall from package-lock.json first.
+  command = "(node -e \"require.resolve('sass-embedded')\" >/dev/null 2>&1 || npm ci --include=dev) && npm run build"
   # Directory with the static files to deploy
   publish = "dist"
 

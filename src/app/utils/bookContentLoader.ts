@@ -188,8 +188,22 @@ export function assembleBookPages(files: Record<string, string>): BookPage[] {
   return syncTocPageReferences(withSequentialPageNumbers(([] as BookPage[]).concat(preForeword, tocPages, forewordPages, contentPages, backMatterPages)));
 }
 
-export var rawBookPages: BookPage[] = assembleBookPages(rawFiles);
+var rawBookPages_internal: BookPage[] | null = null;
 export var SPLITTABLE_TYPES = new Set<BookPage['type']>(['chapter-content', 'afterword', 'about-author', 'foreword', 'back-cover']);
+
+function getRawBookPages(): BookPage[] {
+  if (rawBookPages_internal === null) {
+    try {
+      rawBookPages_internal = assembleBookPages(rawFiles);
+    } catch (error) {
+      console.warn('[Ebook] No manuscript sources available:', error instanceof Error ? error.message : String(error));
+      rawBookPages_internal = [];
+    }
+  }
+  return rawBookPages_internal;
+}
+
+export var rawBookPages: BookPage[] = getRawBookPages();
 
 export function syncTocPageReferences(pages: BookPage[]): BookPage[] {
   return pages.map(function (page) {
@@ -231,4 +245,4 @@ function maxParasForViewport(): number {
   return 6;
 }
 
-export var bookPages: BookPage[] = splitLargePages(rawBookPages, maxParasForViewport());
+export var bookPages: BookPage[] = rawBookPages.length > 0 ? splitLargePages(rawBookPages, maxParasForViewport()) : [];
