@@ -131,12 +131,12 @@
 }
 
 .demo-float-box--yellow {
-  background: linear-gradient(135deg, var(--color-neon-yellow) 0%, var(--color-neon-blue) 100%);
+  background: linear-gradient(135deg, var(--color-neon-yellow) 0%, var(--color-neon-cyan) 100%);
   animation-delay: 0.5s;
 }
 
 .demo-float-text {
-  color: var(--color-atomic-black);
+  color: var(--color-text-light);
   padding: var(--spacing-md);
   font-weight: bold;
 }
