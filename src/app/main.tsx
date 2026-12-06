@@ -10,8 +10,7 @@ import { initializeExtensionErrorSuppression } from './utils/extensionErrorSuppr
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
-import '../styles/design-tokens.css';
-import '../styles/globals.css';
+import '../styles/index.scss';
 import '../styles/blocks/pwa-install-prompt.css';
 import '../styles/blocks/offline-indicator.css';
 import { SafetyWrapper } from './components/common/SafetyWrapper';
