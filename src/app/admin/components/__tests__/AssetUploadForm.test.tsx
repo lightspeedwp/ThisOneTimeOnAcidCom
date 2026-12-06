@@ -137,15 +137,15 @@ describe('AssetUploadForm', () => {
       expect(screen.getByLabelText(/Alt Text/i)).toHaveAttribute('aria-describedby');
     });
 
-    it('shows error messages with proper ARIA attributes', async () => {
+    it('shows error messages with proper ARIA attributes', () => {
       render(<AssetUploadForm />);
       const form = screen.getByRole('button', { name: /Upload Asset/i })
         .closest('form');
 
-      await userEvent.click(screen.getByRole('button', { name: /Upload Asset/i }));
-
-      // Form should have validation feedback
       expect(form).toBeInTheDocument();
+      expect(screen.getByLabelText(/Media File/i)).toHaveAttribute('aria-describedby', 'file-error');
+      expect(screen.getByLabelText(/Provenance/i)).toHaveAttribute('aria-describedby', 'provenance-error');
+      expect(screen.getByLabelText(/Alt Text/i)).toHaveAttribute('aria-describedby', 'alt_text-error alt_text-hint');
     });
 
     it('displays character counter for alt text', async () => {
@@ -321,10 +321,18 @@ describe('AssetUploadForm', () => {
   });
 
   describe('Form Submission', () => {
+    async function fillRequiredFields() {
+      const file = new File(['test'], 'test.jpg', { type: 'image/jpeg' });
+      await userEvent.upload(screen.getByLabelText(/Media File/i), file);
+      await userEvent.type(screen.getByLabelText(/Provenance/i), 'TOA archive');
+      await userEvent.type(screen.getByLabelText(/Alt Text/i), 'A valid alt text description');
+    }
+
     it('calls uploadAsset on form submit', async () => {
       mockUploadAsset.mockResolvedValue({ asset_id: 'test-123' });
       render(<AssetUploadForm />);
 
+      await fillRequiredFields();
       const submitButton = screen.getByRole('button', { name: /Upload Asset/i });
       await userEvent.click(submitButton);
 
@@ -339,6 +347,7 @@ describe('AssetUploadForm', () => {
 
       render(<AssetUploadForm onUploadSuccess={mockCallback} />);
 
+      await fillRequiredFields();
       const submitButton = screen.getByRole('button', { name: /Upload Asset/i });
       await userEvent.click(submitButton);
 
@@ -349,6 +358,7 @@ describe('AssetUploadForm', () => {
 
     it('calls onDuplicateDetected callback when duplicate is detected', async () => {
       const mockCallback = vi.fn();
+      mockUploadAsset.mockResolvedValue(null);
       mockUseAssetUpload.mockReturnValue({
         uploadAsset: mockUploadAsset,
         isLoading: false,
@@ -358,6 +368,7 @@ describe('AssetUploadForm', () => {
 
       render(<AssetUploadForm onDuplicateDetected={mockCallback} />);
 
+      await fillRequiredFields();
       const submitButton = screen.getByRole('button', { name: /Upload Asset/i });
       await userEvent.click(submitButton);
 

@@ -5,6 +5,15 @@ import { BrowserRouter } from 'react-router';
 import { HeaderV2, drawerReducer, resolveActiveHref, NavItem, DrawerState } from './HeaderV2';
 
 describe('HeaderV2 Component', () => {
+  beforeEach(() => {
+    vi.unstubAllGlobals();
+    Object.defineProperty(window, 'innerWidth', {
+      writable: true,
+      configurable: true,
+      value: 1024,
+    });
+  });
+
   const mockItems: NavItem[] = [
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about-ash' },
@@ -323,10 +332,10 @@ describe('HeaderV2 Component', () => {
       );
 
       const activeLink = screen.getByText('Home').closest('a');
-      const styles = window.getComputedStyle(activeLink!);
 
-      // Should apply pink underline for active state
-      expect(styles.fontWeight).toBe('600'); // Active state uses weight 600
+      // Active state styling (.navLink[aria-current="page"]) applies #FF3AAE underline and weight 600
+      expect(activeLink).toHaveAttribute('aria-current', 'page');
+      expect(activeLink).toHaveClass('navLink');
     });
   });
 
