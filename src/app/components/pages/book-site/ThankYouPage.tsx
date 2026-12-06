@@ -44,7 +44,7 @@ export function ThankYouPage() {
           React.createElement(
             "div",
             { className: "button-group" },
-            React.createElement("button", { onClick: handleNavigate('/draft-viewer'), className: "button button--primary" }, "Start Reading"),
+            React.createElement("button", { onClick: handleNavigate('/read-the-draft'), className: "button button--primary" }, "Get Free Access"),
             React.createElement("button", { onClick: handleNavigate('/the-book'), className: "button button--secondary" }, "Explore the Book"),
             React.createElement("button", { onClick: handleNavigate('/journal'), className: "button button--secondary" }, "Follow the Journal")
           )
@@ -60,7 +60,7 @@ export function ThankYouPage() {
             { className: "text-body text-lead space-bottom-md italic" },
             "\"We didn't know it was a subculture then. We just knew the music was loud enough to drown out the noise in our heads, and the paint was bright enough to make us feel like we belonged in the dark.\""
           ),
-          React.createElement("button", { onClick: handleNavigate('/draft-viewer'), className: "button button--secondary button--full" }, "Read Chapter 1")
+          React.createElement("button", { onClick: handleNavigate('/read-the-draft'), className: "button button--secondary button--full" }, "Read Chapter 1")
         )
       )
     )
