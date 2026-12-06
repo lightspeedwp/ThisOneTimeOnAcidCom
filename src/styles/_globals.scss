@@ -13,6 +13,7 @@
 // ════════════════════════════════════════════════════════════════════════
 
 // TOKENS & DESIGN SYSTEM (Foundation Layer)
+@import "./design-tokens";  // ★ MUST come first: defines CSS variable mappings for theme
 @import "./tokens/content-colors.css";
 @import "./tokens/content-typography.css";
 @import "./tokens/content-layouts.css";
