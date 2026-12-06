@@ -41,9 +41,23 @@
   --wp--preset--color--neon-blue: #1F51FF;
   --wp--preset--color--neon-magenta: #D4008C;
   --wp--preset--color--uv-violet: #8A63FF;
+  --wp--preset--color--neon-green: #39FF14;
+  --wp--preset--color--neon-cyan: #00F7FF;
+  --wp--preset--color--neon-orange: #FF6B00;
+  --wp--preset--color--neon-red: #FF3860;
   --wp--preset--color--text-light: #F6F2EB;
   --wp--preset--color--text-muted: #CFC7BB;
   --wp--preset--color--text-fine: #9C9488;
+
+  /* Text variants for light mode */
+  --wp--preset--color--neon-pink-text: #CC007A;
+  --wp--preset--color--neon-yellow-text: #C4CC00;
+  --wp--preset--color--neon-blue-text: #004FCC;
+  --wp--preset--color--neon-green-text: #2AC800;
+  --wp--preset--color--neon-cyan-text: #008AC8;
+  --wp--preset--color--neon-orange-text: #CC5500;
+  --wp--preset--color--neon-red-text: #CC1A45;
+  --wp--preset--color--neon-purple-text: #6B3FCC;
 
   /* Gradient Presets */
   --wp--preset--gradient--cyberpunk: linear-gradient(135deg, #FF10F0 0%, #1F51FF 100%);
@@ -69,9 +83,6 @@
 
   /* Neon aliases referenced by button.css & read-more-btn.css */
   --wp--preset--color--neon-purple: var(--wp--preset--color--uv-violet);
-  --wp--preset--color--neon-purple-text: #6B3FCC;
-  --wp--preset--color--neon-pink-text: #CC007A;
-  --wp--preset--color--neon-red: #FF3860;
 
   /* ═══════════════════════════════════════════════
      Border Radius Tokens
