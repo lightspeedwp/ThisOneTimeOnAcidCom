@@ -1,0 +1,34 @@
+/* Terms of Service Page Styles */
+
+.terms-page {
+  /* Inherits from page-layout and section classes */
+}
+
+/* Ensure consistent heading styles */
+.terms-page .heading-section {
+  margin-bottom: var(--spacing-md);
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+/* Body text with proper spacing */
+.terms-page .text-body {
+  line-height: 1.6;
+  margin-bottom: var(--spacing-sm);
+}
+
+.terms-page .text-body em {
+  font-style: italic;
+  color: var(--text-light);
+}
+
+/* Accent text highlighting */
+.terms-page .text-neon-yellow {
+  font-weight: 500;
+}
+
+/* Fine print styling */
+.terms-page .text-fine {
+  font-size: 0.875rem;
+  opacity: 0.75;
+}

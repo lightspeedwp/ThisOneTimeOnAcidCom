@@ -19,6 +19,8 @@ var JournalSinglePage = lazyPage(() => import("./components/pages/book-site/Jour
 var EventsPage      = lazyPage(() => import("./components/pages/book-site/EventsPage"),            "EventsPage");
 var SpeakingWorkshopsPage = lazyPage(() => import("./components/pages/book-site/SpeakingWorkshopsPage"), "SpeakingWorkshopsPage");
 var ContactPage     = lazyPage(() => import("./components/pages/book-site/ContactPage"),           "ContactPage");
+var PrivacyPage     = lazyPage(() => import("./components/pages/book-site/PrivacyPage"),           "PrivacyPage");
+var TermsPage       = lazyPage(() => import("./components/pages/book-site/TermsPage"),             "TermsPage");
 var MediaPressPage  = lazyPage(() => import("./components/pages/book-site/MediaPressPage"),        "MediaPressPage");
 var ThankYouPage    = lazyPage(() => import("./components/pages/book-site/ThankYouPage"),          "ThankYouPage");
 var EbookPageLegacy       = lazyPage(() => import("./components/pages/about/EbookPage"),                 "EbookPage");
@@ -60,6 +62,8 @@ var routeConfig = [
       { path: "events",             Component: EventsPage, meta: { hidden: true, robots: "noindex, nofollow" } },
       { path: "speaking",           Component: SpeakingWorkshopsPage, meta: { hidden: true, robots: "noindex, nofollow" } },
       { path: "contact",            Component: ContactPage },
+      { path: "privacy",            Component: PrivacyPage },
+      { path: "terms",              Component: TermsPage },
       { path: "media",              Component: MediaPressPage, meta: { hidden: true, robots: "noindex, nofollow" } },
       { path: "search",             Component: SearchResultsPage },
       { path: "sitemap",            Component: SitemapPage },
