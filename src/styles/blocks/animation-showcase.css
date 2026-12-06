@@ -70,7 +70,7 @@
 
 .demo-nav-desc {
   font-size: var(--font-size-sm);
-  color: var(--color-text-contrast);
+  color: var(--color-foreground);
   line-height: 1.5;
 }
 
@@ -231,7 +231,7 @@
 
 .stat-label {
   font-size: var(--font-size-lg);
-  color: var(--color-text-contrast);
+  color: var(--color-foreground);
   text-transform: uppercase;
   letter-spacing: 1px;
 }
