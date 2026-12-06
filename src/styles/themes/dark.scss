@@ -1038,3 +1038,12 @@ body.dark input[type="radio"]:focus {
   border-color: #FF3AAE;
   box-shadow: 0 0 0 2px rgb(255 58 174 / 20%);
 }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HEADER - Dark Mode Override (High Specificity)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.dark [role="banner"],
+[data-theme="dark"] [role="banner"] {
+  background-color: #0F0F0F !important;
+}

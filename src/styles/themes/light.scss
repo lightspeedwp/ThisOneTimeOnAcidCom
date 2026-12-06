@@ -1,6 +1,6 @@
 /* Light Theme Variables - WCAG 2.2 AA/AAA Compliant */
 
-:root:not(.dark) {
+:root[data-theme="light"] {
   --color-dark-ink: #1A1A1A;
 
   /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -120,16 +120,16 @@
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    BODY BACKGROUND & GLOBAL STYLES - Vibrant pastels
-   CRITICAL FIX: Only use :root:not(.dark) to prevent applying in dark mode
+   CRITICAL FIX: Only use :root[data-theme="light"] to prevent applying in dark mode
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-:root:not(.dark) body {
+:root[data-theme="light"] body {
   background: linear-gradient(135deg, #FFFBFE 0%, #FFF5FC 50%, #F0F8FF 100%);
   color: #2A1A2A;
 }
 
 /* Reduce grain noise opacity in light mode */
-:root:not(.dark) body::before {
+:root[data-theme="light"] body::before {
   opacity: 0.02;
 }
 
@@ -137,23 +137,23 @@
    HEADER - Vibrant Light Mode with Neon Accents
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-:root:not(.dark) .header {
+:root[data-theme="light"] .header {
   background: linear-gradient(135deg, rgb(255 251 254 / 98%) 0%, rgb(255 245 252 / 98%) 100%);
   border-bottom: 2px solid #FFD0EE;
   backdrop-filter: blur(10px);
   box-shadow: 0 2px var(--spacing-sm) rgb(224 0 122 / 10%);
 }
 
-:root:not(.dark) .header__logo {
+:root[data-theme="light"] .header__logo {
   color: #E0007A;
   text-shadow: 0 1px 2px rgb(224 0 122 / 20%);
 }
 
-:root:not(.dark) .header__nav-link {
+:root[data-theme="light"] .header__nav-link {
   color: #5A4A5A;
 }
 
-:root:not(.dark) .header__nav-link:hover {
+:root[data-theme="light"] .header__nav-link:hover {
   color: #E0007A;
   text-shadow: 0 0 var(--spacing-sm) rgb(224 0 122 / 40%);
 }
@@ -162,18 +162,18 @@
    MOBILE MENU - Light Mode
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-:root:not(.dark) .mobile-menu {
+:root[data-theme="light"] .mobile-menu {
   background: linear-gradient(135deg, rgb(255 251 254 / 98%) 0%, rgb(255 245 252 / 98%) 100%);
   backdrop-filter: blur(var(--font-size-xl));
   box-shadow: 0 var(--spacing-xs) var(--spacing-md) rgb(224 0 122 / 15%);
 }
 
-:root:not(.dark) .mobile-menu__link {
+:root[data-theme="light"] .mobile-menu__link {
   color: #2A1A2A;
   border-bottom: 1px solid #FFD0EE;
 }
 
-:root:not(.dark) .mobile-menu__link:hover {
+:root[data-theme="light"] .mobile-menu__link:hover {
   color: #E0007A;
   background: linear-gradient(90deg, #FFE8F7 0%, transparent 100%);
 }
@@ -182,59 +182,59 @@
    BUTTONS - Vibrant Light Mode with Neon Gradients
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-:root:not(.dark) .button--primary {
+:root[data-theme="light"] .button--primary {
   background: linear-gradient(135deg, #E0007A, #6200DD);
   color: #FFF;
   border: none;
   box-shadow: 0 var(--spacing-xs) var(--font-size-xs) rgb(224 0 122 / 25%);
 }
 
-:root:not(.dark) .button--primary:hover {
+:root[data-theme="light"] .button--primary:hover {
   background: linear-gradient(135deg, #C00068, #5000BB);
   box-shadow: 0 6px var(--spacing-md) rgb(224 0 122 / 40%);
   transform: translateY(-1px);
 }
 
-:root:not(.dark) .button--secondary {
+:root[data-theme="light"] .button--secondary {
   background: linear-gradient(135deg, #FFE8F7, #FFF);
   color: #E0007A;
   border: 2px solid #FFD0EE;
 }
 
-:root:not(.dark) .button--secondary:hover {
+:root[data-theme="light"] .button--secondary:hover {
   background: linear-gradient(135deg, #FFD0EE, #FFE8F7);
   border-color: #E0007A;
   color: #C00068;
 }
 
-:root:not(.dark) .button--ghost {
+:root[data-theme="light"] .button--ghost {
   background: transparent;
   color: #E0007A;
   border: none;
 }
 
-:root:not(.dark) .button--ghost:hover {
+:root[data-theme="light"] .button--ghost:hover {
   background: linear-gradient(90deg, rgb(224 0 122 / 15%), rgb(98 0 221 / 15%));
   color: #C00068;
 }
 
-:root:not(.dark) .button--outline {
+:root[data-theme="light"] .button--outline {
   background: transparent;
   color: #E0007A;
   border: 2px solid #E0007A;
 }
 
-:root:not(.dark) .button--outline:hover {
+:root[data-theme="light"] .button--outline:hover {
   background: linear-gradient(135deg, #E0007A, #6200DD);
   color: #FFF;
   box-shadow: 0 var(--spacing-xs) var(--font-size-xs) rgb(224 0 122 / 30%);
 }
 
-:root:not(.dark) .button:disabled,
-:root:not(.dark) .button--primary:disabled,
-:root:not(.dark) .button--secondary:disabled,
-:root:not(.dark) .button--ghost:disabled,
-:root:not(.dark) .button--outline:disabled {
+:root[data-theme="light"] .button:disabled,
+:root[data-theme="light"] .button--primary:disabled,
+:root[data-theme="light"] .button--secondary:disabled,
+:root[data-theme="light"] .button--ghost:disabled,
+:root[data-theme="light"] .button--outline:disabled {
   opacity: 0.5;
   cursor: not-allowed;
   pointer-events: none;
@@ -244,7 +244,7 @@
    FOCUS INDICATORS - High Contrast for Accessibility
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-:root:not(.dark) *:focus-visible {
+:root[data-theme="light"] *:focus-visible {
   outline: 3px solid #D4008C;
   outline-offset: 2px;
 }
@@ -253,35 +253,35 @@
    FORM ELEMENTS - Vibrant Light Mode
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-:root:not(.dark) .form__label {
+:root[data-theme="light"] .form__label {
   color: #5A4A5A;
   font-weight: 500;
 }
 
-:root:not(.dark) input,
-:root:not(.dark) textarea,
-:root:not(.dark) select {
+:root[data-theme="light"] input,
+:root[data-theme="light"] textarea,
+:root[data-theme="light"] select {
   background: linear-gradient(135deg, #FFF, #FFF5FC);
   border: 2px solid #FFD0EE;
   color: #2A1A2A;
 }
 
-:root:not(.dark) input:focus,
-:root:not(.dark) textarea:focus,
-:root:not(.dark) select:focus {
+:root[data-theme="light"] input:focus,
+:root[data-theme="light"] textarea:focus,
+:root[data-theme="light"] select:focus {
   border-color: #E0007A;
   box-shadow: 0 0 0 3px rgb(224 0 122 / 20%);
   background: #FFF;
 }
 
-:root:not(.dark) input::placeholder,
-:root:not(.dark) textarea::placeholder {
+:root[data-theme="light"] input::placeholder,
+:root[data-theme="light"] textarea::placeholder {
   color: #A078A0;
 }
 
-:root:not(.dark) input:disabled,
-:root:not(.dark) textarea:disabled,
-:root:not(.dark) select:disabled {
+:root[data-theme="light"] input:disabled,
+:root[data-theme="light"] textarea:disabled,
+:root[data-theme="light"] select:disabled {
   background-color: #FFE8F7;
   color: #A078A0;
   cursor: not-allowed;
@@ -291,25 +291,25 @@
    CARDS - Vibrant Light Mode with Colorful Shadows
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-:root:not(.dark) .card {
+:root[data-theme="light"] .card {
   background: linear-gradient(135deg, #FFF, #FFF5FC);
   border: 2px solid #FFD0EE;
   color: #2A1A2A;
   box-shadow: 0 2px var(--spacing-sm) rgb(224 0 122 / 12%);
 }
 
-:root:not(.dark) .card:hover {
+:root[data-theme="light"] .card:hover {
   border-color: #E0007A;
   box-shadow: 0 var(--spacing-sm) var(--font-size-xl) rgb(224 0 122 / 25%);
   transform: translateY(-2px);
   background: linear-gradient(135deg, #FFF, #FFE8F7);
 }
 
-:root:not(.dark) .card__title {
+:root[data-theme="light"] .card__title {
   color: #E0007A;
 }
 
-:root:not(.dark) .card__description {
+:root[data-theme="light"] .card__description {
   color: #5A4A5A;
 }
 
@@ -317,18 +317,18 @@
    LINKS - Vibrant Light Mode
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-:root:not(.dark) a {
+:root[data-theme="light"] a {
   color: #E0007A;
   text-decoration-color: rgb(224 0 122 / 30%);
 }
 
-:root:not(.dark) a:hover {
+:root[data-theme="light"] a:hover {
   color: #C00068;
   text-decoration-color: #E0007A;
   text-shadow: 0 0 var(--spacing-xs) rgb(224 0 122 / 30%);
 }
 
-:root:not(.dark) a:visited {
+:root[data-theme="light"] a:visited {
   color: #6200DD;
 }
 
@@ -336,22 +336,22 @@
    FOOTER - Vibrant Light Mode with Gradient
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-:root:not(.dark) .footer {
+:root[data-theme="light"] .footer {
   background: linear-gradient(135deg, #FFF5FC 0%, #F0F8FF 100%);
   border-top: 2px solid #FFD0EE;
   color: #5A4A5A;
 }
 
-:root:not(.dark) .footer__link {
+:root[data-theme="light"] .footer__link {
   color: #E0007A;
 }
 
-:root:not(.dark) .footer__link:hover {
+:root[data-theme="light"] .footer__link:hover {
   color: #C00068;
   text-shadow: 0 0 var(--spacing-xs) rgb(224 0 122 / 30%);
 }
 
-:root:not(.dark) .footer__tagline {
+:root[data-theme="light"] .footer__tagline {
   color: #7A6A7A;
 }
 
@@ -359,20 +359,20 @@
    CODE BLOCKS - Light Mode Styling
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-:root:not(.dark) pre,
-:root:not(.dark) code {
+:root[data-theme="light"] pre,
+:root[data-theme="light"] code {
   background-color: #F5F5F5;
   border: 1px solid #E5E5E5;
   color: var(--color-dark-ink);
 }
 
-:root:not(.dark) code {
+:root[data-theme="light"] code {
   padding: 0.2em 0.4em;
   border-radius: 3px;
   font-size: 0.9em;
 }
 
-:root:not(.dark) pre code {
+:root[data-theme="light"] pre code {
   padding: 0;
   border: none;
   background: transparent;
@@ -382,26 +382,26 @@
    TABLES - Light Mode Styling
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-:root:not(.dark) table {
+:root[data-theme="light"] table {
   border-color: #E5E5E5;
 }
 
-:root:not(.dark) th {
+:root[data-theme="light"] th {
   background-color: #F5F5F5;
   color: var(--color-dark-ink);
   border-color: #E5E5E5;
 }
 
-:root:not(.dark) td {
+:root[data-theme="light"] td {
   border-color: #E5E5E5;
   color: var(--color-dark-ink);
 }
 
-:root:not(.dark) tr:hover {
+:root[data-theme="light"] tr:hover {
   background-color: #FAFAFA;
 }
 
-:root:not(.dark) tr:nth-child(even) {
+:root[data-theme="light"] tr:nth-child(even) {
   background-color: #FAFAFA;
 }
 
@@ -409,7 +409,7 @@
    BLOCKQUOTES - Light Mode Styling
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-:root:not(.dark) blockquote {
+:root[data-theme="light"] blockquote {
   border-left: var(--spacing-xs) solid #D4008C;
   background-color: #F5F5F5;
   color: #4A4A4A;
@@ -419,21 +419,21 @@
    SCROLLBAR - Light Mode Styling (Webkit)
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-:root:not(.dark) ::-webkit-scrollbar {
+:root[data-theme="light"] ::-webkit-scrollbar {
   width: var(--font-size-xs);
   height: var(--font-size-xs);
 }
 
-:root:not(.dark) ::-webkit-scrollbar-track {
+:root[data-theme="light"] ::-webkit-scrollbar-track {
   background: #F5F5F5;
 }
 
-:root:not(.dark) ::-webkit-scrollbar-thumb {
+:root[data-theme="light"] ::-webkit-scrollbar-thumb {
   background: #D4D4D4;
   border-radius: 6px;
 }
 
-:root:not(.dark) ::-webkit-scrollbar-thumb:hover {
+:root[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
   background: #D4008C;
 }
 
@@ -441,7 +441,7 @@
    SELECTION - Light Mode Styling
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-:root:not(.dark) ::selection {
+:root[data-theme="light"] ::selection {
   background-color: #D4008C;
   color: #FFF;
 }
@@ -450,14 +450,14 @@
    MODALS & OVERLAYS - Light Mode Styling
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-:root:not(.dark) .modal,
-:root:not(.dark) .overlay {
+:root[data-theme="light"] .modal,
+:root[data-theme="light"] .overlay {
   background-color: rgb(255 255 255 / 98%);
   border: 1px solid #E5E5E5;
   box-shadow: var(--shadow-xl);
 }
 
-:root:not(.dark) .modal__backdrop {
+:root[data-theme="light"] .modal__backdrop {
   background-color: rgb(0 0 0 / 50%);
 }
 
@@ -465,22 +465,22 @@
    BADGES & TAGS - Light Mode Styling
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-:root:not(.dark) .badge,
-:root:not(.dark) .tag {
+:root[data-theme="light"] .badge,
+:root[data-theme="light"] .tag {
   background-color: #F0F0F0;
   color: var(--color-dark-ink);
   border: 1px solid #E5E5E5;
 }
 
-:root:not(.dark) .badge--primary,
-:root:not(.dark) .tag--primary {
+:root[data-theme="light"] .badge--primary,
+:root[data-theme="light"] .tag--primary {
   background-color: #D4008C;
   color: #FFF;
   border-color: #D4008C;
 }
 
-:root:not(.dark) .badge--secondary,
-:root:not(.dark) .tag--secondary {
+:root[data-theme="light"] .badge--secondary,
+:root[data-theme="light"] .tag--secondary {
   background-color: #50C;
   color: #FFF;
   border-color: #50C;
@@ -490,31 +490,31 @@
    ALERTS & NOTIFICATIONS - Light Mode Styling
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-:root:not(.dark) .alert {
+:root[data-theme="light"] .alert {
   background-color: #F5F5F5;
   border: 1px solid #E5E5E5;
   color: var(--color-dark-ink);
 }
 
-:root:not(.dark) .alert--success {
+:root[data-theme="light"] .alert--success {
   background-color: #E6F9F0;
   border-color: #007A00;
   color: #005A00;
 }
 
-:root:not(.dark) .alert--warning {
+:root[data-theme="light"] .alert--warning {
   background-color: #FFF8E6;
   border-color: #8C7A00;
   color: #6B5A00;
 }
 
-:root:not(.dark) .alert--error {
+:root[data-theme="light"] .alert--error {
   background-color: #FFE6E6;
   border-color: #B80000;
   color: #8B0000;
 }
 
-:root:not(.dark) .alert--info {
+:root[data-theme="light"] .alert--info {
   background-color: #E6F0FF;
   border-color: #03C;
   color: #029;
