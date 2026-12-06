@@ -3,13 +3,34 @@
 
 min_version: 1.5.3
 
-# Pre-commit: validate branch naming and journal markdown
-# Runs validations and logs errors without blocking commits
+# Pre-commit: non-blocking logging wrapper + Spec 008 quality checks
 pre-commit:
   parallel: false
   commands:
     validate-all:
       run: bash scripts/hooks/validate-with-logging.sh
+      skip:
+        - merge
+        - rebase
+    branch-name:
+      glob: '*.{ts,tsx,js,jsx,json,css,scss,md}'
+      run: npm run validate:branch-name
+      skip:
+        - merge
+        - rebase
+    css-tokens:
+      glob: 'src/**/*.{css,scss}'
+      run: npx stylelint {staged_files}
+      skip:
+        - merge
+        - rebase
+    build-check:
+      glob: '{src/**/*,package.json}'
+      exclude:
+        - 'docs/**'
+        - '**/*.md'
+        - 'CONTRIBUTING.md'
+      run: npm run build
       skip:
         - merge
         - rebase

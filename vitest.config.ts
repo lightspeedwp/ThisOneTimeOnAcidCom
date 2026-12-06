@@ -1,27 +1,52 @@
+import path from 'path';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
-    globals: true,
-    setupFiles: ['./vitest.setup.ts'],
-    singleThread: true,
-    include: [
-      '**/scripts/**/*.test.{ts,js}',
-      '**/tests/**/*.test.{ts,js}',
-      '**/*.test.{ts,js}',
-    ],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],
       include: ['scripts/**/*.{ts,js}', 'src/app/admin/**/*.{ts,tsx}'],
-      exclude: ['node_modules/', '**/*.test.{ts,js}', '**/*.module.css'],
+      exclude: ['node_modules/', '**/*.test.{ts,tsx,js}', '**/*.module.css'],
     },
-    testTimeout: 10000,
-    // Use node environment by default
-    environment: 'node',
-    // Use jsdom for admin/browser-specific tests only
-    environmentMatchGlobs: [
-      ['src/app/admin/**/*.test.{ts,tsx}', 'jsdom'],
+    projects: [
+      {
+        test: {
+          name: 'node',
+          globals: true,
+          setupFiles: ['./vitest.setup.ts'],
+          environment: 'node',
+          testTimeout: 10000,
+          include: [
+            '**/scripts/**/*.test.{ts,js}',
+            '**/tests/**/*.test.{ts,js}',
+            '**/*.test.{ts,js}',
+          ],
+          exclude: ['node_modules/**', 'dist/**'],
+        },
+      },
+      {
+        resolve: {
+          alias: [
+            { find: '@/app', replacement: path.resolve(import.meta.dirname, './src/app') },
+            { find: '@', replacement: path.resolve(import.meta.dirname, './src/app') },
+          ],
+        },
+        test: {
+          name: 'jsdom',
+          globals: true,
+          setupFiles: ['./vitest.setup.ts'],
+          environment: 'jsdom',
+          css: {
+            modules: {
+              classNameStrategy: 'non-scoped',
+            },
+          },
+          testTimeout: 10000,
+          include: ['src/**/*.test.tsx'],
+          exclude: ['node_modules/**', 'dist/**'],
+        },
+      },
     ],
   },
 });
