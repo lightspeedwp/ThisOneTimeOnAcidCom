@@ -10,7 +10,7 @@ export const BOOK_SOURCE_DIRECTORIES = [
 ] as const;
 
 export const BOOK_SOURCE_GLOBS = BOOK_SOURCE_DIRECTORIES.map(function (directory) {
-  return '/src/content/book/' + directory + '/*.md';
+  return 'src/content/book/' + directory + '/*.md';
 });
 
 export type SourceDiagnosticSeverity = 'warning' | 'error';
