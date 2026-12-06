@@ -18,6 +18,7 @@ out/
 .cache/
 .parcel-cache/
 .turbo/
+.playwright-mcp/
 
 # Environment and local configurations
 .env
