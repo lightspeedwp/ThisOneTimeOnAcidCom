@@ -10,15 +10,15 @@
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  padding: 2rem 1rem;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: var(--spacing-2xl) var(--spacing-md);
+  background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-muted) 100%);
 }
 
 .rtd-container {
-  background: #fff;
+  background: var(--color-background);
   border-radius: var(--spacing-sm);
-  padding: 2rem 1.5rem;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  padding: var(--spacing-2xl) var(--spacing-xl);
+  box-shadow: var(--shadow-sm);
   width: 100%;
   max-width: 900px;
   overflow-y: auto;
@@ -30,8 +30,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2rem;
-  margin-bottom: 2rem;
+  gap: var(--spacing-2xl);
+  margin-bottom: var(--spacing-2xl);
   text-align: center;
 }
 
@@ -39,13 +39,13 @@
 .rtd-cover {
   width: 150px;
   height: 220px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--color-accent-purple) 0%, var(--color-accent-purple) 100%);
   border-radius: var(--spacing-xs);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 3rem;
-  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+  box-shadow: var(--shadow-md);
   flex-shrink: 0;
 }
 
@@ -55,42 +55,42 @@
 }
 
 .rtd-pitch h1 {
-  margin: 0 0 1rem 0;
-  font-size: 1.75rem;
+  margin: 0 0 var(--spacing-md) 0;
+  font-size: var(--font-size-xl);
   font-weight: 700;
-  color: #000;
+  color: var(--color-foreground);
   line-height: 1.2;
 }
 
 .rtd-subtitle {
-  margin: 0 0 1rem 0;
-  font-size: 1.1rem;
-  color: #718096;
+  margin: 0 0 var(--spacing-md) 0;
+  font-size: var(--font-size-lg);
+  color: var(--color-muted-foreground);
   line-height: 1.6;
   font-weight: 500;
 }
 
 .rtd-description {
   margin: 0;
-  font-size: 1rem;
-  color: #2d3748;
+  font-size: var(--font-size-base);
+  color: var(--color-foreground);
   line-height: 1.6;
 }
 
 /* Error Section */
 .rtd-error {
-  background-color: #fff5f5;
-  border: 1px solid #feb2b2;
-  border-left: var(--spacing-xs) solid #e53e3e;
-  padding: 1rem;
+  background-color: var(--color-secondary);
+  border: 1px solid var(--color-border);
+  border-left: var(--spacing-xs) solid var(--color-destructive);
+  padding: var(--spacing-md);
   border-radius: var(--spacing-xs);
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--spacing-xl);
 }
 
 .rtd-error p {
-  margin: 0 0 0.5rem 0;
-  color: #c53030;
-  font-size: 0.95rem;
+  margin: 0 0 var(--spacing-sm) 0;
+  color: var(--color-destructive);
+  font-size: var(--font-size-sm);
   line-height: 1.5;
 }
 
@@ -99,57 +99,57 @@
 }
 
 .rtd-error-hint {
-  font-size: 0.875rem;
-  color: #9b2c2c;
+  font-size: var(--font-size-xs);
+  color: var(--color-destructive);
 }
 
 /* Form Section */
 .rtd-form-section {
-  margin-bottom: 3rem;
-  padding-bottom: 2rem;
-  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: var(--spacing-3xl);
+  padding-bottom: var(--spacing-2xl);
+  border-bottom: 1px solid var(--color-border);
 }
 
 /* Teaser Section */
 .rtd-teaser {
-  margin-bottom: 2rem;
+  margin-bottom: var(--spacing-2xl);
 }
 
 .rtd-teaser h2 {
-  margin: 0 0 1.5rem 0;
-  font-size: 1.5rem;
+  margin: 0 0 var(--spacing-xl) 0;
+  font-size: var(--font-size-lg);
   font-weight: 600;
-  color: #000;
+  color: var(--color-foreground);
   line-height: 1.3;
 }
 
 .teaser-content {
-  background-color: #f7fafc;
-  border-left: var(--spacing-xs) solid #667eea;
-  padding: 1.5rem;
+  background-color: var(--color-secondary);
+  border-left: var(--spacing-xs) solid var(--color-accent-purple);
+  padding: var(--spacing-xl);
   border-radius: var(--spacing-xs);
-  margin-bottom: 1.5rem;
-  font-size: 0.95rem;
+  margin-bottom: var(--spacing-xl);
+  font-size: var(--font-size-sm);
   line-height: 1.8;
-  color: #2d3748;
+  color: var(--color-foreground);
   max-height: 300px;
   overflow-y: auto;
 }
 
 .teaser-cta {
   margin: 0;
-  font-size: 0.95rem;
-  color: #667eea;
+  font-size: var(--font-size-sm);
+  color: var(--color-accent-purple);
   font-weight: 500;
 }
 
 /* Info Section */
 .rtd-info {
-  background-color: #f7fafc;
-  border: 1px solid #e2e8f0;
+  background-color: var(--color-secondary);
+  border: 1px solid var(--color-border);
   border-radius: var(--spacing-xs);
-  padding: 1.5rem;
-  margin-top: 2rem;
+  padding: var(--spacing-xl);
+  margin-top: var(--spacing-2xl);
 }
 
 .rtd-info ul {
@@ -159,27 +159,27 @@
 }
 
 .rtd-info li {
-  padding: 0.5rem 0;
-  font-size: 0.95rem;
-  color: #2d3748;
+  padding: var(--spacing-sm) 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-foreground);
   line-height: 1.6;
 }
 
 .rtd-info li:before {
   content: '✓ ';
-  color: #48bb78;
+  color: var(--color-accent-yellow);
   font-weight: bold;
-  margin-right: 0.5rem;
+  margin-right: var(--spacing-sm);
 }
 
 /* Tablet */
 @media (min-width: 768px) {
   .read-the-draft-page {
-    padding: 3rem 1rem;
+    padding: var(--spacing-3xl) var(--spacing-md);
   }
 
   .rtd-container {
-    padding: 3rem;
+    padding: var(--spacing-3xl);
   }
 
   .rtd-hero {
@@ -195,26 +195,26 @@
   }
 
   .rtd-pitch h1 {
-    font-size: 2rem;
+    font-size: var(--font-size-xl);
   }
 
   .rtd-subtitle {
-    font-size: 1.1875rem;
+    font-size: var(--font-size-lg);
   }
 
   .rtd-teaser h2 {
-    font-size: 1.75rem;
+    font-size: var(--font-size-xl);
   }
 }
 
 /* Desktop */
 @media (min-width: 1024px) {
   .read-the-draft-page {
-    padding: 4rem 2rem;
+    padding: var(--spacing-4xl) var(--spacing-xl);
   }
 
   .rtd-container {
-    padding: 4rem;
+    padding: var(--spacing-4xl);
   }
 
   .rtd-cover {
@@ -224,50 +224,15 @@
   }
 
   .rtd-pitch h1 {
-    font-size: 2.25rem;
+    font-size: var(--font-size-xl);
   }
 
   .rtd-subtitle {
-    font-size: 1.25rem;
+    font-size: var(--font-size-lg);
   }
 }
 
-/* Dark Mode */
+/* Dark Mode - handled via CSS custom property theme switching */
 @media (prefers-color-scheme: dark) {
-  .read-the-draft-page {
-    background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
-  }
-
-  .rtd-container {
-    background: #2d3748;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-  }
-
-  .rtd-pitch h1 {
-    color: #e2e8f0;
-  }
-
-  .rtd-subtitle,
-  .rtd-description {
-    color: #a0aec0;
-  }
-
-  .rtd-info {
-    background-color: #1a202c;
-    border-color: #4a5568;
-  }
-
-  .rtd-info li {
-    color: #cbd5e0;
-  }
-
-  .teaser-content {
-    background-color: #1a202c;
-    border-left-color: #90cdf4;
-    color: #cbd5e0;
-  }
-
-  .teaser-cta {
-    color: #90cdf4;
-  }
+  /* All colors already use CSS custom properties that switch via :root.dark */
 }
