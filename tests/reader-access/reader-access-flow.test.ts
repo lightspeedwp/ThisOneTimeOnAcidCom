@@ -27,6 +27,17 @@ vi.mock('../../netlify/lib/reader-access/mailer', () => ({
   },
 }));
 
+vi.mock('../../netlify/lib/reader-access/resend-mailer', () => ({
+  sendEmailViaResend: async (request: { to: string; subject: string; html: string; text: string }) => {
+    // Extract code from the HTML link: /verify?code=XXXXXX
+    const match = request.html.match(/code=([A-Z0-9]+)/);
+    if (match) {
+      sentCodes.set(request.to, match[1]);
+    }
+    return { id: 'mock-email-id', status: 'accepted', timestamp: new Date().toISOString() };
+  },
+}));
+
 import codeRequestHandler from '../../netlify/functions/reader-code-request';
 import verifyHandler from '../../netlify/functions/reader-verify';
 import chapterHandler from '../../netlify/functions/reader-chapter';
