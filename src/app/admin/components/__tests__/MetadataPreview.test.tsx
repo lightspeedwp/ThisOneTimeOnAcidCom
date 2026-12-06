@@ -75,7 +75,9 @@ describe('MetadataPreview', () => {
 
     it('displays asset type (capitalized)', () => {
       render(<MetadataPreview asset={mockAsset} />);
-      expect(screen.getByText('Original')).toBeInTheDocument();
+      const assetType = screen.getByText('original');
+      expect(assetType).toBeInTheDocument();
+      expect(assetType).toHaveClass('capitalize');
     });
 
     it('displays alt text', () => {
@@ -159,7 +161,9 @@ describe('MetadataPreview', () => {
   describe('Lifecycle Section', () => {
     it('displays lifecycle status (capitalized)', () => {
       render(<MetadataPreview asset={mockAsset} />);
-      expect(screen.getByText('Active')).toBeInTheDocument();
+      const status = screen.getByText('active');
+      expect(status).toBeInTheDocument();
+      expect(status).toHaveClass('capitalize');
     });
 
     it('displays created date in locale format', () => {
@@ -236,7 +240,9 @@ describe('MetadataPreview', () => {
         lifecycle_status: 'pending_review',
       };
       render(<MetadataPreview asset={assetWithStatus} />);
-      expect(screen.getByText(/Pending_review/)).toBeInTheDocument();
+      const status = screen.getByText('pending_review');
+      expect(status).toBeInTheDocument();
+      expect(status).toHaveClass('capitalize');
     });
   });
 

@@ -1,6 +1,5 @@
 /**
  * Tests for git-merge-utils.js
- * @jest-environment node
  */
 
 import { execFileSync, spawnSync } from 'child_process';

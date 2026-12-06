@@ -1,6 +1,6 @@
 .header {
   width: 100%;
-  background-color: var(--color-surface);
+  background-color: var(--color-surface-base);
   border-bottom: 1px solid var(--color-border);
   position: relative;
   z-index: 100;

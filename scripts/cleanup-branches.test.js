@@ -1,7 +1,6 @@
 /**
  * cleanup-branches.test.js — Test suite for branch cleanup script.
  * Tests classification logic, reporting, and safety safeguards.
- * @jest-environment node
  */
 
 import {
