@@ -136,7 +136,7 @@
 }
 
 .demo-float-text {
-  color: var(--color-text-primary);
+  color: var(--color-atomic-black);
   padding: var(--spacing-md);
   font-weight: bold;
 }
