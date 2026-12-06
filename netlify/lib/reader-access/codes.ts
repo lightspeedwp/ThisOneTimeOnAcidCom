@@ -1,6 +1,6 @@
 // Verification code generation and validation
 // Six-digit numeric codes; stored hashed
-// Expire after 10 minutes; five wrong attempts to limit guessing
+// Expire after 24 hours; five wrong attempts to limit guessing
 
 import { randomInt, scryptSync, randomBytes, timingSafeEqual } from 'crypto';
 
@@ -8,12 +8,12 @@ export interface VerificationCode {
   codeHash: string; // Salted hash; plain code never stored
   salt: string; // Base64-encoded salt for validation
   createdAt: string; // ISO timestamp
-  expiresAt: string; // created_at + 10 minutes
+  expiresAt: string; // created_at + 24 hours
   attemptCount: number;
   maxAttempts: number; // 5
 }
 
-const CODE_EXPIRY_MINUTES = 10;
+export const CODE_EXPIRY_MINUTES = 24 * 60; // 1440 minutes = 24 hours
 const MAX_ATTEMPTS = 5;
 const SALT_BYTES = 16;
 const HASH_BYTES = 32;

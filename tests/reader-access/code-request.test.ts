@@ -5,13 +5,15 @@
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 
-const { mockStoreCode, mockDeleteCode, mockSendVerificationCode } = vi.hoisted(() => ({
+const { mockStoreCode, mockDeleteCode, mockSendVerificationCode, mockSendEmailViaResend } = vi.hoisted(() => ({
   mockStoreCode: vi.fn().mockResolvedValue(undefined),
   mockDeleteCode: vi.fn().mockResolvedValue(undefined),
   mockSendVerificationCode: vi.fn(),
+  mockSendEmailViaResend: vi.fn(),
 }));
 
 vi.mock('../../netlify/lib/reader-access/codes', () => ({
+  CODE_EXPIRY_MINUTES: 24 * 60,
   createVerificationCode: vi.fn(() => ({
     codeHash: 'mock-hash',
     salt: 'mock-salt',
@@ -35,6 +37,18 @@ vi.mock('../../netlify/lib/reader-access/mailer', () => {
   return { MailgunMailer: MockMailgunMailer };
 });
 
+vi.mock('../../netlify/lib/reader-access/resend-mailer', () => ({
+  sendEmailViaResend: mockSendEmailViaResend,
+}));
+
+vi.mock('../../netlify/lib/reader-access/email-templates', () => ({
+  buildVerificationEmail: vi.fn(() => ({
+    subject: 'Verify Your Email — This One Time on Acid',
+    html: '<p>Your code is: <strong>123456</strong></p>',
+    text: 'Your code is: 123456',
+  })),
+}));
+
 import handler, { emailRateLimits, ipRateLimits } from '../../netlify/functions/reader-code-request';
 
 // Helper to create a request
@@ -56,6 +70,12 @@ describe('Code Request Endpoint (RA-T031)', () => {
     vi.clearAllMocks();
     emailRateLimits.clear();
     ipRateLimits.clear();
+    // Default: Resend mailer accepts emails
+    mockSendEmailViaResend.mockResolvedValue({
+      id: 'mock-email-id',
+      status: 'accepted',
+      timestamp: new Date().toISOString(),
+    });
   });
 
   describe('Contract: Valid Email', () => {
@@ -206,20 +226,17 @@ describe('Code Request Endpoint (RA-T031)', () => {
       expect(mockStoreCode).toHaveBeenCalledTimes(1);
     });
 
-    it('should send email via Mailgun', async () => {
-      mockSendVerificationCode.mockResolvedValue({
-        status: 'accepted',
-      });
-
+    it('should send email via Resend', async () => {
       const request = createRequest('POST', { email: 'user@example.com' });
       await handler(request);
 
-      // Should call sendVerificationCode
-      expect(mockSendVerificationCode).toHaveBeenCalledWith(
-        'user@example.com',
-        '123456',
-        '10 minutes'
-      );
+      // Should call sendEmailViaResend with email request object
+      expect(mockSendEmailViaResend).toHaveBeenCalled();
+      const call = mockSendEmailViaResend.mock.calls[0][0];
+      expect(call.to).toBe('user@example.com');
+      expect(call.subject).toBe('Verify Your Email — This One Time on Acid');
+      expect(call.html).toContain('123456');
+      expect(call.text).toContain('123456');
     });
 
     it('should allow resending code to same email', async () => {
