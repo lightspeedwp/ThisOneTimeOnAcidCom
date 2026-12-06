@@ -1,0 +1,20 @@
+- generic [ref=f1e3]:
+  - heading "Site not found" [level=1] [ref=f1e4]
+  - paragraph [ref=f1e5]: Looks like you followed a broken link or entered a URL that doesn’t exist on Netlify.
+  - separator [ref=f1e6]
+  - paragraph [ref=f1e7]:
+    - text: If this is your site, and you weren’t expecting a 404 for this path, please visit Netlify’s
+    - link "“page not found” support guide" [ref=f1e8] [cursor=pointer]:
+      - /url: https://answers.netlify.com/t/support-guide-i-ve-deployed-my-site-but-i-still-see-page-not-found/125?utm_source=404page&utm_campaign=community_tracking
+    - text: for troubleshooting tips.
+  - paragraph [ref=f1e9]:
+    - text: "Netlify Internal ID:"
+    - code [ref=f1e11]: 01M95CTFCW59XTBFTS2091B7AM
+  - generic [ref=f1e12]:
+    - link "Netlify" [ref=f1e13] [cursor=pointer]:
+      - /url: https://www.netlify.com/?utm_campaign=loops&utm_content=site-not-found&utm_medium=owned&utm_source=default-page
+      - img "Netlify" [ref=f1e14]
+    - generic [ref=f1e17]:
+      - paragraph [ref=f1e18]: Build and deploy your own site for free.
+      - link "Start building" [ref=f1e19] [cursor=pointer]:
+        - /url: https://netlify.new/?utm_campaign=loops&utm_content=site-not-found&utm_medium=owned&utm_source=default-page
