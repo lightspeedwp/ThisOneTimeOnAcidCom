@@ -46,3 +46,13 @@ $spacing-section-vertical: clamp(3rem, 8vw, 6rem);
 $spacing-md: $spacing-4;      // 16px - medium (default component padding)
 $spacing-lg: $spacing-6;      // 24px - large (expanded component spacing)
 $spacing-xl: $spacing-8;      // 32px - extra-large (section padding)
+
+// ─── CSS CUSTOM PROPERTY BRIDGES (Phase 1.2: Design System v2.0)
+// These map to the new design system tokens in _design-tokens.scss
+// Use these in new components; legacy SCSS variables above remain for backwards compatibility
+$spacing-xs-css: var(--spacing-xs);    // 4px
+$spacing-sm-css: var(--spacing-sm);    // 8px
+$spacing-md-css: var(--spacing-md);    // 16px
+$spacing-lg-css: var(--spacing-lg);    // 24px
+$spacing-xl-css: var(--spacing-xl);    // 32px
+$spacing-2xl-css: var(--spacing-2xl);  // 48px
