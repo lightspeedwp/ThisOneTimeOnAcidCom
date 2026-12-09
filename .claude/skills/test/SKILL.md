@@ -7,85 +7,89 @@ enabled: true
 tags: ["testing", "validation", "qa", "playwright"]
 ---
 
-# Test Execution Skill
+# Test Execution Skill (Executable)
 
 ## Purpose
 
 Execute tests and validate test coverage for portfolio site functionality and quality.
 
-## Current Test Status
+**Status:** ✅ Executable (Phase 1 implementation complete)
 
-✅ **Test infrastructure is now available.** The following test suites are configured in `package.json`:
+## How It Works
 
-- `npm run test` — Run all tests (unit, build, e2e)
-- `npm run test:unit` — Jest unit tests
-- `npm run test:build` — BATS build validation tests
+This skill is now fully executable. When invoked with `/test`, it:
+
+1. Executes `npm run test` (all test suites)
+2. Streams real-time progress
+3. Reports test count and coverage
+4. Validates coverage meets 80% threshold
+5. Exports JSON results to `exports/test-results.json`
+
+## Execution
+
+```bash
+# From repository root:
+.claude/skills/test/test.sh
+```
+
+## Expected Output
+
+Real-time streaming with summary:
+```
+Running tests (npm run test)...
+
+✓ 100/1369 tests passing (7.3%)
+✓ 250/1369 tests passing (18.3%)
+...
+✓ 1,369/1,369 tests passing (100%)
+
+Test Summary:
+  Duration: 204s
+  Tests: 1369
+  Coverage: 92.3%
+  Status: ✓ PASSED
+
+Results exported to: exports/test-results.json
+```
+
+## Test Suites Included
+
+- `npm run test:unit` — Vitest unit tests
+- `npm run test:build` — BATS build validation
 - `npm run test:e2e` — Playwright E2E tests
-- `npm run test:e2e:debug` — Playwright with debugging UI
-- `npm run test:e2e:ui` — Playwright with interactive UI
 
-This skill now supports:
+## Coverage Requirements
 
-## Available Test Types
+- **Threshold:** 80% minimum
+- **Validation:** Automatic check against threshold
+- **Export:** JSON results for CI/CD integration
 
-### Unit Tests (Jest)
-- **Location:** `src/__tests__/` and `*.test.ts` files
-- **Coverage:** Component logic, hooks, utility functions, data transformations
-- **Run:** `npm run test:unit` or `npm run test:unit:watch`
+## Implementation Details
 
-### Build Validation (BATS)
-- **Location:** `tests/build.bats`
-- **Coverage:** Build process, artifact generation, asset integrity
-- **Validates:** _redirects file structure, CSS/JS assets, dist output correctness
-- **Run:** `npm run test:build` (includes full build)
+- **Script:** `.claude/skills/test/test.sh`
+- **Language:** Bash
+- **Output Format:** Streaming + JSON export
+- **Performance:** Handles 3+ minute runs without timeout
+- **Fail-Fast:** Exits with code 1 if tests fail or coverage insufficient
 
-### E2E Tests (Playwright)
-- **Location:** `e2e/routing.spec.ts`
-- **Coverage:** User workflows, navigation paths, portfolio content display
-- **Validates:** Route handling, SPA fallback, asset loading, responsive behavior
-- **Run:** `npm run test:e2e` (or with debug/UI options)
-- **Browsers:** Chromium, Firefox, WebKit, Mobile Chrome, Mobile Safari
-- **Routes tested:** 7 working journal routes + fallback behavior
+## Troubleshooting
 
-## When to Use
+### Test Failures
+1. Run `npm run test:unit` to isolate unit test failures
+2. Run `npm run test:build` to check build validation
+3. Run `npm run test:e2e --debug` for E2E debugging
 
-- **Before PR:** Run `npm run test` locally to validate all tests pass
-- **During Development:** Use `npm run test:unit:watch` for rapid feedback
-- **Before Commit:** Run build validation `npm run test:build` to ensure dist artifacts are correct
-- **E2E Validation:** Run `npm run test:e2e` to verify routing and user workflows
-- **After Dependency Updates:** Run full test suite to validate compatibility
-- **On PR:** Automated test execution in CI validates the changes
+### Coverage Below Threshold
+- Review coverage report in test output
+- Add missing test cases
+- Rerun with `npm run test:unit:coverage`
 
-## Current Coverage
+## References
 
-✅ **Routing & SPA:** E2E tests for 7 working journal routes + fallback behavior
-✅ **Build Output:** BATS tests verify _redirects file structure and asset generation
-✅ **Asset Loading:** E2E tests validate CSS, JS, and image asset integrity
-✅ **Responsive Design:** E2E tests cover mobile, tablet, and desktop viewports
-✅ **Performance:** E2E benchmarks measure route load time and navigation speed
-
-## Future Test Expansion
-
-Planned additions to increase coverage:
-
-1. **Component unit tests** – Component logic and state management
-2. **Content validation** – Link integrity, image loading, mock data correctness
-3. **Accessibility tests** – WCAG compliance, keyboard navigation
-4. **Dark mode tests** – Light/dark theme rendering verification
-5. **Integration tests** – Component interactions and data flow
-
-## Testing Resources
-
-- [Playwright](https://playwright.dev/) – E2E testing framework
-- [Vitest](https://vitest.dev/) – Unit test runner (if added)
-- `guidelines/Guidelines.md` – Testing requirements
-- `CONTRIBUTING.md` – Testing conventions
-
-## Related Skills
-
-- [Build Validation Skill](../build/SKILL.md)
-- [Validation Skill](../validate/SKILL.md)
+- Script: `.claude/skills/test/test.sh`
+- Release Agent: `.agents/roles/release-agent.md`
+- Build Configuration: `package.json` test scripts
 
 ---
 
-*Test execution and quality validation for portfolio site. Currently in planning stage.*
+*Executable test skill for release process — Phase 1 implementation*
