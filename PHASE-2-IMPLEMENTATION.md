@@ -40,7 +40,7 @@
 ### Track B: New Pages (M2.2) — 10 hours
 **Goal:** Verify `/terms` and `/privacy` pages match live site design
 
-**Current Status:** ⏳ Starting  
+**Current Status:** ⏳ ACTIVE — 0% complete  
 **Owner:** Dev  
 **Files:**
 - `src/app/components/pages/book-site/TermsPage.tsx` (exists)
@@ -69,7 +69,7 @@
 ### Track C: Page Updates (M2.3) — 20 hours
 **Goal:** Update 5 existing pages to match live site design
 
-**Current Status:** ⏳ Starting  
+**Current Status:** ⏳ ACTIVE — 0% complete  
 **Owner:** Dev  
 **Files:**
 1. `src/pages/ReadTheDraftPage.tsx` (exists)
