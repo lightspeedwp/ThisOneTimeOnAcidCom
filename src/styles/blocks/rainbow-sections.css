@@ -1,19 +1,20 @@
 /* Rainbow Section Backgrounds for Home Page */
 
-/* 
+/*
   Rainbow Sequence (Neon Mapping):
-  1. Red/Pink (Hero)
-  2. Orange (Why)
-  3. Yellow (Featured)
-  4. Green (Blog)
-  5. Cyan/Blue (Testimonials)
-  6. Purple/Indigo (Festival)
-  7. Violet/Pink (Instagram)
-  8. Red/Orange (UV)
-  9. Orange/Yellow (Footer)
-
-  Pre-computed from color-mix(in srgb, neonColor, white/black %)
+  Derived from design tokens (see _design-tokens.scss neon palette).
+  Pre-computed with color-mix() for light (3% tint) and dark (10% tint) modes
   to avoid color(srgb) parsing errors in build tooling.
+
+  1. Red/Pink (Hero) ← --color-neon-red
+  2. Orange (Why) ← --color-neon-orange
+  3. Yellow (Featured) ← --color-neon-yellow
+  4. Green (Blog) ← --color-neon-green
+  5. Cyan/Blue (Testimonials) ← --color-neon-cyan
+  6. Purple/Indigo (Festival) ← --color-neon-purple
+  7. Violet/Pink (Instagram) ← --color-neon-pink
+  8. Red/Orange (UV) ← --color-neon-red (loop)
+  9. Orange/Yellow (Footer) ← --color-neon-orange (loop)
 */
 
 .home-page-layout {
