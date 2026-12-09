@@ -25,7 +25,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Waitlist Thank-You Page** — New confirmation page component (`WaitlistThankYouPage.tsx`) with responsive design, success messaging, and next-steps guidance. Added `/waitlist/thank-you` route to handle post-signup redirects. Aligns waitlist, newsletter, and read-the-draft form flows with consistent confirmation pattern across all subscription types.
+
 ### Fixed
+
+- **Component CSS Variables Bridge** — Resolved 27 undefined CSS variables by creating a component-variable bridge and fixing the stylesheet import chain. Navigation, drawers, and all CSS modules now render correctly.
 
 - **Design Tokens Theme Variable Mapping — Restored navigation header dark theme colors** — Added `@import "./design-tokens"` to the consolidated stylesheet to ensure CSS variable mappings for theme switching are defined before components use them. Navigation header now correctly displays dark background (#0b0b10) with warm cream text (#f6f2eb) instead of light theme colors caused by undefined CSS variables.
 - **CSS Stylesheet Consolidation — Centralized 100+ CSS imports for consistent cascade** — Consolidated all CSS imports from scattered component-level imports into a centralized `src/styles/_globals.scss` with organized 7-layer architecture: tokens, themes, effects, components, blocks, patterns, and global styles. Fixes styling inconsistencies caused by unpredictable CSS load order across pages. All 100+ CSS files now load through unified import system with guaranteed cascade order. Build validation passing; all pages render correctly with new stylesheet system.

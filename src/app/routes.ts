@@ -34,6 +34,7 @@ var NewsletterThankYouPage = lazyPage(() => import("../pages/NewsletterThankYouP
 // Spec 007: Book Distribution Pages (Phase 4)
 var ReadTheDraftPage    = lazyPage(() => import("../pages/ReadTheDraftPage"),                   "default");
 var ReadTheDraftThankYouPage = lazyPage(() => import("../pages/ReadTheDraftThankYouPage"),      "default");
+var WaitlistThankYouPage = lazyPage(() => import("../pages/WaitlistThankYouPage"),              "default");
 var EbookPage           = lazyPage(() => import("../pages/EbookPage"),                          "default");
 
 var routeConfig = [
@@ -56,6 +57,7 @@ var routeConfig = [
       { path: "ebook/:chapterId",   Component: EbookPage },
       { path: "about-ash",          Component: AboutAshPage },
       { path: "waitlist",           Component: WaitlistPage },
+      { path: "waitlist/thank-you", Component: WaitlistThankYouPage },
       { path: "journal",            Component: JournalPage },
       { path: "journal/:slug",      Component: JournalSinglePage },
       // HIDDEN from navigation: noindex, nofollow, sitemap excluded (Decision 7)
