@@ -149,7 +149,7 @@ export function JournalSinglePage() {
         React.createElement('h1', { className: 'heading-hero text-neon-pink' }, post.title),
         React.createElement(
           'p',
-          { className: 'text-body', style: { color: 'var(--wp--preset--color--text-muted)', marginTop: '16px' } },
+          { className: 'text-body', style: { color: 'var(--color-text-muted)', marginTop: '16px' } },
           'Published on ' + new Date(post.publishedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
         )
       )

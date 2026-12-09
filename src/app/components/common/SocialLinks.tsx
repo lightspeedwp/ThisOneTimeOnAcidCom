@@ -71,7 +71,7 @@ export function SocialLinks(props: SocialLinksProps) {
 
   /* clean + minimal both use foreground-aware currentColor;
      default keeps white because the backgrounds are platform-colored */
-  var iconFill = variant === "default" ? "var(--wp--preset--color--base)" : "currentColor";
+  var iconFill = variant === "default" ? "var(--color-base)" : "currentColor";
 
   var filteredLinks = [];
   if (exclude && exclude.length > 0) {

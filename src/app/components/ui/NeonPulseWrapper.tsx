@@ -17,8 +17,8 @@ interface NeonPulseWrapperProps {
 const COLOR_TOKENS: Record<NeonColor, string> = {
   pink:   '--color-neon-pink',
   yellow: '--color-neon-yellow',
-  violet: '--wp--preset--color--neon-purple',
-  cyan:   '--wp--preset--color--neon-cyan',
+  violet: '--color-neon-purple',
+  cyan:   '--color-neon-cyan',
 };
 
 const SPEED_VALUES: Record<PulseSpeed, string> = {

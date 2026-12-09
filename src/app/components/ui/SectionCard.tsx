@@ -51,21 +51,21 @@ export function SectionCard({
   if (themeName === "nails") themeName = "uv";
 
   // Use dynamic inline styles for complex gradient combinations to avoid thousands of CSS classes
-  const borderGradientStyle = theme.cardBorder 
-    ? { background: `linear-gradient(to bottom right, var(--wp--preset--color--${theme.cardBorder.from}), var(--wp--preset--color--${theme.cardBorder.to}))` }
+  const borderGradientStyle = theme.cardBorder
+    ? { background: `linear-gradient(to bottom right, var(--color-${theme.cardBorder.from}), var(--color-${theme.cardBorder.to}))` }
     : {};
 
   const decorativeColorParts = theme.decorativeColor ? theme.decorativeColor.split(' ') : [];
   const decorativeFirstColor = decorativeColorParts[0];
   const decorativeSecondColor = decorativeColorParts[1] ? decorativeColorParts[1] : decorativeColorParts[0];
-  
+
   const orbGradientStyle = theme.decorativeColor
-    ? { background: `linear-gradient(to bottom right, var(--wp--preset--color--${decorativeFirstColor}), var(--wp--preset--color--${decorativeSecondColor}))` }
+    ? { background: `linear-gradient(to bottom right, var(--color-${decorativeFirstColor}), var(--color-${decorativeSecondColor}))` }
     : {};
 
   // Build icon wrapper gradient from the theme's accent gradient
   const iconGradientStyle = theme.accentGradient
-    ? { background: `linear-gradient(135deg, var(--wp--preset--color--${theme.accentGradient.from}), var(--wp--preset--color--${theme.accentGradient.to}))` }
+    ? { background: `linear-gradient(135deg, var(--color-${theme.accentGradient.from}), var(--color-${theme.accentGradient.to}))` }
     : {};
 
   const Icon = icon;
@@ -120,7 +120,7 @@ export function SectionCard({
           {quote && (
             <blockquote
               className={`section-card__quote ${quoteColorClass}`}
-              style={{ '--section-accent': theme.accentGradient ? `var(--wp--preset--color--${theme.accentGradient.from})` : 'transparent' } as React.CSSProperties}
+              style={{ '--section-accent': theme.accentGradient ? `var(--color-${theme.accentGradient.from})` : 'transparent' } as React.CSSProperties}
             >
               "{quote}"
             </blockquote>
