@@ -202,7 +202,7 @@ HeaderV2.module.css now has all required variables:
 
 - [ ] Merge PR #XXX to `main`
 - [ ] Tag v1.0.0 (or update CHANGELOG.md for current version)
-- [ ] Deploy to Vercel (automatic on merge to main)
+- [ ] Deploy to Netlify (automatic on merge to main if automatic-deployment is enabled)
 - [ ] Verify production site: https://thisonetimeonacid.com
   - [ ] Navigation header displays correctly
   - [ ] Mobile drawer works (< 768px)
