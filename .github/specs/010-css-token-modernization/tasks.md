@@ -11,7 +11,7 @@
 ## Task Tracking
 
 **How to Use:**
-- Copy a task number and use it in commit messages: `[010-T1.1]` 
+- Copy a task number and use it in commit messages: `[010-T1.1]`
 - Mark complete when finished: change `[ ]` to `[x]`
 - Track progress weekly
 
@@ -906,7 +906,7 @@ git push origin main
 **Description:** Close GitHub issue with summary comment
 
 **Comment template:**
-```
+```markdown
 ✅ Spec 010 complete! All deliverables shipped:
 
 **What Changed:**
@@ -963,7 +963,7 @@ git push origin main
 
 ## Weekly Tracking Template
 
-```
+```text
 Week of Dec 10:
 - [ ] T1.1: Audit variables
 - [ ] T1.2: Color naming

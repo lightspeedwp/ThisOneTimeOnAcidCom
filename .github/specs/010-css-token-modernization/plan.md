@@ -433,7 +433,7 @@
 
 ## Dependency Map
 
-```
+```text
 Phase 1 (Convention)
   ↓
 Phase 2 (Alias Layer) ← depends on Phase 1
@@ -478,7 +478,7 @@ v2.0.0 Release
 
 ## Timeline Summary
 
-```
+```text
 Week 1 (Dec 10–15):   Phase 1 (2h)
 Week 2 (Dec 16–22):   Phase 2 (4h)
 Weeks 3–6 (Dec 23–Jan 15): Phase 3 (20h) ← TIER 1 DEADLINE
