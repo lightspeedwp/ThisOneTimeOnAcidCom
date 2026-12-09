@@ -29,12 +29,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 80px;
-  height: 80px;
+  width: var(--spacing-20);
+  height: var(--spacing-20);
   background-color: var(--color-accent-yellow);
   color: var(--color-foreground);
   border-radius: 50%;
-  font-size: 2.5rem;
+  font-size: var(--font-heading-size-40);
   font-weight: bold;
   margin-bottom: var(--spacing-xl);
 }
@@ -42,10 +42,10 @@
 /* Title */
 .thank-you-title {
   margin: 0 0 var(--spacing-xl) 0;
-  font-size: var(--font-size-xl);
+  font-size: var(--font-heading-size-32);
   font-weight: 700;
   color: var(--color-foreground);
-  line-height: 1.2;
+  line-height: var(--line-height-tight);
 }
 
 /* Content */
@@ -58,7 +58,7 @@
   margin: 0 0 var(--spacing-xl) 0;
   font-size: var(--font-size-base);
   color: var(--color-foreground);
-  line-height: 1.6;
+  line-height: var(--line-height-normal);
 }
 
 /* Steps */
@@ -81,7 +81,7 @@
   margin: 0;
   padding-left: var(--spacing-xl);
   color: var(--color-foreground);
-  line-height: 1.8;
+  line-height: var(--line-height-relaxed);
 }
 
 .thank-you-steps li {
@@ -148,7 +148,7 @@
 
 .button-primary:hover {
   background-color: var(--color-accent-purple);
-  box-shadow: 0 2px var(--spacing-sm) rgba(0, 102, 204, 0.3);
+  box-shadow: var(--shadow-sm);
 }
 
 .button-primary:focus {
@@ -159,23 +159,23 @@
 /* Tablet */
 @media (min-width: 768px) {
   .newsletter-thank-you-page {
-    padding: 3rem 1rem;
+    padding: var(--spacing-3xl) var(--spacing-md);
   }
 
   .thank-you-container {
-    padding: 3rem;
+    padding: var(--spacing-3xl);
   }
 
   .thank-you-icon {
-    width: 100px;
-    height: 100px;
-    font-size: 3rem;
-    margin-bottom: 2rem;
+    width: var(--spacing-25);
+    height: var(--spacing-25);
+    font-size: var(--font-heading-size-48);
+    margin-bottom: var(--spacing-2xl);
   }
 
   .thank-you-title {
-    font-size: 2rem;
-    margin-bottom: 1.5rem;
+    font-size: var(--font-heading-size-32);
+    margin-bottom: var(--spacing-lg);
   }
 
   .thank-you-content {
@@ -194,75 +194,22 @@
 /* Desktop */
 @media (min-width: 1024px) {
   .newsletter-thank-you-page {
-    padding: 4rem 2rem;
+    padding: var(--spacing-4xl) var(--spacing-2xl);
   }
 
   .thank-you-container {
-    padding: 4rem;
+    padding: var(--spacing-4xl);
   }
 
   .thank-you-title {
-    font-size: 2.25rem;
+    font-size: var(--font-heading-size-36);
   }
 
   .thank-you-message {
-    font-size: 1.0625rem;
+    font-size: var(--font-body-size-17);
   }
 }
 
-/* Dark Mode */
-@media (prefers-color-scheme: dark) {
-  .newsletter-thank-you-page {
-    background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
-  }
-
-  .thank-you-container {
-    background: #2d3748;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-  }
-
-  .thank-you-icon {
-    background-color: #22543d;
-  }
-
-  .thank-you-title {
-    color: #e2e8f0;
-  }
-
-  .thank-you-message {
-    color: #cbd5e0;
-  }
-
-  .thank-you-steps {
-    background-color: #1a202c;
-    border-left-color: #90cdf4;
-  }
-
-  .thank-you-steps h2 {
-    color: #e2e8f0;
-  }
-
-  .thank-you-steps ol {
-    color: #cbd5e0;
-  }
-
-  .thank-you-note {
-    background-color: #1a202c;
-  }
-
-  .thank-you-note p {
-    color: #cbd5e0;
-  }
-
-  .thank-you-note a {
-    color: #90cdf4;
-  }
-
-  .button-primary {
-    background-color: #0066cc;
-  }
-
-  .button-primary:hover {
-    background-color: #0052a3;
-  }
-}
+/* Dark Mode - All colors handled via CSS custom properties */
+/* Theme switching managed by :root.dark class in design system */
+/* No hardcoded colors needed - design tokens handle dark mode automatically */

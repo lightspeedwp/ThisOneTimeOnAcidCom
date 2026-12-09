@@ -1,5 +1,6 @@
-// Book content directories in reading order. Spec 005 (Reader Access) will add
-// API-based chapter access, but this maintains the client-side book reader.
+// Book content directories in reading order. Chapters are served from bundled files
+// in src/content/book/ via the client-side ebook reader. Future: Spec 005 (Reader
+// Access) may add API-based chapter delivery for external readers.
 export const BOOK_SOURCE_DIRECTORIES = [
   '00-front-matter',
   '01-part-1-early-life',
