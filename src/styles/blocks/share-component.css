@@ -23,14 +23,14 @@
 }
 
 .share-component__label {
-  font-family: var(--wp--preset--font-family--brand-heading);
+  font-family: var(--font-family--brand-heading);
   font-weight: 500;
   font-size: 0.875rem;
-  color: var(--wp--preset--color--neutral-600);
+  color: var(--color-gray-600);
 }
 
 .dark .share-component__label {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
 }
 
 /* Responsive Label: Hidden by default, visible on small screens */
@@ -64,10 +64,10 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1rem;
-  border-radius: var(--wp--preset--border-radius--full);
-  background-color: var(--wp--preset--color--base);
-  border: 1px solid var(--wp--preset--color--neutral-200);
-  color: var(--wp--preset--color--neutral-700);
+  border-radius: var(--radius-full);
+  background-color: var(--color--base);
+  border: 1px solid var(--color-gray-200);
+  color: var(--color-gray-700);
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
@@ -75,15 +75,15 @@
 }
 
 .dark .share-component__btn {
-  background-color: var(--wp--preset--color--neutral-900);
-  border-color: var(--wp--preset--color--neutral-800);
-  color: var(--wp--preset--color--neutral-300);
+  background-color: var(--color-gray-900);
+  border-color: var(--color-gray-800);
+  color: var(--color-gray-300);
 }
 
 .share-component__btn:hover {
-  border-color: var(--wp--preset--color--neon-purple);
-  color: var(--wp--preset--color--neon-purple);
-  box-shadow: var(--wp--preset--shadow--neon-sm);
+  border-color: var(--color-cyberpunk-purple);
+  color: var(--color-cyberpunk-purple);
+  box-shadow: var(--shadow--neon-sm);
   transform: translateY(-1px);
 }
 
@@ -99,19 +99,19 @@
   left: 0;
   margin-bottom: 0.5rem;
   width: 12rem;
-  background-color: var(--wp--preset--color--base);
-  border-radius: var(--wp--preset--border-radius--lg);
-  box-shadow: var(--wp--preset--shadow--card-hover);
-  border: 1px solid var(--wp--preset--color--neutral-200);
+  background-color: var(--color--base);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md-hover);
+  border: 1px solid var(--color-gray-200);
   overflow: hidden;
-  z-index: var(--wp--preset--z-index--overlay);
+  z-index: var(--z-index--overlay);
   padding: 0.5rem;
   animation: slideUp 0.2s ease-out;
 }
 
 .dark .share-component__dropdown {
-  background-color: var(--wp--preset--color--neutral-900);
-  border-color: var(--wp--preset--color--neutral-800);
+  background-color: var(--color-gray-900);
+  border-color: var(--color-gray-800);
 }
 
 .share-component__container--right .share-component__dropdown {
@@ -129,22 +129,22 @@
   background: none;
   text-align: left;
   cursor: pointer;
-  border-radius: var(--wp--preset--border-radius--md);
-  color: var(--wp--preset--color--neutral-700);
+  border-radius: var(--radius-md);
+  color: var(--color-gray-700);
   transition: all 0.2s ease;
 }
 
 .dark .share-component__dropdown-item {
-  color: var(--wp--preset--color--neutral-300);
+  color: var(--color-gray-300);
 }
 
 .share-component__dropdown-item:hover {
-  background-color: var(--wp--preset--color--neutral-100);
-  color: var(--wp--preset--color--neon-purple);
+  background-color: var(--color-gray-100);
+  color: var(--color-cyberpunk-purple);
 }
 
 .dark .share-component__dropdown-item:hover {
-  background-color: var(--wp--preset--color--neutral-800);
+  background-color: var(--color-gray-800);
 }
 
 .share-component__dropdown-icon {
@@ -167,15 +167,15 @@
 .share-component__dropdown-divider {
   margin: 0.5rem 0;
   border: none;
-  border-top: 1px solid var(--wp--preset--color--neutral-200);
+  border-top: 1px solid var(--color-gray-200);
 }
 
 .dark .share-component__dropdown-divider {
-  border-color: var(--wp--preset--color--neutral-800);
+  border-color: var(--color-gray-800);
 }
 
 .share-component__text--success {
-  color: var(--wp--preset--color--neon-green);
+  color: var(--color-neon-green);
 }
 
 /* Inline Variant */
@@ -201,7 +201,7 @@
 
 .share-component__btn-icon:hover {
   transform: translateY(-2px);
-  box-shadow: var(--wp--preset--shadow--neon-sm);
+  box-shadow: var(--shadow--neon-sm);
   filter: brightness(1.1);
 }
 
@@ -212,20 +212,20 @@
 .share-component__btn-icon--instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
 .share-component__btn-icon--pinterest { background-color: #BD081C; }
 .share-component__btn-icon--whatsapp { background-color: #25D366; }
-.share-component__btn-icon--email { background: var(--wp--preset--gradient--hyperpop); }
+.share-component__btn-icon--email { background: var(--gradient--hyperpop); }
 
 .share-component__btn-icon--copy {
-  background-color: var(--wp--preset--color--neutral-200);
-  color: var(--wp--preset--color--neutral-700);
+  background-color: var(--color-gray-200);
+  color: var(--color-gray-700);
 }
 
 .dark .share-component__btn-icon--copy {
-  background-color: var(--wp--preset--color--neutral-800);
-  color: var(--wp--preset--color--neutral-300);
+  background-color: var(--color-gray-800);
+  color: var(--color-gray-300);
 }
 
 .share-component__btn-icon--success {
-  background-color: var(--wp--preset--color--neon-green);
+  background-color: var(--color-neon-green);
   color: #000;
 }
 

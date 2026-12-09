@@ -1,6 +1,6 @@
 /* Countdown Block Styles */
 .festival-countdown {
-  background-color: var(--wp--preset--color--neutral-50);
+  background-color: var(--color-gray-50);
   position: relative;
   overflow: hidden;
 }
@@ -22,8 +22,8 @@
   background-color: rgb(255 255 0 / 10%);
   border: 1px solid rgb(255 255 0 / 30%);
   padding: 0.5rem 1rem;
-  border-radius: var(--wp--preset--border-radius--full);
-  color: var(--wp--preset--color--neon-yellow);
+  border-radius: var(--radius-full);
+  color: var(--color-neon-yellow);
   font-weight: 700;
   font-size: 0.875rem;
   text-transform: uppercase;
@@ -49,10 +49,10 @@
 .festival-timer-card {
   background-color: var(--background);
   border: 1px solid var(--border);
-  border-radius: var(--wp--preset--border-radius--lg);
+  border-radius: var(--radius-lg);
   padding: 1.5rem 1rem;
   text-align: center;
-  box-shadow: var(--wp--preset--shadow--card);
+  box-shadow: var(--shadow-md);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -67,17 +67,17 @@
 }
 
 .dark .festival-timer-card:hover {
-  border-color: var(--wp--preset--color--neon-pink);
+  border-color: var(--color-neon-pink);
   box-shadow: 0 0 20px rgb(236 72 153 / 30%);
   transform: translateY(-2px);
 }
 
 .festival-timer-card__number {
-  font-family: var(--wp--preset--font-family--brand-title);
+  font-family: var(--font-family--brand-title);
   font-size: 2.5rem;
   line-height: 1;
   font-weight: 700;
-  color: var(--wp--preset--color--neon-pink);
+  color: var(--color-neon-pink);
   margin-bottom: 0.5rem;
   text-shadow: 0 0 10px rgb(236 72 153 / 30%);
 }
@@ -86,11 +86,11 @@
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--wp--preset--color--neutral-500);
+  color: var(--color-gray-500);
 }
 
 .dark .festival-timer-card__label {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
 }
 
 /* Multiple Countdowns Styles */
@@ -101,8 +101,8 @@
 
 .festival-card {
   position: relative;
-  background-color: var(--wp--preset--color--neutral-50);
-  border-radius: var(--wp--preset--border-radius--xl);
+  background-color: var(--color-gray-50);
+  border-radius: var(--radius-xl);
   border: 1px solid var(--border);
   padding: 2rem;
   overflow: hidden;
@@ -117,12 +117,12 @@
 
 .festival-card:hover {
   transform: translateY(-5px);
-  box-shadow: var(--wp--preset--shadow--card-hover);
+  box-shadow: var(--shadow-md-hover);
 }
 
 /* Festival Variants */
 .festival-card--purple {
-  border-top: var(--spacing-xs) solid var(--wp--preset--color--neon-purple);
+  border-top: var(--spacing-xs) solid var(--color-cyberpunk-purple);
 }
 
 .festival-card--purple:hover {
@@ -130,12 +130,12 @@
 }
 
 .dark .festival-card--purple:hover {
-  border-color: var(--wp--preset--color--neon-purple);
+  border-color: var(--color-cyberpunk-purple);
   box-shadow: 0 0 25px rgb(190 0 254 / 40%);
 }
 
 .festival-card--green {
-  border-top: var(--spacing-xs) solid var(--wp--preset--color--neon-green);
+  border-top: var(--spacing-xs) solid var(--color-neon-green);
 }
 
 .festival-card--green:hover {
@@ -143,12 +143,12 @@
 }
 
 .dark .festival-card--green:hover {
-  border-color: var(--wp--preset--color--neon-green);
+  border-color: var(--color-neon-green);
   box-shadow: 0 0 25px rgb(57 255 20 / 40%);
 }
 
 .festival-card--amber {
-  border-top: var(--spacing-xs) solid var(--wp--preset--color--neon-orange);
+  border-top: var(--spacing-xs) solid var(--color--neon-orange);
 }
 
 .festival-card--amber:hover {
@@ -156,7 +156,7 @@
 }
 
 .dark .festival-card--amber:hover {
-  border-color: var(--wp--preset--color--neon-orange);
+  border-color: var(--color--neon-orange);
   box-shadow: 0 0 25px rgb(255 95 31 / 40%);
 }
 
@@ -176,9 +176,9 @@
   opacity: 0.1;
 }
 
-.festival-card--purple .festival-card__bg-blob { background-color: var(--wp--preset--color--neon-purple); }
-.festival-card--green .festival-card__bg-blob { background-color: var(--wp--preset--color--neon-green); }
-.festival-card--amber .festival-card__bg-blob { background-color: var(--wp--preset--color--neon-orange); }
+.festival-card--purple .festival-card__bg-blob { background-color: var(--color-cyberpunk-purple); }
+.festival-card--green .festival-card__bg-blob { background-color: var(--color-neon-green); }
+.festival-card--amber .festival-card__bg-blob { background-color: var(--color--neon-orange); }
 
 /* Card Content */
 .festival-card__header {
@@ -186,15 +186,15 @@
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 1rem;
-  color: var(--wp--preset--color--primary);
+  color: var(--color--primary);
 }
 
-.festival-card--purple .festival-card__header { color: var(--wp--preset--color--neon-purple); }
-.festival-card--green .festival-card__header { color: var(--wp--preset--color--neon-green); }
-.festival-card--amber .festival-card__header { color: var(--wp--preset--color--neon-orange); }
+.festival-card--purple .festival-card__header { color: var(--color-cyberpunk-purple); }
+.festival-card--green .festival-card__header { color: var(--color-neon-green); }
+.festival-card--amber .festival-card__header { color: var(--color--neon-orange); }
 
 .festival-card__title {
-  font-family: var(--wp--preset--font-family--brand-heading);
+  font-family: var(--font-family--brand-heading);
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--foreground);
@@ -205,11 +205,11 @@
   flex-direction: column;
   gap: 0.5rem;
   font-size: 0.95rem;
-  color: var(--wp--preset--color--neutral-600);
+  color: var(--color-gray-600);
 }
 
 .dark .festival-card__details {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
 }
 
 .festival-card__detail-item {
@@ -229,7 +229,7 @@
 .festival-card__timer-box {
   background-color: var(--background);
   border: 1px solid var(--border);
-  border-radius: var(--wp--preset--border-radius--md);
+  border-radius: var(--radius-md);
   padding: 0.5rem 0.25rem;
   text-align: center;
 }
@@ -240,7 +240,7 @@
 }
 
 .festival-card__timer-number {
-  font-family: var(--wp--preset--font-family--brand-title);
+  font-family: var(--font-family--brand-title);
   font-size: 1.25rem;
   font-weight: 700;
   line-height: 1;
@@ -254,7 +254,7 @@
 .festival-card__timer-label {
   font-size: 0.65rem;
   text-transform: uppercase;
-  color: var(--wp--preset--color--neutral-500);
+  color: var(--color-gray-500);
   margin-top: 0.25rem;
 }
 
@@ -269,7 +269,7 @@
 .festival-countdown__badge-container {
   display: flex;
   justify-content: center;
-  margin-bottom: var(--wp--preset--spacing--fluid-lg);
+  margin-bottom: var(--spacing--fluid-lg);
 }
 
 .festival-countdown__badge-animate {
@@ -295,13 +295,13 @@
 
 .festival-countdown__header {
   text-align: center;
-  margin-bottom: var(--wp--preset--spacing--fluid-xl);
+  margin-bottom: var(--spacing--fluid-xl);
 }
 
 .festival-countdown__subtitle {
   display: flex;
   justify-content: center;
-  margin-bottom: var(--wp--preset--spacing--fluid-md);
+  margin-bottom: var(--spacing--fluid-md);
 }
 
 .festival-countdown__meta {
@@ -309,13 +309,13 @@
   justify-content: center;
   flex-wrap: wrap;
   gap: 1rem;
-  font-size: var(--wp--preset--font-size--200);
-  font-family: var(--wp--preset--font-family--brand-body);
-  color: var(--wp--preset--color--neutral-700);
+  font-size: var(--font-size-sm);
+  font-family: var(--font-family--brand-body);
+  color: var(--color-gray-700);
 }
 
 .dark .festival-countdown__meta {
-  color: var(--wp--preset--color--neutral-300);
+  color: var(--color-gray-300);
 }
 
 .festival-countdown__meta-item {
@@ -328,7 +328,7 @@
   display: none;
   width: 0.25rem;
   height: 0.25rem;
-  background-color: var(--wp--preset--color--neutral-400);
+  background-color: var(--color-gray-400);
   border-radius: 50%;
   align-self: center;
 }
@@ -345,7 +345,7 @@
 }
 
 .festival-countdown__description {
-  margin-bottom: var(--wp--preset--spacing--fluid-lg);
+  margin-bottom: var(--spacing--fluid-lg);
   max-width: 42rem;
   margin-left: auto;
   margin-right: auto;
@@ -366,7 +366,7 @@
 }
 
 .festival-countdown__urgency {
-  margin-top: var(--wp--preset--spacing--fluid-lg);
+  margin-top: var(--spacing--fluid-lg);
 }
 
 .festival-countdown__urgency-badge {
@@ -374,9 +374,9 @@
   align-items: center;
   gap: 0.5rem;
   background-color: rgb(255 255 0 / 10%);
-  color: var(--wp--preset--color--neon-yellow); /* Changed to neon yellow for visibility */
+  color: var(--color-neon-yellow); /* Changed to neon yellow for visibility */
   padding: 0.5rem 1rem;
-  border-radius: var(--wp--preset--border-radius--full);
+  border-radius: var(--radius-full);
   font-weight: 700;
   font-size: 0.875rem;
 }
@@ -396,8 +396,8 @@
   background-color: rgb(57 255 20 / 10%);
   border: 1px solid rgb(57 255 20 / 30%);
   padding: 0.5rem 1rem;
-  border-radius: var(--wp--preset--border-radius--full);
-  color: var(--wp--preset--color--neon-green);
+  border-radius: var(--radius-full);
+  color: var(--color-neon-green);
   font-weight: 700;
   font-size: 0.875rem;
   animation: pulse 2s infinite;
@@ -461,7 +461,7 @@
 }
 
 .festival-intro-text {
-  color: var(--wp--preset--color--neutral-600);
+  color: var(--color-gray-600);
   max-width: 42rem;
   margin-left: auto;
   margin-right: auto;
@@ -479,9 +479,9 @@
 }
 
 .festival-countdown__bg-effect--1 {
-  background: radial-gradient(circle at 20% 30%, var(--wp--preset--color--neon-purple), transparent 70%);
+  background: radial-gradient(circle at 20% 30%, var(--color-cyberpunk-purple), transparent 70%);
 }
 
 .festival-countdown__bg-effect--2 {
-  background: radial-gradient(circle at 80% 70%, var(--wp--preset--color--neon-blue), transparent 70%);
+  background: radial-gradient(circle at 80% 70%, var(--color-neon-blue), transparent 70%);
 }

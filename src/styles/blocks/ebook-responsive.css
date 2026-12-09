@@ -316,7 +316,7 @@
 }
 
 .ebook-reader__fullscreen-close:focus-visible {
-  outline: 2px solid var(--wp--preset--color--neon-pink);
+  outline: 2px solid var(--color-neon-pink);
   outline-offset: 2px;
 }
 
@@ -335,7 +335,7 @@
   width: 3.5rem;
   height: 3.5rem;
   border-radius: 50%;
-  background: var(--wp--preset--color--neon-pink);
+  background: var(--color-neon-pink);
   color: white;
   border: 2px solid rgb(255 255 255 / 30%);
   box-shadow: 
@@ -354,12 +354,12 @@
 }
 
 .ebook-reader__floating-settings:focus-visible {
-  outline: 3px solid var(--wp--preset--color--neon-yellow);
+  outline: 3px solid var(--color-neon-yellow);
   outline-offset: var(--spacing-xs);
 }
 
 .dark .ebook-reader__floating-settings {
-  background: var(--wp--preset--color--neon-pink);
+  background: var(--color-neon-pink);
   box-shadow: 
     0 var(--spacing-xs) 20px rgb(255 16 240 / 60%),
     0 0 40px rgb(255 16 240 / 30%);

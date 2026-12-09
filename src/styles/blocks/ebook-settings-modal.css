@@ -44,7 +44,7 @@
   max-width: 32rem;
   max-height: 90vh;
   overflow-y: auto;
-  background: var(--wp--preset--color--white);
+  background: var(--color-white);
   border-radius: 1rem;
   box-shadow: 
     0 10px 40px rgb(0 0 0 / 30%),
@@ -53,7 +53,7 @@
 }
 
 .dark .ebook-settings-modal {
-  background: var(--wp--preset--color--gray-900);
+  background: var(--color--gray-900);
   box-shadow: 
     0 10px 40px rgb(0 0 0 / 60%),
     0 0 0 1px rgb(255 255 255 / 5%);
@@ -81,29 +81,29 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 1.5rem;
-  border-bottom: 1px solid var(--wp--preset--color--gray-200);
+  border-bottom: 1px solid var(--color--gray-200);
 }
 
 .dark .ebook-settings-modal__header {
-  border-bottom-color: var(--wp--preset--color--gray-800);
+  border-bottom-color: var(--color--gray-800);
 }
 
 .ebook-settings-modal__header-content {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  color: var(--wp--preset--color--neon-pink);
+  color: var(--color-neon-pink);
 }
 
 .ebook-settings-modal__title {
   margin: 0;
   font-size: 1.25rem;
   font-weight: 600;
-  color: var(--wp--preset--color--gray-900);
+  color: var(--color--gray-900);
 }
 
 .dark .ebook-settings-modal__title {
-  color: var(--wp--preset--color--white);
+  color: var(--color-white);
 }
 
 .ebook-settings-modal__close {
@@ -116,26 +116,26 @@
   background: transparent;
   border: none;
   border-radius: 0.5rem;
-  color: var(--wp--preset--color--gray-600);
+  color: var(--color--gray-600);
   cursor: pointer;
   transition: all 150ms ease;
 }
 
 .ebook-settings-modal__close:hover,
 .ebook-settings-modal__close:focus {
-  background: var(--wp--preset--color--gray-100);
-  color: var(--wp--preset--color--gray-900);
+  background: var(--color--gray-100);
+  color: var(--color--gray-900);
   outline: none;
 }
 
 .dark .ebook-settings-modal__close:hover,
 .dark .ebook-settings-modal__close:focus {
-  background: var(--wp--preset--color--gray-800);
-  color: var(--wp--preset--color--white);
+  background: var(--color--gray-800);
+  color: var(--color-white);
 }
 
 .ebook-settings-modal__close:focus-visible {
-  box-shadow: 0 0 0 3px var(--wp--preset--color--neon-pink);
+  box-shadow: 0 0 0 3px var(--color-neon-pink);
 }
 
 /* ═════════════════════════════════════════════��════════════════
@@ -144,11 +144,11 @@
 
 .ebook-settings-modal__section {
   padding: 1.5rem;
-  border-bottom: 1px solid var(--wp--preset--color--gray-100);
+  border-bottom: 1px solid var(--color--gray-100);
 }
 
 .dark .ebook-settings-modal__section {
-  border-bottom-color: var(--wp--preset--color--gray-800);
+  border-bottom-color: var(--color--gray-800);
 }
 
 .ebook-settings-modal__section:last-of-type {
@@ -161,7 +161,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--wp--preset--color--gray-500);
+  color: var(--color--gray-500);
 }
 
 /* ══════════════════════════════════════════════════════════════
@@ -180,12 +180,12 @@
   flex-direction: column;
   gap: 0.25rem;
   padding: 1rem;
-  background: var(--wp--preset--color--gray-50);
+  background: var(--color--gray-50);
   border-radius: 0.5rem;
 }
 
 .dark .ebook-settings-modal__stat {
-  background: var(--wp--preset--color--gray-800);
+  background: var(--color--gray-800);
 }
 
 .ebook-settings-modal__stat-label {
@@ -193,13 +193,13 @@
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--wp--preset--color--gray-500);
+  color: var(--color--gray-500);
 }
 
 .ebook-settings-modal__stat-value {
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--wp--preset--color--neon-pink);
+  color: var(--color-neon-pink);
 }
 
 .ebook-settings-modal__chapter {
@@ -208,29 +208,29 @@
   gap: 0.5rem;
   margin-bottom: 1rem;
   padding: 0.75rem;
-  background: var(--wp--preset--color--gray-50);
-  border-left: 3px solid var(--wp--preset--color--neon-cyan);
+  background: var(--color--gray-50);
+  border-left: 3px solid var(--color-neon-cyan);
   border-radius: 0.25rem;
   font-size: 0.875rem;
-  color: var(--wp--preset--color--gray-700);
+  color: var(--color--gray-700);
 }
 
 .dark .ebook-settings-modal__chapter {
-  background: var(--wp--preset--color--gray-800);
-  color: var(--wp--preset--color--gray-300);
+  background: var(--color--gray-800);
+  color: var(--color--gray-300);
 }
 
 .ebook-settings-modal__progress-bar {
   position: relative;
   width: 100%;
   height: 0.5rem;
-  background: var(--wp--preset--color--gray-200);
+  background: var(--color--gray-200);
   border-radius: 0.25rem;
   overflow: hidden;
 }
 
 .dark .ebook-settings-modal__progress-bar {
-  background: var(--wp--preset--color--gray-700);
+  background: var(--color--gray-700);
 }
 
 .ebook-settings-modal__progress-fill {
@@ -240,9 +240,9 @@
   height: 100%;
   background: linear-gradient(
     90deg,
-    var(--wp--preset--color--neon-pink),
-    var(--wp--preset--color--neon-purple),
-    var(--wp--preset--color--neon-blue)
+    var(--color-neon-pink),
+    var(--color-cyberpunk-purple),
+    var(--color-neon-blue)
   );
   border-radius: 0.25rem;
   transition: width 300ms ease;
@@ -261,24 +261,24 @@
   flex: 1;
   min-height: 44px;
   padding: 0.75rem 1rem;
-  background: var(--wp--preset--color--white);
-  border: 2px solid var(--wp--preset--color--gray-300);
+  background: var(--color-white);
+  border: 2px solid var(--color--gray-300);
   border-radius: 0.5rem;
   font-size: 1rem;
   font-family: inherit;
-  color: var(--wp--preset--color--gray-900);
+  color: var(--color--gray-900);
   transition: all 150ms ease;
 }
 
 .dark .ebook-settings-modal__page-input {
-  background: var(--wp--preset--color--gray-800);
-  border-color: var(--wp--preset--color--gray-700);
-  color: var(--wp--preset--color--white);
+  background: var(--color--gray-800);
+  border-color: var(--color--gray-700);
+  color: var(--color-white);
 }
 
 .ebook-settings-modal__page-input:focus {
   outline: none;
-  border-color: var(--wp--preset--color--neon-pink);
+  border-color: var(--color-neon-pink);
   box-shadow: 0 0 0 3px rgb(255 20 147 / 10%);
 }
 
@@ -322,11 +322,11 @@
   text-align: center;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--wp--preset--color--gray-900);
+  color: var(--color--gray-900);
 }
 
 .dark .ebook-settings-modal__font-current {
-  color: var(--wp--preset--color--white);
+  color: var(--color-white);
 }
 
 /* ══════════════════════════════════════════════════════════════
@@ -351,13 +351,13 @@
   position: relative;
   width: 3rem;
   height: 1.5rem;
-  background: var(--wp--preset--color--gray-700);
+  background: var(--color--gray-700);
   border-radius: 0.75rem;
   transition: background-color 0.2s ease;
 }
 
 .ebook-settings-modal__toggle-input:checked + .ebook-settings-modal__toggle-track {
-  background: var(--wp--preset--color--neon-pink);
+  background: var(--color-neon-pink);
 }
 
 .ebook-settings-modal__toggle-thumb {
@@ -386,12 +386,12 @@
 .ebook-settings-modal__help-text {
   margin-top: 0.75rem;
   font-size: 0.875rem;
-  color: var(--wp--preset--color--gray-500);
+  color: var(--color--gray-500);
   line-height: 1.5;
 }
 
 .dark .ebook-settings-modal__help-text {
-  color: var(--wp--preset--color--gray-400);
+  color: var(--color--gray-400);
 }
 
 /* ══════════════════════════════════════
@@ -409,11 +409,11 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 0;
-  border-bottom: 1px solid var(--wp--preset--color--gray-200);
+  border-bottom: 1px solid var(--color--gray-200);
 }
 
 .dark .ebook-settings-modal__shortcut {
-  border-bottom-color: var(--wp--preset--color--gray-700);
+  border-bottom-color: var(--color--gray-700);
 }
 
 .ebook-settings-modal__shortcut:last-child {
@@ -427,36 +427,36 @@
   min-width: 2rem;
   height: 1.75rem;
   padding: 0 0.5rem;
-  font-family: var(--wp--preset--font-family--monospace, 'SF Mono', 'Monaco', 'Consolas', monospace);
+  font-family: var(--font-monospace, 'SF Mono', 'Monaco', 'Consolas', monospace);
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--wp--preset--color--gray-700);
-  background: var(--wp--preset--color--gray-100);
-  border: 1px solid var(--wp--preset--color--gray-300);
+  color: var(--color--gray-700);
+  background: var(--color--gray-100);
+  border: 1px solid var(--color--gray-300);
   border-radius: 0.25rem;
   box-shadow: 
-    0 1px 0 0 var(--wp--preset--color--gray-300),
+    0 1px 0 0 var(--color--gray-300),
     0 1px 2px 0 rgb(0 0 0 / 5%);
   text-align: center;
 }
 
 .dark .ebook-settings-modal__kbd {
-  color: var(--wp--preset--color--gray-200);
-  background: var(--wp--preset--color--gray-800);
-  border-color: var(--wp--preset--color--gray-600);
+  color: var(--color--gray-200);
+  background: var(--color--gray-800);
+  border-color: var(--color--gray-600);
   box-shadow: 
-    0 1px 0 0 var(--wp--preset--color--gray-600),
+    0 1px 0 0 var(--color--gray-600),
     0 1px 2px 0 rgb(0 0 0 / 30%);
 }
 
 .ebook-settings-modal__shortcut-desc {
   flex: 1;
   font-size: 0.875rem;
-  color: var(--wp--preset--color--gray-600);
+  color: var(--color--gray-600);
 }
 
 .dark .ebook-settings-modal__shortcut-desc {
-  color: var(--wp--preset--color--gray-400);
+  color: var(--color--gray-400);
 }
 
 /* Responsive: 2-column layout on wider screens */
@@ -528,17 +528,17 @@
   align-items: center;
   justify-content: center;
   padding: 0.75rem;
-  border: 2px solid var(--wp--preset--color--gray-200);
+  border: 2px solid var(--color--gray-200);
   border-radius: 0.5rem;
   background: transparent;
-  color: var(--wp--preset--color--gray-700);
+  color: var(--color--gray-700);
   font-weight: 500;
   transition: all 200ms ease;
 }
 
 .dark .ebook-settings-modal__effect-button {
-  border-color: var(--wp--preset--color--gray-800);
-  color: var(--wp--preset--color--gray-300);
+  border-color: var(--color--gray-800);
+  color: var(--color--gray-300);
 }
 
 .ebook-settings-modal__effect-input:checked + .ebook-settings-modal__effect-button {

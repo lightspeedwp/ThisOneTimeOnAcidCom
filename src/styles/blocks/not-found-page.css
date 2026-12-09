@@ -9,14 +9,14 @@
   justify-content: center;
   text-align: center;
   padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 5vw, 2rem);
-  background-color: var(--wp--preset--color--base);
+  background-color: var(--color--base);
 
   /* Use Atomic Noise texture */
   background-image: radial-gradient(circle at center, rgb(30 30 30 / 5%) 0%, transparent 70%);
 }
 
 .dark .not-found-page {
-  background-color: var(--wp--preset--color--atomic-black);
+  background-color: var(--color--atomic-black);
   background-image: radial-gradient(circle at center, rgb(50 50 50 / 20%) 0%, transparent 70%);
 }
 
@@ -30,25 +30,25 @@
 }
 
 .not-found-glitch-text {
-  font-family: var(--wp--preset--font-family--brand-title);
+  font-family: var(--font-family--brand-title);
   font-size: clamp(8rem, 20vw, 16rem);
   font-weight: 800;
   line-height: 1;
   position: relative;
 
   /* Neon Gradient Text */
-  background: var(--wp--preset--gradient--hyperpop);
+  background: var(--gradient--hyperpop);
   background-clip: text;
   color: transparent;
   animation: glitch 3s infinite alternate;
 }
 
 .not-found-title {
-  font-family: var(--wp--preset--font-family--brand-heading);
+  font-family: var(--font-family--brand-heading);
   font-size: clamp(2rem, 5vw, 3.5rem);
   font-weight: 700;
   line-height: 1.2;
-  color: var(--wp--preset--color--contrast);
+  color: var(--color--contrast);
 }
 
 .dark .not-found-title {
@@ -56,15 +56,15 @@
 }
 
 .not-found-description {
-  font-family: var(--wp--preset--font-family--brand-body);
+  font-family: var(--font-family--brand-body);
   font-size: clamp(1.125rem, 2.5vw, 1.5rem);
   line-height: 1.6;
-  color: var(--wp--preset--color--neutral-600);
+  color: var(--color-gray-600);
   max-width: 600px;
 }
 
 .dark .not-found-description {
-  color: var(--wp--preset--color--neutral-700);
+  color: var(--color-gray-700);
 }
 
 .not-found-actions {
@@ -113,32 +113,32 @@
 /* Glitch Animation Keyframes */
 @keyframes glitch {
   0% {
-    text-shadow: 3px 3px 0 var(--wp--preset--color--neon-pink), -3px -3px 0 var(--wp--preset--color--neon-blue);
+    text-shadow: 3px 3px 0 var(--color-neon-pink), -3px -3px 0 var(--color-neon-blue);
     transform: skew(0deg);
   }
 
   20% {
-    text-shadow: 3px -3px 0 var(--wp--preset--color--neon-pink), -3px 3px 0 var(--wp--preset--color--neon-blue);
+    text-shadow: 3px -3px 0 var(--color-neon-pink), -3px 3px 0 var(--color-neon-blue);
     transform: skew(-2deg);
   }
 
   40% {
-    text-shadow: -3px 3px 0 var(--wp--preset--color--neon-pink), 3px -3px 0 var(--wp--preset--color--neon-blue);
+    text-shadow: -3px 3px 0 var(--color-neon-pink), 3px -3px 0 var(--color-neon-blue);
     transform: skew(2deg);
   }
 
   60% {
-    text-shadow: 3px 3px 0 var(--wp--preset--color--neon-pink), -3px -3px 0 var(--wp--preset--color--neon-blue);
+    text-shadow: 3px 3px 0 var(--color-neon-pink), -3px -3px 0 var(--color-neon-blue);
     transform: skew(0deg);
   }
 
   80% {
-    text-shadow: 0 0 12px var(--wp--preset--color--neon-pink), 0 0 12px var(--wp--preset--color--neon-blue);
+    text-shadow: 0 0 12px var(--color-neon-pink), 0 0 12px var(--color-neon-blue);
     transform: skew(0deg);
   }
 
   100% {
-    text-shadow: 3px 3px 0 var(--wp--preset--color--neon-pink), -3px -3px 0 var(--wp--preset--color--neon-blue);
+    text-shadow: 3px 3px 0 var(--color-neon-pink), -3px -3px 0 var(--color-neon-blue);
     transform: skew(0deg);
   }
 }

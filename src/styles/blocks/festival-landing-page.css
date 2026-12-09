@@ -1,8 +1,8 @@
 .festival-landing-hero {
     position: relative;
-    padding: var(--wp--preset--spacing--fluid-2xl) 0;
+    padding: var(--spacing--fluid-2xl) 0;
     text-align: center;
-    background-color: var(--wp--preset--color--atomic-black);
+    background-color: var(--color--atomic-black);
     background-size: cover;
     background-position: center;
     display: flex;
@@ -14,7 +14,7 @@
 .festival-landing-bg-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to bottom, rgb(15 15 15 / 40%) 0%, var(--wp--preset--color--atomic-black) 100%);
+    background: linear-gradient(to bottom, rgb(15 15 15 / 40%) 0%, var(--color--atomic-black) 100%);
     pointer-events: none;
 }
 
@@ -24,17 +24,17 @@
 }
 
 .drop-shadow-neon {
-    text-shadow: 0 0 20px var(--wp--preset--color--neon-purple), 0 0 10px var(--wp--preset--color--neon-blue);
+    text-shadow: 0 0 20px var(--color-cyberpunk-purple), 0 0 10px var(--color-neon-blue);
 }
 
 .festival-content-wrapper {
-    margin-top: calc(-1 * var(--wp--preset--spacing--fluid-xl));
+    margin-top: calc(-1 * var(--spacing--fluid-xl));
     position: relative;
     z-index: 10;
     background: rgb(15 15 15 / 80%);
     backdrop-filter: blur(15px);
-    border-radius: var(--wp--preset--border-radius--xl);
-    padding: var(--wp--preset--spacing--fluid-xl);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing--fluid-xl);
     border: 1px solid rgb(255 255 255 / 10%);
     box-shadow: 0 20px 50px rgb(0 0 0 / 50%);
 }
@@ -44,6 +44,6 @@
     max-width: 1200px;
     margin-left: auto;
     margin-right: auto;
-    padding-left: var(--wp--preset--spacing--fluid-md);
-    padding-right: var(--wp--preset--spacing--fluid-md);
+    padding-left: var(--spacing--fluid-md);
+    padding-right: var(--spacing--fluid-md);
 }

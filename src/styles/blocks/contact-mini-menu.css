@@ -13,10 +13,10 @@
   width: min(22rem, calc(100vw - 2rem));
   background: rgb(255 255 255 / 97%);
   backdrop-filter: blur(20px);
-  border: 1px solid var(--wp--preset--color--neutral-200);
-  border-radius: var(--wp--preset--border-radius--lg);
-  box-shadow: var(--wp--preset--shadow--card-hover);
-  z-index: var(--wp--preset--z-index--overlay);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md-hover);
+  z-index: var(--z-index--overlay);
   overflow: hidden;
 
   /* Entry animation: "Neon Pulse Pop" */
@@ -38,7 +38,7 @@
   0%   {
     opacity: 0;
     transform: translateY(-var(--spacing-sm)) scale(0.96);
-    border-color: var(--wp--preset--color--neon-cyan);
+    border-color: var(--color-neon-cyan);
     box-shadow: 0 0 20px rgb(0 255 255 / 20%);
   }
 
@@ -50,8 +50,8 @@
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
-    border-color: var(--wp--preset--color--neutral-200);
-    box-shadow: var(--wp--preset--shadow--card-hover);
+    border-color: var(--color-gray-200);
+    box-shadow: var(--shadow-md-hover);
   }
 }
 
@@ -63,7 +63,7 @@
   0%   {
     opacity: 0;
     transform: translateY(-var(--spacing-sm)) scale(0.96);
-    border-color: var(--wp--preset--color--neon-cyan);
+    border-color: var(--color-neon-cyan);
     box-shadow: 0 0 var(--spacing-lg) rgb(0 255 255 / 30%);
   }
 
@@ -89,11 +89,11 @@
   height: 3px;
   background: linear-gradient(
     90deg,
-    var(--wp--preset--color--neon-cyan),
-    var(--wp--preset--color--neon-blue),
-    var(--wp--preset--color--neon-purple),
-    var(--wp--preset--color--neon-pink),
-    var(--wp--preset--color--neon-orange)
+    var(--color-neon-cyan),
+    var(--color-neon-blue),
+    var(--color-cyberpunk-purple),
+    var(--color-neon-pink),
+    var(--color--neon-orange)
   );
   background-size: 200% 100%;
   animation: contactRainbowShift 4s linear infinite;
@@ -112,7 +112,7 @@
   display: flex;
   flex-direction: column;
   gap: 0;
-  padding: var(--wp--preset--spacing--fluid-sm);
+  padding: var(--spacing--fluid-sm);
 }
 
 /* ══════════════════════════════════════
@@ -147,10 +147,10 @@
    ══════════════════════════════════════ */
 
 .contact-mini__heading {
-  font-family: var(--wp--preset--font-family--brand-heading);
-  font-size: var(--wp--preset--font-size--300, 1rem);
+  font-family: var(--font-family--brand-heading);
+  font-size: var(--font-size-base, 1rem);
   font-weight: 700;
-  color: var(--wp--preset--color--neutral-800); /* Dark text for light mode */
+  color: var(--color-gray-800); /* Dark text for light mode */
   margin: 0 0 0.25rem;
   padding: 0;
 }
@@ -160,9 +160,9 @@
 }
 
 .contact-mini__desc {
-  font-family: var(--wp--preset--font-family--brand-body);
-  font-size: var(--wp--preset--font-size--200, 0.875rem);
-  color: var(--wp--preset--color--neutral-500);
+  font-family: var(--font-family--brand-body);
+  font-size: var(--font-size-sm, 0.875rem);
+  color: var(--color-gray-500);
   margin: 0 0 0.75rem;
   padding: 0;
   line-height: 1.4;
@@ -174,30 +174,30 @@
   gap: 0.375rem;
   padding: 0.5rem 1rem;
   background: none;
-  border: 1px solid var(--wp--preset--color--neon-cyan);
-  border-radius: var(--wp--preset--border-radius--full);
-  color: var(--wp--preset--color--neon-cyan-text, var(--wp--preset--color--neon-cyan));
-  font-family: var(--wp--preset--font-family--brand-heading);
-  font-size: var(--wp--preset--font-size--200, 0.875rem);
+  border: 1px solid var(--color-neon-cyan);
+  border-radius: var(--radius-full);
+  color: var(--color-neon-cyan-text, var(--color-neon-cyan));
+  font-family: var(--font-family--brand-heading);
+  font-size: var(--font-size-sm, 0.875rem);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
 .contact-mini__cta-btn:hover {
-  background: var(--wp--preset--color--neon-cyan);
+  background: var(--color-neon-cyan);
   color: #0F0F0F;
   box-shadow: 0 0 14px rgb(0 255 255 / 35%);
 }
 
 .dark .contact-mini__cta-btn {
-  color: var(--wp--preset--color--neon-cyan);
+  color: var(--color-neon-cyan);
 }
 
 .contact-mini__cta-btn:focus-visible {
-  outline: 2px solid var(--wp--preset--color--neon-pink);
+  outline: 2px solid var(--color-neon-pink);
   outline-offset: 2px;
-  box-shadow: var(--wp--preset--shadow--focus-ring-strong);
+  box-shadow: var(--shadow--focus-ring-strong);
 }
 
 .contact-mini__cta-icon {
@@ -216,7 +216,7 @@
 
 .contact-mini__divider {
   height: 1px;
-  background: var(--wp--preset--color--neutral-200);
+  background: var(--color-gray-200);
   margin: 0.75rem 0;
 }
 
@@ -232,12 +232,12 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--wp--preset--font-family--brand-body);
-  font-size: var(--wp--preset--font-size--200, 0.875rem);
-  color: var(--wp--preset--color--neutral-800); /* Dark text for light mode */
+  font-family: var(--font-family--brand-body);
+  font-size: var(--font-size-sm, 0.875rem);
+  color: var(--color-gray-800); /* Dark text for light mode */
   text-decoration: none;
   padding: 0.375rem 0.5rem;
-  border-radius: var(--wp--preset--border-radius--sm);
+  border-radius: var(--radius-sm);
   transition: all 0.2s ease;
   cursor: pointer;
 }
@@ -248,19 +248,19 @@
 }
 
 .contact-mini__email-link:hover {
-  color: var(--wp--preset--color--neon-cyan-text, var(--wp--preset--color--neon-cyan));
+  color: var(--color-neon-cyan-text, var(--color-neon-cyan));
   background: rgb(0 255 255 / 4%);
 }
 
 .dark .contact-mini__email-link:hover {
-  color: var(--wp--preset--color--neon-cyan);
+  color: var(--color-neon-cyan);
   background: rgb(0 255 255 / 8%);
 }
 
 .contact-mini__email-link:focus-visible {
-  outline: 2px solid var(--wp--preset--color--neon-pink);
+  outline: 2px solid var(--color-neon-pink);
   outline-offset: 2px;
-  box-shadow: var(--wp--preset--shadow--focus-ring-strong);
+  box-shadow: var(--shadow--focus-ring-strong);
 }
 
 .contact-mini__email-icon {
@@ -280,18 +280,18 @@
    ══════════════════════════════════════ */
 
 .contact-mini__social-heading {
-  font-family: var(--wp--preset--font-family--brand-heading);
-  font-size: var(--wp--preset--font-size--100, 0.75rem);
+  font-family: var(--font-family--brand-heading);
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
   margin: 0 0 0.625rem;
   padding: 0;
 }
 
 .dark .contact-mini__social-heading {
-  color: var(--wp--preset--color--neutral-500);
+  color: var(--color-gray-500);
 }
 
 /* Override social-links sizing inside the mini menu */

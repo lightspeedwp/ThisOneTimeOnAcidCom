@@ -1,16 +1,16 @@
 /* UV Makeup Section Block Styles */
 .uv-makeup-section {
-  padding-top: var(--wp--preset--spacing--section-vertical);
-  padding-bottom: var(--wp--preset--spacing--section-vertical);
-  background-color: var(--wp--preset--color--neutral-50);
-  color: var(--wp--preset--color--neutral-900);
+  padding-top: var(--spacing--section-vertical);
+  padding-bottom: var(--spacing--section-vertical);
+  background-color: var(--color-gray-50);
+  color: var(--color-gray-900);
   position: relative;
   overflow: hidden;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .dark .uv-makeup-section {
-  background-color: var(--wp--preset--color--atomic-black);
+  background-color: var(--color--atomic-black);
   color: #fff;
 }
 
@@ -32,7 +32,7 @@
 
 @media (width >= 1568px) {
   .uv-makeup-section__grid {
-    gap: var(--wp--preset--spacing--fluid-xl);
+    gap: var(--spacing--fluid-xl);
   }
   
   .uv-makeup-section__content {
@@ -42,7 +42,7 @@
 
 @media (width >= 1800px) {
   .uv-makeup-section__grid {
-    gap: calc(var(--wp--preset--spacing--fluid-xl) * 1.15);
+    gap: calc(var(--spacing--fluid-xl) * 1.15);
   }
   
   .uv-makeup-section__content {
@@ -52,7 +52,7 @@
 
 @media (width >= 1920px) {
   .uv-makeup-section__grid {
-    gap: var(--wp--preset--spacing--fluid-2xl);
+    gap: var(--spacing--fluid-2xl);
   }
 }
 
@@ -69,11 +69,11 @@
   max-width: 48rem;
   margin: 0 auto;
   line-height: 1.6;
-  color: var(--wp--preset--color--neutral-600);
+  color: var(--color-gray-600);
 }
 
 .dark .uv-makeup-section__description {
-  color: var(--wp--preset--color--neutral-300);
+  color: var(--color-gray-300);
 }
 
 /* Slider Wrapper */
@@ -83,24 +83,24 @@
 
 /* Desktop Grid Layout with Responsive Gaps */
 .uv-makeup-section__grid {
-  gap: var(--wp--preset--spacing--block-gap);
+  gap: var(--spacing--block-gap);
 }
 
 @media (width >= 1440px) {
   .uv-makeup-section__grid {
-    gap: var(--wp--preset--spacing--fluid-lg);
+    gap: var(--spacing--fluid-lg);
   }
 }
 
 @media (width >= 1568px) {
   .uv-makeup-section__grid {
-    gap: var(--wp--preset--spacing--fluid-xl);
+    gap: var(--spacing--fluid-xl);
   }
 }
 
 @media (width >= 1800px) {
   .uv-makeup-section__grid {
-    gap: calc(var(--wp--preset--spacing--fluid-xl) * 1.15);
+    gap: calc(var(--spacing--fluid-xl) * 1.15);
   }
   
   .uv-makeup-section__content {
@@ -110,7 +110,7 @@
 
 @media (width >= 1920px) {
   .uv-makeup-section__grid {
-    gap: var(--wp--preset--spacing--fluid-2xl);
+    gap: var(--spacing--fluid-2xl);
   }
 }
 
@@ -120,18 +120,18 @@
   top: 50%;
   transform: translateY(-50%);
   z-index: 10;
-  background-color: var(--wp--preset--color--base);
-  border: 1px solid var(--wp--preset--color--neutral-200);
+  background-color: var(--color--base);
+  border: 1px solid var(--color-gray-200);
   border-radius: 50%;
   width: 3rem;
   height: 3rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--wp--preset--color--neutral-700);
+  color: var(--color-gray-700);
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: var(--wp--preset--shadow--md);
+  box-shadow: var(--shadow-md);
 }
 
 .dark .uv-makeup-section__nav-button {
@@ -142,13 +142,13 @@
 }
 
 .uv-makeup-section__nav-button:hover:not(:disabled) {
-  background-color: var(--wp--preset--color--neon-purple);
-  border-color: var(--wp--preset--color--neon-purple);
+  background-color: var(--color-cyberpunk-purple);
+  border-color: var(--color-cyberpunk-purple);
   color: #fff;
 }
 
 .dark .uv-makeup-section__nav-button:hover:not(:disabled) {
-  box-shadow: var(--wp--preset--shadow--neon-purple-hover);
+  box-shadow: var(--shadow--neon-purple-hover);
 }
 
 .uv-makeup-section__nav-button:disabled {
@@ -190,8 +190,8 @@
 /* Slider Viewport */
 .uv-makeup-section__slider-viewport {
   overflow: hidden;
-  margin: 0 calc(var(--wp--preset--spacing--block-gap) / -2);
-  padding: calc(var(--wp--preset--spacing--block-gap) / 2);
+  margin: 0 calc(var(--spacing--block-gap) / -2);
+  padding: calc(var(--spacing--block-gap) / 2);
 }
 
 .uv-makeup-section__track {
@@ -203,7 +203,7 @@
 .uv-makeup-section__slide {
   /* Desktop Default: 3 columns */
   flex: 0 0 33.333%;
-  padding: 0 calc(var(--wp--preset--spacing--block-gap) / 2);
+  padding: 0 calc(var(--spacing--block-gap) / 2);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -244,8 +244,8 @@
   width: 0.75rem;
   height: 0.75rem;
   border-radius: 50%;
-  border: 1px solid var(--wp--preset--color--neutral-300);
-  background-color: var(--wp--preset--color--neutral-100);
+  border: 1px solid var(--color-gray-300);
+  background-color: var(--color-gray-100);
   cursor: pointer;
   transition: all 0.3s ease;
 }
@@ -256,17 +256,17 @@
 }
 
 .uv-makeup-section__dot--active {
-  background-color: var(--wp--preset--color--neon-pink) !important;
-  border-color: var(--wp--preset--color--neon-pink) !important;
+  background-color: var(--color-neon-pink) !important;
+  border-color: var(--color-neon-pink) !important;
   transform: scale(1.2);
 }
 
 .dark .uv-makeup-section__dot--active {
-  box-shadow: var(--wp--preset--shadow--neon-pink-dot);
+  box-shadow: var(--shadow--neon-pink-dot);
 }
 
 .uv-makeup-section__dot--inactive:hover {
-  background-color: var(--wp--preset--color--neutral-300);
+  background-color: var(--color-gray-300);
 }
 
 .dark .uv-makeup-section__dot--inactive:hover {

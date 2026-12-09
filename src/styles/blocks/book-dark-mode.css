@@ -69,7 +69,7 @@ body.dark .footer__title-btn {
 /* Light mode - normal text */
 .header__logo,
 .footer__title-btn {
-  color: var(--wp--preset--color--dark-charcoal);
+  color: var(--color--dark-charcoal);
   font-weight: 700;
   padding-top: var(--spacing-md);
   margin-top: var(--spacing-sm);

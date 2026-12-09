@@ -33,15 +33,15 @@
 .chapter-nav__link {
   display: block;
   padding: 0.5rem 1rem;
-  font-family: var(--wp--preset--font-family--brand-body);
-  font-size: var(--wp--preset--font-size--100, 0.75rem);
+  font-family: var(--font-family--brand-body);
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--wp--preset--color--neutral-600);
+  color: var(--color-gray-600);
   background-color: transparent;
-  border: 1.5px solid var(--wp--preset--color--neutral-300);
-  border-radius: var(--wp--preset--border-radius--full);
+  border: 1.5px solid var(--color-gray-300);
+  border-radius: var(--radius-full);
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
@@ -49,13 +49,13 @@
 }
 
 .dark .chapter-nav__link {
-  color: var(--wp--preset--color--neutral-400);
-  border-color: var(--wp--preset--color--neutral-700);
+  color: var(--color-gray-400);
+  border-color: var(--color-gray-700);
 }
 
 .chapter-nav__link:hover {
-  color: var(--wp--preset--color--neon-purple);
-  border-color: var(--wp--preset--color--neon-purple);
+  color: var(--color-cyberpunk-purple);
+  border-color: var(--color-cyberpunk-purple);
   background-color: rgb(190 0 254 / 5%);
 }
 
@@ -66,8 +66,8 @@
 /* Active chapter */
 .chapter-nav__item--active .chapter-nav__link {
   color: #fff;
-  background-color: var(--wp--preset--color--neon-purple);
-  border-color: var(--wp--preset--color--neon-purple);
+  background-color: var(--color-cyberpunk-purple);
+  border-color: var(--color-cyberpunk-purple);
 }
 
 .dark .chapter-nav__item--active .chapter-nav__link {
@@ -93,7 +93,7 @@
   }
 
   .chapter-nav__link {
-    font-size: var(--wp--preset--font-size--200, 0.875rem);
+    font-size: var(--font-size-sm, 0.875rem);
     padding: 0.75rem 1.25rem;
     text-align: left;
   }
@@ -112,7 +112,7 @@
     max-height: calc(100vh - var(--header-height, 4rem) - 4rem);
     overflow-y: auto;
     scrollbar-width: thin;
-    scrollbar-color: var(--wp--preset--color--neon-purple) transparent;
+    scrollbar-color: var(--color-cyberpunk-purple) transparent;
   }
 
   .chapter-nav--sticky::-webkit-scrollbar {
@@ -120,7 +120,7 @@
   }
 
   .chapter-nav--sticky::-webkit-scrollbar-thumb {
-    background: var(--wp--preset--color--neon-purple);
+    background: var(--color-cyberpunk-purple);
     border-radius: 2px;
   }
 }

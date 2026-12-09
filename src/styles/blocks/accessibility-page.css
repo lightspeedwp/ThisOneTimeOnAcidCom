@@ -1,23 +1,23 @@
 /** Accessibility Statement Page Styles */
 
 .accessibility-page {
-    padding-top: var(--wp--preset--spacing--fluid-2xl);
+    padding-top: var(--spacing--fluid-2xl);
     min-height: 100vh;
 }
 
 .accessibility-page__content {
     background: rgb(0 0 0 / 40%);
     backdrop-filter: blur(10px);
-    border: 1px solid var(--wp--preset--color--neutral-800);
-    border-radius: var(--wp--preset--border-radius--xl);
-    padding: var(--wp--preset--spacing--fluid-2xl);
-    margin-bottom: var(--wp--preset--spacing--fluid-3xl);
+    border: 1px solid var(--color-gray-800);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing--fluid-2xl);
+    margin-bottom: var(--spacing--fluid-3xl);
 }
 
 .accessibility-section {
     position: relative;
-    padding-left: var(--wp--preset--spacing--fluid-xl);
-    border-left: 2px solid var(--wp--preset--color--neutral-800);
+    padding-left: var(--spacing--fluid-xl);
+    border-left: 2px solid var(--color-gray-800);
 }
 
 .accessibility-section::before {
@@ -27,9 +27,9 @@
     top: 0;
     width: 10px;
     height: 10px;
-    background: var(--wp--preset--color--neon-green);
+    background: var(--color-neon-green);
     border-radius: 50%;
-    box-shadow: 0 0 10px var(--wp--preset--color--neon-green);
+    box-shadow: 0 0 10px var(--color-neon-green);
 }
 
 .accessibility-list {
@@ -39,26 +39,26 @@
 
 .accessibility-list__item {
     display: flex;
-    gap: var(--wp--preset--spacing--fluid-md);
-    margin-bottom: var(--wp--preset--spacing--fluid-sm);
-    color: var(--wp--preset--color--neutral-300);
+    gap: var(--spacing--fluid-md);
+    margin-bottom: var(--spacing--fluid-sm);
+    color: var(--color-gray-300);
     line-height: 1.6;
 }
 
 .accessibility-list__bullet {
-    color: var(--wp--preset--color--neon-green);
+    color: var(--color-neon-green);
     font-weight: bold;
 }
 
 .accessibility-contact {
-    background: var(--wp--preset--color--neutral-900);
-    padding: var(--wp--preset--spacing--fluid-xl);
-    border-radius: var(--wp--preset--border-radius--xl);
-    border: 1px solid var(--wp--preset--color--neutral-800);
+    background: var(--color-gray-900);
+    padding: var(--spacing--fluid-xl);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--color-gray-800);
 }
 
 .accessibility-contact__link {
-    color: var(--wp--preset--color--neon-cyan);
+    color: var(--color-neon-cyan);
     text-decoration: none;
 }
 

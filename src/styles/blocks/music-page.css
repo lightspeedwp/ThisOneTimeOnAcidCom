@@ -26,7 +26,7 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 3rem;
-  max-width: var(--wp--preset--layout--wide);
+  max-width: var(--layout--wide);
   margin: 0 auto;
   align-items: center;
 }

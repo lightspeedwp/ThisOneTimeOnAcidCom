@@ -4,31 +4,31 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  font-family: var(--wp--preset--font-family--brand-heading);
+  font-family: var(--font-family--brand-heading);
   font-weight: 700;
   font-size: 0.875rem;
-  color: var(--wp--preset--color--neon-purple-text);
+  color: var(--color-cyberpunk-purple-text);
   text-decoration: none;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
   background: rgb(190 0 254 / 5%);
-  border: 1px solid var(--wp--preset--color--neon-purple);
+  border: 1px solid var(--color-cyberpunk-purple);
   padding: clamp(0.5rem, 1.25vw, 0.75rem) clamp(0.875rem, 2.5vw, 1.25rem);
-  border-radius: var(--wp--preset--border-radius--full);
+  border-radius: var(--radius-full);
   min-width: 120px;
 }
 
 .read-more-btn:hover {
-  background: var(--wp--preset--color--neon-purple);
+  background: var(--color-cyberpunk-purple);
   color: #fff;
-  border-color: var(--wp--preset--color--neon-purple);
+  border-color: var(--color-cyberpunk-purple);
   gap: 0.75rem; /* Expands gap on hover */
   transform: translateY(-2px);
   box-shadow: 0 var(--spacing-xs) 12px rgb(190 0 254 / 30%);
 }
 
 .read-more-btn:focus {
-  outline: 2px solid var(--wp--preset--color--neon-pink);
+  outline: 2px solid var(--color-neon-pink);
   outline-offset: var(--spacing-xs);
 }
 

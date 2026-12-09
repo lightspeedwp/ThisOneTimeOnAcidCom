@@ -4,7 +4,7 @@
   bottom: 2rem;
   left: 50%;
   transform: translateX(-50%);
-  z-index: var(--wp--preset--z-index--10);
+  z-index: var(--z-index--10);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -51,19 +51,19 @@
 }
 
 .scroll-down-arrow:hover .scroll-down-arrow__border {
-  border-color: var(--wp--preset--color--neon-pink);
-  box-shadow: var(--wp--preset--shadow--neon-md);
+  border-color: var(--color-neon-pink);
+  box-shadow: var(--shadow--neon-md);
 }
 
 .scroll-down-arrow__inner {
   position: relative;
-  z-index: var(--wp--preset--z-index--10);
+  z-index: var(--z-index--10);
   animation: bounce 2s infinite;
   color: var(--foreground);
 }
 
 .scroll-down-arrow:hover .scroll-down-arrow__inner {
-  color: var(--wp--preset--color--neon-pink);
+  color: var(--color-neon-pink);
 }
 
 .scroll-down-arrow__icon {
@@ -75,7 +75,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 2px solid var(--wp--preset--color--neon-pink);
+  border: 2px solid var(--color-neon-pink);
   opacity: 0;
   z-index: 0;
 }
@@ -91,14 +91,14 @@
   right: 2rem;
   width: 3rem;
   height: 3rem;
-  background: var(--wp--preset--gradient--hyperpop);
+  background: var(--gradient--hyperpop);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   z-index: 50; /* Keep specific or use a low overlay index */
-  box-shadow: var(--wp--preset--shadow--card);
+  box-shadow: var(--shadow-md);
   border: none;
   opacity: 0;
   transform: translateY(20px);
@@ -108,7 +108,7 @@
 
 .scroll-to-top:hover {
   transform: translateY(-5px);
-  box-shadow: var(--wp--preset--shadow--neon-sm);
+  box-shadow: var(--shadow--neon-sm);
 }
 
 .scroll-to-top__icon {

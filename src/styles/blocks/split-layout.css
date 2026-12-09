@@ -7,7 +7,7 @@
 .split-layout {
   display: flex;
   flex-direction: column;
-  gap: var(--wp--preset--spacing--fluid-lg);
+  gap: var(--spacing--fluid-lg);
   width: 100%;
 }
 
@@ -20,8 +20,8 @@
 .split-layout__image img {
   width: 100%;
   height: auto;
-  border-radius: var(--wp--preset--border-radius--lg);
-  box-shadow: var(--wp--preset--shadow--card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
 }
 
 /* Content container */
@@ -37,7 +37,7 @@
   .split-layout {
     flex-direction: row;
     align-items: center;
-    gap: var(--wp--preset--spacing--fluid-xl);
+    gap: var(--spacing--fluid-xl);
   }
 
   /* Even split (50/50) */

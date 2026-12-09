@@ -19,7 +19,7 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  transition: all var(--wp--preset--spacing--10) ease;
+  transition: all var(--spacing-xs) ease;
 }
 
 .theme-switcher__option:hover {

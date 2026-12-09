@@ -16,13 +16,13 @@
   border-style: solid;
   border-image: linear-gradient(
     to bottom,
-    var(--wp--preset--color--neon-green),
-    var(--wp--preset--color--neon-cyan)
+    var(--color-neon-green),
+    var(--color-neon-cyan)
   ) 1;
   padding: 1.5rem 2rem;
   font-style: italic;
   font-size: 1.25rem;
-  color: var(--wp--preset--color--neutral-600);
+  color: var(--color-gray-600);
   margin: 2rem 0;
   background: linear-gradient(
     to right,
@@ -41,21 +41,21 @@
   top: -0.4rem;
   left: 0.75rem;
   font-size: 1.2rem;
-  color: var(--wp--preset--color--neon-green-text);
+  color: var(--color-neon-green-text);
   line-height: 1;
 }
 
 .dark .portfolio-blockquote-base::before,
 .dark .story-quote::before,
 .dark .portfolio-rich-text blockquote::before {
-  color: var(--wp--preset--color--neon-green);
-  text-shadow: 0 0 var(--spacing-sm) var(--wp--preset--color--neon-green);
+  color: var(--color-neon-green);
+  text-shadow: 0 0 var(--spacing-sm) var(--color-neon-green);
 }
 
 .dark .portfolio-blockquote-base,
 .dark .story-quote,
 .dark .portfolio-rich-text blockquote {
-  color: var(--wp--preset--color--neutral-300);
+  color: var(--color-gray-300);
   background: linear-gradient(
     to right,
     rgb(0 255 0 / 6%),
@@ -67,7 +67,7 @@
 
 /* ── Story Quote: unique override — brand heading font ── */
 .story-quote {
-  font-family: var(--wp--preset--font-family--brand-heading);
+  font-family: var(--font-family--brand-heading);
 }
 
 /* ── Portfolio Rich Text blockquote: unique override — extra vertical margin ── */
@@ -86,7 +86,7 @@
 }
 
 .portfolio-rich-text strong {
-  color: var(--wp--preset--color--contrast);
+  color: var(--color--contrast);
   font-weight: 700;
 }
 
@@ -96,28 +96,28 @@
 }
 
 .portfolio-rich-text em {
-  color: var(--wp--preset--color--neon-green-text);
+  color: var(--color-neon-green-text);
   font-style: italic;
 }
 
 .dark .portfolio-rich-text em {
-  color: var(--wp--preset--color--neon-green);
+  color: var(--color-neon-green);
 }
 
 /* ── Rich Text: Headings — toxic lime gradient underline ── */
 .portfolio-rich-text h2 {
-  font-family: var(--wp--preset--font-family--brand-heading);
-  font-size: var(--wp--preset--font-size--600);
+  font-family: var(--font-family--brand-heading);
+  font-size: var(--font-size-2xl);
   margin-top: 3rem;
   margin-bottom: 1.5rem;
-  color: var(--wp--preset--color--contrast);
+  color: var(--color--contrast);
   position: relative;
   display: inline-block;
 }
 
 .dark .portfolio-rich-text h2 {
   color: #fff;
-  background: linear-gradient(to right, var(--wp--preset--color--neon-green), var(--wp--preset--color--neon-cyan));
+  background: linear-gradient(to right, var(--color-neon-green), var(--color-neon-cyan));
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -129,39 +129,39 @@
   margin-top: 0.4rem;
   font-size: 0.5rem;
   letter-spacing: 0.2em;
-  color: var(--wp--preset--color--neon-green-text);
+  color: var(--color-neon-green-text);
   line-height: 1;
 }
 
 .dark .portfolio-rich-text h2::after {
-  color: var(--wp--preset--color--neon-green);
-  text-shadow: 0 0 var(--spacing-sm) var(--wp--preset--color--neon-green);
+  color: var(--color-neon-green);
+  text-shadow: 0 0 var(--spacing-sm) var(--color-neon-green);
 }
 
 .portfolio-rich-text h3 {
-  font-family: var(--wp--preset--font-family--brand-heading);
-  font-size: var(--wp--preset--font-size--500);
+  font-family: var(--font-family--brand-heading);
+  font-size: var(--font-size-xl);
   margin-top: 2.5rem;
   margin-bottom: 1.25rem;
-  color: var(--wp--preset--color--neon-purple-text);
+  color: var(--color-cyberpunk-purple-text);
 }
 
 .dark .portfolio-rich-text h3 {
-  color: var(--wp--preset--color--neon-purple);
+  color: var(--color-cyberpunk-purple);
   text-shadow: 0 0 10px rgb(190 0 254 / 40%);
 }
 
 .portfolio-rich-text h4 {
-  font-family: var(--wp--preset--font-family--brand-heading);
-  font-size: var(--wp--preset--font-size--400);
+  font-family: var(--font-family--brand-heading);
+  font-size: var(--font-size-lg);
   margin-top: 2rem;
   margin-bottom: 1rem;
-  color: var(--wp--preset--color--contrast);
+  color: var(--color--contrast);
   font-weight: 600;
 }
 
 .dark .portfolio-rich-text h4 {
-  color: var(--wp--preset--color--neutral-200);
+  color: var(--color-gray-200);
 }
 
 /* ── Rich Text: Lists — diamond bullet points ── */
@@ -182,14 +182,14 @@
   content: '\25C6';
   position: absolute;
   left: 0;
-  color: var(--wp--preset--color--neon-green-text);
+  color: var(--color-neon-green-text);
   font-size: 0.6rem;
   line-height: 2;
 }
 
 .dark .portfolio-rich-text ul li::before {
-  color: var(--wp--preset--color--neon-green);
-  text-shadow: 0 0 5px var(--wp--preset--color--neon-green);
+  color: var(--color-neon-green);
+  text-shadow: 0 0 5px var(--color-neon-green);
 }
 
 .portfolio-rich-text ol {
@@ -204,19 +204,19 @@
   content: counter(portfolio-counter) ".";
   position: absolute;
   left: 0;
-  color: var(--wp--preset--color--neon-purple-text);
+  color: var(--color-cyberpunk-purple-text);
   font-weight: 700;
-  font-family: var(--wp--preset--font-family--brand-heading);
+  font-family: var(--font-family--brand-heading);
 }
 
 .dark .portfolio-rich-text ol li::before {
-  color: var(--wp--preset--color--neon-purple);
-  text-shadow: 0 0 5px var(--wp--preset--color--neon-purple);
+  color: var(--color-cyberpunk-purple);
+  text-shadow: 0 0 5px var(--color-cyberpunk-purple);
 }
 
 /* ── Rich Text: Links ── */
 .portfolio-rich-text a {
-  color: var(--wp--preset--color--neon-green-text);
+  color: var(--color-neon-green-text);
   text-decoration: none;
   border-bottom: 1px solid transparent;
   transition: all 0.2s ease;
@@ -224,30 +224,30 @@
 }
 
 .portfolio-rich-text a:hover {
-  border-bottom-color: var(--wp--preset--color--neon-green-text);
+  border-bottom-color: var(--color-neon-green-text);
 }
 
 .dark .portfolio-rich-text a {
-  color: var(--wp--preset--color--neon-green);
+  color: var(--color-neon-green);
 }
 
 .dark .portfolio-rich-text a:hover {
-  border-bottom-color: var(--wp--preset--color--neon-green);
-  text-shadow: 0 0 var(--spacing-sm) var(--wp--preset--color--neon-green);
+  border-bottom-color: var(--color-neon-green);
+  text-shadow: 0 0 var(--spacing-sm) var(--color-neon-green);
 }
 
 /* ── Rich Text: Code ── */
 .portfolio-rich-text code {
-  background-color: var(--wp--preset--color--neutral-200);
+  background-color: var(--color-gray-200);
   padding: 0.2rem 0.4rem;
-  border-radius: var(--wp--preset--border-radius--sm);
+  border-radius: var(--radius-sm);
   font-family: monospace;
   font-size: 0.9em;
-  color: var(--wp--preset--color--neon-green-text);
+  color: var(--color-neon-green-text);
 }
 
 .dark .portfolio-rich-text code {
-  background-color: var(--wp--preset--color--neutral-800);
-  color: var(--wp--preset--color--neon-green);
-  border: 1px solid var(--wp--preset--color--neutral-700);
+  background-color: var(--color-gray-800);
+  color: var(--color-neon-green);
+  border: 1px solid var(--color-gray-700);
 }

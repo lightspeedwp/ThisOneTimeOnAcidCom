@@ -19,15 +19,15 @@
 
 /* ── Modal Content ── */
 .palette-demo-modal__content {
-  background: linear-gradient(135deg, var(--wp--preset--color--base), var(--wp--preset--color--neutral-50));
-  border-radius: var(--wp--preset--border-radius--xl);
+  background: linear-gradient(135deg, var(--color--base), var(--color-gray-50));
+  border-radius: var(--radius-xl);
   max-width: 1200px;
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
   box-shadow: 0 20px 60px rgb(0 0 0 / 50%);
   animation: slideUp 0.3s ease;
-  border: 2px solid var(--wp--preset--color--neutral-300);
+  border: 2px solid var(--color-gray-300);
 }
 
 .dark .palette-demo-modal__content {
@@ -42,8 +42,8 @@
   top: 0;
   z-index: 10;
   padding: 1.5rem 2rem;
-  background: linear-gradient(135deg, var(--wp--preset--color--neutral-100), var(--wp--preset--color--base));
-  border-bottom: 2px solid var(--wp--preset--color--neutral-300);
+  background: linear-gradient(135deg, var(--color-gray-100), var(--color--base));
+  border-bottom: 2px solid var(--color-gray-300);
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -55,29 +55,29 @@
 }
 
 .palette-demo-modal__title {
-  font-family: var(--wp--preset--font-family--brand-heading);
-  font-size: var(--wp--preset--font-size--400);
+  font-family: var(--font-family--brand-heading);
+  font-size: var(--font-size-lg);
   font-weight: 700;
-  color: var(--wp--preset--color--contrast);
+  color: var(--color--contrast);
   margin: 0;
   padding-right: 3rem;
 }
 
 .dark .palette-demo-modal__title {
-  background: linear-gradient(135deg, var(--wp--preset--color--neon-pink), var(--wp--preset--color--neon-purple));
+  background: linear-gradient(135deg, var(--color-neon-pink), var(--color-cyberpunk-purple));
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .palette-demo-modal__subtitle {
-  font-size: var(--wp--preset--font-size--100);
-  color: var(--wp--preset--color--neutral-600);
+  font-size: var(--font-size-xs);
+  color: var(--color-gray-600);
   margin: 0;
   font-style: italic;
 }
 
 .dark .palette-demo-modal__subtitle {
-  color: var(--wp--preset--color--neutral-300);
+  color: var(--color-gray-300);
 }
 
 .palette-demo-modal__close {
@@ -85,32 +85,32 @@
   top: 1.5rem;
   right: 1.5rem;
   background: linear-gradient(135deg, rgb(0 0 0 / 5%), rgb(0 0 0 / 2%));
-  border: 2px solid var(--wp--preset--color--neutral-400);
-  border-radius: var(--wp--preset--border-radius--md);
+  border: 2px solid var(--color-gray-400);
+  border-radius: var(--radius-md);
   width: 40px;
   height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: var(--wp--preset--color--contrast);
+  color: var(--color--contrast);
   transition: all 0.2s ease;
 }
 
 .dark .palette-demo-modal__close {
   background: linear-gradient(135deg, rgb(255 255 255 / 8%), rgb(255 255 255 / 4%));
   border-color: rgb(255 255 255 / 25%);
-  color: var(--wp--preset--color--neutral-100);
+  color: var(--color-gray-100);
 }
 
 .palette-demo-modal__close:hover {
-  border-color: var(--wp--preset--color--neon-purple);
+  border-color: var(--color-cyberpunk-purple);
   background: linear-gradient(135deg, rgb(190 0 254 / 15%), rgb(190 0 254 / 8%));
   transform: rotate(90deg);
 }
 
 .dark .palette-demo-modal__close:hover {
-  border-color: var(--wp--preset--color--neon-pink);
+  border-color: var(--color-neon-pink);
   background: linear-gradient(135deg, rgb(255 16 240 / 20%), rgb(255 16 240 / 10%));
   box-shadow: 0 0 20px rgb(255 16 240 / 40%);
 }
@@ -542,7 +542,7 @@
   }
 
   .palette-demo-modal__title {
-    font-size: var(--wp--preset--font-size--300);
+    font-size: var(--font-size-base);
   }
 
   .palette-demo-modal__body {

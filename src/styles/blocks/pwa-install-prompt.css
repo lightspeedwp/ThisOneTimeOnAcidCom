@@ -8,11 +8,11 @@
 .pwa-install-prompt {
   position: fixed;
   inset: 0;
-  z-index: var(--wp--preset--z-index--toast);
+  z-index: var(--z-index--toast);
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: var(--wp--preset--spacing--fluid-md);
+  padding: var(--spacing--fluid-md);
   animation: fadeIn 0.3s ease-out;
 }
 
@@ -29,10 +29,10 @@
 .pwa-install-prompt__container {
   position: relative;
   z-index: 1;
-  background: var(--wp--preset--color--atomic-black);
-  border: 2px solid var(--wp--preset--color--neon-purple);
-  border-radius: var(--wp--preset--border-radius--400);
-  padding: var(--wp--preset--spacing--fluid-lg);
+  background: var(--color--atomic-black);
+  border: 2px solid var(--color-cyberpunk-purple);
+  border-radius: var(--border-radius--400);
+  padding: var(--spacing--fluid-lg);
   max-width: 500px;
   width: 100%;
   box-shadow: 0 0 40px rgb(190 0 254 / 30%),
@@ -42,7 +42,7 @@
 
 .dark .pwa-install-prompt__container {
   background: rgb(15 15 15 / 95%);
-  border-color: var(--wp--preset--color--neon-purple);
+  border-color: var(--color-cyberpunk-purple);
 }
 
 /* Element: Close Button */
@@ -52,10 +52,10 @@
   right: 1rem;
   background: transparent;
   border: none;
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
   cursor: pointer;
   padding: 0.5rem;
-  border-radius: var(--wp--preset--border-radius--200);
+  border-radius: var(--border-radius--200);
   transition: all 0.3s ease;
   display: flex;
   align-items: center;
@@ -63,12 +63,12 @@
 }
 
 .pwa-install-prompt__close:hover {
-  color: var(--wp--preset--color--neon-pink);
+  color: var(--color-neon-pink);
   background: rgb(255 0 85 / 10%);
 }
 
 .pwa-install-prompt__close:focus-visible {
-  outline: 3px solid var(--wp--preset--color--neon-pink);
+  outline: 3px solid var(--color-neon-pink);
   outline-offset: 2px;
 }
 
@@ -83,9 +83,9 @@
   height: 64px;
   margin: 0 auto 1.5rem;
   background: linear-gradient(135deg, 
-    var(--wp--preset--color--neon-pink) 0%, 
-    var(--wp--preset--color--neon-purple) 50%,
-    var(--wp--preset--color--neon-blue) 100%);
+    var(--color-neon-pink) 0%, 
+    var(--color-cyberpunk-purple) 50%,
+    var(--color-neon-blue) 100%);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -101,31 +101,31 @@
 
 /* Element: Title */
 .pwa-install-prompt__title {
-  font-family: var(--wp--preset--font-family--brand-heading);
+  font-family: var(--font-family--brand-heading);
   font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 700;
   text-align: center;
   margin-bottom: 1rem;
   background: linear-gradient(135deg,
-    var(--wp--preset--color--neon-pink) 0%,
-    var(--wp--preset--color--neon-purple) 50%,
-    var(--wp--preset--color--neon-blue) 100%);
+    var(--color-neon-pink) 0%,
+    var(--color-cyberpunk-purple) 50%,
+    var(--color-neon-blue) 100%);
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 /* Element: Description */
 .pwa-install-prompt__description {
-  font-family: var(--wp--preset--font-family--brand-body);
+  font-family: var(--font-family--brand-body);
   font-size: 1rem;
-  color: var(--wp--preset--color--neutral-300);
+  color: var(--color-gray-300);
   text-align: center;
   margin-bottom: 1.5rem;
   line-height: 1.6;
 }
 
 .dark .pwa-install-prompt__description {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
 }
 
 /* Element: Features List */
@@ -142,13 +142,13 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  font-family: var(--wp--preset--font-family--brand-body);
+  font-family: var(--font-family--brand-body);
   font-size: 0.875rem;
-  color: var(--wp--preset--color--neutral-200);
+  color: var(--color-gray-200);
 }
 
 .dark .pwa-install-prompt__feature {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
 }
 
 .pwa-install-prompt__feature-icon {
@@ -167,11 +167,11 @@
 .pwa-install-prompt__button {
   width: 100%;
   padding: 1rem 1.5rem;
-  font-family: var(--wp--preset--font-family--brand-body);
+  font-family: var(--font-family--brand-body);
   font-size: 1rem;
   font-weight: 600;
   border: none;
-  border-radius: var(--wp--preset--border-radius--300);
+  border-radius: var(--border-radius--300);
   cursor: pointer;
   transition: all 0.3s ease;
   text-align: center;
@@ -180,9 +180,9 @@
 /* Modifier: Primary Button */
 .pwa-install-prompt__button--primary {
   background: linear-gradient(135deg,
-    var(--wp--preset--color--neon-pink) 0%,
-    var(--wp--preset--color--neon-purple) 50%,
-    var(--wp--preset--color--neon-blue) 100%);
+    var(--color-neon-pink) 0%,
+    var(--color-cyberpunk-purple) 50%,
+    var(--color-neon-blue) 100%);
   color: white;
   box-shadow: 0 var(--spacing-xs) 20px rgb(190 0 254 / 30%);
 }
@@ -197,30 +197,30 @@
 }
 
 .pwa-install-prompt__button--primary:focus-visible {
-  outline: 3px solid var(--wp--preset--color--neon-pink);
+  outline: 3px solid var(--color-neon-pink);
   outline-offset: 3px;
 }
 
 /* Modifier: Secondary Button */
 .pwa-install-prompt__button--secondary {
   background: transparent;
-  color: var(--wp--preset--color--neutral-400);
-  border: 2px solid var(--wp--preset--color--neutral-700);
+  color: var(--color-gray-400);
+  border: 2px solid var(--color-gray-700);
 }
 
 .dark .pwa-install-prompt__button--secondary {
-  border-color: var(--wp--preset--color--neutral-800);
-  color: var(--wp--preset--color--neutral-500);
+  border-color: var(--color-gray-800);
+  color: var(--color-gray-500);
 }
 
 .pwa-install-prompt__button--secondary:hover {
-  border-color: var(--wp--preset--color--neon-purple);
-  color: var(--wp--preset--color--neon-purple);
+  border-color: var(--color-cyberpunk-purple);
+  color: var(--color-cyberpunk-purple);
   background: rgb(190 0 254 / 5%);
 }
 
 .pwa-install-prompt__button--secondary:focus-visible {
-  outline: 3px solid var(--wp--preset--color--neon-purple);
+  outline: 3px solid var(--color-cyberpunk-purple);
   outline-offset: 3px;
 }
 

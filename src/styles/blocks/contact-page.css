@@ -3,13 +3,13 @@
 .contact-page-container {
   min-height: 100vh;
   position: relative;
-  background-color: var(--wp--preset--color--base);
-  color: var(--wp--preset--color--contrast);
+  background-color: var(--color--base);
+  color: var(--color--contrast);
   overflow: hidden;
 }
 
 .dark .contact-page-container {
-  background-color: var(--wp--preset--color--atomic-black);
+  background-color: var(--color--atomic-black);
   color: #fff;
 }
 
@@ -34,7 +34,7 @@
   right: -5%;
   width: 500px;
   height: 500px;
-  background: var(--wp--preset--color--neon-purple);
+  background: var(--color-cyberpunk-purple);
   animation: float 15s ease-in-out infinite;
 }
 
@@ -43,7 +43,7 @@
   left: -5%;
   width: 400px;
   height: 400px;
-  background: var(--wp--preset--color--neon-blue);
+  background: var(--color-neon-blue);
   animation: float 12s ease-in-out infinite reverse;
 }
 
@@ -51,11 +51,11 @@
 .contact-page-main {
   position: relative;
   z-index: 10;
-  max-width: var(--wp--preset--layout--wide);
+  max-width: var(--layout--wide);
   margin: 0 auto;
 
   /* Top: 80px (header) + 24-var(--spacing-xl) fluid padding */
-  padding: calc(5rem + clamp(1.5rem, 1.35rem + 0.714vw, 2rem)) var(--wp--preset--spacing--section-horizontal) clamp(1.5rem, 1.35rem + 0.714vw, 2rem) var(--wp--preset--spacing--section-horizontal);
+  padding: calc(5rem + clamp(1.5rem, 1.35rem + 0.714vw, 2rem)) var(--spacing--section-horizontal) clamp(1.5rem, 1.35rem + 0.714vw, 2rem) var(--spacing--section-horizontal);
 
   /* Bottom: 24-var(--spacing-xl) fluid padding */
 }
@@ -63,30 +63,30 @@
 /* Header */
 .contact-page-header {
   text-align: center;
-  margin-bottom: var(--wp--preset--spacing--fluid-2xl);
+  margin-bottom: var(--spacing--fluid-2xl);
   max-width: 800px;
   margin-left: auto;
   margin-right: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--wp--preset--spacing--fluid-sm);
+  gap: var(--spacing--fluid-sm);
 }
 
 .text-contact-body {
-  color: var(--wp--preset--color--neutral-600);
+  color: var(--color-gray-600);
 }
 
 .dark .text-contact-body {
-  color: var(--wp--preset--color--neutral-300);
+  color: var(--color-gray-300);
 }
 
 /* Grid Layout */
 .contact-page-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--wp--preset--spacing--fluid-2xl);
-  margin-bottom: var(--wp--preset--spacing--fluid-3xl);
+  gap: var(--spacing--fluid-2xl);
+  margin-bottom: var(--spacing--fluid-3xl);
 }
 
 @media (width >= 1024px) {
@@ -104,23 +104,23 @@
 }
 
 .contact-page-quote {
-  font-family: var(--wp--preset--font-family--brand-heading);
-  font-size: var(--wp--preset--font-size--400);
+  font-family: var(--font-family--brand-heading);
+  font-size: var(--font-size-lg);
   font-style: italic;
   font-weight: 500;
-  margin-bottom: var(--wp--preset--spacing--fluid-lg);
+  margin-bottom: var(--spacing--fluid-lg);
   line-height: 1.4;
 }
 
 .contact-page-connect-title {
-  font-family: var(--wp--preset--font-family--brand-heading);
-  font-size: var(--wp--preset--font-size--300);
+  font-family: var(--font-family--brand-heading);
+  font-size: var(--font-size-base);
   font-weight: 600;
   margin-bottom: 0;
 }
 
 .text-contact-heading {
-  color: var(--wp--preset--color--neutral-800);
+  color: var(--color-gray-800);
 }
 
 .dark .text-contact-heading {
@@ -129,7 +129,7 @@
 
 .contact-page-logo-container {
   margin-top: auto;
-  padding-top: var(--wp--preset--spacing--fluid-lg);
+  padding-top: var(--spacing--fluid-lg);
 }
 
 .contact-page-logo {
@@ -143,9 +143,9 @@
 }
 
 .contact-page-logo:focus-visible {
-  outline: 2px solid var(--wp--preset--color--neon-purple);
+  outline: 2px solid var(--color-cyberpunk-purple);
   outline-offset: var(--spacing-xs);
-  border-radius: var(--wp--preset--border-radius--md);
+  border-radius: var(--radius-md);
 }
 
 /* Right Column - Form */
@@ -164,7 +164,7 @@
 
 /* Form heading */
 .contact-page-form h2 {
-  padding: 0 var(--wp--preset--spacing--20);
+  padding: 0 var(--spacing-sm);
 }
 
 /* Social Links Alignment */
@@ -174,18 +174,18 @@
 
 /* FAQ Inline in Left Column */
 .contact-page-faq-inline {
-  margin-top: var(--wp--preset--spacing--fluid-xl);
+  margin-top: var(--spacing--fluid-xl);
 }
 
 /* FAQ Full-Width — below the two-column grid */
 .contact-page-faq-fullwidth {
   width: 100%;
-  margin-top: var(--wp--preset--spacing--fluid-2xl);
+  margin-top: var(--spacing--fluid-2xl);
 }
 
 /* Contact Graphic */
 .contact-page-graphic {
-  margin-top: var(--wp--preset--spacing--fluid-lg);
+  margin-top: var(--spacing--fluid-lg);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -194,15 +194,15 @@
 .contact-page-graphic-image {
   max-width: 100%;
   height: auto;
-  border-radius: var(--wp--preset--border-radius--lg);
+  border-radius: var(--radius-lg);
 }
 
 /* Separator */
 .contact-page-separator {
   width: 100%;
-  margin-top: var(--wp--preset--spacing--fluid-2xl);
-  margin-bottom: var(--wp--preset--spacing--fluid-lg);
-  padding: 0 var(--wp--preset--spacing--20);
+  margin-top: var(--spacing--fluid-2xl);
+  margin-bottom: var(--spacing--fluid-lg);
+  padding: 0 var(--spacing-sm);
 }
 
 .contact-page-separator-line {
@@ -220,8 +220,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--wp--preset--spacing--fluid-md);
-  padding-bottom: var(--wp--preset--spacing--fluid-lg);
+  gap: var(--spacing--fluid-md);
+  padding-bottom: var(--spacing--fluid-lg);
 }
 
 @media (width >= 768px) {
@@ -246,8 +246,8 @@
 }
 
 .contact-page-copyright {
-  font-size: var(--wp--preset--font-size--100);
-  color: var(--wp--preset--color--neutral-500);
+  font-size: var(--font-size-xs);
+  color: var(--color-gray-500);
 }
 
 .contact-page-footer-links {
@@ -260,16 +260,16 @@
   border: none;
   padding: 0;
   margin: 0;
-  color: var(--wp--preset--color--neutral-500);
+  color: var(--color-gray-500);
   cursor: pointer;
   transition: color 0.2s ease;
-  font-size: var(--wp--preset--font-size--100);
-  font-family: var(--wp--preset--font-family--brand-body);
+  font-size: var(--font-size-xs);
+  font-family: var(--font-family--brand-body);
   white-space: nowrap;
 }
 
 .contact-page-footer-link:hover {
-  color: var(--wp--preset--color--neutral-900);
+  color: var(--color-gray-900);
 }
 
 .dark .contact-page-footer-link:hover {
@@ -287,7 +287,7 @@
 }
 
 .contact-page-footer-logo:focus {
-  outline: 2px solid var(--wp--preset--color--neon-purple);
+  outline: 2px solid var(--color-cyberpunk-purple);
   outline-offset: var(--spacing-xs);
   border-radius: var(--spacing-sm);
 }
@@ -304,7 +304,7 @@
   width: 6rem; /* w-24 */
   height: 6rem; /* h-24 */
   background: linear-gradient(to bottom right, rgb(251 207 232), rgb(221 214 254));
-  border-radius: var(--wp--preset--border-radius--full);
+  border-radius: var(--radius-full);
   opacity: 0.1;
   filter: blur(64px); /* blur-3xl */
   transition: opacity 300ms ease;
@@ -329,7 +329,7 @@
   width: 8rem; /* w-32 */
   height: 8rem; /* h-32 */
   background: linear-gradient(to bottom right, rgb(233 213 255), rgb(186 230 253));
-  border-radius: var(--wp--preset--border-radius--full);
+  border-radius: var(--radius-full);
   opacity: 0.1;
   filter: blur(64px);
   transition: opacity 300ms ease;

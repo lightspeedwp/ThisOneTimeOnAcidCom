@@ -40,8 +40,8 @@
 /* Element: Content */
 .offline-indicator__content {
   background: rgb(15 15 15 / 95%);
-  border: 2px solid var(--wp--preset--color--neon-green);
-  border-radius: var(--wp--preset--border-radius--300);
+  border: 2px solid var(--color-neon-green);
+  border-radius: var(--border-radius--300);
   padding: 1rem 1.5rem;
   display: flex;
   align-items: center;
@@ -61,7 +61,7 @@
 
 /* Modifier: Offline */
 .offline-indicator--offline .offline-indicator__content {
-  border-color: var(--wp--preset--color--neon-red);
+  border-color: var(--color--neon-red);
   box-shadow: 0 0 30px rgb(255 0 85 / 30%),
               0 10px 40px rgb(0 0 0 / 50%);
 }
@@ -71,11 +71,11 @@
   flex-shrink: 0;
   width: var(--spacing-lg);
   height: var(--spacing-lg);
-  color: var(--wp--preset--color--neon-green);
+  color: var(--color-neon-green);
 }
 
 .offline-indicator--offline .offline-indicator__icon {
-  color: var(--wp--preset--color--neon-red);
+  color: var(--color--neon-red);
   animation: pulse 2s ease-in-out infinite;
 }
 
@@ -86,7 +86,7 @@
 
 /* Element: Message */
 .offline-indicator__message {
-  font-family: var(--wp--preset--font-family--brand-body);
+  font-family: var(--font-family--brand-body);
   font-size: 1rem;
   font-weight: 600;
   color: white;
@@ -95,12 +95,12 @@
 
 /* Element: Info */
 .offline-indicator__info {
-  font-family: var(--wp--preset--font-family--brand-body);
+  font-family: var(--font-family--brand-body);
   font-size: 0.875rem;
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
   margin-left: 0.5rem;
   padding-left: 0.5rem;
-  border-left: 1px solid var(--wp--preset--color--neutral-700);
+  border-left: 1px solid var(--color-gray-700);
 }
 
 /* ============================================

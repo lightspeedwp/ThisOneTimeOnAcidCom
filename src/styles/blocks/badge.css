@@ -3,7 +3,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--wp--preset--border-radius--md);
+  border-radius: var(--radius-md);
   border: 1px solid transparent;
   padding: 0.125rem 0.5rem; /* px-2 py-0.5 */
   font-size: 0.75rem; /* xs */
@@ -15,8 +15,8 @@
 }
 
 .badge:focus-visible {
-  border-color: var(--wp--preset--color--neon-purple);
-  box-shadow: var(--wp--preset--shadow--focus-ring);
+  border-color: var(--color-cyberpunk-purple);
+  box-shadow: var(--shadow--focus-ring);
 }
 
 .badge svg {
@@ -27,7 +27,7 @@
 
 /* Variants */
 .badge--default {
-  background-color: var(--wp--preset--color--primary);
+  background-color: var(--color--primary);
   color: #fff;
   border-color: transparent;
 }
@@ -37,25 +37,25 @@
 }
 
 .badge--secondary {
-  background-color: var(--wp--preset--color--neutral-100);
-  color: var(--wp--preset--color--neutral-900);
+  background-color: var(--color-gray-100);
+  color: var(--color-gray-900);
 }
 
 .badge--secondary:hover {
-  background-color: var(--wp--preset--color--neutral-200);
+  background-color: var(--color-gray-200);
 }
 
 .dark .badge--secondary {
-  background-color: var(--wp--preset--color--neutral-800);
-  color: var(--wp--preset--color--neutral-50);
+  background-color: var(--color-gray-800);
+  color: var(--color-gray-50);
 }
 
 .dark .badge--secondary:hover {
-  background-color: var(--wp--preset--color--neutral-700);
+  background-color: var(--color-gray-700);
 }
 
 .badge--destructive {
-  background-color: var(--wp--preset--color--neon-red);
+  background-color: var(--color--neon-red);
   color: #fff;
 }
 
@@ -69,9 +69,9 @@
 }
 
 .badge--outline:hover {
-  background-color: var(--wp--preset--color--neutral-100);
+  background-color: var(--color-gray-100);
 }
 
 .dark .badge--outline:hover {
-  background-color: var(--wp--preset--color--neutral-800);
+  background-color: var(--color-gray-800);
 }

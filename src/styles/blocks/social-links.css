@@ -28,7 +28,7 @@
 .social-links__link:hover {
   transform: translateY(-3px);
   filter: brightness(1.1);
-  box-shadow: var(--wp--preset--shadow--neon-sm);
+  box-shadow: var(--shadow--neon-sm);
 }
 
 .social-links__icon {
@@ -63,7 +63,7 @@
 }
 
 .bg-social-email {
-  background: var(--wp--preset--gradient--hyperpop);
+  background: var(--gradient--hyperpop);
 }
 
 /* Variants */
@@ -79,10 +79,10 @@
 }
 
 .social-links__link--clean:hover {
-  background: var(--wp--preset--color--neon-purple);
+  background: var(--color-cyberpunk-purple);
   color: #fff;
-  border-color: var(--wp--preset--color--neon-purple);
-  box-shadow: var(--wp--preset--shadow--neon-md);
+  border-color: var(--color-cyberpunk-purple);
+  box-shadow: var(--shadow--neon-md);
 }
 
 /* Minimal Variant — icon-only, accessible foreground color, no background */
@@ -95,16 +95,16 @@
   height: 2.25rem;
   background: none;
   border: none;
-  border-radius: var(--wp--preset--border-radius--sm);
-  color: var(--wp--preset--color--neutral-500);
+  border-radius: var(--radius-sm);
+  color: var(--color-gray-500);
 }
 
 .dark .social-links__link--minimal {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
 }
 
 .social-links__link--minimal:hover {
-  color: var(--wp--preset--color--neon-pink-text);
+  color: var(--color-neon-pink-text);
   background: none;
   box-shadow: none;
   filter: none;
@@ -112,7 +112,7 @@
 }
 
 .dark .social-links__link--minimal:hover {
-  color: var(--wp--preset--color--neon-pink);
+  color: var(--color-neon-pink);
 }
 
 .social-links__link--minimal .social-links__icon {
@@ -121,7 +121,7 @@
 }
 
 .social-links__link--minimal:focus-visible {
-  outline: 2px solid var(--wp--preset--color--neon-pink);
+  outline: 2px solid var(--color-neon-pink);
   outline-offset: 2px;
 }
 
