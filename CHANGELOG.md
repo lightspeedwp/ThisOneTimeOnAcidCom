@@ -27,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Specification 008 Phase 1: SCSS Design System Migration — Complete ✅** — Established SCSS infrastructure foundation for design system migration. Five milestones delivered: (M1.1) Live site audit with 392 CSS variables extracted across 3 breakpoints (mobile 375px, tablet 768px, desktop 1440px); (M1.2) SCSS tooling validated (sass + Vite); (M1.3) Comprehensive token inventory with 90% coverage alignment (216 colors, 24 spacing, 24 typography, 40 shadows, 88 other); (M1.4) SCSS structure established with orchestrated imports (tokens → colors → spacing → typography → mixins → base → legacy CSS → components) and new `_base.scss` with global foundation styles; (M1.5) Visual regression testing verified zero visual differences across all breakpoints with +0.3 KiB bundle impact (0.09%). Foundation established for Phase 2 CSS migration. All 1169 tests passing; build validation passing; 40–45 hours estimated vs. 50-hour plan.
+
 - **Waitlist Thank-You Page** — New confirmation page component (`WaitlistThankYouPage.tsx`) with responsive design, success messaging, and next-steps guidance. Added `/waitlist/thank-you` route to handle post-signup redirects. Aligns waitlist, newsletter, and read-the-draft form flows with consistent confirmation pattern across all subscription types.
 
 ### Fixed
