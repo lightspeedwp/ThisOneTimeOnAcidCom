@@ -16,6 +16,7 @@
 // PHASE 1 FOUNDATION: Token System + Mixin Library
 @import './tokens';    // Colors, spacing, typography, shadows, dimensions (5 partials)
 @import './mixins';    // 40+ reusable SCSS patterns (typography, layout, effects)
+@import './base';      // Global foundation styles and resets
 
 // LEGACY CSS: Gradual migration path (maintained for backwards compatibility)
 // Renamed to .scss for proper inlining (not CSS @import statements)
