@@ -1,0 +1,275 @@
+// ════════════════════════════════════════════════════════════════════════
+// BASE STYLES — Global foundation and resets
+// ════════════════════════════════════════════════════════════════════════
+//
+// Global baseline styles applied to all elements:
+// - CSS resets and normalization
+// - Root/html/body defaults
+// - Basic link and form styles
+// - Utility classes for common patterns
+//
+// Status: Phase 1, Milestone 1.4 (SCSS Structure Setup)
+//
+// ════════════════════════════════════════════════════════════════════════
+
+@import './tokens';
+@import './mixins';
+
+// ════════════════════════════════════════════════════════════════════════
+// ROOT & DOCUMENT LEVEL
+// ════════════════════════════════════════════════════════════════════════
+
+:root {
+  // Font sizing baseline
+  font-size: 16px;
+
+  // Color scheme preference
+  color-scheme: dark light;
+
+  // Smooth scrolling
+  scroll-behavior: smooth;
+
+  // Reduce motion for accessibility
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  @include bg-color('dark', 'primary');
+  @include text-color('dark', 'primary');
+  font-family: $font-body;
+  font-size: $font-body-size-16;
+  line-height: $line-height-normal;
+
+  // Smooth transitions for theme changes
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+// ════════════════════════════════════════════════════════════════════════
+// TYPOGRAPHY RESETS
+// ════════════════════════════════════════════════════════════════════════
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  @include heading(48, 700);
+  margin-bottom: $spacing-6;
+}
+
+h2 {
+  @include heading(40, 700);
+  margin-bottom: $spacing-6;
+}
+
+h3 {
+  @include heading(32, 600);
+  margin-bottom: $spacing-4;
+}
+
+h4 {
+  @include heading(24, 600);
+  margin-bottom: $spacing-4;
+}
+
+p {
+  margin: 0 0 $spacing-4 0;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════════
+// LINKS & INTERACTIVE ELEMENTS
+// ════════════════════════════════════════════════════════════════════════
+
+a {
+  color: var(--color-link);
+  text-decoration: none;
+  transition: color 300ms ease;
+
+  &:hover {
+    color: var(--color-link-hover);
+    text-decoration: underline;
+  }
+
+  &:focus {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════════
+// FORM ELEMENTS
+// ════════════════════════════════════════════════════════════════════════
+
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button {
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+input,
+textarea,
+select {
+  padding: $spacing-2 $spacing-3;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background-color: var(--form-input-bg-dark);
+  color: var(--form-input-text-dark);
+  transition: border-color 300ms ease, box-shadow 300ms ease;
+
+  &:focus {
+    outline: none;
+    border-color: var(--form-input-border-focused-dark);
+    box-shadow: 0 0 0 3px var(--color-focus) / 20%;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+// ════════════════════════════════════════════════════════════════════════
+// LISTS
+// ════════════════════════════════════════════════════════════════════════
+
+ul,
+ol {
+  margin: 0 0 $spacing-4 0;
+  padding-left: $spacing-6;
+}
+
+li {
+  margin-bottom: $spacing-2;
+}
+
+// ════════════════════════════════════════════════════════════════════════
+// IMAGES & MEDIA
+// ════════════════════════════════════════════════════════════════════════
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+img {
+  border-radius: 4px;
+}
+
+// ════════════════════════════════════════════════════════════════════════
+// TABLES
+// ════════════════════════════════════════════════════════════════════════
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: $spacing-6;
+}
+
+th,
+td {
+  padding: $spacing-3;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+th {
+  font-weight: 600;
+  background-color: var(--color-panel-dark);
+}
+
+// ════════════════════════════════════════════════════════════════════════
+// CODE BLOCKS
+// ════════════════════════════════════════════════════════════════════════
+
+code {
+  font-family: $font-mono;
+  background-color: var(--color-panel-dark);
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+pre {
+  overflow-x: auto;
+  padding: $spacing-4;
+  background-color: var(--color-panel-dark);
+  border-radius: 8px;
+  margin-bottom: $spacing-6;
+
+  code {
+    background-color: transparent;
+    padding: 0;
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════════
+// UTILITY CLASSES
+// ════════════════════════════════════════════════════════════════════════
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $spacing-4;
+
+  @include media(768px) {
+    padding: 0 $spacing-6;
+  }
+}
+
+.sr-only {
+  @extend .visually-hidden;
+}
