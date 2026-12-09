@@ -39,6 +39,7 @@ Instead of sequential execution (Option B: 6–7 weeks), **run Tier 1 and Tier 2
 **Parallelization:** Tier 1 (Team A) + Tier 2 (Team B) simultaneously
 
 #### Team A: Tier 1 Pages (Primary)
+
 | Task | Pages | Hours | Weekly Pace | Deadline |
 |------|-------|-------|-------------|----------|
 | **M2.3A** | HomePage, AboutPage, ContactPage, EventsPage, MediaPressPage | 15–18h/week | 4 pages/week | Jan 10 |
@@ -48,6 +49,7 @@ Instead of sequential execution (Option B: 6–7 weeks), **run Tier 1 and Tier 2
 **Team Composition:** 1–2 developers (front-end specialists)
 
 #### Team B: Tier 2 Pages (Secondary)
+
 | Task | Pages | Hours | Weekly Pace | Deadline |
 |------|-------|-------|-------------|----------|
 | **M2.3B** | Blog pages (BlogPage, BlogPostPage, BlogCategoryPage, BlogTagPage) | 15–18h/week | 5 pages/week | Jan 10 |
@@ -305,7 +307,7 @@ Instead of sequential execution (Option B: 6–7 weeks), **run Tier 1 and Tier 2
 
 ## Implementation Schedule
 
-```
+```bash
 Dec 10 ─────────────────────────────────────────────────────── Jan 15 (5 weeks)
 │
 ├─ Week 1 (Dec 10–16): Foundation

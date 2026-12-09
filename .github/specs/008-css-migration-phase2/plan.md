@@ -1,10 +1,10 @@
 # Specification 008: Implementation Plan
 ## CSS Migration & Page Design Alignment (Phase 2)
 
-**Specification:** Spec 008 CSS Migration (Tier 1 + Tier 2 Parallel)  
-**Timeline:** 5 weeks (Dec 10, 2026 – Jan 15, 2027)  
-**Effort:** 135–155 hours (2 developers)  
-**Execution Model:** Parallel (Team A + Team B)  
+**Specification:** Spec 008 CSS Migration (Tier 1 + Tier 2 Parallel)
+**Timeline:** 5 weeks (Dec 10, 2026 – Jan 15, 2027)
+**Effort:** 135–155 hours (2 developers)
+**Execution Model:** Parallel (Team A + Team B)
 **Status:** 🟢 Ready for Implementation
 
 ---
@@ -20,7 +20,7 @@
 | **3** | Integration | 1 week | Merged main branch | Release ready |
 
 ### Critical Path
-```
+```text
 M2.1 (CSS Audit) → M2.3A & M2.3B (Parallel) → M2.4 (Integration) → Merge
        Week 1           Weeks 2-4                    Week 5
 ```
@@ -35,8 +35,8 @@ M2.1 (CSS Audit) → M2.3A & M2.3B (Parallel) → M2.4 (Integration) → Merge
 Establish CSS migration patterns, tokens, and baseline. Both teams depend on Phase 1 completion before starting M2.3.
 
 ### Phase 1a: M2.1 CSS Migration Audit & Global Styles
-**Owner:** Team A Lead  
-**Duration:** 5 days (Dec 10–15)  
+**Owner:** Team A Lead
+**Duration:** 5 days (Dec 10–15)
 **Effort:** 20–25 hours
 
 #### Tasks
@@ -64,14 +64,14 @@ Establish CSS migration patterns, tokens, and baseline. Both teams depend on Pha
 - Build passes without CSS errors
 - No performance regression (CSS bundle < 5% increase)
 
-**Blockers:** None (independent work)  
+**Blockers:** None (independent work)
 **Unblocks:** M2.3A, M2.3B (both teams need this output)
 
 ---
 
 ### Phase 1b: M2.2 Legal Pages Migration
-**Owner:** Team A Lead (can be parallel with 1.1–1.2, needs 1.3 output)  
-**Duration:** 5 days (Dec 10–15, parallel with 1a)  
+**Owner:** Team A Lead (can be parallel with 1.1–1.2, needs 1.3 output)
+**Duration:** 5 days (Dec 10–15, parallel with 1a)
 **Effort:** 12–15 hours
 
 #### Tasks
@@ -98,7 +98,7 @@ Establish CSS migration patterns, tokens, and baseline. Both teams depend on Pha
 - Light/dark theme toggle works
 - No visual regressions from baseline
 
-**Blockers:** Needs M2.1 output (design tokens, global CSS)  
+**Blockers:** Needs M2.1 output (design tokens, global CSS)
 **Unblocks:** M2.3A team can reference legal page patterns
 
 ---
@@ -129,10 +129,10 @@ Migrate 15 Tier 1 pages (Team A) and 25–30 Tier 2 pages (Team B) in parallel u
 
 ### Team A: Tier 1 Pages (Primary Pages)
 
-**Owner:** Team A Lead + 1 FTE Developer  
-**Duration:** 4 weeks (Dec 17 – Jan 7)  
-**Effort:** 60–70 hours  
-**Weekly Pace:** 4 pages/week  
+**Owner:** Team A Lead + 1 FTE Developer
+**Duration:** 4 weeks (Dec 17 – Jan 7)
+**Effort:** 60–70 hours
+**Weekly Pace:** 4 pages/week
 **Definition of "Done" per Page:**
 - ✅ All CSS uses design tokens (no hardcoded values)
 - ✅ Responsive on 4 breakpoints (tested)
@@ -145,7 +145,7 @@ Migrate 15 Tier 1 pages (Team A) and 25–30 Tier 2 pages (Team B) in parallel u
 ---
 
 #### Week 2: Tier 1 Pages 1–4 (Dec 17–23)
-**Target:** 4 primary pages  
+**Target:** 4 primary pages
 **Effort:** 15–18 hours
 
 | Page | File | Type | Hours | Notes |
@@ -162,7 +162,7 @@ Migrate 15 Tier 1 pages (Team A) and 25–30 Tier 2 pages (Team B) in parallel u
 ---
 
 #### Week 3: Tier 1 Pages 5–8 (Dec 24–30)
-**Target:** 4 more Tier 1 pages  
+**Target:** 4 more Tier 1 pages
 **Effort:** 15–18 hours
 
 | Page | File | Type | Hours | Notes |
@@ -179,7 +179,7 @@ Migrate 15 Tier 1 pages (Team A) and 25–30 Tier 2 pages (Team B) in parallel u
 ---
 
 #### Week 4: Tier 1 Pages 9–15 (Jan 1–7)
-**Target:** 7 remaining Tier 1 pages + polish  
+**Target:** 7 remaining Tier 1 pages + polish
 **Effort:** 20–25 hours
 
 | Page | File | Type | Hours | Notes |
@@ -205,10 +205,10 @@ Migrate 15 Tier 1 pages (Team A) and 25–30 Tier 2 pages (Team B) in parallel u
 
 ### Team B: Tier 2 Pages (Secondary/Archive Pages)
 
-**Owner:** Team B Lead + 1 FTE Developer  
-**Duration:** 4 weeks (Dec 17 – Jan 7)  
-**Effort:** 60–75 hours  
-**Weekly Pace:** 5–6 pages/week  
+**Owner:** Team B Lead + 1 FTE Developer
+**Duration:** 4 weeks (Dec 17 – Jan 7)
+**Effort:** 60–75 hours
+**Weekly Pace:** 5–6 pages/week
 **Definition of "Done" per Page:**
 - ✅ All CSS uses design tokens
 - ✅ Responsive on 4 breakpoints
@@ -221,7 +221,7 @@ Migrate 15 Tier 1 pages (Team A) and 25–30 Tier 2 pages (Team B) in parallel u
 ---
 
 #### Week 2: Tier 2 Pages 1–6 (Dec 17–23)
-**Target:** 5–6 Tier 2 pages  
+**Target:** 5–6 Tier 2 pages
 **Effort:** 15–18 hours
 
 | Page | File | Type | Hours | Notes |
@@ -239,7 +239,7 @@ Migrate 15 Tier 1 pages (Team A) and 25–30 Tier 2 pages (Team B) in parallel u
 ---
 
 #### Week 3: Tier 2 Pages 7–12 (Dec 24–30)
-**Target:** 5–6 more Tier 2 pages  
+**Target:** 5–6 more Tier 2 pages
 **Effort:** 15–18 hours
 
 | Page | File | Type | Hours | Notes |
@@ -258,7 +258,7 @@ Migrate 15 Tier 1 pages (Team A) and 25–30 Tier 2 pages (Team B) in parallel u
 ---
 
 #### Week 4: Tier 2 Pages 13–25+ (Jan 1–7)
-**Target:** 13–18 remaining Tier 2 pages + polish  
+**Target:** 13–18 remaining Tier 2 pages + polish
 **Effort:** 20–30 hours
 
 | Page Category | Pages | Hours | Notes |
@@ -301,8 +301,8 @@ Migrate 15 Tier 1 pages (Team A) and 25–30 Tier 2 pages (Team B) in parallel u
 ### Purpose
 Cross-site QA, theme validation, performance audit, final merge to main.
 
-**Owner:** Both teams (Team A lead + Team B lead + QA)  
-**Duration:** 1 week (Jan 8–15)  
+**Owner:** Both teams (Team A lead + Team B lead + QA)
+**Duration:** 1 week (Jan 8–15)
 **Effort:** 8–10 hours
 
 ### Tasks
@@ -347,7 +347,7 @@ Cross-site QA, theme validation, performance audit, final merge to main.
 - ✅ Theme persistence: User preference saved/restored (via localStorage)
 - ✅ All 40+ pages tested (automated + spot-check)
 
-**Tool:** 
+**Tool:**
 - Automated: Vitest snapshot tests (theme variants)
 - Manual: Toggle theme on 5 representative pages (home, about, blog, portfolio, legal)
 
@@ -429,7 +429,7 @@ Cross-site QA, theme validation, performance audit, final merge to main.
 
 ## 5. Task Dependency Mapping
 
-```
+```text
 M2.1 (CSS Audit)
   ├─ Unblocks: M2.3A (Tier 1 pages)
   ├─ Unblocks: M2.3B (Tier 2 pages)
@@ -549,8 +549,8 @@ M2.4 (Integration & QA)
 ## 9. Daily Operations
 
 ### Daily Standup (15 min)
-**When:** 9:00 AM (adjust as needed)  
-**Who:** Team A lead + Team B lead  
+**When:** 9:00 AM (adjust as needed)
+**Who:** Team A lead + Team B lead
 **Format:**
 - Team A: Yesterday's progress? Today's plan? Blockers?
 - Team B: Yesterday's progress? Today's plan? Blockers?
@@ -559,8 +559,8 @@ M2.4 (Integration & QA)
 **Escalation:** Any critical blocker → resolve same day or doc in GitHub issue
 
 ### Weekly Checkpoint (Friday, 4:00 PM)
-**When:** End of week  
-**Who:** Team A lead + Team B lead + QA + Ash  
+**When:** End of week
+**Who:** Team A lead + Team B lead + QA + Ash
 **Agenda:**
 1. Progress review (% complete vs. target)
 2. Pace adjustment (ahead/behind?)
@@ -669,9 +669,9 @@ M2.4 (Integration & QA)
 
 ---
 
-**Plan Status:** 🟢 **READY FOR EXECUTION**  
-**Approval:** Ash Shaw  
-**Start Date:** Dec 10, 2026  
-**Target Completion:** Jan 15, 2027  
+**Plan Status:** 🟢 **READY FOR EXECUTION**
+**Approval:** Ash Shaw
+**Start Date:** Dec 10, 2026
+**Target Completion:** Jan 15, 2027
 **Release:** v2.0.0 (Jan 15, 2027)
 

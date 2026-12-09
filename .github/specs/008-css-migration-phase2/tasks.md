@@ -1,8 +1,8 @@
 # Specification 008: Actionable Tasks & GitHub Issues
 
-**Generated from:** Implementation Plan (plan.md)  
-**Timeline:** Dec 10, 2026 – Jan 15, 2027  
-**Format:** GitHub Issue Template + Tracking  
+**Generated from:** Implementation Plan (plan.md)
+**Timeline:** Dec 10, 2026 – Jan 15, 2027
+**Format:** GitHub Issue Template + Tracking
 **Status:** 🟢 Ready to Create Issues
 
 ---
@@ -407,7 +407,7 @@ Final validation for all 5 migrated legal pages:
 - [ ] Linting clean ✅
 - [ ] Build succeeds ✅
 
-**Decision:** 
+**Decision:**
 - ✅ **GO** → Proceed to Phase 2 (Team A starts M2.3A, Team B starts M2.3B)
 - ❌ **NO-GO** → Fix blockers; delay Phase 2 start
 
@@ -608,8 +608,8 @@ Migrate the events/workshops listing page. Focus on:
 
 **Pages per week:**
 
-**Week 2:** Blog pages (4) + PortfolioMainPage (1–2)  
-**Week 3:** More Portfolio + Event/Podcast detail pages  
+**Week 2:** Blog pages (4) + PortfolioMainPage (1–2)
+**Week 3:** More Portfolio + Event/Podcast detail pages
 **Week 4:** Videos + Other archives + Polish
 
 **Owner:** Team B Lead
@@ -809,11 +809,11 @@ Use this template to create issues in GitHub:
 ```markdown
 # [PHASE] WORKSTREAM: Task Title
 
-**Specification:** Spec 008 CSS Migration (Phase 2)  
-**Team:** Team A / Team B  
-**Effort:** X–Y hours  
-**Deadline:** YYYY-MM-DD  
-**Depends on:** Issue #XXX (if any)  
+**Specification:** Spec 008 CSS Migration (Phase 2)
+**Team:** Team A / Team B
+**Effort:** X–Y hours
+**Deadline:** YYYY-MM-DD
+**Depends on:** Issue #XXX (if any)
 **Blocks:** Issue #XXX (if any)
 
 ## Description

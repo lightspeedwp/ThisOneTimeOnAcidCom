@@ -19,7 +19,7 @@ This plan is designed for **solo development**. No team coordination, no daily s
 
 ## 10-Week Solo Timeline
 
-```
+```bash
 Week 1 (Dec 10-16):        FOUNDATION — M2.1 + M2.2
                            CSS audit + legal pages
                            Effort: 20-25h
@@ -289,7 +289,7 @@ git status                # Working tree clean?
 
 **Every Friday, 5-min check-in:**
 
-```
+```bash
 Week X (Dec 17-23):
 - Target: 3-4 Tier 1 pages
 - Actual: 3 pages (HomePage, AboutPage, ContactPage)

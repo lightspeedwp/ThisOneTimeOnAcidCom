@@ -1,8 +1,8 @@
 # Specification 008: Clarification Resolutions
 
-**Spec:** CSS Migration & Page Design Alignment (Phase 2)  
-**Resolved:** 2026-12-09  
-**Status:** 🟢 CLARIFIED — Ready for Planning  
+**Spec:** CSS Migration & Page Design Alignment (Phase 2)
+**Resolved:** 2026-12-09
+**Status:** 🟢 CLARIFIED — Ready for Planning
 **Decision Authority:** Claude (technical context) + Ash (approval required on scope changes)
 
 ---
@@ -244,7 +244,7 @@ Codebase contains **80+ pages/components** across multiple directories:
 
 **All 12 clarification questions resolved.**
 
-**Next step:** 
+**Next step:**
 1. ✅ Share D1–D3 decisions with Ash for scope approval (30-min sync recommended)
 2. ✅ Run `/speckit-plan` to create detailed implementation plan with revised scope
 3. ✅ Begin M2.1 (CSS Migration audit) on approved timeline
@@ -253,7 +253,7 @@ Codebase contains **80+ pages/components** across multiple directories:
 
 ---
 
-**Clarification Status:** 🟢 **COMPLETE — PENDING SCOPE APPROVAL**  
-**Last Updated:** 2026-12-09  
+**Clarification Status:** 🟢 **COMPLETE — PENDING SCOPE APPROVAL**
+**Last Updated:** 2026-12-09
 **Owner:** Claude + Ash (approval)
 

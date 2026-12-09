@@ -1,10 +1,10 @@
 # Spec 008: Day 1 Start Guide (Dec 10)
 
-**Date:** Dec 10, 2026  
-**Day:** Monday (Week 1 Kickoff)  
-**Phase:** 1 (Foundation)  
-**Task:** 1.1 CSS Audit + 2.1 Legal Page Audit  
-**Duration:** 6–8 hours  
+**Date:** Dec 10, 2026
+**Day:** Monday (Week 1 Kickoff)
+**Phase:** 1 (Foundation)
+**Task:** 1.1 CSS Audit + 2.1 Legal Page Audit
+**Duration:** 6–8 hours
 **Branch:** `feat/spec-008-css-migration-phase2` (already created ✅)
 
 ---
@@ -22,7 +22,7 @@ Before you start coding, read through this quick overview:
 - Auditing 5 legal pages to understand their styling approach
 - Document findings in `docs/CSS-AUDIT-REPORT.md`
 
-**What You're NOT Doing:** 
+**What You're NOT Doing:**
 - Not actually migrating CSS yet (that's Phase 1 completion)
 - Not refactoring anything (just observing)
 - Not writing tests (that comes later)
@@ -45,7 +45,7 @@ cd /home/user/ThisOneTimeOnAcidCom
 ```
 
 **Editor:** Open the repo in your editor
-- Focus files: 
+- Focus files:
   - `src/styles/*.scss` (design tokens)
   - `src/app/components/pages/` (pages with CSS)
   - `src/pages/*.css` (old CSS files)
@@ -94,7 +94,7 @@ find src -name "*.css" -o -name "*.scss" | sort
 **Copy the output.** You'll analyze these files.
 
 **Expected output (~15–25 files):**
-```
+```bash
 src/styles/index.scss
 src/styles/_design-tokens.scss
 src/styles/_theme.scss
@@ -145,7 +145,7 @@ Pick 5 representative files:
 
 **Document 3–5 examples per file:**
 
-```
+```bash
 FILE: src/pages/EbookPage.css
 ---
 Example 1: .hero-section { background: #1a1a1a; }
@@ -175,7 +175,7 @@ As you audit, note any **tricky patterns** that don't map cleanly to tokens:
 - Keyframe animations (token-based?)
 
 **Example:**
-```
+```bash
 GOTCHA: MUI theme customization
 File: src/styles/mui-theme.js (or wherever)
 Issue: MUI uses JS object, not CSS variables
@@ -226,7 +226,7 @@ Create file: `docs/CSS-AUDIT-REPORT.md`
 **While you're auditing CSS, also do a quick legal pages review:**
 
 **Files to review:**
-```
+```bash
 src/app/components/pages/book-site/PrivacyPage.tsx
 src/app/components/pages/book-site/TermsPage.tsx
 src/app/components/pages/legal/PrivacyPolicy.tsx
@@ -272,14 +272,14 @@ Claude-Session: https://claude.ai/code/session_01CADHZeKo8qB43aGYRYzhrY"
 ```
 
 **Step 3: Weekly Checkpoint Note**
-```
+```bash
 Week 1 (Dec 10-16): Phase 1 Foundation
 ✅ Dec 10: CSS audit + legal pages audit complete
    - Found X CSS files
    - Y patterns to migrate
    - Z edge cases identified
    - Ready for Tasks 1.2-1.5
-   
+
 Next (Dec 11-15):
   - Create migration guide
   - Update global styles
