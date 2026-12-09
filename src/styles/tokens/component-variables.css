@@ -1,0 +1,64 @@
+/* ============================================
+   COMPONENT VARIABLES BRIDGE
+   Maps component CSS variables to design tokens
+
+   Purpose: Provides shorthand CSS variables for
+   React/component CSS modules independent of
+   the complex WordPress/design-tokens naming
+
+   Loaded after design-tokens.scss in _globals.scss
+   ============================================ */
+
+:root {
+  /* ===== SPACING SCALE (component shorthand) ===== */
+  --spacing-xs: var(--wp--preset--spacing--10);     /* 8px */
+  --spacing-sm: var(--wp--preset--spacing--20);     /* 16px */
+  --spacing-md: var(--wp--preset--spacing--30);     /* 24px */
+  --spacing-lg: var(--wp--preset--spacing--40);     /* 32px */
+  --spacing-xl: var(--wp--preset--spacing--50);     /* 40px */
+  --spacing-2xl: var(--wp--preset--spacing--60);    /* 48px */
+  --spacing-3xl: var(--wp--preset--spacing--70);    /* 64px */
+
+  /* ===== TYPOGRAPHY SIZE SCALE (component shorthand) ===== */
+  --font-size-xs: var(--wp--preset--font-size--100);   /* 12px */
+  --font-size-sm: var(--wp--preset--font-size--200);   /* 14px */
+  --font-size-base: var(--wp--preset--font-size--300); /* 16px */
+  --font-size-lg: var(--wp--preset--font-size--400);   /* 18px */
+  --font-size-xl: var(--wp--preset--font-size--500);   /* 20px */
+  --font-size-2xl: var(--wp--preset--font-size--600);  /* 24px */
+  --font-size-3xl: var(--wp--preset--font-size--700);  /* 30px */
+
+  /* ===== TYPOGRAPHY FAMILIES ===== */
+  --font-heading: var(--wp--preset--font-family--heading);
+  --font-body: var(--wp--preset--font-family--body);
+  --font-mono: var(--wp--preset--font-family--monospace);
+
+  /* ===== TYPOGRAPHY UI SCALE ===== */
+  --font-ui: var(--wp--preset--font-family--body);
+  --font-ui-size-12: 12px;
+  --font-ui-size-14: 14px;
+  --font-ui-size-16: 16px;
+  --font-ui-weight-500: 500;
+  --font-ui-weight-600: 600;
+
+  /* ===== HEADER NAVIGATION COLORS (dark theme default) ===== */
+  --color-surface-base: var(--nav-surface);        /* Header background */
+  --color-surface: var(--nav-surface);             /* Drawer background */
+  --color-text-primary: var(--nav-link-color);     /* Navigation text */
+  --color-border: var(--color-panel);              /* Border color (panel divider) */
+  --color-hover: var(--color-secondary-bg);        /* Hover state background */
+
+  /* ===== ACCENT COLORS ===== */
+  --accent-pink: var(--color-accent-pink);
+  --accent-yellow: var(--color-accent-yellow);
+  --accent-purple: var(--color-accent-purple);
+}
+
+/* ===== LIGHT THEME OVERRIDES ===== */
+:root[data-theme="light"] {
+  --color-surface-base: var(--nav-surface);
+  --color-surface: var(--nav-surface);
+  --color-text-primary: var(--nav-link-color);
+  --color-border: var(--color-panel);
+  --color-hover: var(--color-secondary-bg);
+}

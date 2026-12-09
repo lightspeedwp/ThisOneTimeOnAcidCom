@@ -14,20 +14,15 @@
 
 // TOKENS & DESIGN SYSTEM (Foundation Layer)
 @import "./design-tokens";  // ★ MUST come first: defines CSS variable mappings for theme
+@import "./tokens/component-variables.css";  // Bridge: shorthand variables for component CSS modules
 @import "./tokens/content-colors.css";
 @import "./tokens/content-typography.css";
 @import "./tokens/content-layouts.css";
 @import "./tokens/content-interactive.css";
 @import "./tokens/content-animations.css";
 
-/* Theme Layers */
-@import "./themes/light.css";
-@import "./themes/dark.css";
-@import "./themes/dark-extended.css";
-
-/* All Block Styles (103 files) */
-// THEMES (Light/Dark/Extended mode support)
-// Dark theme MUST load AFTER light so it wins cascade when .dark class is present
+/* THEMES (Light/Dark/Extended mode support) */
+/* Dark theme MUST load AFTER light so it wins cascade when .dark class is present */
 @import "./themes/light.scss";
 @import "./themes/dark-extended.scss";
 @import "./themes/dark.scss";  // ★ LAST: Ensures dark theme overrides light on cascade
