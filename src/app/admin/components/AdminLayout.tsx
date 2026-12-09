@@ -9,7 +9,7 @@
  */
 
 import { ReactNode, useState } from 'react';
-import { Menu, LogOut } from 'lucide-react';
+import { List, SignOut } from '@phosphor/react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -53,7 +53,7 @@ export function AdminLayout({
               onClick={() => setSidebarOpen(!sidebarOpen)}
               aria-label="Toggle sidebar"
             >
-              <Menu size={24} />
+              <List size={24} weight="regular" />
             </button>
             <h1 className={styles.title}>{title}</h1>
           </div>
@@ -67,7 +67,7 @@ export function AdminLayout({
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className={styles.dropdownMenu}>
               <DropdownMenuItem onSelect={handleLogout}>
-                <LogOut size={16} className={styles.menuIcon} />
+                <SignOut size={16} weight="regular" className={styles.menuIcon} />
                 Logout
               </DropdownMenuItem>
             </DropdownMenuContent>
