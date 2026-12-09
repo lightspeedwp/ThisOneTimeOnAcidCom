@@ -34,10 +34,18 @@ write guards. Analyze/converge use non-persisting prerequisite resolution;
 converge appends only an approved block after snapshot/branch/path revalidation.
 See `.agents/README.md` for runtime and executable-enforcement limits.
 
+## 👤 Solo Development
+
+**This project is maintained by a single developer (Ash Shaw).** All work is done individually without team coordination. Adjust planning and timelines accordingly:
+- No team handoffs or dependencies
+- Solo code review (self-review before merge)
+- Flexible scheduling (can pause/resume at any time)
+- Prioritize high-impact work over completeness
+
 ## Branch check before work
 
 Follow `AGENTS.md` → **Branch check before every task** before editing files,
-including when invoking Spec Kit skills. Use Ash's exact supplied or approved
+including when invoking Spec Kit skills. Use your exact supplied or approved
 branch name, validate it before creation and validate the checked-out branch
 before edits. Read `.agents/skills/branch-validation/SKILL.md` and
 `.agents/roles/branches-agent.md`; do not create agent/session branch names or
@@ -135,6 +143,45 @@ enabled for commits and pushes.
 - Integration: With media library? Asset rendering in reader context?
 
 **Next:** Schedule Feb 1 research kickoff with Ash
+
+---
+
+### Specification 008: CSS Migration & Page Design Alignment (Phase 2) — Planning ✅
+
+**Status:** 📋 Planning complete (ready for execution Dec 10)  
+**Branch:** `feat/spec-008-css-migration-phase2`  
+**Spec:** `.github/specs/008-css-migration-phase2/`  
+**Solo Developer:** Ash Shaw (solo development approach)
+
+**Timeline (Solo Execution):** 8–10 weeks (Dec 10 – Feb 15)
+- Phase 1 (Week 1): CSS audit + legal pages (20–25h)
+- Phase 2 (Weeks 2–8): Page migrations (40–50 pages, prioritized) (80–100h)
+- Phase 3 (Weeks 9–10): Integration & merge (8–10h)
+- Total: 108–135 hours over 10 weeks
+
+**Prioritization (Solo):**
+- **Tier 1 (Weeks 1–5):** 15 primary pages (homepage, about, contact, legal, journal, events)
+- **Tier 2 (Weeks 6–10):** 25–30 secondary pages (blog, portfolio, archives) — do as time permits
+- **Release:** Tier 1 complete by Jan 15 (v2.0.0 for Spec 005 launch)
+
+**Documentation:**
+- ✅ spec.md (specification)
+- ✅ clarification-resolutions.md (12 Q&As answered)
+- ✅ PARALLEL-EXECUTION-PLAN.md (can adapt for solo)
+- ✅ plan.md (detailed implementation)
+- ✅ tasks.md (41 actionable tasks; pick high-priority first)
+- ✅ CHECKLIST.md (quality validation — APPROVED ✅)
+
+**Solo Approach:**
+- No daily standups; work at your own pace
+- Flexible scheduling (pause/resume as needed)
+- Weekly self-check on Fridays (progress vs. plan)
+- Prioritize Tier 1 (critical path) over Tier 2 (nice-to-have)
+- Build incrementally (merge Tier 1 to main by Jan 15, Tier 2 as bonus)
+
+**Decision:** ✅ **PROCEED with solo execution Dec 10**  
+**Approval:** Locked (Claude + Ash)  
+**Next:** Start Phase 1 (CSS audit) Dec 10; iterate weekly
 
 ---
 
