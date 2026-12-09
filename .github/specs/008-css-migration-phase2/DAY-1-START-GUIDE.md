@@ -20,7 +20,7 @@ Before you start coding, read through this quick overview:
 - Analyzing existing CSS across the codebase
 - Creating a mapping of old CSS → new design tokens
 - Auditing 5 legal pages to understand their styling approach
-- Document findings in `docs/CSS-AUDIT-REPORT.md`
+- Document findings in `.github/reports/CSS-AUDIT-REPORT.md`
 
 **What You're NOT Doing:**
 - Not actually migrating CSS yet (that's Phase 1 completion)
@@ -111,7 +111,7 @@ src/pages/NewsletterPage.css
 
 ### Step 2: Categorize CSS Files (1 hour)
 
-Create a simple table in your notes (or in `docs/CSS-AUDIT-REPORT.md`):
+Create a simple table in your notes (or in `.github/reports/CSS-AUDIT-REPORT.md`):
 
 | File | Type | Purpose | Has Tokens? | Notes |
 |------|------|---------|------------|-------|
@@ -186,7 +186,7 @@ Solution: Extract color values → map to tokens → update theme object
 
 ### Step 5: Create Audit Report (30 min)
 
-Create file: `docs/CSS-AUDIT-REPORT.md`
+Create file: `.github/reports/CSS-AUDIT-REPORT.md`
 
 **Template:**
 ```markdown
@@ -240,7 +240,7 @@ src/app/components/pages/legal/AccessibilityStatementPage.tsx
 - [ ] Any blocker patterns identified
 - [ ] Screenshot 1–2 pages for reference
 
-**Document in:** `docs/LEGAL-PAGES-AUDIT.md`
+**Document in:** `.github/reports/LEGAL-PAGES-AUDIT.md`
 
 ---
 
@@ -256,8 +256,8 @@ npm test
 
 **Step 2: Commit Your Audit Documents**
 ```bash
-git add docs/CSS-AUDIT-REPORT.md
-git add docs/LEGAL-PAGES-AUDIT.md
+git add .github/reports/CSS-AUDIT-REPORT.md
+git add .github/reports/LEGAL-PAGES-AUDIT.md
 git commit -m "docs: Phase 1 audit reports (CSS + legal pages analysis)
 
 Task 1.1 + 2.1 complete:
