@@ -58,6 +58,7 @@ This document defines semantic, framework-agnostic CSS custom property naming co
 ```
 
 ### Mapping (Old → New)
+
 | Old | New |
 |-----|-----|
 | `--wp--preset--color--neon-pink` | `--color-neon-pink` |
@@ -91,6 +92,7 @@ gap: var(--spacing-xs);
 ```
 
 ### Mapping (Old → New)
+
 | Old | New |
 |-----|-----|
 | `--wp--preset--spacing--small` | `--spacing-sm` |
@@ -159,6 +161,7 @@ letter-spacing: var(--letter-spacing-wide);
 ```
 
 ### Mapping (Old → New)
+
 | Old | New |
 |-----|-----|
 | `--wp--preset--font-size--small` | `--font-size-sm` |
