@@ -5,7 +5,7 @@
   align-items: center;
   justify-content: center;
   min-height: calc(100vh - var(--header-height, 80px));
-  padding: 2rem 1rem;
+  padding: var(--spacing-xl) var(--spacing-md);
   background: var(--color-bg-primary);
 }
 
@@ -17,70 +17,70 @@
 }
 
 .thank-you-icon {
-  font-size: 4rem;
+  font-size: var(--font-heading-size-48);
   color: var(--color-neon-yellow, #F4FF3C);
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--spacing-lg);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 80px;
-  height: 80px;
-  border: 2px solid var(--color-neon-yellow, #F4FF3C);
+  width: var(--spacing-80);
+  height: var(--spacing-80);
+  border: var(--spacing-1) solid var(--color-neon-yellow, #F4FF3C);
   border-radius: 50%;
   animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .thank-you-title {
-  font-size: 2rem;
+  font-size: var(--font-heading-size-32);
   font-weight: 700;
   color: var(--color-neon-pink, #FF1493);
-  margin: 1rem 0;
-  line-height: 1.2;
+  margin: var(--spacing-md) 0;
+  line-height: var(--line-height-tight);
 }
 
 .thank-you-content {
-  margin: 2rem 0;
+  margin: var(--spacing-xl) 0;
 }
 
 .thank-you-message {
-  font-size: 1.1rem;
-  line-height: 1.6;
+  font-size: var(--font-body-size-18);
+  line-height: var(--line-height-relaxed);
   color: var(--color-text-primary);
-  margin-bottom: 2rem;
+  margin-bottom: var(--spacing-xl);
 }
 
 .thank-you-steps {
   background: var(--color-bg-secondary);
-  border-radius: 8px;
-  padding: 2rem;
-  margin: 2rem 0;
+  border-radius: var(--spacing-2);
+  padding: var(--spacing-xl);
+  margin: var(--spacing-xl) 0;
   text-align: left;
 }
 
 .thank-you-steps h2 {
-  font-size: 1.3rem;
+  font-size: var(--font-heading-size-24);
   color: var(--color-neon-pink, #FF1493);
-  margin-bottom: 1rem;
+  margin-bottom: var(--spacing-md);
   text-align: center;
 }
 
 .thank-you-steps ol {
   list-style: decimal;
-  margin-left: 2rem;
+  margin-left: var(--spacing-xl);
   color: var(--color-text-primary);
 }
 
 .thank-you-steps li {
-  margin-bottom: 0.75rem;
-  line-height: 1.5;
+  margin-bottom: var(--spacing-3);
+  line-height: var(--line-height-normal);
 }
 
 .thank-you-note {
   background: var(--color-bg-tertiary);
-  border-left: 3px solid var(--color-neon-yellow, #F4FF3C);
-  padding: 1.5rem;
-  margin: 2rem 0;
-  border-radius: 4px;
+  border-left: var(--spacing-1) solid var(--color-neon-yellow, #F4FF3C);
+  padding: var(--spacing-lg);
+  margin: var(--spacing-xl) 0;
+  border-radius: var(--spacing-1);
   text-align: left;
   color: var(--color-text-primary);
 }
@@ -99,18 +99,18 @@
 }
 
 .thank-you-actions {
-  margin: 2rem 0;
+  margin: var(--spacing-xl) 0;
 }
 
 .thank-you-button {
   display: inline-block;
-  padding: 1rem 2rem;
-  font-size: 1rem;
+  padding: var(--spacing-md) var(--spacing-xl);
+  font-size: var(--font-body-size-16);
   font-weight: 600;
   color: var(--color-bg-primary);
   background: var(--color-neon-pink, #FF1493);
   border: none;
-  border-radius: 4px;
+  border-radius: var(--spacing-1);
   cursor: pointer;
   text-decoration: none;
   transition: all 0.3s ease;
@@ -118,7 +118,7 @@
 
 .thank-you-button:hover {
   opacity: 0.9;
-  transform: translateY(-2px);
+  transform: translateY(var(--spacing-1));
 }
 
 .thank-you-button:active {
@@ -147,29 +147,29 @@
 
 @media (max-width: 768px) {
   .thank-you-container {
-    padding: 1rem;
+    padding: var(--spacing-md);
   }
 
   .thank-you-icon {
     width: 60px;
     height: 60px;
-    font-size: 2.5rem;
+    font-size: var(--font-heading-size-24);
   }
 
   .thank-you-title {
-    font-size: 1.5rem;
+    font-size: var(--font-heading-size-24);
   }
 
   .thank-you-message {
-    font-size: 1rem;
+    font-size: var(--font-body-size-16);
   }
 
   .thank-you-steps {
-    padding: 1.5rem;
+    padding: var(--spacing-lg);
   }
 
   .thank-you-button {
-    padding: 0.75rem 1.5rem;
-    font-size: 0.95rem;
+    padding: var(--spacing-3) var(--spacing-lg);
+    font-size: var(--font-body-size-14);
   }
 }
