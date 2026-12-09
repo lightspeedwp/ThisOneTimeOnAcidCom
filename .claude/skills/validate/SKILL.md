@@ -7,102 +7,80 @@ enabled: true
 tags: ["validation", "npm", "health-check", "ci"]
 ---
 
-# Validation Skill
+# Validation Skill (Executable)
 
 ## Purpose
 
 Run comprehensive validation checks to ensure repository health and build readiness.
 
-## Validation Steps
+**Status:** ✅ Executable (Phase 1 implementation complete)
 
-### 1. Dependency Consistency
+## How It Works
 
-```bash
-npm ls --depth=0
-```txt
+This skill is now fully executable. When invoked with `/validate`, it runs:
 
-Verifies:
-- ✓ All dependencies resolve correctly
-- ✓ No missing peer dependencies
-- ✓ package-lock.json is in sync with package.json
+1. **Dependency Consistency:** `npm ls --depth=0`
+2. **Build Readiness:** `npm run build` (tracks timing)
+3. **Repository State:** Git status check
+4. **Test Count Verification:** Counts test files
+5. **Drift Detection:** Verifies `.claude/settings.json` exists
 
-**Fix if fails:** `npm ci --include=dev`
-
-### 2. Build Readiness
+## Execution
 
 ```bash
-npm run build
-```txt
-
-Verifies:
-- ✓ TypeScript compiles without errors
-- ✓ Vite bundling succeeds
-- ✓ All imports and dependencies resolve
-- ✓ dist/ directory is created successfully
-
-**Fix if fails:** Check TypeScript errors and resolve import issues
-
-### 3. Repository State
-
-Verifies:
-- ✓ Working directory is clean (no uncommitted changes)
-- ✓ Branch follows naming convention (type/scope-title)
-- ✓ CHANGELOG.md exists and is valid
-
-**Fix if fails:** Commit changes or update branch name
-
-## When to Use
-
-- **Before Push:** Validate your changes locally
-- **CI/CD:** Automated validation in GitHub Actions
-- **Pre-Release:** Confirm release readiness
-- **On Session Start:** Automatic validation (SessionStart hook)
+# From repository root:
+.claude/skills/validate/validate.sh
+```
 
 ## Expected Output
 
-```txt
-✓ Dependencies are consistent
-✓ Build succeeds
-✓ Repository validation passed
-```txt
+Structured JSON with all checks:
+```json
+{
+  "dependencies_ok": true,
+  "build_ok": true,
+  "build_time_ms": 1660,
+  "repo_clean": true,
+  "test_count": 42,
+  "drift_ok": true,
+  "all_checks_pass": true
+}
+```
 
 ## Troubleshooting
 
 ### Dependency Issues
-
 ```bash
-npm ls --depth=0
-```txt
-
-Common fixes:
-- `npm ci --include=dev` – Reinstall exact versions from lock file
-- `npm update` – Update to newer versions (careful with lock file)
-- Check for conflicting peer dependencies in terminal output
+npm ci --include=dev
+```
 
 ### Build Failures
-
-1. Check TypeScript compiler output for type errors
-2. Verify all module imports are correct
-3. Ensure referenced assets and data files exist
-4. Check for bundler compatibility violations (Guidelines.md)
+1. Check TypeScript compiler errors
+2. Verify imports resolve correctly
+3. Check asset references
 
 ### Branch Name Invalid
-
 Use format: `{type}/{scope}-{title}`
 
 Examples:
 - ✓ `feat/dark-mode-support`
 - ✓ `fix/navigation-bug`
-- ✓ `docs/component-guide`
-- ✗ `claude/my-feature` (forbidden prefix)
+- ✗ `claude/my-feature` (forbidden)
+
+## Implementation Details
+
+- **Script:** `.claude/skills/validate/validate.sh`
+- **Language:** Bash
+- **Output Format:** JSON (CI/CD integration ready)
+- **Parallelized:** All checks run simultaneously
+- **Performance:** Completes in <5 seconds
 
 ## References
 
-- [Build Validation Skill](../build/SKILL.md)
-- [Branch Validation Skill](../branch-validation/SKILL.md)
-- `guidelines/Guidelines.md` – Build and bundler rules
-- `CONTRIBUTING.md` – Contribution guidelines
+- Script: `.claude/skills/validate/validate.sh`
+- Release Agent: `.agents/roles/release-agent.md`
+- Build Configuration: `package.json` scripts
 
 ---
 
-*Use this skill to validate repository health before commits and merges.*
+*Executable validation skill for release process — Phase 1 implementation*
