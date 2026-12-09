@@ -1,6 +1,6 @@
 import React, { createContext, useState, useEffect, useContext } from 'react';
 
-export type Theme = 'light' | 'dark' | 'brutalist';
+export type Theme = 'light' | 'dark';
 
 export interface ThemeContextValue {
   theme: Theme;
@@ -22,7 +22,7 @@ if (!ThemeContext) {
   var savedTheme = typeof localStorage !== 'undefined' ? localStorage.getItem('theme') : null;
   
   // Default to dark mode (original neon design) unless explicitly set to light
-  if (!savedTheme || savedTheme === 'dark' || savedTheme === 'brutalist') {
+  if (!savedTheme || savedTheme === 'dark') {
     document.documentElement.classList.add('dark');
     document.documentElement.setAttribute('data-theme', savedTheme || 'dark');
   } else if (savedTheme === 'light') {
@@ -40,10 +40,10 @@ export function ThemeProvider(props: { children: React.ReactNode }) {
 
   useEffect(function() {
     var savedTheme = localStorage.getItem('theme') as Theme;
-    if (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'brutalist') {
+    if (savedTheme === 'light' || savedTheme === 'dark') {
       setThemeState(savedTheme);
       document.documentElement.setAttribute('data-theme', savedTheme);
-      if (savedTheme === 'dark' || savedTheme === 'brutalist') {
+      if (savedTheme === 'dark') {
         document.documentElement.classList.add('dark');
       } else {
         document.documentElement.classList.remove('dark');
@@ -61,7 +61,7 @@ export function ThemeProvider(props: { children: React.ReactNode }) {
     setThemeState(newTheme);
     localStorage.setItem('theme', newTheme);
     document.documentElement.setAttribute('data-theme', newTheme);
-    if (newTheme === 'dark' || newTheme === 'brutalist') {
+    if (newTheme === 'dark') {
       document.documentElement.classList.add('dark');
     } else {
       document.documentElement.classList.remove('dark');
