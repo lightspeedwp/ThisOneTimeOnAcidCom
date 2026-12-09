@@ -1,14 +1,14 @@
 /* Home Page Styles */
 
 /* ════════════════════════════════════════════════════════════
-   HOMEPAGE SECTION PADDING — Standard Fluid Values
-   Vertical:   clamp(3rem, 1.5rem + 4vw, 5rem)     → var(--spacing-2xl) – 80px
-   Horizontal: clamp(1.5rem, 1.35rem + 0.714vw, 2rem) → var(--spacing-lg) – var(--spacing-xl)
+   HOMEPAGE SECTION PADDING — Design System Tokens
+   Vertical:   var(--spacing-2xl) (48px)
+   Horizontal: var(--spacing-lg) (24px)
    ════════════════════════════════════════════════════════════ */
 
 /* Standard padding for all content sections between hero and footer */
 .home-page-layout > section:not(.hero) {
-  padding: clamp(3rem, 1.5rem + 4vw, 5rem) clamp(1.5rem, 1.35rem + 0.714vw, 2rem);
+  padding: var(--spacing-2xl) var(--spacing-lg);
 }
 
 /* Remove redundant padding from inner container wrappers */
@@ -141,7 +141,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
+  min-height: var(--viewport-height-fullscreen);
   padding: var(--wp--preset--spacing--fluid-lg);
 }
 
@@ -156,7 +156,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
+  min-height: var(--viewport-height-fullscreen);
   padding: var(--wp--preset--spacing--fluid-lg);
 }
 
@@ -198,7 +198,7 @@
 
 .loading-toast__inner {
   background-color: var(--wp--preset--color--neutral-900);
-  color: #fff;
+  color: var(--color-warm-cream);
   padding: var(--wp--preset--spacing--fluid-sm) var(--wp--preset--spacing--fluid-md);
   border-radius: var(--wp--preset--border-radius--full);
   box-shadow: var(--wp--preset--shadow--card);
@@ -220,8 +220,8 @@
 .loading-spinner {
   width: 1rem;
   height: 1rem;
-  border: 2px solid rgb(255 255 255 / 30%);
-  border-top-color: #fff;
+  border: 2px solid rgb(246 242 235 / 30%);
+  border-top-color: var(--color-warm-cream);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }

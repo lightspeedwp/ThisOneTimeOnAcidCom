@@ -239,6 +239,12 @@
   --radius-default: 8px;
   --radius-large: 12px;
   --radius-circle: 50%;
+
+  /* ===== VIEWPORT HEIGHT SCALE (for hero, sections) ===== */
+  --viewport-height-compact: auto;
+  --viewport-height-default: 80vh;
+  --viewport-height-tall: 90vh;
+  --viewport-height-fullscreen: 100vh;
 }
 
 /* ===== ACTIVE ALIASES — light (⚠️ pending; saved preference only) ===== */
