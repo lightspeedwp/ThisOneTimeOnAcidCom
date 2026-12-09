@@ -25,6 +25,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Waitlist Thank-You Page** — New confirmation page component (`WaitlistThankYouPage.tsx`) with responsive design, success messaging, and next-steps guidance. Added `/waitlist/thank-you` route to handle post-signup redirects. Aligns waitlist, newsletter, and read-the-draft form flows with consistent confirmation pattern across all subscription types.
+
 ### Fixed
 
 - **Component CSS Variables Bridge** — Resolved 27 undefined CSS variables by creating a component-variable bridge and fixing the stylesheet import chain. Navigation, drawers, and all CSS modules now render correctly.
