@@ -1,23 +1,22 @@
 # Specification 008: SASS Design System Migration — Task Breakdown
 
-**Status:** Draft  
+**Status:** Ready for Implementation  
 **Owner:** @ashley  
-**Created:** 2026-12-02  
+**Created:** 2026-12-09  
 **Branch:** `feat/sass-design-system-migration`
 
 ---
 
 ## Overview
 
-This document breaks down the 4-phase implementation plan into actionable tasks with:
-- Specific work items (5–10 hours each)
-- Dependencies and blockers
-- Acceptance criteria
-- Story point estimates
-- Assignment recommendations
+This document breaks down the extended 4-phase implementation plan into 28 actionable tasks with:
+- Live site design audit + token extraction + SCSS setup (Phase 1)
+- Gradual migration + page design alignment (Phase 2, 3 parallel tracks)
+- Governance & validation (Phase 3)
+- Documentation & rollout (Phase 4)
 
-**Total Tasks:** 24  
-**Total Estimated Effort:** 130 hours (~65 story points)
+**Total Tasks:** 28  
+**Total Estimated Effort:** ~153 person-hours over 6–8 weeks
 
 ---
 
