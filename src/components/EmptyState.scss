@@ -17,14 +17,14 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: $spacing-12 $spacing-8;
+  padding: var(--spacing-2xl) var(--spacing-lg);
   min-height: 400px;
-  color: $color-secondary-text-dark;
+  color: var(--color-secondary-text);
 }
 
 .empty-state-icon {
-  font-size: $font-heading-size-48;
-  margin-bottom: $spacing-12;
+  font-size: var(--font-heading-size-48);
+  margin-bottom: var(--spacing-2xl);
   display: block;
   animation: float 3s ease-in-out infinite;
 }
@@ -46,26 +46,26 @@
 }
 
 .empty-state-title {
-  margin: 0 0 $spacing-6 0;
-  font-size: $font-heading-size-40;
-  font-weight: $font-heading-weight-700;
-  color: $color-primary-text-dark;
-  line-height: $line-height-tight;
+  margin: 0 0 var(--spacing-sm) 0;
+  font-size: var(--font-heading-size-40);
+  font-weight: var(--font-heading-weight-700);
+  color: var(--color-primary-text);
+  line-height: var(--line-height-tight);
 }
 
 .empty-state-message {
-  margin: 0 0 $spacing-8 0;
-  font-size: $font-body-size-18;
-  color: $color-secondary-text-dark;
-  line-height: $line-height-normal;
+  margin: 0 0 var(--spacing-lg) 0;
+  font-size: var(--font-body-size-18);
+  color: var(--color-secondary-text);
+  line-height: var(--line-height-normal);
   max-width: 400px;
 }
 
 .empty-state-hint {
-  margin: 0 0 $spacing-16 0;
-  font-size: $font-body-size-14;
-  color: $color-tertiary-text-dark;
-  line-height: $line-height-normal;
+  margin: 0 0 var(--spacing-xl) 0;
+  font-size: var(--font-body-size-14);
+  color: var(--color-tertiary-text);
+  line-height: var(--line-height-normal);
   max-width: 400px;
   font-style: italic;
 }
@@ -73,54 +73,54 @@
 .empty-state-action {
   display: flex;
   justify-content: center;
-  gap: $spacing-8;
+  gap: var(--spacing-lg);
   flex-wrap: wrap;
 }
 
 .empty-state-button {
   min-width: 200px;
-  min-height: $spacing-20;
-  padding: $spacing-6 $spacing-12;
-  background-color: $color-accent-pink;
-  color: $color-warm-cream;
+  min-height: 44px;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--button-bg-primary);
+  color: var(--button-text-primary);
   border: none;
-  border-radius: $radius-sm;
-  font-size: $font-body-size-16;
-  font-weight: $font-ui-weight-600;
+  border-radius: var(--radius-default);
+  font-size: var(--font-body-size-16);
+  font-weight: var(--font-ui-weight-600);
   cursor: pointer;
   text-decoration: none;
-  transition: all $transition-duration-normal;
+  transition: all var(--nav-transition);
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
 .empty-state-button:hover {
-  background-color: lighten($color-accent-pink, 15%);
-  box-shadow: $shadow-md;
+  background-color: var(--button-bg-primary-hover);
+  box-shadow: var(--card-shadow-hover);
 }
 
 .empty-state-button:active {
-  background-color: darken($color-accent-pink, 10%);
+  background-color: var(--button-bg-primary-active);
 }
 
 /* Mobile */
 @media (max-width: 767px) {
   .empty-state {
-    padding: $spacing-12 $spacing-8;
+    padding: var(--spacing-2xl) var(--spacing-lg);
     min-height: 300px;
   }
 
   .empty-state-icon {
-    font-size: $font-heading-size-48;
+    font-size: var(--font-heading-size-48);
   }
 
   .empty-state-title {
-    font-size: $font-heading-size-32;
+    font-size: var(--font-heading-size-32);
   }
 
   .empty-state-message {
-    font-size: $font-body-size-16;
+    font-size: var(--font-body-size-16);
   }
 
   .empty-state-button {
@@ -132,18 +132,18 @@
 /* Dark Mode */
 @media (prefers-color-scheme: dark) {
   .empty-state {
-    color: $color-secondary-text-dark;
+    color: var(--color-secondary-text);
   }
 
   .empty-state-title {
-    color: $color-primary-text-dark;
+    color: var(--color-primary-text);
   }
 
   .empty-state-message {
-    color: $color-secondary-text-dark;
+    color: var(--color-secondary-text);
   }
 
   .empty-state-hint {
-    color: $color-tertiary-text-dark;
+    color: var(--color-tertiary-text);
   }
 }

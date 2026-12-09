@@ -224,6 +224,27 @@
   --form-input-error-border: var(--form-input-error-border-dark);
   --form-input-error-text: var(--form-input-error-text-dark);
   --form-input-placeholder: var(--form-input-placeholder-dark);
+
+  /* ===== SPACING SCALE ===== */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+
+  /* ===== BORDER RADIUS ===== */
+  --radius-none: 0px;
+  --radius-tight: 4px;
+  --radius-default: 8px;
+  --radius-large: 12px;
+  --radius-circle: 50%;
+
+  /* ===== VIEWPORT HEIGHT SCALE (for hero, sections) ===== */
+  --viewport-height-compact: auto;
+  --viewport-height-default: 80vh;
+  --viewport-height-tall: 90vh;
+  --viewport-height-fullscreen: 100vh;
 }
 
 /* ===== ACTIVE ALIASES — light (⚠️ pending; saved preference only) ===== */
