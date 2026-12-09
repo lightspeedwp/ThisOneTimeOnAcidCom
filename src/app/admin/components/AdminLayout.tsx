@@ -9,7 +9,7 @@
  */
 
 import { ReactNode, useState } from 'react';
-import { List, SignOut } from '@phosphor-icons/react';
+import { List, SignOut } from '@phosphor/react';
 import {
   DropdownMenu,
   DropdownMenuContent,

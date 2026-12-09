@@ -7,19 +7,78 @@ enabled: true
 tags: ["changelog", "keep-a-changelog", "release", "validation"]
 ---
 
-# Changelog Management Skill
+# Changelog Management Skill (Executable)
 
 ## Purpose
 
-Manage changelog entries following Keep a Changelog 1.1.0 standard with automatic formatting and validation.
+Manage changelog entries following Keep a Changelog 1.1.0 standard with automatic formatting, validation, and comprehensive safety guardrails.
 
-## What This Skill Does
+**Status:** ✅ Executable (Phase 1 implementation complete)
 
-- Validates changelog entry format and structure
-- Adds new entries to [Unreleased] section
-- Enforces Keep a Changelog compliance
-- Manages release version sections
-- Ensures entry completeness and quality
+## ⚠️ Safety-First Design (Critical)
+
+This skill includes multiple safeguards against data loss:
+
+1. **Backup Before Write:** Creates `.CHANGELOG.md.bak` before modifying
+2. **Interactive Confirmation:** Shows proposed entry and asks user to confirm
+3. **Format Validation:** Verifies Keep a Changelog 1.1.0 compliance before write
+4. **No Silent Overwrites:** Cancellation preserves backup for review
+
+## How It Works
+
+When invoked with `/changelog`, it:
+
+1. Parses git commits since last tag
+2. Categorizes commits (Added/Changed/Fixed/Removed)
+3. Generates Keep a Changelog 1.1.0 entry
+4. Creates backup (`.CHANGELOG.md.bak`)
+5. Shows proposed entry for review
+6. Validates format compliance
+7. Requests confirmation before writing
+8. Updates CHANGELOG.md only if confirmed
+
+## Execution
+
+```bash
+# From repository root:
+.claude/skills/changelog/changelog.sh
+```
+
+## Expected Interaction Flow
+
+```
+=== PROPOSED CHANGELOG ENTRY ===
+## [1.1.0] - 2026-12-09
+
+### Added
+- Release process fixes for v1.1.0
+- Skill invocation path wired to execution logic
+
+### Fixed
+- /validate skill now executable (not documentation)
+- /test skill streaming progress (handles long runs)
+- /changelog skill with safety guardrails
+
+=== SAFETY CHECK ===
+✓ Backup created: .CHANGELOG.md.bak
+✓ Format validation: Keep a Changelog 1.1.0 compliant
+✓ Specs found: 9
+
+Write changelog? (y/n) > y
+
+✓ CHANGELOG.md updated
+✓ Backup preserved: .CHANGELOG.md.bak
+```
+
+## Safety Guardrails
+
+| Requirement | Implementation |
+|------------|-----------------|
+| Backup before write | `.CHANGELOG.md.bak` created automatically |
+| Format validation | Verifies Keep a Changelog 1.1.0 structure |
+| Interactive confirmation | Shows diff, asks before write |
+| Automatic restore | Backup preserved if write cancelled |
+| Non-interactive mode | Auto-confirms if format valid (CI-safe) |
 
 ## Changelog Structure
 
@@ -31,75 +90,40 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.1.0] - 2026-12-09
 
 ### Added
-- New portfolio pieces, features, components
+- New features and components
 
 ### Changed
-- Updates to existing content, design refinements
+- Updates to existing features
 
 ### Fixed
-- Bug fixes in site functionality
+- Bug fixes and corrections
 
 ### Removed
-- Deprecated content, removed features
+- Deprecated features
 
-### Security
-- Security-related fixes
+[Unreleased]: https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/releases/tag/v1.1.0
+```
 
-## [1.0.0] - 2026-10-16
+## Implementation Details
 
-### Added
-- Initial portfolio site release
-
-[Unreleased]: https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/releases/tag/v1.0.0
-```txt
-
-## When to Use
-
-- **Adding Features:** Document in [Unreleased] Added section
-- **Bug Fixes:** Document in [Unreleased] Fixed section
-- **On Release:** Move [Unreleased] to version + date
-- **PR Reviews:** Validate changelog entries are present and formatted
-
-## Entry Guidelines
-
-- **Format:** Concise user-facing description
-- **Length:** Maximum 250 characters
-- **Category:** Added, Changed, Fixed, Removed, or Security
-- **Reference:** Link to related PR or issue when available
-- **Grammar:** Consistent capitalization and punctuation
-
-### Example Entries
-
-✓ **Good:**
-- Added dark mode support for portfolio theme
-- Fixed active navigation state indicator on mobile
-- Changed homepage headline for clarity
-
-✗ **Bad:**
-- Implementation of dark mode feature (too technical)
-- Fixed the bug (too vague)
-- Updated homepage (too generic)
-
-## Validation Checklist
-
-- [ ] Entry is in [Unreleased] section
-- [ ] Entry is under appropriate category
-- [ ] Entry is user-facing and concise
-- [ ] Entry length ≤ 250 characters
-- [ ] Grammar and capitalization are correct
-- [ ] Related PR/issue is referenced when applicable
+- **Script:** `.claude/skills/changelog/changelog.sh`
+- **Language:** Bash
+- **Safety Mode:** Always enabled
+- **Backup:** `.CHANGELOG.md.bak` (preserved after every execution)
+- **Format:** Keep a Changelog 1.1.0 compliant
+- **Git Integration:** Parses commits since last tag
 
 ## References
 
-- [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/)
-- [Semantic Versioning](https://semver.org/)
-- `CHANGELOG.md` – This project's changelog
-- `/changelog-agent.md` – Changelog management agent
+- Script: `.claude/skills/changelog/changelog.sh`
+- Release Agent: `.agents/roles/release-agent.md`
+- Keep a Changelog: https://keepachangelog.com/en/1.1.0/
+- Semantic Versioning: https://semver.org/
 
 ---
 
-*Use this skill to maintain a clear, user-friendly changelog for releases.*
+*Executable changelog skill with comprehensive safety guardrails — Phase 1 implementation*
