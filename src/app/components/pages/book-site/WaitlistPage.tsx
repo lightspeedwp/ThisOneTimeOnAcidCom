@@ -39,8 +39,9 @@ export function WaitlistPage() {
     var particles = makeConfetti();
     setConfetti(particles);
     var timer = setTimeout(function() { setConfetti([]); }, 3500);
-    return function() { clearTimeout(timer); };
-  }, [submitted]);
+    var redirectTimer = setTimeout(function() { navigate('/waitlist/thank-you'); }, 2000);
+    return function() { clearTimeout(timer); clearTimeout(redirectTimer); };
+  }, [submitted, navigate]);
 
   function handleWaitlist(e) {
     if (e && e.preventDefault) e.preventDefault();
@@ -96,8 +97,8 @@ export function WaitlistPage() {
                 React.createElement("path", { d: "M20 32 l10 10 l14 -18" })
               )
             ),
-            React.createElement("h2", { className: "heading-section waitlist-success__heading" }, "Thank you."),
-            React.createElement("p", { className: "text-body waitlist-success__message" }, "Your submission has been received. Newsletter subscription requires explicit consent through double opt-in and is separate from reader access.")
+            React.createElement("h2", { className: "heading-section waitlist-success__heading" }, "You're on the list!"),
+            React.createElement("p", { className: "text-body waitlist-success__message" }, "Redirecting to your confirmation page...")
           )
         )
       )
