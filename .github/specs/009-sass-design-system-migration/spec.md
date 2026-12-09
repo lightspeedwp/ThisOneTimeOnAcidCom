@@ -17,21 +17,25 @@ Migrate ThisOneTimeOnAcidCom's CSS to SASS/SCSS with strict design system govern
 ## Vision & Goals
 
 **Vision:**  
-A single source of truth for design tokens (colors, spacing, typography, shadows) where the design system is **enforced at build time**, not maintained by hand.
+Align the GitHub codebase design with the live production site while establishing a single source of truth for design tokens (colors, spacing, typography, shadows) where the design system is **enforced at build time**, not maintained by hand.
 
 **Goals:**
-1. 🎯 Eliminate manual CSS maintenance burden
-2. 🎯 Prevent inconsistent token usage across components
-3. 🎯 Enable rapid design system updates (single point of change)
-4. 🎯 Establish governance rules that fail the build if violated
-5. 🎯 Maintain 100% visual parity with current shadcn/ui theme
+1. 🎯 Audit live site (https://thisonetimeonacid.com) CSS and design to identify drift from GitHub version
+2. 🎯 Create missing pages (/terms, /privacy) and update existing pages to match live design
+3. 🎯 Eliminate manual CSS maintenance burden
+4. 🎯 Prevent inconsistent token usage across components
+5. 🎯 Enable rapid design system updates (single point of change)
+6. 🎯 Establish governance rules that fail the build if violated
+7. 🎯 Achieve **100% visual parity with live production site** (not just shadcn/ui theme)
 
 ---
 
 ## Problem Statement
 
 **Current State:**
-- CSS is hand-written in `src/styles/default-shadcn-theme.css`
+- **Design Drift:** Live production site (https://thisonetimeonacid.com) has evolved CSS and pages not reflected in GitHub codebase
+- **Missing Pages:** Live site includes /terms, /privacy pages that don't exist in GitHub
+- **CSS Governance:** CSS is hand-written in `src/styles/default-shadcn-theme.css`
 - No programmatic enforcement of design tokens (colors, spacing, typography)
 - Magic numbers and undeclared color values scattered across components
 - Risk of inconsistent values being introduced by developers
@@ -40,19 +44,24 @@ A single source of truth for design tokens (colors, spacing, typography, shadows
 - Design updates require manual edits across multiple files
 
 **Pain Points:**
+- GitHub version doesn't match live production (visual/functional drift)
+- Pages created on live site not documented or tracked in GitHub
 - Developers don't know which colors are "approved" vs. one-off overrides
 - No clear token taxonomy or naming conventions
 - Shadow definitions, border radii, and other tokens lack governance
 - CSS-in-JS and scoped styles make token reuse difficult
 - No way to enforce "use the token system or fail CI/CD"
+- User flows (read-the-draft, waitlist, newsletter) may differ from live
 
 **Desired State:**
+- GitHub codebase reflects live site design and pages (single source of truth)
 - All CSS is generated from SASS/SCSS token system
 - Design tokens (colors, spacing, typography, shadows) live in a single SCSS file
 - Linting rules enforce token usage (e.g., no hardcoded colors)
 - Build fails if CSS violates token constraints
 - Developers have clear, documented patterns for extending the design system
 - Design changes update once, everywhere
+- Live site visual parity maintained as development continues
 
 ---
 
@@ -60,14 +69,23 @@ A single source of truth for design tokens (colors, spacing, typography, shadows
 
 ### In Scope ✅
 
-1. **SASS/SCSS Structure**
+1. **Live Site Design Audit & Reference**
+   - **NEW:** Capture live https://thisonetimeonacid.com as design baseline
+   - **NEW:** Audit live site CSS values (colors, spacing, typography, shadows)
+   - **NEW:** Document live site design tokens and compare to GitHub version
+   - **NEW:** Identify design drift and gaps between live and GitHub
+   - **NEW:** Responsive breakpoint analysis (mobile, tablet, desktop)
+   - **NEW:** Animation and interaction inspection from live site
+   - Create live site design reference document (screenshots, token mapping)
+
+2. **SASS/SCSS Structure**
    - Migrate `src/styles/default-shadcn-theme.css` → SASS structure
    - Create `src/styles/tokens/` directory for centralized token definitions
    - Establish SCSS variable naming conventions (e.g., `$color-primary`, `$spacing-unit`)
    - Create mixin library for common patterns (buttons, cards, responsive layouts)
 
-2. **Design Tokens**
-   - **Colors:** Primary, secondary, accent, backgrounds, borders, text (map all current shadcn values)
+3. **Design Tokens**
+   - **Colors:** Primary, secondary, accent, backgrounds, borders, text (map from live + GitHub values)
    - **Spacing:** Base unit (8px), scale factors (0.5x to 4x)
    - **Typography:** Font sizes, weights, line heights, letter spacing
    - **Shadows:** Box shadows (depth levels 1–4)
@@ -75,25 +93,35 @@ A single source of truth for design tokens (colors, spacing, typography, shadows
    - **Z-index:** Layer system for stacking contexts
    - **Transitions:** Standard easing functions and durations
 
-3. **Token Governance**
+4. **Page Creation & Design Alignment**
+   - **NEW:** Create `/terms` page matching live site design
+   - **NEW:** Create `/privacy` page matching live site design
+   - **NEW:** Update `/read-the-draft` and `/read-the-draft/thank-you` to match live design
+   - **NEW:** Update `/waitlist` and `/waitlist/thank-you` to match live design
+   - **NEW:** Update `/newsletter` and fix `/newsletter/thank-you` 404
+   - Ensure visual parity with live site (responsive design, animations, spacing)
+   - Test all pages across mobile, tablet, desktop breakpoints
+
+5. **Token Governance**
    - Create `src/styles/_tokens.scss` as single source of truth
    - Document token taxonomy (clear naming: color, spacing, typography, shadow, etc.)
    - Establish add/modify/deprecate process for new tokens
    - Create SCSS linter rules (stylelint + custom rules)
 
-4. **Build Validation**
+6. **Build Validation**
    - Integrate stylelint to enforce token usage
    - Fail build if CSS contains hardcoded colors (not from token)
    - Fail build if CSS uses undeclared spacing values
    - Custom validator to audit generated CSS for compliance
 
-5. **Documentation**
+7. **Documentation**
    - `src/styles/README.md` documenting token system and usage patterns
    - Examples for each token type (colors, spacing, typography)
    - Guidelines for extending the design system
+   - Live site design reference guide
    - Deprecation and migration guide for future updates
 
-6. **Build Chain Integration**
+8. **Build Chain Integration**
    - Update `package.json` scripts to compile SCSS → CSS
    - Configure stylelint with design system rules
    - Add pre-commit hook to lint styles
@@ -118,17 +146,27 @@ A single source of truth for design tokens (colors, spacing, typography, shadows
 
 |---|-----------|-------------|-----------|
 
-| 1 | All CSS generated from SASS | No hand-written CSS rules outside token system | ✓ |
+| 1 | Live site design captured | Reference screenshots + token mapping for https://thisonetimeonacid.com | ✓ |
 
-| 2 | Zero visual regression | Pixel-perfect visual match with current shadcn theme | ✓ |
+| 2 | Missing pages created | `/terms` and `/privacy` pages created and styled | ✓ |
 
-| 3 | Tokens centralized | All design values live in `src/styles/_tokens.scss` | ✓ |
+| 3 | Existing pages aligned | `/read-the-draft`, `/waitlist`, `/newsletter` match live design | ✓ |
 
-| 4 | Build fails on non-compliance | CI rejects CSS with hardcoded values or missing tokens | ✓ |
+| 4 | All CSS generated from SASS | No hand-written CSS rules outside token system | ✓ |
 
-| 5 | Linting enforced | Pre-commit hook runs stylelint; developers can't bypass | ✓ |
+| 5 | Zero visual regression | Pixel-perfect visual match with **live production site** | ✓ |
 
-| 6 | Token taxonomy documented | README explains naming conventions and usage patterns | ✓ |
+| 6 | Tokens centralized | All design values live in `src/styles/_tokens.scss` | ✓ |
+
+| 7 | Build fails on non-compliance | CI rejects CSS with hardcoded values or missing tokens | ✓ |
+
+| 8 | Linting enforced | Pre-commit hook runs stylelint; developers can't bypass | ✓ |
+
+| 9 | Token taxonomy documented | README explains naming conventions and usage patterns | ✓ |
+
+| 10 | Responsive design verified | All pages tested across mobile (< 768px), tablet (768–1023px), desktop (≥ 1024px) | ✓ |
+
+| 11 | Animations/interactions documented | Live site interactions (transitions, hover states) captured and reproduced | ✓ |
 
 ### Non-Functional Criteria
 
@@ -253,25 +291,34 @@ $shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
 
 ### Implementation Phases
 
-1. **Phase 1: Token Extraction & SCSS Structure**
-   - Audit current CSS to extract all color, spacing, typography values
+1. **Phase 1: Live Site Audit + Token Extraction & SCSS Structure**
+   - **NEW:** Capture live https://thisonetimeonacid.com as design reference
+   - **NEW:** Audit live site CSS values (colors, spacing, typography, shadows, animations)
+   - **NEW:** Responsive breakpoint analysis and interaction inspection
+   - Audit current GitHub CSS to extract all color, spacing, typography values
+   - Create token alignment report (live → GitHub mapping, identify gaps)
    - Create `_tokens.scss` with all design values as SASS variables
    - Create mixin library for reusable patterns
    - Set up build to compile SCSS
 
-2. **Phase 2: Gradual Migration**
-   - Migrate core styles (base, typography, colors)
-   - Test visual regression
+2. **Phase 2: Gradual Migration + Page Design Alignment**
+   - Migrate core styles (base, typography, colors) to SCSS
+   - **NEW:** Create missing pages in parallel: `/terms`, `/privacy`
+   - **NEW:** Update existing pages in parallel: `/read-the-draft`, `/waitlist`, `/newsletter` (and fix thank-you pages)
+   - Ensure all pages match live design (responsive, animations, spacing)
+   - Test visual parity against live site (not just current GitHub version)
    - Set up stylelint with initial rules
 
 3. **Phase 3: Governance & Validation**
    - Add strict linting rules (no hardcoded colors, etc.)
    - Configure build validation
    - Add pre-commit hook
+   - Validate all pages against responsive breakpoints
 
 4. **Phase 4: Documentation & Rollout**
    - Write token documentation
    - Create examples for developers
+   - Write live site design reference guide
    - Merge to `main` with CI/CD validation
 
 ---

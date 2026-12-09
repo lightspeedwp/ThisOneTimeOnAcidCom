@@ -21,18 +21,21 @@ Migrate ThisOneTimeOnAcidCom's CSS to SASS/SCSS with strict design system govern
 
 ## Phased Approach
 
-### Phase 1: Foundation & Token Extraction (Week 1–2)
-**Goal:** Set up SCSS structure and extract all design tokens from current CSS  
-**Effort:** ~40 hours  
-**Risk:** Low (no breaking changes; parallel work with current CSS)
+### Phase 1: Live Site Audit + Token Extraction & SCSS Structure (Week 1–2)
+**Goal:** Capture live site design as baseline; set up SCSS structure; extract all design tokens  
+**Effort:** ~50 hours  
+**Risk:** Low (audit is read-only; SCSS setup has zero breaking changes)
 
 #### Deliverables
+- ✅ Live site design captured (responsive screenshots at 3 breakpoints)
+- ✅ Live site CSS audit complete (colors, spacing, typography, shadows, animations)
+- ✅ Design token mapping report (live → GitHub naming convention, gaps identified)
 - ✅ SCSS tooling installed (`sass` package)
 - ✅ SCSS file structure created (`src/styles/`)
 - ✅ All design tokens extracted → `_tokens.scss`
 - ✅ Mixin library created (`_mixins.scss`)
 - ✅ Build chain compiles SCSS → CSS without errors
-- ✅ Zero visual regression verified
+- ✅ Zero visual regression verified against live site
 
 #### Key Files
 ```text
@@ -48,37 +51,102 @@ src/styles/
 ```text
 
 #### Milestones
-1. **M1.1:** SCSS tooling setup
+1. **M1.1:** Live site design audit (NEW)
+   - Capture responsive screenshots of live https://thisonetimeonacid.com (desktop, tablet, mobile)
+   - Audit live CSS values: colors, spacing, typography, shadows, animations
+   - Document all hover states, transitions, and animations with timings
+   - Create design token mapping report (live values → proposed SCSS naming)
+   - **Success Criteria:** Live site design fully captured; token mapping complete with zero gaps
+
+2. **M1.2:** SCSS tooling setup
    - Add `sass` to devDependencies
    - Verify Vite compiles `.scss` files
    - Create build output directory
    - **Success Criteria:** `npm run build` produces valid CSS
 
-2. **M1.2:** Token extraction
+3. **M1.3:** Token extraction & naming
    - Audit `default-shadcn-theme.css` for all token values
-   - Create token inventory (colors, spacing, typography, etc.)
+   - Merge token values from live site audit (M1.1) with GitHub values
+   - Create unified token inventory (colors, spacing, typography, shadows, animations)
    - Define token naming convention (e.g., `$color-{semantic}-{scale}`)
-   - **Success Criteria:** All 150+ CSS values → SCSS variables
+   - **Success Criteria:** All 150+ CSS values + live site values → SCSS variables
 
-3. **M1.3:** SCSS structure setup
+4. **M1.4:** SCSS structure setup
    - Create `_tokens.scss` with all extracted values
    - Create `_base.scss` with global styles
-   - Create `_mixins.scss` with reusable patterns
+   - Create `_mixins.scss` with reusable patterns (including responsive breakpoint mixin)
    - Create index file that imports all partials
-   - **Success Criteria:** Builds successfully; compiles to identical CSS as before
+   - **Success Criteria:** Builds successfully; compiles to match live site design
 
-4. **M1.4:** Visual regression testing
-   - Run site locally; compare with current CSS
-   - Screenshot key pages (header, buttons, cards, forms, etc.)
-   - Pixel-perfect verification
-   - **Success Criteria:** 0 visual differences
+5. **M1.5:** Visual regression testing
+   - Run site locally; compare compiled SCSS output with live site (not just current GitHub)
+   - Screenshot key pages at 3 breakpoints (desktop, tablet, mobile)
+   - Pixel-perfect verification against live site
+   - **Success Criteria:** 0 visual differences from live production site
 
 ---
 
-### Phase 2: Build Configuration & Token Linting (Week 2–3)
-**Goal:** Add build-time validation to enforce token usage  
-**Effort:** ~30 hours  
-**Risk:** Medium (requires careful linting rule configuration)
+### Phase 2: Gradual Migration + Page Design Alignment (Week 2–3)
+**Goal:** Migrate CSS to SCSS; create missing pages; update existing pages to match live site design  
+**Effort:** ~60 hours  
+**Risk:** Medium (parallel page work requires coordination; visual regressions possible)
+
+#### Deliverables
+- ✅ CSS fully migrated from `default-shadcn-theme.css` to `default-shadcn-theme.scss`
+- ✅ `/terms` page created matching live site design
+- ✅ `/privacy` page created matching live site design
+- ✅ `/read-the-draft` and `/read-the-draft/thank-you` updated to match live design
+- ✅ `/waitlist` and `/waitlist/thank-you` updated to match live design
+- ✅ `/newsletter` and fixed `/newsletter/thank-you` routing
+- ✅ All pages styled with SCSS tokens (zero hardcoded values)
+- ✅ All 897 token violations identified and tracked (for Spec 009)
+
+#### Key Files
+```text
+src/styles/default-shadcn-theme.scss  ← CSS migrated to SCSS
+src/pages/TermsPage.tsx               ← New terms page
+src/pages/PrivacyPage.tsx             ← New privacy page
+src/pages/ReadTheDraftPage.tsx        ← Updated with live design
+src/pages/WaitlistPage.tsx            ← Updated with live design
+src/pages/NewsletterPage.tsx          ← Updated with live design
+```text
+
+#### Milestones
+1. **M2.1:** Gradual CSS migration (Track A)
+   - Create `default-shadcn-theme.scss` from `.css`
+   - Migrate color styles → use `$color-*` tokens (zero hardcoded colors)
+   - Migrate typography styles → use token variables
+   - Migrate spacing & layout styles → use `$spacing-*` tokens
+   - Migrate component-specific styles (buttons, cards, forms)
+   - **Success Criteria:** All CSS migrated; zero hardcoded values outside tokens
+
+2. **M2.2:** Create new pages (Track B — Parallel)
+   - Create `/terms` page matching live site design and styling
+   - Create `/privacy` page matching live site design and styling
+   - Responsive testing (mobile, tablet, desktop)
+   - **Success Criteria:** Both pages created; visual parity with live site at all breakpoints
+
+3. **M2.3:** Update existing pages (Track C — Parallel)
+   - Update `/read-the-draft` and thank-you page to match live design
+   - Update `/waitlist` and thank-you page to match live design
+   - Fix `/newsletter/thank-you` routing (currently 404)
+   - Update `/newsletter` page to match live design
+   - Responsive testing (mobile, tablet, desktop)
+   - **Success Criteria:** All 5 pages updated; visual parity with live site at all breakpoints
+
+4. **M2.4:** Integration & validation
+   - Build verification: zero SCSS compilation errors
+   - Visual regression testing: all pages match live site at 3 breakpoints
+   - Performance validation: bundle size ≤ 2% increase
+   - Token violation audit: document all 897 violations (Spec 009 input)
+   - **Success Criteria:** All tracks integrated; zero regressions; build passes
+
+---
+
+### Phase 3: Governance & Validation (Week 3–4)
+**Goal:** Enforce design system compliance; prevent style drift; set up pre-commit hooks  
+**Effort:** ~25 hours  
+**Risk:** Medium (linting rules must be carefully balanced to avoid false positives)
 
 #### Deliverables
 - ✅ stylelint configured with custom rules
@@ -86,140 +154,96 @@ src/styles/
 - ✅ Build fails on undeclared spacing values
 - ✅ Pre-commit hook runs linting (developers can't bypass)
 - ✅ CI/CD validation step added to workflows
+- ✅ All 897 token violations documented and tracked
 
 #### Key Files
 ```text
-.stylelintrc.json          ← Linting configuration
-scripts/stylelint-custom.js  ← Custom rules for token enforcement
-package.json               ← Scripts updated with lint commands
-.github/workflows/         ← CI/CD updated with validation step
+.stylelintrc.json                 ← Linting configuration
+scripts/validate-css-tokens.ts    ← Custom token enforcement rules
+.lefthook.yml                     ← Pre-commit hook configuration
+.github/workflows/                ← CI/CD updated with validation step
 ```text
 
 #### Milestones
-1. **M2.1:** stylelint setup
+1. **M3.1:** stylelint setup
    - Install `stylelint` + `stylelint-config-standard-scss`
-   - Create `.stylelintrc.json` configuration
-   - Configure basic CSS linting rules
-   - **Success Criteria:** `npm run lint:css` runs without errors
+   - Create `.stylelintrc.json` with standard SCSS rules
+   - Configure basic CSS linting (selector nesting, declarations, etc.)
+   - **Success Criteria:** `npm run lint:css` runs without errors on current codebase
 
-2. **M2.2:** Custom token enforcement rules
-   - Create custom rule: "Colors must reference `$color-*` tokens"
-   - Create custom rule: "Spacing must reference `$spacing-*` tokens"
-   - Create custom rule: "Font sizes must reference `$font-size-*` tokens"
+2. **M3.2:** Custom token enforcement rules
+   - Create rule: "Colors must reference `$color-*` tokens (or use in _tokens.scss)"
+   - Create rule: "Spacing must reference `$spacing-*` tokens (or use in _tokens.scss)"
+   - Create rule: "Font sizes must reference `$font-size-*` tokens (or use in _tokens.scss)"
+   - Audit generated CSS for 897 token violations (input for Spec 009)
    - Add documentation for each rule
-   - **Success Criteria:** Linting detects hardcoded values
+   - **Success Criteria:** Linter detects hardcoded values; 897 violations catalogued
 
-3. **M2.3:** CI/CD integration
-   - Add `npm run lint:css` to GitHub Actions workflows
+3. **M3.3:** Pre-commit hook & CI/CD integration
+   - Add `npm run lint:css` to pre-commit hook (Lefthook)
+   - Add validation to GitHub Actions workflows
    - Fail build if linting errors detected
-   - Add pre-commit hook (Lefthook) to lint before commit
-   - **Success Criteria:** CI/CD enforces token compliance; developers alerted on violation
+   - **Success Criteria:** Pre-commit blocks commits with violations; CI/CD enforces compliance
 
-4. **M2.4:** Validation testing
-   - Intentionally add hardcoded color; verify build fails
-   - Intentionally add hardcoded spacing; verify build fails
+4. **M3.4:** Validation testing
+   - Intentionally add hardcoded color; verify linter catches it
+   - Intentionally add hardcoded spacing; verify linter catches it
    - Verify pre-commit hook blocks commits with violations
    - **Success Criteria:** Governance rules enforced end-to-end
 
 ---
 
-### Phase 3: Documentation & Developer Guidelines (Week 3–4)
-**Goal:** Document token system and establish clear patterns for extending design system  
+### Phase 4: Documentation & Rollout (Week 4)
+**Goal:** Create comprehensive documentation; merge to main; tag release  
 **Effort:** ~20 hours  
-**Risk:** Low (documentation-heavy phase)
+**Risk:** Low (documentation and final validation before merge)
 
 #### Deliverables
-- ✅ `src/styles/README.md` with token taxonomy and usage patterns
-- ✅ Examples for each token type (colors, spacing, typography, shadows)
-- ✅ Guidelines for adding new tokens (clear process)
-- ✅ Deprecation and migration guide
-- ✅ IDEs configured for SCSS variable autocomplete
-- ✅ Token reference documentation (generated or manual)
+- ✅ Comprehensive token documentation (`src/styles/README.md` + `TOKENS.md`)
+- ✅ Live site design reference guide (`.github/specs/.../LIVE-SITE-DESIGN-REFERENCE.md`)
+- ✅ CHANGELOG.md updated with Spec 008 release notes
+- ✅ Pull request created on `main` with QA + code review sign-off
+- ✅ Branch merged to `main`
+- ✅ Release tag created (v1.0.0 or appropriate version)
+- ✅ CLAUDE.md updated with completion status
 
 #### Key Files
 ```text
-src/styles/README.md                      ← Comprehensive token guide
-src/styles/DEPRECATIONS.md                ← Deprecation tracker
-docs/DESIGN_SYSTEM.md                     ← Design system overview
-.vscode/scss.code-snippets               ← IDE snippets for common tokens
+src/styles/README.md              ← Comprehensive token guide + examples
+src/styles/TOKENS.md              ← Token catalog (colors, spacing, typography, etc.)
+.github/specs/009-sass-design-system-migration/LIVE-SITE-DESIGN-REFERENCE.md
+                                  ← Live site design decisions and audit results
+CHANGELOG.md                       ← Release notes for Spec 008
+CLAUDE.md                          ← Updated Active Initiatives
 ```text
 
 #### Milestones
-1. **M3.1:** Token taxonomy documentation
-   - Document all token categories (colors, spacing, typography, shadows, etc.)
-   - Explain naming conventions (why `$color-primary-500` vs `$color-primary`)
-   - Create token inventory with descriptions
-   - Add examples of when to use each token
-   - **Success Criteria:** Developers understand token system without asking
+1. **M4.1:** Documentation finalization
+   - Write comprehensive token documentation (catalog all tokens with usage examples)
+   - Create live site design reference guide (audit results + design decisions)
+   - Update CHANGELOG.md with Spec 008 completion and version bump
+   - **Success Criteria:** All tokens documented; rationale clear; documentation is helpful
 
-2. **M3.2:** Usage patterns & examples
-   - Create examples: "How to add a new color token"
-   - Create examples: "How to extend spacing scale"
-   - Create examples: "How to deprecate an old token"
-   - Add code snippets showing before/after
-   - **Success Criteria:** Developers can self-serve for common tasks
+2. **M4.2:** Final QA & validation
+   - Full site visual regression testing (all pages at 3 breakpoints)
+   - Performance validation: build time, bundle size, CSS delivery
+   - Accessibility audit: no contrast or semantic regressions
+   - 897 token violations final audit (input for Spec 009)
+   - **Success Criteria:** 0 bugs; performance acceptable; all metrics within targets
 
-3. **M3.3:** IDE & tooling support
-   - Create SCSS variable autocomplete snippets
-   - Configure VS Code IntelliSense for token discovery
-   - Add JSDoc comments in `_tokens.scss` for IDE tooltips
-   - Document IDE setup in README
-   - **Success Criteria:** Developers see autocomplete for `$color-`, `$spacing-`, etc.
+3. **M4.3:** PR creation & merge
+   - Create draft PR from `feat/sass-design-system-migration` → `main`
+   - Detailed description: spec link, changes summary, testing evidence
+   - Request code review from lead
+   - Address all feedback; mark ready for merge
+   - Merge to `main` (squash or rebase)
+   - **Success Criteria:** PR reviewed + approved; CI checks all green; merged
 
-4. **M3.4:** Deprecation process documentation
-   - Create `DEPRECATIONS.md` template and instructions
-   - Document 12-month removal timeline
-   - Create migration guide example
-   - Add stylelint rule to warn on deprecated token usage
-   - **Success Criteria:** Clear process for managing token lifecycle
-
----
-
-### Phase 4: Team Launch & Handoff (Week 4)
-**Goal:** Deploy to production, train team, monitor for issues  
-**Effort:** ~15 hours  
-**Risk:** Low (mostly communication and monitoring)
-
-#### Deliverables
-- ✅ Branch merged to `main` with PR + QA sign-off
-- ✅ Team trained on new token system
-- ✅ Documentation linked from README
-- ✅ Monitoring in place (CI/CD validation running)
-- ✅ Post-launch support checklist complete
-
-#### Milestones
-1. **M4.1:** Pre-launch QA & final review
-   - Full site testing (all pages, components, responsive breakpoints)
-   - Performance benchmarking (compare build time before/after)
-   - Bundle size analysis (CSS size impact)
-   - Accessibility audit (no contrast or semantic changes)
-   - **Success Criteria:** 0 bugs; performance & bundle size acceptable
-
-2. **M4.2:** PR creation & code review
-   - Create draft PR on `main` with:
-     - Detailed description of changes
-     - Link to spec 008 and clarifications
-     - Testing evidence (screenshots, performance data)
-     - Migration guide for review
-   - Request review from @ashley and architecture team
-   - Address review comments and iterate
-   - **Success Criteria:** PR approved; all CI checks pass
-
-3. **M4.3:** Team training & communication
-   - Hold 30-min team sync on new token system
-   - Walk through token documentation
-   - Demo IDE support and autocomplete
-   - Answer questions and clarify guidelines
-   - Post training materials in team wiki/docs
-   - **Success Criteria:** Team feels confident using new system
-
-4. **M4.4:** Merge & monitor
-   - Merge PR to `main`
-   - Deploy to staging/production
-   - Monitor CI/CD for linting violations
-   - Track any emerging issues or questions
-   - Create post-launch runbook for common questions
-   - **Success Criteria:** Smooth deployment; no production issues
+4. **M4.4:** Release & documentation
+   - Create Git tag (e.g., v1.0.0)
+   - Publish GitHub Release with notes
+   - Update CLAUDE.md Active Initiatives (mark Spec 008 as Complete)
+   - **Success Criteria:** Release published; CLAUDE.md updated; handoff complete
 
 ---
 
@@ -403,28 +427,35 @@ npm run build
 
 ## Timeline & Resource Allocation
 
-### Sprint Allocation (4 weeks)
+### Sprint Allocation (6–8 weeks)
 
-**Week 1–2: Phase 1 (Foundation)**
-- Developer: 40 hours (full-time, 1 person)
-- QA: 8 hours (visual regression testing)
-- Architect: 4 hours (review & guidance)
+**Week 1–2: Phase 1 (Live Site Audit + Token Setup)**
+- Designer/QA: 12 hours (live site audit, screenshots, animation inspection)
+- Developer: 35 hours (token extraction, SCSS setup, build config)
+- Architect: 3 hours (review & guidance)
 
-**Week 2–3: Phase 2 (Linting & Build)**
-- Developer: 30 hours (tooling setup & rules)
-- DevOps: 4 hours (CI/CD integration)
-- Architect: 2 hours (review)
+**Week 2–3: Phase 2 (Migration + Page Alignment)**
+- Developer: 40 hours (CSS migration, page updates, styling)
+- Designer/QA: 8 hours (live site comparison, page design audit)
+- QA: 10 hours (visual regression testing at 3 breakpoints)
+- Architect: 2 hours (review & coordination)
 
-**Week 3–4: Phase 3 (Documentation)**
-- Technical Writer: 20 hours (documentation)
-- Developer: 4 hours (code examples & snippets)
+**Week 3–4: Phase 3 (Governance & Validation)**
+- Developer: 20 hours (stylelint setup, custom rules, CI/CD integration)
+- QA: 2 hours (rule validation testing)
+- Architect: 1 hour (review)
 
-**Week 4: Phase 4 (Launch)**
-- QA: 10 hours (pre-launch testing)
-- Developer: 5 hours (PR review & merge)
-- Team Lead: 3 hours (training & communication)
+**Week 4: Phase 4 (Documentation & Rollout)**
+- Developer: 10 hours (documentation, CHANGELOG, token guide)
+- Designer/QA: 2 hours (live site reference doc)
+- QA: 5 hours (final validation, performance testing)
+- Lead: 3 hours (PR review, merge, release tag)
 
-**Total: 130 hours (~1.5 people for 4 weeks)**
+**Total: ~153 hours over 6–8 weeks**
+- Developer: ~105 hours (primary contributor)
+- Designer/QA: ~22 hours (audit + page alignment)
+- QA Lead: ~17 hours (testing + validation)
+- Architect/Lead: ~9 hours (review + coordination)
 
 ---
 
@@ -476,11 +507,13 @@ npm run build
 
 After planning, these questions move to **tasks.md** for detailed task breakdown:
 
-1. **Token Inventory:** Which existing CSS values are tokens vs. utilities? (e.g., is `--spacing-0.5` a token or computed?)
-2. **Migration Strategy:** Should we keep old `default-shadcn-theme.css` during transition, or remove it immediately?
-3. **Testing Coverage:** Should we add automated visual regression tests (Chromatic, Percy, etc.) or rely on manual testing?
-4. **Team Bandwidth:** Who will own each phase? Can work happen in parallel?
-5. **Breaking Changes:** Are there any CSS specificity or cascade changes that might affect components?
+1. **Live Site Audit Tooling:** Browser-based tool (Playwright + visual diff) or manual screenshot + CSS DevTools inspection?
+2. **Page Content Capture:** Should page content be copied from live site, or only styling? How to handle markdown/data-driven content?
+3. **Newsletter `/thank-you` Issue:** Is this a routing problem or missing page? Requires investigation in Phase 2.1.
+4. **Migration Path:** Keep old `default-shadcn-theme.css` during Phase 2.1, or delete immediately after migration?
+5. **Token Violation Audit:** How to systematically audit and document all 897 violations for Spec 009 input (Phase 2.4)?
+6. **Testing Strategy:** Manual visual testing at 3 breakpoints, or add automated visual regression (Playwright snapshots)?
+7. **Linting Rule Balance:** How strict should token rules be? Allow some exceptions (e.g., in `_tokens.scss`, `_mixins.scss`)?
 
 ---
 
@@ -537,6 +570,6 @@ After planning, these questions move to **tasks.md** for detailed task breakdown
 
 ---
 
-**Plan Version:** 1.0  
-**Last Updated:** 2026-12-02  
+**Plan Version:** 2.0 (Extended with Live Site Design Alignment)
+**Last Updated:** 2026-12-09  
 **Author:** Claude Haiku 4.5

@@ -212,24 +212,165 @@ $color-primary-500: #0070f3;  // New standard
 
 ---
 
+---
+
+## NEW Clarifications: Live Site Design Alignment (Dec 9, 2026)
+
+**Context:** Spec 008 extended to integrate live site CSS audit and page design alignment work.
+
+---
+
+### ❓ Question 5: Live Site Design Reference Capture
+
+**Original Question:**  
+> Should we capture live site design as reference screenshots/specs first?
+
+**Decision:** ✅ **YES** — Capture live site design reference before SASS migration
+
+**Implementation (Phase 1):**
+1. Take responsive screenshots of live https://thisonetimeonacid.com
+   - Desktop (≥ 1024px)
+   - Tablet (768–1023px)
+   - Mobile (< 768px)
+2. Extract all CSS values from live site (colors, spacing, typography, shadows)
+3. Document live site design tokens and animation/interaction specs
+4. Create token alignment report (live values → GitHub token mapping)
+5. Store reference in `.github/specs/009-sass-design-system-migration/live-site-reference/`
+
+**Rationale:**
+- Live site is source of truth for current production design
+- Reference screenshots ensure visual parity goal is measurable
+- Token mapping identifies gaps between GitHub and production
+
+---
+
+### ❓ Question 6: Handling Design Drift (Live vs. Staging)
+
+**Original Question:**  
+> How do we handle live site CSS that may differ from current GitHub?
+
+**Decision:** ✅ **Compare live production to staging/current display, align to live**
+
+**Approach:**
+- **Source of Truth:** Live https://thisonetimeonacid.com (current production)
+- **Comparison Baseline:** Current Vercel staging/GitHub version (which displays incorrectly)
+- **Alignment Target:** Match live site design exactly (GitHub → live visual parity)
+- Document any discrepancies found in audit report
+- Prioritize reproducing live site design in SCSS migration
+
+**Rationale:**
+- Live site reflects current user experience
+- GitHub version may have display issues; align to working production
+- Single source of truth simplifies development
+
+---
+
+### ❓ Question 7: Page Creation Priority (Sequential vs. Parallel)
+
+**Original Question:**  
+> Priority: Create new pages first, then update existing? Or parallel?
+
+**Decision:** ✅ **PARALLEL** — Create new pages and update existing simultaneously
+
+**Implementation (Phase 2):**
+
+**New Pages (Parallel Track A):**
+- `/terms` — capture from live site, implement in SCSS
+- `/privacy` — capture from live site, implement in SCSS
+
+**Existing Pages (Parallel Track B):**
+- `/read-the-draft` + `/read-the-draft/thank-you`
+- `/waitlist` + `/waitlist/thank-you`
+- `/newsletter` (fix `/newsletter/thank-you` 404)
+
+**Rationale:**
+- Parallel work reduces overall Phase 2 timeline
+- Both tracks use same token system (SCSS)
+- Responsive testing and validation happens for all pages together
+- 897 token violations tracked across all pages simultaneously (Spec 009 prerequisite)
+
+---
+
+### ❓ Question 8: Responsive Design & Animation Inspection
+
+**Original Question:**  
+> Should design audit include responsive breakpoints and animation inspection?
+
+**Decision:** ✅ **YES** — Full responsive + animation inspection (Phase 1 Audit)
+
+**Implementation (Phase 1 Audit):**
+
+**Responsive Breakpoints:**
+- Mobile (< 768px): Navigation, layout, spacing adjustments
+- Tablet (768–1023px): Medium layout, touch targets, spacing
+- Desktop (≥ 1024px): Full layout, inline navigation, expanded features
+
+**Animation & Interaction Inspection:**
+- Hover states (buttons, links, navigation items)
+- Transitions (fade-ins, slides, opacity changes)
+- Duration and easing (match to tokens like `$transition-fast`, `$transition-normal`)
+- Mobile-specific interactions (tap states, drawer animations)
+
+**Documentation Format (in live-site-reference/):**
+```markdown
+# Live Site Animation Reference
+
+## Navigation Drawer (Mobile)
+- Trigger: Toggle button click
+- Animation: Slide from right, 300ms ease-out
+- Backdrop: Fade in, 200ms ease-in
+- Interactions: Close on link click, ESC key
+
+## Buttons
+- Hover: Slight darken + shadow increase
+- Active: Darken more + no shadow
+- Disabled: 50% opacity
+- Transition: 150ms ease-in-out
+```
+
+**Rationale:**
+- Animations are design system component (not just colors/spacing)
+- Responsive breakpoints critical for Phase 2 success criteria
+- Full audit in Phase 1 prevents rework in Phase 2
+
+---
+
+## Updated Decisions Summary
+
+| Question | Decision | Phase | Locked |
+|----------|----------|-------|--------|
+| **1. SASS Compiler** | Use `sass` (Dart) | MVP (1) | ✅ |
+| **2. JS Token Export** | Yes, Phase 2 | 2 | ✅ |
+| **3. Component Scoping** | Global SCSS (Phase 1) | 1 | ✅ |
+| **4. Deprecation** | Comments + migration guide | 1 | ✅ |
+| **5. Live Site Reference** | Yes, capture before migration | 1 | ✅ LOCKED (Dec 9) |
+| **6. Design Drift Handling** | Align GitHub to live production | 1–2 | ✅ LOCKED (Dec 9) |
+| **7. Page Creation** | Parallel (new + existing) | 2 | ✅ LOCKED (Dec 9) |
+| **8. Responsive + Animation** | Full inspection in Phase 1 audit | 1 | ✅ LOCKED (Dec 9) |
+
+---
+
 ## Remaining Open Questions for /speckit-plan
 
 After clarification, these questions move to **plan.md** for detailed design:
 
-1. **SCSS Linting Rules:** Which stylelint rules enforce token usage? (e.g., no hardcoded colors)
-2. **Token Naming Convention:** Detailed prefix/suffix system (e.g., `$color-{semantic}-{scale}`)
-3. **Build Validation:** Which tokens go in `_tokens.scss` vs. inline? (e.g., utility mixins)
-4. **Migration Path:** How to gradually migrate existing CSS without breaking builds?
-5. **Documentation Format:** TypeDoc-generated token docs, or manual README?
+1. **Live Site Audit Tooling:** Browser-based screenshot tool or manual Playwright + visual diff?
+2. **SCSS Linting Rules:** Which stylelint rules enforce token usage? (e.g., no hardcoded colors)
+3. **Token Naming Convention:** Detailed prefix/suffix system for animations (e.g., `$transition-{speed}`)
+4. **Build Validation:** Which tokens go in `_tokens.scss` vs. inline? (e.g., utility mixins)
+5. **Migration Path:** How to gradually migrate existing CSS + new pages without breaking builds?
+6. **Documentation Format:** TypeDoc-generated token docs, or manual README + live-site-reference guide?
+7. **Page 404 Fix:** Investigation scope for `/newsletter/thank-you` routing issue in Phase 2?
 
 ---
 
 ## Next Steps
 
-✅ **Clarifications Complete** — All 4 questions resolved  
-⏭️ **Next:** Run `/speckit-plan` to design detailed implementation strategy
+✅ **Clarifications Complete** — All 8 questions resolved  
+✅ **Spec.md Updated** — Phases, goals, success criteria, scope expanded  
+⏭️ **Next:** Run `/speckit-plan` to design detailed implementation strategy with timeline + task breakdown
 
 ---
 
 **Signed off:** Claude Haiku 4.5  
-**Date:** 2026-12-02
+**Date:** 2026-12-09
