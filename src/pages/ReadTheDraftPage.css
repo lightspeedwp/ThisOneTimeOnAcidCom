@@ -37,14 +37,14 @@
 
 /* Cover */
 .rtd-cover {
-  width: 150px;
-  height: 220px;
+  width: var(--spacing-37);
+  height: var(--spacing-55);
   background: linear-gradient(135deg, var(--color-accent-purple) 0%, var(--color-accent-purple) 100%);
   border-radius: var(--spacing-xs);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 3rem;
+  font-size: var(--font-heading-size-48);
   box-shadow: var(--shadow-md);
   flex-shrink: 0;
 }
@@ -59,14 +59,14 @@
   font-size: var(--font-size-xl);
   font-weight: 700;
   color: var(--color-foreground);
-  line-height: 1.2;
+  line-height: var(--line-height-tight);
 }
 
 .rtd-subtitle {
   margin: 0 0 var(--spacing-md) 0;
   font-size: var(--font-size-lg);
   color: var(--color-muted-foreground);
-  line-height: 1.6;
+  line-height: var(--line-height-normal);
   font-weight: 500;
 }
 
@@ -74,7 +74,7 @@
   margin: 0;
   font-size: var(--font-size-base);
   color: var(--color-foreground);
-  line-height: 1.6;
+  line-height: var(--line-height-normal);
 }
 
 /* Error Section */
@@ -91,7 +91,7 @@
   margin: 0 0 var(--spacing-sm) 0;
   color: var(--color-destructive);
   font-size: var(--font-size-sm);
-  line-height: 1.5;
+  line-height: var(--line-height-normal);
 }
 
 .rtd-error p:last-child {
@@ -120,7 +120,7 @@
   font-size: var(--font-size-lg);
   font-weight: 600;
   color: var(--color-foreground);
-  line-height: 1.3;
+  line-height: var(--line-height-tight);
 }
 
 .teaser-content {
@@ -130,7 +130,7 @@
   border-radius: var(--spacing-xs);
   margin-bottom: var(--spacing-xl);
   font-size: var(--font-size-sm);
-  line-height: 1.8;
+  line-height: var(--line-height-relaxed);
   color: var(--color-foreground);
   max-height: 300px;
   overflow-y: auto;
@@ -162,7 +162,7 @@
   padding: var(--spacing-sm) 0;
   font-size: var(--font-size-sm);
   color: var(--color-foreground);
-  line-height: 1.6;
+  line-height: var(--line-height-normal);
 }
 
 .rtd-info li:before {
@@ -189,9 +189,9 @@
   }
 
   .rtd-cover {
-    width: 180px;
-    height: 260px;
-    font-size: 3.5rem;
+    width: var(--spacing-45);
+    height: var(--spacing-65);
+    font-size: var(--font-heading-size-56);
   }
 
   .rtd-pitch h1 {
@@ -218,9 +218,9 @@
   }
 
   .rtd-cover {
-    width: 200px;
-    height: 290px;
-    font-size: 4rem;
+    width: var(--spacing-50);
+    height: var(--spacing-72);
+    font-size: var(--font-heading-size-64);
   }
 
   .rtd-pitch h1 {
