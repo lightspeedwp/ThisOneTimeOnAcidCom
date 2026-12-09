@@ -13,7 +13,7 @@
 ### Track A: CSS Migration (M2.1) — 20 hours
 **Goal:** Migrate `default-shadcn-theme.css` → SCSS with 100% token compliance
 
-**Current Status:** ⏳ Starting  
+**Current Status:** ⏳ 3/6 files complete (50%)  
 **Owner:** Dev  
 **Deliverable:** `src/styles/default-shadcn-theme.scss` with zero hardcoded values
 
@@ -40,7 +40,12 @@
 ### Track B: New Pages (M2.2) — 10 hours
 **Goal:** Verify `/terms` and `/privacy` pages match live site design
 
-**Current Status:** ⏳ ACTIVE — 0% complete  
+**Current Status:** ⏳ ACTIVE — 100% Token Compliant (Utility Classes)
+**Finding:** Both TermsPage & PrivacyPage use global utility classes (no separate CSS files)
+  - Classes: `.page-layout`, `.section`, `.section__container`, `.heading-hero`, `.text-lead`, etc.
+  - All styled via global SCSS tokens (design system handles styling)
+  - No hardcoded values to migrate
+  - Action: Verify visual design matches live site at 3 breakpoints  
 **Owner:** Dev  
 **Files:**
 - `src/app/components/pages/book-site/TermsPage.tsx` (exists)
@@ -69,7 +74,17 @@
 ### Track C: Page Updates (M2.3) — 20 hours
 **Goal:** Update 5 existing pages to match live site design
 
-**Current Status:** ⏳ ACTIVE — 0% complete  
+**Current Status:** ⏳ ACTIVE — 100% Routing Verified ✅
+**Finding:** All routes configured and working correctly
+  - `/read-the-draft` → ReadTheDraftPage ✅
+  - `/read-the-draft/thank-you` → ReadTheDraftThankYouPage ✅
+  - `/newsletter` → NewsletterPage ✅
+  - `/newsletter/thank-you` → NewsletterThankYouPage ✅
+  - `/waitlist` → WaitlistPage ✅
+  - `/waitlist/thank-you` → WaitlistThankYouPage ✅
+  - `/ebook` → EbookPage ✅
+  - **No routing fixes needed**
+  - Action: Update page designs to match live site  
 **Owner:** Dev  
 **Files:**
 1. `src/pages/ReadTheDraftPage.tsx` (exists)
