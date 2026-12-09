@@ -386,6 +386,54 @@
   --color-text-fine: var(--wp--preset--color--text-fine);
   --font-heading: var(--wp--preset--font-family--heading);
   --font-body: var(--wp--preset--font-family--body);
+
+  /* ═══════════════════════════════════════════════════════════════
+     SPEC 010: SEMANTIC TOKEN ALIASES (Phase 2 — Modernization)
+     Maps WordPress preset variables to semantic token names
+     Enables safe migration in Phases 3–5
+     ═══════════════════════════════════════════════════════════════ */
+
+  /* COLOR ALIASES — Semantic Names → WordPress Presets */
+  --color-neon-pink: var(--wp--preset--color--neon-pink);
+  --color-neon-yellow: var(--wp--preset--color--neon-yellow);
+  --color-neon-magenta: var(--wp--preset--color--neon-magenta);
+  --color-uv-violet: var(--wp--preset--color--uv-violet);
+  --color-dark-purple: var(--wp--preset--color--dark-purple);
+  --color-dark-charcoal: var(--wp--preset--color--dark-charcoal);
+  --color-warm-cream: var(--wp--preset--color--warm-cream);
+  --color-warm-tan: var(--wp--preset--color--warm-tan);
+  --color-warm-brown: var(--wp--preset--color--warm-brown);
+
+  /* SPACING ALIASES — Semantic Names → WordPress Presets */
+  --spacing-xs: var(--wp--preset--spacing--10);
+  --spacing-sm: var(--wp--preset--spacing--20);
+  --spacing-md: var(--wp--preset--spacing--30);
+  --spacing-lg: var(--wp--preset--spacing--40);
+  --spacing-xl: var(--wp--preset--spacing--50);
+  --spacing-2xl: var(--wp--preset--spacing--60);
+  --spacing-3xl: var(--wp--preset--spacing--70);
+  --spacing-4xl: var(--wp--preset--spacing--80);
+
+  /* TYPOGRAPHY SIZE ALIASES — Semantic Names → WordPress Presets */
+  --font-size-xs: var(--wp--preset--font-size--100);
+  --font-size-sm: var(--wp--preset--font-size--200);
+  --font-size-base: var(--wp--preset--font-size--300);
+  --font-size-lg: var(--wp--preset--font-size--400);
+  --font-size-xl: var(--wp--preset--font-size--500);
+  --font-size-2xl: var(--wp--preset--font-size--600);
+  --font-size-3xl: var(--wp--preset--font-size--700);
+
+  /* TYPOGRAPHY FAMILY ALIASES — Semantic Names → WordPress Presets */
+  --font-heading: var(--wp--preset--font-family--heading);
+  --font-body: var(--wp--preset--font-family--body);
+  --font-mono: var(--wp--preset--font-family--monospace);
+
+  /* NOTES FOR PHASE 3–5 MIGRATION
+     - Use new semantic names (--spacing-sm, --color-neon-pink, etc.) in all new CSS
+     - Old WordPress names (--wp--preset--*) continue to work via these aliases
+     - Gradual migration keeps codebase stable and testable
+     - See: .github/specs/010-css-token-modernization/ for details
+  */
 }
 
 html,
