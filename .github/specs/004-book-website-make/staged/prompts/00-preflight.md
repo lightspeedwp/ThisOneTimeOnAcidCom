@@ -32,8 +32,9 @@ RETURN
 A. Make snapshot: branch, local commit, shallow/grafted status, relation to
    GitHub main (state "not established" where unknown). Credits only if
    directly verifiable.
-B. Parity table: reference path | actual Make path | active consumer |
-   status | relevant difference.
+| B. Parity table: reference path | actual Make path | active consumer |
+
+| status | relevant difference. |
 C. Instruction conflicts.
 D. Differences from sources.md §2 repository facts.
 E. Blockers and proposed next stage (normally 01).
@@ -50,8 +51,7 @@ BASE-02: no file changed; next stage proposed, not started.
 STOP after the report. Do not output "Commit to GitHub".
 For this read-only stage, protocol steps 6–10 and the step 12 checkpoint
 lines do not apply; this override takes precedence.
-```
-
+```text
 ```text
 PROTOCOL (applies to this stage; self-contained)
 1. Goal and stage are named above. Do only this stage.
@@ -70,7 +70,9 @@ PROTOCOL (applies to this stage; self-contained)
 9. After approval, re-read affected files before writing.
 10. If source changed materially since the preview, stop for revised approval.
 11. Perform only checks Ash authorised; report results as passed / failed /
-    Not run. Separate static, calculated, runtime and deployment evidence.
+```text
+Not run. Separate static, calculated, runtime and deployment evidence.
+```text
 12. Report actual changed files and results, then stop at the checkpoint:
     - all required checks passed or exceptions explicitly accepted, no
       blocking findings → list changed files, checks, exceptions, target
@@ -86,4 +88,4 @@ change dependencies, provision providers, upload media, change credentials,
 edit governance/workflows/skills/guidelines, change Linear records.
 Make's current source is the editing target, not the product or design
 authority. Use UK English. Do not invent biography, media, rights or credits.
-```
+```text

@@ -6,7 +6,8 @@ consistency, integration dependencies, and cross-cutting enforcement.
 
 **Created**: 2026-10-17
 
-**Feature**: [spec.md](../spec.md) | [plan.md](../plan.md) |
+| **Feature**: [spec.md](../spec.md) | [plan.md](../plan.md) |
+
 [tasks.md](../tasks.md)
 
 **Note**: This custom checklist tests the quality of requirements themselves,

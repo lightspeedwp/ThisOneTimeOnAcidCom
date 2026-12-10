@@ -173,8 +173,7 @@ Link: https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/pull/630
 1. **Create feature branch** from `main`:
 ```bash
    git checkout -b docs/spec-004-phase9-remaining main
-```
-
+```text
 2. **Execute tasks T063–T074** in order (some can be parallel):
    - **Sequential dependencies**: T066 → T067 → T068 (task structure cleanup)
    - **Parallel-safe**: T063, T064, T065, T069, T070, T071, T072, T073, T074
@@ -193,8 +192,7 @@ Link: https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/pull/630
 ```bash
    git push -u origin docs/spec-004-phase9-remaining
    gh pr create --draft --title "refactor(spec-004): Phase 9 Convergence (T063–T074) — file exports, task closure, and state finalization"
-```
-
+```text
 ### Key Files to Reference
 
 - **spec.md** — Current specification state; update Assumptions, Deliverables, Next Steps
@@ -254,8 +252,7 @@ git push -u origin docs/spec-004-phase9-remaining
 
 # Create PR (after all tasks)
 gh pr create --draft --title "refactor(spec-004): Phase 9 Convergence (T063–T074) — file exports, task closure, and state finalization"
-```
-
+```text
 ---
 
 **Next Chat Prompt**: See PHASE_9_CONTINUATION_PROMPT.txt for quick-start version.

@@ -3,10 +3,13 @@
 ## Specification Context
 
 | Field | Value |
+
 | --- | --- |
 | Spec ID | 008 |
+
 | Feature | Collaboration Tools |
 | Status | Decision documentation (pre-specification) |
+
 | Upstream Dependencies | Spec 005 (Reader Access), Spec 006 (Session Management) |
 | Created | 2026-12-03 |
 
@@ -184,14 +187,19 @@ If Spec 006 or a future monetization spec introduces freemium paywall with featu
 ## Decision Dependencies Summary
 
 | Cascade | From Spec | To Spec 007 | Constraint | Status |
+
 |---------|-----------|------------|-----------|--------|
 | RBAC model | 005.2 | 007.1 | Extend 4-role standard | Locked (from Spec 005) |
+
 | Session lifecycle | 006.1 | 007.3 | 30-day rolling window | Locked (from Spec 006) |
 | Access control | 005.1 | 007.2 | Email verification required | Locked (from Spec 005) |
+
 | Comment moderation | 005.5 | 007.4 | Moderation queue applies | Locked (from Spec 005) |
 | Session termination | 006.1 | 007.3 | Expiry = auto-revoke access | Locked (from Spec 006) |
+
 | Personalization | 006.2 | 007.5 | Privacy-respecting discovery | To clarify |
 | Workflow states | 005.4 | 007.6 | Align with Spec 005 states | To clarify |
+
 | Freemium paywall | Future | 007.2 | Gates collaboration access? | Blocked (depends on Spec 006 Phase 2) |
 
 ---

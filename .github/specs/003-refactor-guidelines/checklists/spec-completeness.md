@@ -4,7 +4,7 @@
 
 **Validation Method:** Unit tests for specification requirements (not implementation)
 
-**Created:** 2026-10-25 | **Reviewer:** [Owner/Team]
+| **Created:** 2026-10-25 | **Reviewer:** [Owner/Team] |
 
 ---
 
@@ -41,7 +41,7 @@
 ## Constraint & Limitation Coverage
 
 - [ ] **CHK016** All constraints from § Scope & Constraints are reflected in at least one acceptance criterion or gate requirement
-- [ ] __CHK017__ Preservation rules specify _what_ is preserved (e.g., "all unique safeguards") and reference examples (e.g., "see G042 bundler guards")
+- [ ] **CHK017** Preservation rules specify _what_ is preserved (e.g., "all unique safeguards") and reference examples (e.g., "see G042 bundler guards")
 - [ ] **CHK018** Skill reuse requirement (§ Scope & Constraints) maps to at least one task that validates existing skill compatibility
 - [ ] **CHK019** Non-destructive consolidation principle is defined operationally (not just stated philosophically)
 - [ ] **CHK020** "Protected-file approval requirement" (D0) has a specific reference (e.g., "AGENTS.md § 331–343", "locked-files-guard tool")
@@ -80,7 +80,7 @@
 
 ## Specification Scope Boundaries
 
-- [ ] __CHK036__ Specification distinguishes between _this refactor_ (scope) and _future work_ (out of scope) for 33 N-documents
+- [ ] **CHK036** Specification distinguishes between _this refactor_ (scope) and _future work_ (out of scope) for 33 N-documents
 - [ ] **CHK037** Application code changes are explicitly listed as out of scope with at least one example (e.g., "TS/TSX/CSS changes")
 - [ ] **CHK038** CMS migration is mentioned as out of scope; specification does not assume CMS role or feature
 - [ ] **CHK039** PWA/service-worker creation is mentioned as out of scope (if applicable to project)
@@ -123,11 +123,11 @@
 **Checklist Status:**
 - **Completeness:** 0 of 45 items verified — pending
 - **Blocking Issues:** Unresolved — see blockers above; further assessment pending
-- **Non-Blocking Recommendations:** ___ (logged for future reference)
+- **Non-Blocking Recommendations:** _** (logged for future reference)
 - **Approved for Phase 2:** No — pending validation, scope reconciliation, and owner decisions
 
-**Reviewer:** ________________________  **Date:** __________
+**Reviewer:** **____________________**  **Date:** **________
 
 ---
 
-_Checklist template: Specification Completeness | Part of TOA-358 Requirements-Quality Validation_
+| _Checklist template: Specification Completeness | Part of TOA-358 Requirements-Quality Validation_ |

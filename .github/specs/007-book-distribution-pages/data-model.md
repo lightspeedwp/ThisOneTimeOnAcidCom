@@ -26,18 +26,25 @@ Represents an email subscription to the newsletter or read-the-draft list.
 ### Fields
 
 | Field | Type | Required | Max Length | Notes |
+
 |-------|------|----------|-----------|-------|
 | `id` | UUID | Yes | - | Auto-generated primary key |
+
 | `email` | String | Yes | 255 | Unique per source (see constraints) |
 | `first_name` | String | No | 100 | Optional display name |
+
 | `source` | Enum | Yes | - | One of: `newsletter`, `waitlist`, `read-the-draft` |
 | `status` | Enum | Yes | - | One of: `pending`, `active`, `unsubscribed` |
+
 | `verification_token` | String | No | 64 | 32+ character hex string, only for pending status |
 | `verification_token_expires_at` | Timestamp | No | - | 24 hours from creation |
+
 | `subscribed_at` | Timestamp | Yes | - | ISO 8601 format, UTC |
 | `verified_at` | Timestamp | No | - | Timestamp when status changed to `active` |
+
 | `unsubscribed_at` | Timestamp | No | - | Timestamp when status changed to `unsubscribed` |
 | `mailgun_member_id` | String | No | 128 | Reference to Mailgun mailing list member |
+
 | `metadata` | Object | No | - | Additional tags (e.g., `{"signup_page": "/newsletter"}`) |
 
 ### Constraints
@@ -61,8 +68,7 @@ CHECK(source IN ('newsletter', 'waitlist', 'read-the-draft'));
 
 -- Subscribed_at must be before verified_at
 CHECK(subscribed_at < verified_at OR verified_at IS NULL);
-```
-
+```text
 ### Lifecycle State Diagram
 
 ```text
@@ -75,8 +81,7 @@ active (verified_at timestamp set) ← User clicks verification link
 unsubscribed (unsubscribed_at timestamp set) ← User clicks unsubscribe link
   ↓
 END
-```
-
+```text
 ### Storage Location
 
 **Primary Storage:** Netlify Blobs or backend database
@@ -99,8 +104,7 @@ END
   "mailgun_member_id": "alice@example.com",
   "metadata": { "signup_page": "/newsletter", "referrer": "direct" }
 }
-```
-
+```text
 ---
 
 ## Entity: Reader Session
@@ -110,14 +114,19 @@ Represents an authenticated reading session created via email verification.
 ### Fields
 
 | Field | Type | Required | Max Length | Notes |
+
 |-------|------|----------|-----------|-------|
 | `id` | UUID | Yes | - | Auto-generated primary key |
+
 | `email` | String | Yes | 255 | Email address of verified reader |
 | `session_token` | String | Yes | 64 | Cryptographically secure hex string (32+ chars) |
+
 | `created_at` | Timestamp | Yes | - | ISO 8601 format, UTC |
 | `expires_at` | Timestamp | Yes | - | 30 days after created_at |
+
 | `verified_at` | Timestamp | Yes | - | Timestamp when email verification completed |
 | `last_activity_at` | Timestamp | No | - | Last page view or interaction timestamp |
+
 | `source` | Enum | No | - | One of: `read-the-draft`, `newsletter` (indicates signup source) |
 | `browser_fingerprint` | String | No | 128 | Optional: Hash of User-Agent, etc. for security |
 
@@ -138,8 +147,7 @@ CHECK(expires_at = created_at + INTERVAL '30 days');
 
 -- verified_at must be between created_at and now
 CHECK(verified_at >= created_at AND verified_at <= NOW());
-```
-
+```text
 ### Lifecycle
 
 ```text
@@ -160,8 +168,7 @@ Session expires OR user clears localStorage
 Reader must re-verify email to access ebook
   ↓
 END
-```
-
+```text
 ### Storage Location
 
 **Primary Storage:** Netlify Blobs (with TTL metadata)
@@ -182,8 +189,7 @@ END
   "source": "read-the-draft",
   "browser_fingerprint": "abc123def456"
 }
-```
-
+```text
 ### Authentication Flow
 
 1. Reader enters email on `/read-the-draft` or `/newsletter`
@@ -211,10 +217,13 @@ Represents a chapter saved by reader for later reading.
 ### Fields
 
 | Field | Type | Required | Max Length | Notes |
+
 |-------|------|----------|-----------|-------|
 | `email` | String | Yes | 255 | Email of reader (from session) |
+
 | `chapter_id` | Integer | Yes | - | Reference to chapter number (1-N) |
 | `created_at` | Timestamp | Yes | - | ISO 8601 format, UTC |
+
 | `title` | String | No | 255 | Optional: Chapter title for reference |
 
 ### Constraints
@@ -231,8 +240,7 @@ CHECK(chapter_id > 0);
 
 -- No duplicate bookmarks per reader
 UNIQUE(email, chapter_id);
-```
-
+```text
 ### Storage Location
 
 **Primary Storage:** localStorage (not persisted to server)
@@ -244,44 +252,52 @@ UNIQUE(email, chapter_id);
 ```json
 {
   "toa_bookmarks": [
-    { "chapter_id": 1, "title": "Introduction", "created_at": "2026-12-01T14:00:00Z" },
-    { "chapter_id": 3, "title": "Act One", "created_at": "2026-12-01T14:15:00Z" },
-    { "chapter_id": 5, "title": "Act Two", "created_at": "2026-12-01T14:30:00Z" }
+```text
+{ "chapter_id": 1, "title": "Introduction", "created_at": "2026-12-01T14:00:00Z" },
+```text
+```text
+{ "chapter_id": 3, "title": "Act One", "created_at": "2026-12-01T14:15:00Z" },
+```text
+```text
+{ "chapter_id": 5, "title": "Act Two", "created_at": "2026-12-01T14:30:00Z" }
+```text
   ]
 }
-```
-
+```text
 ### Client-Side Operations
 
 **Add Bookmark:**
 ```javascript
 // Read current bookmarks
-const bookmarks = JSON.parse(localStorage.getItem('toa_bookmarks') || '[]');
+| const bookmarks = JSON.parse(localStorage.getItem('toa_bookmarks') || '[]'); |
 
 // Add new bookmark if not already present
 if (!bookmarks.find(b => b.chapter_id === 3)) {
   bookmarks.push({
-    chapter_id: 3,
-    title: "Act One",
-    created_at: new Date().toISOString()
+```text
+chapter_id: 3,
+```text
+```text
+title: "Act One",
+```text
+```text
+created_at: new Date().toISOString()
+```text
   });
   localStorage.setItem('toa_bookmarks', JSON.stringify(bookmarks));
 }
-```
-
+```text
 **Remove Bookmark:**
 ```javascript
-const bookmarks = JSON.parse(localStorage.getItem('toa_bookmarks') || '[]');
+| const bookmarks = JSON.parse(localStorage.getItem('toa_bookmarks') || '[]'); |
 const updated = bookmarks.filter(b => b.chapter_id !== 3);
 localStorage.setItem('toa_bookmarks', JSON.stringify(updated));
-```
-
+```text
 **List Bookmarks:**
 ```javascript
-const bookmarks = JSON.parse(localStorage.getItem('toa_bookmarks') || '[]');
+| const bookmarks = JSON.parse(localStorage.getItem('toa_bookmarks') || '[]'); |
 console.log(bookmarks); // Array of bookmarked chapters
-```
-
+```text
 ### Limitations
 
 - Stored only on current device (no cross-device sync for MVP)
@@ -298,10 +314,13 @@ Represents the current chapter and last visit timestamp for a reader.
 ### Fields
 
 | Field | Type | Required | Max Length | Notes |
+
 |-------|------|----------|-----------|-------|
 | `email` | String | Yes | 255 | Email of reader (from session) |
+
 | `current_chapter_id` | Integer | Yes | - | Chapter being read (1-N) |
 | `last_visit_at` | Timestamp | Yes | - | ISO 8601 format, UTC |
+
 | `scroll_position` | Integer | No | - | Optional: Scroll position in pixels (future feature) |
 
 ### Constraints
@@ -318,8 +337,7 @@ CHECK(current_chapter_id > 0);
 
 -- Last visit must be in past
 CHECK(last_visit_at <= NOW());
-```
-
+```text
 ### Storage Location
 
 **Primary Storage:** localStorage (not persisted to server)
@@ -331,41 +349,45 @@ CHECK(last_visit_at <= NOW());
 ```json
 {
   "toa_reading_progress": {
-    "email": "bob@example.com",
-    "current_chapter_id": 5,
-    "last_visit_at": "2026-12-01T14:30:00Z",
-    "scroll_position": 450
+```text
+"email": "bob@example.com",
+```text
+```text
+"current_chapter_id": 5,
+```text
+```text
+"last_visit_at": "2026-12-01T14:30:00Z",
+```text
+```text
+"scroll_position": 450
+```text
   }
 }
-```
-
+```text
 ### Client-Side Operations
 
 **Initialize Progress (on first visit):**
 ```javascript
-let progress = JSON.parse(localStorage.getItem('toa_reading_progress') || '{}');
+| let progress = JSON.parse(localStorage.getItem('toa_reading_progress') || '{}'); |
 if (!progress.current_chapter_id) {
   progress.current_chapter_id = 1;  // Start at Chapter 1
   progress.last_visit_at = new Date().toISOString();
   localStorage.setItem('toa_reading_progress', JSON.stringify(progress));
 }
-```
-
+```text
 **Update Progress (on chapter change):**
 ```javascript
-let progress = JSON.parse(localStorage.getItem('toa_reading_progress') || '{}');
+| let progress = JSON.parse(localStorage.getItem('toa_reading_progress') || '{}'); |
 progress.current_chapter_id = 3;  // User navigates to Chapter 3
 progress.last_visit_at = new Date().toISOString();
 localStorage.setItem('toa_reading_progress', JSON.stringify(progress));
-```
-
+```text
 **Retrieve Last Position (on page load):**
 ```javascript
-const progress = JSON.parse(localStorage.getItem('toa_reading_progress') || '{}');
-const chapterToLoad = progress.current_chapter_id || 1;
+| const progress = JSON.parse(localStorage.getItem('toa_reading_progress') || '{}'); |
+| const chapterToLoad = progress.current_chapter_id || 1; |
 // Load that chapter
-```
-
+```text
 ### Lifecycle
 
 1. Reader verifies email → Reader Session created
@@ -394,12 +416,16 @@ Bridge between email submission and reader session creation. Tokens are:
 ### Fields
 
 | Field | Type | Required | Max Length | Notes |
+
 |-------|------|----------|-----------|-------|
 | `token` | String | Yes | 64 | Cryptographically secure hex string (32+ chars) |
+
 | `email` | String | Yes | 255 | Email being verified |
 | `source` | Enum | Yes | - | One of: `newsletter`, `read-the-draft` |
+
 | `created_at` | Timestamp | Yes | - | ISO 8601 format, UTC |
 | `expires_at` | Timestamp | Yes | - | 24 hours after created_at |
+
 | `consumed` | Boolean | Yes | - | Tracks if token already used |
 | `consumed_at` | Timestamp | No | - | Timestamp when token was verified |
 
@@ -427,8 +453,7 @@ Token validated, marked as consumed
 Reader Session created, temporary record deleted
   ↓
 END
-```
-
+```text
 ### Example Record
 
 ```json
@@ -441,8 +466,7 @@ END
   "consumed": true,
   "consumed_at": "2026-12-01T12:05:30Z"
 }
-```
-
+```text
 ---
 
 ## Data Relationships
@@ -477,8 +501,7 @@ Bookmark
 Reading Progress
   └── Unique by (email)
       └── Singleton per reader
-```
-
+```text
 ### Cross-Entity Operations
 
 **Scenario: Reader navigates from newsletter signup to ebook access**
@@ -510,20 +533,28 @@ Reading Progress
 ## Validation Rules Summary
 
 | Entity | Field | Validation | Error Message |
+
 |--------|-------|-----------|----------------|
 | Subscriber | email | Valid format + max 255 chars | "Please enter a valid email address" |
+
 | Subscriber | email + source | Globally unique | "Email already subscribed to this list" |
 | Subscriber | status | Enum: pending\|active\|unsubscribed | "Invalid status" |
+
 | Subscriber | verification_token | Required if status=pending | "Verification token required" |
 | Reader Session | email | Valid format | "Invalid email format" |
+
 | Reader Session | session_token | 32+ char hex string, unique | "Invalid session token" |
 | Reader Session | expires_at | Exactly 30 days after created_at | "Session TTL misconfigured" |
+
 | Bookmark | chapter_id | Positive integer | "Invalid chapter ID" |
 | Bookmark | (email, chapter_id) | Composite unique | "Chapter already bookmarked" |
+
 | Reading Progress | current_chapter_id | Positive integer | "Invalid chapter ID" |
 | Reading Progress | email | Unique per reader | "Multiple progress records found" |
+
 | Verification Token | token | 32+ char hex string, unique | "Invalid verification token" |
 | Verification Token | expires_at | 24 hours after created_at | "Token expired" |
+
 | Verification Token | consumed | Boolean flag | "Token already used" |
 
 ---

@@ -23,7 +23,7 @@
 - Session renewal performance (FR-003)
 - Activity log size (retention/cleanup)
 
-**Decision**: ___________________
+**Decision**: _________________**
 
 ---
 
@@ -42,7 +42,7 @@
 - Backend API scope
 - Blobs storage growth
 
-**Decision**: ___________________
+**Decision**: **_______________**
 
 ---
 
@@ -62,7 +62,7 @@
 - User experience on signup/recovery flow
 - Email provider selection (Resend capability)
 
-**Decision**: ___________________
+**Decision**: **_______________**
 
 ---
 
@@ -85,7 +85,7 @@
 - Monitoring alert thresholds
 - Function memory/timeout allocation
 
-**Decision**: ___________________
+**Decision**: **_______________**
 
 ---
 
@@ -104,7 +104,7 @@
 - Email delivery latency (Resend multi-region already)
 - Monitoring thresholds
 
-**Decision**: ___________________
+**Decision**: **_______________**
 
 ---
 
@@ -124,7 +124,7 @@
 - Dashboard visibility (ops/engineering)
 - Instrumentation scope (function metrics only vs custom events)
 
-**Decision**: ___________________
+**Decision**: **_______________**
 
 ---
 
@@ -144,7 +144,7 @@
 - Chapter update agility (must wait 7 days for cache expiry)
 - CDN cost (fewer origin requests)
 
-**Decision**: ___________________
+**Decision**: **_______________**
 
 ---
 
@@ -163,7 +163,7 @@
 - Blobs storage usage (temporary growth until cleanup runs)
 - Monitoring for failed cleanup jobs
 
-**Decision**: ___________________
+**Decision**: **_________________
 
 ---
 

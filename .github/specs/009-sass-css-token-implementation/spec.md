@@ -134,32 +134,43 @@ A single source of truth for design tokens where compliance is **enforced at bui
 ### Functional Criteria
 
 | # | Criterion | Measurement | Pass/Fail |
+
 |---|-----------|-------------|-----------|
 | 1 | Token violations reduced | 897 → <5 (zero non-compliant tokens) | ✓ |
+
 | 2 | Naming convention established | All tokens follow `$prefix-category-name` pattern | ✓ |
 | 3 | SCSS variables centralized | 116 tokens defined in `_tokens.scss` | ✓ |
+
 | 4 | Linting enforced in CI | Build fails if CSS contains hardcoded values | ✓ |
 | 5 | Pre-commit hook working | Developers cannot commit non-compliant CSS | ✓ |
+
 | 6 | Theme mapping complete | Light/dark mode tokens mapped and documented | ✓ |
 | 7 | Fallback strategy documented | Deprecation and migration path clear | ✓ |
+
 | 8 | Zero visual regression | Pixel-perfect visual match post-refactor | ✓ |
 
 ### Non-Functional Criteria
 
 | # | Criterion | Target | Notes |
+
 |---|-----------|--------|-------|
 | 9 | Build time impact | ≤ 5% increase | SCSS compilation + linting overhead |
+
 | 10 | Bundle size | ≤ 2% change | Generated CSS should not bloat |
 | 11 | Linting performance | <500ms per file | Pre-commit linting time acceptable |
+
 | 12 | Accessibility preserved | WCAG 2.2 AA | No contrast or semantic changes |
 
 ### Developer Experience
 
 | # | Criterion | Implementation |
+
 |---|-----------|----------------|
 | 13 | Token discovery | Autocomplete + documentation visible in IDE |
+
 | 14 | Easy to use tokens | Using a token takes <30 seconds (variable name + reference) |
 | 15 | Clear guidelines | Docs explain when/how to use tokens vs. create new ones |
+
 | 16 | Linting errors helpful | Error messages guide developer to correct token |
 
 ---
@@ -192,12 +203,16 @@ A single source of truth for design tokens where compliance is **enforced at bui
 ### Dependencies
 
 | Dependency | Type | Status | Notes |
+
 |------------|------|--------|-------|
 | Design System v2.0.0 tokens | Data | ✓ | Spec 004 provides 116 token definitions |
+
 | stylelint | Build | ⚠️ Required | CSS linting validation |
 | SCSS compiler | Build | ✓ | Vite native support |
+
 | GitHub Actions CI | Infrastructure | ✓ | Needed for build validation |
 | VSCode/IDE config | Dev | ⚠️ Required | SCSS autocomplete setup |
+
 | Node.js / npm | Infrastructure | ✓ | Already in place |
 
 ---
@@ -227,8 +242,7 @@ Linting:
 ├── .stylelintrc.json         ← stylelint config + design system rules
 ├── .stylelintignore          ← Files exempt from linting
 └── scripts/token-audit.js    ← Violation audit tool
-```
-
+```text
 ### Token Categories (116 total)
 
 **Colors (40 tokens):**
@@ -318,12 +332,16 @@ Linting:
 ## Success Metrics
 
 | Metric | Target | Measurement |
+
 |--------|--------|-------------|
 | Violation reduction | 897 → <5 | Pre/post audit count |
+
 | Linting compliance | 100% | No hardcoded values in generated CSS |
 | Build pass rate | 100% | All CI/CD checks pass |
+
 | Developer adoption | >90% | Pre-commit hook usage in commits |
 | Token coverage | >98% | % of CSS values using tokens |
+
 | Documentation completeness | 100% | All 116 tokens documented with examples |
 | IDE support | Available | SCSS autocomplete working in team IDEs |
 
@@ -332,10 +350,13 @@ Linting:
 ## Related Specifications
 
 | Spec | Relationship |
+
 |------|--------------|
 | [Spec 004: Book Website Navigation](../004-book-website-make/) | Defines Design System v2.0.0 (116 tokens) — Spec 009 enforces these |
+
 | [Spec 008: SASS Design System Migration](../008-sass-design-system-migration/) | Architecture for SCSS setup — Spec 009 adds token enforcement layer |
 | [Spec 002: Media Library](../002-media-library/) | Separate (storage focus); no direct dependency |
+
 | [Spec 005: Reader Access](../005-reader-access/) | May reference design tokens; uses Spec 009 tokens for styling |
 
 ---
@@ -343,10 +364,13 @@ Linting:
 ## Open Questions & Decisions
 
 | # | Question | Status | Notes |
+
 |---|----------|--------|-------|
 | Q1 | Should deprecated tokens remain in `_tokens.scss` or be removed? | ⏳ Decide | Removal vs. deprecation pattern |
+
 | Q2 | What severity for pre-commit hook violations? | ⏳ Decide | Error (block) or warning (allow) |
 | Q3 | Should token violations in third-party CSS be ignored? | ⏳ Decide | Affects audit scope and linting config |
+
 | Q4 | Timeline for Spec 008 → Spec 009 integration? | ⏳ Decide | Sequential or parallel execution |
 
 ---

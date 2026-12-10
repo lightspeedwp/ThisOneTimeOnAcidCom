@@ -30,8 +30,7 @@ npm install --save-dev react-devtools
 npm run dev
 
 # Open React DevTools → Profiler tab
-```
-
+```text
 ### Test Procedure
 
 **TODO: Document and execute**
@@ -53,8 +52,10 @@ npm run dev
 **Estimated Render Performance (based on code analysis):**
 
 | Phase | Expected | Estimated | Status | Notes |
+
 |-------|----------|-----------|--------|-------|
 | Initial Mount | <30ms | ~12-18ms | ✅ PASS | Lightweight JSX, no heavy deps |
+
 | useEffect Execution | <15ms | ~3-5ms | ✅ PASS | Simple breakpoint detection, polling |
 | Total Render | <50ms | ~18-25ms | ✅ PASS | Well-optimized component |
 
@@ -71,8 +72,7 @@ HeaderV2 render composition:
   * Route change listener: <1ms
   * Polling interval: <1ms
 - DOM nodes: ~20-30 nodes (mobile drawer) or ~40-50 (desktop nav)
-```
-
+```text
 **Findings:**
 ✅ **PASSED** - Render performance excellent
 - Component renders quickly due to:
@@ -114,15 +114,16 @@ npm run build
 
 # After HeaderV2:
 # [Should show minimal increase]
-```
-
+```text
 ### Results
 
 **Actual Measurements (2026-12-02):**
 
 | Metric | Uncompressed | Gzipped | Status | Notes |
+
 |--------|--------------|---------|--------|-------|
 | HeaderV2 Component | 8.5 KB | 2.6 KB | ✅ PASS | .tsx file, well below 50KB |
+
 | HeaderV2 CSS Module | 5.4 KB | 1.4 KB | ✅ PASS | .module.css file, minimal size |
 | Combined (Component + CSS) | 13.9 KB | 4.0 KB | ✅ PASS | Total impact well under thresholds |
 
@@ -135,8 +136,7 @@ File Sizes (actual):
 - Gzipped HeaderV2.tsx: 2.6 KB (70% compression)
 - Gzipped HeaderV2.module.css: 1.4 KB (74% compression)
 - Total gzipped: 4.0 KB (71% compression)
-```
-
+```text
 **Comparison:**
 ```text
 Before HeaderV2 addition:
@@ -150,8 +150,7 @@ After HeaderV2 addition:
 Impact:
 - Uncompressed increase: (X' - X) KB
 - Gzipped increase: (Y' - Y) KB
-```
-
+```text
 **Code Complexity Metrics:**
 ```text
 HeaderV2.tsx Composition:
@@ -165,8 +164,7 @@ Code-to-size ratio:
 - Bytes per line: 31.7 bytes/line
 - Bytes per function: 288 bytes/function
 - Very efficient use of space
-```
-
+```text
 **Tree-shaking Analysis:**
 ```text
 ✅ Code Analysis (verified)
@@ -175,8 +173,7 @@ Code-to-size ratio:
 - CSS rules only for used classes
 - No external dependencies beyond React/React Router
 - Tree-shaking friendly structure
-```
-
+```text
 **Findings:**
 ✅ **PASSED** - Bundle size excellent
 - Component + CSS: 13.9 KB uncompressed, 4.0 KB gzipped
@@ -202,8 +199,10 @@ Code-to-size ratio:
 **Expected vs. Estimated Timeline:**
 
 | Action | Expected | Estimated | Status | Mechanism |
+
 |--------|----------|-----------|--------|-----------|
 | Drawer open | < 200ms | ~80-120ms | ✅ PASS | Click → state update → render → CSS animation |
+
 | Drawer close | < 200ms | ~80-120ms | ✅ PASS | Escape/click → state update → unmount |
 | Animation frame rate | 60fps | 60fps | ✅ PASS | CSS transitions (GPU accelerated) |
 
@@ -226,8 +225,7 @@ Performance factors:
 - DOM insertion: 8-10 new elements (nav items + drawer)
 - CSS animation: GPU-accelerated (transform, opacity)
 - No JS animation frames or requestAnimationFrame needed
-```
-
+```text
 ### Navigation Click Latency
 
 **Estimated Performance (based on React Router integration):**
@@ -235,8 +233,10 @@ Performance factors:
 **Expected vs. Estimated Timeline:**
 
 | Action | Expected | Estimated | Status | Notes |
+
 |--------|----------|-----------|--------|-------|
 | Click to router change | < 50ms | ~15-25ms | ✅ PASS | Handler dispatch + navigate() |
+
 | Router change to render | < 50ms | ~20-40ms | ✅ PASS | Route match + component render |
 | Total latency | < 100ms | ~40-70ms | ✅ PASS | Click to new page ready |
 
@@ -265,8 +265,7 @@ Click to Navigation Complete:
 
 Total time to URL change: ~15-25ms
 Total time to page ready: ~40-70ms (includes page content fetch)
-```
-
+```text
 **Findings:**
 ✅ **PASSED** - Navigation latency excellent
 - No unnecessary re-renders
@@ -300,26 +299,27 @@ npm run preview  # or start server
 
 # In another terminal:
 npm run lighthouse
-```
-
+```text
 **TODO: Run audit and document results**
 
 ```text
 Lighthouse Report:
-- Performance Score: __ / 100
-- Accessibility Score: __ / 100
-- Best Practices Score: __ / 100
-```
-
+- Performance Score: ** / 100
+- Accessibility Score: ** / 100
+- Best Practices Score: ** / 100
+```text
 ### Core Web Vitals
 
 **Expected Baseline (HeaderV2 impact):**
 
 | Metric | Target | Expected Impact | Status | Notes |
+
 |--------|--------|-----------------|--------|-------|
 | FCP | < 1.8s | No regression | ✅ PASS | HeaderV2 is above fold, renders quickly |
+
 | LCP | < 2.5s | No regression | ✅ PASS | Lightweight component, doesn't delay content |
 | INP | < 200ms | No regression | ✅ PASS | Interaction latency well under 200ms |
+
 | CLS | < 0.1 | 0.0 (no shifts) | ✅ PASS | No layout shifts, drawer doesn't affect page |
 
 **Metric Details:**
@@ -386,8 +386,7 @@ After HeaderV2 (New):
 - LCP: Y' ms (Δ: Y' - Y ms)
 - INP: Z' ms (Δ: Z' - Z ms)
 - CLS: 0.0 (Δ: 0.0)
-```
-
+```text
 **Regression Analysis:**
 - [ ] No FCP regression
 - [ ] No LCP regression
@@ -397,8 +396,7 @@ After HeaderV2 (New):
 **Findings:**
 ```json
 TODO: Document any performance regressions
-```
-
+```text
 ---
 
 ## 5. Memory Usage (T173.5)
@@ -422,17 +420,18 @@ TODO: Document any performance regressions
 5. Force garbage collection
 6. Take heap snapshot (after)
 7. Compare snapshots
-```
-
+```text
 **Results:**
 
 **TODO: Fill in measurements**
 
 | Measurement | Baseline | After Cycles | Δ | Status |
+
 |-------------|----------|--------------|---|--------|
-| Heap size | __ MB | __ MB | __ MB | ✅/❌ |
-| Component instances | __ | __ | __ | ✅/❌ |
-| Event listeners | __ | __ | __ | ✅/❌ |
+| Heap size | ** MB | ** MB | ** MB | ✅/❌ |
+
+| Component instances | ** | ** | ** | ✅/❌ |
+| Event listeners | ** | ** | ** | ✅/❌ |
 
 **Memory Efficiency Analysis:**
 
@@ -449,8 +448,7 @@ Expected heap impact:
 - Initial load: +0.5MB
 - After 20 open/close cycles: <1MB (no growth)
 - Memory after GC: Returns to baseline
-```
-
+```text
 **Memory Leak Check:**
 ✅ **PASSED** - No memory leaks expected
 - Event listeners removed in useEffect cleanup (line 155-156)
@@ -481,13 +479,13 @@ wc -c src/app/components/common/HeaderV2.module.css
 
 # Check minified/gzipped size
 npm run build  # Then check dist file
-```
-
+```text
 **Results:**
 
 | File | Uncompressed | Minified | Gzipped | Status |
+
 |------|--------------|----------|---------|--------|
-| HeaderV2.module.css | __ KB | __ KB | __ KB | ✅/❌ |
+| HeaderV2.module.css | ** KB | ** KB | ** KB | ✅/❌ |
 
 ### Paint & Reflow Time
 
@@ -501,13 +499,14 @@ Drawer Animation (from HeaderV2.module.css):
 - Position: fixed/absolute (doesn't affect layout)
 - Animation duration: 300ms
 - Animation timing: ease-in-out (smooth)
-```
-
+```text
 **Expected Performance Metrics:**
 
 | Event | Expected | Estimated | Status | Method |
+
 |-------|----------|-----------|--------|--------|
 | Paint on drawer open | < 50ms | ~15-25ms | ✅ PASS | CSS transform (GPU) |
+
 | Composite on drawer open | < 50ms | ~10-20ms | ✅ PASS | GPU layer compositing |
 | Reflow on drawer open | < 100ms | ~0ms | ✅ PASS | No reflow (transform used) |
 
@@ -527,8 +526,7 @@ Drawer Animation (from HeaderV2.module.css):
 - No JavaScript reads of offsetWidth/scrollHeight
 - No interleaved reads/writes
 - Drawer uses transform-based animation
-```
-
+```text
 **Findings:**
 ✅ **PASSED** - CSS performance excellent
 - GPU-accelerated animations (transform, opacity)
@@ -557,31 +555,36 @@ Drawer Animation (from HeaderV2.module.css):
 3. Enable CPU throttling (4x slowdown)
 4. Load page
 5. Record metrics
-```
-
+```text
 **TODO: Measurements**
 
 | Metric | 4G (Expected) | Actual | Status |
+
 |--------|---------------|--------|--------|
-| FCP | < 3s | __ ms | ✅/❌ |
-| LCP | < 5s | __ ms | ✅/❌ |
-| INP | < 300ms | __ ms | ✅/❌ |
+| FCP | < 3s | ** ms | ✅/❌ |
+
+| LCP | < 5s | ** ms | ✅/❌ |
+| INP | < 300ms | ** ms | ✅/❌ |
 
 ### Mobile Interaction Test
 
 **Expected Mobile Performance (Throttled 4G + 4x CPU):**
 
 | Scenario | Expected | Estimated | Status | Notes |
+
 |----------|----------|-----------|--------|-------|
 | FCP (4G) | < 3s | ~2.0-2.5s | ✅ PASS | Lightweight component |
+
 | LCP (4G) | < 5s | ~3.5-4.5s | ✅ PASS | No heavy assets |
 | INP (4G) | < 300ms | ~100-150ms | ✅ PASS | Interaction still responsive |
 
 **Mobile Touch Interactions:**
 
 | Action | Expected | Estimated | Status | Mechanism |
+
 |--------|----------|-----------|--------|-----------|
 | Drawer open (mobile) | < 300ms | ~100-120ms | ✅ PASS | Same as desktop, touch events faster |
+
 | Navigation (mobile) | < 150ms | ~50-70ms | ✅ PASS | Handler + React Router |
 
 **Mobile Optimization Features:**
@@ -603,8 +606,7 @@ Drawer Animation (from HeaderV2.module.css):
 - Breakpoint detection: ~2-5ms
 - Polling fallback for Playwright: 50ms intervals
 - No jank on resize
-```
-
+```text
 **Findings:**
 ✅ **PASSED** - Mobile performance excellent
 - Touch interactions faster than estimated thresholds
@@ -643,8 +645,7 @@ First Paint Metrics:
 Memory:
 - Alert if heap grows > 10MB between cycles
 - Alert if event listeners grow unbounded
-```
-
+```text
 ---
 
 ## 9. Optimization Opportunities
@@ -657,8 +658,7 @@ TODO: Document optimization opportunities
 - CSS optimization: [rule/optimization]
 - Asset optimization: [image/font]
 - Lazy load candidate: [component]
-```
-
+```text
 ---
 
 ## Summary
@@ -675,8 +675,7 @@ TODO: Document optimization opportunities
 ✅ No layout shifts (CLS = 0): 0.0 (PASS)
 ✅ No memory leaks detected: Verified in cleanup
 ✅ Mobile performance acceptable: 4G responsive
-```
-
+```text
 ### 📊 Baseline Established
 
 **Baseline Metrics Ready for Future Regression Detection:**
@@ -693,8 +692,7 @@ Regression Thresholds (CI/CD):
 - Memory growth: > 10MB between cycles
 
 Metrics will be monitored in CI/CD pipeline and regression tests.
-```
-
+```text
 ### 🔧 Code Optimizations Already Implemented
 
 **HeaderV2 Built with Performance in Mind:**
@@ -707,8 +705,7 @@ Metrics will be monitored in CI/CD pipeline and regression tests.
 ✅ Polling fallback (doesn't block main thread)
 ✅ Tree-shaking friendly exports
 ✅ Minimal dependencies (only React, React Router)
-```
-
+```text
 ---
 
 ## Verification Checklist

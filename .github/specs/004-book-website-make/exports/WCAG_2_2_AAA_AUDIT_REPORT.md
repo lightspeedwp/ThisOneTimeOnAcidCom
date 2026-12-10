@@ -72,24 +72,31 @@ This report documents the accessibility audit of the HeaderV2 component against 
 <header className={styles.header} role="banner">
   {/_ Desktop/Tablet: single nav landmark _/}
   {drawerState.breakpoint !== 'mobile' && (
-    <nav className={styles.navDesktop} aria-label={ariaLabel}>
+```text
+<nav className={styles.navDesktop} aria-label={ariaLabel}>
+```text
       <ul className={styles.navList}>
         {/_ nav items _/}
       </ul>
-    </nav>
+```text
+</nav>
+```text
   )}
 
   {/_ Mobile: separate nav landmark in drawer _/}
   {drawerState.breakpoint === 'mobile' && drawerState.isOpen && (
-    <nav id="nav-drawer" aria-label={ariaLabel}>
+```text
+<nav id="nav-drawer" aria-label={ariaLabel}>
+```text
       <ul className={styles.drawerList}>
         {/_ nav items _/}
       </ul>
-    </nav>
+```text
+</nav>
+```text
   )}
 </header>
-```
-
+```text
 **Validation:**
 - [x] `<header>` element used (not div) with `role="banner"`
 - [x] Single `<nav>` per breakpoint (desktop nav XOR mobile drawer)
@@ -111,14 +118,17 @@ This report documents the accessibility audit of the HeaderV2 component against 
   className={styles.navLink}
   aria-current={activeHref === item.href ? 'page' : undefined}
   onClick={(e) => {
-    e.preventDefault();
-    handleNavClick(item.href);
+```text
+e.preventDefault();
+```text
+```text
+handleNavClick(item.href);
+```text
   }}
 >
   {item.label}
 </a>
-```
-
+```text
 **Validation:**
 - [x] Links are `<a>` elements with href attributes (lines 202, 252)
 - [x] No `<button>` elements pretending to be links
@@ -149,8 +159,7 @@ This report documents the accessibility audit of the HeaderV2 component against 
   <span className={styles.toggleIcon}>{drawerState.isOpen ? '✕' : '≡'}</span>
   <span className={styles.toggleText}>Menu</span>
 </button>
-```
-
+```text
 **Validation:**
 - [x] Hamburger is `<button>` element (line 221)
 - [x] Has descriptive aria-label (line 227: dynamic "[ X ] Menu" / "[ ≡ ] Menu")
@@ -177,10 +186,12 @@ This report documents the accessibility audit of the HeaderV2 component against 
 **Implementation (HeaderV2.tsx:48-72, 205, 255):**
 ```typescript
 // resolveActiveHref() function (lines 48-72)
-export function resolveActiveHref(pathname: string, items?: readonly NavItem[]): string | null {
+| export function resolveActiveHref(pathname: string, items?: readonly NavItem[]): string | null { |
   // Exact match for home
   if (pathname === '/') {
-    return items.find(item => item.href === '/')?.href || null;
+```text
+| return items.find(item => item.href === '/')?.href || null; |
+```text
   }
   // Whole-segment prefix matching logic...
   return null;
@@ -190,8 +201,7 @@ export function resolveActiveHref(pathname: string, items?: readonly NavItem[]):
 <a aria-current={activeHref === item.href ? 'page' : undefined}>
   {item.label}
 </a>
-```
-
+```text
 **Validation:**
 - [x] Active nav item has `aria-current="page"` (lines 205, 255)
 - [x] Only one item has aria-current="page" at a time (resolveActiveHref returns single value)
@@ -214,21 +224,24 @@ export function resolveActiveHref(pathname: string, items?: readonly NavItem[]):
 // DrawerState tracks isOpen (line 12-14)
 export interface DrawerState {
   isOpen: boolean;
-  breakpoint: 'mobile' | 'tablet' | 'desktop';
+| breakpoint: 'mobile' | 'tablet' | 'desktop'; |
 }
 
 // Reducer updates state (lines 26-45)
 case 'TOGGLE':
   return state.breakpoint === 'mobile'
-    ? { ...state, isOpen: !state.isOpen }
-    : state;
+```text
+? { ...state, isOpen: !state.isOpen }
+```text
+```text
+: state;
+```text
 
 // Applied to button (line 225):
 <button aria-expanded={drawerState.isOpen}>
   {/_ ... _/}
 </button>
-```
-
+```text
 **Validation:**
 - [x] Hamburger button has aria-expanded attribute
 - [x] aria-expanded="false" when drawer closed (drawerState.isOpen === false)
@@ -253,8 +266,7 @@ case 'TOGGLE':
 
 <!-- Drawer line 245: -->
 <nav id="nav-drawer" aria-label={ariaLabel}>
-```
-
+```text
 **Validation:**
 - [x] Hamburger button has `aria-controls="nav-drawer"` (line 226)
 - [x] Drawer element has matching `id="nav-drawer"` (line 245)
@@ -282,8 +294,7 @@ case 'TOGGLE':
 // Nav regions use aria-label (generic landmarks need description)
 <nav aria-label={ariaLabel}>  // Desktop (line 198)
 <nav aria-label={ariaLabel}>  // Mobile drawer (line 247)
-```
-
+```text
 **Validation:**
 - [x] Hamburger button uses aria-label (icon-only, line 227)
 - [x] Nav regions use aria-label for description (lines 198, 247)
@@ -307,12 +318,16 @@ case 'TOGGLE':
 **TODO: Measure contrast ratios**
 
 | Element | Background | Text Color | Ratio | AAA Pass? | Notes |
+
 |---------|-----------|-----------|-------|-----------|-------|
 | Nav Item (default) | [bg color] | [text color] | X:1 | ✅/❌ | Measurement details |
+
 | Nav Item (hover) | [bg color] | [text color] | X:1 | ✅/❌ | Should increase contrast |
 | Nav Item (active/current) | [bg color] | [text color] | X:1 | ✅/❌ | Must be >= 7:1 |
+
 | Nav Item (focus) | [bg color] | [text color] | X:1 | ✅/❌ | Focus ring color |
 | Hamburger Button | [bg color] | [icon color] | X:1 | ✅/❌ | Icon vs background |
+
 | Drawer Background | [drawer bg] | [text color] | X:1 | ✅/❌ | Mobile drawer text |
 
 **Current Design Tokens Used:**
@@ -322,18 +337,15 @@ TODO: Document colors from design-tokens.css
 - Background: [TO BE CONFIRMED]
 - Text: [TO BE CONFIRMED]
 - Focus outline: [TO BE CONFIRMED]
-```
-
+```text
 **Findings:**
 ```json
 TODO: Document any contrast failures and remediation
-```
-
+```text
 **Remediation Plan (if needed):**
 ```json
 TODO: Document any color adjustments needed for AAA compliance
-```
-
+```text
 ---
 
 ## Keyboard Navigation Audit
@@ -378,14 +390,17 @@ TODO: Document any color adjustments needed for AAA compliance
 <a
   href={item.href}
   onClick={(e) => {
-    e.preventDefault();
-    handleNavClick(item.href);
+```text
+e.preventDefault();
+```text
+```text
+handleNavClick(item.href);
+```text
   }}
 >
   {item.label}
 </a>
-```
-
+```text
 **Validation:**
 - [x] Native `<a>` elements respond to Enter key (browser default)
 - [x] onClick handler called on Enter (native browser behavior)
@@ -409,8 +424,7 @@ const toggleDrawer = () => {
   dispatch({ type: 'TOGGLE' });
 };
 // Button (line 224): onClick={toggleDrawer}
-```
-
+```text
 **Validation:**
 - [x] Native `<button>` responds to Space key (browser default)
 - [x] Space key toggles drawer (native button behavior)
@@ -430,22 +444,30 @@ const toggleDrawer = () => {
 **Requirement:** Escape closes drawer, focus returns to button
 
 **Implementation (HeaderV2.tsx:120-121, 146-158):**
-```
+```text
 const toggleRef = useRef<HTMLButtonElement>(null);
 const drawerRef = useRef<HTMLDivElement>(null);
 
 // Escape key handler
 useEffect(() => {
   const handleKeyDown = (e: KeyboardEvent) => {
-    if (e.key === 'Escape' && drawerState.isOpen) {
+```text
+if (e.key === 'Escape' && drawerState.isOpen) {
+```text
       dispatch({ type: 'ESCAPE' });
       toggleRef.current?.focus();  // Returns focus to button
-    }
+```text
+}
+```text
   };
 
   if (drawerState.isOpen) {
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
+```text
+document.addEventListener('keydown', handleKeyDown);
+```text
+```text
+return () => document.removeEventListener('keydown', handleKeyDown);
+```text
   }
 }, [drawerState.isOpen]);
 ```text
@@ -552,7 +574,7 @@ useEffect(() => {
 **Requirement:** Focus returns to trigger element after close
 
 **Implementation (HeaderV2.tsx:120-121, 149-150):**
-```
+```text
 const toggleRef = useRef<HTMLButtonElement>(null);
 
 // On Escape key (lines 149-150):
@@ -629,7 +651,7 @@ toggleRef.current?.focus();  // Returns focus to button
 
 **TODO: Run automated check**
 
-```
+```text
 # If available as npm package:
 npm install -D @axe-core/react
 # Then integrate into test suite or use browser extension
@@ -638,13 +660,15 @@ npm install -D @axe-core/react
 **Results:**
 
 | Category | Count | Status | Details |
+
 |----------|-------|--------|---------|
 | Violations (Errors) | [N] | 🔴 | [List violations] |
+
 | Warnings | [N] | 🟡 | [List warnings] |
 | Passes | [N] | ✅ | [Brief summary] |
 
 **Violations Found:**
-```
+```text
 TODO: Document any critical issues found by Axe
 ```text
 
@@ -659,7 +683,7 @@ TODO: Document any critical issues found by Axe
 - Best practices followed
 
 **Actual Results:**
-```
+```text
 TODO: Document Lighthouse score
 ```text
 
@@ -675,7 +699,7 @@ TODO: Document Lighthouse score
 - Alerts: 0 or acceptable
 
 **Actual Results:**
-```
+```text
 TODO: Document WAVE results
 ```text
 
@@ -769,7 +793,7 @@ TODO: Document WAVE results
 
 ## Appendix: Testing Commands
 
-```
+```text
 # Run accessibility tests
 npm run test:accessibility
 

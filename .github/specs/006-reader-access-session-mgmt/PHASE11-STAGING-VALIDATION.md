@@ -318,13 +318,17 @@ Phase 11 validates the reader session infrastructure in a production-like stagin
 **Before Phase 12 can begin, Phase 11 must deliver:**
 
 | Requirement | Status | Owner | Sign-off |
+
 |-------------|--------|-------|----------|
-| E2E Infrastructure deployed | ⏳ Pending | Ops | Date: ____ |
-| Staging deployment complete | ⏳ Pending | Ops | Date: ____ |
-| E2E tests validated (8/8 passing) | ⏳ Pending | QA | Date: ____ |
-| Performance <100ms p95 | ⏳ Pending | SRE | Date: ____ |
-| Security audit passed | ⏳ Pending | Security | Date: ____ |
-| Team approvals obtained (5/5) | ⏳ Pending | All Leads | Date: ____ |
+| E2E Infrastructure deployed | ⏳ Pending | Ops | Date: __** |
+
+| Staging deployment complete | ⏳ Pending | Ops | Date: **** |
+| E2E tests validated (8/8 passing) | ⏳ Pending | QA | Date: **** |
+
+| Performance <100ms p95 | ⏳ Pending | SRE | Date: **** |
+| Security audit passed | ⏳ Pending | Security | Date: **** |
+
+| Team approvals obtained (5/5) | ⏳ Pending | All Leads | Date: **__ |
 
 **All 6 must be COMPLETE before Phase 12 begins**
 
@@ -333,10 +337,13 @@ Phase 11 validates the reader session infrastructure in a production-like stagin
 ## Phase 11 Risks & Mitigation
 
 | Risk | Impact | Likelihood | Mitigation |
+
 |------|--------|-----------|-----------|
 | Performance doesn't meet SLA | Phase 12 delayed | Medium | Optimization plan ready, scale up if needed |
+
 | Security audit findings | Phase 12 delayed | Low | Security team on standby, fixes pre-planned |
 | Infrastructure issues | Phase 12 delayed | Low | Ops team on call, infrastructure docs prepared |
+
 | Data corruption in soak test | Phase 12 delayed | Very Low | Backup procedures tested, recovery plan ready |
 | Team not available for sign-off | Phase 12 delayed | Low | Calendar holds, backup approvers identified |
 

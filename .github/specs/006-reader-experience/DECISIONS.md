@@ -22,10 +22,13 @@ This document will be updated after:
 These decisions will be populated once Spec 005 is locked:
 
 | Decision | From Spec 005 | Impact on Spec 006 |
+
 |----------|---|---|
 | **Monetization Model** | 5.4 | Locks freemium/subscription pricing tier & paywall strategy |
+
 | **Authentication Upgrade** | 5.1 (Phase 2) | Determines OAuth providers & Magic Links implementation |
 | **RBAC Expansion** | 5.2 | May add "Editor" role for collaborative drafting |
+
 | **Comment Moderation** | 5.5 | Cascades moderation queue to analytics dashboard |
 
 ---
@@ -78,4 +81,4 @@ Once scope is confirmed, decisions will include:
 
 **Status:** 🔴 Awaiting Spec 005 decisions before proceeding.
 
-_Created: 2026-12-03 | Last updated: 2026-12-03_
+| _Created: 2026-12-03 | Last updated: 2026-12-03_ |

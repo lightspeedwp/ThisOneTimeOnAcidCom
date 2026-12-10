@@ -34,7 +34,7 @@ validation_branch="feat/test-governance-validation-$(date -u +%Y%m%d%H%M%S)-$$"
    git checkout -b "$validation_branch" origin/develop &&
    validation_created_branch="$validation_branch"
 
-```
+```text
 Continue only if branch creation succeeds. `-b` refuses to overwrite an existing
 branch.
 
@@ -45,23 +45,20 @@ branch.
 ```bash
    npm ci
 
-```
-
+```text
 1. **Test suites available**:
 
 ```bash
    npm run test:unit   # Jest ESM tests
    npm run test:build  # Bats build tests
 
-```
-
+```text
 1. **Branch naming script available**:
 
 ```bash
    npm run validate:branch-name
 
-```
-
+```text
 ---
 
 ## Validation Scenarios
@@ -70,7 +67,7 @@ branch.
 
 **Goal**: Verify branch naming convention is enforced and validated.
 
-__Setup__: You're on the unique branch recorded in `$validation_created_branch`.
+**Setup**: You're on the unique branch recorded in `$validation_created_branch`.
 
 **Test Commands**:
 
@@ -110,8 +107,7 @@ npm run validate:branch-name -- --branch claude/test-feature
 
 # Exit code: 1 ❌ (1)
 
-```
-
+```text
 **Validation Pass Criteria**:
 
 - ✅ Valid branches return exit code 0
@@ -135,62 +131,61 @@ structured.
 
 # Test 2.1: Verify .github directory structure
 
-test -d .github/workflows && echo "✅ workflows/ exists" || echo "❌ Missing
+| test -d .github/workflows && echo "✅ workflows/ exists" || echo "❌ Missing |
 workflows/"
-test -d .github/ISSUE_TEMPLATE && echo "✅ ISSUE_TEMPLATE/ exists" || echo "❌
+| test -d .github/ISSUE_TEMPLATE && echo "✅ ISSUE_TEMPLATE/ exists" || echo "❌ |
 Missing ISSUE_TEMPLATE/"
 test -d .github/PULL_REQUEST_TEMPLATE && echo "✅ PULL_REQUEST_TEMPLATE/ exists"
 
-|| echo "❌ Missing PULL_REQUEST_TEMPLATE/"
-test -d .github/DISCUSSION_TEMPLATE && echo "✅ DISCUSSION_TEMPLATE/ exists" ||
+|| echo "❌ Missing PULL_REQUEST_TEMPLATE/" |
+| test -d .github/DISCUSSION_TEMPLATE && echo "✅ DISCUSSION_TEMPLATE/ exists" ||
 echo "❌ Missing DISCUSSION_TEMPLATE/"
-test -f .github/labels.yml && echo "✅ labels.yml exists" || echo "❌ Missing
+| test -f .github/labels.yml && echo "✅ labels.yml exists" || echo "❌ Missing |
 labels.yml"
-test -f .github/issue-types.yml && echo "✅ issue-types.yml exists" || echo "❌
+| test -f .github/issue-types.yml && echo "✅ issue-types.yml exists" || echo "❌ |
 Missing issue-types.yml"
 
 # Test 2.2: Verify spec directory
 
 test -d .github/specs/001-repo-governance-layout-and-agentic-workflows && \
-  echo "✅ Spec directory exists" || echo "❌ Missing spec directory"
+| echo "✅ Spec directory exists" || echo "❌ Missing spec directory" |
 
 # Test 2.3: Verify specification documents
 
 test -f .github/specs/001-repo-governance-layout-and-agentic-workflows/spec.md
 && \
-  echo "✅ spec.md exists" || echo "❌ Missing spec.md"
+| echo "✅ spec.md exists" || echo "❌ Missing spec.md" |
 test -f .github/specs/001-repo-governance-layout-and-agentic-workflows/plan.md
 && \
-  echo "✅ plan.md exists" || echo "❌ Missing plan.md"
+| echo "✅ plan.md exists" || echo "❌ Missing plan.md" |
 test -f
 .github/specs/001-repo-governance-layout-and-agentic-workflows/data-model.md &&
 \
-  echo "✅ data-model.md exists" || echo "❌ Missing data-model.md"
+| echo "✅ data-model.md exists" || echo "❌ Missing data-model.md" |
 
 # Test 2.4: Verify contracts directory
 
 test -d .github/specs/001-repo-governance-layout-and-agentic-workflows/contracts
 && \
-  echo "✅ contracts/ exists" || echo "❌ Missing contracts/"
+| echo "✅ contracts/ exists" || echo "❌ Missing contracts/" |
 test -f
 .github/specs/001-repo-governance-layout-and-agentic-workflows/contracts/ci-cd-workflows.md
 && \
-  echo "✅ ci-cd-workflows.md exists" || echo "❌ Missing ci-cd-workflows.md"
+| echo "✅ ci-cd-workflows.md exists" || echo "❌ Missing ci-cd-workflows.md" |
 test -f
 .github/specs/001-repo-governance-layout-and-agentic-workflows/contracts/agent-specifications.md
 && \
-echo "✅ agent-specifications.md exists" || echo "❌ Missing
+| echo "✅ agent-specifications.md exists" || echo "❌ Missing |
 agent-specifications.md"
 
 # Test 2.5: Verify agent/skill structure
 
-test -d .claude/agents && echo "✅ .claude/agents/ exists" || echo "❌ Missing
+| test -d .claude/agents && echo "✅ .claude/agents/ exists" || echo "❌ Missing |
 agents/"
-test -d .claude/skills && echo "✅ .claude/skills/ exists" || echo "❌ Missing
+| test -d .claude/skills && echo "✅ .claude/skills/ exists" || echo "❌ Missing |
 skills/"
 
-```
-
+```text
 **Validation Pass Criteria**:
 
 - ✅ All `.github/` subdirectories present
@@ -257,8 +252,7 @@ node --test tests/speckit.test.mjs
 
 # 1 known limitation: template-resolution-edge-case (approved)
 
-```
-
+```text
 **Validation Pass Criteria**:
 
 - ✅ Jest unit tests run with ESM (@swc/core transpilation)
@@ -282,30 +276,29 @@ plan.md (Test Infrastructure section)
 
 # Test 4.1: Check .nvmrc exists and contains Node 24
 
-test -f .nvmrc && echo "✅ .nvmrc exists" || echo "❌ Missing .nvmrc"
-grep -q "^24" .nvmrc && echo "✅ Node 24 pinned in .nvmrc" || echo "❌ Wrong
+| test -f .nvmrc && echo "✅ .nvmrc exists" || echo "❌ Missing .nvmrc" |
+| grep -q "^24" .nvmrc && echo "✅ Node 24 pinned in .nvmrc" || echo "❌ Wrong |
 version in .nvmrc"
 
 # Test 4.2: Check package.json engines field
 
 grep -q '"engines"._"node"._"24' package.json && \
-  echo "✅ Node 24 pinned in package.json engines" || \
+| echo "✅ Node 24 pinned in package.json engines" || \ |
   echo "❌ engines field missing or wrong version"
 
 # Test 4.3: Verify current runtime
 
-node --version | grep -q "^v24" && \
-  echo "✅ Current Node.js version is v24.x" || \
+| node --version | grep -q "^v24" && \ |
+| echo "✅ Current Node.js version is v24.x" || \ |
   echo "❌ Running wrong Node version (run 'nvm use' or update)"
 
 # Test 4.4: Check npm version
 
-npm --version | grep -q "^11" && \
-  echo "✅ npm v11.x installed (correct for Node 24)" || \
+| npm --version | grep -q "^11" && \ |
+| echo "✅ npm v11.x installed (correct for Node 24)" || \ |
   echo "⚠️  npm version may differ (expected v11.x)"
 
-```
-
+```text
 **Validation Pass Criteria**:
 
 - ✅ `.nvmrc` exists and pins to Node 24.x
@@ -328,33 +321,32 @@ NODE-001)
 
 # Test 5.1: Verify pnpm artifacts removed
 
-test ! -f pnpm-workspace.yaml && echo "✅ pnpm-workspace.yaml removed" || echo "❌
+| test ! -f pnpm-workspace.yaml && echo "✅ pnpm-workspace.yaml removed" || echo "❌ |
 pnpm-workspace.yaml still present"
-test ! -f pnpm-lock.yaml && echo "✅ pnpm-lock.yaml removed" || echo "❌
+| test ! -f pnpm-lock.yaml && echo "✅ pnpm-lock.yaml removed" || echo "❌ |
 pnpm-lock.yaml still present"
 
 # Test 5.2: Verify npm lock file is canonical
 
-test -f package-lock.json && echo "✅ package-lock.json exists" || echo "❌
+| test -f package-lock.json && echo "✅ package-lock.json exists" || echo "❌ |
 Missing package-lock.json"
-test ! -f yarn.lock && echo "✅ yarn.lock not present" || echo "❌ yarn.lock
+| test ! -f yarn.lock && echo "✅ yarn.lock not present" || echo "❌ yarn.lock |
 should be removed"
 
 # Test 5.3: Verify npm ci succeeds
 
 npm ci --audit > /tmp/npm-ci.log 2>&1 && \
-  echo "✅ npm ci succeeds with current lock file" || \
+| echo "✅ npm ci succeeds with current lock file" || \ |
   echo "❌ npm ci failed (see /tmp/npm-ci.log)"
 
 # Test 5.4: Check package.json has no pnpm config
 
 grep -q "pnpm" package.json && echo "⚠️ pnpm references found in package.json"
 
-|| \
+|| \ |
   echo "✅ No pnpm references in package.json"
 
-```
-
+```text
 **Validation Pass Criteria**:
 
 - ✅ pnpm artifacts completely removed
@@ -379,36 +371,37 @@ grep -q "pnpm" package.json && echo "⚠️ pnpm references found in package.jso
 
 grep -q "tailwindcss" package.json && echo "⚠️ Tailwind still in dependencies"
 
-|| \
+|| \ |
   echo "✅ Tailwind removed from package.json"
 
 # Test 6.2: Check no Tailwind config
 
 test ! -f tailwind.config.js && test ! -f tailwind.config.mjs && \
-  echo "✅ No Tailwind config files" || echo "⚠️  Tailwind config present"
+| echo "✅ No Tailwind config files" || echo "⚠️  Tailwind config present" |
 
 # Test 6.3: Verify BEM naming in components (sample check)
 
-find src/components -name "_.tsx" -o -name "_.css" | head -5 | while read file;
+| find src/components -name "_.tsx" -o -name "_.css" | head -5 | while read file; |
 do
 grep -Eq
-"(className=[\"'][^\"']_|\\.)[a-z][a-z0-9-]_(__[a-z][a-z0-9-]_|--[a-z][a-z0-9-]_)"
+| "(className=[\"'][^\"']_|\\.)[a-z][a-z0-9-]_(__[a-z][a-z0-9-]_|--[a-z][a-z0-9-]_)" |
 "$file" && \
-    echo "✅ BEM patterns found in $file" || echo "⚠️  Check BEM usage in $file"
+```text
+| echo "✅ BEM patterns found in $file" || echo "⚠️  Check BEM usage in $file" |
+```text
 done
 
 # Test 6.4: Linting enforces BEM
 
 lint_status=0
-npm run lint:js || lint_status=$?
+| npm run lint:js || lint_status=$? |
 if [ "$lint_status" -eq 0 ]; then
   echo "✅ JavaScript lint passed"
 else
   echo "❌ JavaScript lint failed (exit status $lint_status)"
 fi
 
-```
-
+```text
 **Validation Pass Criteria**:
 
 - ✅ Tailwind dependencies and config removed
@@ -431,30 +424,30 @@ STYLE-001)
 
 # Test 7.1: Verify labels.yml exists
 
-test -f .github/labels.yml && echo "✅ labels.yml exists" || echo "❌ Missing
+| test -f .github/labels.yml && echo "✅ labels.yml exists" || echo "❌ Missing |
 labels.yml"
 
 # Test 7.2: Check label family prefixes
 
 echo "Checking label family prefixes..."
-grep -c "^  - name: type:" .github/labels.yml | grep -q "[1-9]" && \
-  echo "✅ type: labels defined" || echo "❌ Missing type: labels"
-grep -c "^  - name: status:" .github/labels.yml | grep -q "[1-9]" && \
-  echo "✅ status: labels defined" || echo "❌ Missing status: labels"
-grep -c "^  - name: area:" .github/labels.yml | grep -q "[1-9]" && \
-  echo "✅ area: labels defined" || echo "❌ Missing area: labels"
-grep -c "^  - name: priority:" .github/labels.yml | grep -q "[1-9]" && \
-  echo "✅ priority: labels defined" || echo "❌ Missing priority: labels"
-grep -c "^  - name: meta:" .github/labels.yml | grep -q "[1-9]" && \
-  echo "✅ meta: labels defined" || echo "❌ Missing meta: labels"
+| grep -c "^  - name: type:" .github/labels.yml | grep -q "[1-9]" && \ |
+| echo "✅ type: labels defined" || echo "❌ Missing type: labels" |
+| grep -c "^  - name: status:" .github/labels.yml | grep -q "[1-9]" && \ |
+| echo "✅ status: labels defined" || echo "❌ Missing status: labels" |
+| grep -c "^  - name: area:" .github/labels.yml | grep -q "[1-9]" && \ |
+| echo "✅ area: labels defined" || echo "❌ Missing area: labels" |
+| grep -c "^  - name: priority:" .github/labels.yml | grep -q "[1-9]" && \ |
+| echo "✅ priority: labels defined" || echo "❌ Missing priority: labels" |
+| grep -c "^  - name: meta:" .github/labels.yml | grep -q "[1-9]" && \ |
+| echo "✅ meta: labels defined" || echo "❌ Missing meta: labels" |
 
 # Test 7.3: Check for bare labels (should not exist)
 
 echo "Checking for non-prefixed bare labels..."
-grep "^ - name: bug\|^ - name: feature\|^ - name: urgent" .github/labels.yml &&
+| grep "^ - name: bug\|^ - name: feature\|^ - name: urgent" .github/labels.yml && |
 \
 echo "❌ Bare labels found (should be type:bug, type:feature, priority:critical)"
-|| \
+|| \ |
   echo "✅ No bare labels; all prefixed correctly"
 
 # Test 7.4: Total label count
@@ -462,8 +455,7 @@ echo "❌ Bare labels found (should be type:bug, type:feature, priority:critical
 label_count=$(grep -c "^  - name:" .github/labels.yml)
 echo "Total labels defined: $label_count (expected ~150+)"
 
-```
-
+```text
 **Validation Pass Criteria**:
 
 - ✅ `.github/labels.yml` exists and is valid YAML
@@ -491,7 +483,7 @@ impl_count=$(ls -1 .github/workflows/lint.yml .github/workflows/tests.yml \
   .github/workflows/documentation.yml .github/workflows/workflow-lint.yml \
   .github/workflows/branch-name-validation.yml .github/workflows/changelog-unified.yml \
   .github/workflows/labeling-unified.yml .github/workflows/pr-template-routing.yml \
-  .github/workflows/locked-files-guard.yml 2>/dev/null | wc -l)
+| .github/workflows/locked-files-guard.yml 2>/dev/null | wc -l) |
 echo "Implementation workflows present: $impl_count / 9"
 
 # Test 8.2: Validate workflow syntax
@@ -499,11 +491,15 @@ echo "Implementation workflows present: $impl_count / 9"
 # The js-yaml CLI is installed by npm ci from the committed lockfile
 
 for workflow in .github/workflows/_.yml .github/workflows/_.yaml; do
-  [ -f "$workflow" ] || continue
+| [ -f "$workflow" ] || continue |
   if ./node_modules/.bin/js-yaml "$workflow" > /dev/null; then
-    echo "✅ Valid structure: $(basename "$workflow")"
+```text
+echo "✅ Valid structure: $(basename "$workflow")"
+```text
   else
-    echo "❌ Invalid structure: $(basename "$workflow")"
+```text
+echo "❌ Invalid structure: $(basename "$workflow")"
+```text
   fi
 done
 
@@ -511,17 +507,16 @@ done
 
 test -f .github/workflows/locked-files-guard.yml && \
 echo "✅ locked-files-guard.yml present (Q2 clarification: moved to
-implementation)" || \
+| implementation)" || \ |
   echo "❌ Missing locked-files-guard.yml"
 
 # Test 8.4: Verify protected file list in locked-files-guard
 
-grep -q "CHANGELOG.md\|AGENTS.md\|guidelines/"
+| grep -q "CHANGELOG.md\|AGENTS.md\|guidelines/" |
 .github/workflows/locked-files-guard.yml && \
-  echo "✅ Protected files configured" || echo "⚠️  Verify protected file list"
+| echo "✅ Protected files configured" || echo "⚠️  Verify protected file list" |
 
-```
-
+```text
 **Validation Pass Criteria**:
 
 - ✅ All 9 implementation workflows present
@@ -546,13 +541,13 @@ authority.
 
 # Test 9.1: Verify CODEOWNERS file exists
 
-test -f .github/CODEOWNERS && echo "✅ CODEOWNERS file exists" || echo "❌ Missing
+| test -f .github/CODEOWNERS && echo "✅ CODEOWNERS file exists" || echo "❌ Missing |
 .github/CODEOWNERS"
 
 # Test 9.2: Check for central authority (@ashley)
 
 grep -q "@ashley" .github/CODEOWNERS && \
-  echo "✅ @ashley listed as authority (Q3 clarification: centralized)" || \
+| echo "✅ @ashley listed as authority (Q3 clarification: centralized)" || \ |
   echo "❌ Central authority not found"
 
 # Test 9.3: Verify protected paths listed
@@ -562,13 +557,23 @@ coverage_complete=true
 for protected_path in .github/workflows/ .github/labels.yml CHANGELOG.md
 AGENTS.md guidelines/; do
   if awk -v path="$protected_path" '
-    ($1 == path || $1 == "/" path) && NF > 1 && $2 !~ /^#/ { found = 1 }
-    END { exit !found }
+```text
+| ($1 == path || $1 == "/" path) && NF > 1 && $2 !~ /^#/ { found = 1 } |
+```text
+```text
+END { exit !found }
+```text
   ' .github/CODEOWNERS; then
-    echo "✅ $protected_path in CODEOWNERS"
+```text
+echo "✅ $protected_path in CODEOWNERS"
+```text
   else
-    echo "⚠️  Missing CODEOWNERS entry for $protected_path"
-    coverage_complete=false
+```text
+echo "⚠️  Missing CODEOWNERS entry for $protected_path"
+```text
+```text
+coverage_complete=false
+```text
   fi
 done
 if [ "$coverage_complete" = true ]; then
@@ -580,11 +585,10 @@ fi
 # Test 9.4: Check PR template files mention CODEOWNERS
 
 grep -r "CODEOWNERS" .github/PULL_REQUEST_TEMPLATE/ > /dev/null && \
-  echo "✅ PR templates reference CODEOWNERS" || \
+| echo "✅ PR templates reference CODEOWNERS" || \ |
   echo "⚠️  PR templates should mention CODEOWNERS process"
 
-```
-
+```text
 **Validation Pass Criteria**:
 
 - ✅ CODEOWNERS file exists at `.github/CODEOWNERS`
@@ -607,13 +611,12 @@ authority), ci-cd-workflows.md (locked-files-guard.yml)
 
 # Verify .specify/ configuration exists
 
-test -d .specify && echo "✅ .specify/ directory exists" || echo "❌ Missing
+| test -d .specify && echo "✅ .specify/ directory exists" || echo "❌ Missing |
 .specify/"
 test -f .specify/memory/constitution.md && echo "✅ Constitution template exists"
 
-|| echo "❌ Missing constitution"
-```
-
+|| echo "❌ Missing constitution" |
+```text
 **Test Commands**:
 
 ```bash
@@ -621,37 +624,36 @@ test -f .specify/memory/constitution.md && echo "✅ Constitution template exist
 # Test 10.1: Verify feature directory exists and has spec files
 
 spec_dir=".github/specs/001-repo-governance-layout-and-agentic-workflows"
-test -d "$spec_dir" && echo "✅ Feature directory exists" || exit 1
+| test -d "$spec_dir" && echo "✅ Feature directory exists" || exit 1 |
 
 files=("spec.md" "plan.md" "research.md" "data-model.md" "quickstart.md"
 "tasks.md")
 for file in "${files[@]}"; do
-  test -f "$spec_dir/$file" && echo "✅ $file present" || echo "⚠️  $file missing"
+| test -f "$spec_dir/$file" && echo "✅ $file present" || echo "⚠️  $file missing" |
 done
 
 # Test 10.2: Verify contracts directory
 
-test -d "$spec_dir/contracts" && echo "✅ contracts/ directory exists" || echo "❌
+| test -d "$spec_dir/contracts" && echo "✅ contracts/ directory exists" || echo "❌ |
 Missing contracts/"
 test -f "$spec_dir/contracts/ci-cd-workflows.md" && echo "✅ CI/CD workflow
-contracts present" || echo "❌ Missing CI/CD contracts"
+| contracts present" || echo "❌ Missing CI/CD contracts" |
 test -f "$spec_dir/contracts/agent-specifications.md" && echo "✅ Agent
-specification contracts present" || echo "❌ Missing agent contracts"
+| specification contracts present" || echo "❌ Missing agent contracts" |
 
 # Test 10.3: Verify checklists
 
-test -d "$spec_dir/checklists" && echo "✅ checklists/ exists" || echo "⚠️
+| test -d "$spec_dir/checklists" && echo "✅ checklists/ exists" || echo "⚠️ |
 Missing checklists/"
 test -f "$spec_dir/checklists/requirements.md" && echo "✅ requirements.md
-present" || echo "⚠️ Missing requirements checklist"
+| present" || echo "⚠️ Missing requirements checklist" |
 
 # Test 10.4: Check specification document count
 
-doc_count=$(ls -1 "$spec_dir"/*.md 2>/dev/null | wc -l)
+| doc_count=$(ls -1 "$spec_dir"/*.md 2>/dev/null | wc -l) |
 echo "Specification documents: $doc_count files (expected 7+)"
 
-```
-
+```text
 **Validation Pass Criteria**:
 
 - ✅ Feature directory exists with complete specification hierarchy
@@ -696,8 +698,7 @@ else
   echo "⚠️  No matching validation branch recorded; skipping branch cleanup"
 fi
 
-```
-
+```text
 Keep unrelated edits. Review staged and untracked files individually; do not
 delete them automatically. If `git branch -d` refuses because validation commits
 remain, inspect and preserve those commits before deciding how to remove the

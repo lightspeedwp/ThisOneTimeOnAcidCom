@@ -186,32 +186,49 @@ Claude produces **two files**:
   --form-input-error-text: #FF6B6B;
   --form-input-placeholder: var(--color-warm-brown);
 }
-```
-
+```text
 #### 2. `design-tokens.json` (Design Token Format)
 
 ```json
 {
   "metadata": {
-    "version": "v1.1.2",
-    "generated": "2026-11-20",
-    "approval": "Gate 2 Sign-off",
-    "lightThemeApproval": "pending"
+```text
+"version": "v1.1.2",
+```text
+```text
+"generated": "2026-11-20",
+```text
+```text
+"approval": "Gate 2 Sign-off",
+```text
+```text
+"lightThemeApproval": "pending"
+```text
   },
   "typography": {
-    "heading": {
+```text
+"heading": {
+```text
       "family": "Space Grotesk",
       "weights": { "600": 600, "700": 700 },
       "sizes": { "24": "24px", "32": "32px", "40": "40px", "48": "48px" }
-    },
-    "body": {
+```text
+},
+```text
+```text
+"body": {
+```text
       "family": "Inter",
       "weights": { "400": 400, "500": 500 },
       "sizes": { "14": "14px", "16": "16px", "18": "18px" }
-    }
+```text
+}
+```text
   },
   "colors": {
-    "primitives": {
+```text
+"primitives": {
+```text
       "deepest_dark": "#0B0B10",
       "dark_purple": "#12121A",
       "lighter_dark": "#171722",
@@ -221,8 +238,12 @@ Claude produces **two files**:
       "accent_pink": "#FF3AAE",
       "accent_yellow": "#F4FF3C",
       "accent_purple": "#8A63FF"
-    },
-    "themes": {
+```text
+},
+```text
+```text
+"themes": {
+```text
       "dark": {
         "primary_text": "#F6F2EB",
         "primary_bg": "#0B0B10",
@@ -242,17 +263,26 @@ Claude produces **two files**:
         "accent_yellow": "#F4FF3C",
         "accent_purple": "#8A63FF"
       }
-    }
+```text
+}
+```text
   },
   "components": {
-    "button": { "primary_bg": "#FF3AAE", "primary_text": "#0B0B10" },
-    "card": { "bg": "#12121A", "border": "#171722" },
-    "navigation": { "link_hover": "#FF3AAE", "link_active": "#FF3AAE" },
-    "form": { "bg": "#171722", "border": "#171722", "focused_border": "#FF3AAE" }
+```text
+"button": { "primary_bg": "#FF3AAE", "primary_text": "#0B0B10" },
+```text
+```text
+"card": { "bg": "#12121A", "border": "#171722" },
+```text
+```text
+"navigation": { "link_hover": "#FF3AAE", "link_active": "#FF3AAE" },
+```text
+```text
+"form": { "bg": "#171722", "border": "#171722", "focused_border": "#FF3AAE" }
+```text
   }
 }
-```
-
+```text
 ### Validation Criteria
 
 ✅ CSS file is valid and parses correctly

@@ -1,7 +1,7 @@
 # Implementation Plan: Book Distribution Pages
 **Spec 007: Book Distribution Pages**
 
-**Branch**: `007-book-distribution-pages` | **Date**: 2026-12-01 | **Spec**: [spec.md](./spec.md)
+| **Branch**: `007-book-distribution-pages` | **Date**: 2026-12-01 | **Spec**: [spec.md](./spec.md) |
 
 **Input**: Extend Spec 004 with Newsletter, Read the Draft landing, and Ebook reader pages to support email-driven book distribution strategy with email verification gating.
 
@@ -104,8 +104,7 @@ Build five new pages (Newsletter, Newsletter Thank-You, Read the Draft, Read the
 │   ├── localstorage-schema.json           # localStorage structure
 │   └── shared-link-contract.json          # Shared link format
 └── tasks.md                          # Phase 2 output (from /speckit.tasks)
-```
-
+```text
 ### Source Code (repository root)
 
 ```text
@@ -155,7 +154,9 @@ src/
 │   └── constants.ts                 # Page URLs, event names
 │
 └── styles/
-    └── ebook-theme.css              # Theme variables for light/dark
+```text
+└── ebook-theme.css              # Theme variables for light/dark
+```text
 
 tests/
 ├── unit/
@@ -169,11 +170,16 @@ tests/
 │   ├── read-the-draft-flow.test.ts  # Signup → verify → ebook
 │   └── reader-flow.test.ts          # Navigation → bookmarks → persist
 └── e2e/
-    ├── newsletter.spec.ts           # Playwright: full flow
-    ├── read-the-draft.spec.ts       # Playwright: full flow
-    └── ebook-reader.spec.ts         # Playwright: full flow
-```
-
+```text
+├── newsletter.spec.ts           # Playwright: full flow
+```text
+```text
+├── read-the-draft.spec.ts       # Playwright: full flow
+```text
+```text
+└── ebook-reader.spec.ts         # Playwright: full flow
+```text
+```text
 **Structure Decision:** Single repository (web application) with feature-based folders. No separate backend service needed (uses Netlify Blobs). Testing organized by type (unit, integration, E2E).
 
 ---
@@ -454,14 +460,19 @@ tests/
 ## Risk & Mitigation
 
 | Risk | Impact | Mitigation |
+
 |------|--------|-----------|
 | Mailgun API failures | Blocking (P1) | Implement retry logic, fallback error messages, monitoring alerts |
+
 | Netlify Blobs unavailable | Blocking (P1) | Add local fallback, graceful degradation, status page |
 | localStorage full (5MB limit) | High (P2) | Warn user when approaching limit, cleanup old bookmarks |
+
 | Email deliverability issues | High (P1) | Whitelist domain, monitor bounce rates, adjust sending time |
 | Session token expiry edge cases | Medium (P2) | Extensive testing of 24h/30d boundaries, clear error messaging |
+
 | Mobile responsiveness | Medium (P2) | Test on real devices, Playwright screenshots, QA review |
 | Theme toggle FOUC | Low (P2) | Use next-themes, inject theme script in <head> |
+
 | Book content incomplete | Blocking | Obtain full chapter content before Phase 5 |
 
 ---

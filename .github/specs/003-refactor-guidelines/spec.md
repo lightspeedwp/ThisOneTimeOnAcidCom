@@ -11,7 +11,7 @@ completed: "2026-11-20"
 # Specification 003: Refactor Guidelines (TOA-358)
 
 **Status:** Phase 2 In Progress
-**Issue:** [TOA-358](https://linear.app/lightspeedwp/issue/TOA-358) | [GitHub #416](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/issues/416)
+| **Issue:** [TOA-358](https://linear.app/lightspeedwp/issue/TOA-358) | [GitHub #416](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/issues/416) |
 **Branch:** `docs/spec-003-phase2-implementation`
 **Created:** 2026-10-24
 
@@ -31,14 +31,19 @@ Consolidate and refactor 116 existing guideline documents plus 29 approved new d
 ### Key Gates (Decision Required)
 
 | Gate | Decision | Impact | Status |
+
 | --- | --- | --- | --- |
 | **D0** | Retain the existing protected-file approval requirement; no policy simplification is authorised | Protected edits, including all changes under `.github/` | ✅ RESOLVED (existing policy retained) |
+
 | **D1** | Canonical book/site identity, approved memoir/Journal/press voices, reader journey/CTA hierarchy, retained art/festival context | New normative copy, identity claims | ✅ RESOLVED (Balanced Hybrid voice) |
 | **D2** | Canonical manuscript/Journal sources; preview/full-draft visibility; indexing/cache boundaries | Publication/exposure contracts | ✅ RESOLVED (Mixed publication model) |
+
 | **D3** | Brief/current-CSS/approved-design-contract authority, palette/font roles, accessibility target | Design authority; arithmetic/sample corrections | ✅ RESOLVED (Ash Shaw; WCAG 2.2 AAA) |
 | **D4** | Exact canonical destinations/pointer treatment, six-skill reference approach | Conditional N creates, pointer-only replacement, extraction | ✅ RESOLVED (Hybrid consolidation; 29 Phase 2, 4 Phase 3) |
+
 | **D5** | Artefact-specific retention and historical preservation-copy locations | Historical-copy operations | ✅ RESOLVED (Archive in `guidelines/_archive/`; Type 3 pointers) |
 | **D6** | Signup/contact/waitlist/backend provider and verification | Delivery, secure unlock, CMS claims | ✅ RESOLVED (Vercel Functions + Supabase + tRPC) |
+
 | **D7** | Verified final branch/reuse scope, manual template/label handling | Branch selection, PR metadata | ✅ RESOLVED (`docs/spec-003-guidelines-reconcile`) |
 | **D8** | WordPress/portfolio retained-reference vs future-option role | Migration/legacy requirements | ✅ RESOLVED (Not in active use; 4 N-docs deferred to Phase 3) |
 
@@ -131,12 +136,16 @@ for complete decision statements, evidence, and Phase 2 implementation guidance.
 **Decision Cross-Reference:**
 
 | Question | Decision | Answer | Evidence |
+
 | ------ | ------ | ------ | ------ |
 | Canonical book identity & voices | D1 | Balanced Hybrid (Professional + conversational) | requirements.md § D1 |
+
 | Manuscript visibility & boundaries | D2 | Mixed publication model; no hard separation | requirements.md § D2 |
 | Design authority & accessibility | D3 | Ash Shaw; WCAG 2.2 AAA target | requirements.md § D3 |
+
 | N-doc scope & pointer strategy | D4 | Hybrid consolidation; 29 approved Phase 2, 4 deferred Phase 3 | requirements.md § D4 |
 | Historical preservation approach | D5 | Archive in `guidelines/_archive/`; Type 3 pointer constraints | requirements.md § D5 |
+
 | Backend stack & signup | D6 | Vercel Functions + Supabase PostgreSQL + tRPC | requirements.md § D6 |
 | WordPress role & legacy content | D8 | Not in active use; 4 N-docs deferred to Phase 3 | requirements.md § D8 |
 

@@ -130,8 +130,9 @@ parallel
 - `npm ls --depth=0` (dependency validation)
 - Document results in research notes (all should pass)
 - [x] T017a [WS-271] Create agent inventory document (R7.1)
-- Create `.claude/agents/INVENTORY.md` with table: name | purpose | inputs |
-  outputs | tools | permissions | workflow relationships | budget constraint
+| - Create `.claude/agents/INVENTORY.md` with table: name | purpose | inputs |
+
+| outputs | tools | permissions | workflow relationships | budget constraint |
 - Audit current `.claude/agents/` directory and populate inventory for ~18
   agents
 - Add note: "Budget enforcement (hard limits) specified in TOA-271 (separate
@@ -150,9 +151,9 @@ parallel
   `AGENTS.md`, `CHANGELOG.md`, `guidelines/`, `src/app/utils/supabase/`,
   `src/app/components/figma/ImageWithFallback.tsx`
 - Configure workflow to detect modifications to protected files; add error
-  check: `git diff --name-only origin/develop... | grep -E
-  "^(\.github|scripts|AGENTS|CHANGELOG|guidelines|src/app/utils/supabase|src/app/components/figma/ImageWithFallback)"
-  && exit 1 || exit 0`
+| check: `git diff --name-only origin/develop... | grep -E |
+| "^(\.github|scripts|AGENTS|CHANGELOG|guidelines|src/app/utils/supabase|src/app/components/figma/ImageWithFallback)" |
+| && exit 1 || exit 0` |
 - Verify workflow runs on PR push and blocks merge if protected files modified
 - Document when it runs: on every PR push (implementation workflow, not
   evaluation)
@@ -374,21 +375,42 @@ TOA-253, TOA-272
 - Create `.github/CODEOWNERS` with code area ownership mapping:
 
 ```text
-    # Governance-critical files
-    .github/ @ashley
-    scripts/ @ashley
-    AGENTS.md @ashley
-    CHANGELOG.md @ashley
-    guidelines/ @ashley
+```text
+# Governance-critical files
+```text
+```text
+.github/ @ashley
+```text
+```text
+scripts/ @ashley
+```text
+```text
+AGENTS.md @ashley
+```text
+```text
+CHANGELOG.md @ashley
+```text
+```text
+guidelines/ @ashley
+```text
 
-    # Component owners (delegate as appropriate)
-    src/app/components/ @ashley
-    src/styles/ @ashley
-    tests/ @ashley
-    docs/ @ashley
+```text
+# Component owners (delegate as appropriate)
+```text
+```text
+src/app/components/ @ashley
+```text
+```text
+src/styles/ @ashley
+```text
+```text
+tests/ @ashley
+```text
+```text
+docs/ @ashley
+```text
 
-```
-
+```text
 - Document CODEOWNERS in `CONTRIBUTING.md` under "Code Ownership"
 - Explain how CODEOWNERS interacts with branch protection
 - [ ] T038 [WS-261] [TOA-261] Enable branch protection on main and develop
@@ -448,7 +470,9 @@ run `npm run build` and verify BEM-only styling succeeds
 - ✅ Verified: All scripts in `scripts/` directory (not `.github/scripts/`)
 - ✅ Verified: Key scripts present: validate-branch-name.js,
   parse-journal-markdown.ts,
-    check-journal-links.ts, test-figma-access.js
+```text
+check-journal-links.ts, test-figma-access.js
+```text
 
 - [x] T043 [P] [WS-262] [TOA-273] Implement changelog validation workflow
 - ✅ Verified: `changelog-unified.yml` deployed and active (597 lines)
@@ -489,7 +513,7 @@ Styling section to be added to CONTRIBUTING.md documenting BEM-only CSS rules.
 **Goal**: Document agent inventory, platform assessment, budget enforcement, and
 skill routing
 
-__Independent Test__: Read `.claude/agents/_.md` and `.claude/skills/_.md`;
+**Independent Test**: Read `.claude/agents/_.md` and `.claude/skills/_.md`;
 confirm each has documented purpose, inputs, outputs, tools, permissions, and
 budget coverage
 
@@ -891,10 +915,13 @@ available to all team members
 - `.github/workflows/pr-template-routing.yml` defines the expected mappings below; configuration inspection does not establish observed PR results.
 
 | Scenario | Expected suggested template | Expected label | Test PR | Observed routing comment | Applied label |
+
 | ---------- | ----------------------------- | ---------------- | --------- | -------------------------- | --------------- |
 | `feat/*` | `pr_feature.md` | `type:feature` | [PR #483](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/pull/483) | [Suggests `pr_feature.md`](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/pull/483#issuecomment-6386930297) | `type:feature` ✅ |
+
 | `fix/*` | `pr_bug.md` | `type:bug` | [PR #484](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/pull/484) | [Suggests `pr_bug.md`](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/pull/484#issuecomment-6386933126) | `type:bug` ✅ |
 | `docs/*` | `pr_documentation.md` | `type:documentation` | [PR #485](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/pull/485) | [Suggests `pr_documentation.md`](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/pull/485#issuecomment-6386934580) | `type:documentation` ✅ |
+
 | Unmatched prefix (`proto/*`) | `pr_default.md` | `type:maintenance` | [PR #488](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/pull/488) | [Suggests `pr_default.md`](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/pull/488#issuecomment-6391584997) | `type:maintenance` ✅ |
 
 - ✅ **T060 COMPLETE (2026-10-25)**: All routing verification evidence gathered and confirmed:

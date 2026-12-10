@@ -26,26 +26,35 @@ Specification 001 successfully delivered a complete repository governance framew
 ### Phases Executed (9 Total)
 
 | Phase | Name | Status | Key Deliverable |
+
 |-------|------|--------|-----------------|
 | 1 | Setup & Initialization | ✅ Complete | Governance artefacts initialized |
+
 | 2 | Foundational Config | ✅ Complete | Jest ESM, Vitest, Node.js 24, npm-only, BEM-only |
 | 3 | Spec Kit Routing (WS-254) | ✅ Complete | `.github/specs/` canonical path, regression tests (103/104 baseline) |
+
 | 4 | Testing Integration (WS-260) | ✅ Complete | Jest (1143/1247 pass), Bats (12/12 pass), Playwright configured |
 | 5 | GitHub Governance (WS-261) | ✅ Complete | 10 workflows, CODEOWNERS, Discussion templates, issue inheritance |
+
 | 6 | Root Configuration (WS-262) | ✅ Complete | .nvmrc (Node 24), package.json engines, pnpm removal |
 | 7 | Agent Governance (WS-271) | ✅ Complete | Agent inventory (18 agents), Anthropic platforms assessment |
+
 | 8 | Polish & Validation | ✅ Complete | CodeRabbit findings addressed, accuracy remediation |
 | 9 | Convergence & Closure | ✅ Complete | PR #319 merged; phase handoff complete |
 
 ### Child Issues Resolved (20/20)
 
 | Workstream | Issues | Status |
+
 |------------|--------|--------|
 | **WS-254** (Spec Kit) | TOA-254–TOA-259 | ✅ 6/6 resolved |
+
 | **WS-260** (Testing) | TOA-260, TOA-274 | ✅ 2/2 resolved |
 | **WS-261** (GitHub) | TOA-243–TOA-244, TOA-250–TOA-253, TOA-272 | ✅ 8/8 resolved |
+
 | **WS-262** (Config) | TOA-262, TOA-258, TOA-273 | ✅ 3/3 resolved |
 | **WS-271** (Agents) | TOA-271 | ✅ 1/1 resolved |
+
 | **Epic** | TOA-241 | ✅ 1/1 resolved |
 
 **Total**: 20/20 child issues closed ✅
@@ -111,12 +120,16 @@ Specification 001 successfully delivered a complete repository governance framew
 ## Quality Metrics
 
 | Metric | Baseline | Current | Status |
+
 |--------|----------|---------|--------|
 | **Jest/Vitest Tests** | 103/104 (Spec Kit) | 1143/1247 | ✅ Healthy (1 pre-existing failure) |
+
 | **Bats Build Tests** | 12/12 baseline | 12/12 | ✅ 100% passing |
 | **Playwright E2E** | Configured | Ready (no runs) | ✅ Infrastructure in place |
+
 | **Task Completion** | 68 tasks | 64/68 done | ✅ 94% (4 GitHub UI manual steps) |
 | **Workflow Files** | 10 deployed | 10 active | ✅ All green |
+
 | **Coverage** | 24/28 requirements | 24/28 | ✅ 85% (R5.2, R6.1–R6.2 partial) |
 
 ---

@@ -68,10 +68,13 @@ Predictable—reader knows exactly when they need to re-authenticate. Sessions d
 ## Decision Summary Table
 
 | # | Question | Choice | Security | UX | Complexity |
+
 |---|----------|--------|----------|-----|------------|
 | Q1 | Resend cooldown | 30s | ⭐⭐⭐ | ⭐⭐⭐⭐ | Low |
+
 | Q2 | Rate limits | Both | ⭐⭐⭐⭐ | ⭐⭐⭐ | Medium |
 | Q3 | Concurrent recovery | Cancel | ⭐⭐⭐ | ⭐⭐⭐ | Low |
+
 | Q4 | Device limit | 5 | ⭐⭐⭐ | ⭐⭐⭐⭐ | Medium |
 | Q5 | Recovery event | Timestamp | ⭐⭐⭐⭐ | ⭐⭐⭐ | Low |
 

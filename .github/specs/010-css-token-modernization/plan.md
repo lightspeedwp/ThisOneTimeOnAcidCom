@@ -10,12 +10,16 @@
 ## Phased Approach Overview
 
 | Phase | Focus | Duration | Effort | Deadline | Status |
+
 |-------|-------|----------|--------|----------|--------|
 | **Phase 1** | Convention definition | Week 1 | 2h | Dec 15 | 📋 Planned |
+
 | **Phase 2** | Mapping & alias layer | Week 2 | 4h | Dec 22 | 📋 Planned |
 | **Phase 3** | CSS file migration | Weeks 3–6 | 20h | Jan 15 | 📋 Planned (TIER 1) |
+
 | **Phase 4** | React/TS updates | Weeks 6–7 | 4h | Jan 22 | 📋 Planned (TIER 2) |
 | **Phase 5** | Testing & validation | Weeks 7–8 | 8h | Jan 31 | 📋 Planned (TIER 2) |
+
 | **Merge & Release** | v2.0.0 to main | Week 8 | 1h | Feb 1 | 📋 Planned |
 
 **Total:** ~38 hours over 8 weeks
@@ -114,7 +118,7 @@
 
   /_ Alias for backward compatibility _/
   --wp--preset--color--neon-pink: var(--color-neon-pink);
-```
+```text
 - Document alias layer purpose and deprecation timeline (v2.0.0)
 
 **Task 2.3: Validate Alias Coverage**
@@ -445,8 +449,7 @@ Phase 4 (React/TS) ← depends on Phase 3
 Phase 5 (Testing) ← depends on Phase 4
   ↓
 v2.0.0 Release
-```
-
+```text
 **Critical Path:** Phase 1 → Phase 2 → Phase 3 (Tier 1)
 **Optional Path:** Phase 4 → Phase 5 (Tier 2, if time permits)
 
@@ -455,10 +458,13 @@ v2.0.0 Release
 ## Resource Allocation
 
 | Resource | Allocation | Notes |
+
 |----------|-----------|-------|
 | **Developer** | Ash Shaw (solo) | Flexible scheduling |
+
 | **Tools** | Grep, Node.js, npm, git | All existing |
 | **CI/CD** | GitHub Actions (existing) | No new infrastructure needed |
+
 | **Testing** | Jest (1169+ tests) | Existing test suite |
 | **Documentation** | Markdown files in `.github/specs/010/` | No external tools needed |
 
@@ -467,10 +473,13 @@ v2.0.0 Release
 ## Risk Mitigation
 
 | Risk | Probability | Impact | Mitigation |
+
 |------|-------------|--------|-----------|
 | Phase 3 takes >20h | Medium | Pushes Phase 4–5 past Jan 31 | Pre-define batch sizes; commit after each batch |
+
 | Test failures discovered late | Low | Delay release | Run `npm test` after each batch, not at end |
 | Visual regressions on many pages | Low | Extends Phase 5 | Test 8 core pages only (minimum viable) |
+
 | Build performance degrades | Low | Needs optimization | Measure before/after; profile if regression detected |
 | External dependencies break | Very Low | Unexpected work | No external consumers; self-contained project |
 
@@ -485,8 +494,7 @@ Weeks 3–6 (Dec 23–Jan 15): Phase 3 (20h) ← TIER 1 DEADLINE
 Weeks 6–7 (Jan 16–22):     Phase 4 (4h)  ← TIER 2
 Weeks 7–8 (Jan 23–31):     Phase 5 (8h)  ← TIER 2
 Week 8+ (Feb 1+):     Release v2.0.0 + Post-release validation
-```
-
+```text
 **Milestones:**
 - ✅ Dec 15: Phase 1 complete
 - ✅ Dec 22: Phase 2 complete (alias layer ready)

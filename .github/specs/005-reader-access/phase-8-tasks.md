@@ -29,19 +29,16 @@ Update Constitution v1.0.1 Principle IV to reflect `src/content/` as canonical e
 ```bash
 ```bash
 **Effort:** 30 minutes
-```
+```text
 **Prerequisite:** None
 3. **Replace with:**
 ```bash
    **Principle IV: Editorial Content Location**
    
-```
-
-
+```text
    in `src/content/` as the canonical source of truth. This aligns with the unified
    in `src/content/` as the canonical source of truth. This aligns with the unified
-```
-
+```text
 ```text
    Editorial content (characters, narratives, metadata, book assets) is maintained
    in `src/content/` as the canonical source of truth. This aligns with the unified
@@ -49,17 +46,17 @@ Update Constitution v1.0.1 Principle IV to reflect `src/content/` as canonical e
 
 ```text
 5. **Commit with clear message**
-```
+```text
    Editorial content (characters, narratives, metadata, book assets) is maintained
    in `src/content/` as the canonical source of truth. This aligns with the unified
    ```text
 
 ```text
-```
+```text
 - ✅ Amendment date and procedure recorded
 
 ```text
-```
+```text
 #### Testing
 - Manual: `grep -A 10 "Principle IV" .specify/memory/constitution.md` → shows src/content/
 - Manual: Verify text is clear and unambiguous
@@ -87,53 +84,52 @@ Prevent protected chapters from being bundled in the public client bundle by res
 **Type:** Code Change
 **Prerequisite:** RA-T053 (governance complete)
    ```bash
-   cat /home/user/ThisOneTimeOnAcidCom/src/app/utils/bookContentSource.ts | grep -A 5 "BOOK_SOURCE_DIRECTORIES"
-```
-```
+| cat /home/user/ThisOneTimeOnAcidCom/src/app/utils/bookContentSource.ts | grep -A 5 "BOOK_SOURCE_DIRECTORIES" |
+```text
+```text
    ```text
    ```text
 **Prerequisite:** RA-T053 (governance complete)
 ```text
-```
-```
+```text
+```text
 ```text
 ```text
     * in the public client bundle. Chapter access is enforced server-side via
-```
+```text
     * 
-```
+```text
     *
 ```text
 ```text
     */
-```
-   ```
-    *
-   ```text
+```text
    ```text
     *
-```
-```
    ```text
    ```text
-```
-```text
-```
+    *
 ```text
 ```text
-```
+   ```text
+   ```text
 ```text
 ```text
 ```text
-```
-
-```
+```text
+```text
+```text
+```text
+```text
+```text
+```text
+```text
 - Manual: `grep "BOOK_SOURCE_DIRECTORIES = " src/app/utils/bookContentSource.ts` → empty array
 - Manual: `grep -r "ch-0[1-4]" src/app/` → no hardcoded chapters
 ```text
 
 #### Verification
-```
+```text
 - [ ] Comment explains restriction
 ```text
 - [ ] Commit created
@@ -157,59 +153,58 @@ Confirm build completes cleanly without chapter bundles and document the tempora
 **Prerequisite:** RA-T053, RA-T054
    ```bash
    cd /home/user/ThisOneTimeOnAcidCom
-```
-```
+```text
+```text
 **Effort:** 15 minutes
 ```text
 **Prerequisite:** RA-T053, RA-T054
    ```bash
-```
-```
+```text
+```text
 ```text
 
-```
+```text
    ```text
-   du -sh dist/assets | grep -i chapter || echo "No chapter assets found"
+| du -sh dist/assets | grep -i chapter || echo "No chapter assets found" |
 ```text
-```
-```
 ```text
-   find dist -name "_ch-0_" -o -name "_chapter_" | wc -l
-   ```
+```text
+```text
+| find dist -name "_ch-0_" -o -name "_chapter_" | wc -l |
+   ```text
 ```bash
    ```text
-```
-```
-```
+```text
+```text
+```text
 ```text
 - `dist/` (no chapter assets)
 ```text
-```
-```
+```text
+```text
 ```text
 - ✅ No chapter assets in `dist/` folder
 ```bash
 - ✅ Drift detection passes (manual check in GitHub)
-```
-
+```text
 ```text
 - Build: `npm run build` → exit code 0
-- Verification: `find dist -name "*ch-0*" | wc -l` → 0
+| - Verification: `find dist -name "*ch-0*" | wc -l` → 0 |
 - CI/CD: GitHub checks pass
-- Verification: `find dist -name "_ch-0_" | wc -l` → 0
-- Verification: `find dist -name "_ch-0_" | wc -l` → 0
+| - Verification: `find dist -name "_ch-0_" | wc -l` → 0 |
+| - Verification: `find dist -name "_ch-0_" | wc -l` → 0 |
 - [ ] Build succeeds
 - [ ] No chapter assets in dist/
 - [ ] No warnings in output
 - [ ] CI checks passing
-- Verification: `find dist -name "_ch-0_" | wc -l` → 0
+| - Verification: `find dist -name "_ch-0_" | wc -l` → 0 |
 
 ---
 
 ## Phase 8B: Recovery Restoration (Tasks RA-T062, RA-T063, RA-T064)
 
 ### RA-T062: Reinstate Recovery Storage in reader-verify.ts
-- Verification: `find dist -name "_ch-0_" | wc -l` → 0
+| - Verification: `find dist -name "_ch-0_" | wc -l` → 0 |
 **Priority:** 🔴 CRITICAL (Regression Fix)  
 **Effort:** 45 minutes  
 **Priority:** 🔴 CRITICAL (Regression Fix)
@@ -223,61 +218,56 @@ Restore `storeRecoveryAttempt()` calls in `netlify/functions/reader-verify.ts` t
 **Type:** Code Implementation
 **Prerequisite:** RA-T061 (Phase 8A complete)
    ```bash
-   cat /home/user/ThisOneTimeOnAcidCom/netlify/functions/reader-verify.ts | head -100
-```
+| cat /home/user/ThisOneTimeOnAcidCom/netlify/functions/reader-verify.ts | head -100 |
+```text
 ```bash
    ```text
-```
+```text
 **Prerequisite:** RA-T061 (Phase 8A complete)
 ```text
 ```bash
    ```typescript
-```
-```typescript
-```
-
 ```text
-```
+```typescript
+```text
+```text
+```text
    const recoveryWindowExpiry = new Date(Date.now() + 4 _ 60 _ 60 * 1000); // 4 hours
 
-```
-
+```text
      status: 'initiated',
    const recoveryWindowExpiry = new Date(Date.now() + 4 _ 60 _ 60 * 1000); // 4 hours
 
-```
+```text
 ```typescript
 ```text
-```
+```text
    grep "storeRecoveryAttempt" /home/user/ThisOneTimeOnAcidCom/netlify/functions/reader-verify.ts
-```
-
-
-```
+```text
+```text
    ```typescript
 ```text
-```
-```
+```text
+```text
      // Log but don't fail verification — recovery is best-effort
      console.warn('[Recovery] Failed to store recovery attempt:', error);
-```
-   ```
 ```text
-```
-```text
-```
-```text
-```
+   ```text
 ```text
 ```text
-```
-```
+```text
+```text
+```text
+```text
+```text
+```text
+```text
+```text
 ```text
 - ✅ Email normalized before storage
 - ✅ Device fingerprint included
 - ✅ 4-hour TTL set correctly (`4 _ 60 _ 60 * 1000` ms)
-```
-
+```text
 #### Testing
 - Local: `npm run test:unit -- reader-verify` → recovery storage tests pass
 - ✅ 4-hour TTL set correctly (`4 _ 60 _ 60 * 1000` ms)
@@ -306,53 +296,53 @@ Remove `.skip` from recovery contract tests that were disabled in PR #653, re-en
 **Type:** Test Restoration
 **Prerequisite:** RA-T062 (recovery storage restored)
    ```bash
-   grep -rn "\.skip\|test.skip" /home/user/ThisOneTimeOnAcidCom/netlify/__tests__/ | grep -i recovery
+| grep -rn "\.skip\|test.skip" /home/user/ThisOneTimeOnAcidCom/netlify/**tests**/ | grep -i recovery |
 ```bash
 ```bash
-```
-```
+```text
+```text
 **Prerequisite:** RA-T062 (recovery storage restored)
    ```typescript
 ```bash
 ```typescript
-```
-   ```text
-```
 ```text
-```
+   ```text
+```text
+```text
+```text
 ```typescript
    ```text
-```
-   grep -c "test('.*recovery" /home/user/ThisOneTimeOnAcidCom/netlify/__tests__/reader-verify.test.ts
+```text
+   grep -c "test('.*recovery" /home/user/ThisOneTimeOnAcidCom/netlify/**tests**/reader-verify.test.ts
 ```text
 ```typescript
 
-```
+```text
    ```bash
 ```text
-```
+```text
 ```text
 ```typescript
-```
+```text
    ```text
-```
+```text
 ```text
 ```bash
 ```text
-```
-```
-- `netlify/__tests__/reader-verify.test.ts` (remove `.skip` from recovery tests)
+```text
+```text
+- `netlify/**tests**/reader-verify.test.ts` (remove `.skip` from recovery tests)
 ```text
 ```text
 #### Acceptance Criteria
-```
+```text
 ```text
 - ✅ No new test failures
 - ✅ Recovery test coverage matches Phase 6 spec
 - ✅ Commit message references RA-T063
 ```bash
 #### Testing
-```
+```text
 - Vitest: `npm run test:unit -- reader-access` → all pass, 0 skipped
 ```text
 #### Verification
@@ -380,27 +370,23 @@ Create Playwright E2E test recording the full recovery journey: request code →
 **Prerequisite:** RA-T062, RA-T063 (recovery working)
    ```bash
    touch /home/user/ThisOneTimeOnAcidCom/e2e/reader-recovery.spec.ts
-```
+```text
 ```bash
    ```text
-```
+```text
 **Prerequisite:** RA-T062, RA-T063 (recovery working)
 ```text
 ```bash
 
-```
-
-
-     
+```text
      test('should require re-verification after 4-hour window expiry', async ({ page }) => {
 
 
 
-   ```
-
    ```text
    ```text
-```
+   ```text
+```text
 ```text
 
      
@@ -409,16 +395,12 @@ Create Playwright E2E test recording the full recovery journey: request code →
 ```text
 ```text
      
-```
-
-
-     
+```text
      // Step 4: Confirm session created (verify Set-Cookie or session indicator)
 
 
 
-```
-
+```text
      // Step 6: Wait 1 second (within 4-hour window)
 
      
@@ -453,37 +435,35 @@ Create Playwright E2E test recording the full recovery journey: request code →
 ```text
 ```text
 
-```
-```
+```text
+```text
    cd /home/user/ThisOneTimeOnAcidCom
 ```text
-   ```
-
-```
+   ```text
+```text
    ```text
 
 ```text
-   ```
-
-```
-```
+   ```text
+```text
+```text
 ```text
 ```text
 ```bash
 - ✅ Scenario 1 (auto-recovery) passing
-```
-```
-```text
-```
 ```text
 ```text
-```
-```
-```
+```text
+```text
+```text
+```text
+```text
+```text
+```text
 - Manual: Verify test logic matches recovery design
 ```text
 #### Verification
-```
+```text
 - [ ] 2 scenarios implemented
 - [ ] Both passing
 - [ ] No flakiness detected
@@ -511,51 +491,48 @@ Modify `/api/reader/chapters/{chapterId}` endpoint to serve real chapter content
    ```bash
    ls -la /home/user/ThisOneTimeOnAcidCom/netlify/functions/protected-content/
 ```bash
-```
+```text
 **Effort:** 75 minutes
 **Type:** Code Implementation
 **Prerequisite:** RA-T061 (bundling restricted)
-   cat /home/user/ThisOneTimeOnAcidCom/netlify/functions/protected-content/ch-01-part-1/index.md | head -20
+| cat /home/user/ThisOneTimeOnAcidCom/netlify/functions/protected-content/ch-01-part-1/index.md | head -20 |
 ```bash
-   ```
-
-```
-```
-   cat /home/user/ThisOneTimeOnAcidCom/netlify/functions/reader-chapter.ts | grep -A 20 "GET.*chapters"
+   ```text
+```text
+```text
+| cat /home/user/ThisOneTimeOnAcidCom/netlify/functions/reader-chapter.ts | grep -A 20 "GET.*chapters" |
 ```text
 ```bash
-```
-```
-```
+```text
+```text
+```text
    ```typescript
 ```text
-```
-```
-```
+```text
+```text
+```text
 ```text
 ```text
    try {
 ```typescript
 
-```
+```text
      const titleMatch = chapterContent.match(/^#\s+(.+)$/m);
 ```text
 ```text
 
-```
-```
-
-```
 ```text
 ```text
-```
-
+```text
+```text
+```text
+```text
 ```text
 
        format: 'html',
 ```text
      });
-```
+```text
      // Chapter not found or read error
      console.error(`[Chapter] Failed to load ${chapterId}:`, error);
      return response(404, {
@@ -563,34 +540,32 @@ Modify `/api/reader/chapters/{chapterId}` endpoint to serve real chapter content
        chapterId,
      });
 
-   ```
-
    ```text
-```
-   grep "readFile\|marked" /home/user/ThisOneTimeOnAcidCom/netlify/functions/reader-chapter.ts
+   ```text
+```text
+| grep "readFile\|marked" /home/user/ThisOneTimeOnAcidCom/netlify/functions/reader-chapter.ts |
    # Add imports if missing
 ```bash
 
    ```text
-```
-```
 ```text
-```
-```
 ```text
-```
-```
 ```text
-```bash
-```
 ```text
-```
-```
+```text
+```text
+```text
+```text
 ```text
 ```bash
-```
-
-```
+```text
+```text
+```text
+```text
+```text
+```bash
+```text
+```text
 - Unit: `npm run test:unit -- reader-chapter` → all pass
 - Local: Test with actual chapter files
 - Verify markdown → HTML conversion works
@@ -621,11 +596,11 @@ Confirm session validation enforces authorization checks on chapter access, prev
 **Type:** Validation
 **Prerequisite:** RA-T065 (real loading implemented)
    ```bash
-   grep -A 30 "GET.*chapters" /home/user/ThisOneTimeOnAcidCom/netlify/functions/reader-chapter.ts | grep -i "session\|auth\|validate"
+| grep -A 30 "GET.*chapters" /home/user/ThisOneTimeOnAcidCom/netlify/functions/reader-chapter.ts | grep -i "session\|auth\|validate" |
 ```bash
 ```bash
-```
-```
+```text
+```text
 **Prerequisite:** RA-T065 (real loading implemented)
    
 ```bash
@@ -637,35 +612,33 @@ Confirm session validation enforces authorization checks on chapter access, prev
    const sessionId = sessionCookie.split('=')[1];
 
 
-```
-   if (!session || session.status !== 'active' || session.expiresAt < new Date()) {
+```text
+| if (!session || session.status !== 'active' || session.expiresAt < new Date()) { |
      return response(401, { error: 'Unauthorized: invalid or expired session' });
 ```text
 
 
-```
+```text
    ...
-   ```
-
    ```text
    ```text
+   ```text
 
-```
-
+```text
 4. **Write contract tests for authorization:**
-```
+```text
    test('should return 401 for missing session cookie', async () => {
 ```text
 
-   grep -A 5 "device._fingerprint\|fingerprint._check" /home/user/ThisOneTimeOnAcidCom/netlify/functions/reader-chapter.ts
+| grep -A 5 "device._fingerprint\|fingerprint._check" /home/user/ThisOneTimeOnAcidCom/netlify/functions/reader-chapter.ts |
      });
      expect(response.statusCode).toBe(401);
-```
+```text
 ```typescript
    test('should return 401 for invalid session', async () => {
 ```text
-```
-```
+```text
+```text
 ```text
      expect(response.statusCode).toBe(401);
 ```typescript
@@ -680,38 +653,35 @@ Confirm session validation enforces authorization checks on chapter access, prev
 
      expect(response.body).toContain('Chapter 1');
    });
-   ```
-
-```
-```
-
+   ```text
+```text
+```text
 ```text
 ```bash
-```
-```
+```text
+```text
 - `netlify/lib/reader-access/session-service.ts` (validation helpers)
 
 ```text
 - ✅ Session validation enforced before chapter delivery
-```
-```
-```
+```text
+```text
+```text
 ```text
 - ✅ No timing-based vulnerabilities
 ```bash
 
-```
-- Unit: `npm run test:unit -- reader-chapter --grep "auth|401"` → 3+ tests pass
+```text
+| - Unit: `npm run test:unit -- reader-chapter --grep "auth|401"` → 3+ tests pass |
 ```text
 ```text
 - [ ] Session validation in place
-```
-```
+```text
+```text
 - [ ] No authorization bypass possible
 ```text
 
-```
-
+```text
 ### RA-T067: Record Delivery E2E Journey
 
 **Priority:** 🟠 HIGH (Requirement)  
@@ -729,57 +699,49 @@ Create Playwright E2E test recording the full delivery journey: request → veri
    ```bash
    touch /home/user/ThisOneTimeOnAcidCom/e2e/reader-delivery.spec.ts
 ```bash
-```
-```
+```text
+```text
 ```text
 **Prerequisite:** RA-T065, RA-T066 (delivery working)
-```
-```
-
+```text
+```text
 ```text
 
 
 ```text
      test('should block chapter access for unauthorized request', async ({ page, context }) => {
-```
-
-
-   ```
-
+```text
    ```text
-```
-```
+   ```text
+```text
+```text
 ```text
 
 ```text
-```
+```text
      await page.fill('input[type="email"]', 'reader@example.com');
 
-```
-     
+```text
 ```text
 
 
-```
-     
+```text
 ```typescript
 
 
-```
-
+```text
 ```text
      const data = await response.json();
 
-```
-
-     expect(data.content).toMatch(/Chapter|Part|title/i); // Real content markers
+```text
+| expect(data.content).toMatch(/Chapter|Part|title/i); // Real content markers |
      expect(data.wordCount).toBeGreaterThan(100); // Real chapters > 100 words
      
      // Step 6: Navigate to chapter in UI
 
 
      // Step 7: Verify chapter renders
-     await expect(page).toContainText(/Chapter 1|Part 1/);
+| await expect(page).toContainText(/Chapter 1|Part 1/); |
 
 
 
@@ -789,49 +751,40 @@ Create Playwright E2E test recording the full delivery journey: request → veri
 ```typescript
 ```typescript
      
-```
-
-
+```text
 ```typescript
      expect(response.status()).toBe(401);
 
-```
-
-
+```text
      expect(data.content).toBeUndefined();
 
-   ```
-
+   ```text
    ```text
    ```text
    cd /home/user/ThisOneTimeOnAcidCom
-```
-
-
-```
-
 ```text
-   ```
-
-```
+```text
+```text
    ```text
-```
+```text
+   ```text
+```text
 ```text
 - ✅ E2E test file created
 ```bash
    ```text
 - ✅ Real chapter content verified in response
-```
-```
+```text
+```text
 ```text
 ```text
 #### Testing
-```
-```
+```text
+```text
 - Manual: Verify chapter content is real (not placeholder)
 ```text
 #### Verification
-```
+```text
 - [ ] 2 scenarios implemented
 - [ ] Both passing
 - [ ] Real content verified
@@ -860,7 +813,7 @@ Execute complete test suite to verify all regressions fixed and no new failures 
    ```bash
    cd /home/user/ThisOneTimeOnAcidCom
 ```bash
-```
+```text
 **Effort:** 30 minutes
 **Type:** Validation
 **Prerequisite:** RA-T062, RA-T063, RA-T064, RA-T065, RA-T066, RA-T067
@@ -869,38 +822,38 @@ Execute complete test suite to verify all regressions fixed and no new failures 
 
 3. **Check test counts**
    ```bash
-   grep -E "passed|failed|skipped" test-results.log | tail -3
-```
-```
+| grep -E "passed|failed|skipped" test-results.log | tail -3 |
+```text
+```text
    ```text
    ```text
    - 0 skipped (or only pre-existing skips)
-```
 ```text
 ```text
-```
+```text
+```text
 ```bash
-```
-   ```text
-```
 ```text
-   ```
-```
-```
+   ```text
+```text
+```text
+   ```text
+```text
+```text
 ```text
    - Check if failures are in Phase 8 code or pre-existing
 ```text
 ```text
-```
-```
 ```text
-```
 ```text
-```
+```text
+```text
+```text
+```text
 ```text
 - ✅ `npm test` exit code: 0
-```
-```
+```text
+```text
 ```text
 ```text
 - ✅ No new failures introduced
@@ -935,28 +888,28 @@ Create Playwright E2E test recording the full integration journey: recovery + de
 **Prerequisite:** RA-T064, RA-T067 (recovery + delivery working)
    ```bash
    touch /home/user/ThisOneTimeOnAcidCom/e2e/reader-integration.spec.ts
-```
-```
+```text
+```text
    ```text
    ```text
 **Prerequisite:** RA-T064, RA-T067 (recovery + delivery working)
 ```text
 ```bash
      await page.fill('input[type="email"]', 'reader@example.com');
-```
-```
+```text
+```text
 ```text
 ```text
      // Phase 2: Navigate to chapter
 ```bash
 
-```
-```
+```text
+```text
 ```text
 ```text
 
      await page.waitForTimeout(1000);
-```
+```text
      // Phase 5: Return & Auto-Recover
      await page.goto('/the-book');
 
@@ -967,39 +920,37 @@ Create Playwright E2E test recording the full integration journey: recovery + de
 
 
      await page.evaluate(() => window.scrollBy(0, 100));
-     await expect(page).toContainText(/Chapter|content/i);
+| await expect(page).toContainText(/Chapter|content/i); |
 
-   ```
-
+   ```text
    ```text
    ```text
    npm run test:e2e -- e2e/reader-integration.spec.ts
-```
-
+```text
    ```text
-```
+```text
    for i in {1..3}; do npm run test:e2e -- e2e/reader-integration.spec.ts; done
 
 ```text
 #### Files to Create
-```
-```
-```
+```text
+```text
+```text
 ```text
 - ✅ Test covers full journey (recovery + delivery + read)
 ```bash
 - ✅ No flakiness (passes 3 runs)
-```
-```
+```text
+```text
 ```text
 ```text
 - Flakiness: Run 3x in succession
-```
-```
+```text
+```text
 - [ ] Integration E2E test created
 ```text
 - [ ] Test passing
-```
+```text
 - [ ] Commit created
 - [ ] Ready for RA-T070
 
@@ -1039,7 +990,7 @@ Verify all Phase 8 completion gates satisfied, create readback document, and con
    ```bash
    cat > .github/specs/005-reader-access/phase-8-readback.md << 'EOF'
 ```bash
-```
+```text
    **Date:** 2026-12-03
    **Status:** Complete
 
@@ -1050,32 +1001,35 @@ Verify all Phase 8 completion gates satisfied, create readback document, and con
 
 
 
-   | Chapter bundling restricted | BOOK_SOURCE_DIRECTORIES = [] | ✅ |
+| Chapter bundling restricted | BOOK_SOURCE_DIRECTORIES = [] | ✅ |
+
 ```bash
 
-```
-```
-   | Recovery tests | 8/8 passing | ✅ |
+```text
+```text
+| Recovery tests | 8/8 passing | ✅ |
+
 ```text
 
-```
+```text
 ```text
 
 
-   | Session validation | 401 on unauthorized | ✅ |
+| Session validation | 401 on unauthorized | ✅ |
 
 
-   | Delivery E2E | e2e/reader-delivery.spec.ts passing | ✅ |
-   | Full test suite | 1200+ passing, 0 failed | ✅ |
+| Delivery E2E | e2e/reader-delivery.spec.ts passing | ✅ |
+
+| Full test suite | 1200+ passing, 0 failed | ✅ |
 
 
 
 
 
 
-   | Build CI | Passing | ✅ |
+| Build CI | Passing | ✅ |
 
-   | All commits | Cleaned up | ✅ |
+| All commits | Cleaned up | ✅ |
 
 
 
@@ -1106,26 +1060,22 @@ Verify all Phase 8 completion gates satisfied, create readback document, and con
    All 4 regressions fixed. Reader access feature is production-ready.
    Ready for PR review and merge.
    EOF
-```
-
+```text
 3. **Update CHANGELOG.md**
 ```text
    # Add to CHANGELOG.md under ## [Unreleased] ### Added
    echo "- **Specification 005 Phase 8: Remediation & Delivery Completion** ..."
-```
-
+```text
 4. **Commit all Phase 8 work**
 ```text
    git add -A
    git commit -m "Phase 8: Completion gates verified, production ready"
-```
-
+```text
 5. **Verify all commits**
 ```text
-   git log --oneline | head -10
+| git log --oneline | head -10 |
    # Should show all Phase 8 commits (RA-T053 through RA-T070)
-```
-
+```text
 #### Files to Create/Modify
 - `.github/specs/005-reader-access/phase-8-readback.md` (new)
 - `CHANGELOG.md` (Phase 8 completion entry)

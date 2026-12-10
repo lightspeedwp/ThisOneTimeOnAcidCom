@@ -88,7 +88,7 @@
 **Data Stored in localStorage:**
 1. **`toa_bookmarks`** - Array of bookmarked chapter IDs (JSON)
 2. **`toa_reading_progress`** - Current chapter ID + last visit timestamp (JSON)
-3. **`toa_theme`** - Theme preference: "light" | "dark" (string)
+| 3. **`toa_theme`** - Theme preference: "light" | "dark" (string) |
 4. **`toa_session_token`** - Reader session token for auth (string, optional)
 
 **Storage Schema:**
@@ -96,14 +96,17 @@
 {
   "toa_bookmarks": [1, 3, 5, 7],
   "toa_reading_progress": {
-    "chapter_id": 3,
-    "last_visit": "2026-12-01T14:30:00Z"
+```text
+"chapter_id": 3,
+```text
+```text
+"last_visit": "2026-12-01T14:30:00Z"
+```text
   },
   "toa_theme": "dark",
   "toa_session_token": "{token}"
 }
-```
-
+```text
 **Persistence Guarantees:**
 - Data persists indefinitely (until user clears browser data)
 - Size limit ~5-10MB per domain (sufficient for unlimited bookmarks + progress)
@@ -125,8 +128,7 @@
 ```text
 https://thisonetimeroadmap.com/read-the-draft?verify={token}&source=read-the-draft
 https://thisonetimeroadmap.com/newsletter?verify={token}&source=newsletter
-```
-
+```text
 **Verification Process:**
 1. User enters email → form submission to `/api/subscribe`
 2. Backend generates token with TTL, stores in Netlify Blobs
@@ -159,8 +161,7 @@ https://thisonetimeroadmap.com/newsletter?verify={token}&source=newsletter
 ```text
 https://thisonetimeroadmap.com/ebook?chapter=3&ref=share_email
 https://thisonetimeroadmap.com/ebook?chapter=5&ref=share_social
-```
-
+```text
 **Redirect Logic:**
 1. Non-authenticated visitor clicks shared chapter link
 2. Frontend checks localStorage for session token

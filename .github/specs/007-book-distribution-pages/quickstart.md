@@ -19,8 +19,7 @@ This guide contains runnable validation scenarios that prove each P1/P2 feature 
 npm install
 npm run dev
 # Server runs on http://localhost:5173
-```
-
+```text
 ---
 
 ## P1 Scenarios: Newsletter Signup & Book Access
@@ -86,9 +85,8 @@ npm run dev
 ```bash
 # Check Mailgun event logs
 curl -s --user "api:$MAILGUN_API_KEY" \
-  "https://api.mailgun.net/v3/[DOMAIN]/events?event=accepted" | jq '.items[0]'
-```
-
+| "https://api.mailgun.net/v3/[DOMAIN]/events?event=accepted" | jq '.items[0]' |
+```text
 ---
 
 ### Scenario 1.3: Email Verification Link Creates Active Subscription
@@ -110,7 +108,7 @@ curl -s --user "api:$MAILGUN_API_KEY" \
    // In DevTools console:
    localStorage.getItem('toa_session_token')
    // Should output: "a1b2c3d4e5f6..." (32+ char hex string)
-```
+```text
 4. **Expected Result 3:** Subscriber status changed to `active` in database
 5. **Expected Result 4:** Reader Session created with 30-day expiry
 
@@ -126,9 +124,8 @@ curl -s --user "api:$MAILGUN_API_KEY" \
 ```bash
 # Verify subscriber status in database
 curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@example.com \
-  -H "Authorization: Bearer $ADMIN_TOKEN" | jq '.[] | {email, status, verified_at}'
-```
-
+| -H "Authorization: Bearer $ADMIN_TOKEN" | jq '.[] | {email, status, verified_at}' |
+```text
 ---
 
 ### Scenario 1.4: Read the Draft Landing Page Displays Correctly
@@ -283,7 +280,7 @@ curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@ex
 ```javascript
    JSON.parse(localStorage.getItem('toa_bookmarks'))
    // Expected: [{chapter_id: 3, title: "...", created_at: "..."}]
-```
+```text
 4. Navigate to Chapter 5, click Bookmark
 5. **Expected Result 3:** localStorage now contains 2 bookmarks
 6. Navigate to different chapter, click Bookmark
@@ -336,7 +333,7 @@ curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@ex
 ```javascript
    localStorage.getItem('toa_theme')
    // Expected: "dark"
-```
+```text
 5. Refresh page
 6. **Expected Result 3:** Dark theme persists (no flash of light mode)
 7. Toggle back to light mode
@@ -370,14 +367,14 @@ curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@ex
 ```javascript
    JSON.parse(localStorage.getItem('toa_reading_progress'))
    // Expected: {current_chapter_id: 1, last_visit_at: "2026-12-01T...Z"}
-```
+```text
 2. Navigate to Chapter 3
 3. Scroll down to middle of chapter
 4. **Expected Result 1:** Reading progress updated:
 ```javascript
    JSON.parse(localStorage.getItem('toa_reading_progress'))
    // Expected: {current_chapter_id: 3, last_visit_at: "2026-12-01T...Z", scroll_position: ...}
-```
+```text
 5. Close browser tab (or navigate away)
 6. Return to `/ebook` after 5 minutes
 7. **Expected Result 2:** Automatically load Chapter 3
@@ -541,20 +538,28 @@ curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@ex
 ## Scenario Results
 
 | Scenario | Status | Notes |
+
 |----------|--------|-------|
 | 1.1 Newsletter Signup | PASS/FAIL | [Notes] |
+
 | 1.2 Verification Email | PASS/FAIL | [Notes] |
 | 1.3 Email Verification | PASS/FAIL | [Notes] |
+
 | 1.4 Landing Page Display | PASS/FAIL | [Notes] |
 | 1.5 Read the Draft Flow | PASS/FAIL | [Notes] |
+
 | 1.6 Unauthenticated Redirect | PASS/FAIL | [Notes] |
 | 2.1 Chapter Navigation | PASS/FAIL | [Notes] |
+
 | 2.2 Bookmarks Persist | PASS/FAIL | [Notes] |
 | 2.3 Theme Toggle Persist | PASS/FAIL | [Notes] |
+
 | 2.4 Reading Progress Persist | PASS/FAIL | [Notes] |
 | 2.5 Idempotent Verification | PASS/FAIL | [Notes] |
+
 | 2.6 Newsletter Thank-You | PASS/FAIL | [Notes] |
 | 3.1 Share Link | PASS/FAIL | [Notes] |
+
 | 3.2 Share Link Redirect | PASS/FAIL | [Notes] |
 
 ## Summary
@@ -564,8 +569,7 @@ curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@ex
 - **Failed:** [Y]
 - **Blockers:** [List any blockers]
 - **Sign-Off:** [Approval or issues to fix]
-```
-
+```text
 ---
 
 ## Related Documentation

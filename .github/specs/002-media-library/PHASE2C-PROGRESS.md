@@ -246,12 +246,16 @@
 ## Success Criteria
 
 | Criterion | Status | Evidence |
+
 |-----------|--------|----------|
 | **SC-C1:** T023–T026 acceptance criteria met | ✅ Complete | All 95+ tests passing (T023: 18, T024: 22, T025: 25, T026: 30) |
+
 | **SC-C2:** 100+ unit tests for T023–T026 | ✅ Complete | 95 tests verified passing locally |
 | **SC-C3:** Performance baselines for T023–T026 | ✅ Complete | Storage <100ms, search <500ms, all metrics collected |
+
 | **SC-C4:** T027–T028 pending | 🔄 In progress | Error handling and documentation next |
 | **SC-C5:** WCAG 2.2 AA compliance for gallery UI | 🔄 In progress | Deferred to Phase 2d accessibility review |
+
 | **SC-C6:** All CI checks green (build, tests, lint) | ✅ Green | Lefthook validation passing on each commit |
 
 ---
@@ -282,8 +286,7 @@ interface AssetStorage {
   metadata: JSON;      // /assets/v1/{assetId}/metadata.json
   index: SearchIndex;  // /search-index/v1/assets.json (lazy-built)
 }
-```
-
+```text
 ### Metadata Schema (T024)
 
 ```typescript
@@ -292,7 +295,7 @@ interface AssetMetadata {
   assetId: string;
   content_hash: string;
   filename: string;
-  format: 'image' | 'video' | 'document' | 'other';
+| format: 'image' | 'video' | 'document' | 'other'; |
   size_bytes: number;
   created_at: ISO8601;
 
@@ -303,19 +306,21 @@ interface AssetMetadata {
   rights_notes: string;    // Licensing info
 
   // Lifecycle
-  status: 'active' | 'retired';
+| status: 'active' | 'retired'; |
   updated_at: ISO8601;
   retired_at?: ISO8601;
 }
-```
-
+```text
 ### CRUD Endpoints
 
 | Operation | Endpoint | Method | Phase |
+
 |-----------|----------|--------|-------|
 | List assets | `/api/media` | GET | 2c |
+
 | Get asset detail | `/api/media/{id}` | GET | 2c |
 | Update metadata | `/api/media/{id}` | PATCH | 2c |
+
 | Retire asset | `/api/media/{id}` | DELETE | 2c |
 | Search assets | `/api/media/search` | POST | 2c |
 

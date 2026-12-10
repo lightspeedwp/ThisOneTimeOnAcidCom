@@ -44,8 +44,7 @@ After Successful Deployment (Green Stack):
 ├─ All traffic here (100%)
 ├─ Blue Stack retained 48h for rollback
 └─ Monitoring continues 24/7
-```
-
+```text
 **Benefits of Blue-Green:**
 - ✅ Zero-downtime deployment
 - ✅ Instant rollback capability
@@ -132,8 +131,7 @@ D+1-7: Monitoring & Validation
 ├─ Daily trend analysis
 ├─ Debrief meetings
 └─ Retrospective (D+7)
-```
-
+```text
 ---
 
 **4. Decision Points (5 min)**
@@ -158,8 +156,7 @@ DECISION 3 (T+2h after 100% migration):
 ├─ If YES → Keep Green, decommission Blue
 ├─ If NO → ROLLBACK immediately
 └─ Owner: SRE Lead + Deployment Lead
-```
-
+```text
 ---
 
 **Q&A Session (5 min)**
@@ -208,8 +205,7 @@ Error Rate: 🟡 0.8% (Target: <1%)
 └─ Trending: ↑ Increasing (investigate if continues)
 └─ Top errors: Session validation timeout (45%), DB connection (30%)
 └─ Action: Check database connection pool, increase if needed
-```
-
+```text
 ---
 
 **2. Critical Alerts & Response (15 min)**
@@ -251,8 +247,7 @@ DECISION (at 10 min):
 ├─ If resolved: Document incident, continue monitoring
 ├─ If not resolved: Escalate to Deployment Lead
 └─ If error rate >5%: Initiate ROLLBACK immediately
-```
-
+```text
 ---
 
 **Alert: Latency >500ms p95 (5 min consecutive)**
@@ -290,8 +285,7 @@ RESPONSE:
 ├─ Function issue → Review function optimization
 ├─ Cache issue → Restart cache layer
 └─ Network issue → Check CDN configuration
-```
-
+```text
 ---
 
 **Alert: Database Connection Lost**
@@ -335,8 +329,7 @@ DECISION (at 2 min):
 ├─ If database recovered: Resume normal operations
 ├─ If database not recovered: Activate rollback procedure
 └─ If data loss suspected: Stop traffic immediately
-```
-
+```text
 ---
 
 **3. Rollback Procedures (10 min)**
@@ -359,8 +352,7 @@ Automatic Rollback Flow:
 6. Alert sent: "Automatic rollback triggered"
 
 Your role: Monitor, verify data integrity, engage engineering
-```
-
+```text
 ---
 
 **Manual Rollback Steps**
@@ -395,8 +387,7 @@ Step 5: Post-Mortem (ongoing)
 
 Total Rollback Time: ~10 minutes
 Target: <15 minutes to full stability
-```
-
+```text
 ---
 
 **4. Communicating with Stakeholders (5 min)**
@@ -426,8 +417,7 @@ If Rollback Occurs:
 └─ Channel: #status, #incidents
 └─ Message: "Issue detected, rolling back to previous version"
 └─ Action: Notify customer support
-```
-
+```text
 **What to include in updates:**
 - Current traffic % on Green
 - Error rate and latency metrics
@@ -480,8 +470,7 @@ Decision Points:
 ├─ T+15m: Approve 10% → 50% transition
 ├─ T+45m: Approve 50% → 100% transition
 └─ T+2h: Approve keeping Green stack
-```
-
+```text
 **SRE Lead**
 ```text
 Responsibilities:
@@ -509,8 +498,7 @@ Alert Responsibilities:
 ├─ Latency > 500ms p95
 ├─ Database issues
 └─ Cache/Blob store issues
-```
-
+```text
 **Engineering Lead (On-Call)**
 ```text
 Responsibilities:
@@ -537,8 +525,7 @@ Alert Responsibilities:
 ├─ Application logic issues
 ├─ Performance optimizations needed
 └─ Post-deployment validation
-```
-
+```text
 **Operations/Infrastructure**
 ```text
 Responsibilities:
@@ -565,8 +552,7 @@ Tasks:
 ├─ Monitor infrastructure health
 ├─ Manage traffic routing
 └─ Provision backup resources
-```
-
+```text
 **Security Lead**
 ```text
 Responsibilities:
@@ -593,8 +579,7 @@ Alert Responsibilities:
 ├─ Suspicious API patterns
 ├─ Security misconfigurations
 └─ Data protection violations
-```
-
+```text
 ---
 
 **2. Pre-Deployment Checklist Walkthrough (10 min)**
@@ -625,8 +610,7 @@ Questions to answer:
 ├─ "Who do we contact if [issue Y]?"
 ├─ "How long should [task Z] take?"
 └─ "What if [person] is unavailable?"
-```
-
+```text
 ---
 
 **3. Deployment Day Timeline Walkthrough (15 min)**
@@ -672,8 +656,7 @@ Questions during simulation:
 ├─ "What if error rate spiked to 2% at T+30m?"
 ├─ "What if latency jumped to 800ms at T+1h?"
 ├─ "What if someone reports an issue after T+2h?"
-```
-
+```text
 ---
 
 **4. Incident Response Practice (5 min)**
@@ -718,8 +701,7 @@ Facilitator:
 └─ Questions: "What if connection pool increase didn't help?"
            "What if error rate continued rising?"
            "When would we decide to rollback?"
-```
-
+```text
 ---
 
 **Q&A Session (5 min)**
@@ -734,8 +716,7 @@ Open forum for questions:
 
 Document answers and create FAQ:
 └─ Share with team before deployment day
-```
-
+```text
 ---
 
 ---
@@ -755,8 +736,7 @@ Document answers and create FAQ:
 
 Minimum confidence: 7/10 for all team members
 If lower: Address concerns before deployment day
-```
-
+```text
 ---
 
 ## Training Completion Checklist
@@ -826,8 +806,7 @@ Security:
 ├─ Verify security monitoring
 ├─ Document security sign-off
 └─ Prepare incident response plan
-```
-
+```text
 ---
 
 ## Success Metrics

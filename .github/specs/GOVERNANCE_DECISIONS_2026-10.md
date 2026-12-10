@@ -506,14 +506,19 @@ delegation for components.
 ## Summary Table
 
 | ID | Decision | Recommendation | Owner Approval |
+
 | --- | --- | --- | --- |
 | PKG-001 | Package manager | npm-only (A) | [ ] |
+
 | NODE-001 | Node.js version | Pin to Node 24 (B) | [ ] |
 | TEST-001 | Jest ESM | Enable Jest ESM mode (B) | [ ] |
+
 | TEST-002 | Speckit baseline | Accept 103/104 (A) | [ ] |
 | SPEC-001 | Spec Kit paths | Keep `.github/specs/` (A) | [ ] |
+
 | STYLE-001 | BEM enforcement | Enforce BEM-only (A) | [ ] |
 | GH-001 | Discussions | Enable with templates (A) | [ ] |
+
 | GH-002 | PR templates | Keep local (A) | [ ] |
 | GH-003 | CODEOWNERS | Enable + protection (A) | [ ] |
 
@@ -534,10 +539,13 @@ delegation for components.
 ## Workstream Dependencies
 
 | Workstream | Blocking Decisions | Status |
+
 | --- | --- | --- |
 | TOA-260 (Testing) | TEST-001, TEST-002 | Blocked on owner approval |
+
 | TOA-261 (.github) | GH-001, GH-002, GH-003 | Blocked on owner approval |
 | TOA-262 (Config) | PKG-001, NODE-001, STYLE-001 | Blocked on owner approval |
+
 | TOA-254 (Spec Kit) | SPEC-001, TEST-002 | Blocked on owner approval |
 
 ---

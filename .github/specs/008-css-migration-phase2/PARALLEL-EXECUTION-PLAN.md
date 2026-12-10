@@ -24,8 +24,10 @@ Instead of sequential execution (Option B: 6–7 weeks), **run Tier 1 and Tier 2
 **Deliverables:** CSS patterns, tokens, migration guide
 
 | Workstream | Task | Owner | Hours | Deadline |
+
 |-----------|------|-------|-------|----------|
 | **M2.1** | CSS Migration Audit + Global Styles | Team A | 20–25h | Dec 15 |
+
 | **M2.2** | Legal Pages (5 pages) Migration | Team B | 12–15h | Dec 15 |
 
 **Parallelization:** ✅ M2.1 & M2.2 run simultaneously
@@ -41,8 +43,10 @@ Instead of sequential execution (Option B: 6–7 weeks), **run Tier 1 and Tier 2
 #### Team A: Tier 1 Pages (Primary)
 
 | Task | Pages | Hours | Weekly Pace | Deadline |
+
 |------|-------|-------|-------------|----------|
 | **M2.3A** | HomePage, AboutPage, ContactPage, EventsPage, MediaPressPage | 15–18h/week | 4 pages/week | Jan 10 |
+
 | | PrivacyPage, TermsPage, 5 legal pages (migration), 404/500 | | | |
 | **Total** | 15 pages | 60–70h | 4 weeks | Jan 10 |
 
@@ -51,10 +55,13 @@ Instead of sequential execution (Option B: 6–7 weeks), **run Tier 1 and Tier 2
 #### Team B: Tier 2 Pages (Secondary)
 
 | Task | Pages | Hours | Weekly Pace | Deadline |
+
 |------|-------|-------|-------------|----------|
 | **M2.3B** | Blog pages (BlogPage, BlogPostPage, BlogCategoryPage, BlogTagPage) | 15–18h/week | 5 pages/week | Jan 10 |
+
 | | Portfolio pages (5 pages: detail, category, tag, etc.) | | | |
 | | Event/Podcast/Video archive pages (8–10 pages) | | | |
+
 | | Special pages (Gear, Press, FAQ, Feedback, etc.) | | | |
 | **Total** | 25–30 pages | 60–75h | 4 weeks | Jan 10 |
 
@@ -67,10 +74,13 @@ Instead of sequential execution (Option B: 6–7 weeks), **run Tier 1 and Tier 2
 **Deliverables:** Cross-site consistency, theme validation, performance audit
 
 | Workstream | Task | Owner | Hours | Deadline |
+
 |-----------|------|-------|-------|----------|
 | **M2.4** | Consistency audit (Tier 1 + Tier 2) | Joint | 5–8h | Jan 15 |
+
 | | Theme switching validation (all 40+ pages) | Joint | 2–3h | Jan 15 |
 | | Performance audit (Core Web Vitals) | Joint | 2–3h | Jan 15 |
+
 | | Final PR + merge review | Joint | 1–2h | Jan 15 |
 
 **Checkpoint:** All tests passing, no visual regressions, performance stable
@@ -80,10 +90,13 @@ Instead of sequential execution (Option B: 6–7 weeks), **run Tier 1 and Tier 2
 ## Effort & Timeline Comparison
 
 | Metric | Option B (Sequential) | Parallel Execution | Savings |
+
 |--------|----------------------|-------------------|---------|
 | **Total Hours** | 135–155h | 135–155h | — (same) |
+
 | **Timeline** | 6–7 weeks (Feb 1) | 5 weeks (Jan 15) | **1–2 weeks** ✅ |
 | **Resources** | 1 developer (serial) | 2 developers (parallel) | +1 FTE |
+
 | **Risk** | Low (simple) | Medium (coordination) | Manageable |
 
 **Timeline Compression:** Sequential takes 6–7 weeks; parallel takes **5 weeks** (Dec 10–Jan 15).
@@ -216,12 +229,16 @@ Instead of sequential execution (Option B: 6–7 weeks), **run Tier 1 and Tier 2
 ### Risk Mitigation
 
 | Risk | Impact | Mitigation |
+
 |------|--------|-----------|
 | **Merge conflicts** | Medium | Clear file separation; different pages |
+
 | **Token inconsistency** | High | Single source of truth (M2.1 output); both teams review |
 | **Performance regression** | Medium | Lighthouse CI runs in CI/CD; caught immediately |
+
 | **Accessibility issues** | High | Shared axe-core tests; daily sync on violations |
 | **Team communication** | Medium | Daily standup + weekly checkpoint |
+
 | **Schedule slip** | Medium | Weekly adjustment; prioritize critical path |
 
 ---
@@ -338,8 +355,7 @@ Dec 10 ────────────────────────�
 │  └─ Release v2.0.0 (Jan 15)
 │
 └─ Ready for Spec 005 (Reader Access) planning ✅ Feb 1
-```
-
+```text
 ---
 
 ## GitOps & Branching Strategy
@@ -366,10 +382,13 @@ Dec 10 ────────────────────────�
 ## Resource Allocation
 
 | Resource | Role | Effort | Availability |
+
 |----------|------|--------|--------------|
 | **Developer 1** | Team A Lead (Tier 1 primary pages) | 60–70h | Dec 10–Jan 15 ✅ |
+
 | **Developer 2** | Team B Lead (Tier 2 archive pages) | 60–75h | Dec 10–Jan 15 ✅ |
 | **Code Reviewer** | PR review (Ash or tech lead) | 5–8h | Throughout, weekly |
+
 | **QA/Accessibility** | M2.4 audit (manual testing) | 5–8h | Jan 8–15 |
 
 **Total:** 2 FTE, 5 weeks, ~135–155 hours

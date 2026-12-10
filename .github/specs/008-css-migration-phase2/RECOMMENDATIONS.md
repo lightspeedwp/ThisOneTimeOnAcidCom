@@ -96,28 +96,36 @@ Spec 008 (CSS Migration & Page Design Alignment - Phase 2) requires a **signific
 ### Critical Questions (Resolved)
 
 | # | Question | Resolution | Status |
+
 |---|----------|-----------|--------|
 | **Q1** | Legal content source & timeline? | Pages already exist; M2.2 = UPDATE not CREATE | ✅ |
+
 | **Q2** | CSS tooling (PostCSS/Tailwind/Emotion)? | SCSS + CSS variables (confirmed in codebase) | ✅ |
 | **Q3** | "5 pages" scope accurate? | No; 80+ pages exist; Tier 1 = 15 primary pages | ✅ |
 
 ### High-Priority Questions (Resolved)
 
 | # | Question | Resolution | Status |
+
 |---|----------|-----------|--------|
 | **Q4** | WCAG AA vs AAA? | AA mandatory; AAA aspirational | ✅ |
+
 | **Q6** | Theme support mandatory? | Yes; already implemented (data-theme attribute) | ✅ |
 | **Q7** | Component library scope? | MUI overrides in scope (~4–5h of M2.1) | ✅ |
 
 ### Low-Priority Questions (Resolved)
 
 | # | Question | Resolution | Status |
+
 |---|----------|-----------|--------|
 | **Q5** | Performance baseline? | Current metrics baseline; <10% regression acceptable | ✅ |
+
 | **Q8** | Responsive breakpoints? | 320px, 768px, 1024px, 1366px (+ print styles) | ✅ |
 | **Q9** | Merge strategy? | Single PR per workstream (M2.1 → M2.2 → M2.3 → M2.4) | ✅ |
+
 | **Q10** | Figma sync? | Out-of-scope Phase 2; Phase 3+ work | ✅ |
 | **Q11** | Testing coverage? | Existing 1169 tests + Lighthouse CI checks | ✅ |
+
 | **Q12** | Error pages? | Include 404/500 as part of Tier 1 | ✅ |
 
 ---
@@ -186,12 +194,16 @@ Spec 008 (CSS Migration & Page Design Alignment - Phase 2) requires a **signific
 ## Recommendation Summary
 
 | Aspect | Recommendation | Confidence |
+
 |--------|---|---|
 | **Proceed with Spec 008?** | ✅ Yes | 95% |
+
 | **Scope (A/B/C)?** | ✅ Option A (Tier 1) | 90% |
 | **Timeline (4–5 weeks)?** | ✅ Yes | 85% |
+
 | **CSS Architecture ready?** | ✅ Yes (SCSS + tokens confirmed) | 100% |
 | **Legal pages UPDATE vs. CREATE?** | ✅ UPDATE existing | 100% |
+
 | **Can start Dec 10?** | ✅ Yes (pending your scope approval) | 95% |
 
 ---

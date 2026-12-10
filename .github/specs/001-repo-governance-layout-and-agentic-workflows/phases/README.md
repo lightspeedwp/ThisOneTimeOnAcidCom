@@ -102,8 +102,7 @@ Phase 2: Governance Consolidation (CURRENT)
 
 Phase 3+: Enhanced Monitoring & Rollout (FUTURE)
 
-```
-
+```text
 ---
 
 ## Success Criteria

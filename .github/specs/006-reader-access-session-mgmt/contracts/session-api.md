@@ -36,10 +36,9 @@ Cookie: (none; first request after verification)
 {
   "email": "reader@example.com",
   "verificationCode": "123456",
-  "deviceFingerprint": "user-agent:iphone-safari|ip:1.2.3.4|tz:utc"
+| "deviceFingerprint": "user-agent:iphone-safari|ip:1.2.3.4|tz:utc" |
 }
-```
-
+```text
 ### Response (201 Created)
 
 ```bash
@@ -52,15 +51,17 @@ Set-Cookie: sessionToken=<uuid>; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age
   "expiresAt": "2026-12-19T14:00:00Z",
   "message": "Session created. Access granted to chapters."
 }
-```
-
+```text
 ### Error Responses
 
 | Code | Condition | Response |
+
 | ---- | --------- | -------- |
 | 400 | Invalid/missing email or code | `{"error": "invalid_verification"}` |
+
 | 401 | Verification code expired/incorrect | `{"error": "verification_failed"}` |
 | 429 | Too many session creation attempts | `{"error": "rate_limited"}` |
+
 | 500 | Storage or mail service error | `{"error": "server_error"}` |
 
 ### Session Creation Logic
@@ -98,8 +99,7 @@ Set-Cookie: sessionToken=<uuid>; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age
 ```text
 GET /api/reader/chapter/01-part-1
 Cookie: sessionToken=<uuid>
-```
-
+```text
 ### Validation Steps (must all pass)
 
 1. **Extract cookie**: Get `sessionToken` from request cookies
@@ -116,8 +116,7 @@ X-Session-Valid: true
 X-Session-Expires: 2026-12-19T14:00:00Z
 
 (proceed to chapter endpoint)
-```
-
+```text
 ### Error Response (401 Unauthorized)
 
 ```text
@@ -126,11 +125,10 @@ Set-Cookie: sessionToken=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0
 
 {
   "error": "unauthorized",
-  "reason": "invalid_session|expired_session|not_found",
+| "reason": "invalid_session|expired_session|not_found", |
   "action": "reverify_email"
 }
-```
-
+```text
 ### Implementation Details
 
 - **Latency target**: <100ms (validate + lookup)
@@ -149,8 +147,7 @@ const isTokenValid = constantTimeEqual(
   storedToken,
   providedToken
 );
-```
-
+```text
 ---
 
 ## 3. Renew Session (Automatic on Activity)
@@ -166,8 +163,7 @@ Implicit in chapter access (no explicit renewal endpoint)
 ```text
 GET /api/reader/chapter/01-part-1
 Cookie: sessionToken=<uuid>
-```
-
+```text
 ### Renewal Logic
 
 ```text
@@ -176,15 +172,13 @@ On successful session validation:
   expiresAt ← now + 30 days
   chapterId ← accessed chapter ID
   → Update session in Blobs (atomic)
-```
-
+```text
 ### Response Headers
 
 ```text
 X-Session-Renewed: true
 X-Session-New-Expiry: 2026-12-19T14:00:00Z
-```
-
+```text
 ### Edge Cases
 
 - **Activity within 1 second**: Coalesce into single update (no thundering herd)
@@ -204,8 +198,7 @@ X-Session-New-Expiry: 2026-12-19T14:00:00Z
 ```text
 POST /api/reader/session/logout
 Cookie: sessionToken=<uuid>
-```
-
+```text
 ### Response (200 OK)
 
 ```text
@@ -216,8 +209,7 @@ Set-Cookie: sessionToken=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0
   "status": "logged_out",
   "message": "Session terminated. You have been signed out."
 }
-```
-
+```text
 ### Logout Logic
 
 1. Extract sessionToken from cookie
@@ -247,13 +239,20 @@ activeDeviceCount = count sessions where email = X AND status = "active"
 if activeDeviceCount >= concurrentDeviceLimit:
   return 409 Conflict
   {
-    "error": "device_limit_exceeded",
-    "activeDevices": 2,
-    "limit": 2,
-    "action": "select_device_to_terminate_or_reverify"
+```text
+"error": "device_limit_exceeded",
+```text
+```text
+"activeDevices": 2,
+```text
+```text
+"limit": 2,
+```text
+```text
+"action": "select_device_to_terminate_or_reverify"
+```text
   }
-```
-
+```text
 ### Terminate Device Session
 
 **When**: Reader chooses to terminate old device to access from new device
@@ -266,8 +265,7 @@ POST /api/reader/device/:deviceId/logout
   "email": "reader@example.com",
   "confirmationToken": "sent_via_email"
 }
-```
-
+```text
 **Response**: 200 (old device now has no session; new device can create session)
 
 ---
@@ -282,20 +280,25 @@ All errors follow consistent format:
   "message": "<human_readable_message>",
   "action": "<what_user_should_do>",
   "details": {
-    "reason": "<technical_reason>"
+```text
+"reason": "<technical_reason>"
+```text
   }
 }
-```
-
+```text
 ### Common Error Codes
 
 | Code | Meaning |
+
 |------|---------|
 | `invalid_session` | Cookie missing or token not recognized |
+
 | `expired_session` | Session's expiresAt ≤ now |
 | `terminated_session` | Reader explicitly logged out |
+
 | `device_limit_exceeded` | Cannot create session; at concurrent device limit |
 | `verification_failed` | Email verification failed or code expired |
+
 | `unauthorized` | Generic 401 (session invalid/missing) |
 
 ---
@@ -313,8 +316,7 @@ SameSite: Lax (CSRF protection; allows cross-site navigation)
 Path: / (accessible site-wide)
 Domain: (implicit; same domain)
 Max-Age: 2592000 (30 days in seconds)
-```
-
+```text
 ### Cookie Usage
 
 - **Set on**: Session creation (`/api/reader/session`)
@@ -329,12 +331,16 @@ Max-Age: 2592000 (30 days in seconds)
 ### Test Scenarios
 
 | Scenario | Input | Expected | Verification |
+
 |----------|-------|----------|--------------|
 | Create session | Verified email | 201 + cookie set | Cookie HttpOnly + Secure |
+
 | Access chapter w/ valid session | Valid sessionToken cookie | 200 + content | Session renewed (expiresAt updated) |
 | Access chapter w/ expired session | Expired sessionToken | 401 | No chapter content returned |
+
 | Logout | Valid sessionToken | 200 + cookie cleared | Subsequent access → 401 |
 | Device limit hit | 3rd device on 2-device limit | 409 | User can terminate device or reverify |
+
 | Session renewal | Activity after 25 days | expiresAt extends | 30 days from activity |
 
 ---
@@ -342,10 +348,13 @@ Max-Age: 2592000 (30 days in seconds)
 ## 9. Performance Targets
 
 | Operation | Target | Acceptable Range |
+
 |-----------|--------|------------------|
 | Create session | <200ms | <500ms |
+
 | Validate session | <100ms | <200ms |
 | Renew session | <100ms | <200ms |
+
 | Terminate session | <100ms | <200ms |
 
 ---
@@ -379,8 +388,7 @@ Sessions stored in Netlify Blobs:
 ```text
 Key: session:${email}:${deviceId}
 Value: { sessionId, email, deviceId, createdAt, expiresAt, renewedAt, terminatedAt, status, chapterId }
-```
-
+```text
 ### Middleware Integration
 
 Session validation must run as:
@@ -399,10 +407,13 @@ Session validation must run as:
 Every session lifecycle event MUST be logged with these fields:
 
 | Event | Fields | Timing |
+
 |-------|--------|--------|
 | session_created | email, sessionId, deviceId, createdAt, ip_address | Immediately after session created |
+
 | session_renewed | email, sessionId, deviceId, renewedAt, chapterId | On each renewal (< 500ms) |
 | session_terminated | email, sessionId, deviceId, terminatedAt, reason (logout\|expired) | Immediately on logout or expiry |
+
 | rate_limit_exceeded | email, attempt_count, timestamp | When 5+ attempts detected |
 
 ### Audit Log Storage

@@ -1,6 +1,6 @@
 # Implementation Plan: Media Library Recovery Pilot (Phase 1b)
 
-**Branch**: `task/media-library-recovery-phase1b` | **Date**: 2026-10-18 | **Spec**: `PHASE1B_RECOVERY_PROMPT.md`
+| **Branch**: `task/media-library-recovery-phase1b` | **Date**: 2026-10-18 | **Spec**: `PHASE1B_RECOVERY_PROMPT.md` |
 
 **Input**: Phase 1b specification from `PHASE1B_RECOVERY_PROMPT.md`
 
@@ -87,8 +87,7 @@ _GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 │   └── extraction-manifest.schema.json    # Schema for extraction-manifest.json
 ├── quickstart.md                # Phase 1 output — Run extraction, validate, and generate report
 └── tasks.md                     # Phase 2 output (/speckit-tasks) — T010–T015 task breakdown
-```
-
+```text
 ### Source Code (CLI scripts + assets)
 
 ```text
@@ -122,8 +121,7 @@ recovered-assets/               # T012 output directory
 .github/reports/toa-media-library/
 ├── FULL-CATALOGUE.json          # Phase 1a output; updated by T014 with recovery status
 └── RECOVERY-PILOT-REPORT.md     # T015 output: findings, metrics, Phase 2 recommendations
-```
-
+```text
 **Structure Decision**: Phase 1b is a CLI tool (extraction + validation scripts) with no frontend changes. All scripts are Node.js ES modules. Recovered assets are stored in a versioned recovered-assets/ directory; JSON manifests coordinate extraction and validation. The layout supports Phase 2 scaling: scripts are reusable, manifest schema is extensible, and reporting integrates with Phase 2 planning.
 
 ## Complexity Tracking
@@ -155,7 +153,7 @@ recovered-assets/               # T012 output directory
 ### Phase 1: Design & Contracts
 
 **1. Data Model** (data-model.md):
-- Recovery status enum: recovered | fallback | failed
+| - Recovery status enum: recovered | fallback | failed |
 - Extraction manifest schema: catalogueId, figmaAssetId, recoveryStatus, exportedPath, fileSize, dimensions, extractionTime_ms, notes
 - FULL-CATALOGUE updates: recoveryStatus, recoveryNotes, extractedAt, validatedAt timestamps
 

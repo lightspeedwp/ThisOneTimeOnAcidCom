@@ -80,8 +80,7 @@ Build alias layer that maps:
 
   /_ ... other categories: shadows, radius, z-index, gradients ... _/
 }
-```
-
+```text
 **Success Criteria:**
 - ✅ All 1,255+ CSS variables mapped to semantic names
 - ✅ Alias layer tested (no broken references)
@@ -173,8 +172,7 @@ git checkout HEAD -- src/styles/blocks/
 git checkout HEAD -- src/styles/components/
 git checkout HEAD -- src/styles/themes/
 # (Keep _globals.scss with alias layer intact)
-```
-
+```text
 **Alias Layer Survival:**
 - Alias layer in `_globals.scss` remains UNCHANGED during rollback
 - Old WordPress-prefixed variables continue to work
@@ -200,10 +198,13 @@ git checkout HEAD -- src/styles/themes/
 ## Risk Assessment
 
 | Risk | Mitigation | Severity |
+
 |------|-----------|----------|
 | Broken CSS references | Alias layer ensures old names work | LOW |
+
 | Visual regression | Batch testing + rollback strategy | MEDIUM |
 | Build errors | Full test suite catches issues | MEDIUM |
+
 | Performance impact | Baseline comparison in Phase 5 | LOW |
 | Team confusion | Clear documentation + examples | LOW |
 
@@ -251,8 +252,10 @@ git checkout HEAD -- src/styles/themes/
 ## Version Timeline
 
 | Version | Phase | Timeline | Status |
+
 |---------|-------|----------|--------|
 | **v1.0.0** | 1–2 | Dec 10–22 | 📋 Planning |
+
 | **v1.1.0** | 3–4 | Jan 1–22 | 📋 Planned |
 | **v2.0.0** | 5 + Cleanup | Jan 23–31 | 📋 Planned |
 

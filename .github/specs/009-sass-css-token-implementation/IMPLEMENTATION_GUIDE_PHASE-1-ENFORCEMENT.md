@@ -31,10 +31,13 @@
 ### Deliverables
 
 | Milestone | Days | Effort | Status |
+
 |-----------|------|--------|--------|
 | **M1.4: Pre-commit Hook** | 1–2 | 4h | 🚀 START |
+
 | **M1.5: Hardened stylelint Rules** | 3–4 | 6h | ⏳ Next |
 | **M1.6: CI/CD Validation Setup** | 5–8 | 4h | ⏳ Next |
+
 | **M1.7: Violation Audit Script** | 9–10 | 6h | ⏳ Next |
 
 ---
@@ -60,8 +63,7 @@ Check what stylelint is already doing:
 
 ```bash
 npm run lint:css:check
-```
-
+```text
 Expected: Passes (since Spec 008 set it up). This is the baseline.
 
 #### **Step 2: Enable Token Enforcement via Lefthook** (10 min)
@@ -76,8 +78,7 @@ css-tokens:
   skip: merge
   description: 'Enforce CSS/SCSS token compliance'
   stage_fixed: true
-```
-
+```text
 **To enable it:** No changes needed—Lefthook is already integrated via `npm run postinstall`. The hook will:
 - Run stylelint on staged CSS/SCSS files only (prevents blocking docs-only commits)
 - Block commits with token violations
@@ -88,8 +89,7 @@ Verify Lefthook is active:
 ```bash
 npx lefthook install
 npx lefthook list
-```
-
+```text
 #### **Step 3: Verify Token Enforcement** (15 min)
 
 ```bash
@@ -110,8 +110,7 @@ rm src/styles/test-violation.scss
 
 # Verify Lefthook configuration
 npx lefthook list
-```
-
+```text
 #### **Step 4: Document the Bypass Policy** (10 min)
 
 Create `docs/TOKEN_ENFORCEMENT_BYPASS_POLICY.md`:
@@ -123,7 +122,7 @@ Create `docs/TOKEN_ENFORCEMENT_BYPASS_POLICY.md`:
 
 Pre-commit hooks block commits with CSS token violations. In emergencies only, you can bypass:
 
-```
+```text
 git commit --no-verify
 ```text
 
@@ -140,7 +139,7 @@ git commit --no-verify
 ## Logging
 
 Commits with `--no-verify` are visible in `git log`:
-```
+```text
 git log --oneline --grep="no-verify"
 ```text
 
@@ -157,7 +156,7 @@ The hook will reject your commit. Options:
 
 Add bypass policy documentation to tracked files:
 
-```
+```text
 # Create bypass policy documentation
 mkdir -p docs
 cat > docs/TOKEN_ENFORCEMENT_BYPASS_POLICY.md << 'POLICY'
@@ -167,8 +166,7 @@ Pre-commit hooks block commits with CSS token violations via Lefthook. In emerge
 
 ```bash
 git commit --no-verify
-```
-
+```text
 **Use cases (rare):**
 - Production hotfix that must ship without refactoring
 - Reverting a commit that introduced violations
@@ -183,9 +181,8 @@ git commit --no-verify
 
 Commits with `--no-verify` can be found in git history:
 ```bash
-git log --all --oneline | grep -i "no-verify"
-```
-
+| git log --all --oneline | grep -i "no-verify" |
+```text
 Excessive bypasses should trigger team review.
 
 ---
@@ -229,10 +226,13 @@ After completing Phase 1 M1.4, verify:
 ## 📅 This Week's Schedule (Dec 4–10)
 
 | Day | Milestone | Task |
+
 |-----|-----------|------|
 | **Dec 4** | M1.4 | Pre-commit hook (TODAY) |
+
 | **Dec 5–6** | M1.5 | Hardened stylelint rules |
 | **Dec 7–8** | M1.6 | CI/CD validation setup |
+
 | **Dec 9–10** | M1.7 | Violation audit script |
 
 **Total Week 1: ~20 hours**
@@ -252,7 +252,7 @@ After completing Phase 1 M1.4, verify:
 ## 🛠️ Tools & Environment
 
 **Ensure you have:**
-```
+```text
 # Check Node.js
 node --version          # v20+
 
@@ -268,10 +268,13 @@ npm run lint:css:check  # Should pass
 ## 📌 Reference Files
 
 | File | Purpose |
+
 |------|---------|
 | `.stylelintrc.json` | Linting config (from Spec 008) |
+
 | `scripts/stylelint-token-rules.js` | Custom rules (from Spec 008) |
 | `src/styles/_tokens.scss` | Tokens (from Spec 008, 180+ tokens) |
+
 | `.git/hooks/pre-commit` | Your hook script (TODAY) |
 | `.git/hooks/PRE_COMMIT_BYPASS.md` | Bypass documentation (TODAY) |
 

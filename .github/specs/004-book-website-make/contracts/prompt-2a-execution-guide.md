@@ -27,8 +27,10 @@ Export the approved design system baseline into a machine-readable format (CSS v
 **Approved Typography**:
 
 | Category | Font | Weights | Sizes | Usage |
+
 | ---------- | ------ | --------- | ------- | ------- |
 | Headings | Space Grotesk | 600, 700 | 24px, 32px, 40px, 48px | H1–H4 tags |
+
 | Body | Inter | 400, 500 | 14px, 16px, 18px | Paragraphs, body text |
 | UI | Inter | 500, 600 | 12px, 14px, 16px | Labels, buttons, form text |
 
@@ -46,21 +48,25 @@ Export the approved design system baseline into a machine-readable format (CSS v
 --font-heading-sizes: 24px, 32px, 40px, 48px;
 --font-body-sizes: 14px, 16px, 18px;
 --font-ui-sizes: 12px, 14px, 16px;
-```
-
+```text
 ### 2. Extract Colors (Light Theme — Existing Light Support, Mapping Pending Approval)
 
 The palette values are approved; the light-theme role mapping below preserves existing light support and is **not** an approved semantic mapping. Flag it as pending approval in the export.
 
 | # | Name | Color | Hex | Usage |
+
 | --- | ------ | ------- | ----- | ------- |
 | 1 | Primary (Text) | Deepest Dark | #0B0B10 | Text, foreground |
+
 | 2 | Primary (Background) | Warm Cream | #F6F2EB | Background, contrast |
 | 3 | Secondary (Text) | Warm Brown | #9C9488 | Secondary text |
+
 | 4 | Secondary (Background) | Warm Tan | #CFC7BB | Secondary background |
 | 5 | Accent | Hot Pink | #FF3AAE | Highlights, CTAs |
+
 | 6 | Accent | Electric Yellow | #F4FF3C | Highlights, labels |
 | 7 | Accent | Purple | #8A63FF | Tertiary accents |
+
 | 8 | Dark Support | Dark Purple-Black | #12121A | Elevated surfaces |
 | 9 | Dark Support | Lighter Dark | #171722 | Alternative dark |
 
@@ -76,19 +82,23 @@ The palette values are approved; the light-theme role mapping below preserves ex
 --color-accent-purple: #8A63FF;
 --color-dark-support-1: #12121A;
 --color-dark-support-2: #171722;
-```
-
+```text
 ### 3. Extract Colors (Dark Theme — Approved Baseline)
 
 | # | Name | Color | Hex | Usage |
+
 | --- | ------ | ------- | ----- | ------- |
 | 1 | Primary (Text) | Warm Cream | #F6F2EB | Text, foreground |
+
 | 2 | Primary (Background) | Deepest Dark | #0B0B10 | Background, contrast |
 | 3 | Secondary (Text) | Warm Tan | #CFC7BB | Secondary text |
+
 | 4 | Secondary (Background) | Dark Purple-Black | #12121A | Secondary background |
 | 5 | Accent | Hot Pink | #FF3AAE | Highlights, CTAs |
+
 | 6 | Accent | Electric Yellow | #F4FF3C | Highlights, labels |
 | 7 | Accent | Purple | #8A63FF | Tertiary accents |
+
 | 8 | Light Support | Warm Brown | #9C9488 | Tertiary text |
 | 9 | Light Support | Lighter Dark | #171722 | Alternative dark background |
 
@@ -104,8 +114,7 @@ The palette values are approved; the light-theme role mapping below preserves ex
 --color-accent-purple: #8A63FF;
 --color-light-support-1: #9C9488;
 --color-light-support-2: #171722;
-```
-
+```text
 ### 4. Extract Component Styles
 
 **Button Component** (Approved Baseline):
@@ -134,8 +143,7 @@ The palette values are approved; the light-theme role mapping below preserves ex
 --button-text-disabled-dark: #9C9488;
 --button-border-disabled-dark: 1px solid #3A3545; /_ no blanket opacity reduction _/
 /_ Light disabled values: unresolved — do not invent _/
-```
-
+```text
 **Card Component** (Approved Baseline):
 ```css
 /_ Light Theme _/
@@ -150,8 +158,7 @@ The palette values are approved; the light-theme role mapping below preserves ex
 --card-border-dark: 1px solid var(--color-light-support-2);
 --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 --card-hover-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-```
-
+```text
 **Navigation Component** (Approved Baseline):
 ```css
 /_ Light Theme _/
@@ -166,8 +173,7 @@ The palette values are approved; the light-theme role mapping below preserves ex
 --nav-link-color-hover-dark: var(--color-accent-pink);
 --nav-link-color-active-dark: var(--color-accent-pink);
 --nav-underline-active: 2px solid var(--color-accent-pink);
-```
-
+```text
 **Form Input Component** (Approved Baseline):
 ```css
 /_ Light Theme _/
@@ -194,8 +200,7 @@ The palette values are approved; the light-theme role mapping below preserves ex
 --form-input-error-dark: #FF8FA3;   /_ text/icon/outline on secondary surface or panel _/
 --form-input-warning-dark: #F4FF3C; /_ on dark surfaces _/
 --form-input-success-dark: #8DE0B2; /_ confirmed outcomes only _/
-```
-
+```text
 **Non-colour cue (required)**: error, warning, success, disabled and focus states must each carry a non-colour cue (for example an icon, text label or outline change). Colour must not be the only state cue (design register, Dark interaction choices).
 
 **Light-theme form states**: focused, disabled, error, warning and success light values are **unresolved**. Do not invent them; preserve existing light support and flag them as pending.
@@ -291,8 +296,7 @@ Output specifications with:
 - All typography variables
 - Validation count (expected: 18 colors + 12+ typography)
 - Status flag: Light-theme PENDING_APPROVAL
-```
-
+```text
 ### Output Format
 
 Claude produces:
@@ -340,8 +344,7 @@ Claude produces:
    - [ ] Component tokens include all required styles
    - [ ] Variable naming consistent (--category-name-theme)
    - [ ] No duplicate variables
-```
-
+```text
 ### Validation Criteria
 
 Claude output is VALID when:
@@ -480,60 +483,95 @@ Claude output is VALID when:
     --color-light-support-2: #171722;
   }
 }
-```
-
+```text
 **Option B: JSON Design Tokens (.json)** (Approved Baseline)
 ```json
 {
   "meta": {
-    "approvedDate": "2026-11-04",
-    "approvedBy": "Ash",
-    "approvedLocation": "Asia/Bangkok",
-    "sourceDocument": "Design Brief v1.1.2"
+```text
+"approvedDate": "2026-11-04",
+```text
+```text
+"approvedBy": "Ash",
+```text
+```text
+"approvedLocation": "Asia/Bangkok",
+```text
+```text
+"sourceDocument": "Design Brief v1.1.2"
+```text
   },
   "typography": {
-    "heading": {
+```text
+"heading": {
+```text
       "font": "Space Grotesk",
       "weights": [600, 700],
       "sizes": [24, 32, 40, 48]
-    },
-    "body": {
+```text
+},
+```text
+```text
+"body": {
+```text
       "font": "Inter",
       "weights": [400, 500],
       "sizes": [14, 16, 18]
-    },
-    "ui": {
+```text
+},
+```text
+```text
+"ui": {
+```text
       "font": "Inter",
       "weights": [500, 600],
       "sizes": [12, 14, 16]
-    }
+```text
+}
+```text
   },
   "colors": {
-    "approvedPalette": ["#0B0B10", "#12121A", "#171722", "#F6F2EB", "#CFC7BB", "#9C9488", "#FF3AAE", "#F4FF3C", "#8A63FF"],
-    "accents": {
+```text
+"approvedPalette": ["#0B0B10", "#12121A", "#171722", "#F6F2EB", "#CFC7BB", "#9C9488", "#FF3AAE", "#F4FF3C", "#8A63FF"],
+```text
+```text
+"accents": {
+```text
       "pink": "#FF3AAE",
       "yellow": "#F4FF3C",
       "purple": "#8A63FF"
-    },
-    "light": {
+```text
+},
+```text
+```text
+"light": {
+```text
       "primaryText": "#0B0B10",
       "primaryBg": "#F6F2EB",
       "secondaryText": "#9C9488",
       "secondaryBg": "#CFC7BB",
       "darkSupport1": "#12121A",
       "darkSupport2": "#171722"
-    },
-    "dark": {
+```text
+},
+```text
+```text
+"dark": {
+```text
       "primaryText": "#F6F2EB",
       "primaryBg": "#0B0B10",
       "secondaryText": "#CFC7BB",
       "secondaryBg": "#12121A",
       "lightSupport1": "#9C9488",
       "lightSupport2": "#171722"
-    }
+```text
+}
+```text
   },
   "components": {
-    "button": {
+```text
+"button": {
+```text
       "dark": {
         "primary": {
           "default": { "bg": "#FF3AAE", "text": "#0B0B10" },
@@ -548,23 +586,35 @@ Claude output is VALID when:
         "disabled": { "bg": "#171722", "text": "#9C9488", "border": "#3A3545" }
       },
       "light": { "status": "pending-approval" }
-    },
-    "card": {
+```text
+},
+```text
+```text
+"card": {
+```text
       "dark": {
         "default": { "bg": "#12121A", "border": "#171722", "shadow": "0 2px 8px rgba(0, 0, 0, 0.3)" },
         "hover": { "shadow": "0 4px 12px rgba(0, 0, 0, 0.5)" }
       },
       "light": { "status": "pending-approval" }
-    },
-    "navigation": {
+```text
+},
+```text
+```text
+"navigation": {
+```text
       "dark": {
         "default": { "text": "#F6F2EB" },
         "hover": { "text": "#FF3AAE", "underline": true },
         "active": { "text": "#FF3AAE", "underline": "2px solid #FF3AAE" }
       },
       "light": { "status": "pending-approval" }
-    },
-    "formInput": {
+```text
+},
+```text
+```text
+"formInput": {
+```text
       "dark": {
         "default": { "bg": "#0B0B10", "text": "#F6F2EB", "border": "#9C9488", "placeholder": "#9C9488" },
         "focus": { "outlineColour": "#F4FF3C", "outlineWidth": "3px", "outlineOffset": "3px", "outlineStatus": "candidate-subject-to-checks" },
@@ -574,11 +624,12 @@ Claude output is VALID when:
         "success": { "colour": "#8DE0B2", "nonColourCue": "required" }
       },
       "light": { "status": "pending-approval" }
-    }
+```text
+}
+```text
   }
 }
-```
-
+```text
 ### Phase 4: Validation
 
 1. ✅ Both files generated and valid (CSS and JSON, values matching)

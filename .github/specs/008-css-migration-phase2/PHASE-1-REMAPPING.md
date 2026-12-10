@@ -7,18 +7,23 @@
 ### White/Cream Colors
 
 | Hardcoded | Token | Usage |
+
 |-----------|-------|-------|
 | `#fff` | `var(--color-warm-cream)` | Pure white backgrounds |
+
 | `#FFF` | `var(--color-warm-cream)` | Uppercase variant |
 | `#FFFFFF` | `var(--color-warm-cream)` | Full hex form |
+
 | `#f6f2eb` | `var(--color-warm-cream)` | Design system cream (RGB: 246 242 235) |
 | `#F6F2EB` | `var(--color-warm-cream)` | Uppercase variant |
 
 ### Tan/Beige Colors
 
 | Hardcoded | Token | Usage |
+
 |-----------|-------|-------|
 | `#cfc7bb` | `var(--color-warm-tan)` | Tan accent color |
+
 | `#CFC7BB` | `var(--color-warm-tan)` | Uppercase variant |
 
 ---
@@ -29,12 +34,11 @@
 
 ```bash
 # Count total hex colors across all files
-grep -r "#fff\|#FFF\|#FFFFFF\|#f6f2eb\|#F6F2EB\|#cfc7bb\|#CFC7BB" src/styles/blocks/ | wc -l
+| grep -r "#fff\|#FFF\|#FFFFFF\|#f6f2eb\|#F6F2EB\|#cfc7bb\|#CFC7BB" src/styles/blocks/ | wc -l |
 
 # List all files with hex colors
-grep -l "#fff\|#FFF\|#FFFFFF\|#f6f2eb\|#F6F2EB\|#cfc7bb\|#CFC7BB" src/styles/blocks/*.css
-```
-
+| grep -l "#fff\|#FFF\|#FFFFFF\|#f6f2eb\|#F6F2EB\|#cfc7bb\|#CFC7BB" src/styles/blocks/*.css |
+```text
 ### VS Code Find & Replace
 
 1. Open Find & Replace (`Ctrl+H` / `Cmd+H`)
@@ -62,15 +66,14 @@ grep -l "#fff\|#FFF\|#FFFFFF\|#f6f2eb\|#F6F2EB\|#cfc7bb\|#CFC7BB" src/styles/blo
 ```text
 1. Open CSS file in editor
 2. Run grep to count instances in file:
-   grep -o "#fff\|#FFF\|#FFFFFF\|#f6f2eb\|#F6F2EB\|#cfc7bb\|#CFC7BB" file.css | wc -l
+| grep -o "#fff\|#FFF\|#FFFFFF\|#f6f2eb\|#F6F2EB\|#cfc7bb\|#CFC7BB" file.css | wc -l |
 3. Use Find & Replace (3 passes for 3 color groups)
 4. Verify no hardcoded colors remain:
-   grep "#fff\|#FFF\|#FFFFFF\|#f6f2eb\|#F6F2EB\|#cfc7bb\|#CFC7BB" file.css
+| grep "#fff\|#FFF\|#FFFFFF\|#f6f2eb\|#F6F2EB\|#cfc7bb\|#CFC7BB" file.css |
 5. Run npm test:unit (should pass all 1,690)
 6. Run npm run lint:css (should be clean)
 7. Commit: git commit -m "refactor(colors): Replace colors → tokens in {file}"
-```
-
+```text
 ---
 
 ## Files by Priority (Instance Count)
@@ -99,8 +102,7 @@ All tokens are defined in `src/styles/_design-tokens.scss`:
 /_ Warm palette colors _/
 --color-warm-cream: rgb(246 242 235);    /_ #f6f2eb _/
 --color-warm-tan: rgb(207 199 187);      /_ #cfc7bb _/
-```
-
+```text
 These replace all variations of:
 - Pure white (#fff, #FFF, #FFFFFF)
 - Design cream (#f6f2eb, #F6F2EB)

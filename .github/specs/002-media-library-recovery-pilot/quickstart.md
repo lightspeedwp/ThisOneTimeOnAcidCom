@@ -19,8 +19,7 @@
      FIGMA_MAKE_FILE_KEY=<your_figma_make_project_file_key>
      FIGMA_API_RATE_LIMIT_PER_MINUTE=10
      FIGMA_CONCURRENT_REQUESTS=5
-```
-
+```text
 3. **Data** (from Phase 1a):
    - `.github/reports/toa-media-library/FULL-CATALOGUE.json` (56-asset catalogue)
    - `recovered-assets/pilot-selection.json` (selected 10–15 pilot assets from T010)
@@ -43,8 +42,7 @@ cd /home/user/ThisOneTimeOnAcidCom
 
 # Run existing connectivity test (from T011)
 node scripts/test-figma-access.js
-```
-
+```text
 **Expected Outcome**:
 ```txt
 ✓ Authentication: PASSED (token valid)
@@ -53,8 +51,7 @@ node scripts/test-figma-access.js
 ✓ Asset Export: PASSED (export URL obtained)
 
 Exit code 0 (all tests pass)
-```
-
+```text
 **If Fails**:
 - Check .env credentials (FIGMA_API_TOKEN, FIGMA_MAKE_FILE_KEY)
 - Verify Figma Make project is shared with your account
@@ -73,9 +70,8 @@ node scripts/extract-figma-assets.js
 
 # Verify output
 ls -la recovered-assets/
-cat recovered-assets/extraction-manifest.json | jq .
-```
-
+| cat recovered-assets/extraction-manifest.json | jq . |
+```text
 **Expected Outcome**:
 
 Directory structure:
@@ -95,8 +91,7 @@ recovered-assets/
 │   └── [other categories]
 ├── extraction-manifest.json
 └── [total 10–15 PNG files + manifest]
-```
-
+```text
 Manifest summary:
 ```json
 {
@@ -106,8 +101,7 @@ Manifest summary:
   "fallback": 2,
   "failed": 0
 }
-```
-
+```text
 **Success Criteria**:
 - ≥80% recovery rate: At least 8 of 10 assets with recoveryStatus="recovered" ✓
 - All PNG files present in recovered-assets/ subdirectories ✓
@@ -130,9 +124,8 @@ Manifest summary:
 node scripts/validate-extracted-assets.js
 
 # Verify output
-cat recovered-assets/validation-report.json | jq .
-```
-
+| cat recovered-assets/validation-report.json | jq . |
+```text
 **Expected Outcome**:
 
 Validation report structure:
@@ -144,26 +137,33 @@ Validation report structure:
   "warnings": 1,
   "failed": 0,
   "assets": [
-    {
+```text
+{
+```text
       "catalogueId": "toa-asset-001",
       "exportedPath": "recovered-assets/hero/heroImage1.png",
       "status": "valid",
       "dimensions": { "width": 1200, "height": 900 },
       "catalogueDimensions": { "width": 1200, "height": 900 },
       "notes": ""
-    },
-    {
+```text
+},
+```text
+```text
+{
+```text
       "catalogueId": "toa-asset-005",
       "exportedPath": "recovered-assets/portfolio/jungle-festival/jungleImage2.png",
       "status": "warning",
       "dimensions": { "width": 800, "height": 600 },
       "catalogueDimensions": { "width": 1024, "height": 768 },
       "notes": "Dimension mismatch: scaled export?"
-    }
+```text
+}
+```text
   ]
 }
-```
-
+```text
 **Success Criteria**:
 - All recovered PNG files are readable (magic bytes `89 50 4E 47`) ✓
 - File sizes are reasonable (>1KB, <10MB) ✓
@@ -187,40 +187,62 @@ Validation report structure:
 cp .github/reports/toa-media-library/FULL-CATALOGUE.json .github/reports/toa-media-library/FULL-CATALOGUE.json.backup
 
 # Run T014 logic: for each sampled asset, add:
-# - recoveryStatus: "recovered" | "fallback" | "pending"
+| # - recoveryStatus: "recovered" | "fallback" | "pending" |
 # - recoveryNotes: extraction details
 # - extractedAt: ISO 8601 timestamp
 # - validatedAt: ISO 8601 timestamp
 
 # Verify updates
-jq '.assets[] | select(.recoveryStatus != null) | {assetId, recoveryStatus}' \
-  .github/reports/toa-media-library/FULL-CATALOGUE.json | head -5
-```
-
+| jq '.assets[] | select(.recoveryStatus != null) | {assetId, recoveryStatus}' \ |
+| .github/reports/toa-media-library/FULL-CATALOGUE.json | head -5 |
+```text
 **Expected Outcome**:
 
 Sample catalogue entries (updated):
 ```json
 [
   {
-    "assetId": "toa-asset-001",
-    "name": "heroImage1",
-    "recoveryStatus": "recovered",
-    "recoveryNotes": "Extracted from Figma Make on 2026-10-18, dimensions 1200x900, file size 234KB, extraction time 2345ms",
-    "extractedAt": "2026-10-18T14:34:56Z",
-    "validatedAt": "2026-10-18T15:45:00Z"
+```text
+"assetId": "toa-asset-001",
+```text
+```text
+"name": "heroImage1",
+```text
+```text
+"recoveryStatus": "recovered",
+```text
+```text
+"recoveryNotes": "Extracted from Figma Make on 2026-10-18, dimensions 1200x900, file size 234KB, extraction time 2345ms",
+```text
+```text
+"extractedAt": "2026-10-18T14:34:56Z",
+```text
+```text
+"validatedAt": "2026-10-18T15:45:00Z"
+```text
   },
   {
-    "assetId": "toa-asset-042",
-    "name": "jungleImage1",
-    "recoveryStatus": "fallback",
-    "recoveryNotes": "Not found in Make project; Unsplash fallback applied (unsplash:portfolio-jungle-1)",
-    "extractedAt": "2026-10-18T14:35:12Z",
-    "validatedAt": "2026-10-18T15:45:30Z"
+```text
+"assetId": "toa-asset-042",
+```text
+```text
+"name": "jungleImage1",
+```text
+```text
+"recoveryStatus": "fallback",
+```text
+```text
+"recoveryNotes": "Not found in Make project; Unsplash fallback applied (unsplash:portfolio-jungle-1)",
+```text
+```text
+"extractedAt": "2026-10-18T14:35:12Z",
+```text
+```text
+"validatedAt": "2026-10-18T15:45:30Z"
+```text
   }
 ]
-```
-
+```text
 **Success Criteria**:
 - All 12 sampled assets have recoveryStatus set ✓
 - All 44 unsampled assets remain recoveryStatus="pending" (unchanged from Phase 1a) ✓
@@ -247,8 +269,7 @@ Sample catalogue entries (updated):
 # Verify report structure
 head -50 RECOVERY-PILOT-REPORT.md
 grep -c "^##" RECOVERY-PILOT-REPORT.md  # Should have 7+ sections
-```
-
+```text
 **Expected Report Sections**:
 1. Pilot Overview (objectives, results summary)
 2. Asset Selection (10–15 sampled, rationale)
@@ -299,17 +320,19 @@ node scripts/validate-extracted-assets.js  # ✓ Generates validation-report.jso
 # Day 5: Report generation
 # T015: Generate RECOVERY-PILOT-REPORT.md
 # [Synthesize findings; calculate Phase 2 estimate from measured metrics]
-```
-
+```text
 ---
 
 ## Troubleshooting
 
 | Issue | Cause | Resolution |
+
 |-------|-------|-----------|
 | `FIGMA_API_TOKEN` not found | .env file missing or incomplete | Create `.env` with Figma credentials; see T011 |
+
 | 429 Rate Limit errors | API rate limit exceeded | Exponential backoff (2s–16s) should retry; check FIGMA_API_RATE_LIMIT_PER_MINUTE |
 | 404 Asset not found | Asset removed from Make project | Mark as fallback (Unsplash); document in manifest |
+
 | PNG dimensions mismatch | Export scaled to fit | Log as warning in validation-report.json; note for Phase 2 |
 | Extraction timeout (>10min per asset) | Figma API slow or network latency | Normal under heavy load; allow 15–20 min per asset |
 

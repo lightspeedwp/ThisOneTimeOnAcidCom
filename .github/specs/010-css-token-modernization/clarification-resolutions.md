@@ -118,8 +118,7 @@ Are there any trade-offs between file size optimization and code clarity? Which 
 
 /_ After: 17 chars (60% shorter) _/
 --color-neon-pink
-```
-
+```text
 Both are clear AND shorter—no compromise needed.
 
 **Decision Lock:** ✅ Clarity prioritized; file size reduction is natural benefit
@@ -129,10 +128,13 @@ Both are clear AND shorter—no compromise needed.
 ## Clarification Summary
 
 | Question | Decision | Lock Status |
+
 |----------|----------|-------------|
 | Q1: Alias deprecation | Remove in v2.0.0 (not permanent) | ✅ LOCKED |
+
 | Q2: External consumers | No external consumers; safe to remove | ✅ LOCKED |
 | Q3: Figma tokens sync | CSS first; Figma separate (Feb 2027+) | ✅ LOCKED |
+
 | Q4: Visual regression scope | 8 core pages minimum; expand if time | ✅ LOCKED |
 | Q5: File size vs clarity | Clarity first; size is bonus (no trade-off) | ✅ LOCKED |
 

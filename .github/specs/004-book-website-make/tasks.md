@@ -13,12 +13,16 @@
 This file holds two task breakdowns. Until 2026-11-20 they shared the IDs T014–T038, so a reference to "T020" or "T022" was ambiguous. Each task now has a unique ID. No tasks were merged and no descriptions changed.
 
 | ID range | Breakdown | Where | Notes |
+
 | -------- | --------- | ----- | ----- |
 | T001–T038 (plus T001b) | Active breakdown, rewritten for SC-004 Claude direct execution | "Phase 1: Gate 2 & SC-004 Approval" to "Phase 6: Polish & Post-Gate 2 Validation" | IDs unchanged. `exports/SPEC_004_TO_005_HANDOVER.md` and `research.md` refer to these IDs |
+
 | T114–T151 | Original v1.0.0 breakdown (2026-11-09) | "Legacy breakdown" section | Renumbered from T014–T051 by adding 100. Phase 8 dependencies point here |
 | T101–T113 | Original v1.0.0 Phase 1–2 tasks | Not in this file | Removed during the SC-004 rewrite. Text is in git history (commit `e316aaf`). Only the IDs survive, as Phase 8 dependencies |
+
 | T052–T059 | Phase 8 convergence | "Phase 8" | Dependencies repointed to T1xx where they meant the original breakdown |
 | T066–T074 | Phase 9 closure | "Phase 9" | Closed or carried forward in the reconciliation pass |
+
 | T075–T084 | Phase 9 reconciliation | "Phase 9 Reconciliation" | This pass |
 
 The continuation documents in `continuations/` (archived) used their own T060–T074 numbering. They are mapped to these IDs in the "Phase 9 Reconciliation" section.
@@ -305,7 +309,7 @@ With multiple people:
 ## Success Criteria per User Story
 
 - **US1 (Design Hand-off)**: All 3 Phase A prompts executable and validated ✅
-- __US2 (Reader Access)__: Decisions 3–6 resolved 2026-11-13; Prompt 3A handed over to Spec 005 ➡️ _(historical: awaiting 4 decisions)_
+- **US2 (Reader Access)**: Decisions 3–6 resolved 2026-11-13; Prompt 3A handed over to Spec 005 ➡️ _(historical: awaiting 4 decisions)_
 - **US3 (Implementation Readiness)**: All 7 decisions clarified and documented (resolved 2026-11-13; record in `research.md`) ✅
 - **US4 (Documentation Completion)**: Complete package submitted for user approval ✅
 
@@ -316,11 +320,11 @@ With multiple people:
 > These are the original tasks from 2026-11-09, renumbered by adding 100 (T014 → T114 and so on) on 2026-11-20 to remove duplicate IDs. Phase 8 dependencies refer to this list. Tasks T101–T113 are not in this file; see the "Task ID scheme" section at the top.
 
 - [x] ~~T114 Prepare Approval Gate 1 summary in quickstart.md: "All 7 decisions ready for user selection" with links to research.md decision options~~ — **SUPERSEDED**: Approval Gate 1 resolved 2026-11-13
-**Branch**: ccr-01b4e649-64vj1f | **PR**: [#618 (Merged)](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/pull/618)
+| **Branch**: ccr-01b4e649-64vj1f | **PR**: [#618 (Merged)](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/pull/618) |
 
-**Total Tasks**: 45 | **Phase 1**: 5 | **Phase 2**: 5 | **Phase 3 (US1)**: 9 | **Phase 4 (US3)**: 10 | **Phase 5 (US4)**: 11 | **Phase 6**: 5
+| **Total Tasks**: 45 | **Phase 1**: 5 | **Phase 2**: 5 | **Phase 3 (US1)**: 9 | **Phase 4 (US3)**: 10 | **Phase 5 (US4)**: 11 | **Phase 6**: 5 |
 
-**MVP Scope**: Phases 1–3 (US1 Prompts 1–2B ready) = 19 tasks | **Full Scope**: All phases = 45 tasks
+| **MVP Scope**: Phases 1–3 (US1 Prompts 1–2B ready) = 19 tasks | **Full Scope**: All phases = 45 tasks |
 
 **Goal**: Document and prepare for export of design baseline (Space Grotesk, Inter, 9-color palette) and navigation component specifications
 
@@ -419,7 +423,7 @@ With multiple people:
 
 > **Handed over to Spec 005 (2026-11-13)**: Prompts 3B and 3C belong to [Spec 005](../005-reader-access/spec.md). T131–T133 are closed because the decisions were made. T134–T138 stay open here as a record only.
 
-__Goal__: Document recovery flow specification and error states (2 blocked prompts: 3B partial, 3C). _Historical: BLOCKED pending Decisions 1, 2, 3 — resolved 2026-11-13._
+**Goal**: Document recovery flow specification and error states (2 blocked prompts: 3B partial, 3C). _Historical: BLOCKED pending Decisions 1, 2, 3 — resolved 2026-11-13._
 
 **Blocking Dependencies**:
 - Decision 1: Recovery-first race condition → required for Prompt 3B execution
@@ -551,12 +555,11 @@ Phase 1 (Setup) ──┐
                   │                                  │
                   └──> Phase 5 (Recovery/Errors) ────┘
                        (historical: BLOCKED on Decisions 1–3; resolved 2026-11-13)
-```
-
+```text
 ### Critical Path (Blocking Dependencies)
 
-1. __T101–T114__ (Phase 1–2): Setup and extract blocking decisions — _historical: T101–T113 not in this file; T114 superseded_
-2. __T131–T133__ (Phase 5): ✅ Approval Gate 1 resolved 2026-11-13 — _historical: was BLOCKED awaiting user selections_
+1. **T101–T114** (Phase 1–2): Setup and extract blocking decisions — _historical: T101–T113 not in this file; T114 superseded_
+2. **T131–T133** (Phase 5): ✅ Approval Gate 1 resolved 2026-11-13 — _historical: was BLOCKED awaiting user selections_
 3. Gate 1 approved 2026-11-13:
    - **T115–T121** (Phase 3): Execute in parallel
    - **T122–T130** (Phase 4): Execute in parallel
@@ -607,7 +610,7 @@ Phase 1 (Setup) ──┐
 
 ✅ **Checklist Format**: All tasks follow `- [ ] [TaskID] [P?] [Story?] Description with file path`
 
-✅ __Task IDs__: T101–T151, sequential in execution order (_T101–T113 historical, not in this file_)
+✅ **Task IDs**: T101–T151, sequential in execution order (_T101–T113 historical, not in this file_)
 
 ✅ **Parallelizable Markers**: [P] on tasks with independent concerns (T105–T111, T115–T118, T122–T126, T139–T140)
 
@@ -622,14 +625,19 @@ Phase 1 (Setup) ──┐
 ## Task Count Summary
 
 | Phase | Tasks | Story | Count | Status |
+
 | ------- | ------- | ------- | ------- | -------- |
 | 1 (Setup) | T101–T104 | — | 4 | Historical: not in this file |
+
 | 2 (Foundational) | T105–T114 | — | 10 | Historical: T105–T113 not in this file; T114 superseded |
 | 3 (Design Baseline) | T115–T121 | US1 | 7 | Ready after T114 |
+
 | 4 (Reader Access) | T122–T130 | US2 | 9 | Ready after T114 |
 | 5 (Recovery/Errors) | T131–T138 | US3 | 8 | T131–T133 resolved 2026-11-13; T134–T138 moved to Spec 005 |
+
 | 6 (Readiness) | T139–T147 | US4 | 9 | Ready after phases 3–5 |
 | 7 (Polish) | T148–T151 | — | 4 | Ready after phase 6 |
+
 | **TOTAL** | | | **51 tasks** | |
 
 **By User Story**:
@@ -761,30 +769,39 @@ _See PHASE_2_EXECUTION_LOG.md for prompt delivery status (Prompts 1, 2A, 2B deli
 ## Phase 11 Execution Timeline
 
 | Phase | Work | Duration | Parallelizable | Deliverable |
+
 |-------|------|----------|-----------------|------------|
 | A | Gap 1 (tokens) + Gap 3 (nav rules) | 10 hours | YES (run both) | Design tokens in src/; routes configured |
+
 | B | Gap 2 (header component) | 20-30 hours | Begins after A | HeaderV2 component with full tests |
 | C | Integration + polish | 5-10 hours | After B | Full codebase integration, staging deploy |
 
-**Total**: 40-60 hours | **Timeline**: 2-3 weeks (full-time 3-dev team)
+| **Total**: 40-60 hours | **Timeline**: 2-3 weeks (full-time 3-dev team) |
 
 ---
 
 ## Task Count Summary (Updated)
 
 | Phase | Tasks | Story | Count | Status |
+
 | ------- | ------- | ------- | ------- | -------- |
 | 1 (Setup) | T101–T104 | — | 4 | Historical: not in this file |
+
 | 2 (Foundational) | T105–T114 | — | 10 | Historical: T105–T113 not in this file; T114 superseded |
 | 3 (Design Baseline) | T115–T121 | US1 | 7 | Ready after T114 |
+
 | 4 (Reader Access) | T122–T130 | US2 | 9 | Ready after T114 |
 | 5 (Recovery/Errors) | T131–T138 | US3 | 8 | T131–T133 resolved 2026-11-13; T134–T138 moved to Spec 005 |
+
 | 6 (Readiness) | T139–T147 | US4 | 9 | Ready after phases 3–5 |
 | 7 (Polish) | T148–T151 | — | 4 | Ready after phase 6 |
+
 | 8 (Decisions) | — | — | — | Historical; all 7 decisions resolved 2026-11-13 |
 | 9 (SC-004) | — | — | — | Prompts 1, 2A, 2B delivered as specs 2026-11-20 |
+
 | 10 (Convergence) | T152–T157 | — | 6 | ✅ Assessment complete 2026-12-01 |
 | 11 (Implementation) | T158–T180 | — | 23 | ✅ Authorization issued 2026-12-01; ready for execution |
+
 | **TOTAL** | | | **80 tasks** | 23 implementation tasks appended |
 
 **By User Story**:
@@ -796,7 +813,7 @@ _See PHASE_2_EXECUTION_LOG.md for prompt delivery status (Prompts 1, 2A, 2B deli
 
 **Parallelizable**: 11 tasks [P] across phases (T105–T111: decisions; T115–T118: design; T122–T126: reader access; T139–T140: gates)
 
-__Blocked__: none — T131–T133 resolved 2026-11-13 (Approval Gate 1). _Historical: 3 tasks awaited user selection_
+**Blocked**: none — T131–T133 resolved 2026-11-13 (Approval Gate 1). _Historical: 3 tasks awaited user selection_
 
 ---
 
@@ -828,7 +845,7 @@ __Blocked__: none — T131–T133 resolved 2026-11-13 (Approval Gate 1). _Histor
 
 ✋ **Documentation-Only Delivery**: This task breakdown generates specification documentation for Figma Make prompt execution. No code is written, no commits are created, no pushes occur during task execution. All deliverables remain in `.github/specs/004-book-website-make/` pending explicit approval and implementation-phase authorization.
 
-**Version**: 1.0.0 | **Status**: Draft (pending approval) | **Created**: 2026-11-09
+| **Version**: 1.0.0 | **Status**: Draft (pending approval) | **Created**: 2026-11-09 |
 
 ---
 
@@ -837,14 +854,19 @@ __Blocked__: none — T131–T133 resolved 2026-11-13 (Approval Gate 1). _Histor
 Validation and verification tasks to close gaps identified between specification requirements and current task coverage. All tasks are verification/documentation tasks, not implementation. Run after Phase 7 completion before final user approval.
 
 | Task ID | [P] | Description | File Path | Dependencies |
+
 | --------- | ----- | ------------- | ----------- | -------------- |
 | ✅ T052 | | Create version reconciliation artifact documenting all source file versions and differences per FR-002 precedence rule | `.github/specs/004-book-website-make/version-reconciliation.md` | T107, T110 (legacy Phase 2 decision-extraction tasks; see Task ID scheme) |
+
 | ✅ T053 | | Generate and document exact Prompt 1 preview (before/after navigation structure, numbered implementation steps, acceptance criteria, non-changes list) per SC-002 | `.github/specs/004-book-website-make/contracts/prompt-1-exact-preview.md` | T120 |
 | ✅ T054 | | Validate all Prompt previews against completeness checklist per SC-002/SC-003. **Revised scope (SC-003, approved 2026-11-19)**: each of Prompts 1, 2A and 2B must reach ≥95%. Prompt 3A (~91%) is handed to Spec 005. **Met 2026-11-20**: P1 100%, P2A 95%, P2B 100% | `.github/specs/004-book-website-make/checklists/prompt-preview-validation.md` | T053, T121, T122, T123 (T122–T123 are Prompt 3A and now belong to Spec 005) |
+
 | ✅ T055 | | Audit and mark all approval boundaries in spec, plan, tasks, and contracts using standard notation (approved ✓, unapproved ~, unresolved ❌) per SC-007 | `.github/specs/004-book-website-make/approval-boundaries.md` | All phases 1-7 |
 | ✅ T056 | | Create source file inventory with versions, update timestamps, and reconciliation status for all 6 source files (`references/01`–`06`, formerly `content/book/`) per FR-001 | `.github/specs/004-book-website-make/source-file-inventory.md` | T107 |
+
 | ✅ T057 | | Validate all 7 blocking decisions have 3+ options documented with impact assessment in decision matrix per SC-004 | `.github/specs/004-book-website-make/checklists/blocking-decisions-validation.md` | T110 |
 | ✅ T058 | | Audit prompt contracts (3B, 3C) to ensure user-editable decisions are clearly marked and all options visible to reader per FR-008 | `.github/specs/004-book-website-make/contracts/blocking-decisions-audit.md` | contracts/prompt-3b-recovery-flows.md, contracts/prompt-3c-error-states.md |
+
 | ✅ T059 | | (Unblocked 2026-11-20 when T054 was met under the revised SC-003 scope. Re-validated after the Phase 9 reconciliation fixed paths, colours and Decision 2 wording.) Add pre-approval reconciliation validation step: confirm zero version merge conflicts, all decisions documented, all previews validated, all boundaries marked | `.github/specs/004-book-website-make/checklists/pre-approval-reconciliation-validation.md` | T052–T058 |
 
 **Gate**: All 8 validation tasks must pass and deliverables must be reviewed before proceeding to implementation phase authorization.
@@ -895,21 +917,28 @@ The three continuation documents in `continuations/` described a T060–T074 set
 ### Continuation document IDs mapped to this file
 
 | Continuation ID | Topic | Status / where |
+
 | --------------- | ----- | -------------- |
 | T060–T062 | Decision 7 wording, readiness claims, handover | ✅ PR #630 |
+
 | T063 | Prompt 2A ≥95% | ✅ `checklists/prompt-preview-validation.md` (P2A 95%) → T054 |
 | T064 | Design exports | ✅ T119–T121 |
+
 | T065 | Readiness exports | ✅ T141–T144 |
 | T066 | Close Prompt 3A–3C tasks | ✅ Moved to Spec 005: T012–T016, T025–T027, T122–T124, T127–T130, T134–T138. Stay in Spec 004: T125–T126 (navigation). Closed as resolved decisions: T131–T133 |
+
 | T067 | Task disambiguation | ✅ T075 |
 | T068 | Phase 8 "zero gaps" | ✅ T070, T081 |
+
 | T069 | spec.md / plan.md state | ✅ PR #639 (SC-004), T067, T082 |
 | T070 | Paths | ✅ T076 |
+
 | T071 | Colours | ✅ T077 |
 | T072 | Decision 2 label | ✅ T078 |
+
 | T073 | T045–T047 | ✅ T080 |
 | T074 | `staged/` | ✅ plan.md (PR #639) and T082 |
 
 ---
 
-**Version**: 1.1.0 | **Status**: Phase 9 Reconciled | **Updated**: 2026-11-20
+| **Version**: 1.1.0 | **Status**: Phase 9 Reconciled | **Updated**: 2026-11-20 |

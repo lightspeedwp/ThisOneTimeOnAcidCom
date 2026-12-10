@@ -1,6 +1,6 @@
 # Research: Phase 1b Asset Recovery Technical Decisions
 
-**Date**: 2026-10-18 | **Status**: Resolved for T012–T015 implementation
+| **Date**: 2026-10-18 | **Status**: Resolved for T012–T015 implementation |
 
 ---
 
@@ -76,16 +76,24 @@
   const queue = []
   const active = new Set()
   for (const asset of assets) {
-    queue.push(asset)
-    processQueue()
+```text
+queue.push(asset)
+```text
+```text
+processQueue()
+```text
   }
   async function processQueue() {
-    while (queue.length > 0 && active.size < FIGMA_CONCURRENT_REQUESTS) {
+```text
+while (queue.length > 0 && active.size < FIGMA_CONCURRENT_REQUESTS) {
+```text
       const asset = queue.shift()
       active.add(extract(asset))
-    }
+```text
+}
+```text
   }
-```
+```text
 - Benefit: Stays within rate limits, respects concurrency cap
 
 ---
@@ -97,12 +105,16 @@
 **Decision**: Classification Table (per HTTP status code)
 
 | Status | Error | Retryable? | Action |
+
 |--------|-------|------------|--------|
 | 401 | Unauthorized | No | Log "Invalid API token"; fall back to Unsplash; mark "fallback" |
+
 | 403 | Forbidden | No | Log "Access denied to Make project"; mark "failed"; manual intervention |
 | 404 | Asset not found | No | Asset removed from Make; fall back to Unsplash; mark "fallback" |
+
 | 429 | Rate limited | Yes | Parse Retry-After; exponential backoff; retry up to 4 times |
 | 500–503 | Server error | Yes | Exponential backoff; retry up to 4 times |
+
 | Timeout | Network timeout | Yes | Exponential backoff; retry up to 4 times |
 | ECONNREFUSED | Network refused | Yes | Exponential backoff; retry up to 4 times |
 

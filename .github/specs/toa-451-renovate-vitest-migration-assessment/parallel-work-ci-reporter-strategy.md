@@ -40,18 +40,16 @@ The existing configuration already supports JSON output via the command-line `--
 **On base (contains jest.mock() calls — use Jest):**
 ```bash
 npx jest --config jest.config.js --ci --json --outputFile=jest-report.json
-```
-
+```text
 **On head (Vitest mocks rewrites — use Vitest):**
 ```bash
 npx vitest run --config vitest.config.ts --reporter=json --outputFile=vitest-report.json
-```
-
+```text
 **Why dual runners:** Base revision still contains `jest.mock()` calls which Vitest cannot resolve. Running Vitest on base produces suite failures that are not representative of jest-formatted tests, masking real regressions in head.
 
 **Step 4:** Capture Vitest exit status and account for unhandled errors
 The comparison script `scripts/validation/compare-jest-failures.cjs` works unchanged because Vitest 5.0.5's built-in JSON reporter outputs the same `testResults` and `assertionResults` structure as Jest. However, the JSON reporter does not include unhandled run errors in its per-file results. Update the CI workflow to:
-- Capture Vitest's exit status without failing the workflow immediately (e.g., `vitest run ... || EXIT_CODE=$?`)
+| - Capture Vitest's exit status without failing the workflow immediately (e.g., `vitest run ... || EXIT_CODE=$?`) |
 - Always proceed to the comparison step to generate and upload reports
 - Add a separate check: if Vitest exited with error AND the comparison found no failures, fail the workflow (regression check for unhandled errors)
 
@@ -84,21 +82,26 @@ The comparison script `scripts/validation/compare-jest-failures.cjs` works uncha
   "numTotalTests": 588,
   "numFailedTests": 0,
   "testResults": [
-    {
+```text
+{
+```text
       "name": "/path/to/test.js",
       "numFailingTests": 0,
       "failures": []
-    }
+```text
+}
+```text
   ]
 }
-```
-
+```text
 **Vitest 5.0.5 native format (same as Jest):**
 ```javascript
 // vitest-report.json (built-in JSON reporter)
 {
   "testResults": [
-    {
+```text
+{
+```text
       "name": "/path/to/test.js",
       "numFailingTests": 0,
       "assertionResults": [
@@ -107,11 +110,12 @@ The comparison script `scripts/validation/compare-jest-failures.cjs` works uncha
           "status": "passed"
         }
       ]
-    }
+```text
+}
+```text
   ]
 }
-```
-
+```text
 **Comparison logic unchanged:**
 
 ```javascript
@@ -120,19 +124,26 @@ The comparison script `scripts/validation/compare-jest-failures.cjs` works uncha
 function parseReport(report) {
   // Both Jest and Vitest use testResults with assertionResults
   return {
-    total: report.testResults.length,
-    failed: report.testResults.filter(f => f.numFailingTests > 0).length,
-    files: report.testResults.map(f => ({
+```text
+total: report.testResults.length,
+```text
+```text
+failed: report.testResults.filter(f => f.numFailingTests > 0).length,
+```text
+```text
+files: report.testResults.map(f => ({
+```text
       path: f.name,
       failCount: f.numFailingTests,
       errors: f.assertionResults.filter(a => a.status === 'failed')
-    }))
+```text
+}))
+```text
   };
 }
 
 // Rest of comparison logic unchanged
-```
-
+```text
 **Effort:** ~0 hours (no changes needed — native Vitest output matches Jest format)
 
 **Effort:** ~1–2 hours (test both formats, validate comparison logic)
@@ -161,7 +172,7 @@ The built-in `--reporter=json` flag outputs the same `testResults` and `assertio
 ### Implementation Checklist
 
 - [ ] Update `.github/workflows/tests.yml` to run: `npx vitest run --reporter=json --outputFile=jest-report.json`
-- [ ] Capture Vitest exit status: `vitest run ... || EXIT_CODE=$?`
+| - [ ] Capture Vitest exit status: `vitest run ... || EXIT_CODE=$?` |
 - [ ] Always proceed to comparison step (upload reports even if tests fail)
 - [ ] Add regression check: if EXIT_CODE != 0 AND comparison shows no failures, fail workflow
 - [ ] Test both head and base runs produce compatible JSON
@@ -212,8 +223,10 @@ The existing comparison script requires zero changes (it already handles both fo
 {
   "success": false,
   "testResults": [
-    {
-      "name": "/home/user/repo/scripts/__tests__/test-figma.test.js",
+```text
+{
+```text
+      "name": "/home/user/repo/scripts/**tests**/test-figma.test.js",
       "message": "",
       "status": "passed",
       "startTime": 1699518600000,
@@ -234,7 +247,9 @@ The existing comparison script requires zero changes (it already handles both fo
         "start": 1699518600000,
         "end": 1699518602000
       }
-    }
+```text
+}
+```text
   ],
   "numTotalTestSuites": 1,
   "numPassedTestSuites": 1,
@@ -248,26 +263,43 @@ The existing comparison script requires zero changes (it already handles both fo
   "openHandles": [],
   "wasInterrupted": false
 }
-```
-
+```text
 ### Vitest Report (Full Example)
 ```json
 {
   "stats": {
-    "duration": 2000,
-    "startTime": 1699518600000,
-    "tests": 15,
-    "passes": 15,
-    "failures": 0,
-    "skipped": 0
+```text
+"duration": 2000,
+```text
+```text
+"startTime": 1699518600000,
+```text
+```text
+"tests": 15,
+```text
+```text
+"passes": 15,
+```text
+```text
+"failures": 0,
+```text
+```text
+"skipped": 0
+```text
   },
   "config": {
-    "include": ["*_/scripts/__/_.test.{ts,js}"],
-    "exclude": ["node_modules"]
+```text
+"include": ["*_/scripts/__/_.test.{ts,js}"],
+```text
+```text
+"exclude": ["node_modules"]
+```text
   },
   "files": [
-    {
-      "filepath": "/home/user/repo/scripts/__tests__/test-figma.test.js",
+```text
+{
+```text
+      "filepath": "/home/user/repo/scripts/**tests**/test-figma.test.js",
       "collectOnly": false,
       "skipped": false,
       "tests": [
@@ -278,7 +310,7 @@ The existing comparison script requires zero changes (it already handles both fo
           "mode": "run",
           "meta": {},
           "file": {
-            "filepath": "/home/user/repo/scripts/__tests__/test-figma.test.js",
+            "filepath": "/home/user/repo/scripts/**tests**/test-figma.test.js",
             "taskId": "1"
           },
           "duration": 5,
@@ -294,11 +326,12 @@ The existing comparison script requires zero changes (it already handles both fo
       "numSkipped": 0,
       "duration": 2000,
       "errors": []
-    }
+```text
+}
+```text
   ]
 }
-```
-
+```text
 ---
 
 ## Next Steps

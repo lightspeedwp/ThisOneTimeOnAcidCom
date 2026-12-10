@@ -13,10 +13,13 @@
 **Three-phase remediation** to replace 1,312 hardcoded color instances with design tokens:
 
 | Phase | Focus | Scope | Effort | Days | Risk |
+
 |-------|-------|-------|--------|------|------|
 | **1** | Safe hex replacements | ~220 instances | 4–6h | 1–2 | LOW ✅ |
+
 | **2** | RGB opacity variants | ~100 instances | 4–6h | 1–2 | LOW ✅ |
 | **3** | Custom color review | ~50 instances | 3–5h | 1 | LOW ✅ |
+
 | **TOTAL** | — | ~1,312 | 11–17h | 3–5 | LOW ✅ |
 
 **All decisions locked. Ready to implement immediately.**
@@ -31,10 +34,13 @@ Replace pure white/cream/tan hex colors with design tokens. Highest impact (~220
 ### Scope
 
 | Color | From | To | Instances |
+
 |-------|------|-----|-----------|
 | Pure white | `#fff`, `#FFF`, `#FFFFFF`, `#ffffff` | `var(--color-warm-cream)` | ~186 |
+
 | Warm cream | `#F6F2EB`, `#f6f2eb` | `var(--color-warm-cream)` | ~26 |
 | Warm tan | `#CFC7BB`, `#cfc7bb` | `var(--color-warm-tan)` | ~15 |
+
 | **TOTAL** | — | — | **~227** |
 
 ### Milestones
@@ -146,10 +152,13 @@ Replace hardcoded RGB colors with existing palette + new opacity tokens. Medium 
 ### Scope
 
 | Color Pattern | To | Instances |
+
 |---------------|-----|-----------|
 | `rgb(255 255 255 / X%)` | `var(--rgb-warm-cream-X%)` | ~50 |
+
 | `rgb(0 0 0 / X%)` | `var(--rgb-deepest-dark-X%)` | ~20 |
 | `rgb(244 255 60 / X%)` | `var(--rgb-accent-yellow-X%)` | ~10 |
+
 | `rgb(255 58 174 / X%)` | `var(--rgb-accent-pink-X%)` | ~8 |
 | **TOTAL** | — | **~88** |
 
@@ -166,8 +175,7 @@ Replace hardcoded RGB colors with existing palette + new opacity tokens. Medium 
 /_ Accent colors opacity variants _/
 --rgb-accent-yellow-80, --rgb-accent-yellow-60, --rgb-accent-yellow-40
 --rgb-accent-pink-50, --rgb-accent-pink-20, --rgb-accent-pink-15
-```
-
+```text
 ### Milestones
 
 #### M2.1: Prepare Opacity Mapping (Dec 12, PM — 1 hr)
@@ -273,10 +281,13 @@ Audit remaining hardcoded colors and lock decisions. Lowest risk (mostly documen
 ### Scope
 
 | Category | Instances | Decision |
+
 |----------|-----------|----------|
 | Custom blacks (rgb(15 15 15)) | ~30 | ⚠️ REVIEW |
+
 | Decorative neons (#FF10F0, etc.) | ~20 | ✅ KEEP |
 | Brand colors (Facebook, etc.) | ~6 | ✅ KEEP |
+
 | Gradient/shadow effects | ~15 | ✅ KEEP |
 | **TOTAL** | **~71** | — |
 
@@ -287,7 +298,7 @@ Audit remaining hardcoded colors and lock decisions. Lowest risk (mostly documen
 
 **Tasks:**
 - [ ] Scan all 105 CSS files for remaining hardcoded colors (post-Phase 1 & 2)
-- [ ] Categorize each: custom-black | decorative | brand | gradient
+| - [ ] Categorize each: custom-black | decorative | brand | gradient |
 - [ ] Create final audit report: color → file → decision
 - [ ] Identify any unexpected patterns
 
@@ -411,8 +422,7 @@ After each phase:
 npm test:unit                 # 1,690 tests must pass
 npm run lint:css              # CSS linting clean
 npm run build                 # Build validation
-```
-
+```text
 ### Visual Regression Testing
 - **Phase 1:** Baseline capture + 8 key pages
 - **Phase 2:** Opacity precision verification
@@ -462,10 +472,13 @@ npm run build                 # Build validation
 ## Risk Assessment & Mitigation
 
 | Risk | Severity | Mitigation |
+
 |------|----------|-----------|
 | Opacity precision loss | LOW | Visual regression testing |
+
 | Custom blacks affecting dark mode | MEDIUM | Test dark mode after Phase 1 |
 | Gradient stops changing | LOW | Keep gradient colors hardcoded |
+
 | Test suite false positives | LOW | Run full suite after each file |
 | Merge conflicts | LOW | Frequent push to remote |
 
@@ -474,10 +487,13 @@ npm run build                 # Build validation
 ## Timeline Summary
 
 | Phase | Start | End | Duration | Effort |
+
 |-------|-------|-----|----------|--------|
 | **Phase 1** | Dec 11, AM | Dec 12, PM | 1.5 days | 4–6h |
+
 | **Phase 2** | Dec 12, PM | Dec 13, PM | 1.5 days | 4–6h |
 | **Phase 3** | Dec 13, PM | Dec 14, PM | 1 day | 3–5h |
+
 | **TOTAL** | Dec 11 | Dec 14 | 4 days | 11–17h |
 
 **Merge to main:** Dec 15 (after final validation)

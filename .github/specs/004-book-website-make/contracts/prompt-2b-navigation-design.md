@@ -74,38 +74,40 @@ Claude produces a **TypeScript component spec document** containing:
 ```typescript
 ```typescript
 ```typescript
-```
+```text
      isActive?: boolean;
-```
+```text
    }
-   ```
-```
+   ```text
+```text
 2. **State & Variant Matrix** (markdown table)
    ```text
-   | Breakpoint | State | Style | Notes |
-   | --- | --- | --- | --- |
+| Breakpoint | State | Style | Notes |
+
+| --- | --- | --- | --- |
+
 ```text
 
 
 
-```
 ```text
-```
 ```text
-
-
-
-
-```
+```text
 ```text
 
 
 
 
+```text
+```text
 
 
 
-   | Mobile (<768px) | link hover | Accent pink (#FF3AAE) + underline | Underline in drawer too |
+
+
+
+
+| Mobile (<768px) | link hover | Accent pink (#FF3AAE) + underline | Underline in drawer too |
 
 
 
@@ -121,7 +123,7 @@ Claude produces a **TypeScript component spec document** containing:
 
 
 3. **Responsive CSS Structure** (SCSS pseudo-code)
-```
+```text
    /_ Navigation Component _/
    .nav {
      font-family: var(--font-body); /_ Inter _/
@@ -149,8 +151,8 @@ Claude produces a **TypeScript component spec document** containing:
    @media (max-width: 768px) {
      .nav {
        /_ Hamburger menu styles _/
-       &__menu { display: none; }
-       &__toggle { display: block; }
+       &**menu { display: none; }
+       &**toggle { display: block; }
 
        &.open __menu { display: flex; flex-direction: column; }
      }

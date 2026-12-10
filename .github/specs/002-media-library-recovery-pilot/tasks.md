@@ -146,7 +146,7 @@ The extraction script MUST:
        nail-art/
          nailRainbowFusion.png
        ...
-```
+```text
 2. Create extraction script (`scripts/extract-figma-assets.js`)
    - Input: asset list (figmaAssetIds, target paths)
    - Process: For each asset:
@@ -203,7 +203,7 @@ The extraction script MUST:
        }
      ]
    }
-```
+```text
    **Field Definitions:**
    - `catalogueId`: Cross-reference to FULL-CATALOGUE.json for matching
    - `recoveryStatus`: One of ["recovered", "fallback", "failed"]. Indicates extraction outcome only.
@@ -271,7 +271,7 @@ The extraction script MUST:
        ...
      ]
    }
-```
+```text
 5. Test loading in application context
    - Create test page or component that loads recovered assets
    - Verify no 404 errors, no broken images
@@ -397,8 +397,7 @@ This allows extraction script autonomy while preserving phase-wide status for pl
    T015: Generate recovery pilot report
            ↓
    Recommendation → Phase 2 (full recovery, 56 assets)
-```
-
+```text
 4. Estimate scaling for Phase 2 (C1 - Based on Actual Pilot Metrics):
    - Extract pilot per-asset extraction time from extraction-manifest.json: mean(extractionTime_ms)
    - Pilot validation overhead per asset: Record from validation script execution time
@@ -432,8 +431,7 @@ T011 (Figma Access) ──→ T012 (Extract) [P - parallelizable per asset]
                            T014 (Update Catalogue)
                               ↓
                            T015 (Report)
-```
-
+```text
 **Sequential Phases:**
 - Phase 1 (Setup): T010 → T011 (must complete before extraction)
 - Phase 2 (Extraction): T012 [P] (per-asset parallelizable, ~2–3 days)

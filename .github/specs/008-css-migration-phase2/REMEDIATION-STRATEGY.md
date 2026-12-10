@@ -27,8 +27,7 @@ color: #FFF !important;
 
 /_ AFTER _/
 color: var(--color-warm-cream);
-```
-
+```text
 ---
 
 ### Category B: Warm-Cream Hex (#f6f2eb) → Token
@@ -45,8 +44,7 @@ color: #F6F2EB;
 
 /_ AFTER _/
 color: var(--color-warm-cream);
-```
-
+```text
 ---
 
 ### Category C: Warm-Tan Hex (#cfc7bb) → Token
@@ -94,8 +92,7 @@ background: rgb(255 255 255 / 96%);
 
 /_ AFTER _/
 background: var(--rgb-warm-cream-96);
-```
-
+```text
 ---
 
 ### Pattern B: Black with Opacity
@@ -129,10 +126,13 @@ background: var(--rgb-warm-cream-96);
 **Purpose:** Category tags, gradients, theme-specific effects
 
 | Color | Hex | Usage | Decision |
+
 |-------|-----|-------|----------|
 | Neon pink | `#FF10F0` | Hover states, borders, glows | Keep (decorative) |
+
 | Neon lime | `#39FF14` | Animation highlights | Keep (decorative) |
 | Neon cyan | `#00F7FF` | Effects | Keep (decorative) |
+
 | Neon orange | `#FF6B00` | Category tags | Keep (decorative) |
 
 **Rationale:** These are intentional design accents that enhance visual hierarchy. Not part of the core 9-color palette; changing them would affect site aesthetics.
@@ -142,10 +142,13 @@ background: var(--rgb-warm-cream-96);
 ### Social/Brand Colors (Keep As-Is)
 
 | Brand | Hex | Usage | Decision |
+
 |-------|-----|-------|----------|
 | Facebook | `#1877F2` | Social links | Keep (brand) |
+
 | Spotify | `#1ED760` | Integrations | Keep (brand) |
 | LinkedIn | `#0A66C2` | Contact links | Keep (brand) |
+
 | Instagram | `#E1306C` | Social links | Keep (brand) |
 
 ---
@@ -201,8 +204,7 @@ border-color: var(--color-deepest-dark);
 background: var(--rgb-warm-cream-96);
 color: var(--rgb-deepest-dark-50);
 text-shadow: 0 0 10px var(--rgb-accent-yellow-80);
-```
-
+```text
 ### SCSS/CSS Integration
 
 Tokens are automatically available in all CSS files via `:root` variables. No imports needed.
@@ -215,8 +217,7 @@ background: rgb(255 255 255 / 90%);
 /_ New way (tokens) _/
 color: var(--color-warm-cream);
 background: var(--rgb-warm-cream-90);
-```
-
+```text
 ---
 
 ## Validation Checklist
@@ -233,16 +234,22 @@ After each phase:
 ## Decision Summary
 
 | Category | Action | Why | Impact |
+
 |----------|--------|-----|--------|
 | Pure white (#fff) | Replace | In-system (warm-cream) | High |
+
 | Warm-cream (#f6f2eb) | Replace | Exact palette match | Medium |
 | Warm-tan (#cfc7bb) | Replace | Exact palette match | Low |
+
 | Pure black (#000) | Replace | In-system (deepest-dark) | Medium |
 | White opacity (255 255 255) | Replace | Exact palette + tokens available | Medium |
+
 | Black opacity (0 0 0) | Replace | Exact palette + tokens available | Medium |
 | Yellow opacity (244 255 60) | Replace | Exact palette + tokens available | Low |
+
 | Neon colors (#FF10F0, etc.) | Keep | Decorative, intentional design | None |
 | Brand colors (Facebook, etc.) | Keep | Third-party branding, shouldn't change | None |
+
 | Custom blacks (15 15 15) | Mark for review | May be intentional, need clarification | None |
 
 ---

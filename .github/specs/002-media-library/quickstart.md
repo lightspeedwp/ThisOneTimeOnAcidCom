@@ -1,6 +1,6 @@
 # Quickstart: TOA Media Library End-to-End Validation
 
-**Version**: 2.0 | **Updated**: 2026-12-01 | **Status**: Ready for Pilot Testing (TOA-282)
+| **Version**: 2.0 | **Updated**: 2026-12-01 | **Status**: Ready for Pilot Testing (TOA-282) |
 
 ## Purpose
 
@@ -80,16 +80,14 @@ Create 3-5 sample TOA assets for testing:
    # Create or download web-logo.png (600x400, PNG format)
 
    # Compute content hash
-   CONTENT_HASH=$(shasum -a 256 web-logo.png | cut -d' ' -f1)
+| CONTENT_HASH=$(shasum -a 256 web-logo.png | cut -d' ' -f1) |
    echo "Content hash: $CONTENT_HASH"
-```
-
+```text
 2. **Generate Asset ID**
 ```bash
    ASSET_ID=$(uuidgen)
    echo "Asset ID: $ASSET_ID"
-```
-
+```text
 3. **Create Catalogue Entry** (JSON)
 ```bash
    cat > web-logo-entry.json <<'EOF'
@@ -117,9 +115,8 @@ Create 3-5 sample TOA assets for testing:
    sed -i "s/ASSET_ID_HERE/${ASSET_ID}/g" web-logo-entry.json
    sed -i "s/HASH_HERE/${CONTENT_HASH}/g" web-logo-entry.json
 
-   cat web-logo-entry.json | jq .
-```
-
+| cat web-logo-entry.json | jq . |
+```text
 4. **Validate Against Schema**
 ```bash
    # Validate JSON structure against catalogue-schema.json
@@ -130,14 +127,13 @@ Create 3-5 sample TOA assets for testing:
 
    for FIELD in $REQUIRED_FIELDS; do
      VALUE=$(jq -r ".${FIELD}" web-logo-entry.json)
-     if [ "$VALUE" = "null" ] || [ -z "$VALUE" ]; then
+| if [ "$VALUE" = "null" ] || [ -z "$VALUE" ]; then |
        echo "❌ FAIL: Missing required field: $FIELD"
      else
        echo "✅ PASS: Field '$FIELD' present"
      fi
    done
-```
-
+```text
 5. **Verify ID Uniqueness**
 ```bash
    # In real implementation, query catalogue.json:
@@ -145,8 +141,7 @@ Create 3-5 sample TOA assets for testing:
    # Should return 0 (asset is new)
 
    echo "Asset ID: ${ASSET_ID} ✅ (new, not in catalogue yet)"
-```
-
+```text
 **Expected Outcome**:
 - Asset receives UUID `ASSET_ID`
 - Content hash computed: 64 hex characters
@@ -171,8 +166,7 @@ Create 3-5 sample TOA assets for testing:
    npm install -g ajv-cli
    # or
    npx ajv
-```
-
+```text
 2. **Validate Entry Against Schema**
 ```bash
    # Using ajv-cli:
@@ -180,8 +174,7 @@ Create 3-5 sample TOA assets for testing:
                 -d web-logo-entry.json
 
    # Expected output: "data is valid"
-```
-
+```text
 3. **Test with Multiple Entries** (5 sample assets)
 ```bash
    # Create catalogue.json with 5 entries
@@ -201,10 +194,9 @@ Create 3-5 sample TOA assets for testing:
    for i in {0..4}; do
      ENTRY=$(jq ".catalogue[$i]" test-catalogue.json)
      echo "Validating entry $i..."
-     echo "$ENTRY" | ajv validate -s .github/specs/002-media-library/contracts/catalogue-schema.json
+| echo "$ENTRY" | ajv validate -s .github/specs/002-media-library/contracts/catalogue-schema.json |
    done
-```
-
+```text
 4. **Test Schema Constraints**
    - **Valid asset_id**: UUID v4 format → ✅ passes
    - **Invalid asset_id**: random string → ❌ fails
@@ -245,7 +237,7 @@ Create 3-5 sample TOA assets for testing:
 
    function getAssetById(assetId) {
      const asset = catalogue.catalogue.find(a => a.asset_id === assetId);
-     return asset || null;
+| return asset || null; |
    }
 
    // Test retrieval
@@ -261,8 +253,7 @@ Create 3-5 sample TOA assets for testing:
    EOF
 
    node test-api.js ASSET_ID
-```
-
+```text
 2. **Test Scenarios**
 ```bash
    # Scenario 3a: Retrieve published asset
@@ -279,8 +270,7 @@ Create 3-5 sample TOA assets for testing:
    FAKE_ASSET_ID="00000000-0000-0000-0000-000000000000"
    node test-api.js $FAKE_ASSET_ID
    # Expected: Returns error "Asset not found"
-```
-
+```text
 **Expected Outcome**:
 - Published asset retrieved successfully
 - Draft asset also retrievable (but marked draft)
@@ -317,8 +307,7 @@ Create 3-5 sample TOA assets for testing:
      "updated_at": "2026-12-01T14:00:00Z"
    }
    EOF
-```
-
+```text
 2. **Run Provenance Validation Check**
 ```bash
    cat > validate-provenance.js <<'EOF'
@@ -355,8 +344,7 @@ Create 3-5 sample TOA assets for testing:
 
    node validate-provenance.js non-toa-asset.json
    # Expected: status="fail", severity="critical"
-```
-
+```text
 3. **Test Multiple Provenance Strings**
 ```bash
    TESTS=(
@@ -369,11 +357,10 @@ Create 3-5 sample TOA assets for testing:
    )
 
    for TEST in "${TESTS[@]}"; do
-     PROV=$(echo "$TEST" | jq -r '.provenance')
+| PROV=$(echo "$TEST" | jq -r '.provenance') |
      node validate-provenance.js <<< "$TEST"
    done
-```
-
+```text
 **Expected Outcome**:
 - TOA sources pass validation
 - Non-TOA sources (stock, ashshaw.makeup, etc.) are rejected
@@ -397,7 +384,7 @@ Create 3-5 sample TOA assets for testing:
    echo "SAMPLE IMAGE DATA" > sample.png
 
    # Compute hash once
-   HASH=$(shasum -a 256 sample.png | cut -d' ' -f1)
+| HASH=$(shasum -a 256 sample.png | cut -d' ' -f1) |
 
    # Create two separate catalogue entries, same hash
    cat > duplicate-test.json <<EOF
@@ -434,8 +421,7 @@ Create 3-5 sample TOA assets for testing:
      ]
    }
    EOF
-```
-
+```text
 2. **Run Duplicate Detection**
 ```bash
    cat > detect-duplicates.js <<'EOF'
@@ -462,8 +448,7 @@ Create 3-5 sample TOA assets for testing:
 
    node detect-duplicates.js $HASH
    # Expected: status="fail", existing_asset_id="11111111-1111-1111-1111-111111111111"
-```
-
+```text
 3. **Test Variant Decision**
 ```bash
    # If content owner decides to keep as variant:
@@ -479,10 +464,9 @@ Create 3-5 sample TOA assets for testing:
    }
    EOF
 
-   cat variant-relationship.json | jq .
+| cat variant-relationship.json | jq . |
    # Expected: Relationship created linking both assets
-```
-
+```text
 **Expected Outcome**:
 - Duplicate detection correctly identifies matching content_hash
 - Error message guides content owner to variant decision
@@ -523,8 +507,7 @@ Create 3-5 sample TOA assets for testing:
      "updated_at": "2026-12-01T14:00:00Z"
    }
    EOF
-```
-
+```text
 2. **Run All Validation Checks** (See validation-checklist.md § Checks 1-6)
 ```bash
    cat > run-all-checks.sh <<'EOF'
@@ -535,8 +518,8 @@ Create 3-5 sample TOA assets for testing:
    echo "Running all validation checks..."
 
    # Check 1: Provenance
-   PROV=$(echo "$ASSET" | jq -r '.provenance')
-   if [[ "$PROV" == _"ashshaw"_ ]] || [[ "$PROV" == _"unsplash"_ ]]; then
+| PROV=$(echo "$ASSET" | jq -r '.provenance') |
+| if [[ "$PROV" == _"ashshaw"_ ]] || [[ "$PROV" == _"unsplash"_ ]]; then |
      echo "❌ Check 1 FAIL: Provenance non-TOA"
      exit 1
    fi
@@ -548,8 +531,8 @@ Create 3-5 sample TOA assets for testing:
    # Check 3: Metadata Completeness
    REQUIRED=("asset_id" "content_hash" "original_or_derivative" "provenance" "format" "dimensions" "print_suitable" "alt_text" "lifecycle_status")
    for FIELD in "${REQUIRED[@]}"; do
-     VALUE=$(echo "$ASSET" | jq -r ".${FIELD}")
-     if [ "$VALUE" = "null" ] || [ -z "$VALUE" ]; then
+| VALUE=$(echo "$ASSET" | jq -r ".${FIELD}") |
+| if [ "$VALUE" = "null" ] || [ -z "$VALUE" ]; then |
        echo "❌ Check 3 FAIL: Missing $FIELD"
        exit 1
      fi
@@ -557,7 +540,7 @@ Create 3-5 sample TOA assets for testing:
    echo "✅ Check 3 PASS: All mandatory fields present"
 
    # Check 4: Format Validation
-   FORMAT=$(echo "$ASSET" | jq -r '.format')
+| FORMAT=$(echo "$ASSET" | jq -r '.format') |
    if [[ "$FORMAT" != image/* ]] && [[ "$FORMAT" != "application/pdf" ]]; then
      echo "❌ Check 4 FAIL: Unsupported format $FORMAT"
      exit 1
@@ -568,7 +551,7 @@ Create 3-5 sample TOA assets for testing:
    echo "✅ Check 5 PASS: No broken references"
 
    # Check 6: Alt Text
-   ALT=$(echo "$ASSET" | jq -r '.alt_text')
+| ALT=$(echo "$ASSET" | jq -r '.alt_text') |
    if [ "$ALT" = "unknown" ]; then
      echo "⚠️  Check 6 WARN: Alt text unknown (must complete before publish)"
    else
@@ -580,8 +563,7 @@ Create 3-5 sample TOA assets for testing:
    EOF
 
    bash run-all-checks.sh publish-test-asset.json
-```
-
+```text
 3. **Transition to Published**
 ```bash
    # Update lifecycle_status
@@ -608,8 +590,7 @@ Create 3-5 sample TOA assets for testing:
 
    # Verify timestamp updated
    echo "Asset transitioned: draft → published ✅"
-```
-
+```text
 **Expected Outcome**:
 - All 6 validation checks pass
 - Asset transitions from `draft` to `published`
@@ -631,8 +612,7 @@ Create 3-5 sample TOA assets for testing:
    ASSET_ID="55555555-5555-5555-5555-555555555555"
    # API call: GET /api/assets/{ASSET_ID}
    # Returns: asset record with storage_ref
-```
-
+```text
 2. **Resolve Storage Reference to URL**
 ```bash
    # In real implementation (TOA-284), edge function transforms:
@@ -643,8 +623,7 @@ Create 3-5 sample TOA assets for testing:
    PUBLIC_URL="https://toa.netlify.app/assets/${ASSET_ID}"
 
    echo "Asset URL: $PUBLIC_URL ✅"
-```
-
+```text
 3. **Render in HTML**
 ```html
    <img
@@ -652,8 +631,7 @@ Create 3-5 sample TOA assets for testing:
      alt="Website hero banner image"
      title="Hero Banner v1"
    />
-```
-
+```text
 4. **Verify Attributes**
    - `alt` text matches catalogue entry ✅
    - `src` URL resolves ✅
@@ -678,68 +656,103 @@ cat > test-report.json <<'EOF'
   "date": "2026-12-01",
   "version": "2.0",
   "scenarios": {
-    "scenario_1": {
+```text
+"scenario_1": {
+```text
       "name": "Add One Sample Asset",
       "status": "PASS",
       "checks": ["asset_id assigned", "catalogue entry created", "id uniqueness verified"]
-    },
-    "scenario_2": {
+```text
+},
+```text
+```text
+"scenario_2": {
+```text
       "name": "Validate Catalogue Entry Against Schema",
       "status": "PASS",
       "checks": ["5 sample entries validate", "schema constraints enforced", "type validation correct"]
-    },
-    "scenario_3": {
+```text
+},
+```text
+```text
+"scenario_3": {
+```text
       "name": "Retrieve Asset by ID",
       "status": "PASS",
       "checks": ["published asset retrieved", "draft asset retrieved", "non-existent asset error"]
-    },
-    "scenario_4": {
+```text
+},
+```text
+```text
+"scenario_4": {
+```text
       "name": "Reject Non-TOA Provenance",
       "status": "PASS",
       "checks": ["TOA sources pass", "non-TOA sources rejected", "error message clear"]
-    },
-    "scenario_5": {
+```text
+},
+```text
+```text
+"scenario_5": {
+```text
       "name": "Detect Duplicate by Content Hash",
       "status": "PASS",
       "checks": ["duplicate correctly detected", "variant decision available", "relationship created"]
-    },
-    "scenario_6": {
+```text
+},
+```text
+```text
+"scenario_6": {
+```text
       "name": "Publish Asset After Validation",
       "status": "PASS",
       "checks": ["all checks pass", "transition draft→published", "timestamp updated"]
-    },
-    "scenario_7": {
+```text
+},
+```text
+```text
+"scenario_7": {
+```text
       "name": "Retrieve and Use Asset in Website",
       "status": "PASS",
       "checks": ["asset retrieved", "storage_ref resolved", "HTML rendered correctly"]
-    }
+```text
+}
+```text
   },
   "summary": "All 7 scenarios passed. Media library ready for MVP implementation."
 }
 EOF
 
-cat test-report.json | jq .
-```
-
+| cat test-report.json | jq . |
+```text
 ---
 
 ## Coverage Mapping (Specification → Validation)
 
 | Requirement | Scenario(s) | Evidence |
+
 |-------------|------------|----------|
 | FR-002 (Stable IDs) | 1 | Asset assigned UUID v4; persists across retrieval |
+
 | FR-003 (Original/derivative) | 1, 5 | Schema enforces enum; relationships created |
 | FR-006 (Metadata fields) | 2 | 5 sample entries with all fields |
+
 | FR-008 (Non-invention) | 2, 4 | Missing fields marked `"unknown"`, not invented |
 | FR-009 (Catalogue storage) | 2 | JSON schema validated; Git-tracked |
+
 | FR-014 (Validation) | 4, 5, 6 | 6 validation checks run; pass/fail criteria met |
 | FR-015 (Metadata completeness) | 2, 6 | Mandatory fields enforced before publication |
+
 | FR-019 (TOA provenance only) | 4 | Non-TOA sources rejected; FR-019 cited in error |
 | FR-020 (Duplicate detection) | 5 | Content_hash comparison; variant decision |
+
 | US1 (Add and catalogue) | 1, 3 | Asset added, ID assigned, retrieved |
 | US2 (Catalogue schema) | 2, 4 | Schema validated; provenance rules enforced |
+
 | US3 (Storage evaluation) | 3, 7 | Netlify Blobs used; retrieval and URL resolution |
 | US4 (Validation & handoff) | 4, 5, 6 | Validation checks defined; publication workflow proven |
+
 | Q4 (Netlify Blobs selected) | 7 | Storage reference format; asset served |
 | Q5 (Git-tracked JSON catalogue) | 2 | Catalogue entries in JSON; schema validation |
 
@@ -770,6 +783,6 @@ Verify: `shasum -a 256 file1 file2` returns identical hashes for files you expec
 
 ---
 
-**Version**: 2.0 | **Updated**: 2026-12-01 | **Status**: Ready for Pilot Validation (TOA-282)
+| **Version**: 2.0 | **Updated**: 2026-12-01 | **Status**: Ready for Pilot Validation (TOA-282) |
 
 **Reference**: `.github/specs/002-media-library/spec.md` v2.0 (US1-US4)

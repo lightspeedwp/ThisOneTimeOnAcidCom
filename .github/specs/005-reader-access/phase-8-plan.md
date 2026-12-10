@@ -34,11 +34,16 @@ Phase 8: Remediation & Delivery Completion
 │   ├── Task 8C-2: Verify session validation
 │   └── Task 8C-3: Record delivery E2E
 └── Milestone 8D: Integration & Validation (1-2h)
-    ├── Task 8D-1: Run full test suite
-    ├── Task 8D-2: Record integration E2E
-    └── Task 8D-3: Final readback & validation
-```
-
+```text
+├── Task 8D-1: Run full test suite
+```text
+```text
+├── Task 8D-2: Record integration E2E
+```text
+```text
+└── Task 8D-3: Final readback & validation
+```text
+```text
 ---
 
 ## Milestone 8A: Governance & Security
@@ -177,7 +182,7 @@ Restore recovery functionality by reinstatating RecoveryAttempt persistence and 
      recoveryWindowExpiry: new Date(Date.now() + 4 _ 60 _ 60 * 1000), // 4 hours
      status: 'initiated'
    });
-```
+```text
 5. Verify Netlify Blobs key path is consistent with Phase 6 design
 6. Test locally with mock Blobs
 
@@ -219,7 +224,7 @@ Restore recovery functionality by reinstatating RecoveryAttempt persistence and 
 - ✅ Tests verify: initiation, 4-hour window, expiry, race handling
 
 **Files to Modify:**
-- `netlify/__tests__/reader-verify.test.ts` or similar (remove .skip)
+- `netlify/**tests**/reader-verify.test.ts` or similar (remove .skip)
 - Any recovery-specific test files
 
 **Testing:**
@@ -244,14 +249,14 @@ Restore recovery functionality by reinstatating RecoveryAttempt persistence and 
    Step 5: Revisit reader flow
    Step 6: Confirm session recovered (no re-verification needed)
    Step 7: Verify chapter accessible
-```
+```text
 3. Add second scenario: **Recovery Expiry**
 ```text
    Step 1-3: Same as above
    Step 4: Mock time advance 5 hours (past 4-hour window)
    Step 5: Revisit reader flow
    Step 6: Confirm recovery expired (requires new code verification)
-```
+```text
 4. Run test: `npm run test:e2e` (or Playwright CLI)
 5. Verify test passes
 
@@ -314,7 +319,7 @@ Complete protected chapter delivery by serving real chapter content instead of p
      format: 'html',
      wordCount: calculateWordCount(html)
    });
-```
+```text
 6. Test locally with mock chapter data
 
 **Acceptance Criteria:**
@@ -352,7 +357,7 @@ Complete protected chapter delivery by serving real chapter content instead of p
    → Check device fingerprint matches
    → If valid → return chapter (200)
    → If invalid → return 401 Unauthorized
-```
+```text
 4. Add test: Unauthorized request (no session) returns 401
 5. Add test: Expired session returns 401
 6. Run contract tests
@@ -392,13 +397,13 @@ Complete protected chapter delivery by serving real chapter content instead of p
    Step 5: Access chapter (GET /api/reader/chapters/ch-01-part-1)
    Step 6: Verify response includes real chapter content (not placeholder)
    Step 7: Verify chapter renders in reader UI
-```
+```text
 3. Add second scenario: **Unauthorized Access Blocked**
 ```text
    Step 1: Try to access chapter without session (GET /api/reader/chapters/ch-01-part-1)
    Step 2: Verify 401 response
    Step 3: Confirm chapter not delivered
-```
+```text
 4. Run test: `npm run test:e2e`
 5. Verify test passes
 
@@ -463,7 +468,7 @@ Validate all regressions fixed, run full test suite, and confirm production read
 - ✅ CI/CD checks all pass (build, drift, branch validation)
 
 **Testing:**
-- Shell: `npm test 2>&1 | tee test-results.log`
+| - Shell: `npm test 2>&1 | tee test-results.log` |
 - Review results for phase 8 test coverage
 
 ---
@@ -486,7 +491,7 @@ Validate all regressions fixed, run full test suite, and confirm production read
    Step 7: Access same chapter or different chapter
    Step 8: Verify real chapter content displayed
    Step 9: Scroll through chapter (verify rendering)
-```
+```text
 3. Run test: `npm run test:e2e`
 4. Verify test passes without flakiness
 
@@ -554,29 +559,38 @@ Validate all regressions fixed, run full test suite, and confirm production read
 
 ```text
 Phase 8A (Governance): 1-2h
-    ↓ (Must complete before 8C)
+```text
+↓ (Must complete before 8C)
+```text
 Phase 8B (Recovery): 2-3h (can run parallel with 8C)
-    ↓
+```text
+↓
+```text
 Phase 8D (Integration): 1-2h (depends on 8A, 8B, 8C)
 
 Phase 8C (Delivery): 2-3h (can run parallel with 8B)
-    ↓
+```text
+↓
+```text
 Phase 8D (Integration): 1-2h
-```
-
-**Recommended Sequence:** 8A → 8B || 8C → 8D (8B and 8C can overlap)
+```text
+| **Recommended Sequence:** 8A → 8B || 8C → 8D (8B and 8C can overlap) |
 
 ---
 
 ## Risk Assessment & Mitigation
 
 | Risk | Impact | Likelihood | Mitigation |
+
 |------|--------|------------|-----------|
 | Recovery integration incomplete | Sessions can't auto-recover | Medium | 8 contract tests verify storage + 2 E2E scenarios |
+
 | Chapter file loading errors | Real content not served | Medium | Test with actual chapter files; error handling for 404 |
 | Session validation bypass | Unauthorized chapter access | Low | Contract tests verify 401 on invalid session |
+
 | E2E test flakiness | Tests fail intermittently | Medium | Use Playwright time control (not sleeps); run 3x |
 | Constitution amendment not approved | Governance misalignment continues | Low | Follow amendment procedure; cite PR #608 |
+
 | Build regression | Tests pass but build breaks | Low | Run `npm run build` after each major change |
 
 ---
@@ -586,20 +600,26 @@ Phase 8D (Integration): 1-2h
 **Single Developer Timeline (Serial Execution):**
 
 | Milestone | Duration | Start | End |
+
 |-----------|----------|-------|-----|
 | 8A: Governance | 1-2h | Day 1 09:00 | Day 1 11:00 |
+
 | 8B: Recovery | 2-3h | Day 1 11:00 | Day 1 14:00 |
 | 8C: Delivery | 2-3h | Day 1 14:00 | Day 1 17:00 |
+
 | 8D: Integration | 1-2h | Day 1 17:00 | Day 1 19:00 |
 | **Total** | **6-10h** | **Day 1 09:00** | **Day 1 19:00** |
 
-**Parallel Optimization (8B || 8C):**
+| **Parallel Optimization (8B || 8C):** |
 
 | Phase | Duration | Start | End |
+
 |-------|----------|-------|-----|
 | 8A | 1-2h | Day 1 09:00 | Day 1 11:00 |
+
 | 8B + 8C (parallel) | 2-3h | Day 1 11:00 | Day 1 14:00 |
 | 8D | 1-2h | Day 1 14:00 | Day 1 16:00 |
+
 | **Total** | **5-8h** | **Day 1 09:00** | **Day 1 16:00** |
 
 ---

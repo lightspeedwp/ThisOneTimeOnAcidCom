@@ -141,8 +141,7 @@ Each response updates `decision-gates.md` automatically.
 **Approved by**: Ash Shaw
 **Date**: YYYY-MM-DD
 **Notes**: [any context or trade-off reasoning]
-```
-
+```text
 ---
 
 ## Batch 2 Response Template
@@ -162,8 +161,7 @@ Each response updates `decision-gates.md` automatically.
 
 **Approved by**: Ash Shaw
 **Date**: YYYY-MM-DD
-```
-
+```text
 ---
 
 ## Batch 3 Response Template
@@ -188,8 +186,7 @@ Each response updates `decision-gates.md` automatically.
 
 **Approved by**: Ash Shaw
 **Date**: YYYY-MM-DD
-```
-
+```text
 ---
 
 ## Batch 4 Response Template
@@ -209,8 +206,7 @@ Each response updates `decision-gates.md` automatically.
 
 **Approved by**: Ash Shaw
 **Date**: YYYY-MM-DD
-```
-
+```text
 ---
 
 ## Batch 5 Response Template
@@ -225,8 +221,7 @@ Each response updates `decision-gates.md` automatically.
 
 **Status**: [Ready to proceed / Blocked until verified]
 **Date**: YYYY-MM-DD
-```
-
+```text
 ---
 
 ## How This Works

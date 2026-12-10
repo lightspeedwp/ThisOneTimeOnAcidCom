@@ -93,16 +93,22 @@ Restore reader access to production-ready state by:
 ## Acceptance Criteria
 
 | Criterion | Evidence | Status |
+
 |-----------|----------|--------|
 | Constitution IV amended | `.specify/memory/constitution.md` updated with PR #608 ref | ⏳ |
+
 | Chapter bundling restricted | `BOOK_SOURCE_DIRECTORIES = []` in source; build passes | ⏳ |
 | Recovery contract tests enabled | Tests run (not skipped); 8/8 passing | ⏳ |
+
 | RecoveryAttempt persisted | Blobs storage verified in recovery test | ⏳ |
 | Chapter content served (not placeholder) | Real markdown delivered via `/api/reader/chapters/{id}` | ⏳ |
+
 | Full recovery E2E recorded | Playwright journey: close → refresh → recover → read | ⏳ |
 | Full delivery E2E recorded | Playwright journey: request → verify → access chapter | ⏳ |
+
 | All 1200+ tests passing | npm test passes, 0 skipped, 0 failed | ⏳ |
 | Drift detection ✅ | No governance drift | ⏳ |
+
 | CI checks ✅ | Build, branch validation, changelog validation | ⏳ |
 
 ---
@@ -223,10 +229,13 @@ Restore reader access to production-ready state by:
 ## Risks & Mitigations
 
 | Risk | Impact | Likelihood | Mitigation |
+
 |------|--------|------------|-----------|
 | Recovery integration incomplete | Sessions can't be recovered, users re-verify on each access | Medium | Contract tests cover all recovery scenarios; E2E journey validates end-to-end |
+
 | Chapter delivery regression | Real content not served; placeholder remains | Medium | Verify chapter file location and permissions; test with actual chapter data |
 | Constitution amendment not approved | Governance misalignment continues | Low | Use amendment procedure; cite PR #608 as evidence; document rationale |
+
 | Chapter bundling still happens | Public bundle exposes protected content | Low | Verify BOOK_SOURCE_DIRECTORIES is empty string/null; build confirms no chapter assets |
 | E2E test flakiness | Playwright tests fail intermittently | Medium | Use fixed timeouts, retry logic; run tests 3x to verify consistency |
 

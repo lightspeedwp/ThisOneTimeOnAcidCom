@@ -16,8 +16,10 @@ When a token is deprecated (e.g., old color name replaced by new one), should it
 **Options:**
 
 | Option | Approach | Pros | Cons |
+
 |--------|----------|------|------|
 | **A: Keep + Mark** | Deprecated tokens remain in `_tokens.scss` with `@deprecated` comment | Existing code doesn't break; clear migration path | Adds clutter; potential confusion |
+
 | **B: Remove** | Delete deprecated tokens after migration period | Clean codebase; forces adoption | Breaking change; migration required |
 | **C: Separate File** | Move deprecated tokens to `_tokens-deprecated.scss` | Clear separation; can remove later | Requires import management |
 
@@ -29,8 +31,7 @@ Rationale: Preserves backward compatibility during transition phase; allows grac
 // _tokens.scss
 // DEPRECATED: Use $color-primary-dark instead (removed in v3.0.0)
 $color-primary-old: #2d1b69;
-```
-
+```text
 **Decision:** ⏳ Awaiting Ashley's approval (Q1 2027 planning phase)
 
 ---
@@ -43,8 +44,10 @@ Should pre-commit hook violations block commits (hard error) or allow commits wi
 **Options:**
 
 | Option | Behavior | Dev Experience | Risk |
+
 |--------|----------|-----------------|------|
 | **A: Block** | `pre-commit lint` fails → commit blocked | Forces compliance; prevents violations entering codebase | Dev friction; workaround pressure (--no-verify) |
+
 | **B: Warn** | `pre-commit lint` warns → commit allowed | Lightweight; developers can decide | Violations still enter; CI re-runs needed |
 | **C: Tiered** | Errors block, warnings allow | Flexible enforcement | Complex configuration |
 
@@ -56,8 +59,7 @@ Rationale: 897 violations must not propagate; CI catch is too late (re-run credi
 # .git/hooks/pre-commit
 npm run lint:styles:strict
 # Exit 1 if failures found
-```
-
+```text
 **Decision:** ⏳ Awaiting Ashley's approval (Q1 2027 planning phase)
 
 ---
@@ -70,8 +72,10 @@ Should violation audits include third-party CSS (node_modules, vendor prefixes, 
 **Options:**
 
 | Option | Scope | Audit Count | Maintainability |
+
 |--------|-------|-------------|-----------------|
 | **A: Codebase Only** | Only `src/styles/`, component CSS, local overrides | 897 violations (current estimate) | Easy; we control code |
+
 | **B: Include Vendor** | Add third-party CSS violations | 1500+ violations (est.) | Hard; we don't control vendor code |
 | **C: Exclude Vendor** | Explicitly ignore `node_modules/`, `dist/`, external | 897 violations + clear scope | Clearest; best practice |
 
@@ -84,8 +88,7 @@ Rationale: 897 violations are in codebase we own; vendor code is not our respons
 {
   "ignoreFiles": ["node_modules/**", "dist/**", "public/**"]
 }
-```
-
+```text
 **Decision:** ⏳ Awaiting Ashley's approval (Q1 2027 planning phase)
 
 ---
@@ -98,8 +101,10 @@ Should Spec 008 (SASS Architecture) be completed before Spec 009 (Token Enforcem
 **Options:**
 
 | Option | Timeline | Dependencies | Risk |
+
 |--------|----------|--------------|------|
 | **A: Sequential** | Spec 008 → (complete) → Spec 009 starts | Clear phases; Spec 008 output feeds Spec 009 | 10–12 weeks total; delays token enforcement |
+
 | **B: Parallel** | Spec 008 & Spec 009 overlap (weeks 2–6) | Shared token definitions; must sync | 6–8 weeks total; coordination needed |
 | **C: Spec 009 After** | Spec 009 starts after Spec 008 merges | Spec 008 is prerequisite; Spec 009 is layer on top | 8–10 weeks; sequential but efficient |
 
@@ -177,10 +182,13 @@ Rationale:
 ## Decisions Awaiting Owner (@ashley)
 
 | ID | Decision | Timeline | Impact |
+
 |----|----------|----------|--------|
 | **D1** | Deprecated token handling (keep/remove/separate) | Before Phase 1 | Low (can change later) |
+
 | **D2** | Pre-commit hook severity (block/warn) | Before Phase 1 | High (affects developer workflow) |
 | **D3** | Third-party CSS scope (include/exclude) | Before Phase 2 audit | Medium (audit scope) |
+
 | **D4** | Spec 008/009 timeline (sequential/parallel) | Before kickoff | High (resource planning) |
 
 ---
@@ -223,8 +231,7 @@ fi
 
 echo "✅ CSS tokens compliant. Proceeding with commit."
 exit 0
-```
-
+```text
 ### Linting Config Example (Option C)
 
 ```json
@@ -233,16 +240,23 @@ exit 0
   "extends": "stylelint-config-standard-scss",
   "ignoreFiles": ["node_modules/**", "dist/**", "public/**"],
   "rules": {
-    "color-no-hex": [true, {
+```text
+"color-no-hex": [true, {
+```text
       "severity": "error",
       "message": "Use design token instead of hex color"
-    }],
-    "scss/no-global-function-calls": ["error"],
-    "scss/dollar-variable-pattern": "^[a-z]([a-z0-9-]*)?$"
+```text
+}],
+```text
+```text
+"scss/no-global-function-calls": ["error"],
+```text
+```text
+"scss/dollar-variable-pattern": "^[a-z]([a-z0-9-]*)?$"
+```text
   }
 }
-```
-
+```text
 ### Deprecation Pattern Example (Option A)
 
 ```scss
@@ -258,8 +272,7 @@ $color-primary-old: #2d1b69; // Same value; migration period for existing code
 
 // Migration guide in TOKENS.md:
 // - $color-primary-old → $color-primary (before 2027-06-30)
-```
-
+```text
 ---
 
 ## References

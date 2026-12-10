@@ -35,8 +35,10 @@ Design all error state designs and messaging for reader access flow, with code-e
 **Options Under Review**:
 
 | Option | Expiry Timing | User Message | Implication |
+
 | -------- | --------------- | -------------- | ------------- |
 | **A: From Generation** | 10 min from when code is generated in backend | "Code expired. Generated [X minutes ago]." | User sees exact generation time; clear but technical |
+
 | **B: From Receipt** | 10 min from when email is received (uncertain timing) | "Code expired. Email received [X minutes ago]." | Accounts for delivery delays; more user-focused |
 | **C: From Page Load** | 10 min from when user loads verification page | "Code expired. Please request a new one." | Simplest messaging; no timing explanation needed |
 
@@ -76,8 +78,7 @@ Expiry Clock Starts: When code is generated in backend
 Expiry Window: 10 minutes
 Expired Error Message: "Code expired. Generated [X minutes ago]. Request a new code."
 User Guidance: User sees clear timing reference; understands email delay isn't problem
-```
-
+```text
 ### Phase 2: Design Error State 1 — Invalid Code
 
 **Trigger**: User enters wrong characters (not a valid code format)
@@ -89,8 +90,7 @@ Form displays:
   Input: [XXX-XXX] (with invalid entry attempt)
   Error message: "Invalid code. Please check and try again."
   Button: "Verify Access" (disabled)
-```
-
+```text
 **Design Specifications**:
 
 - **Input styling**:
@@ -130,22 +130,19 @@ Form displays:
 Error Message: "Code expired. Generated [X minutes ago]. Request a new code."
 Additional Info: Show generation timestamp if available
 User Guidance: Clear technical explanation; implies email delivery wasn't the problem
-```
-
+```text
 #### If Decision 3=B (From Receipt):
 ```text
 Error Message: "Code expired. Email received [X minutes ago]. Request a new code."
 Additional Info: Estimated receipt time
 User Guidance: Accounts for email delivery variability; user-focused
-```
-
+```text
 #### If Decision 3=C (From Page Load):
 ```text
 Error Message: "Code expired. Please request a new code and enter it within 10 minutes."
 Additional Info: Refresh/reload instruction
 User Guidance: No timing details; clear next steps
-```
-
+```text
 **Design Specifications**:
 
 - **Form state**:
@@ -189,8 +186,7 @@ Form displays:
   Countdown timer: 15:00 ↓ 14:59 ↓ 14:58... (updates in real-time)
   Button: "Verify Access" (disabled)
   Secondary button: "Request New Code" (enabled)
-```
-
+```text
 **Design Specifications**:
 
 - **Input styling**:
@@ -245,8 +241,7 @@ Form displays:
   Error message: "We're having trouble verifying your code. Please try again in a moment."
   Button 1: "Try Again" (enabled, blue)
   Button 2: "Request New Code" (enabled, secondary style)
-```
-
+```text
 **Design Specifications**:
 
 - **Input styling**:
@@ -293,8 +288,7 @@ Form behavior: Email entry form closes; shows recovery message instead
 Message: "Access being restored from previous session. Please wait..."
 Form: Hidden/replaced with recovery UI
 User action: Wait for auto-redirect to content (no form interaction)
-```
-
+```text
 #### If Decision 1=D (User Chooses Explicitly):
 ```text
 Form behavior: Both email entry and recovery buttons shown
@@ -303,8 +297,7 @@ Buttons:
   - "Restore Previous Session"
   - "Request New Code"
 User action: Click preferred option
-```
-
+```text
 **Design Specifications** (Common to all Decision 1 options):
 
 - **Loading state** (for A/C options):
@@ -348,10 +341,13 @@ User action: Click preferred option
 Document all 5 error states with user guidance:
 
 | Error | Trigger | Message | User Action | Fallback |
+
 | ------- | --------- | --------- | ------------- | ---------- |
 | Invalid Code | Wrong characters | "Invalid code. Check and try again." | Correct input & retry | N/A |
+
 | Code Expired | 10+ minutes passed | (Decision 3 option) | "Request New Code" | Email entry form |
 | Rate Limited | 5+ failed attempts | "Too many attempts. Try again in 15:00." | Wait 15 min or new code | Request new code |
+
 | Server Error | Backend fails | "Having trouble. Try again in a moment." | "Try Again" or new code | Email entry form |
 | Session Conflict | Recovery + fresh verification | (Decision 1 option) | (Decision 1 option) | (Decision 1 option) |
 

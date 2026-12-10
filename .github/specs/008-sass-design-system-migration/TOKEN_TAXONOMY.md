@@ -39,35 +39,30 @@
 color: var(--color-primary-text-dark);        /_ Main body text _/
 color: var(--color-secondary-text-dark);      /_ Secondary info _/
 font-size: var(--font-body-size-16);          /_ Standard text _/
-```
-
+```text
 **I need to style a button:**
 ```scss
 background-color: var(--button-bg-primary-dark);
 color: var(--button-text-primary-dark);
 padding: var(--spacing-md) var(--spacing-lg);
 border-radius: var(--radius-md);
-```
-
+```text
 **I need spacing:**
 ```scss
 margin-bottom: var(--spacing-md);             /_ 16px _/
 padding: var(--spacing-lg);                   /_ 24px _/
 gap: var(--spacing-sm);                       /_ 8px _/
-```
-
+```text
 **I need a shadow:**
 ```scss
 box-shadow: var(--shadow-sm);                 /_ Cards _/
 box-shadow: var(--shadow-lg);                 /_ Modals _/
-```
-
+```text
 **I need animation:**
 ```scss
 transition: all var(--transition-fast) var(--ease-out-cubic);
 animation: spin 1s var(--ease-linear) infinite;
-```
-
+```text
 ---
 
 ## 📊 Token Overview
@@ -117,8 +112,7 @@ All tokens are named by **semantic purpose**, not visual value:
 
 ❌ --font-24-bold                  (Technical values)
 ✅ --font-heading-size-24          (Semantic: heading size 24)
-```
-
+```text
 ---
 
 ## 🎨 Color Tokens
@@ -180,23 +174,23 @@ Semantic meaning tied to theme (dark/light):
 Specific component usage:
 
 **Button (10 tokens):**
-- `--button-bg-primary-dark/light` | `--button-text-primary-dark/light` | `--button-border-primary-dark/light`
-- `--button-bg-secondary-dark/light` | `--button-text-secondary-dark/light` | `--button-border-secondary-dark/light`
-- `--button-bg-disabled-dark/light` | `--button-text-disabled-dark/light`
+| - `--button-bg-primary-dark/light` | `--button-text-primary-dark/light` | `--button-border-primary-dark/light` |
+| - `--button-bg-secondary-dark/light` | `--button-text-secondary-dark/light` | `--button-border-secondary-dark/light` |
+| - `--button-bg-disabled-dark/light` | `--button-text-disabled-dark/light` |
 
 **Card (10 tokens):**
-- `--card-bg-dark/light` | `--card-border-dark/light` | `--card-border-hover-dark/light`
-- `--card-shadow-dark/light` | `--card-shadow-hover-dark/light`
+| - `--card-bg-dark/light` | `--card-border-dark/light` | `--card-border-hover-dark/light` |
+| - `--card-shadow-dark/light` | `--card-shadow-hover-dark/light` |
 
 **Navigation (14 tokens):**
-- `--nav-link-color-dark/light` | `--nav-link-color-hover-dark/light` | `--nav-link-color-active-dark/light`
-- `--nav-underline-active-dark/light` | `--nav-focus-ring-dark/light`
-- `--nav-surface-dark/light` | `--nav-overlay-bg-dark/light`
+| - `--nav-link-color-dark/light` | `--nav-link-color-hover-dark/light` | `--nav-link-color-active-dark/light` |
+| - `--nav-underline-active-dark/light` | `--nav-focus-ring-dark/light` |
+| - `--nav-surface-dark/light` | `--nav-overlay-bg-dark/light` |
 
 **Form Input (14 tokens):**
-- `--form-input-bg-dark/light` | `--form-input-border-dark/light` | `--form-input-text-dark/light`
-- `--form-input-placeholder-dark/light` | `--form-input-error-border-dark/light`
-- `--form-input-error-text-dark/light` | `--form-input-border-focused-dark/light`
+| - `--form-input-bg-dark/light` | `--form-input-border-dark/light` | `--form-input-text-dark/light` |
+| - `--form-input-placeholder-dark/light` | `--form-input-error-border-dark/light` |
+| - `--form-input-error-text-dark/light` | `--form-input-border-focused-dark/light` |
 
 ---
 
@@ -231,15 +225,18 @@ Spacing does not scale automatically. Use media queries to adapt:
   padding: var(--spacing-lg);         /_ Desktop: 24px _/
 
   @media (max-width: 768px) {
-    padding: var(--spacing-md);       /_ Tablet: 16px _/
+```text
+padding: var(--spacing-md);       /_ Tablet: 16px _/
+```text
   }
 
   @media (max-width: 480px) {
-    padding: var(--spacing-sm);       /_ Mobile: 8px _/
+```text
+padding: var(--spacing-sm);       /_ Mobile: 8px _/
+```text
   }
 }
-```
-
+```text
 ---
 
 ## 🔤 Typography Tokens
@@ -410,8 +407,7 @@ Elevation-based shadow scale:
 
 ```text
 --{type}-{category}-{modifier}
-```
-
+```text
 **Example:** `--color-primary-text-dark`
 - Type: `color` (what it is)
 - Category: `primary-text` (what it's for)
@@ -509,8 +505,7 @@ transition: all var(--transition-fast) var(--ease-out-cubic);
 &:hover {
   box-shadow: var(--shadow-md);
 }
-```
-
+```text
 **Card:**
 ```scss
 background-color: var(--card-bg-dark);
@@ -523,8 +518,7 @@ box-shadow: var(--shadow-sm);
   box-shadow: var(--shadow-md);
   border-color: var(--card-border-hover-dark);
 }
-```
-
+```text
 **Form Input:**
 ```scss
 background-color: var(--form-input-bg-dark);
@@ -543,8 +537,7 @@ font-size: var(--font-body-size-16);
 &.error {
   border-color: var(--form-input-error-border-dark);
 }
-```
-
+```text
 **Navigation Link:**
 ```scss
 color: var(--nav-link-color-dark);
@@ -565,8 +558,7 @@ font-weight: var(--font-ui-weight-500);
 &:focus {
   outline: 2px solid var(--nav-focus-ring-dark);
 }
-```
-
+```text
 ---
 
 ## 🔄 Migration Guide
@@ -583,8 +575,7 @@ button {
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(11, 11, 16, 0.12);
 }
-```
-
+```text
 **After:**
 ```scss
 button {
@@ -595,8 +586,7 @@ button {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
 }
-```
-
+```text
 **Benefits:**
 - ✅ Consistent design across components
 - ✅ Single source of truth for values

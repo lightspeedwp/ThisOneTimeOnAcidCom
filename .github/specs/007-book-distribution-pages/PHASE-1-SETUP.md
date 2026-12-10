@@ -44,7 +44,7 @@ Phase 1 establishes the foundation for Book Distribution Pages feature. This inc
 - **Purpose**: Confirmed session/token storage is available
 - **Testing**: Verification test created and passing
 - **Result**: @netlify/blobs v11.1.6 is installed and configured
-- **Validation**: `netlify/functions/__tests__/blobs-verification.test.ts` passes all checks
+- **Validation**: `netlify/functions/**tests**/blobs-verification.test.ts` passes all checks
 
 ## Tech Stack (Phase 1 Context)
 
@@ -76,9 +76,10 @@ src/
 │   └── token-generator.ts            # (T005) Token generation (client-side)
 │
 └── hooks/
-    └── useSessionAuth.ts             # (T010) Session validation hook
-```
-
+```text
+└── useSessionAuth.ts             # (T010) Session validation hook
+```text
+```text
 ## Environment Setup (T002)
 
 Add to `.env`:
@@ -87,8 +88,7 @@ Add to `.env`:
 # Mailgun configuration
 MAILGUN_API_KEY=your_mailgun_api_key
 MAILGUN_DOMAIN=your_mailgun_domain  # e.g., mg.thisonetimeonacid.com
-```
-
+```text
 **Sources**:
 - API Key: Mailgun dashboard → API Keys
 - Domain: Mailgun dashboard → Sending → Domains

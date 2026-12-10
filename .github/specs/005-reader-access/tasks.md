@@ -26,10 +26,13 @@ plan's implementation gate fails until RA-T005–RA-T009 are resolved.
 ## Derived user stories
 
 | Story | Priority | Goal | Requirements | Quickstart |
+
 | --- | --- | --- | --- | --- |
 | US1 | P1 🎯 MVP | A reader verifies an email with a code and reads the edition online | RA-001, RA-002, RA-003, RA-006, RA-008, RA-010 | Q-01–Q-05, Q-07, Q-11–Q-13 |
+
 | US2 | P2 | A returning reader keeps, renews or ends access on the same device | RA-004, RA-005 | Q-06–Q-09 |
 | US3 | P2 | Existing forms give truthful feedback and never subscribe readers | RA-007, RA-008 | Q-10 |
+
 | US4 | P3 | A reader recovers after a confirmed redemption whose session did not complete | RA-009 | — (deferred) |
 
 ---
@@ -128,7 +131,7 @@ Existing IDs and meanings are kept.
 **Blocked until RA-T007 settles recovery duration, start and linked-tab identity (research R-09). The recovery-first race is settled by Clarifications Q4.**
 
 - [x] RA-T047 [US4] Add the RecoveryAttempt entity and its state transitions to .github/specs/005-reader-access/data-model.md and the recovery responses to contracts/reader-access-functions.md — Implemented: RecoveryAttempt is in data-model.md and recovery responses are in contracts/reader-access-functions.md. Maps RA-009.
-- [ ] RA-T048 [US4] Implement the decided recovery path in netlify/functions/reader-verify.ts with tests in tests/reader-access/recovery.test.ts: 30-day rolling session via shared HttpOnly cookie (Decision 4), Broadcast Channel API for cross-tab sync (Decision 4) — Regressed (2026-12-02): PR #653 replaced reader-verify.ts with a re-export of reader-session-create.ts, and no function now calls `storeRecoveryAttempt`. `netlify/__tests__/reader-recovery.contract.test.ts` is `describe.skip` and only tests storage helpers. Maps RA-009.
+- [ ] RA-T048 [US4] Implement the decided recovery path in netlify/functions/reader-verify.ts with tests in tests/reader-access/recovery.test.ts: 30-day rolling session via shared HttpOnly cookie (Decision 4), Broadcast Channel API for cross-tab sync (Decision 4) — Regressed (2026-12-02): PR #653 replaced reader-verify.ts with a re-export of reader-session-create.ts, and no function now calls `storeRecoveryAttempt`. `netlify/**tests**/reader-recovery.contract.test.ts` is `describe.skip` and only tests storage helpers. Maps RA-009.
 
 ---
 
@@ -178,7 +181,7 @@ what spec 005 still needs on top of it.
 3. RA-T034: write a ReaderAccessRecord with `delete_after` on verification, so
    RA-T050's daily retention has something to delete (RA-006).
 4. RA-T048: restore the recovery path lost when PR #653 replaced
-   reader-verify.ts, and un-skip `netlify/__tests__/reader-recovery.contract.test.ts`.
+   reader-verify.ts, and un-skip `netlify/**tests**/reader-recovery.contract.test.ts`.
 5. RA-T030: add `tests/reader-access/code-request.test.ts`.
 
 **Verification**
@@ -202,12 +205,16 @@ RA-CD01–RA-CD10; that file maps the old labels.
 RA-T010–RA-T016 from the previous task list are retired and not reused.
 
 | Retired | Replaced by |
+
 | --- | --- |
 | RA-T010 preview email/code request and verification states | RA-T030–RA-T038 |
+
 | RA-T011 preview recovery, renewal, revocation and sign-out | RA-T039–RA-T043, RA-T047–RA-T048 |
 | RA-T012 preview protected delivery and direct chapter requests | RA-T027, RA-T028, RA-T032, RA-T035, RA-T037 |
+
 | RA-T013 preview separate newsletter interaction | RA-T044–RA-T046 |
 | RA-T014 implement one explicitly approved bounded stage | Stage rule above (each phase is one stage) |
+
 | RA-T015 read back and verify the saved stage | RA-T051 |
 | RA-T016 assess deployment consequences before any manual push | RA-T052 |
 
@@ -228,21 +235,19 @@ T012–T021 and T039–T051 remain in 004.
 Phase 0 → Phase 1 → Phase 2 → US1 (MVP) → US2
                               ↘ US3
 RA-T007 ───────────────────────→ US4
-```
-
+```text
 ## Parallel examples
 
 ```text
 # Phase 2, once Phase 1 is approved:
-RA-T023 codes.ts  |  RA-T024 session-cookie.ts  |  RA-T025 responses.ts  |  RA-T026 mailer.ts  |  RA-T027 edition.ts
+| RA-T023 codes.ts  |  RA-T024 session-cookie.ts  |  RA-T025 responses.ts  |  RA-T026 mailer.ts  |  RA-T027 edition.ts |
 
 # US1 tests:
-RA-T030 code-request.test.ts  |  RA-T031 verify.test.ts  |  RA-T032 chapter.test.ts
+| RA-T030 code-request.test.ts  |  RA-T031 verify.test.ts  |  RA-T032 chapter.test.ts |
 
 # US3:
-RA-T044 ThankYouPage.tsx  |  RA-T045 WaitlistPage.tsx
-```
-
+| RA-T044 ThankYouPage.tsx  |  RA-T045 WaitlistPage.tsx |
+```text
 ## Implementation strategy
 
 1. Finish Phase 0; record decisions before any code.

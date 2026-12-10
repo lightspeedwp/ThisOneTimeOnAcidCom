@@ -23,8 +23,7 @@ Public Sitemap & Navigation Menu
 Meta: <meta name="robots" content="index, follow">
 Robots.txt: Disallow: (none for these routes)
 Sitemap: All routes included
-```
-
+```text
 ### AFTER
 ```text
 Public Sitemap & Navigation Menu
@@ -42,8 +41,7 @@ Enforcement Strategy (Blocking Decision 7 — approved Option A):
 Meta: <meta name="robots" content="noindex, nofollow"> on each hidden route
 Sitemap: /speaking, /events, /media excluded
 Robots.txt: no Disallow rule for these routes (crawlers must read noindex)
-```
-
+```text
 ---
 
 ## 2. Numbered Implementation Steps (File/Component Changes)
@@ -140,6 +138,7 @@ All criteria must be met before marking Prompt 1 complete (CR = Component Requir
 This prompt depends on **Blocking Decision 7: Route Enforcement Verification**.
 
 | Decision | Options | Status | Impact on Prompt 1 |
+
 | ---------- | --------- | -------- | ------------------- |
 | **Decision 7** | Route Enforcement | ✅ **APPROVED** (2026-11-11) — Option A | Noindex meta tags + sitemap exclusion applied in section 2, step 8 |
 
@@ -175,8 +174,7 @@ Reference:
 - Author Decision: 03-author-decisions-launch-scope.md v1.3.0
 - Design Baseline: 04-design-brief.md v1.1.2
 - Blocking Decision 7 Selection: Option A (approved 2026-11-11)
-```
-
+```text
 ---
 
 ## 7. Ready-for-Approval Checklist
@@ -184,12 +182,16 @@ Reference:
 Before submitting Prompt 1 to Figma Make, verify:
 
 | Item | Status | Notes |
+
 | ------ | -------- | ------- |
 | Before/after navigation structure | ✅ Documented | Section 1 complete |
+
 | Numbered implementation steps (14 steps) | ✅ Documented | Section 2 complete |
 | All acceptance criteria defined | ✅ Documented | Section 3: CR-1.1 through CR-1.10 |
+
 | Non-changes list (3 bullets) | ✅ Documented | Section 4 complete |
 | Decision 7 dependency noted | ✅ Documented | Section 5 records approved Option A |
+
 | Exact prompt text prepared | ✅ Ready | Section 6 includes the approved Decision 7 method |
 
 **Preview Status**: ✅ **READY FOR APPROVAL**
@@ -197,4 +199,4 @@ Before submitting Prompt 1 to Figma Make, verify:
 
 ---
 
-**Generated**: 2026-11-09 | **Convergence Task**: T053 (SC-002 compliance validation)
+| **Generated**: 2026-11-09 | **Convergence Task**: T053 (SC-002 compliance validation) |

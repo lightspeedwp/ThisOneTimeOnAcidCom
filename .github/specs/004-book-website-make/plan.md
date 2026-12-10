@@ -1,6 +1,6 @@
 # Implementation Plan: Book Website Claude Direct Execution
 
-**Branch**: `main` (historical: `feat/spec-004-claude-execution-model`) | **Version**: 1.0.0 (locked, see spec.md) | **Date**: 2026-11-09 | **Pivoted**: 2026-11-20 | **Spec**: [.github/specs/004-book-website-make/spec.md](./spec.md)
+| **Branch**: `main` (historical: `feat/spec-004-claude-execution-model`) | **Version**: 1.0.0 (locked, see spec.md) | **Date**: 2026-11-09 | **Pivoted**: 2026-11-20 | **Spec**: [.github/specs/004-book-website-make/spec.md](./spec.md) |
 
 **Input**: Feature specification from `.github/specs/004-book-website-make/spec.md`
 
@@ -39,7 +39,7 @@
 - ✅ **Decision 1**: Recovery-first race condition → **Option A**: Recovery takes precedence
 - ✅ **Decision 2**: Recovery lifetime eligibility → **Option A**: 30-day absolute expiry + session refresh on recovery
 - ✅ **Decision 3**: Code expiry start time → **Option A**: From code generation
-- ✅ *_Decision 4__: Email service provider → __Hybrid__: Mailgun (transactional) + Brevo (newsletter). _Mailgun superseded the original SendGrid choice in Spec 005 on 2026-11-19*
+- ✅ *_Decision 4__: Email service provider → **Hybrid**: Mailgun (transactional) + Brevo (newsletter). _Mailgun superseded the original SendGrid choice in Spec 005 on 2026-11-19*
 - ✅ **Decision 5**: Manuscript publication readiness → **Early release**: Build screens now; chapters published individually as Ash approves
 - ✅ **Decision 6**: Newsletter destination → **Brevo**: External signup link
 - ✅ **Decision 7**: Route enforcement verification → **Option A**: Noindex meta tags + sitemap exclusion
@@ -86,8 +86,7 @@ _GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 │   └── prompt-3c-error-states.md
 ├── checklists/requirements.md           # Quality validation (all items passing)
 └── tasks.md                             # Phase 2 output (/speckit.tasks command)
-```
-
+```text
 ### Source Code (repository root)
 
 **Project Type: Documentation-only specification**
@@ -102,8 +101,7 @@ _GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 ├── 04-design-brief.md                   # Design requirements (v1.1.2)
 ├── 05-design-reader-decision-register.md # Design tracking (v1.9.0)
 └── 06-website-reading-prd.md            # Product requirements (v1.1.1)
-```
-
+```text
 **Structure Decision**: Documentation-only package. No code structure required. Source specifications analyzed, reconciled, and staged for Claude Code execution. All deliverables remain in `.github/specs/004-book-website-make/` with no backend/frontend splits or implementation code paths.
 
 ---
@@ -113,10 +111,13 @@ _GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 <!-- markdownlint-disable MD060 -->
 
 | Directory | Purpose | Contents | Status |
+
 |-----------|---------|----------|--------|
 | `contracts/` | Claude Code prompt specifications (input) | Prompt 1–3C contract definitions | Reference (reader-access moved to Spec 005) |
+
 | `exports/` | Final approved artifacts (output) | Design tokens, checklists, handoff docs | Active |
 | `references/` | Source specification documents | Six specification files (01–06) with versions | Read-only reference |
+
 | `staged/` | Interim prompt drafts (historical) | Historical drafts from initial analysis (Nov 9) | Frozen, for reference only. Not authoritative |
 | `checklists/` | Quality validation and approval tracking | Pre-approval, specification-quality, prompt-preview checklists | Reference |
 

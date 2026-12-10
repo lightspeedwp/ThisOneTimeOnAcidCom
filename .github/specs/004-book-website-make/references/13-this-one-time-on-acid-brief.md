@@ -1115,25 +1115,25 @@ Back to Home
 
 ### Home
 
-Title: This one time on acid... | Ash Shaw
+| Title: This one time on acid... | Ash Shaw |
 Meta description: A hybrid memoir and creative-life guide by Ash Shaw about
 dancefloors, difference, freedom, creativity, and becoming fully yourself.
 
 ### The Book
 
-Title: The Book | This one time on acid...
+| Title: The Book | This one time on acid... |
 Meta description: Explore the concept, themes, and early draft of This one time
 on acid..., a hybrid memoir and creative-life guide by Ash Shaw.
 
 ### Read the Draft
 
-Title: Read the Draft | This one time on acid...
+| Title: Read the Draft | This one time on acid... |
 Meta description: Enter your email to unlock the rough draft, get chapter
 updates, and follow the making of the book.
 
 ### About Ash
 
-Title: About Ash Shaw | Author of This one time on acid...
+| Title: About Ash Shaw | Author of This one time on acid... |
 Meta description: Meet Ash Shaw — writer, UV artist, founder, cyclist, speaker,
 and author of This one time on acid...
 

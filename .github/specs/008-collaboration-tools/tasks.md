@@ -1,10 +1,13 @@
 # Spec 008: Collaboration Tools — Task Breakdown
 
 | Field | Value |
+
 | --- | --- |
 | Specification | 008: Collaboration Tools (MVP Phase 1) |
+
 | Total Tasks | 24 actionable tasks |
 | Total Effort | ~440 engineering hours (~11 weeks, 2 FTE) |
+
 | Phase 1 Scope | Milestones 1.1–1.5 (MVP: Invite → Edit → Publish) |
 | Task Created | 2026-12-04 |
 
@@ -45,8 +48,7 @@ Milestone 1.5 (Testing) [depends on 1.1–1.4 ✓]
   ├─ 1.5.4: Performance tests (load, latency)
   ├─ 1.5.5: Security audit & tests
   └─ 1.5.6: User testing & feedback
-```
-
+```text
 ---
 
 ## Milestone 1.1: Co-Author Invite System (2 weeks, 80 hours)
@@ -778,8 +780,7 @@ Milestone 1.5 (Testing) [depends on 1.1–1.4 ✓]
                                   → (1.3.1–1.3.5 start)
                                   → (1.4.1–1.4.4 start)
                                   → (1.5.1–1.5.6)
-```
-
+```text
 **Parallelizable** (can run simultaneously):
 - 1.1.1 & 1.2.1 (independent schemas)
 - 1.1.5 & 1.2.4 & 1.3.5 & 1.4.2–1.4.4 (all frontend)
@@ -827,10 +828,13 @@ Milestone 1.5 (Testing) [depends on 1.1–1.4 ✓]
 ## Risk Mitigation Per Task
 
 | Task | Risk | Mitigation |
+
 |------|------|-----------|
 | 1.1.1–1.1.4 | Session integration complex | Pair with Spec 006 team, early integration test |
+
 | 1.3.1–1.3.3 | Concurrent edit race conditions | Deterministic tests, database locking review |
 | 1.3.4 | Version history storage growth | Implement retention policy, archive old versions |
+
 | 1.4.1 | Email search privacy concern | Only search verified readers, rate limit |
 | 1.5.1–1.5.6 | Test flakiness | Use deterministic data, explicit ordering |
 
@@ -839,12 +843,16 @@ Milestone 1.5 (Testing) [depends on 1.1–1.4 ✓]
 ## Total Effort Summary
 
 | Milestone | Phase | Hours | FTE-Weeks | Owners |
+
 |-----------|-------|-------|-----------|--------|
 | 1.1 | Invite | 80 | 2 | Backend (3), Frontend (1) |
+
 | 1.2 | Workflow | 100 | 2.5 | Backend (3) |
 | 1.3 | Editing | 120 | 3 | Backend (2), Frontend (1) |
+
 | 1.4 | UI | 80 | 2 | Frontend (2) |
 | 1.5 | Testing | 60 | 1.5 | QA (2), Backend (1) |
+
 | **TOTAL** | **MVP** | **~440** | **~11** | **2–3 FTE** |
 
 **Note**: Actual duration = 10 weeks (not 11), due to parallelization of frontend/UI tasks.

@@ -309,8 +309,7 @@ Phase 2: 2.1 → 2.2 → 2.3 → 2.4 → 2.5 (sequential, 2 weeks)
 Phase 3: 3.1 → 3.2 → 3.3 → 3.4 → 3.5 (sequential, 2 weeks)
 
 Parallel track: Spec 007 (payments) can run during Phase 2
-```
-
+```text
 **Total:** ~40–52 hours (5 weeks assuming 8h/day, 1 dev per role)
 
 ---
@@ -318,10 +317,13 @@ Parallel track: Spec 007 (payments) can run during Phase 2
 ## Blocking Dependencies
 
 | Task | Blocked By | Unblocked When |
+
 |------|-----------|---|
 | Phase 1 (all) | Spec 005 PR #699 | PR merges to main |
+
 | Phase 2 (all) | Phase 1 complete | v1.0.0-phase-1 released |
 | Phase 3.1–3.2 | Spec 007 payments | Subscription status API available |
+
 | Phase 3.3 | Spec 005 comments | Comment events flowing |
 | Phase 3.5 | Phase 3.1–3.4 | All tasks complete |
 

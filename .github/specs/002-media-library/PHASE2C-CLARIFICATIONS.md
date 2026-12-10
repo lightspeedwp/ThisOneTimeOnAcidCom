@@ -140,12 +140,16 @@
 ## Success Criteria Validation
 
 | Criterion | Clarification | Status |
+
 |-----------|---------------|--------|
 | **SC-C1:** All T023–T028 tasks have acceptance criteria met | Detailed in Phase 2c spec; refinement complete | ✅ Ready |
+
 | **SC-C2:** 100+ unit tests for asset management layer | Minimum test targets set (T023: 10, T024: 15, T025: 20, T026: 15, T027: 18, T028: varies) | ✅ Ready |
 | **SC-C3:** Performance baselines established | Storage <100ms, search <200ms for 1000 assets | ✅ Ready |
+
 | **SC-C4:** WCAG 2.2 AA compliance for gallery UI | Testing patterns from Phase 2b proven; Phase 2c will follow | ✅ Ready |
 | **SC-C5:** Documentation complete | Specification complete; architecture guide queued for T028 | ✅ Ready |
+
 | **SC-C6:** All CI checks green | Established in Phase 2a/2b; maintained for Phase 2c | ✅ Ready |
 
 ---
@@ -203,12 +207,16 @@
 ## Questions Resolved ✅
 
 | Question | Answer | Reference |
+
 |----------|--------|-----------|
 | Which fields are immutable? | assetId, content_hash, filename, format, size_bytes, created_at | C2 |
+
 | How are assets organized in storage? | Versioned paths: `/assets/v1/{assetId}/{filename}` | C1 |
 | What pagination strategy? | Offset-based (limit, offset); default limit 20, max 100 | C3 |
+
 | When should we retry errors? | Transient (timeout, 5xx, 429); 3 retries max with exponential backoff | C5 |
 | What's the search scope? | In-memory index for <1000 assets; upgrade to backend service in Phase 2d | C4 |
+
 | How is audit logging handled? | ISO8601 timestamp, operation type, asset ID, user, changes, result | C6 |
 
 ---

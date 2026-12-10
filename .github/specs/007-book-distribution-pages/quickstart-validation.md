@@ -367,8 +367,7 @@ npm run dev
 # In another terminal, mock Mailgun emails:
 # Check .env.local for MAILGUN_API_KEY
 # Or use https://www.mailinator.com for test inbox
-```
-
+```text
 ### Test Email Addresses
 - Newsletter: `test+newsletter@example.com`
 - Ebook: `test+ebook@example.com`
@@ -390,10 +389,13 @@ npm run dev
 ### Common Issues & Fixes
 
 | Issue | Cause | Fix |
+
 |-------|-------|-----|
 | Verification email not received | Mailgun not configured | Check MAILGUN_API_KEY in .env |
+
 | Token already used error | Link clicked twice | Use fresh token link |
 | Session invalid after refresh | localStorage cleared | Check browser storage permissions |
+
 | Dark mode not persisting | CSS not loading | Check EbookPage.css imported |
 | Share link opens in page | URL format incorrect | Verify `?ref=chapter-{id}` format |
 
@@ -402,34 +404,34 @@ npm run dev
 ## Validation Sign-Off
 
 **Scenario 1 (US1): Completed**
-- Date: _______________
-- Tester: _______________
-- Notes: _______________
+- Date: _____________**
+- Tester: **___________**
+- Notes: **___________**
 
 **Scenario 2 (US2): Completed**
-- Date: _______________
-- Tester: _______________
-- Notes: _______________
+- Date: **___________**
+- Tester: **___________**
+- Notes: **___________**
 
 **Scenario 3 (US3): Completed**
-- Date: _______________
-- Tester: _______________
-- Notes: _______________
+- Date: **___________**
+- Tester: **___________**
+- Notes: **___________**
 
 **Scenario 4 (US4): Completed**
-- Date: _______________
-- Tester: _______________
-- Notes: _______________
+- Date: **___________**
+- Tester: **___________**
+- Notes: **___________**
 
 **Scenario 5 (US5): Completed**
-- Date: _______________
-- Tester: _______________
-- Notes: _______________
+- Date: **___________**
+- Tester: **___________**
+- Notes: **___________**
 
 ---
 
-**All Scenarios Passed:** _______________
-**Ready for Staging Deployment:** _______________
+**All Scenarios Passed:** **___________**
+**Ready for Staging Deployment:** **_____________
 
 ---
 

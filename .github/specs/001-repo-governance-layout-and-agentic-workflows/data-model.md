@@ -32,14 +32,19 @@ enforcement).
 **Entity**: `GovernanceDecision`
 
 | Field | Type | Constraints | Notes |
+
 | ------- | ------ | ------------- | ------- |
 | `decision_id` | string | SPEC-001, TEST-001, TEST-002, GH-001, GH-002, GH-003, PKG-001, NODE-001, STYLE-001 | Approved decisions only |
+
 | `category` | enum | SPEC, TEST, GH, PKG, NODE, STYLE | 6 values total |
 | `status` | enum | ratified / pending | Must be ratified before implementation |
+
 | `owner` | string | @ashley | Central authority for all governance decisions |
 | `approval_date` | date | 2026-10-17 | Ratification date |
+
 | `description` | string | max 500 chars | Plain-language decision statement |
 | `rationale` | string | max 1000 chars | Why this decision matters |
+
 | `verification_method` | string | CI, manual review, both | How enforcement is validated |
 
 **Examples**:
@@ -55,12 +60,16 @@ enforcement).
 **Entity**: `RepositoryPath`
 
 | Field | Type | Constraints | Notes |
+
 | ------- | ------ | ------------- | ------- |
 | `path` | string | absolute from repo root | e.g., `.github/workflows/` |
+
 | `type` | enum | config, source, generated, protected, ignored | Path classification |
 | `consumers` | array | list of workflows/agents/scripts that read/write | Dependency map |
+
 | `protected` | boolean | true/false | Write restrictions (CLAUDE.md, AGENTS.md, guidelines/) |
 | `gitignore` | boolean | true/false | Excluded from VCS (dist/, node_modules/, etc.) |
+
 | `description` | string | max 250 chars | Purpose and content summary |
 
 **Key Paths**:
@@ -75,8 +84,7 @@ CHANGELOG.md                   [protected: true]  Release notes
 src/app/                       [protected: false] Application source code
 dist/                          [protected: false] Build output (gitignored)
 
-```
-
+```text
 ---
 
 ### 3. Workflow & CI/CD
@@ -84,14 +92,19 @@ dist/                          [protected: false] Build output (gitignored)
 **Entity**: `GitHubActionsWorkflow`
 
 | Field | Type | Constraints | Notes |
+
 | ------- | ------ | ------------- | ------- |
 | `workflow_id` | string | lint.yml, tests.yml, etc. | Filename without path |
+
 | `category` | enum | implementation / evaluation / deferred | Execution model |
 | `status` | enum | active / inactive / manual | Triggered by (push, PR, manual dispatch) |
+
 | `inputs` | array | source files, config files | What workflow reads |
 | `outputs` | array | job success/failure, artifacts | What workflow produces |
+
 | `trigger_event` | enum | push, pull_request, workflow_dispatch | GitHub event that fires workflow |
 | `blocking` | boolean | true/false | Must pass before PR merge (implementation only) |
+
 | `enforces_rule` | array | branch-name, protected-files, locked-files | What governance rule it validates |
 | `owner` | string | @ashley or system | Authority for enabling/disabling |
 
@@ -116,10 +129,13 @@ dist/                          [protected: false] Build output (gitignored)
 **Entity**: `GitHubLabel`
 
 | Field | Type | Constraints | Notes |
+
 | ------- | ------ | ------------- | ------- |
 | `label_id` | string | type:feature, status:in-progress, etc. | Family-prefixed required |
+
 | `family` | string | type, status, area, priority, meta | Prefix category |
 | `color` | hex | #RRGGBB | Visual identifier in GitHub UI |
+
 | `description` | string | max 200 chars | Label purpose |
 | `automation_rule` | string | branch prefix / workflow / manual | How label is assigned |
 
@@ -136,10 +152,13 @@ dist/                          [protected: false] Build output (gitignored)
 **Entity**: `PRTemplate`
 
 | Field | Type | Constraints | Notes |
+
 | ------- | ------ | ------------- | ------- |
 | `template_id` | string | pr_feature.md, pr_bugfix.md, etc. | Filename |
+
 | `branch_prefix` | string | feat/, fix/, docs/, etc. | Routing rule (Q2 clarification) |
 | `sections` | array | Summary, Test plan, etc. | Required form sections |
+
 | `validation_rule` | array | lint, test pass, CHANGELOG entry | Pre-merge checks |
 | `owner_approval` | string | @ashley or team | Who must approve |
 
@@ -148,8 +167,10 @@ dist/                          [protected: false] Build output (gitignored)
 **Entity**: `DiscussionTemplate`
 
 | Field | Type | Constraints | Notes |
+
 | ------- | ------ | ------------- | ------- |
 | `template_id` | string | feature-request, q-and-a, show-and-tell, ideas | Category type |
+
 | `category` | string | Feature request, Q&A, Show & tell, Ideas | Workflow category |
 | `description` | string | max 300 chars | When to use this template |
 
@@ -160,14 +181,19 @@ dist/                          [protected: false] Build output (gitignored)
 **Entity**: `AgentSpec`
 
 | Field | Type | Constraints | Notes |
+
 | ------- | ------ | ------------- | ------- |
 | `agent_id` | string | speckit-clarify, speckit-plan, branch-validation | Unique agent name |
+
 | `purpose` | string | max 250 chars | What the agent does |
 | `tools` | array | [Read, Edit, Bash, Artifact, etc.] | Tool access list |
+
 | `permissions` | array | [file_read, git_write, github_api, etc.] | Permission level |
 | `budget_tokens` | integer | max tokens per invocation | Numerical limit |
+
 | `budget_enforcement` | enum | hard / advisory | Hard enforcement per Q3 (R7.3) |
 | `called_from` | array | workflow, skill, manual | Invocation context |
+
 | `inventory_date` | date | 2026-10-17 | Last audit timestamp |
 
 **Current Inventory** (Q2→Option B: baseline ~18 agents, ~5 skills, subject to
@@ -222,24 +248,21 @@ change per TOA-264/265):
                       ↑             ↑         ↑           ↑                ↑
                    Q&A phase    Phase 0-1  Phase 2     Phase 3+    PR merge to develop
 
-```
-
+```text
 ### Decision Lifecycle
 
 ```text
 [Proposed] → [Ratified] → [Implemented] → [Verified] → [Enforced]
                @ashley     CI integration   QA checks   CI gating
 
-```
-
+```text
 ### Workflow Activation (per Q2 clarification)
 
 ```text
 [Deferred] ←→ [Evaluation] → [Implementation] → [Active]
  Manual OK    Manual dispatch    Always running    CI blocking
 
-```
-
+```text
 ---
 
 ## Relationships

@@ -64,18 +64,17 @@ Design the complete navigation component with all interactive states (default, h
 └─────────────────────────────────────────┘
 ```text
 
-```
-
-```
+```text
+```text
 - Same as desktop but with potential wrapping
 ```text
-```
-```
+```text
+```text
 **States**:
 ```text
 ```text
 **Typography**:
-```
+```text
 - Weight: 400 (default), 600 (active)
 ```text
 
@@ -117,29 +116,29 @@ Design the complete navigation component with all interactive states (default, h
 **Example Visuals**:
 ```text
 CLOSED:                    OPEN:
-```
+```text
 │              [≡]    │   │ ✕                       │
-```
+```text
 │                     │   │ Home                    │
 ```text
-```
+```text
 │                     │   │ Contact                 │
 │                     │   │                         │
 └─────────────────────┘   └─────────────────────────┘
 ```text
 ```text
 
-```
-
-```
+```text
+```text
+```text
 
 ```text
 
-```
 | ---------- | ------------- | ----------- |
 | Primary Text | #0B0B10 | #F6F2EB |
 
 | Accent (hover/active) | #FF3AAE | #FF3AAE |
+
 ```text
 
 
@@ -147,18 +146,23 @@ CLOSED:                    OPEN:
 
 
 | Breakpoint | Width Range | Layout | Behavior |
+
 | ----------- | ------------- | -------- | ---------- |
 | Desktop | ≥1024px | Horizontal menu | All links visible |
+
 | Tablet | 768-1023px | Horizontal menu | All links visible |
 | Mobile | <768px | Hamburger + drawer | Links hidden until toggled |
 
 ### Typography
 
 | Element | Font | Weight | Size | Color |
+
 | --------- | ------ | -------- | ------ | ------- |
 | Nav Link (default) | Inter | 400 | 16px | Primary |
+
 | Nav Link (hover) | Inter | 400 | 16px | Accent + underline |
 | Nav Link (active) | Inter | 600 | 16px | Accent |
+
 | Hamburger Icon | — | — | 24px | Primary |
 
 ---
@@ -215,9 +219,8 @@ Claude receives the design baseline and navigation specification, then produces 
 
 **Example Input Prompt**:
 ```txt
-```
-
-```
+```text
+```text
 ```text
 ## Requirements
 1. Display 4 menu items: Home, About, Book, Contact
@@ -254,45 +257,40 @@ Claude produces:
 
 1. **Component Layout Specifications** (for each breakpoint)
    ```markdown
-```
+```text
    - Layout: Flexbox, flex-direction: row, justify-content: space-between
 ```markdown
    - Spacing: gap: 2rem
    - Item styling: 16px Inter, medium weight
-```
-
-```
+```text
+```text
 ```text
    - Items: 4 items, may wrap to 2 rows
 ```text
-```
-
+```text
 ```text
    - Hamburger button: 24×24px, top-right
    - Drawer: Overlay from left, 80–90% width
-```
+```text
    - Items: Stacked vertically, full-width
    - Font: 16–18px Inter, medium weight (larger for touch)
-   ```
+   ```text
    ```text
 2. **Component State Matrix**
-```
-   | Component | State | Appearance | Transition |
+```text
+| Component | State | Appearance | Transition |
 
 ```text
-```
-
-
+```text
 ```text
 
-```
+```text
 ```text
 
 
 
 
-```
-
+```text
 ```text
 
 
@@ -303,8 +301,7 @@ Claude produces:
 
 
 
-```
-
+```text
 3. **Design Token Mappings**
 ```text
    ### Color Mappings
@@ -322,8 +319,7 @@ Claude produces:
    - Tablet gap: 1.5rem
    - Mobile item padding: 1rem 1.5rem
    - Drawer padding: 1.5rem
-```
-
+```text
 4. **Component Interface / Props**
 ```text
    interface NavigationProps {
@@ -339,8 +335,7 @@ Claude produces:
      route: string;        // "/", "/about", "/book", "/contact"
      external?: boolean;   // false (all internal routes)
    }
-```
-
+```text
 5. **Accessibility Specification**
 ```text
    ### Keyboard Navigation
@@ -369,8 +364,7 @@ Claude produces:
    - Hover state: Pink text + underline (not color alone)
    - Focus state: 2px outline (visible in greyscale)
    - Active state: Pink text + bold weight (600)
-```
-
+```text
 ### Validation Criteria
 
 Claude output is VALID when:

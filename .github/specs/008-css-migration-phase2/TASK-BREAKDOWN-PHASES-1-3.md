@@ -63,7 +63,7 @@
   - #F6F2EB → var(--color-warm-cream)
   - #cfc7bb → var(--color-warm-tan)
   - #CFC7BB → var(--color-warm-tan)
-```
+```text
 - **Expected Result:** Quick reference for all Phase 1 replacements
 - **Effort:** 10 mins
 - **Dependency:** Task 1.1.2
@@ -84,7 +84,7 @@
   - [ ] stickers-page.css (43 instances) — HIGH PRIORITY
   - [ ] mobile-menu.css (34 instances) — HIGH PRIORITY
   - [ ] [60 remaining files with instance counts]
-```
+```text
 - **Expected Result:** Prioritized checklist for all 105 files
 - **Effort:** 10 mins
 - **Dependency:** Task 1.1.3
@@ -341,7 +341,7 @@
   - rgb(255 255 255 / 90%) → var(--rgb-warm-cream-90)
   - rgb(0 0 0 / 50%) → var(--rgb-deepest-dark-50)
   - [all remaining patterns]
-```
+```text
 - **Expected Result:** Complete opacity mapping reference
 - **Effort:** 15 mins
 - **Dependency:** Task 2.1.1
@@ -545,7 +545,7 @@
 - **Action:**
   1. Use grep to find remaining colors
   2. Create inventory of unique colors
-  3. Categorize: custom-black | decorative | brand | gradient
+| 3. Categorize: custom-black | decorative | brand | gradient |
 - **Expected Result:** Complete list of ~71 remaining colors
 - **Effort:** 20 mins
 - **Dependency:** None (can start anytime after Phase 2 begins)
@@ -571,7 +571,7 @@
 
   Gradient/Shadow Effects (15 instances):
   - gradient stops in {files}
-```
+```text
 - **Expected Result:** Complete audit report with file locations
 - **Effort:** 20 mins
 - **Dependency:** Task 3.1.1
@@ -665,7 +665,7 @@
      /* Decorative neon pink: intentional design accent,
         not part of core palette */
      color: #FF10F0;
-```
+```text
   3. Commit: `docs(colors): Add explanatory comments for decorative neon colors`
 - **Expected Result:** All decorative colors documented
 - **Effort:** 15 mins
@@ -684,7 +684,7 @@
      /* Facebook official brand color: third-party branding,
         cannot change per brand guidelines */
      color: #1877F2;
-```
+```text
   3. Commit: `docs(colors): Add explanatory comments for brand colors`
 - **Expected Result:** All brand colors documented
 - **Effort:** 10 mins
@@ -703,7 +703,7 @@
      /* Gradient: intentional design effect, gradient stops
         are part of visual design theme */
      background: linear-gradient(...);
-```
+```text
   3. Commit: `docs(colors): Add explanatory comments for gradient effects`
 - **Expected Result:** All effects documented
 - **Effort:** 10 mins
@@ -734,7 +734,7 @@
 
   Rationale: These colors are intentional design choices not
   part of the core 9-color palette.
-```
+```text
 - **Expected Result:** Permanent documentation of approved colors
 - **Effort:** 10 mins
 - **Dependency:** Task 3.3.3
@@ -843,10 +843,13 @@
 ## Daily Task Summary
 
 | Day | Date | Phase | Tasks | Hours | Milestones |
+
 |-----|------|-------|-------|-------|-----------|
 | 1 | Dec 11 | 1 | M1.1–M1.2 (10 tasks) | 3–4 | Prep + 5 high-impact files |
+
 | 2 | Dec 12 | 1 & 2 | M1.3–M2.1 (11 tasks) | 4–5 | Remaining files + opacity prep |
 | 3 | Dec 13 | 2 & 3 | M2.2–M3.2 (11 tasks) | 3–4 | Opacity + custom black decision |
+
 | 4 | Dec 14 | 3 | M3.3–M3.4 (9 tasks) | 2–3 | Documentation + final validation |
 | **TOTAL** | **Dec 11–14** | **1–3** | **41 tasks** | **11–17h** | **All phases complete** |
 

@@ -52,8 +52,7 @@ Create centralized SCSS token file with all 116 tokens from Design System v2.0.0
 npm run build
 npm run lint:styles
 # Should pass with no errors in _tokens.scss
-```
-
+```text
 ---
 
 #### T1.2: Document Naming Conventions
@@ -118,8 +117,7 @@ npm run lint:styles
 npm run lint:styles:fix
 npm run lint:styles:strict
 # All should work and show helpful output
-```
-
+```text
 **Rules to Enforce:**
 - [ ] `color-no-hex`: Hardcoded colors forbidden; use tokens
 - [ ] `scss/dollar-variable-pattern`: Variables must be lowercase snake-case
@@ -165,8 +163,7 @@ git commit -m "test"  # Should BLOCK ✓
 sed -i 's/#ff0000/$color-primary/' test.scss
 git add test.scss
 git commit -m "test"  # Should PASS ✓
-```
-
+```text
 ---
 
 #### T1.5: Draft Token Reference Documentation
@@ -254,17 +251,31 @@ Create Node.js script that identifies and categorizes CSS/SCSS violations using 
 {
   "totalViolations": 897,
   "byType": {
-    "hardcodedColors": 450,
-    "magicNumbers": 300,
-    "fontReferences": 95,
-    "other": 52
+```text
+"hardcodedColors": 450,
+```text
+```text
+"magicNumbers": 300,
+```text
+```text
+"fontReferences": 95,
+```text
+```text
+"other": 52
+```text
   },
   "byFile": {
-    "src/styles/button.scss": 45,
-    "src/styles/form.scss": 42
+```text
+"src/styles/button.scss": 45,
+```text
+```text
+"src/styles/form.scss": 42
+```text
   },
   "details": [
-    {
+```text
+{
+```text
       "file": "src/styles/button.scss",
       "line": 12,
       "column": 10,
@@ -272,11 +283,12 @@ Create Node.js script that identifies and categorizes CSS/SCSS violations using 
       "violation": "color: #2d1b69",
       "suggestion": "color: $color-dark-purple",
       "severity": "error"
-    }
+```text
+}
+```text
   ]
 }
-```
-
+```text
 ---
 
 #### T2.2: Run Initial Violation Audit
@@ -356,8 +368,7 @@ src/styles/button.scss,45,Mixed,High,2,P1,Backlog,
 src/styles/form.scss,42,Mixed,High,2.5,P1,Backlog,
 src/components/Header.scss,38,Hardcoded,High,1.5,P1,Backlog,
 ...
-```
-
+```text
 ---
 
 #### T2.5: Document Refactoring Strategy
@@ -449,22 +460,20 @@ Find:    background:\s*#f5e6d3
 Replace: background: $color-warm-cream
 
 # Magic 8px → $spacing-sm
-Find:    (padding|margin|gap):\s*8px
+| Find:    (padding|margin|gap):\s*8px |
 Replace: $1: $spacing-sm
 
 # Magic 16px → $spacing-md
-Find:    (padding|margin|gap):\s*16px
+| Find:    (padding|margin|gap):\s*16px |
 Replace: $1: $spacing-md
-```
-
+```text
 **Testing:**
 ```bash
 npm run lint:styles src/styles/button.scss
 npm run lint:styles src/styles/form.scss
 npm run lint:styles src/components/Header.scss
 # All should pass with 0 violations
-```
-
+```text
 ---
 
 #### T3.2: Refactor P1 Files — Typography & Other Tokens
@@ -500,8 +509,7 @@ Replace: font-size: $font-size-base
 # Box shadow → token
 Find:    box-shadow:\s_0\s_2px\s_4px\s_rgba\(0,\s_0,\s_0,\s*0.1\)
 Replace: box-shadow: $shadow-depth-1
-```
-
+```text
 ---
 
 #### T3.3: Refactor P2 Files — Batch by Category
@@ -533,8 +541,7 @@ Process remaining P2 files (600+ violations) by applying category-specific find-
 ```bash
 npm run lint:styles src/*_/_.scss
 # Check violation count reduced to <100
-```
-
+```text
 ---
 
 #### T3.4: Handle Edge Cases & Special Cases
@@ -648,13 +655,18 @@ Set up SCSS variable autocomplete and documentation in VSCode and JetBrains IDEs
 {
   "scss.validate": true,
   "[scss]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-    "editor.formatOnSave": true,
-    "editor.suggestOnTriggerCharacters": true
+```text
+"editor.defaultFormatter": "esbenp.prettier-vscode",
+```text
+```text
+"editor.formatOnSave": true,
+```text
+```text
+"editor.suggestOnTriggerCharacters": true
+```text
   }
 }
-```
-
+```text
 ---
 
 #### T4.3: Complete Token Reference Documentation
@@ -782,12 +794,13 @@ test('Button uses design tokens', async ({ page }) => {
   await page.goto('/components/button');
   const button = page.locator('button').first();
   const bgColor = await button.evaluate(el =>
-    window.getComputedStyle(el).backgroundColor
+```text
+window.getComputedStyle(el).backgroundColor
+```text
   );
   expect(bgColor).toMatch(/rgb\(45, 27, 105\)/); // $color-dark-purple
 });
-```
-
+```text
 ---
 
 ### Phase 4 Verification Checklist
@@ -864,8 +877,7 @@ npm run lint:styles:fix  # Should fix violations
 
 # 4. Verify fix
 npm run lint:styles:strict  # Should PASS ✓
-```
-
+```text
 ---
 
 #### T5.3: Conduct Team Training Session
@@ -953,8 +965,7 @@ Write comprehensive release notes documenting Spec 009 completion and new standa
 - All new CSS must use design tokens
 - Pre-commit hook enforces compliance
 - CI/CD check validates every PR
-```
-
+```text
 ---
 
 #### T5.5: Merge & Release
@@ -1125,12 +1136,16 @@ Coordinate token definitions and SCSS structure between Spec 008 and Spec 009.
 **Team:** 1 FTE lead + 1–2 supporting developers
 
 | Phase | Tasks | Effort | Status |
+
 |-------|-------|--------|--------|
 | Phase 1 | 5 tasks | 3 pd | Backlog |
+
 | Phase 2 | 5 tasks | 2 pd | Backlog |
 | Phase 3 | 4 tasks | 3 pd | Backlog |
+
 | Phase 4 | 6 tasks | 2 pd | Backlog |
 | Phase 5 | 6 tasks | 1 pd | Backlog |
+
 | Cross-cutting | 4 tasks | 0 pd | Backlog |
 | **TOTAL** | **47** | **11** | **Ready** |
 

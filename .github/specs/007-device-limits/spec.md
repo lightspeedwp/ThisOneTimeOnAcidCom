@@ -145,17 +145,24 @@ Enforce **maximum 5 concurrent devices per reader** to balance personal use (pho
   reader_id: string;              // from session
   device_name: string;            // "Chrome on macOS" or "My Work Laptop"
   device_fingerprint: {
-    browser: string;
-    os: string;
-    screen_resolution: string;
-    timezone: string;
+```text
+browser: string;
+```text
+```text
+os: string;
+```text
+```text
+screen_resolution: string;
+```text
+```text
+timezone: string;
+```text
   };
   created_at: ISO8601;
   last_accessed: ISO8601;
-  status: 'active' | 'revoked';
+| status: 'active' | 'revoked'; |
 }
-```
-
+```text
 ### Session Schema Extension
 ```typescript
 {
@@ -163,34 +170,46 @@ Enforce **maximum 5 concurrent devices per reader** to balance personal use (pho
   device_id: string;              // links to device record
   device_name: string;            // cached for display
 }
-```
-
+```text
 ### Device Limit Check Logic
 ```python
 recovery_flow(reader_id, device_fingerprint):
   device_id = get_or_create_device(reader_id, device_fingerprint)
   active_sessions = db.count(
-    WHERE reader_id = reader_id
-    AND status = 'active'
+```text
+WHERE reader_id = reader_id
+```text
+```text
+AND status = 'active'
+```text
   )
 
   if (active_sessions >= 5):
-    // Option B: Auto-evict oldest
-    oldest = db.query(
+```text
+// Option B: Auto-evict oldest
+```text
+```text
+oldest = db.query(
+```text
       WHERE reader_id = reader_id
       AND status = 'active'
       ORDER BY created_at ASC
       LIMIT 1
-    )
-    oldest.status = 'revoked'
-    send_notification(oldest.reader_id,
+```text
+)
+```text
+```text
+oldest.status = 'revoked'
+```text
+```text
+send_notification(oldest.reader_id,
+```text
       "You were signed out on another device")
 
   // Create new session for 6th device (or current device)
   session = create_session(reader_id, device_id)
   return session
-```
-
+```text
 ### Device Management UI
 ```text
 My Devices
@@ -216,8 +235,7 @@ My Devices
   [Rename] [Sign out]
 
 [Sign out of all other devices]
-```
-
+```text
 ---
 
 ## Delivery Phases

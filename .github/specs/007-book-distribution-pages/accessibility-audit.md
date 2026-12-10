@@ -23,23 +23,31 @@ Accessibility audit of all components and pages in Spec 007 (Book Distribution P
 ### Primary Colors
 
 | Element | Foreground | Background | Ratio | Status |
+
 |---------|-----------|-----------|-------|--------|
 | Body text | #2d3748 | #fff | 11.6:1 | ✅ Pass |
+
 | Secondary text | #718096 | #fff | 5.1:1 | ✅ Pass |
 | Hover text | #0066cc | #fff | 7.1:1 | ✅ Pass |
+
 | Primary button | #fff | #0066cc | 8.3:1 | ✅ Pass |
 | Primary button hover | #fff | #0052a3 | 9.1:1 | ✅ Pass |
+
 | Link text | #0066cc | #fff | 7.1:1 | ✅ Pass |
 | Error text | #c53030 | #fff | 6.8:1 | ✅ Pass |
+
 | Success text | #22543d | #fff | 7.2:1 | ✅ Pass |
 
 ### Dark Mode Colors
 
 | Element | Foreground | Background | Ratio | Status |
+
 |---------|-----------|-----------|-------|--------|
 | Body text | #cbd5e0 | #2d3748 | 7.8:1 | ✅ Pass |
+
 | Secondary text | #a0aec0 | #2d3748 | 4.5:1 | ✅ Pass (borderline) |
 | Primary button | #fff | #0066cc | 8.3:1 | ✅ Pass |
+
 | Link text | #90cdf4 | #2d3748 | 7.2:1 | ✅ Pass |
 
 **Finding:** Secondary text in dark mode (#a0aec0 on #2d3748) is exactly 4.5:1. Consider increasing to #9bb1d6 (5.1:1) for better accessibility.
@@ -93,8 +101,7 @@ NewsletterPage:
 Newsletter thank you:
   h1 "Check Your Email"
   h2 "What Happens Next"
-```
-
+```text
 **Status:** ✅ Proper h1-h2 hierarchy, no skipped levels
 
 ---
@@ -108,7 +115,7 @@ Newsletter thank you:
 
 <label htmlFor="firstName">First Name (Optional)</label>
 <input id="firstName" type="text" />
-```
+```text
 ✅ Explicit labels with matching id/for
 ✅ aria-required on required fields
 ✅ Error messages associated with aria-describedby
@@ -117,7 +124,7 @@ Newsletter thank you:
 ```tsx
 <label htmlFor="newsletter-email">Email</label>
 <input id="newsletter-email" type="email" required />
-```
+```text
 ✅ Same structure, fully labeled
 
 **Status:** ✅ All form inputs properly labeled
@@ -156,7 +163,7 @@ Newsletter thank you:
 <nav>    - TableOfContents
 <main>   - Chapter content
 <aside>  - Desktop TOC sidebar
-```
+```text
 ✅ All landmarks properly marked
 
 ### Image Alt Text
@@ -205,8 +212,7 @@ animation: float 3s ease-in-out infinite;
 
 /_ Button hover scale _/
 transform: scale(1.1);
-```
-
+```text
 ✅ Animations are:
 - Brief (0.3-3 seconds)
 - Not continuous background animations
@@ -220,8 +226,7 @@ transform: scale(1.1);
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
-```
-
+```text
 **Status:** ⚠️ Animations acceptable; recommend reduced-motion support
 
 ---
@@ -256,8 +261,7 @@ axe https://example.com --standards=wcag2aa
 
 # WebAIM contrast checker
 # https://webaim.org/resources/contrastchecker/
-```
-
+```text
 **Currently Manual:** These should be automated in CI/CD pipeline.
 
 ---

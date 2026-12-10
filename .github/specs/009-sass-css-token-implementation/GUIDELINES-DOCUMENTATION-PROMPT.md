@@ -79,8 +79,7 @@ Document font families, sizes, weights, line-heights:
   Desktop:  48px H1
   Tablet:   36px H1
   Mobile:   28px H1
-```
-
+```text
 **Font Weights (4)**
 - 400 (normal), 500 (medium), 600 (semibold), 700 (bold)
 - When to use each weight
@@ -151,8 +150,7 @@ Layering Stack (documentation):
   $z-index-modal: 2000         (Modal dialog)
   $z-index-popover: 3000       (Popovers)
   $z-index-tooltip: 4000       (Tooltips)
-```
-
+```text
 ---
 
 ## 🎨 Documentation Format & Visual Examples
@@ -191,11 +189,15 @@ Each token section should include:
   color: $color-text-primary;
 
   &:hover {
-    background-color: $color-accent-primary-hover;
+```text
+background-color: $color-accent-primary-hover;
+```text
   }
 
   &:focus {
-    outline: 2px solid $color-accent-primary-focus;
+```text
+outline: 2px solid $color-accent-primary-focus;
+```text
   }
 }
 \`\`\`
@@ -204,8 +206,7 @@ Each token section should include:
 - $color-accent-primary-hover
 - $color-accent-primary-active
 - $color-accent-primary-focus
-```
-
+```text
 ---
 
 ## 📐 Responsive Patterns Documentation
@@ -219,8 +220,10 @@ Document how tokens change across breakpoints:
 Tokens scale with breakpoints:
 
 | Element | Mobile | Tablet | Desktop |
+
 |---------|--------|--------|---------|
 | Section padding | $spacing-16 (16px) | $spacing-24 (24px) | $spacing-40 (40px) |
+
 | Card gap | $spacing-16 | $spacing-24 | $spacing-24 |
 | Button padding | $spacing-button-vertical (12px) | 12px | 12px |
 
@@ -230,11 +233,15 @@ Tokens scale with breakpoints:
   padding: $spacing-16; // Mobile first
 
   @media (min-width: 768px) {
-    padding: $spacing-24; // Tablet
+```text
+padding: $spacing-24; // Tablet
+```text
   }
 
   @media (min-width: 1024px) {
-    padding: $spacing-40; // Desktop
+```text
+padding: $spacing-40; // Desktop
+```text
   }
 }
 \`\`\`
@@ -257,8 +264,7 @@ Tokens scale with breakpoints:
   padding: var(--section-padding);
 }
 \`\`\`
-```
-
+```text
 ---
 
 ## 🔄 Migration Path: Old CSS → New Tokens
@@ -276,8 +282,7 @@ Document how to migrate from hardcoded values:
   font-weight: 700;
   transition: background-color 200ms ease-in-out;
 }
-```
-
+```text
 ### **After (New Tokens)**
 ```scss
 .button {
@@ -289,8 +294,7 @@ Document how to migrate from hardcoded values:
   font-weight: $typography-weight-bold;
   transition: background-color $transition-duration-normal $transition-easing-in-out;
 }
-```
-
+```text
 **Migration steps for each file:**
 1. Identify hardcoded values (colors, spacing, typography)
 2. Find matching token from NAMING.md
@@ -366,8 +370,7 @@ $color-accent-primary: #FF1493; ✅ Pass
 npm run lint:styles    # Check all SCSS files
 npm run lint:styles:fix # Auto-fix violations
 \`\`\`
-```
-
+```text
 ### **IDE Autocomplete**
 ```markdown
 ## VS Code Intellisense
@@ -380,8 +383,7 @@ VS Code automatically suggests tokens in SCSS files:
 4. Click to insert token
 
 **Configuration:** `src/styles/_tokens.scss` exports all tokens for IDE discovery.
-```
-
+```text
 ---
 
 ## 📂 File Structure
@@ -404,9 +406,10 @@ src/styles/
 ├── tasks.md               ← Task breakdown
 ├── GUIDELINES-DOCUMENTATION-PROMPT.md  ← This prompt
 └── checklists/
-    └── quality-validation.md
-```
-
+```text
+└── quality-validation.md
+```text
+```text
 ---
 
 ## 🚀 Branch & PR Strategy
@@ -428,8 +431,10 @@ Spec 008 defines the token naming convention. Spec 009 Phase 2a needs comprehens
 ## File Edit Plan
 
 | File | Change | Purpose |
+
 |------|--------|---------|
 | `src/styles/GUIDELINES.md` | New | Comprehensive token documentation (40+ pages) |
+
 | `src/styles/NAMING.md` | Modify | Add cross-references to GUIDELINES.md |
 | `.github/specs/009-sass-css-token-implementation/GUIDELINES-DOCUMENTATION-PROMPT.md` | Archive | Completed task documentation |
 
@@ -448,8 +453,7 @@ Spec 008 defines the token naming convention. Spec 009 Phase 2a needs comprehens
 - [ ] No broken links in documentation
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
-```
-
+```text
 ---
 
 ## ⏱️ Implementation Timeline
@@ -457,12 +461,16 @@ Spec 008 defines the token naming convention. Spec 009 Phase 2a needs comprehens
 **Phase 2a: Weeks 5–10**
 
 | Week | Milestone | Tasks |
+
 |------|-----------|-------|
 | 5 | Color & Spacing | Document colors (40) + spacing (20) with visuals |
+
 | 6 | Typography & Shadows | Document typography (25) + shadows (8) with examples |
 | 7 | Borders & Transitions | Document borders (8) + transitions (8) + z-index (8) |
+
 | 8 | Responsive & Migration | Document responsive patterns + migration guide |
 | 9 | Validation & IDE | Document stylelint enforcement + IDE tooling |
+
 | 10 | Quality Review | Final review, accessibility validation, polish |
 
 ---

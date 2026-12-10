@@ -48,8 +48,7 @@ NAV-02: all seven approved omissions/withholdings applied; reading entry
 retained.
 Proposed checks: V-NAV-01–05 (open/close, Escape, focus return,
 containment, scrolling). Report pre-existing failures separately.
-```
-
+```text
 ```text
 PROTOCOL (applies to this stage; self-contained)
 1. Goal and stage are named above. Do only this stage.
@@ -68,7 +67,9 @@ PROTOCOL (applies to this stage; self-contained)
 9. After approval, re-read affected files before writing.
 10. If source changed materially since the preview, stop for revised approval.
 11. Perform only checks Ash authorised; report results as passed / failed /
-    Not run. Separate static, calculated, runtime and deployment evidence.
+```text
+Not run. Separate static, calculated, runtime and deployment evidence.
+```text
 12. Report actual changed files and results, then stop at the checkpoint:
     - all required checks passed or exceptions explicitly accepted, no
       blocking findings → list changed files, checks, exceptions, target
@@ -84,4 +85,4 @@ change dependencies, provision providers, upload media, change credentials,
 edit governance/workflows/skills/guidelines, change Linear records.
 Make's current source is the editing target, not the product or design
 authority. Use UK English. Do not invent biography, media, rights or credits.
-```
+```text

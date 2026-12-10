@@ -146,10 +146,13 @@ Phase 2 completes the design system migration by updating all legacy pages to us
 **Pages & Focus Areas:**
 
 | Page | Key Updates | Est. Hours |
+
 |------|-------------|-----------|
 | **Homepage** | Hero section, CTA buttons, card styling, color palette | 4–5h |
+
 | **/about** | Typography, spacing, color accents, section breaks | 3–4h |
 | **/contact** | Form styling, input focus states, button styles | 3–4h |
+
 | **/portfolio** | Gallery grid, card design, hover states, filters | 3–4h |
 | **/services** | Service cards, pricing table, feature lists | 3–4h |
 
@@ -249,10 +252,13 @@ Phase 2 completes the design system migration by updating all legacy pages to us
 ## 7. Timeline & Effort
 
 | Workstream | Effort | Duration | Start | End |
+
 |-----------|--------|----------|-------|-----|
 | M2.1: CSS Migration | 20–25h | 3–4 days | Dec 10 | Dec 13 |
+
 | M2.2: Legal Pages | 12–15h | 2–3 days | Dec 10 | Dec 13 |
 | M2.3: Page Updates | 15–20h | 3–4 days | Dec 13 | Dec 16 |
+
 | M2.4: Integration | 5–8h | 1–2 days | Dec 16 | Dec 18 |
 | **Total** | **52–68h** | **~2 weeks** | Dec 10 | Dec 18 |
 

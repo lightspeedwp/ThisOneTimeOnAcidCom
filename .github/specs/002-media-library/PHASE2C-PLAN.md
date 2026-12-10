@@ -40,10 +40,13 @@
 **Detailed Steps:**
 
 | Step | Description | Subtasks | Tests |
+
 |------|-------------|----------|-------|
 | 1 | Design storage interface | Define AssetStorage TypeScript interface; document versioning strategy | 2 (interface, versioning) |
+
 | 2 | Implement storage adapter | Blobs read/write for binary; metadata serialization; atomic operations | 3 (write, read, atomic) |
 | 3 | Test concurrent access | Multiple parallel uploads; write conflicts; idempotency | 3 (concurrent, conflict, idempotent) |
+
 | 4 | Performance validation | Measure storage latency; set baselines; profile hot paths | 2 (latency, profile) |
 
 **Acceptance Criteria:**
@@ -87,10 +90,13 @@
 **Detailed Steps:**
 
 | Step | Description | Subtasks | Tests |
+
 |------|-------------|----------|-------|
 | 1 | Define metadata schema | Zod schema (immutable + mutable); validation rules; audit fields | 2 (schema, validation) |
+
 | 2 | Implement CRUD operations | Create, read (single + bulk), update (mutable only), retire | 4 (create, read, update, retire) |
 | 3 | Add audit logging | Operation tracking; change capture; result logging | 3 (create audit, capture changes, log result) |
+
 | 4 | Validate mutation guards | Test immutable field protection; error handling | 3 (immutable protect, error on mutation, edge cases) |
 | 5 | Performance validation | Measure metadata latency; set baselines | 2 (latency, profile) |
 
@@ -138,14 +144,19 @@
 **Detailed Steps:**
 
 | Step | Description | Subtasks | Tests |
+
 |------|-------------|----------|-------|
 | 1 | Implement list endpoint | Query builder; pagination logic; filter application | 3 (query, pagination, filtering) |
+
 | 2 | Implement detail endpoint | Metadata + binary retrieval; error handling | 2 (detail fetch, binary retrieval) |
 | 3 | Implement metadata update endpoint | PATCH route; mutable field validation; audit trail recording | 3 (mutable field validation, audit logging, error handling) |
+
 | 4 | Implement asset retirement endpoint | DELETE route; status update to retired; audit trail recording | 2 (retirement logic, audit logging) |
 | 5 | Add sorting & filtering | Support sort by created_at/updated_at/filename; type/status/usage filters | 4 (sort, type filter, status filter, usage filter) |
+
 | 6 | Performance optimization | Query optimization; lazy loading; caching strategy | 3 (latency, throughput, caching) |
 | 7 | Error handling | 404 for missing assets; 409 for immutable field mutation; validation errors; network failures | 4 (404, immutable field, validation, network) |
+
 | 8 | Integration testing | E2E test of gallery browsing and CRUD workflow | 2 (browse, CRUD operations) |
 
 **Acceptance Criteria:**
@@ -193,12 +204,16 @@
 **Detailed Steps:**
 
 | Step | Description | Subtasks | Tests |
+
 |------|-------------|----------|-------|
 | 1 | Design search schema | Define indexed fields; tokenization strategy; weighting | 2 (schema, tokenization) |
+
 | 2 | Implement in-memory index | Build index from asset metadata; refresh on changes | 3 (build, refresh, consistency) |
 | 3 | Implement query parser | Parse simple queries; handle operators; field selectors | 3 (parse query, operators, fields) |
+
 | 4 | Implement substring search | Tokenization; fuzzy matching setup (basic) | 2 (substring, tokenization) |
 | 5 | Performance validation | Search latency for 100-1000 assets; memory usage | 3 (latency, memory, scaling) |
+
 | 6 | Integration testing | E2E search workflow; relevance validation | 2 (search results, relevance) |
 
 **Acceptance Criteria:**
@@ -243,12 +258,16 @@
 **Detailed Steps:**
 
 | Step | Description | Subtasks | Tests |
+
 |------|-------------|----------|-------|
 | 1 | Classify errors | Define transient vs permanent; create classifier | 2 (classifier, transient/permanent) |
+
 | 2 | Implement retry logic | Exponential backoff; max retries; backoff jitter | 3 (backoff, max retries, jitter) |
 | 3 | Implement circuit breaker | State machine; threshold; reset logic | 3 (state transitions, threshold, reset) |
+
 | 4 | Add user messages | Error messages per type; actionable feedback | 2 (message text, actionability) |
 | 5 | Add error logging | Context capture; stack trace; metadata | 3 (logging, context, stack trace) |
+
 | 6 | Error recovery testing | Retry scenarios; circuit breaker trips; recovery | 3 (retry success, circuit break, recovery) |
 
 **Acceptance Criteria:**
@@ -293,12 +312,16 @@
 **Detailed Steps:**
 
 | Step | Description | Subtasks | Docs |
+
 |------|-------------|----------|------|
 | 1 | Write architecture guide | Storage organization; data flow; component structure | 3 (storage, data flow, components) |
+
 | 2 | Write testing guide | Unit test patterns; integration test patterns; E2E patterns | 3 (unit, integration, E2E) |
 | 3 | Capture performance baselines | Storage latency; metadata latency; search latency; CRUD latency | 4 (storage, metadata, search, CRUD) |
+
 | 4 | Write troubleshooting guide | Common issues; debug steps; resolution paths | 3 (logging, debugging, resolution) |
 | 5 | Document code patterns | Reusable patterns; best practices; anti-patterns | 3 (CRUD patterns, error patterns, performance patterns) |
+
 | 6 | Create API reference | Endpoint schemas; type definitions; examples | 3 (storage API, gallery API, search API) |
 
 **Acceptance Criteria:**
@@ -345,8 +368,7 @@ START
        │
        v
       DONE
-```
-
+```text
 **Optimal Execution Order:**
 1. **Days 1-4:** T023 (Storage) in parallel with T024 preparation
 2. **Days 2-5:** T024 (Metadata) starts after T023 progress
@@ -386,10 +408,13 @@ START
 ## Testing Strategy
 
 | Test Level | Scope | Coverage | Effort |
+
 |-----------|-------|----------|--------|
 | **Unit** | Service/hook logic (storage, metadata, gallery, search, errors) | 50-60 tests | 40% |
+
 | **Integration** | Multi-service interactions (CRUD with audit, search with filtering) | 20-30 tests | 30% |
 | **E2E** | Complete workflows (upload → browse → edit → retire) | 10-15 tests | 20% |
+
 | **Performance** | Latency/throughput baselines, profiling | 10+ measures | 10% |
 
 **Test Tools:**
@@ -422,14 +447,19 @@ START
 ## Success Metrics Summary
 
 | Metric | Target | Verification |
+
 |--------|--------|--------------|
 | Test Coverage | >80% overall | Coverage report on merge |
+
 | Test Count | 100+ | Test suite output |
 | Performance | Storage <100ms, search <200ms | Benchmark results |
+
 | Linting | 0 errors | ESLint output |
 | Build | <3s, 5000+ modules | Build log |
+
 | Accessibility | WCAG 2.2 AA patterns | Phase 2b patterns applied |
 | Documentation | Complete | Merged .md files |
+
 | CI Checks | All green | GitHub Actions |
 
 ---

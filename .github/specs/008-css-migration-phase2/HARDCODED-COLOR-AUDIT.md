@@ -30,8 +30,7 @@ warm-brown:    rgb(156 148 136)    / #9c9488
 accent-pink:   rgb(255 58 174)     / #ff3aae
 accent-yellow: rgb(244 255 60)     / #f4ff3c
 accent-purple: rgb(138 99 255)     / #8a63ff
-```
-
+```text
 ---
 
 ## Category 1: Pure White Colors (In-System → warm-cream)
@@ -112,8 +111,7 @@ accent-purple: rgb(138 99 255)     / #8a63ff
 #1a0505  → Red tint (Hero 10% neon-red)
 #1a0a03  → Orange tint (Footer 10% neon-orange)
 #1a1a00  → Yellow tint (Featured 10% neon-yellow)
-```
-
+```text
 **Decision Needed:**
 - Are these used 2+ times that warrant tokenization?
 - Should we formalize "decorative color" tokens?
@@ -133,8 +131,7 @@ accent-purple: rgb(138 99 255)     / #8a63ff
 #0A66C2       → LinkedIn
 #1a0218       → Instagram tint
 #BD081C       → Pinterest
-```
-
+```text
 **Decision Needed:**
 - Should brand colors be tokenized separately?
 - Currently used in social links/integrations
@@ -154,27 +151,23 @@ rgb(255 255 255 / 10%)  → warm-cream at 10% (borders)
 rgb(255 255 255 / 8%)   → warm-cream at 8%
 rgb(255 255 255 / 5%)   → warm-cream at 5%
 rgb(255 255 255 / 3%)   → warm-cream at 3%
-```
-
+```text
 **2. Black with opacity:**
 ```css
 rgb(0 0 0 / 20%)        → deepest-dark at 20% (shadows)
 rgb(15 15 15 / 94%)     → deepest-dark at ~94%
 rgb(15 15 15 / 90%)     → deepest-dark at ~90%
-```
-
+```text
 **3. Neon purple with opacity:**
 ```css
 rgb(190 0 254 / 10%)    → Neon purple at 10%
 rgb(190 0 254 / 5%)     → Neon purple at 5%
-```
-
+```text
 **4. Neon colors with opacity (decorative):**
 ```css
 rgb(255 16 240 / 50%)   → Neon pink at 50%
 rgb(0 247 255 / 50%)    → Neon cyan at 50%
-```
-
+```text
 **Action:** Create opacity variant tokens for frequently used combinations:
 - `--color-warm-cream-96`, `--color-warm-cream-90`, etc.
 - `--color-deepest-dark-94`, `--color-deepest-dark-90`, etc.
@@ -205,8 +198,7 @@ background: #FFF !important;
 /_ AFTER _/
 color: rgb(246 242 235 / 100%);  /_ or use var(--color-warm-cream) _/
 background: rgb(246 242 235 / 100%) !important;
-```
-
+```text
 **Step 2: Pure Black → deepest-dark**
 ```css
 /_ BEFORE _/
@@ -216,8 +208,7 @@ background: #0F0F0F;
 /_ AFTER _/
 color: rgb(11 11 16 / 100%);  /_ or use var(--color-deepest-dark) _/
 background: rgb(11 11 16 / 100%);
-```
-
+```text
 **Step 3: Warmtone Colors**
 ```css
 /_ BEFORE _/
@@ -225,8 +216,7 @@ color: #CFC7BB;
 
 /_ AFTER _/
 color: rgb(207 199 187 / 100%);  /_ warm-tan token _/
-```
-
+```text
 ### Phase 2: Opacity Variants (Secondary Priority)
 
 **Decision:** Create opacity tokens if used 3+ times
@@ -237,8 +227,7 @@ color: rgb(207 199 187 / 100%);  /_ warm-tan token _/
 --color-warm-cream-10: rgb(246 242 235 / 10%);
 --color-deepest-dark-94: rgb(11 11 16 / 94%);
 --color-deepest-dark-90: rgb(11 11 16 / 90%);
-```
-
+```text
 ### Phase 3: Document Out-of-System (No Action)
 
 **Keep as-is:**
@@ -280,14 +269,19 @@ color: rgb(207 199 187 / 100%);  /_ warm-tan token _/
 ## Summary Table
 
 | Category | Count | In-System? | Action | Priority |
+
 |----------|-------|-----------|--------|----------|
 | Pure White (#fff) | ~50 | ✅ Yes | Migrate to warm-cream | High |
+
 | Pure Black (#000, #0F0F0F) | ~30 | ✅ Yes | Migrate to deepest-dark | High |
 | Warmtones (#CFC7BB, #9C9488) | ~5 | ✅ Yes | Migrate to tokens | High |
+
 | Neon Decorative (#39FF14, etc.) | ~20 | ❌ No | Document, keep as-is | Low |
 | Brand Colors (Facebook, etc.) | ~6 | ❌ No | Keep as-is | Low |
+
 | White with Opacity (3–96%) | ~50 | ✅ Partial | Create opacity tokens | Medium |
 | Black with Opacity (8–94%) | ~20 | ✅ Partial | Create opacity tokens | Medium |
+
 | **TOTAL** | ~1,312 | — | — | — |
 
 ---

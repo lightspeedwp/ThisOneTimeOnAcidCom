@@ -2,7 +2,7 @@
 
 **Specification:** [Specification 003](./spec.md)
 **Status:** Complete — All gates (D0–D8) RESOLVED with evidence recorded in [requirements.md](./checklists/requirements.md)
-**Date:** 2026-10-24 | Updated 2026-10-25
+| **Date:** 2026-10-24 | Updated 2026-10-25 |
 
 ---
 
@@ -44,10 +44,9 @@ This research phase resolves technical unknowns and documents evidence-pending d
 
 **Evidence:**
 ```bash
-$ find guidelines -type f -name "*.md" | wc -l
+| $ find guidelines -type f -name "*.md" | wc -l |
 116
-```
-
+```text
 **Status:** ✅ VERIFIED — No discrepancy between spec and actual repository
 
 ### 4. PR Template Routing Configuration
@@ -65,10 +64,14 @@ $ find guidelines -type f -name "*.md" | wc -l
 - Add `aiops` entry to `typeMap` in `scripts/pr-template-router.js`:
 ```javascript
   aiops: {
-    template: 'docs',
-    labels: ['type:documentation']
+```text
+template: 'docs',
+```text
+```text
+labels: ['type:documentation']
+```text
   }
-```
+```text
 - **Verification Method:**
   1. Run `npm run validate:branch-name -- --branch aiops/refactor-guidelines` to confirm naming
   2. Test router mapping: `node scripts/pr-template-router.js aiops/refactor-guidelines` should output `{ template: 'docs', labels: ['type:documentation'] }`
@@ -86,7 +89,7 @@ $ find guidelines -type f -name "*.md" | wc -l
 
 **Resolution:**
 - Proposed change to requirements.md line 108: Connect checklist to instruction baseline commit
-- **Current state:** Current `develop` is at `b7c3c44` (compare via `git log --oneline | head -1`)
+| - **Current state:** Current `develop` is at `b7c3c44` (compare via `git log --oneline | head -1`) |
 - **Reconciliation needed:** Compare current-develop against baseline commit to identify any unexpected changes since spec creation
 
 ### 6. Constitution Alignment Check
@@ -179,12 +182,16 @@ All gates (D0–D8) have been resolved with evidence recorded in [requirements.m
 ## Summary of Research Findings
 
 | Item | Status | Evidence | Blocker |
+
 | --- | --- | --- | --- |
 | Constitutional alignment | ✅ VERIFIED | Constitution § I–VII all compatible | NO |
+
 | Protected-files governance | 🟡 SCOPE CONFLICT | AGENTS.md; Constitution § II; workflow contract vs `.github/PROTECTED_FILES.txt` (§ 2) | Approval retained pending owner reconciliation |
 | Guideline file count | ✅ VERIFIED | 116 files confirmed | NO |
+
 | PR template routing | 🟡 IDENTIFIED | Router lacks `aiops` entry | NO (documentation issue) |
 | Baseline commit reconciliation | 🟡 PENDING | Checklist needs grounding | NO (verification issue) |
+
 | Gates D1–D6, D8 | ✅ RESOLVED | Decisions recorded in requirements.md (2026-10-25) | NO (Phase 2 UNBLOCKED) |
 
 ---
@@ -199,4 +206,4 @@ All gates (D0–D8) have been resolved with evidence recorded in [requirements.m
 
 ---
 
-_Research complete 2026-10-24 | Updated 2026-10-25 | All gates resolved; Phase 2 implementation UNBLOCKED_
+| _Research complete 2026-10-24 | Updated 2026-10-25 | All gates resolved; Phase 2 implementation UNBLOCKED_ |

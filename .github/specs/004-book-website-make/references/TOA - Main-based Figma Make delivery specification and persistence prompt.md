@@ -1,16 +1,22 @@
 # TOA - Main-based Figma Make delivery specification and persistence prompt
 
 | Field | Value |
+
 | -- | -- |
 | Version | 1.0.0 |
+
 | Document status | Draft specification and Make prompt — saved for reference; downstream actions separately approval-gated |
 | Last revised | 2026-11-11 |
+
 | Project | This One Time on Acid — personal book website |
 | Repository | `lightspeedwp/ThisOneTimeOnAcidCom` |
+
 | Recorded source-branch direction | `main`, as directed by Ash on 9 November 2026 |
 | Historical inspected repository revision | `2f6958a48097eed901d82f4ddf5d10b0c6a02453` |
+
 | Intended operator | Ash |
 | Execution environment | Existing Figma Make project; current editable revision and GitHub parity require verification |
+
 | Authority boundary | Saving this document authorises no repository writes, branch-policy changes, Make execution, implementation, Git operations, publication or deployment |
 
 This document preserves the main-based delivery specification and accompanying Make persistence prompt drafted on 9 November 2026. Repository revisions, source versions, file inventories and reported Make findings are historical evidence, not a fresh verification of current state. The proposed `.github/specs/004-book-website-make/` destination remains conditional on a collision and overlap check. This document supplements the existing specification and companion; saving it does not automatically supersede them, reconcile repository-policy conflicts or approve the proposed direct-main exception. Approval gates must be resolved before the affected downstream action.
@@ -59,12 +65,16 @@ A branch-name validation pass is not proof that direct-main editing or pushing i
 Read these files at one pinned `main` commit:
 
 | Path | Role |
+
 | -- | -- |
 | `content/book/01-book-website-specification.md` | Existing stage contract and stable requirement IDs |
+
 | `content/book/02-companion-session-plan.md` | Supporting evidence and sequencing |
 | `content/book/03-author-decisions-launch-scope.md` | Author scope and recorded decisions |
+
 | `content/book/04-design-brief.md` | Design requirements and confirmed foundations |
 | `content/book/05-design-reader-decision-register.md` | Scoped decisions, candidates and unresolved mappings |
+
 | `content/book/06-website-reading-prd.md` | Product requirements and acceptance references |
 | `content/book/this-one-time-on-acid-brief.md` | Historical supplementary brief |
 
@@ -77,14 +87,19 @@ Make cannot access Linear MCP. Missing material Linear passages must be supplied
 The attachment contains repeated proposals and reports from different snapshots. Deduplicate repeated outcomes without deleting the source attachment.
 
 | Finding | Classification | Required treatment |
+
 | -- | -- | -- |
 | Make reported `main` at `3fe4bbfc…` | Historical agent report | Recheck current workspace |
+
 | Earlier switch to `develop` and bootstrap commit `e7f65f8` | Historical agent report | Establish whether that work survives or was incorporated |
 | Final recovery report says the bootstrap commit is absent from its shallow workspace | Snapshot-specific report | Do not infer permanent loss or absence elsewhere |
+
 | Navigation data exposes deferred destinations | Reported static finding | Re-read current data and consumers |
 | Header/footer theme state differs | Reported static finding | Trace current provider, controls, storage and DOM targets |
+
 | Style-guide contains nine sections and legacy identity | Reported static finding | Preserve structure; verify current content |
 | Podcast playback uses simulated progress | Reported static finding | Recheck before proposing replacement |
+
 | Earlier bootstrap/build checks passed | Reported execution results | Do not reuse as current acceptance evidence |
 | Source parity and current Make revision | Unresolved | Establish before affected edits |
 
@@ -95,16 +110,22 @@ A clean working tree does not establish parity with GitHub, correct branch ances
 Existing requirement IDs are retained.
 
 | ID | Required outcome | Acceptance input |
+
 | -- | -- | -- |
 | BASE-01 | Identify current Make and GitHub snapshots and comparison limits | Full available SHAs, destination identities and bounded parity table |
+
 | BASE-02 | Maintain specification-first, exact-preview stages | Requirements → tasks → files → approval → verification traceability |
 | NAV-01 | Remove Events, Speaking and Media menu/footer exposure while retaining direct public routes | Exact before/after entries; unchanged retained routes |
+
 | NAV-02 | Apply recorded human-sitemap omissions without changing reader-route meaning | Exact card inventory and approved destination mapping |
 | THEME-01 | Reconcile foundations through explicit token/role/state mappings | Definition, alias, consumer and theme comparison |
+
 | THEME-02 | Preserve both themes and saved-light preferences | Approved control, reload, navigation and storage behaviour |
 | GUIDE-01 | Refine the existing `/style-guide` | Same route and all nine anchors; no duplicate guide |
+
 | POD-01 | Support one approved episode intentionally | Truthful archive/detail content, eligibility and counts |
 | POD-02 | Use approved audio and recording-checked equivalent text | Identified revisions, hosting, rights and credits |
+
 | POD-03 | Provide genuine accessible playback | Media-driven state, controls and recovery evidence |
 | SAFE-01 | Preserve manual GitHub and release boundaries | No automatic commit, push, publication or deployment |
 
@@ -141,18 +162,25 @@ R3, T1, RT2 and C1 remain unapproved. Do not adopt their detailed mappings or pe
 The repository currently contains specification directories 001–003. The following **004 directory is proposed, not reserved or created**. Recheck for collisions before approval or saving.
 
 | Proposed path | Purpose |
+
 | -- | -- |
 | `.github/specs/004-book-website-make/spec.md` | This consolidated specification |
+
 | `.github/specs/004-book-website-make/plan.md` | Architecture, file map, dependencies and sequence |
 | `.github/specs/004-book-website-make/tasks.md` | Stable task IDs and evidence-backed status |
+
 | `.github/specs/004-book-website-make/sources.md` | Pinned sources, versions, parity and historical evidence |
 | `.github/specs/004-book-website-make/decisions.md` | Confirmed decisions, unresolved questions and approval scope |
+
 | `.github/specs/004-book-website-make/verification.md` | Proposed checks and subsequent actual results |
 | `.github/specs/004-book-website-make/prompts/00-preflight.md` | Read-only source and branch preflight |
+
 | `.github/specs/004-book-website-make/prompts/01-navigation.md` | Navigation preview and bounded execution contract |
 | `.github/specs/004-book-website-make/prompts/02a-themes.md` | Shared-theme mapping and stage contract |
+
 | `.github/specs/004-book-website-make/prompts/02b-style-guide.md` | Existing-guide refinement contract |
 | `.github/specs/004-book-website-make/prompts/03a-podcast-data.md` | Editorial/runtime and eligibility contract |
+
 | `.github/specs/004-book-website-make/prompts/03b-podcast-routing.md` | Archive/detail routing contract |
 | `.github/specs/004-book-website-make/prompts/03c-podcast-playback.md` | Genuine playback contract |
 
@@ -163,22 +191,31 @@ Do not create an additional competing master task list. Do not modify `.specify/
 ## 6. Delivery plan and task sequence
 
 | Task | Outcome | Dependency |
+
 | -- | -- | -- |
 | DOC-T001 | Verify current `main`, Make identity and source packet | None |
+
 | DOC-T002 | Reconcile attachment reports against current sources | DOC-T001 |
 | DOC-T003 | Produce complete proposed bodies for all planning files | DOC-T002 |
+
 | DOC-T004 | Save only the exact approved planning-file set | Approved bodies, paths and scoped main exception |
 | NAV-T001 | Produce exact navigation diff | Current source verification and planning checkpoint |
+
 | NAV-T002 | Apply approved navigation delta | Exact approval and bounded resumption |
 | THEME-T001 | Map active primitives, aliases, components and state | Current cascade/control inspection |
+
 | THEME-T002 | Resolve remaining theme decisions and preview diff | THEME-T001 |
 | THEME-T003 | Apply approved shared-theme changes | Exact approval and bounded resumption |
+
 | GUIDE-T001 | Preview nine-section refinement | Accepted relevant theme mappings |
 | GUIDE-T002 | Apply approved guide-local changes | Exact approval and bounded resumption |
+
 | POD-T001 | Resolve identity, editorial authority, media and eligibility | Approved source inputs |
 | POD-T002 | Preview and apply approved data contract | POD-T001 and separate stage approval |
+
 | POD-T003 | Preview and apply approved routing/presentation | Data checkpoint and route/origin decision |
 | POD-T004 | Preview and apply genuine playback | Approved media/text and routing checkpoint |
+
 | SAFE-T001 | Manual GitHub checkpoint after each saved stage | Required checks or explicitly accepted exceptions |
 
 Task status must distinguish **planned, blocked, implemented, verified and accepted**. Do not mark implementation complete because a proposal exists.
@@ -547,10 +584,10 @@ both the displayed changes and resumption; do not request it twice.
 
 Keep all publication, deployment, provider, privacy, rights and
 editorial approval boundaries intact.
-```
-
+```text
 ## Changelog
 
 | Version | Date | Change |
+
 | -- | -- | -- |
 | 1.0.0 | 2026-11-11 | Initial recording of the main-based delivery specification and accompanying Make persistence prompt. Preserve staged requirements, file proposals, source-evidence qualifications, scoped branch-policy exception proposal, approval gates and manual GitHub checkpoints. No downstream execution authorised by saving. |

@@ -60,7 +60,7 @@
 
 ### Implementation for User Story 1
 
-- [x] T012 [P] [US1] Create Subscriber model/schema in `netlify/functions/lib/models/subscriber.ts` with fields: id (UUID), email (max 255, unique per source), first_name (max 100, optional), source (newsletter|waitlist|read-the-draft), status (pending|active|unsubscribed), verification_token (64 char hex), verification_token_expires_at (24-hour TTL), subscribed_at, verified_at, unsubscribed_at, mailgun_member_id, metadata object
+| - [x] T012 [P] [US1] Create Subscriber model/schema in `netlify/functions/lib/models/subscriber.ts` with fields: id (UUID), email (max 255, unique per source), first_name (max 100, optional), source (newsletter|waitlist|read-the-draft), status (pending|active|unsubscribed), verification_token (64 char hex), verification_token_expires_at (24-hour TTL), subscribed_at, verified_at, unsubscribed_at, mailgun_member_id, metadata object |
 - [x] T013 [P] [US1] Create newsletter subscribe API handler in `netlify/functions/api/subscribe-newsletter.ts` that: validates email format, generates verification token with 24-hour expiry, creates Subscriber record in Blobs with pending status, creates Mailgun list member with metadata `source=newsletter`, sends verification email via Mailgun
 - [x] T014 [US1] Create Newsletter signup page component in `src/pages/NewsletterPage.tsx` with: email input field (validation on blur), optional first_name field, "Subscribe to Updates" button, error handling for invalid emails and duplicate subscriptions, success redirect to `/newsletter/thank-you`
 - [x] T015 [P] [US1] Create newsletter thank-you page component in `src/pages/NewsletterThankYouPage.tsx` with: confirmation message, next-step instructions, link back to home
@@ -79,7 +79,7 @@
 
 ### Implementation for User Story 2
 
-- [x] T018 [P] [US2] Create Reader Session model/schema in `netlify/functions/lib/models/reader-session.ts` with fields: id (UUID), email (max 255, unique), session_token (64 char hex, unique), created_at (ISO 8601 UTC), expires_at (created_at + 30 days exactly), verified_at (between created_at and now), last_activity_at (optional), source (read-the-draft|newsletter), browser_fingerprint (optional 128 char)
+| - [x] T018 [P] [US2] Create Reader Session model/schema in `netlify/functions/lib/models/reader-session.ts` with fields: id (UUID), email (max 255, unique), session_token (64 char hex, unique), created_at (ISO 8601 UTC), expires_at (created_at + 30 days exactly), verified_at (between created_at and now), last_activity_at (optional), source (read-the-draft|newsletter), browser_fingerprint (optional 128 char) |
 - [x] T019 [P] [US2] Create verification token API handler in `netlify/functions/api/verify-token.ts` that: validates token against Blobs store, checks 24-hour expiry, marks token as consumed (single-use), creates Reader Session with 30-day expiry, returns session_token for client storage
 - [x] T020 [P] [US2] Create subscribe-read-the-draft API handler in `netlify/functions/api/subscribe-read-draft.ts` that: validates email format, generates verification token with 24-hour expiry, creates Subscriber record with source=read-the-draft, sends verification email with `/read-the-draft?verify={token}` link
 - [x] T021 [P] [US2] Create Read the Draft landing page in `src/pages/ReadTheDraftPage.tsx` with: book cover image, pitch text, Chapter 1 teaser (500-1000 words), email signup form, "Get Free Access" button, error handling, success state showing "Check your email for verification link"
@@ -122,7 +122,7 @@
 
 - [x] T033 [P] [US3] Implement chapter navigation logic in `src/lib/chapter-navigation.ts` with: next/previous chapter functions, bounds checking (disable prev on first, disable next on last), chapter position reset to top
 - [x] T034 [P] [US3] Create useBookmarks hook in `src/hooks/useBookmarks.ts` that: reads/writes `toa_bookmarks` from localStorage, provides add/remove bookmark functions, persists unlimited bookmarks (no limit enforced), returns current bookmarks array
-- [x] T035 [P] [US3] Create useTheme hook in `src/hooks/useTheme.ts` that: reads/writes `toa_theme` (light|dark) from localStorage, persists user preference across page reloads, provides toggle function
+| - [x] T035 [P] [US3] Create useTheme hook in `src/hooks/useTheme.ts` that: reads/writes `toa_theme` (light|dark) from localStorage, persists user preference across page reloads, provides toggle function |
 - [x] T036 [P] [US3] Create useReadingProgress hook in `src/hooks/useReadingProgress.ts` that: reads/writes `toa_reading_progress` (chapter_id + last_visit timestamp) from localStorage, restores last-read chapter on page load, updates on chapter change
 - [x] T037 [US3] Add Bookmark button to Chapter component in `src/components/Chapter.tsx` that: shows bookmark state (filled/outline icon), calls useBookmarks to add/remove, shows toast notification
 - [x] T038 [P] [US3] Create BookmarksList component in `src/components/BookmarksList.tsx` with: list of bookmarked chapters, click to jump to chapter, delete bookmark button for each
@@ -220,8 +220,7 @@ Task: T010 - Session validation hook
 # Run sequentially (dependencies):
 Task: T008 - Email template builder (after T006, T007)
 Task: T011 - API response handler (after T006)
-```
-
+```text
 ---
 
 ## Parallel Example: Foundational + US1 + US2
@@ -242,8 +241,7 @@ Task: T027 - Ebook styling (US2)
 # Sequential dependencies within stories:
 Task: T013 - Subscribe API (after T012 model)
 Task: T019 - Verify token API (after T018 model)
-```
-
+```text
 ---
 
 ## Implementation Strategy

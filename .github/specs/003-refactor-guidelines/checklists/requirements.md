@@ -255,10 +255,13 @@ operations and final active/archive/file counts must be reconciled separately.
 #### Total Accountability Target
 
 | Category | Coverage Rows | Pointer Accounting |
+
 | --- | --- | --- |
 | G-Documents | 116 | Baseline G-path pointers included in these rows |
+
 | S-Documents | 9 | No additional pointer rows |
 | N-Documents | 33 | 29 approved + 4 deferred; approved N-path pointers included in these rows |
+
 | **TOTAL** | **158** | **116 + 9 + 33; pointers are not added again** |
 
 **Coverage Verification:**
@@ -394,8 +397,10 @@ do not establish coverage completion.
 **Status Summary:**
 
 | Component | Status | Evidence | Sign-Off |
+
 | --- | --- | --- | --- |
 | Gates D0–D8 | ✅ COMPLETE | All 9 gates resolved with recorded decisions (D0–D8) dated 2026-10-25 | Operation approvals recorded per D0; policy retained |
+
 | Implementation | ✅ COMPLETE | Phase 2 tasks T015–T034 complete; Phase 4 tasks T038–T067 complete; T065 consolidation remediation (commit 48391f3); identity remediation (Phase 4 commits); T070 branding fixes (commit a71137f) | All 116+9+33 edits and operations complete and verified |
 | Verification | ✅ COMPLETE | All 10 sign-off requirements satisfied with evidence links; Phase 4 verification complete (PR #623 merged 2026-11-19) | T041–T069 verification checklist complete; PR merged with green CI |
 
@@ -440,7 +445,7 @@ do not establish coverage completion.
 - **Brand identity remediation: Complete** ✅ (T055, T070 merged via PR #633)
 - **Path Forward:** PR ready for review and merge
 
-**Date:** 2026-11-20 | **Branch:** `docs/spec-003-phase-6-implementation-completion` | **Status:** ✅ **READY FOR MERGE**
+| **Date:** 2026-11-20 | **Branch:** `docs/spec-003-phase-6-implementation-completion` | **Status:** ✅ **READY FOR MERGE** |
 
 ---
 
@@ -453,7 +458,7 @@ do not establish coverage completion.
 ✅ **T072** — Task sequencing reconciliation: Execution model clarified
 ✅ **T073** — Status verification: Requirements checklist updated with Phase 4 evidence
 
-**Result:** Phase 5 remediation merged 2026-11-19 | All governance checks PASS | PR #633 ready for merge
+| **Result:** Phase 5 remediation merged 2026-11-19 | All governance checks PASS | PR #633 ready for merge |
 
 ### Phase 6: Implementation Completion (In Progress — 2026-11-20)
 
@@ -485,4 +490,4 @@ do not establish coverage completion.
 
 ---
 
-_Specification complete; final verification passed; Phase 5 merged 2026-11-19; Phase 6 in progress | Generated 2026-10-29; Updated 2026-11-20_
+| _Specification complete; final verification passed; Phase 5 merged 2026-11-19; Phase 6 in progress | Generated 2026-10-29; Updated 2026-11-20_ |

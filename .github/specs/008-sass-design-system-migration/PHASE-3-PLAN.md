@@ -189,20 +189,26 @@ Phase 3 builds comprehensive developer experience around the token infrastructur
 ### Testing Approach
 
 | Activity | When | Who | Validation |
+
 |----------|------|-----|-----------|
 | **Documentation Review** | M3.1–M3.4 | Design authority | Accuracy, clarity, completeness |
+
 | **IDE Snippet Testing** | M3.2 | Developer | Trigger, expansion, linting |
 | **Workflow Validation** | M3.3 | New developer | Clarity, completeness, discoverability |
+
 | **Migration Tool Testing** | M3.4 | QA | Correctness, safety, performance |
 | **Accessibility Review** | M3.1, M3.4 | Accessibility lead | WCAG AA compliance in examples |
 
 ### Success Metrics
 
 | Metric | Target | Validation |
+
 |--------|--------|-----------|
 | **Token Documentation** | 180+ tokens, 100+ examples | Grep for "undefined" references |
+
 | **IDE Snippets** | 20+ snippets, 90%+ accuracy | Manual trigger test + linting |
 | **Workflow Guide** | 2,000+ words, <5 min per pattern | Time a new developer, collect feedback |
+
 | **Migration Tool** | Zero errors on sample files | Pre/post linting validation |
 | **Developer Satisfaction** | 4.5+/5 on first read | Survey new team members |
 
@@ -230,10 +236,13 @@ Phase 3 builds comprehensive developer experience around the token infrastructur
 ## ⚠️ Risks & Mitigation
 
 | Risk | Probability | Impact | Mitigation |
+
 |------|------------|--------|-----------|
 | **Documentation becomes outdated** | Medium | High | Automate token extraction, link from code |
+
 | **Snippets conflict with existing extensions** | Low | Medium | Test with common extensions, document conflicts |
 | **Migration tool introduces errors** | Medium | High | Extensive testing, pre/post linting validation |
+
 | **Developer friction with workflow** | Low | High | Involve developers early, iterate based on feedback |
 
 ---

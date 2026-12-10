@@ -108,16 +108,22 @@ Phase 3 builds comprehensive developer experience around the token infrastructur
 ## 📊 Progress Tracking
 
 | Milestone | Task | Status | Notes |
+
 |-----------|------|--------|-------|
 | M3.1 | 1. Extract & Organize | 🔄 | Starting now |
+
 | M3.1 | 2. Color Catalog | ⏳ | After Task 1 |
 | M3.1 | 3. Spacing Catalog | ⏳ | After Task 2 |
+
 | M3.1 | 4. Typography Catalog | ⏳ | After Task 3 |
 | M3.1 | 5. Supporting Tokens | ⏳ | Week 2 |
+
 | M3.1 | 6. Naming Guide | ⏳ | Week 2 |
 | M3.1 | 7. Assemble Taxonomy | ⏳ | Week 2 |
+
 | M3.1 | 8. QA & Review | ⏳ | Week 2 |
 | M3.2 | IDE Integration | ⏳ | After M3.1 |
+
 | M3.3 | Developer Workflow | ⏳ | After M3.2 |
 | M3.4 | Migration Guide | ⏳ | After M3.3 |
 

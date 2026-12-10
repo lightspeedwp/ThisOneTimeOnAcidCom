@@ -1,6 +1,6 @@
 # Contract: Pointer & Redirect Strategy
 
-**Specification:** [Specification 003](../spec.md) | **Data Model:** [../data-model.md](../data-model.md)
+| **Specification:** [Specification 003](../spec.md) | **Data Model:** [../data-model.md](../data-model.md) |
 **Status:** Design Contract — ✅ D5 (Preservation Strategy) RESOLVED; Implementation Ready
 **Date:** 2026-10-24
 
@@ -54,8 +54,7 @@ This document previously provided guidance on [topic]. That guidance has been:
 - ✅ Maintained for backward compatibility via this pointer
 
 If you bookmarked this old URL, please update your reference to the new location above.
-```
-
+```text
 **Validation:**
 - [ ] Old path exists (verified at baseline)
 - [ ] New path exists and is accessible
@@ -101,8 +100,7 @@ If you bookmarked this old URL, please update your reference to the new location
 
 This document is now read-only and serves as a redirect.
 For the current, maintained version, see the link above.
-```
-
+```text
 **Validation:**
 - [ ] All old paths that are being consolidated exist (verified)
 - [ ] New consolidated path exists
@@ -154,8 +152,7 @@ It was archived because [reason].
 For questions about this historical content, see:
 - Related issue: [#NNN or TOA-NNN]
 - Decision record: [Link if applicable]
-```
-
+```text
 **Validation:**
 - [ ] Original content is preserved in full
 - [ ] Archival reason is clear
@@ -210,8 +207,7 @@ Run validation to confirm all pointers work:
 # 2. Test each link: does old path → new path work?
 # 3. Verify new document is accessible
 # 4. Check reverse reference if applicable
-```
-
+```text
 **Checklist per pointer:**
 - [ ] Old path exists and is accessible
 - [ ] Pointer document replaces old file
@@ -261,4 +257,4 @@ This pointer contract is satisfied when:
 
 ---
 
-_Contract complete 2026-10-24 | D5 (Preservation Strategy) decision recorded 2026-10-25_
+| _Contract complete 2026-10-24 | D5 (Preservation Strategy) decision recorded 2026-10-25_ |

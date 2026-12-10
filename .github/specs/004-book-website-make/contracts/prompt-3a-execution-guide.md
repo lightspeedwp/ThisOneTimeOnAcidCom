@@ -34,8 +34,7 @@ Design exact email verification copy, form wording, error messages, and newslett
 
 ```text
 Your reading code
-```
-
+```text
 #### Email Body
 
 ```text
@@ -43,7 +42,9 @@ Hi,
 
 Here's your reading code for This One Time On Acid:
 
-    [CODE]
+```text
+[CODE]
+```text
 
 Enter it on the site to start reading.
 It works once and expires 10 minutes after it was sent.
@@ -51,15 +52,13 @@ It works once and expires 10 minutes after it was sent.
 Didn't ask for this? You can ignore this email.
 
 — Ash
-```
-
+```text
 #### Email Footer
 
 ```text
 You're getting this because you asked for reading access. Want updates?
 [Join the newsletter]
-```
-
+```text
 **Key Details**:
 
 - All copy is exact—no modifications without approval
@@ -156,35 +155,47 @@ You're getting this because you asked for reading access. Want updates?
 ### Color Palette (From Prompt 2A Baseline)
 
 | Property | Light Theme | Dark Theme |
+
 | ---------- | ------------- | ----------- |
 | Primary Text | #1a1a1a | #ffffff |
+
 | Secondary Text | #666666 | #cccccc |
 | Neutral Light | #f5f5f5 | #333333 |
+
 | Border | #cccccc | #444444 |
 | Accent (hover/active) | #e8d4b8 | #d4a574 |
+
 | Success | #2d5016 | #90ee90 |
 | Error | #8b0000 | #ff6b6b |
+
 | Warning | #b8860b | #ffd700 |
 
 ### Typography (From Prompt 2A Baseline)
 
 | Element | Font | Weight | Size |
+
 | --------- | ------ | -------- | ------ |
 | Label | Inter | 500 | 14px |
+
 | Input/Placeholder | Inter | 400 | 14px |
 | Help text | Inter | 400 | 12px |
+
 | Error text | Inter | 400 | 12px |
 | Button text | Inter | 600 | 14px |
 
 ### Form Input Styling
 
 | Property | Light Theme | Dark Theme |
+
 | ---------- | ------------- | ----------- |
 | Background | #ffffff | #1a1a1a |
+
 | Border (default) | #cccccc | #444444 |
 | Border (focused) | #e8d4b8 | #d4a574 |
+
 | Border (error) | #8b0000 | #ff6b6b |
 | Border radius | 4px | 4px |
+
 | Padding | 8px 12px | 8px 12px |
 
 ---

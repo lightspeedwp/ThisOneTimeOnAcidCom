@@ -1,6 +1,6 @@
 # Data Model: TOA Media Library
 
-**Version**: 2.0 | **Scope**: Implementation Phase 1 | **Updated**: 2026-12-01 | **Status**: Implementation Active (Phase 1 complete, PR #672)
+| **Version**: 2.0 | **Scope**: Implementation Phase 1 | **Updated**: 2026-12-01 | **Status**: Implementation Active (Phase 1 complete, PR #672) |
 
 ## Overview
 
@@ -21,22 +21,31 @@ A single media item (image, vector, design file, branded material). Each asset r
 #### Attributes
 
 | Attribute | Type | Mandatory | Validation & Notes |
+
 |-----------|------|-----------|-------------------|
 | `asset_id` | UUID v4 (hex string) | Yes | Unique, stable, assigned at intake. Independent of storage provider or file path. Persists across provider migrations. Assigned by: `crypto.randomUUID()` or similar; never derived from file path or content. |
+
 | `content_hash` | SHA-256 hex string | Yes | Hash of the file contents. Used for duplicate detection (FR-020, US1 scenario 3). Two files with identical `content_hash` represent the same asset or confirmed duplicates/variants. Never empty; always 64 hex characters. |
 | `original_or_derivative` | enum: `"original"` \| `"derivative"` \| `"variant"` | Yes | **original**: a TOA creation or commissioned piece. **derivative**: a reformatted or cropped version of an original (e.g., PNG export from SVG). **variant**: a different rendering of the same original (e.g., web vs. high-res). Relationships to source assets recorded in `AssetRelationship`. |
+
 | `provenance` | string | Yes | Source attribution. Examples: "Commissioned from Artist X", "Photographed by Y", "Created in Canva by Ash", "Original TOA artwork". **MUST NOT** reference non-TOA sources (ashshaw.makeup, Unsplash, Pexels, Shutterstock, etc.). Validation rejects non-TOA provenance (FR-019, US2 scenario 3). Never empty string; if unknown, use `"unknown"` (literal). |
 | `format` | MIME type string | Yes | File format (e.g., `"image/png"`, `"image/svg+xml"`, `"image/jpeg"`, `"image/webp"`, `"application/pdf"`). Reflects the MIME type of the file stored in `storage_ref`, not post-transformation formats. Canonical MIME types preferred. |
+
 | `dimensions` | object \| `"unknown"` | Yes | For images: `{ width: number, height: number, unit: "px" }`. For print-suitable assets, may include DPI and colour space (e.g., `{ width: 3000, height: 2000, unit: "px", dpi: 300, colour_space: "sRGB" }`). For SVG/scalable formats, width/height may be nominal. If unmeasurable or unknown, use string `"unknown"`. |
 | `print_suitable` | boolean | Yes | **true**: the original or a master copy is suitable for print workflows (defined in later phase per Q6). **false**: web-resolution or compressed versions only. When `true`, `dimensions` notes MUST include resolution (DPI) and colour space (sRGB, Adobe RGB, CMYK). Current scope (web-only per Q6) means most TOA assets will be `false` or `"deferred"`. |
+
 | `usages` | array of strings \| `[]` | No | Contexts where the asset is or will be used: `"website.hero"`, `"website.sidebar"`, `"website.post"`, `"book.cover"`, `"book.interior"`, `"social.twitter"`, `"social.instagram"`, etc. Updated as the asset is linked in website or book. No required format; content-owner defined. Empty array by default. |
 | `alt_text` | string \| `"unknown"` | Yes if `lifecycle_status` is `"published"` | Accessibility description (WCAG 2.2 AA compliant). Mandatory before `lifecycle_status` moves to `published`. May be `"unknown"` if content owner defers description until publication review. Max 125 characters recommended. Never invented; if unavailable, explicitly mark `"unknown"`. |
+
 | `caption` | string \| `null` | No | Human-readable label or title for the asset (e.g., "TOA Book Cover Sketch v2", "Promo Image 2026"). Distinct from `alt_text`; may be editorial rather than accessibility-focused. May be `null` or empty string. |
 | `credits` | string \| `"unknown"` | No | Creator or artist attribution (e.g., "Design by Sarah Chen", "Photography by Elena Rodriguez"). If unknown or not applicable, use `"unknown"` (literal string). NEVER invent credits. Leave empty or use `"unknown"` if unavailable. |
+
 | `rights_notes` | string \| `"unknown"` | No | Licensing, usage restrictions, verification status, or rights holder contact (e.g., "Licensed under CC BY-SA 4.0", "Internal use only", "Rights holder: TBD", "Public domain"). Explicit `"unknown"` if status is unverified. NEVER invent rights claims. |
 | `lifecycle_status` | enum: `"draft"` \| `"published"` \| `"retired"` | Yes | **draft**: asset catalogued but not yet approved for website/book use (may have incomplete metadata). **published**: asset is in production, referenced by website or book (all mandatory fields complete, `alt_text` present). **retired**: asset was published, now marked for removal (old references must be migrated before deletion). See State Transitions below. |
+
 | `storage_ref` | string | Yes | Provider-specific location (e.g., `"netlify-blobs://toamedia/asset-{uuid}.png"` or `"s3://bucket/toamedia/{uuid}"`). Used internally to retrieve the file; never exposed as a public identifier. Format defined during provider implementation (TOA-284). Must be non-empty; unique per asset. |
 | `created_at` | ISO 8601 timestamp (UTC) | Yes | When the asset was catalogued (not when the original artwork was created). Set at intake. Example: `"2026-12-01T14:30:00Z"`. Automatic server time. |
+
 | `updated_at` | ISO 8601 timestamp (UTC) | Yes | Last time the asset metadata was modified (content_hash, provenance, rights_notes, etc.). Updated on every metadata change. Example: `"2026-12-01T14:30:00Z"`. Automatic server time. |
 
 #### Mandatory Field Rules for Publication
@@ -83,8 +92,7 @@ NEW ASSET (not yet in catalogue)
        │
        │ restore_asset() [optional, during migration window]
        └──────────────────► PUBLISHED (or DRAFT)
-```
-
+```text
 **Transitions**:
 - **NEW → DRAFT**: `add_asset()` creates the catalogue entry and assigns `asset_id`. Metadata may be incomplete.
 - **DRAFT → PUBLISHED**: `publish_asset()` requires validation pass. All mandatory fields must be populated or explicitly `"unknown"`. Creates a publication record for reference tracking.
@@ -102,12 +110,16 @@ Links between assets (original ↔ derivative, asset ↔ published usage context
 #### Attributes
 
 | Attribute | Type | Mandatory | Validation & Notes |
+
 |-----------|------|-----------|-------------------|
 | `relationship_id` | UUID v4 | Yes | Unique record identifier for audit trail. |
+
 | `source_asset_id` | UUID v4 | Yes | The origin or source asset. Must exist in catalogue. |
 | `target_asset_id` | UUID v4 | Yes | The derived or dependent asset. Must exist in catalogue. Must differ from `source_asset_id` (no self-relationships). |
+
 | `relationship_type` | enum: `"derived_from"` \| `"variant_of"` \| `"used_in"` \| `"replaced_by"` | Yes | **derived_from**: target is a reformatted or cropped version of source (e.g., SVG → PNG export). **variant_of**: target is a different rendering of source (e.g., web vs. print resolution). **used_in**: source asset is embedded in or used as source for a web page or book section (future: editorial references). **replaced_by**: source is superseded by target; used for retirement workflows. |
 | `notes` | string \| `null` | No | Context about the relationship (e.g., "Cropped from original for web hero", "High-res master for print", "Rotated 90° and compressed for social"). May be `null`. |
+
 | `created_at` | ISO 8601 timestamp (UTC) | Yes | When the relationship was recorded. Automatic server time. |
 
 #### Validation Rules
@@ -127,14 +139,19 @@ Findings from validation runs. Attached to individual assets or generated as a r
 #### Attributes
 
 | Attribute | Type | Mandatory | Validation & Notes |
+
 |-----------|------|-----------|-------------------|
 | `result_id` | UUID v4 | Yes | Unique validation record identifier. |
+
 | `asset_id` | UUID v4 \| `null` | Conditional | The asset checked. If `null`, this is a catalogue-wide or system-level finding (e.g., scan for Figma references). |
 | `check_type` | enum: `"provenance_check"` \| `"duplicate_detection"` \| `"metadata_completeness"` \| `"format_validation"` \| `"broken_reference"` \| `"derivative_comparison"` | Yes | Type of validation performed. See Check Type Details below. |
+
 | `status` | enum: `"pass"` \| `"fail"` \| `"partial"` \| `"unverifiable"` | Yes | **pass**: check succeeded. **fail**: check failed; asset cannot proceed. **partial**: some items checked; some skipped (e.g., manual review required). **unverifiable**: check could not run (asset deleted, storage unavailable). |
 | `severity` | enum: `"critical"` \| `"high"` \| `"low"` | Yes | **critical**: blocks publication (e.g., non-TOA provenance, broken reference to published asset). **high**: should be resolved (e.g., missing credits, unknown alt_text). **low**: informational (e.g., unused derivative detected). |
+
 | `details` | string | Yes | Specific finding. For pass: "Provenance verified as TOA source". For fail: "Provenance references ashshaw.makeup (non-TOA); entry rejected per FR-019". For partial: "3 of 5 fields complete". |
 | `timestamp` | ISO 8601 timestamp (UTC) | Yes | When the check was run. Automatic server time. |
+
 | `run_id` | string \| `null` | No | Identifier for a batch validation run (e.g., `"pre-publish-2026-12-15"` or `"daily-scan-001"`). Links multiple results from one operation. May be `null` for one-off checks. |
 
 #### Check Type Details
@@ -181,18 +198,25 @@ Metadata for evaluating candidate providers. Used in US3 (storage evaluation) an
 #### Attributes
 
 | Attribute | Type | Mandatory | Notes |
+
 |-----------|------|-----------|-------|
 | `name` | string | Yes | Option name (e.g., "Netlify Blobs", "Git + Netlify Image CDN", "Cloudinary"). |
+
 | `storage_limits` | object | Yes | `{ max_object_size_gb: number, total_storage_gb: number \| null, metadata_per_object_kb: number, key_limit: string }`. Example: Netlify Blobs = `{ max_object_size_gb: 5, total_storage_gb: null, metadata_per_object_kb: 2, key_limit: "variable" }`. |
 | `cost_model` | string | Yes | Pricing structure (e.g., "included in Netlify Pro", "usage-based: $0.50/GB egress", "tiered: $99/mo for 100 GB", "free tier with limits"). Must quote current pricing documentation, not assumptions. |
+
 | `formats_supported` | array of strings | Yes | List of MIME types (e.g., `["image/png", "image/jpeg", "image/svg+xml", "application/pdf"]`). |
 | `delivery` | string | Yes | How assets reach the browser (e.g., "edge function + cache headers", "CDN with Netlify Image CDN integration", "dedicated CDN with built-in transformations"). |
+
 | `access_control` | string | Yes | Built-in access control or provider-side implementation (e.g., "none built-in; gated through authenticated edge function", "IAM roles", "API key per user"). |
 | `editing_workflow` | string | Yes | How content owner adds assets (e.g., "Netlify CLI (`netlify blobs:set`)", "authenticated form UI", "admin dashboard", "GitHub file commits"). |
+
 | `backup_export` | string | Yes | Backup, export and restore procedure (e.g., "manual export via CLI; list all keys and download via function", "API export snapshots", "Git history (for Git-tracked files)", "point-in-time restore from managed backup"). |
 | `print_quality_notes` | string | Yes | Support for print workflows (e.g., "No specific limits; 5 GB per object can hold high-res originals", "Best for web; large files add repository size", "Built-in image transformation; custom CMYK workflow required"). Reference to Q6 scope (web-only for now). |
+
 | `integration_complexity` | string | Yes | Estimated implementation effort (e.g., "low: use existing Netlify dependency; set up store, authentication function, backup routine", "medium: integrate Image CDN, design delivery caching", "high: vendor migration, new account, build tooling"). |
 | `evaluation_status` | enum: `"pending"` \| `"in_progress"` \| `"complete"` \| `"selected"` \| `"rejected"` | Yes | Workflow status (pending → in_progress → complete → selected or rejected). |
+
 | `selected_on` | ISO 8601 date \| `null` | No | Date this option was selected as the chosen provider (Q4 approval date). `null` if not selected. |
 | `notes` | string \| `null` | No | Additional evaluation comments, caveats, risk factors, or decision rationale. |
 
@@ -237,8 +261,7 @@ Example:
   "credits": "unknown",
   "rights_notes": "Original artist unknown; assumed public domain or TOA creation."
 }
-```
-
+```text
 ### 4. Storage Provider Independence (FR-002)
 
 `asset_id` is never derived from or coupled to `storage_ref`:
@@ -271,8 +294,7 @@ A provider migration must map old `storage_ref` to new, keeping `asset_id` uncha
   "created_at": "2026-12-01T14:30:00Z",
   "updated_at": "2026-12-01T14:30:00Z"
 }
-```
-
+```text
 ### Asset (published state)
 ```json
 {
@@ -293,8 +315,7 @@ A provider migration must map old `storage_ref` to new, keeping `asset_id` uncha
   "created_at": "2026-12-01T14:30:00Z",
   "updated_at": "2026-12-01T15:45:00Z"
 }
-```
-
+```text
 ### AssetRelationship
 ```json
 {
@@ -305,8 +326,7 @@ A provider migration must map old `storage_ref` to new, keeping `asset_id` uncha
   "notes": "SVG original exported to PNG for web delivery at 1920x1080",
   "created_at": "2026-12-01T14:35:00Z"
 }
-```
-
+```text
 ---
 
 ## Validation Workflow (Condensed)
@@ -333,4 +353,4 @@ If all pass, asset can move from `draft` to `published`.
 
 ---
 
-**Version**: 2.0 | **Updated**: 2026-12-01 | **Spec Reference**: `.github/specs/002-media-library/spec.md` v2.0 | **Status**: Ready for JSON Schema generation and validation testing
+| **Version**: 2.0 | **Updated**: 2026-12-01 | **Spec Reference**: `.github/specs/002-media-library/spec.md` v2.0 | **Status**: Ready for JSON Schema generation and validation testing |

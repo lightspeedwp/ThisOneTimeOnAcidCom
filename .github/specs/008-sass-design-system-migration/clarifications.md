@@ -49,8 +49,7 @@ The project uses **Tailwind CSS**, not raw CSS files. This means:
 **Implementation:**
 ```bash
 npm install --save-dev sass@latest
-```
-
+```text
 ---
 
 ### ❓ Question 2: Token Format for JavaScript
@@ -78,8 +77,7 @@ npm install --save-dev sass@latest
 // build script: scripts/extract-tokens.ts
 // Parses _tokens.scss → generates src/tokens/index.ts
 // Output: export const colorPrimary = '#0070f3'; etc.
-```
-
+```text
 **For Now (Phase 1):**
 - Use SCSS variables in stylesheets
 - CSS custom properties available at runtime
@@ -117,8 +115,7 @@ src/styles/
 ├── _base.scss             ← Global resets
 ├── default-shadcn-theme.scss  ← Compiled from above
 └── README.md
-```
-
+```text
 **Future (Phase 2+):**
 ```text
 src/styles/
@@ -127,8 +124,7 @@ src/styles/
 │   ├── card.module.scss
 │   └── ...
 └── ...
-```
-
+```text
 **Implementation:**
 - Keep all tokens in `_tokens.scss` (single source of truth)
 - Extend with component-specific variables as needed
@@ -159,8 +155,7 @@ src/styles/
 $color-primary: #0070f3;
 
 $color-primary-500: #0070f3;  // New standard
-```
-
+```text
 **Process:**
 1. Mark deprecated tokens with `@deprecated` comment
 2. Document reason for deprecation
@@ -179,8 +174,7 @@ $color-primary-500: #0070f3;  // New standard
 
 | $color-primary | $color-primary-500 | Explicit scale naming | 2027-Q2 |
 
-```
-
+```text
 ---
 
 ## Summary of Decisions
@@ -326,8 +320,7 @@ $color-primary-500: #0070f3;  // New standard
 - Active: Darken more + no shadow
 - Disabled: 50% opacity
 - Transition: 150ms ease-in-out
-```
-
+```text
 **Rationale:**
 - Animations are design system component (not just colors/spacing)
 - Responsive breakpoints critical for Phase 2 success criteria
@@ -338,14 +331,19 @@ $color-primary-500: #0070f3;  // New standard
 ## Updated Decisions Summary
 
 | Question | Decision | Phase | Locked |
+
 |----------|----------|-------|--------|
 | **1. SASS Compiler** | Use `sass` (Dart) | MVP (1) | ✅ |
+
 | **2. JS Token Export** | Yes, Phase 2 | 2 | ✅ |
 | **3. Component Scoping** | Global SCSS (Phase 1) | 1 | ✅ |
+
 | **4. Deprecation** | Comments + migration guide | 1 | ✅ |
 | **5. Live Site Reference** | Yes, capture before migration | 1 | ✅ LOCKED (Dec 9) |
+
 | **6. Design Drift Handling** | Align GitHub to live production | 1–2 | ✅ LOCKED (Dec 9) |
 | **7. Page Creation** | Parallel (new + existing) | 2 | ✅ LOCKED (Dec 9) |
+
 | **8. Responsive + Animation** | Full inspection in Phase 1 audit | 1 | ✅ LOCKED (Dec 9) |
 
 ---

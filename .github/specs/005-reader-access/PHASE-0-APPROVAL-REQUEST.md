@@ -1,7 +1,7 @@
 # Phase 0 Owner Approval Request
 ## Reader Access (Spec 005) — Blocking Decisions RA-T006, RA-T007, RA-T009
 
-**Date**: 2026-11-19 | **Status**: Awaiting approval to unblock Phase 1 | **For**: @ashley
+| **Date**: 2026-11-19 | **Status**: Awaiting approval to unblock Phase 1 | **For**: @ashley |
 
 ---
 
@@ -52,10 +52,13 @@ Phase 8 Convergence is complete: Constitution Amendment (RA-T053) ✓ and chapte
 **What needs approval**:
 
 | Item | Decision Needed | Impact on Phase 1–7 |
+
 | --- | --- | --- |
 | **Edition manifest** | Which chapters/sections comprise the "complete shorter website edition"? | Phase 2 (RA-T027 reads manifest) + Phase 3 (RA-T035 serves chapters) |
+
 | **Manuscript source revision** | Exact Git commit/branch + which files are authoritative? | Baseline for all chapter bundling decisions |
 | **Rights & credits** | Author, copyright, any third-party content rights? | RA-010 requirement; delivery must be truthful |
+
 | **Publication authority** | Who approves which chapters go live and when? | Workflow for staged chapter releases per "Early release" decision |
 
 **Option A (Recommended)**: Provide edition manifest now (list of approved chapters)
@@ -94,10 +97,13 @@ Phase 8 Convergence is complete: Constitution Amendment (RA-T053) ✓ and chapte
 **Still Unresolved**:
 
 | Item | Decision Needed | Affects |
+
 | --- | --- | --- |
 | **Renewal duration** | Exactly how many days within the 30-day upper bound? (e.g., 28d, 30d) | RA-T034, RA-T041 (renew logic) + user experience (session persistence) |
+
 | **Recovery duration & start** | How long does a recovered session last? When does the timer start? (e.g., 7d from last auth, 30d from first recovery, no limit?) | RA-T048 (recovery implementation) + Phase 6 testability |
 | **Resend cooldown** | Minimum time between requesting new codes? (e.g., no cooldown, 60s, 5m) | Abuse control; Phase 1 (RA-T020 adds Mailgun SDK) |
+
 | **Request-rate limits** | Max codes per email/IP per timeframe? (e.g., 10/day, 3/hour) | Abuse control; infrastructure design |
 | **Revocation** | Can you revoke an active session before its expiry? How? Admin only or user-initiated? | RA-009 requirement; Phase 7 cleanup (RA-T050) |
 
@@ -109,8 +115,10 @@ Phase 8 Convergence is complete: Constitution Amendment (RA-T053) ✓ and chapte
 - Revocation: **User-initiated via sign-out only** (simpler; sign-out already clears server session)
 
 | Sub-Option | Rationale |
+
 | --- | --- |
 | **A1 (Lenient)** | Longer durations (30d renewal + 30d recovery); higher rate limit (20/day); manual admin revocation available | Pro: User-friendly; Con: Higher operational/security burden |
+
 | **A2 (Balanced)** | 30d + 30d; 10/day; sign-out only (Recommended) | Pro: Clear, low-ops, familiar model; Con: No manual revocation if abuse detected |
 | **A3 (Strict)** | 14d renewal; 7d recovery; 5/day; admin revocation required | Pro: Stricter abuse controls; Con: Frequent re-auth friction |
 
@@ -140,10 +148,13 @@ Phase 8 Convergence is complete: Constitution Amendment (RA-T053) ✓ and chapte
 **What needs approval**:
 
 | Item | Decision Needed | Consequence |
+
 | --- | --- | --- |
 | **Privacy reviewer** | Who reviews the privacy notice for accuracy and compliance? (e.g., Ash, external legal counsel, internal privacy team) | Phase 1 (RA-T021 visitor copy) must include the reviewed notice |
+
 | **Privacy notice** | Exact wording disclosed to readers (e.g., "Your email and access history are stored for 12 months and then deleted" + data controller, processor, rights disclosure) | RA-008 (feedback states); RA-T036 (form UI) |
 | **Data controller & processor** | Who is responsible for the data? (Ash/This One Time = controller; Netlify/Mailgun = processors) | Privacy notice must name them per GDPR/privacy law |
+
 | **Support-access disclosure** | Can support/admin access reader records for debugging? (e.g., yes, with audit log; no, never) | Phase 7 (RA-T051 verification) + operational procedures |
 | **Deletion procedure** | How are records deleted after 12 months? (e.g., automated Netlify Blobs cleanup, manual export+delete, Brevo API call) | Phase 7 (RA-T050 retention.ts scheduled function) |
 
@@ -155,8 +166,10 @@ Phase 8 Convergence is complete: Constitution Amendment (RA-T053) ✓ and chapte
 - **Deletion**: Scheduled application cleanup after 12 months (checks last authenticated-use timestamp, deletes inactive records, revokes future access); Brevo newsletter deletion is separate
 
 | Sub-Option | Trade-off |
+
 | --- | --- |
 | **A1 (Lightweight)** | Ash reviews notice; support access logged; automated deletion | Pro: Moves fast; Con: Requires audit logging setup (small effort) |
+
 | **A2 (Formal)** | External legal review; strict support access (admin only, Ash approval per access); manual deletion audit | Pro: Higher compliance confidence; Con: Slower to launch, higher ops burden |
 
 **Option B**: Defer privacy review to Phase 7 (RA-T049–RA-T051)
@@ -186,14 +199,19 @@ Phase 8 Convergence is complete: Constitution Amendment (RA-T053) ✓ and chapte
 ## Summary Table: What Needs Your Decision
 
 | Task | Category | Current State | Decision Needed |
+
 | --- | --- | --- | --- |
 | **RA-T006** | Manuscript | Chapters in `src/content/book/`; will move to `netlify/functions/protected-content/` | Edition manifest, source revision, rights, credits, publication authority |
+
 | **RA-T007a** | Renewal duration | Up to 30d decided; exact amount open | 30d (recommended) or other (12d, 14d, 20d, 28d?) |
 | **RA-T007b** | Recovery duration | No decision yet | 30d from last auth (recommended) or other? |
+
 | **RA-T007c** | Resend cooldown | No decision yet | 60s (recommended) or other? |
 | **RA-T007d** | Request-rate limit | No decision yet | 10/day per email (recommended) or other? |
+
 | **RA-T007e** | Revocation | No decision yet | Sign-out only (recommended) or admin revocation? |
 | **RA-T009a** | Privacy reviewer | None yet | Ash (recommended) or external counsel? |
+
 | **RA-T009b** | Support access | None yet | Audit log only (recommended) or other? |
 | **RA-T009c** | Deletion procedure | None yet | Automated Netlify TTL (recommended) or manual? |
 
@@ -239,8 +257,7 @@ RA-T007: Renewal duration = 30 days
 RA-T009: Privacy reviewer = Ash (product owner)
          Support access = Ash sole authorized operator; all access logged
          Deletion procedure = Scheduled application cleanup (check last auth, delete 12m inactive, revoke access)
-```
-
+```text
 ---
 
 ## Phase 0 Owner Approvals (Recorded 2026-11-19)
@@ -250,7 +267,7 @@ RA-T009: Privacy reviewer = Ash (product owner)
 **RA-T006: Edition Manuscript & Publication Authority** ✅
 - Edition manifest: Chapters 1-4 (01-part-1-early-life through 04-part-4-contentment)
 - Source revision: main branch
-- Rights: Author: Ash Shaw | Copyright: 2026 This One Time | Third-party: None
+| - Rights: Author: Ash Shaw | Copyright: 2026 This One Time | Third-party: None |
 - Publication authority: Ash approves each chapter; staged chapter releases
 
 **RA-T007: Recovery & Renewal Mechanics + Abuse Controls** ✅

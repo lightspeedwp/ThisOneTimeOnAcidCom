@@ -59,7 +59,7 @@ Analyze all existing CSS across the codebase and create a mapping of old CSS pat
 **Labels:** `phase-1`, `m2.1`, `team-a`, `audit`
 
 **Acceptance Notes:**
-- Run `find src -name "_.css" -o -name "_.scss" | wc -l` to count files
+| - Run `find src -name "_.css" -o -name "_.scss" | wc -l` to count files |
 - Sample 5–10 files for detailed analysis
 - Document 3+ "gotchas" (e.g., MUI theme overrides, Emotion.js usage)
 
@@ -148,8 +148,7 @@ Update all global CSS files to use design system tokens instead of hardcoded val
 npm run lint:css:check  # Must pass
 npm test                # 1169 tests passing
 npm run build           # Build succeeds
-```
-
+```text
 ---
 
 ### Task 1.4: Component Styles & MUI Overrides
@@ -226,8 +225,7 @@ npm test                     # All tests
 npm run lint:css:check       # Linting
 npm run build                # Build
 npm run audit:tokens         # Token audit (if exists)
-```
-
+```text
 **Labels:** `phase-1`, `m2.1`, `team-a`, `qa`, `validation`
 
 ---
@@ -315,8 +313,7 @@ npm run lint:css:check
 npm test  # Related tests passing
 # Manual: Toggle theme, test on 4 breakpoints
 # Manual: Run axe DevTools browser extension
-```
-
+```text
 ---
 
 ### Task 2.3: Migrate Legal/* Pages
@@ -843,17 +840,19 @@ npm run build
 ## Labels
 
 `phase-X`, `m2.Y`, `team-a` / `team-b`, `tier-1` / `tier-2`, `page`, `qa`, etc.
-```
-
+```text
 ---
 
 ## Task Summary
 
 | Phase | Task Count | Hours | Duration | Owner |
+
 |-------|-----------|-------|----------|-------|
 | **Phase 1** | 6 | 20–28h | 1 week | Team A |
+
 | **Phase 2A** | 15 | 60–70h | 3 weeks | Team A |
 | **Phase 2B** | 15 | 60–75h | 3 weeks | Team B |
+
 | **Phase 3** | 5 | 8–10h | 1 week | A + B |
 | **TOTAL** | **41** | **148–183h** | **5 weeks** | — |
 
@@ -886,8 +885,7 @@ gh issue create --title "[M2.1] CSS Audit: Map existing CSS to design tokens" \
   --body "..." \
   --labels "phase-1,m2.1,team-a,audit" \
   --assignee @team-a-lead
-```
-
+```text
 **All 41 tasks:** Ready to assign to Team A lead + Team B lead
 
 ---

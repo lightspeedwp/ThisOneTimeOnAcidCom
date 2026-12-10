@@ -43,7 +43,7 @@
 
 - [x] T006 Implement Session storage adapter methods in `netlify/lib/reader-access/store.ts`:
   - `storeSession(session: Session): Promise<void>`
-  - `getSession(email, deviceId): Promise<Session | null>`
+| - `getSession(email, deviceId): Promise<Session | null>` |
   - `updateSession(email, deviceId, partial): Promise<Session>`
   - `deleteSession(email, deviceId): Promise<void>`
   - Use key format: `session:${email}:${deviceId}` with strong consistency
@@ -54,7 +54,7 @@
   - `terminateSession(email, deviceId): Promise<void>` (set terminatedAt, mark as terminated)
 - [x] T008 Create session cookie utilities in `netlify/lib/reader-access/session-cookie.ts`:
   - `createSessionCookie(sessionId, options): string` (HttpOnly, Secure, SameSite=Lax flags)
-  - `parseSessionCookie(request): string | null` (extract sessionId from request cookies)
+| - `parseSessionCookie(request): string | null` (extract sessionId from request cookies) |
   - `clearSessionCookie(): string` (Max-Age=0 to clear)
 - [x] T009 Implement session validation middleware in `netlify/lib/reader-access/session-middleware.ts`:
   - Extract sessionToken from cookie
@@ -330,11 +330,15 @@
   - Call: terminateSession(email, deviceId)
   - Return 200 OK with response:
 ```json
-    {
+```text
+{
+```text
       "status": "logged_out",
       "message": "Session terminated. You have been signed out."
-    }
-```
+```text
+}
+```text
+```text
   - Response includes Set-Cookie: sessionToken=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0
 - [x] T060 [US5] Add logout logging in `reader-session-logout.ts`:
   - Log: "Session logout: email, terminatedAt, ipAddress"
@@ -348,7 +352,7 @@
   - Next request with same token → 401
   - No session resurrection (new login required)
 - [x] T063 [US5] Add error response standardization in `netlify/lib/reader-access/responses.ts`:
-  - Unauthorized responses: { error: "unauthorized", reason: "expired_session|terminated_session|invalid_session", action: "reverify_email" }
+| - Unauthorized responses: { error: "unauthorized", reason: "expired_session|terminated_session|invalid_session", action: "reverify_email" } |
   - Consistent error format across all endpoints
 
 **Checkpoint: User Story 5 Complete**
@@ -482,8 +486,7 @@ Day 3-5:   US1 (Dev A)
            US5 (Dev E)
 Day 5-6:   Polish & Testing [2 devs]
 Day 6-7:   Final validation & deployment prep
-```
-
+```text
 With 2 developers: Sequential phases, ~3-4 weeks total
 With 5 developers: Parallel phases, ~2-3 weeks total
 
@@ -518,12 +521,16 @@ Each story is independently valuable and can be deployed without breaking prior 
 After each phase, run quickstart.md validation scenarios:
 
 | Phase | User Stories | Quickstart Scenarios | Status |
+
 |-------|--------------|----------------------|--------|
 | Phase 3 | US1 | 1-2 (Create, Persist) | ✅ |
+
 | Phase 4 | US1-2 | 1-4 (Renewal, Expiry) | ✅ |
 | Phase 5 | US1-3 | 7 (Activity Tracking) | ✅ |
+
 | Phase 6 | US1-4 | 6 (Device Limits) | ✅ |
 | Phase 7 | US1-5 | 4-5 (Logout, Expiry) | ✅ |
+
 | Phase 8 | All | 8-9 (Security, Cookies) | ✅ |
 
 ---
@@ -615,7 +622,7 @@ After each phase, run quickstart.md validation scenarios:
 ### User Story 5 Implementation Enhancements
 
 - [x] T107 [US5] Verify logout endpoint exists in `netlify/functions/reader-session-logout.ts` (or reader-session.ts DELETE method); ensure Set-Cookie header clears sessionToken with Max-Age=0, HttpOnly, Secure, SameSite=Lax flags
-- [x] T108 [US5] Add error response standardization in `netlify/lib/reader-access/responses.ts`: standardize unauthorized error format to `{ error: "unauthorized", reason: "expired_session|terminated_session|invalid_session", action: "reverify_email" }`
+| - [x] T108 [US5] Add error response standardization in `netlify/lib/reader-access/responses.ts`: standardize unauthorized error format to `{ error: "unauthorized", reason: "expired_session|terminated_session|invalid_session", action: "reverify_email" }` |
 
 ### Security Hardening & Polish (Phase 8 Completion)
 

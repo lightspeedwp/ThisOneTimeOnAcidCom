@@ -1,6 +1,6 @@
 # Implementation Plan: Repository Governance Layout & Agentic Workflows
 
-**Branch**: `epic/repo-governance-toa-241` | **Date**: 2026-10-17 | **Spec**:
+| **Branch**: `epic/repo-governance-toa-241` | **Date**: 2026-10-17 | **Spec**: |
 `.github/specs/001-repo-governance-layout-and-agentic-workflows/spec.md`
 
 **Input**: Feature specification from
@@ -92,8 +92,7 @@ protected-file contracts or testing baselines.
 └── tasks.md # Phase 2 output (/speckit.tasks command - NOT created by
 /speckit.plan)
 
-```
-
+```text
 ### Governance Artefacts & Configuration (repository + .github control plane)
 
 **Specification & Planning Documentation**:
@@ -108,10 +107,11 @@ protected-file contracts or testing baselines.
 ├── quickstart.md           # Phase 1: Validation runbook
 ├── tasks.md                # Phase 2: Actionable task decomposition
 └── checklists/
-    └── requirements.md     # QA checklist (20 issues, 28 requirements)
+```text
+└── requirements.md     # QA checklist (20 issues, 28 requirements)
+```text
 
-```
-
+```text
 **Implementation Targets** (existing paths to configure/migrate):
 
 ```text
@@ -143,8 +143,7 @@ scripts/                     # Build/validation scripts (existing, keep at root)
 tests/                       # Test files (colocate with modules or dedicated)
 src/, content/, public/, etc. (application source, preserved unchanged)
 
-```
-
+```text
 **Structure Decision**: Repository-local configuration (`.github/`, `.specify/`,
 `.claude/`) plus root scripts remain as-is. Five workstreams will update
 specific files (workflows, templates, Spec Kit paths, agent specs) without
@@ -158,8 +157,10 @@ and targeting different branches.
 ### Active PRs
 
 | PR | Branch | Base | Status | Content | Merge Blocker |
+
 | --- | --- | --- | --- | --- | --- |
 | #301 | `feat/governance-decisions-implement` | `develop` | ⏳ Open (not draft) | Foundation: CODEOWNERS, branch protection, Node.js pinning, Jest ESM fix, Tailwind removal | **Merge conflicts** + acceptance criteria unchecked |
+
 | #318 | `claude/cool-keller-y1ebyr` | `main` | ❌ DRAFT, **WRONG BASE** | Phase 1 workflows (8 workflows, 39,080 additions) | Targets `main` instead of `develop`; superseded by #319 |
 | #319 | `feat/phase1-governance-workflows` | `develop` | ⏳ DRAFT | Phase 1 workflows (8 workflows, 1,919 additions) + lefthook | **9 workflow implementation errors** (see below) |
 
@@ -201,14 +202,19 @@ Failing to resolve these errors will break CI for all subsequent PRs.
 The 9 Phase 1 workflows require corrections before CI passes:
 
 | Workflow | Error | Severity | Fix |
+
 | ---------- | ------- | ---------- | ----- |
 | `lint.yml` | `\ | \ | true` contradicts `continue-on-error: true` | **HIGH** | Remove `\ | \ | true` operators; let `continue-on-error` handle flow control |
+
 | `tests.yml` | `continue-on-error: true` suppresses Jest/Playwright failures | **CRITICAL** | Remove `continue-on-error` from Jest and browser-install steps |
 | `documentation.yml` | References missing npm scripts (`lint:md`, `validate:frontmatter`) | **HIGH** | Verify scripts exist in package.json OR replace with direct commands |
+
 | `workflow-lint.yml` | Python YAML validation assumes PyYAML installed | **HIGH** | Add `python3 -m pip install pyyaml` before validation |
 | `branch-name-validation.yml` | Unclear exit code/output coordination | **MEDIUM** | Verify script exits with code 1 on invalid names, code 0 on valid |
+
 | `locked-files-guard.yml` | Silent failure on git diff (no error checking) | **CRITICAL** | Add error check before using git diff output |
 | `changelog-unified.yml` | Git diff may fail on shallow clones | **MEDIUM** | Add `fetch-depth: 0` to checkout; add error handling |
+
 | `labeling-unified.yml` | No rate limiting on API calls | **MEDIUM** | Add error handling for API 403/404 responses |
 | `pr-template-routing.yml` | No validation that template file exists | **LOW** | Add file existence check before routing |
 
@@ -225,6 +231,8 @@ After PRs merge:
 > **Fill ONLY if Constitution Check has violations that must be justified**
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
+
 | ----------- | ------------ | ------------------------------------- |
 | [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
+
 | [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |

@@ -20,10 +20,13 @@ Figma Make automated execution is **NOT available**. The prompts below specify e
 ### Design Components to Create
 
 | Component              | States                                    | Reference                              |
+
 | ---------------------- | ----------------------------------------- | -------------------------------------- |
 | Email Template Mockup  | (single)                                  | Copy approved by Ash 2026-11-13        |
+
 | Email Entry Form       | default, focused, error                   | Label + placeholder specified          |
 | Code Entry Form        | default, focused, error, loading, success | 6-char input with states               |
+
 | Success Confirmation   | (single)                                  | "Access confirmed. You can now read."  |
 | Newsletter CTA Section | (single)                                  | Separate from verification, Brevo link |
 
@@ -38,7 +41,9 @@ Hi,
 
 Here's your reading code for This One Time On Acid:
 
-    [CODE]
+```text
+[CODE]
+```text
 
 Enter it on the site to start reading.
 It works once and expires 10 minutes after it was sent.
@@ -46,8 +51,7 @@ It works once and expires 10 minutes after it was sent.
 Didn't ask for this? You can ignore this email.
 
 — Ash
-```
-
+```text
 **Email Form Label**: "Enter your email address"
 **Email Form Placeholder**: "you@example.com"
 **Email Form Button**: "Send Code"
@@ -93,10 +97,13 @@ Didn't ask for this? You can ignore this email.
 ### Design Components to Create
 
 | Component | States | Reference |
+
 | --- | --- | --- |
 | Recovery Success | (single) | "Access restored from previous session" |
+
 | Session Expired | (single) | "Session expired — 30 days elapsed" |
 | Invalid Session | (single) | "Session invalid — requires re-verification" |
+
 | Race Condition | (single with loader) | "Access being restored... Please wait" |
 
 ### Exact Logic to Document
@@ -127,8 +134,10 @@ Didn't ask for this? You can ignore this email.
 ### Decision Integration
 
 | Decision | Applied To | Details |
+
 | --- | --- | --- |
 | **Decision 1** | Race condition handling | Recovery takes precedence; cancel fresh verification if recovery succeeds |
+
 | **Decision 2** | Session lifetime | 30-day absolute expiry from initial verification; recovery refreshes cannot extend it |
 | **Decision 5** | Manuscript scenario | Integrates with Chapter 1 live; other chapters pending approval |
 
@@ -150,10 +159,13 @@ Didn't ask for this? You can ignore this email.
 ### Design Components to Create
 
 | Error Type | Form State | Message |
+
 | --- | --- | --- |
 | **Invalid Code** | Error border + text | "Invalid code. Please check and try again." |
+
 | **Code Expired** | Error border + text | "Code expired — it was valid for 10 minutes from when it was generated." |
 | **Rate Limited** | Disabled + timer | "Too many failed attempts. Please try again in 15 minutes." |
+
 | **Server Error** | Disabled input + enabled retry | "We're having trouble verifying your code. Please try again in a moment." |
 | **Session Conflict** | Loading indicator | "Access being restored from previous session. Please wait..." |
 
@@ -206,10 +218,13 @@ Didn't ask for this? You can ignore this email.
 ## Execution Timeline
 
 | Phase | Prompt | Timeline | Designer |
+
 | --- | --- | --- | --- |
 | **A** | 3A: Reader Access Copy & Forms | 15–20 min | [Assign] |
+
 | **A** | 3B: Recovery Flows | 15–20 min | [Assign] (can run parallel) |
 | **A** | 3C: Error States | 15–20 min | [Assign] (can run parallel) |
+
 | **B** | Integration into Spec 005 | (after 3A/3B/3C) | Development team |
 
 **Wall Clock Time**: 15–20 minutes (parallel execution of 3A, 3B, 3C)
@@ -244,13 +259,13 @@ Didn't ask for this? You can ignore this email.
 
 ## Sign-Off
 
-**Designer Name**: ___________________
-**Date Completed**: ___________________
+**Designer Name**: _________________**
+**Date Completed**: **_________________
 **Acceptance Criteria**: ☐ All pass
 **Figma Export**: ☐ Ready for development integration
 
 ---
 
-**Version**: 1.0.0 | **Status**: Ready for Manual Design Work | **Date**: 2026-11-19
+| **Version**: 1.0.0 | **Status**: Ready for Manual Design Work | **Date**: 2026-11-19 |
 
 ```text`

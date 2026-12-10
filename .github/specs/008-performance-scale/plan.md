@@ -11,12 +11,16 @@
 Spec 008 cascades from Specs 005–007 locked decisions. Work is organized by subsystem (storage, email, sessions, reader performance, monitoring), with internal dependencies but parallelizable against other specs.
 
 | Phase | Focus | Duration | Dependencies | Effort |
+
 |-------|-------|----------|--------------|--------|
 | **P1** | Storage & Query Optimization | W1–W2 | Spec 005 merged | 24h |
+
 | **P2** | Email Delivery & Reliability | W2–W3 | Spec 005 merged, Resend account | 16h |
 | **P3** | Session Scalability & Cleanup | W2–W4 | Spec 006 implementation | 32h |
+
 | **P4** | Reader Performance & CDN | W3–W5 | Spec 007 implementation | 28h |
 | **P5** | Monitoring, Alerting & Dashboards | W4–W6 | P1–P4 instrumentation | 12h |
+
 | **P6** | Load Testing & Validation | W5–W6 | P1–P5 complete | 8h |
 
 ---
@@ -396,8 +400,7 @@ P6: Load Testing & Validation (W5–W6) [depends on P1–P5]
 P2: Email Delivery (W2–W3) [independent]
 
 P4: Reader Performance & CDN (W3–W5) [depends on Spec 007]
-```
-
+```text
 **Critical path**: P1 → P3 → P5 → P6 (8 weeks if sequential, but P2 & P4 parallel)
 
 **Parallelization**:
@@ -409,12 +412,16 @@ P4: Reader Performance & CDN (W3–W5) [depends on Spec 007]
 ## Risk Assessment & Mitigation
 
 | Risk | Impact | Likelihood | Mitigation |
+
 |------|--------|------------|-----------|
 | Session query latency > 100ms p95 | High | Medium | Load test before launch (P6) |
+
 | Blobs quota exceeded | High | Medium | Monitor quota, cleanup strategy, alert at 80%+ |
 | Email delivery SLA missed | High | Low | Fallback strategy, rate limiting, Resend account limits verified |
+
 | Core Web Vitals targets missed | Medium | Medium | Lighthouse audit, mobile 4G testing, asset optimization |
 | Cascading failures under load | Medium | Low | Staged rollout, fallback strategies, rate limiting |
+
 | Instrumentation overhead | Low | Low | Timing tests, overhead < 50ms acceptable |
 | Alert fatigue | Medium | Medium | Tuned thresholds based on baseline, avoid false positives |
 
@@ -423,12 +430,16 @@ P4: Reader Performance & CDN (W3–W5) [depends on Spec 007]
 ## Timeline & Effort Summary
 
 | Phase | Duration | Effort | Parallel Possible |
+
 |-------|----------|--------|------------------|
 | P1 | W1–W2 | 24h | No (critical path) |
+
 | P2 | W2–W3 | 16h | Yes (with P1 end) |
 | P3 | W2–W4 | 32h | Partial (depends on P1) |
+
 | P4 | W3–W5 | 28h | Yes (depends on Spec 007) |
 | P5 | W4–W6 | 12h | Partial (depends on P1–P4) |
+
 | P6 | W5–W6 | 8h | No (depends on P1–P5) |
 | **Total** | **6 weeks** | **120h** | **50% parallelizable** |
 

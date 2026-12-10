@@ -1,12 +1,16 @@
 # Collaboration Tools Specification
 
 | Field | Value |
+
 | --- | --- |
 | Specification ID | 007 |
+
 | Feature | Collaboration Tools |
 | Status | Pre-specification (cascade clarification phase) |
+
 | Owner | Ash; This One Time on Acid personal book project |
 | Upstream Dependencies | Spec 005 (Reader Access), Spec 006 (Session Management) |
+
 | Created | 2026-12-03 |
 | Language | UK English |
 

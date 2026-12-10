@@ -172,9 +172,10 @@ src/admin/
 │   ├── auth-storage.ts            (Phase 2a - T012)
 │   └── mediaApiClient.ts          (Phase 2a - T013)
 └── types/
-    └── validation.ts              (Phase 2a - T014)
-```
-
+```text
+└── validation.ts              (Phase 2a - T014)
+```text
+```text
 ### Testing Infrastructure Proven ✅
 
 - **Vitest + jsdom:** Working well for browser-based UI tests
@@ -231,14 +232,19 @@ src/admin/
 ## Metrics Summary
 
 | Metric | Phase 2a | Phase 2b | Combined |
+
 |--------|----------|----------|----------|
 | Commits | 5 | 6 | 11 |
+
 | Test Cases | 57 (unit) | 30 (integration) + 29 (error) + 53 (accessibility) | 100+ total |
 | Coverage | 100% (auth storage) | 100% (critical paths) | >80% overall |
+
 | Build Time | ~3s | ~2s | ~3s |
 | Bundle Size | ~622 KB (index-Cwcjuav5.js) | Same | 622 KB |
+
 | CI Status | ✅ All green | ✅ All green | ✅ All green |
 | Accessibility | Foundation | Full WCAG AA | WCAG 2.2 AA |
+
 | Deployment | Vercel preview | Vercel preview | Production-ready |
 
 ---

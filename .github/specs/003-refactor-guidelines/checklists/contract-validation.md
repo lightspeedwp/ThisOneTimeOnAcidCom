@@ -4,7 +4,7 @@
 
 **Validation Method:** Unit tests for contract consistency and completeness
 
-**Created:** 2026-10-25 | **Reviewer:** [Owner/Team]
+| **Created:** 2026-10-25 | **Reviewer:** [Owner/Team] |
 
 ---
 
@@ -169,11 +169,11 @@
 **Checklist Status:**
 - **Consistency:** 0 of 65 items verified — pending
 - **Blocking Issues:** Unresolved — see blockers above; further assessment pending
-- **Non-Blocking Recommendations:** ___ (logged for future reference)
+- **Non-Blocking Recommendations:** _** (logged for future reference)
 - **Approved for Phase 2:** No — pending validation, scope reconciliation, and owner decisions
 
-**Reviewer:** ________________________  **Date:** __________
+**Reviewer:** **____________________**  **Date:** **________
 
 ---
 
-_Checklist template: Contract Validation | Part of TOA-358 Requirements-Quality Validation_
+| _Checklist template: Contract Validation | Part of TOA-358 Requirements-Quality Validation_ |

@@ -23,12 +23,16 @@ Final refinements before production deployment across three domains:
 ### Target Breakpoints
 
 | Breakpoint | Device | Width | Focus |
+
 |------------|--------|-------|-------|
 | **XS** | Mobile (old) | 320px | Text readability, touch targets |
+
 | **SM** | Mobile (modern) | 375px | iOS viewport, single column |
 | **MD** | Tablet portrait | 768px | Two-column layouts (HeaderV2 breakpoint) |
+
 | **LG** | Tablet landscape | 1024px | Three-column potential |
 | **XL** | Desktop | 1280px | Full-width layouts |
+
 | **2XL** | Large desktop | 1920px+ | Whitespace management |
 
 ### Key Components to Validate
@@ -60,18 +64,23 @@ Final refinements before production deployment across three domains:
 ### Core Web Vitals (CWV) Targets
 
 | Metric | Target | Current | Status |
+
 |--------|--------|---------|--------|
 | **LCP** (Largest Contentful Paint) | ≤ 2.5s | TBD | 🔵 To measure |
+
 | **CLS** (Cumulative Layout Shift) | ≤ 0.1 | TBD | 🔵 To measure |
 | **INP** (Interaction to Next Paint) | ≤ 200ms | TBD | 🔵 To measure |
 
 ### Build Metrics
 
 | Metric | Baseline | Target | Current |
+
 |--------|----------|--------|---------|
 | Build time | — | < 5s | **3.04s** ✅ |
+
 | Bundle size (index.js) | — | < 500kb | **622.37 kB** ⚠️ |
 | Gzip size (index.js) | — | < 200kb | **199.47 kB** ✅ |
+
 | Test suite | — | < 20s | **~13.35s** ✅ |
 
 ### Performance Validation Checklist
@@ -106,12 +115,16 @@ Level AAA (highest conformance) across:
 ### Key Components to Audit
 
 | Component | Priority | Status | Notes |
+
 |-----------|----------|--------|-------|
 | HeaderV2 (navigation) | 🔴 P1 | TBD | 8-item menu, focus indicators |
+
 | ReaderAccessForm | 🔴 P1 | TBD | Form labels, error messages |
 | EbookPage (content) | 🔴 P1 | TBD | Chapter headings, link contrast |
+
 | Design tokens (colors) | 🔴 P1 | TBD | Palette contrast (9-color baseline) |
 | NewsletterPage | 🟡 P2 | TBD | Form similar to reader access |
+
 | BookSite cards | 🟡 P2 | TBD | Card grid, touch interaction |
 | StyleGuidePage | 🟡 P2 | TBD | Design system documentation |
 
@@ -193,8 +206,10 @@ Level AAA (highest conformance) across:
 ## Success Criteria
 
 | Domain | Criterion | Metric |
+
 |--------|-----------|--------|
 | **Responsive** | All breakpoints render without horizontal scroll | 6/6 breakpoints ✅ |
+
 | **Performance** | Lighthouse score (mobile) ≥ 85 | Score ≥ 85 |
 | **A11y** | WCAG 2.2 AAA compliance | 0 critical, ≤ 3 minor findings |
 
@@ -216,8 +231,7 @@ git commit -m "Phase C: Domain 1 - Responsive Design Validation
 
 Tests: tests/e2e/responsive-design.spec.ts
 Evidence: exports/responsive-design-report.md"
-```
-
+```text
 ---
 
 ## Next Steps

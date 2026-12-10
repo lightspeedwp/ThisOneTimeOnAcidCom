@@ -45,8 +45,7 @@ lint-css:
     - name: Run CSS/SCSS linting (Token Enforcement)
       run: npm run lint:css:check
       continue-on-error: false
-```
-
+```text
 **Verification:**
 - ✅ Workflow syntax valid (checked with GitHub UI)
 - ✅ Job will run on all PRs and pushes to main
@@ -70,13 +69,14 @@ lint-css:
 ```yaml
 pre-commit:
   commands:
-    css-tokens:
+```text
+css-tokens:
+```text
       glob: 'src/*_/_.{css,scss}'
       run: npx stylelint {staged_files}
       stage_fixed: true
       description: 'Enforce CSS/SCSS token compliance'
-```
-
+```text
 **Verification:**
 - ✅ Lefthook installed via `npm ci`
 - ✅ Hooks synced to git: `✔️(pre-push, pre-commit)`
@@ -115,24 +115,21 @@ pre-commit:
   color: #000; // Hardcoded black
   background: #ffffff; // Hardcoded white
 }
-```
-
+```text
 **Expected:** Linter detects both violations
 **Result:** ✅ **PASSED**
 
 ```text
    7:3  ×  Color value must reference a $color-* token (got: #000)
    8:3  ×  Color value must reference a $color-* token (got: #ffffff)
-```
-
+```text
 **Fix applied:**
 ```scss
 .test-valid-color {
   color: $color-deepest-dark;
   background: $color-warm-cream;
 }
-```
-
+```text
 **Result:** ✅ **PASSED** — Linter accepts token-based values
 
 ---
@@ -146,8 +143,7 @@ pre-commit:
   padding: 2rem 1.5rem; // Hardcoded padding
   gap: 0.5rem; // Hardcoded gap
 }
-```
-
+```text
 **Expected:** Linter detects all three violations
 **Result:** ✅ **PASSED**
 
@@ -155,8 +151,7 @@ pre-commit:
   13:3  ×  Spacing value must reference a $spacing-* token (got: 1rem)
   14:3  ×  Spacing value must reference a $spacing-* token (got: 2rem 1.5rem)
   15:3  ×  Spacing value must reference a $spacing-* token (got: 0.5rem)
-```
-
+```text
 **Fix applied:**
 ```scss
 .test-valid-spacing {
@@ -164,8 +159,7 @@ pre-commit:
   padding: $spacing-lg $spacing-base;
   gap: $spacing-sm;
 }
-```
-
+```text
 **Result:** ✅ **PASSED** — Linter accepts token-based values
 
 ---
@@ -178,24 +172,21 @@ pre-commit:
   font-size: 16px; // Hardcoded size
   line-height: 1.5rem; // Hardcoded line-height
 }
-```
-
+```text
 **Expected:** Linter detects both violations
 **Result:** ✅ **PASSED**
 
 ```text
   20:3  ×  Font size must reference a $font-size-* token (got: 16px)
   21:3  ×  Font size must reference a $font-size-* token (got: 1.5rem)
-```
-
+```text
 **Fix applied:**
 ```scss
 .test-valid-font-size {
   font-size: $font-size-base;
   line-height: $font-size-sm;
 }
-```
-
+```text
 **Result:** ✅ **PASSED** — Linter accepts token-based values
 
 ---
@@ -209,8 +200,7 @@ pre-commit:
   padding: 12px; // Hardcoded spacing
   font-size: 14px; // Hardcoded font size
 }
-```
-
+```text
 **Expected:** Linter detects all three violations
 **Result:** ✅ **PASSED**
 
@@ -218,8 +208,7 @@ pre-commit:
   26:3  ×  Color value must reference a $color-* token (got: #333)
   27:3  ×  Spacing value must reference a $spacing-* token (got: 12px)
   28:3  ×  Font size must reference a $font-size-* token (got: 14px)
-```
-
+```text
 **Fix applied:**
 ```scss
 .test-valid-mixed {
@@ -227,8 +216,7 @@ pre-commit:
   padding: $spacing-sm;
   font-size: $font-size-xs;
 }
-```
-
+```text
 **Result:** ✅ **PASSED** — Linter accepts token-based values
 
 ---
@@ -249,8 +237,7 @@ css-tokens ✗
 × 9 problems (9 errors, 0 warnings)
 
 [commit blocked]
-```
-
+```text
 **Next step:** Remove violations and retry commit
 
 **After fix:**
@@ -278,8 +265,7 @@ Lint CSS/SCSS (Token Enforcement)
 
   Exit code: 2
   CI workflow FAILED ✗
-```
-
+```text
 ---
 
 ## Quality Gate Validation

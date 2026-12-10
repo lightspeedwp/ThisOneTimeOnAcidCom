@@ -8,8 +8,10 @@
 ## Phase 2 Deliverables Status
 
 | Milestone | Deliverable | Status | File |
+
 |-----------|-------------|--------|------|
 | M2.1 | Automated violation detection script | ✅ COMPLETE | `scripts/token-audit.js` |
+
 | M2.2 | Violation audit & analysis report | ✅ COMPLETE | `exports/violation-audit-report-m22.md` |
 | M2.3 | Triage spreadsheet & task backlog | ✅ COMPLETE | `exports/violation-triage.csv` |
 
@@ -170,10 +172,13 @@ The following files were **intentionally excluded** from Phase 1 enforcement:
 ## Success Metrics Going Forward
 
 | Metric | Phase 1 | Phase 2 | Phase 3 Target |
+
 |--------|---------|---------|---|
 | Total violations | Unknown (pre-audit) | 0 | <5 |
+
 | Files enforced | ~10-15 SCSS | ~160 CSS/SCSS | 100% |
 | Token coverage | ~40-50% | ~50% (Phase 1 only) | >98% |
+
 | Linting compliance | Pre-commit only | Pre-commit + audit | Pre-commit + CI/CD |
 | Developer adoption | Unknown | TBD (post-M1.5) | >90% |
 
@@ -232,8 +237,7 @@ Phase 3 (Refactoring): Dec 7–10 ⏳
 Phase 4 (CI/CD): Dec 11–13 ⏳
 Phase 5 (Validation): Dec 14–18 ⏳
 Target Completion: Dec 18, 2026 ✅
-```
-
+```text
 ---
 
 ## Document References

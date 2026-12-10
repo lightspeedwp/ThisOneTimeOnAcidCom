@@ -272,14 +272,19 @@
 ## Owner Decisions (Confirmed 2026-12-04)
 
 | ID | Decision | Confirmed |
+
 |---|----------|-----------|
 | **C1** | Email delivery SLA | < 30 seconds (non-blocking on user journey) ✅ |
+
 | **C2** | Session activity logging | Sampled every 30 seconds (reduces Blobs write volume) ✅ |
 | **C3** | Target concurrent readers | 100 concurrent at launch (medium scale, requires monitoring) ✅ |
+
 | **C4** | Bookmark persistence | localStorage only for MVP (backend sync deferred to future) ✅ |
 | **C5** | Monitoring platform | Netlify built-in observability (third-party deferred to scale phase) ✅ |
+
 | **C6** | CDN cache TTL for chapters | 7 days (high cache hit, acceptable for infrequent updates) ✅ |
 | **C7** | Blobs region | Default us-east-1 (simplest for MVP, multi-region deferred) ✅ |
+
 | **C8** | Session cleanup strategy | Batch cleanup hourly via Netlify Functions (reduces per-request latency) ✅ |
 
 ## Clarifications Needed

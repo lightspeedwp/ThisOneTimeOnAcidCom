@@ -38,8 +38,7 @@ Weeks 9-10 (Feb 6-15):     INTEGRATION & POLISH
                            Effort: 8-10h
 
 TOTAL: 108-135 hours over 10 weeks (10-15 hours/week average)
-```
-
+```text
 ---
 
 ## Phase 1: Foundation (Week 1: Dec 10–16)
@@ -51,12 +50,16 @@ TOTAL: 108-135 hours over 10 weeks (10-15 hours/week average)
 ### Tasks
 
 | Task | Effort | Deadline |
+
 |------|--------|----------|
 | **1.1: CSS Audit** | 4–5h | Dec 11 |
+
 | **1.2: Migration Guide** | 2–3h | Dec 12 |
 | **1.3: Global Styles Update** | 4–5h | Dec 13 |
+
 | **1.4: Component Styles** | 5–6h | Dec 14 |
 | **1.5: Testing & Validation** | 1–2h | Dec 15 |
+
 | **2.1–2.4: Legal Pages** | 12–15h | Dec 15 |
 
 **Weekly Schedule:**
@@ -84,7 +87,7 @@ TOTAL: 108-135 hours over 10 weeks (10-15 hours/week average)
 2. AboutAshPage (typography + layout) — 3–4h
 3. ContactPage (form styling) — 3–4h
 
-**Effort:** 10–13h | **Checkpoint:** 3/15 done (20%)
+| **Effort:** 10–13h | **Checkpoint:** 3/15 done (20%) |
 
 ### Week 3: 4 Pages (Dec 24–30)
 **Target Pages:**
@@ -93,7 +96,7 @@ TOTAL: 108-135 hours over 10 weeks (10-15 hours/week average)
 3. ReadDraftPage (CTA) — 3–4h
 4. JournalPage (archive list) — 3–4h
 
-**Effort:** 14–18h | **Checkpoint:** 7/15 done (47%)
+| **Effort:** 14–18h | **Checkpoint:** 7/15 done (47%) |
 
 ### Week 4: 4 Pages (Jan 1–7)
 **Target Pages:**
@@ -102,7 +105,7 @@ TOTAL: 108-135 hours over 10 weeks (10-15 hours/week average)
 3. AboutPage (alt about) — 2–3h
 4. PrivacyPage + TermsPage (revisit/polish) — 2–3h
 
-**Effort:** 9–13h | **Checkpoint:** 11/15 done (73%)
+| **Effort:** 9–13h | **Checkpoint:** 11/15 done (73%) |
 
 ### Week 5: 4 Pages + Final Polish (Jan 8–15)
 **Target Pages:**
@@ -111,7 +114,7 @@ TOTAL: 108-135 hours over 10 weeks (10-15 hours/week average)
 3. AccessibilityStatementPage + 404/500 — 2–3h
 4. Final consistency polish — 4–5h
 
-**Effort:** 8–12h | **Checkpoint:** 15/15 done ✅
+| **Effort:** 8–12h | **Checkpoint:** 15/15 done ✅ |
 
 ---
 
@@ -254,8 +257,7 @@ npm run build             # Ensure build succeeds
 
 # Quick check
 npm run lint:css:check && npm test && echo "✅ All good"
-```
-
+```text
 ### Weekly Review
 
 ```bash
@@ -271,8 +273,7 @@ npm run build  # Note build time
 # Review what changed
 git status
 git log --oneline -10    # Recent commits
-```
-
+```text
 ### Before Merge
 
 ```bash
@@ -281,8 +282,7 @@ npm test                  # All 1169 passing?
 npm run lint:css:check    # Linting clean?
 npm run build             # Build succeeds?
 git status                # Working tree clean?
-```
-
+```text
 ---
 
 ## Weekly Self-Check (Friday Routine)
@@ -303,8 +303,7 @@ Week X+1:
 - Status: ✅ On pace
 - Notes: Reused button/spacing patterns from Week 1 (faster)
 - Next week: Try 5 pages?
-```
-
+```text
 ---
 
 ## Realistic Assumptions

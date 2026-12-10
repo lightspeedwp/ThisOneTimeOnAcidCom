@@ -163,12 +163,16 @@ Search and update any hardcoded CSS class references or variable names in React/
 ## Effort Estimate
 
 | Phase | Effort | Notes |
+
 |-------|--------|-------|
 | Phase 1: Convention definition | 2h | Documentation + team alignment |
+
 | Phase 2: Mapping & migration path | 4h | Alias layer creation |
 | Phase 3: Update CSS files | 20h | Batch migration (103+22 files) |
+
 | Phase 4: Update React/TS files | 4h | Hardcoded reference cleanup |
 | Phase 5: Testing & validation | 8h | Full test suite + visual regression |
+
 | **Total** | **~38h** | Solo execution over 2–4 weeks |
 
 ### Solo Timeline (Flexible)
@@ -229,8 +233,10 @@ Search and update any hardcoded CSS class references or variable names in React/
 ## Related Specifications
 
 | Spec | Title | Status | Relationship |
+
 |------|-------|--------|--------------|
 | #001 | Repository Governance | ✅ Complete | Provides GitHub workflow/labeling |
+
 | #004 | Book Website Navigation | ✅ Complete (v1.0.0) | Completed before this spec |
 | #008 | CSS Migration & Page Design Alignment | 📋 Planning | Parallel Tier 1 work (Phases 1–5 by Jan 15) |
 

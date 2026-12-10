@@ -31,10 +31,13 @@
 📍 `tests/reader-access/code-request.test.ts`
 
 | Scenario | Expected | Implementation |
+
 | --- | --- | --- |
 | Valid email | 202 `request-received` | Email queued; no session created |
+
 | Provider failure (Mailgun down) | 502 `provider-failure` | Graceful error; no retry on client |
 | Rate limited (10/day per email) | 429 `limited` | Persist attempt count in Blobs |
+
 | Resend invalidates previous code | 202 + deleted old code | Atomic replace in store |
 
 **Effort**: 2 hours (mocks: Mailgun SDK, Blobs store)
@@ -46,12 +49,16 @@
 📍 `tests/reader-access/verify.test.ts`
 
 | Scenario | Expected | Implementation |
+
 | --- | --- | --- |
 | Valid code | 200 + `verified` state + session cookie | Consume code atomically; create session |
+
 | Invalid code | 400 `code-invalid` | No email hint; no session created |
 | Expired code | 410 `code-expired` | Timestamp check; no retry |
+
 | Already used | 410 `code-used` | Query store; deleted after first use |
 | Rate limited (5 wrong attempts) | 429 `limited` | Track attempts in code record |
+
 | Concurrent submissions (same code) | Only 1 succeeds, 1 gets 410 | Atomic consume operation required |
 
 **Effort**: 3 hours (concurrent race testing; session lifecycle)
@@ -63,10 +70,13 @@
 📍 `tests/reader-access/chapter.test.ts`
 
 | Scenario | Expected | Implementation |
+
 | --- | --- | --- |
 | Valid session + approved chapter | 200 (chapter JSON) | Manifest validation; session check |
+
 | No session | 401 `request-pending` | Cookie missing/invalid; no content |
 | Session expired | 401 `request-pending` | Timestamp check; renew option |
+
 | Unapproved chapter | 404 `content-unavailable` | Edition manifest contains chapters 1-4 only |
 | Protected edition in bundle | 404 | Confirm: protected edition NOT in bundle |
 
@@ -173,7 +183,7 @@
 - "Request a new one" link (triggers resend)
 - Copy from `readerAccessCopy.states.requestReceived`, etc.
 
-**Styling**: BEM block `.reader-access-form`, elements `.reader-access-form__input`, `.reader-access-form__submit`, etc.
+**Styling**: BEM block `.reader-access-form`, elements `.reader-access-form**input`, `.reader-access-form**submit`, etc.
 
 **Integration**: Wire into `src/app/components/pages/book-site/BookHomePage.tsx`, replace navigation-only handler with actual form submission.
 
@@ -214,24 +224,21 @@
 3. Checks email (mocked) → sees 6-digit code
 4. Enters code → session cookie set
 5. Navigates to /ebook/chapter-1 → chapter renders
-```
-
+```text
 **Journey 2: Code Expiry (Q-07)**
 ```txt
 1. Request code
 2. Wait 11 minutes (or mock time)
 3. Try to verify → sees "code expired" message
 4. Request new code → succeeds
-```
-
+```text
 **Journey 3: Invalid Code (Q-11–Q-13)**
 ```txt
 1. Request code
 2. Enter wrong code 5 times → rate limited (429)
 3. Request new code → succeeds
 4. Verify new code → reads chapter
-```
-
+```text
 **Test Coverage**:
 - Happy path
 - Code expiry
@@ -247,10 +254,13 @@
 ## Implementation Sequence
 
 | Phase | Tasks | Effort | Days | Parallelizable |
+
 | --- | --- | --- | --- | --- |
 | 1. Tests | RA-T030, RA-T031, RA-T032 | 7 hours | 1 | Partial (after functions stubbed) |
+
 | 2. Functions | RA-T033, RA-T034, RA-T035 | 7 hours | 1–2 | Full (independent) |
 | 3. UI | RA-T036, RA-T037 | 5 hours | 1 | Partial (after functions deployed) |
+
 | 4. E2E | RA-T038 | 2–3 hours | 1 | After UI complete |
 
 **Critical Path**: Functions → UI → E2E (3–4 days if sequential; 2 days if 2 devs)
@@ -294,10 +304,13 @@ Before merging:
 ## Known Blockers & Mitigations
 
 | Item | Status | Mitigation |
+
 | --- | --- | --- |
 | Protected edition location (RA-T028) | Blocking RA-T035 | Use placeholder `/protected-content/` for now; real chapters come from approved manifest |
+
 | Mailgun API credentials | Blocking tests | Mock in tests; use test credentials in Netlify preview env |
 | Email verification (Q-01–Q-05) | Manual step in E2E | Capture sent mail from Mailgun test webhook |
+
 | Session persistence across page reloads | Blocking RA-T037 | Cookies auto-restore; test with Playwright `context.cookies()` |
 
 ---

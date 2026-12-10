@@ -232,12 +232,16 @@
 **To unlock Phase 2 start (Dec 10):**
 
 | Priority | Question | Owner | Deadline | Decision |
+
 |----------|----------|-------|----------|----------|
 | 🔴 CRITICAL | Q1: Legal content source & timeline | Ash | Dec 10 | Go/no-go for M2.2 |
+
 | 🔴 CRITICAL | Q2: CSS tooling confirmation | Ash + Tech Lead | Dec 10 | Affects M2.1 patterns |
 | 🔴 CRITICAL | Q3: Page scope definition | Ash | Dec 10 | Affects M2.3 effort |
+
 | 🟡 HIGH | Q4: WCAG AA vs. AAA | Ash | Dec 13 | Affects QA depth |
 | 🟡 HIGH | Q6: Theme support mandatory? | Ash | Dec 13 | Affects all pages |
+
 | 🟡 HIGH | Q7: Component library scope | Tech Lead | Dec 13 | Affects M2.1 effort |
 
 **Recommendation:**

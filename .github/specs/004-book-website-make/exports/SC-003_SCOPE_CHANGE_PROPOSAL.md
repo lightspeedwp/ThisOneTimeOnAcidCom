@@ -30,10 +30,13 @@
 ### Current Completeness Scores (from checklists/prompt-preview-validation.md, 2026-11-09)
 
 | Prompt        | Completeness | Threshold | Gap | Status  |
+
 | ------------- | ------------ | --------- | --- | ------- |
 | **Prompt 1**  | 100%         | ≥95%      | +5% | ✅ PASS |
+
 | **Prompt 2A** | ~89%         | ≥95%      | -6% | ❌ FAIL |
 | **Prompt 2B** | 100%         | ≥95%      | +5% | ✅ PASS |
+
 | **Prompt 3A** | ~91%         | ≥95%      | -4% | ❌ FAIL |
 
 ### Why Prompts 2A & 3A Fall Short
@@ -162,7 +165,7 @@
 - [ ] ⏸️ **REQUEST CHANGES** — Alternative approach preferred (see Option A or other)
 - [ ] ❌ **REJECT** — SC-003 scope change does not align with project goals
 
-**Approval Recorded**: 2026-11-19 | Ash (Project Owner) | ✅ **APPROVED**
+| **Approval Recorded**: 2026-11-19 | Ash (Project Owner) | ✅ **APPROVED** |
 
 ---
 
@@ -180,8 +183,7 @@
 2026-11-21: Spec 005 initialization (Phase 1 readiness + Prompt 3A)
 2026-12-15: Spec 005 Decisions 3–6 resolved (target, subject to manuscript approval)
 2026-12-15: Spec 005 Prompt 3A finalized and ready for Figma Make
-```
-
+```text
 ### If Rejected (Option A: Resolve All in Spec 004)
 
 ```text
@@ -191,8 +193,7 @@
 
 2026-11-24: Spec 005 begins with Prompt 3A already delivered
 (Shorter Spec 005 timeline, but Spec 004 blocked on external decisions)
-```
-
+```text
 ---
 
 ## Recommendation Summary

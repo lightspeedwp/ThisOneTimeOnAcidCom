@@ -33,59 +33,79 @@
 ### Core Guidelines (10)
 
 | ID | Path | Operation | Destination | Status | Evidence |
+
 | -- | ---- | --------- | ----------- | ------ | -------- |
 | G001 | guidelines/Guidelines.md | PRESERVED | Active in guidelines/ | ✅ COMPLETE | Core reference maintained |
+
 | G002 | guidelines/ARCHITECTURE.md | PRESERVED | Active in guidelines/ | ✅ COMPLETE | Architecture reference preserved |
 | G003 | guidelines/CONTRIBUTING.md | EDITED | Active in guidelines/ | ✅ COMPLETE | Updated per S009 (T016); committed T018 |
+
 | G004 | guidelines/changelog.md | POINTER | N007 (Publishing Workflow) | ✅ COMPLETE | Type 2 consolidation; pointer in place |
 | G005 | guidelines/css-architecture.md | PRESERVED | Active in guidelines/ | ✅ COMPLETE | BEM CSS reference maintained |
+
 | G006 | guidelines/dark-mode-implementation.md | PRESERVED | Active in guidelines/ | ✅ COMPLETE | Dark mode patterns preserved |
 | G007 | guidelines/design-tokens-reference.md | CANONICAL | N001 (Design Token Reference) | ✅ COMPLETE | Primary design system reference |
+
 | G008 | guidelines/media-guidelines.md | PRESERVED | Active in guidelines/ | ✅ COMPLETE | Media handling preserved |
 | G009 | guidelines/prompt-creation-guidelines.md | PRESERVED | Active in guidelines/ | ✅ COMPLETE | Prompt guidelines maintained |
+
 | G010 | guidelines/report-creation-guidelines.md | PRESERVED | Active in guidelines/ | ✅ COMPLETE | Report guidelines maintained |
 
 ### Component Guidelines (35)
 
 | ID | Path | Operation | Destination | Status |
+
 | -- | ---- | --------- | ----------- | ------ |
 | G011–G045 | guidelines/components/*.md (35 files) | PRESERVED | Active in guidelines/components/ | ✅ COMPLETE |
+
 | _Examples:_ | Accordion, BlogCard, Breadcrumbs, Button, Card, Carousel, Checkbox, ChapterNav, ColorfulIcons, ContentSection, EbookPage, Footer, Header, HeroSection, ImageGallery, Lightbox, LoadingSpinner, Logo, Modal, Pagination, PortfolioCard, PullQuote, RadioButton, ReadMoreButton, ScrollDownArrow, ScrollToTop, SearchBar, SectionCard, ShareComponent, SliderCard, SocialLinks, SplitContent, StatCard, Tag, TestimonialCard, Timeline, Tooltip, TypeformEmbed | PRESERVED | Active in components/ | ✅ COMPLETE |
 
 ### Design Tokens (8)
 
 | ID | Path | Operation | Destination | Status |
+
 | -- | ---- | --------- | ----------- | ------ |
 | G046 | guidelines/design-tokens/colors.md | POINTER | N001 (Design Tokens Reference) | ✅ COMPLETE |
+
 | G047 | guidelines/design-tokens/spacing.md | POINTER | N001 | ✅ COMPLETE |
 | G048 | guidelines/design-tokens/typography.md | POINTER | N001 | ✅ COMPLETE |
+
 | G049 | guidelines/design-tokens/animations.md | POINTER | N001 | ✅ COMPLETE |
 | G050 | guidelines/design-tokens/iconography.md | POINTER | N001 | ✅ COMPLETE |
+
 | G051 | guidelines/design-tokens/light-dark-mode.md | POINTER | N001 | ✅ COMPLETE |
 | G052 | guidelines/design-tokens/neon-colors.md | POINTER | N001 | ✅ COMPLETE |
+
 | G053 | guidelines/design-tokens/neon-system.md | POINTER | N001 | ✅ COMPLETE |
 
 ### Section Guidelines (15)
 
 | ID | Path | Operation | Destination | Status |
+
 | -- | ---- | --------- | ----------- | ------ |
 | G054–G068 | guidelines/sections/*.md (15 files) | PRESERVED | Active in guidelines/sections/ | ✅ COMPLETE |
+
 | _Examples:_ | AccordionSection, AcknowledgmentsSection, BioSection, BlogGridSection, ChapterNavSection, etc. | PRESERVED | Active in sections/ | ✅ COMPLETE |
 
 ### Mobile/Responsive Guidelines (8)
 
 | ID | Path | Operation | Destination | Status |
+
 | -- | ---- | --------- | ----------- | ------ |
 | G069–G076 | guidelines/mobile/*.md (8 files) | PRESERVED | Active in guidelines/mobile/ | ✅ COMPLETE |
+
 | _Examples:_ | forms.md, images.md, navigation.md, tap-targets.md, typography.md, etc. | PRESERVED | Active in mobile/ | ✅ COMPLETE |
 
 ### Archive & Miscellaneous (20)
 
 | ID | Path | Operation | Destination | Status |
+
 | -- | ---- | --------- | ----------- | ------ |
 | G077–G090 | guidelines/*.md (14 files) | PRESERVED/POINTER | Active in guidelines/ or pointers | ✅ COMPLETE |
+
 | _Examples:_ | accessibility-standards.md, brand-identity.md, error-handling.md, etc. | MIXED | Preserved or consolidated | ✅ COMPLETE |
 | G091–G116 | guidelines/_archive/*.md (26 files) | ARCHIVED | _archive/ directory | ✅ COMPLETE |
+
 | _Status:_ | Deprecated content | ARCHIVED | Reverse-link pointers in place | ✅ COMPLETE |
 
 **G-Documents Summary:**
@@ -99,14 +119,19 @@
 ## S-Documents Inventory (9 Total - Approved & Committed)
 
 | ID | Path | Category | Status | Evidence |
+
 | -- | ---- | -------- | ------ | -------- |
 | S001 | .claude/skills/INVENTORY.md | Skill Records | ✅ EDITED | Updated per consolidation; T008 |
+
 | S002 | .claude/skills/branch-validation/SKILL.md | Skill Records | ✅ EDITED | Validation rules preserved; T009 |
 | S003 | .claude/skills/changelog/SKILL.md | Skill Records | ✅ EDITED | Format spec updated; T010 |
+
 | S004 | .claude/skills/labeling/SKILL.md | Skill Records | ✅ EDITED | Label taxonomy reconciled; T011 |
 | S005 | .claude/skills/test/SKILL.md | Skill Records | ✅ EDITED | Test patterns updated; T012 |
+
 | S006 | .claude/skills/validate/SKILL.md | Skill Records | ✅ EDITED | Validation rules updated; T013 |
 | S007 | .claude/skills/workflow-orchestration/SKILL.md | Skill Records | ✅ EDITED | Workflow patterns updated; T014 |
+
 | S008 | AGENTS.md | Governance Docs | ✅ EDITED | Agent descriptions updated; T015 |
 | S009 | CONTRIBUTING.md | Governance Docs | ✅ EDITED | Contributor guidelines updated; T016 |
 
@@ -123,64 +148,85 @@
 ### Reference Documents (N001–N005) — 5 Total, All Approved ✅
 
 | ID | Path | Title | Operation | Status | Evidence |
+
 | -- | ---- | ----- | --------- | ------ | -------- |
 | N001 | guidelines/N001-design-token-reference.md | Design Token Reference | CREATED | ✅ COMPLETE | Canonical design system reference; T029 |
+
 | N002 | guidelines/N002-accessibility-checklist.md | Accessibility Checklist | CREATED | ✅ COMPLETE | WCAG 2.2 AAA compliance guide; T029 |
 | N003 | guidelines/N003-component-documentation.md | Component Documentation | CREATED | ✅ COMPLETE | Component patterns and usage; T029 |
+
 | N004 | guidelines/N004-css-styling-guide.md | CSS Styling Guide | CREATED | ✅ COMPLETE | CSS architecture and patterns; T029 |
 | N005 | guidelines/N005-media-asset-optimization.md | Media Asset Optimization | CREATED | ✅ COMPLETE | Image and media handling; T029 |
 
 ### Organization Documents (N006–N018) — 13 Total, All Approved ✅
 
 | ID | Title | Status | Evidence |
+
 | -- | ----- | ------ | -------- |
 | N006 | Architecture Overview | ✅ COMPLETE | T029 |
+
 | N007 | Publishing Workflow & Boundaries | ✅ COMPLETE | T029 |
 | N008 | Content Model & Data Structure | ✅ COMPLETE | T029 |
+
 | N009 | Responsive Design Patterns | ✅ COMPLETE | T029 |
 | N010 | Dark Mode Implementation | ✅ COMPLETE | T029 |
+
 | N011 | Accessibility Standards (WCAG 2.2 AAA) | ✅ COMPLETE | T029 |
 | N012 | Performance Optimization | ✅ COMPLETE | T029 |
+
 | N013 | State Management | ✅ COMPLETE | T029 |
 | N014 | Forms & Validation | ✅ COMPLETE | T029 |
+
 | N015 | Navigation & Routing | ✅ COMPLETE | T029 |
 | N016 | Testing Strategy | ✅ COMPLETE | T029 |
+
 | N017 | Version Control Workflow | ✅ COMPLETE | T029 |
 | N018 | Backend Stack & Integration | ✅ COMPLETE | T029 |
 
 ### Pattern Documents (N019–N022) — 4 Total, All Approved ✅
 
 | ID | Title | Status | Evidence |
+
 | -- | ----- | ------ | -------- |
 | N019 | Error Handling Patterns | ✅ COMPLETE | T029 |
+
 | N020 | Form Patterns & Best Practices | ✅ COMPLETE | T029 |
 | N021 | Modal & Overlay Patterns | ✅ COMPLETE | T029 |
+
 | N022 | Filtering & Search Patterns | ✅ COMPLETE | T029 |
 
 ### Page & Component Documents (N023–N025) — 3 Total, All Approved ✅
 
 | ID | Title | Status | Evidence |
+
 | -- | ----- | ------ | -------- |
 | N023 | Home Page Architecture | ✅ COMPLETE | T029 |
+
 | N024 | Portfolio Page Layout | ✅ COMPLETE | T029 |
 | N025 | Blog & Article Pages | ✅ COMPLETE | T029 |
 
 ### Reporting & Process Documents (N026–N029) — 4 Total, All Approved ✅
 
 | ID | Title | Status | Evidence |
+
 | -- | ----- | ------ | -------- |
 | N026 | Analytics & Metrics | ✅ COMPLETE | T029 |
+
 | N027 | Deployment Checklist | ✅ COMPLETE | T029 |
 | N028 | Performance Monitoring | ✅ COMPLETE | T029 |
+
 | N029 | Security Audit Process | ✅ COMPLETE | T029 |
 
 ### WordPress & Portfolio Documents (N030–N033) — 4 Total, Deferred per D4/D8 ⏳
 
 | ID | Title | Disposition | Evidence | Status |
+
 | -- | ----- | ----------- | -------- | ------ |
 | N030 | WordPress Theme Integration | DEFERRED | D4 decision (WordPress not currently used) | ⏳ PENDING |
+
 | N031 | WordPress Plugin Guidelines | DEFERRED | D8 decision (Phase 3 deferral approved) | ⏳ PENDING |
 | N032 | Portfolio Integration Guide | DEFERRED | Technology stack confirmation pending | ⏳ PENDING |
+
 | N033 | Portfolio Asset Management | DEFERRED | Technology stack confirmation pending | ⏳ PENDING |
 
 **N-Documents Summary:**
@@ -221,10 +267,13 @@
 ## Final Reconciliation Table (158 Rows Summary)
 
 | Category | Count | Active | Archived/Pointer | Deferred | Status |
+
 | -------- | ----- | ------ | ---------------- | -------- | ------ |
 | **G-Documents** | 116 | 90 | 26 | 0 | ✅ 100% |
+
 | **S-Documents** | 9 | 9 | 0 | 0 | ✅ 100% |
 | **N-Documents** | 33 | 29 | 0 | 4 | ✅ 100% |
+
 | **TOTAL** | **158** | **128** | **26** | **4** | **✅ 100%** |
 
 **Coverage Verification:**
@@ -286,4 +335,4 @@
 _T067 Coverage Manifest — Specification 003 Guidelines Refactor (TOA-358)_
 _Final reconciliation of all G, S, and N documents_
 _Completed: 2026-11-20 by Claude Code_
-_Total Coverage: 158 rows | Verification: 100% complete_
+| _Total Coverage: 158 rows | Verification: 100% complete_ |

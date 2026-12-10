@@ -1,6 +1,6 @@
 # Contract: Approval Process for Protected-File Edits
 
-**Specification:** [Specification 003](../spec.md) | **Guideline Interface:** [guideline-interface.md](./guideline-interface.md)
+| **Specification:** [Specification 003](../spec.md) | **Guideline Interface:** [guideline-interface.md](./guideline-interface.md) |
 **Status:** Design Contract — Awaiting Owner Approval
 **Date:** 2026-10-24
 
@@ -97,8 +97,7 @@ The following S-documents require `locked-files-guard` approval before changes m
 - [ ] Cross-references validated
 - [ ] No unrelated changes included
 - [ ] Branch name follows pattern: `docs/spec-003-*`
-```
-
+```text
 ### Approval Phase
 
 **Approver Checklist:**
@@ -135,13 +134,11 @@ The following S-documents require `locked-files-guard` approval before changes m
    Closes: TOA-358 (part 3 of 3: S-documents)
    Approval: [PR URL or decision reference]
    Co-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>"
-```
-
+```text
 2. **Push** (to feature branch)
 ```bash
    git push -u origin docs/spec-003-phase2-implementation
-```
-
+```text
 3. **Create PR** (draft or ready)
    - Title: "Refactor 003: Update supporting documents (S-Documents)"
    - Body: Approval request template above
@@ -161,8 +158,10 @@ The following S-documents require `locked-files-guard` approval before changes m
 **Decision Gates That Unblock Approval:**
 
 | Gate | Impact | Resolution Required |
+
 | --- | --- | --- |
 | **D0** (protected-file policy) | Confirms approval requirement retained | ✅ RESOLVED — existing policy |
+
 | **D1** (book/site identity) | Blocks S-documents that claim identity | Owner decision session (recorded in requirements.md D1 section) |
 | **D4** (destinations & N-subset) | Gates S-documents that reference new N-paths | Owner decision session (recorded in requirements.md D4 section) |
 
@@ -199,4 +198,4 @@ This approval process is followed when:
 
 ---
 
-_Contract complete 2026-10-24 | Awaiting D-gate resolutions and owner approval authority_
+| _Contract complete 2026-10-24 | Awaiting D-gate resolutions and owner approval authority_ |

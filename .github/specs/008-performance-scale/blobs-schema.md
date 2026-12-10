@@ -28,8 +28,7 @@
 **Example**:
 ```text
 codes/alice@example.com_1701686400000_a3f9e2c1
-```
-
+```text
 **Fields**:
 ```typescript
 interface VerificationCode {
@@ -40,8 +39,7 @@ interface VerificationCode {
   consumed: boolean;      // marked true after redemption (for idempotency)
   consumedAt?: string;    // ISO 8601 UTC (when redeemed)
 }
-```
-
+```text
 **Operations**:
 - **Create**: Store new code with 10m TTL
 - **Consume (atomic)**: Read → verify not expired → verify not consumed → mark consumed (all in one operation to prevent race conditions)
@@ -62,8 +60,7 @@ interface VerificationCode {
 **Example**:
 ```text
 sessions/alice@example.com_device-abc-123_sess-def-456
-```
-
+```text
 **Fields**:
 ```typescript
 interface Session {
@@ -76,8 +73,7 @@ interface Session {
   userAgent?: string;       // device browser + OS for display/verification
   ipAddress?: string;       // last known IP (for security context, not stored permanently)
 }
-```
-
+```text
 **Operations**:
 - **Create**: Generate sessionId, store with 30d TTL, set HttpOnly cookie
 - **Renew (atomic)**: Read → extend expiresAt to now + 30d → write (all atomic to prevent race conditions)
@@ -108,24 +104,28 @@ interface Session {
 activities/sess-def-456/1701686400000_created_evt-001
 activities/sess-def-456/1701686500000_renewed_evt-002
 activities/sess-def-456/1701686600000_terminated_evt-003
-```
-
+```text
 **Fields**:
 ```typescript
 interface ActivityLog {
   eventId: string;         // UUID v4
   sessionId: string;       // which session this pertains to
   email: string;           // normalized lowercase (for query optimization)
-  eventType: 'created' | 'renewed' | 'terminated' | 'failed_verification';
+| eventType: 'created' | 'renewed' | 'terminated' | 'failed_verification'; |
   createdAt: string;       // ISO 8601 UTC
   details?: {
-    ipAddress?: string;
-    userAgent?: string;
-    reason?: string;       // e.g., "device_limit_exceeded" on termination
+```text
+ipAddress?: string;
+```text
+```text
+userAgent?: string;
+```text
+```text
+reason?: string;       // e.g., "device_limit_exceeded" on termination
+```text
   };
 }
-```
-
+```text
 **Operations**:
 - **Append**: Write immutable activity log entry (no updates)
 - **Query by session**: List all activities for a session (used for audit, debugging)
@@ -149,10 +149,9 @@ interface SessionPage {
   hasMore: boolean;
 }
 
-// Cursor format: base64(lastSessionId + '|' + sortTimestamp)
-// Example: base64('sess-abc-123|1701686400000')
-```
-
+| // Cursor format: base64(lastSessionId + '|' + sortTimestamp) |
+| // Example: base64('sess-abc-123|1701686400000') |
+```text
 **Query Logic**:
 1. List all sessions for email (prefix: `sessions/{email}_*`)
 2. Sort by createdAt descending

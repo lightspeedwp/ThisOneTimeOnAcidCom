@@ -258,8 +258,7 @@ src/styles/
 ├── components/            ← Component-specific styles (future)
 ├── default-shadcn-theme.scss  ← Compiled from tokens
 └── README.md              ← Token documentation
-```
-
+```text
 ### Token File Example Structure
 
 ```scss
@@ -287,8 +286,7 @@ $font-size-base: 1rem;
 $shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
 $shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
 // ...
-```
-
+```text
 ### Implementation Phases
 
 1. **Phase 1: Live Site Audit + Token Extraction & SCSS Structure**

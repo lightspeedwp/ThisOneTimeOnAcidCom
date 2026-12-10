@@ -11,8 +11,10 @@
 Spec 004 has 6 prompts for the Book Website Figma Make workflow. Three are **unblocked and ready to execute immediately**. Three are **blocked by pending user decisions**.
 
 | Phase | Prompts | Status |
+
 | ------- | --------- | -------- |
 | **Phase A: Unblocked** | Prompts 1, 2A, 2B | ✅ Gated by spec.md Phase A Status |
+
 | **Phase B: Blocked** | Prompts 3A, 3B, 3C | ⏳ Gated by Decision Resolution |
 
 ---
@@ -121,10 +123,13 @@ Spec 004 has 6 prompts for the Book Website Figma Make workflow. Three are **unb
 **Blocking Decisions**:
 
 | Decision | Question | Options | Impact |
+
 | ---------- | ---------- | --------- | -------- |
 | **3** | Code expiry start time | A: from generation<br>B: from receipt<br>C: from page load | Determines error messaging ("Code expired. [timing message].") |
+
 | **4** | Email service provider | A–D: Selection required | Affects template syntax and capabilities |
 | **5** | Manuscript publication readiness | A–C: Selection required | Affects confirmation messaging (when book is available for reading) |
+
 | **6** | Newsletter destination | A–D: Selection required | Determines signup link and integration point |
 
 **What Cannot Proceed Without These Decisions**:
@@ -161,8 +166,10 @@ Spec 004 has 6 prompts for the Book Website Figma Make workflow. Three are **unb
 **Blocking Decisions**:
 
 | Decision | Question | Options | Impact |
+
 | ---------- | ---------- | --------- | -------- |
 | **1** | Recovery-first race condition | A: Recovery takes precedence<br>B: Fresh verification first<br>C: Last-writer-wins<br>D: User chooses | Determines conflict resolution when recovery and fresh verification race |
+
 | **2** | Recovery lifetime eligibility | A–C: Selection required | Determines how long a recovery code remains valid and when session validation occurs |
 
 **What Cannot Proceed Without These Decisions**:
@@ -199,6 +206,7 @@ Spec 004 has 6 prompts for the Book Website Figma Make workflow. Three are **unb
 **Blocking Decision**:
 
 | Decision | Question | Options | Impact |
+
 | ---------- | ---------- | --------- | -------- |
 | **3** | Code expiry start time | A: from generation<br>B: from receipt<br>C: from page load | Determines exact code-expiry error message wording |
 
@@ -287,8 +295,7 @@ Decision 5 (Manuscript publication readiness)
 Decision 6 (Newsletter destination)
 ├── Blocks: Prompt 3A execution
 └── Affects: Signup link integration
-```
-
+```text
 ---
 
 ## Recommended Execution Sequence
@@ -311,8 +318,7 @@ Step 3: Execute Prompt 2B
         → Output: Navigation component design with states
         → Input: Prompt 1 output (visible items list)
         → Dependency: Can run in parallel with 2A; ideally after 1
-```
-
+```text
 **Timeline for Phase A**: ~20–30 minutes (3 unblocked prompts executed in sequence/parallel)
 
 ---
@@ -351,8 +357,7 @@ Step 6: Execute Prompt 3C
         → Error States
         → Dependencies: Decision 3 resolved (for code-expiry)
         → Input: Patterns from Prompts 3A & 3B
-```
-
+```text
 **Timeline for Phase B**: TBD (depends on decision resolution timeline)
 
 ---
@@ -386,12 +391,16 @@ Step 6: Execute Prompt 3C
 ### Resolved Decisions (Spec 004 Phase 8)
 
 | Decision | Question | Resolved State | Handover Status |
+
 |----------|----------|---|---|
 | **1** | Recovery-first race condition | Pending decision | 🔄 Handover to Spec 005 |
+
 | **2** | Recovery lifetime eligibility | Pending decision | 🔄 Handover to Spec 005 |
 | **3** | Code expiry start time | Pending decision | 🔄 Handover to Spec 005 |
+
 | **4** | Email service provider | Pending decision | 🔄 Handover to Spec 005 |
 | **5** | Manuscript publication readiness | Pending decision | 🔄 Handover to Spec 005 |
+
 | **6** | Newsletter destination | Pending decision | 🔄 Handover to Spec 005 |
 | **7** | Route Enforcement Verification | ✅ Resolved: Option A (Noindex meta tags + Sitemap exclusion) | ✅ Spec 004 Complete |
 

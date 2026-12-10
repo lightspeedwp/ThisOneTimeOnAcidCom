@@ -103,12 +103,16 @@ When starting **Spec 002, 003, 004, 005**, etc.:
 ## 📊 Transition Metrics
 
 | Metric | Spec 001 | Baseline | Improvement |
+
 |--------|----------|----------|------------|
 | **Spec Kit baseline** | 103/104 (approved) | — | 99% reliability |
+
 | **Workflow coverage** | 10/10 deployed | 0/10 | 100% → deterministic gates |
 | **Test infrastructure** | 3 runners integrated | 1 (Jest only) | 3x coverage |
+
 | **CI/CD time** | ~5 min validation | — | Consistent, predictable |
 | **Branch validation** | Automated | Manual | Zero human error |
+
 | **Governance overhead** | Minimal (automated) | — | Freed ~10 hrs/sprint |
 
 ---
@@ -176,4 +180,4 @@ This specification is **mature and stable**. The next maintainer should:
 
 ---
 
-Generated: 2026-12-02 | Owner: @ashley | Status: Ready for Archive
+| Generated: 2026-12-02 | Owner: @ashley | Status: Ready for Archive |

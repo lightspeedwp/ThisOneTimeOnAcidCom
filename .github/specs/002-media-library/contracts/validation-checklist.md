@@ -1,6 +1,6 @@
 # Validation Checklist & Operational Runbook
 
-**Version**: 2.0 | **Updated**: 2026-12-01 | **Status**: Ready for Implementation (TOA-282, TOA-286)
+| **Version**: 2.0 | **Updated**: 2026-12-01 | **Status**: Ready for Implementation (TOA-282, TOA-286) |
 
 ## Purpose
 
@@ -214,11 +214,19 @@ For an asset to move from `draft` to `published`, it MUST pass all checks below.
  │ Broken       │              Log: Format/integrity issue
  │ Reference    │              Owner Action: Reformat or Reupload
  └──┬───────┬───┘
-    │       │
+```text
+│       │
+```text
  Pass│      │Fail (if refs exist)
-    │       └──────────────────────────┐
-    │                                  │
-    ▼                                  ▼
+```text
+│       └──────────────────────────┐
+```text
+```text
+│                                  │
+```text
+```text
+▼                                  ▼
+```text
 ┌──────────────┐              [Block Publication]
 │ Alt Text     │              Log: Broken reference
 │ Verification │              Owner Action: Resolve reference
@@ -234,8 +242,7 @@ Pass│      │Fail
 │ lifecycle_status →   │                or Keep as Draft
 │ "published"          │
 └──────────────────────┘
-```
-
+```text
 ---
 
 ## 3. Validation Result Logging
@@ -246,15 +253,14 @@ Each check creates a `ValidationResult` record (see data-model.md § ValidationR
 {
   "result_id": "UUID",
   "asset_id": "asset-UUID",
-  "check_type": "provenance_check | duplicate_detection | metadata_completeness | format_validation | broken_reference | alt_text_verification",
-  "status": "pass | fail | partial",
-  "severity": "critical | high | low",
+| "check_type": "provenance_check | duplicate_detection | metadata_completeness | format_validation | broken_reference | alt_text_verification", |
+| "status": "pass | fail | partial", |
+| "severity": "critical | high | low", |
   "details": "Human-readable explanation",
   "timestamp": "ISO-8601",
   "run_id": "batch-identifier (optional)"
 }
-```
-
+```text
 **Stored In**: Git-tracked JSON file (e.g., `.github/assets/validation-reports.json` or per-asset reports)
 
 ---
@@ -289,20 +295,17 @@ Each check creates a `ValidationResult` record (see data-model.md § ValidationR
    - Credits: [creator name or "unknown"]
    - Rights Notes: [license or "unknown"]
    - Usages: [optional contexts, e.g., website.hero]
-```
-
+```text
 3. **Upload Asset to Netlify Blobs** (Phase 1: CLI)
 ```bash
    netlify blobs:set toamedia:ASSET_FILENAME asset_file_path
    # Returns: storage_ref (note it)
-```
-
+```text
 4. **Generate Asset ID**
 ```bash
    asset_id=$(uuidgen)  # Generates UUID v4
-   content_hash=$(sha256sum asset_file_path | cut -d' ' -f1)
-```
-
+| content_hash=$(sha256sum asset_file_path | cut -d' ' -f1) |
+```text
 5. **Create Catalogue Entry**
    - Add record to `.github/assets/catalogue.json`:
 ```json
@@ -324,16 +327,14 @@ Each check creates a `ValidationResult` record (see data-model.md § ValidationR
      "created_at": "ISO-8601 now",
      "updated_at": "ISO-8601 now"
    }
-```
-
+```text
 6. **Commit and Open PR**
 ```bash
    git add .github/assets/catalogue.json
    git commit -m "Add asset: [caption or asset_id]"
    git push origin feature/add-asset-{date}
    # Open PR for review
-```
-
+```text
 7. **Review & Approve** (maintainer)
    - Verify provenance is TOA source
    - Check metadata completeness
@@ -368,8 +369,7 @@ Each check creates a `ValidationResult` record (see data-model.md § ValidationR
    git commit -m "Publish asset: [asset_id or caption]"
    git push origin feature/publish-asset-{date}
    # Open PR; request approval from maintainer
-```
-
+```text
 4. **Approval & Merge**
    - Maintainer confirms validation results in PR
    - Merges to `main`
@@ -425,8 +425,7 @@ Each check creates a `ValidationResult` record (see data-model.md § ValidationR
    git commit -m "Retire asset [asset_id]; migrate to [replacement or note]"
    git push origin feature/retire-asset-{date}
    # Open PR with migration plan
-```
-
+```text
 6. **Review & Merge**
    - Maintainer confirms all references migrated
    - Merges to `main`
@@ -465,8 +464,7 @@ Each check creates a `ValidationResult` record (see data-model.md § ValidationR
    git commit -m "Restore asset [asset_id]: [reason]"
    git push origin feature/restore-asset-{date}
    # Open PR; justify restoration
-```
-
+```text
 4. **Review & Merge**
    - Maintainer confirms restoration reasoning
    - Merges to `main`
@@ -538,6 +536,6 @@ Each check creates a `ValidationResult` record (see data-model.md § ValidationR
 
 ---
 
-**Version**: 2.0 | **Updated**: 2026-12-01 | **Status**: Ready for Pilot Validation (TOA-282) and Operational Handover (TOA-286)
+| **Version**: 2.0 | **Updated**: 2026-12-01 | **Status**: Ready for Pilot Validation (TOA-282) and Operational Handover (TOA-286) |
 
 **Reference**: `.github/specs/002-media-library/spec.md` v2.0 (FR-014–017, US4)
