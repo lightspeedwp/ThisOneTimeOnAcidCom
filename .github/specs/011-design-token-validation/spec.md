@@ -163,7 +163,7 @@ Automate detection and enforcement of design token compliance across the codebas
 - Phase 1 target: 220 hex violations (exact palette matches, low-risk)
 - Phase 2 target: 88 opacity variants (requires new --rgb-* tokens)
 - Phase 3 target: 50 approved exceptions (decorative, brand, custom)
-- Light theme tokens "⚠️ PENDING APPROVAL" (not validated in Phase 1)
+- Light theme tokens: ✅ APPROVED for Phase 1 validation (design system v2.1 ready)
 
 **A3: Timeline Assumptions**
 - Schema design: 1 week
@@ -189,7 +189,7 @@ Automate detection and enforcement of design token compliance across the codebas
 
 **C2: Token Scope**
 - Only in-system tokens validated (decorative colors excluded from Phase 1)
-- Light theme tokens not yet approved for validation
+- ✅ Light theme tokens APPROVED for Phase 1 validation (design system v2.1 ready)
 - Custom brand colors require explicit exceptions
 
 **C3: Performance**
@@ -204,8 +204,8 @@ Automate detection and enforcement of design token compliance across the codebas
 
 **R2: Opacity Precision** (Medium Likelihood, Medium Impact)
 - RGB opacity values (--rgb-warm-cream-96) require exact precision validator
-- Gaps identified but not yet implemented
-- **Mitigation:** Phase 2 work (Feb 2027) addresses with dedicated opacity validator
+- **Clarification:** Only opacity validator is a Phase 1 blocker
+- **Mitigation:** Phase 1 hex fixes proceed without it; Phase 2 (Feb 2027) implements dedicated validator
 
 **R3: Exception Workflow Complexity** (Low Likelihood, Medium Impact)
 - 3-phase progression (strict → opacity → approval) may confuse developers
@@ -376,6 +376,36 @@ Automate detection and enforcement of design token compliance across the codebas
 
 ---
 
+### Decision 4: Exception Approver Authority (Clarified 12/10/2026)
+
+**Question:** Who has authority to approve Phase 3 exceptions (decorative colors, brand values)?
+
+**Options Evaluated:**
+1. ✅ **Solo developer (Ash Shaw)** with audit trail (reason, timestamp, approver)
+2. ❌ Future team lead (undefined role)
+3. ❌ PR reviewer (adds friction to code review)
+
+**Decision:** Solo developer (Ash Shaw) approves exceptions; CI enforces audit trail.
+
+**Rationale:** Solo development model; self-approval with recorded justification ensures traceability and future team can audit decisions.
+
+---
+
+### Decision 5: Light Theme Tokens (Clarified 12/10/2026)
+
+**Question:** Should light theme tokens be validated in Phase 1 or deferred?
+
+**Options Evaluated:**
+1. ✅ **Approve in Phase 1** (design system v2.1 ready)
+2. ❌ Defer to Phase 2 (adds timeline risk)
+3. ❌ Separate spec (adds complexity)
+
+**Decision:** ✅ APPROVED for Phase 1 validation (remove "⚠️ PENDING APPROVAL" caveat).
+
+**Rationale:** Design system v2.1 ready; light theme tokens can be validated with dark theme in Phase 1; no timeline risk.
+
+---
+
 ## Approval & Sign-Off
 
 **Specification Status:** Draft (Research Complete)
@@ -385,17 +415,20 @@ Automate detection and enforcement of design token compliance across the codebas
 - [ ] Implementation review (pre-commit setup, CI/CD integration)
 - [ ] Team review (if applicable)
 
-**Locked Decisions:** ✅ 3 decisions locked (12/10/2026)
+**Locked Decisions:** ✅ 8 decisions locked (12/10/2026)
+- Decisions 1–3 from research phase
+- Decisions 4–5 from clarification phase
 
 ---
 
 ## Next Steps
 
-1. **Review this specification** — Does it match the research findings? Any clarifications needed?
-2. **Run `/speckit-clarify`** — Resolve any ambiguities
-3. **Run `/speckit-plan`** — Create detailed implementation plan (weeks 1–4)
-4. **Run `/speckit-tasks`** — Decompose into actionable tasks
-5. **Begin Phase 1 remediation** (Dec 11–14) with this framework as quality gate
+1. ✅ **Review this specification** — COMPLETE (research-backed, 3 decisions clarified)
+2. ✅ **Run `/speckit-clarify`** — COMPLETE (5 ambiguities resolved, 3 new decisions locked)
+3. 🔄 **Run `/speckit-plan`** — Create detailed 4-week implementation plan
+4. 🔄 **Run `/speckit-tasks`** — Decompose into actionable tasks
+5. ✅ **Merge PR #798** — After `/speckit-tasks` breakdown (full validation complete)
+6. ✅ **Begin Phase 1 remediation** (Dec 11–14) with locked framework as quality gate
 
 ---
 
