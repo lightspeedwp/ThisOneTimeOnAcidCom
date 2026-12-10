@@ -151,9 +151,9 @@
   font-size: clamp(3rem, 6vw, 5rem);
   color: var(--color-neon-yellow);
   text-shadow: 
-    0 0 10px rgb(244 255 60 / 80%),
-    0 0 20px rgb(244 255 60 / 60%),
-    0 0 30px rgb(244 255 60 / 40%);
+    0 0 10px var(--rgb-accent-yellow-80),
+    0 0 20px var(--rgb-accent-yellow-60),
+    0 0 30px var(--rgb-accent-yellow-40);
 }
 
 .style-guide-page__brand p {
