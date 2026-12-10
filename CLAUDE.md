@@ -179,9 +179,19 @@ enabled for commits and pushes.
 - Prioritize Tier 1 (critical path) over Tier 2 (nice-to-have)
 - Build incrementally (merge Tier 1 to main by Jan 15, Tier 2 as bonus)
 
-**Decision:** ✅ **PROCEED with solo execution Dec 10**  
+**Current Status (Dec 10, Update 1):**
+- ✅ Completed: Hardcoded color audit (1,312 instances identified)
+- ✅ Completed: Added 50+ RGB design token variants to `_design-tokens.scss`
+- ✅ Completed: Created 3-phase remediation strategy
+- ⏳ In Progress: Phase 1 remediation (safe hex replacements)
+  - Branch: `feat/spec-008-hard-coded-audit`
+  - PR: #792 (draft)
+  - Files: Starting with book-dark-mode.css and top 5 high-impact files
+  - Expected replacements: ~220 hex color instances
+
+**Decision:** ✅ **PROCEED with Phase 1 remediation Dec 10**  
 **Approval:** Locked (Claude + Ash)  
-**Next:** Start Phase 1 (CSS audit) Dec 10; iterate weekly
+**Next:** Complete Phase 1 hex replacements by Dec 11; merge PR #792
 
 ---
 
