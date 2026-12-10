@@ -148,194 +148,390 @@
         },
         "slug": {
           "type": "string",
-          "pattern": "^[a-z0-9-]+$",
+          "pattern": "^color-[a-z0-9-]+$",
           "description": "Machine-readable slug (e.g., 'color-primary-blue')"
         },
         "value": {
           "type": "string",
           "description": "Color value (hex, rgb, hsl, or token reference)"
         },
+        "rgb": {
+          "type": "string",
+          "pattern": "^[0-9]{1,3}, [0-9]{1,3}, [0-9]{1,3}$",
+          "description": "RGB representation for WCAG contrast calculation (e.g., '233, 75, 142')"
+        },
         "wcag_level": {
           "type": "string",
           "enum": ["AA", "AAA", "none"],
-          "description": "WCAG compliance level for this token"
-        },
-        "light_theme_equivalent": {
-          "type": "string",
-          "description": "Reference to light theme equivalent token (if applicable)"
-        },
-        "usage": {
-          "type": "string",
-          "description": "Intended usage context (e.g., 'text', 'background', 'accent')"
+          "description": "WCAG compliance level (measured against white/black)"
         },
         "category": {
           "type": "string",
-          "enum": ["palette", "accent", "semantic"],
-          "description": "Token category within colors"
+          "enum": ["palette", "semantic", "state", "custom"],
+          "description": "Token category: palette (immutable), semantic (purpose-driven), state (hover/active), custom (exceptions)"
+        },
+        "usage": {
+          "type": "string",
+          "description": "Intended usage context (e.g., 'primary CTA color', 'text on dark background')"
+        },
+        "light_theme_equivalent": {
+          "type": ["string", "null"],
+          "description": "Reference to light theme variant (if applicable)"
+        },
+        "contrast_white": {
+          "type": "number",
+          "description": "Contrast ratio against white"
+        },
+        "contrast_black": {
+          "type": "number",
+          "description": "Contrast ratio against black"
+        },
+        "accessibility_notes": {
+          "type": ["string", "null"],
+          "description": "A11y considerations or warnings"
         },
         "exception_phase": {
-          "type": "integer",
+          "type": ["integer", "null"],
           "enum": [1, 2, 3],
           "description": "If this token is an exception, which phase? (null = no exception)"
         }
       },
-      "required": ["name", "slug", "value"]
+      "required": ["name", "slug", "value", "rgb", "category", "usage", "wcag_level"]
     },
     "spacingToken": {
       "type": "object",
-      "description": "Spacing token",
+      "description": "Spacing token using 8px base unit scale",
       "properties": {
         "name": {
-          "type": "string"
+          "type": "string",
+          "description": "Human-readable name (e.g., 'Medium Spacing')"
         },
         "slug": {
           "type": "string",
-          "pattern": "^[a-z0-9-]+$"
+          "pattern": "^spacing-[a-z0-9-]+$",
+          "description": "Machine identifier (e.g., 'spacing-md')"
         },
         "value": {
           "type": "string",
-          "description": "Spacing value (px, rem, etc.)"
+          "pattern": "^[0-9]+(px|rem)$",
+          "description": "CSS value (px or rem)"
+        },
+        "scale": {
+          "type": "string",
+          "enum": ["xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl"],
+          "description": "Scale level (multiples of 4px or 8px)"
+        },
+        "px_value": {
+          "type": "integer",
+          "description": "Pixel equivalent value"
+        },
+        "rem_value": {
+          "type": "number",
+          "description": "REM equivalent (assuming 16px = 1rem)"
         },
         "usage": {
-          "type": "string"
+          "type": "string",
+          "description": "Intended use case (e.g., 'default padding, standard gap')"
+        },
+        "common_use_cases": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Common applications of this spacing value"
         }
       },
-      "required": ["name", "slug", "value"]
+      "required": ["name", "slug", "value", "scale", "px_value", "usage"]
     },
     "typographyToken": {
       "type": "object",
-      "description": "Typography token",
+      "description": "Typography token (font families, sizes, weights, line-height)",
       "properties": {
         "name": {
-          "type": "string"
+          "type": "string",
+          "description": "Human-readable name (e.g., 'Large Heading')"
         },
         "slug": {
           "type": "string",
-          "pattern": "^[a-z0-9-]+$"
+          "pattern": "^font-[a-z-]+-[a-z0-9-]+$",
+          "description": "Machine identifier (e.g., 'font-size-lg', 'font-weight-bold')"
         },
-        "font_family": {
-          "type": "string"
+        "category": {
+          "type": "string",
+          "enum": ["size", "weight", "family", "line-height"],
+          "description": "Typography aspect this token represents"
         },
-        "font_size": {
-          "type": "string"
+        "value": {
+          "type": ["string", "number"],
+          "description": "CSS value (varies by category)"
         },
-        "font_weight": {
-          "type": "string"
+        "px_value": {
+          "type": "integer",
+          "description": "Pixel size (for size tokens only)"
         },
-        "line_height": {
-          "type": "string"
+        "rem_value": {
+          "type": "number",
+          "description": "REM size (for size tokens only)"
+        },
+        "scale": {
+          "type": "string",
+          "enum": ["xs", "sm", "base", "lg", "xl", "2xl", "3xl"],
+          "description": "Size scale (for size tokens only)"
+        },
+        "numeric_value": {
+          "type": "integer",
+          "description": "Numeric weight value (for weight tokens only)"
+        },
+        "fallback_stack": {
+          "type": "string",
+          "description": "CSS font-stack with fallbacks (for family tokens only)"
         },
         "usage": {
-          "type": "string"
+          "type": "string",
+          "description": "Intended use case"
+        },
+        "recommended_line_height": {
+          "type": "number",
+          "description": "Suggested line-height for size tokens"
+        },
+        "use_cases": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Common applications"
         }
       },
-      "required": ["name", "slug", "font_family"]
+      "required": ["name", "slug", "category", "value", "usage"]
     },
     "shadowToken": {
       "type": "object",
-      "description": "Shadow token",
+      "description": "Shadow token for elevation and depth",
       "properties": {
         "name": {
-          "type": "string"
+          "type": "string",
+          "description": "Human-readable name (e.g., 'Medium Shadow')"
         },
         "slug": {
           "type": "string",
-          "pattern": "^[a-z0-9-]+$"
+          "pattern": "^shadow-[a-z0-9-]+$",
+          "description": "Machine identifier (e.g., 'shadow-md')"
         },
         "value": {
           "type": "string",
-          "description": "Shadow CSS value"
+          "description": "Full CSS box-shadow value"
+        },
+        "elevation_level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Elevation 0 (no shadow) to 5 (maximum)"
+        },
+        "blur_radius": {
+          "type": "integer",
+          "description": "Blur distance in px"
+        },
+        "spread_radius": {
+          "type": "integer",
+          "description": "Spread distance in px"
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Shadow opacity (0-1)"
+        },
+        "usage": {
+          "type": "string",
+          "description": "Typical use case"
         },
         "light_theme_equivalent": {
-          "type": "string"
+          "type": ["string", "null"],
+          "description": "Light theme variant (may differ)"
+        },
+        "use_cases": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Common applications"
         }
       },
-      "required": ["name", "slug", "value"]
+      "required": ["name", "slug", "value", "elevation_level", "usage"]
     },
     "borderToken": {
       "type": "object",
-      "description": "Border token (radius, width)",
+      "description": "Border token (radius or width)",
       "properties": {
         "name": {
-          "type": "string"
+          "type": "string",
+          "description": "Human-readable name"
         },
         "slug": {
           "type": "string",
-          "pattern": "^[a-z0-9-]+$"
-        },
-        "value": {
-          "type": "string"
+          "pattern": "^border-(radius|width)-[a-z0-9-]+$",
+          "description": "Machine identifier (e.g., 'border-radius-md', 'border-width-base')"
         },
         "type": {
           "type": "string",
-          "enum": ["radius", "width"]
+          "enum": ["radius", "width"],
+          "description": "Border aspect: radius or width"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[0-9]+(px|rem)$|^9999px$",
+          "description": "CSS value (px units, or 9999px for full-circle)"
+        },
+        "px_value": {
+          "type": "integer",
+          "description": "Pixel value for calculations"
+        },
+        "roundness": {
+          "type": "string",
+          "enum": ["subtle", "moderate", "rounded", "full-circle"],
+          "description": "Roundness category (for radius tokens)"
+        },
+        "stroke_weight": {
+          "type": "string",
+          "enum": ["thin", "base", "thick"],
+          "description": "Weight category (for width tokens)"
+        },
+        "usage": {
+          "type": "string",
+          "description": "Intended use case"
+        },
+        "use_cases": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Common applications"
         }
       },
-      "required": ["name", "slug", "value"]
+      "required": ["name", "slug", "type", "value", "usage"]
     },
     "zIndexToken": {
       "type": "object",
-      "description": "Z-index token",
+      "description": "Z-index token for stacking layers",
       "properties": {
         "name": {
-          "type": "string"
+          "type": "string",
+          "description": "Human-readable name"
         },
         "slug": {
           "type": "string",
-          "pattern": "^[a-z0-9-]+$"
+          "pattern": "^z-index-[a-z0-9-]+$",
+          "description": "Machine identifier (e.g., 'z-index-modal')"
         },
         "value": {
-          "type": "integer"
+          "type": "integer",
+          "minimum": 1,
+          "description": "Stacking order value (strictly increasing)"
         },
-        "usage_context": {
-          "type": "string"
+        "layer": {
+          "type": "string",
+          "enum": ["base", "raised", "floating", "modal", "tooltip", "notification"],
+          "description": "Standard layer categories"
+        },
+        "usage": {
+          "type": "string",
+          "description": "Intended use case"
+        },
+        "context": {
+          "type": "string",
+          "description": "DOM context and stacking behavior"
+        },
+        "blocks_interaction_below": {
+          "type": "boolean",
+          "description": "Does this layer block interaction below?"
+        },
+        "blocks_scroll": {
+          "type": "boolean",
+          "description": "Does this layer block scrolling?"
+        },
+        "needs_backdrop": {
+          "type": "boolean",
+          "description": "Does this layer need semi-transparent backdrop?"
         }
       },
-      "required": ["name", "slug", "value"]
+      "required": ["name", "slug", "value", "layer", "usage"]
     },
     "gradientToken": {
       "type": "object",
-      "description": "Gradient token",
+      "description": "Gradient token for decorative and semantic gradients",
       "properties": {
         "name": {
-          "type": "string"
+          "type": "string",
+          "description": "Human-readable name"
         },
         "slug": {
           "type": "string",
-          "pattern": "^[a-z0-9-]+$"
+          "pattern": "^gradient-[a-z0-9-]+$",
+          "description": "Machine identifier (e.g., 'gradient-primary')"
         },
         "value": {
           "type": "string",
-          "description": "Gradient CSS value"
+          "description": "Full CSS gradient value (linear-gradient, radial-gradient, etc.)"
         },
         "wcag_compliant": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Is this gradient accessible (sufficient contrast if used as background)?"
+        },
+        "usage": {
+          "type": "string",
+          "description": "Intended use case"
         }
       },
       "required": ["name", "slug", "value"]
     },
     "animationToken": {
       "type": "object",
-      "description": "Animation token",
+      "description": "Animation token for durations and easing functions",
       "properties": {
         "name": {
-          "type": "string"
+          "type": "string",
+          "description": "Human-readable name"
         },
         "slug": {
           "type": "string",
-          "pattern": "^[a-z0-9-]+$"
+          "pattern": "^(transition|easing)-[a-z0-9-]+$",
+          "description": "Machine identifier (e.g., 'transition-fast', 'easing-ease-out')"
         },
-        "duration": {
-          "type": "string"
+        "category": {
+          "type": "string",
+          "enum": ["duration", "easing"],
+          "description": "Animation aspect: duration or easing"
         },
-        "easing": {
-          "type": "string"
+        "value": {
+          "type": ["string", "number"],
+          "description": "CSS value (duration in ms/s or cubic-bezier)"
         },
-        "accessibility_notes": {
-          "type": "string"
+        "ms_value": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 2000,
+          "description": "Duration in milliseconds (for duration tokens)"
+        },
+        "speed": {
+          "type": "string",
+          "enum": ["fast", "base", "slow", "slower"],
+          "description": "Speed category (for duration tokens)"
+        },
+        "motion_feel": {
+          "type": "string",
+          "description": "How the animation feels (e.g., 'fast start, slow finish')"
+        },
+        "usage": {
+          "type": "string",
+          "description": "Intended use case"
+        },
+        "acceptable_uses": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Recommended use cases"
+        },
+        "recommended_easing": {
+          "type": "string",
+          "description": "Suggested pairing easing function (for duration tokens)"
+        },
+        "wcag_prefers_reduced_motion": {
+          "type": "boolean",
+          "description": "Should this respect prefers-reduced-motion?"
         }
       },
-      "required": ["name", "slug"]
+      "required": ["name", "slug", "category", "value", "usage"]
     },
     "exception": {
       "type": "object",
