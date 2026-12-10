@@ -32,6 +32,7 @@ Comprehensive accessibility audit of Phase 2c Media Library Foundation (T023–T
 **Function:** Netlify Blobs adapter with exponential backoff retry logic
 
 **Accessibility Considerations:**
+
 | Criterion | Status | Finding | Recommendation |
 |-----------|--------|---------|-----------------|
 | **Perceivable** | ✅ N/A | Service layer (no UI) | Implement accessible error reporting in API responses |
@@ -48,6 +49,7 @@ Comprehensive accessibility audit of Phase 2c Media Library Foundation (T023–T
 **Function:** Zod-validated metadata schemas with immutable/mutable field separation, audit logging
 
 **Accessibility Considerations:**
+
 | Criterion | Status | Finding | Recommendation |
 |-----------|--------|---------|-----------------|
 | **Perceivable** | ✅ N/A | Service layer (no UI) | Audit log format should include accessibility context |
@@ -69,7 +71,7 @@ Comprehensive accessibility audit of Phase 2c Media Library Foundation (T023–T
     }
   }
 }
-```
+```text
 
 **Recommendation:** Always include `userMessage` (human-readable) + `details` (programmatic) for client accessibility.
 
@@ -124,7 +126,7 @@ Comprehensive accessibility audit of Phase 2c Media Library Foundation (T023–T
     }
   ]
 }
-```
+```text
 
 **Recommendation:** Admin UI should display `highlights` with marked matches for screen reader users.
 
@@ -143,7 +145,7 @@ Comprehensive accessibility audit of Phase 2c Media Library Foundation (T023–T
 | **Robust** | ✅ PASS | Error handling is consistent across services | No change needed |
 
 **Error Classification Review:**
-```
+```text
 Transient Errors (Retry):
 ✅ TIMEOUT — wait and retry
 ✅ RATE_LIMIT — back off and retry
@@ -153,7 +155,7 @@ Permanent Errors (Don't Retry):
 ✅ VALIDATION_ERROR — user must fix input
 ✅ NOT_FOUND — asset doesn't exist
 ✅ AUTHORIZATION_ERROR — user lacks permission
-```
+```text
 
 **Recommendation:** Admin UI should display error type and retry status clearly (e.g., "Network error (retrying...)" vs "Invalid input (fix and resubmit)").
 
@@ -178,7 +180,7 @@ Permanent Errors (Don't Retry):
     }
   }
 }
-```
+```text
 
 **Accessibility Benefit:** Screen reader users and clients can programmatically determine:
 - Whether to show the error (statusCode)

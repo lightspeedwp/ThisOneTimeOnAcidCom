@@ -374,12 +374,12 @@
 
 ## Notes & Incidents
 
-```
+```text
 [Document any issues, deviations, or incidents here]
 
 Time: _____ Issue: _____ Owner: _____ Resolution: _____
 
-```
+```text
 
 ---
 

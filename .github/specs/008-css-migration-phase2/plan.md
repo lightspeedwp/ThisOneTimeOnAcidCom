@@ -23,7 +23,7 @@
 ```text
 M2.1 (CSS Audit) → M2.3A & M2.3B (Parallel) → M2.4 (Integration) → Merge
        Week 1           Weeks 2-4                    Week 5
-```
+```text
 
 **Key Insight:** M2.1 blocks both M2.3A and M2.3B, but once complete (Dec 15), teams work independently until M2.4 integration.
 
@@ -453,7 +453,7 @@ M2.4 (Integration & QA)
   ├─ Depends on: M2.3A + M2.3B complete
   ├─ Joint effort (both teams)
   └─ Outputs: Merged main, v2.0.0 tag
-```
+```text
 
 **Critical Path:** M2.1 → M2.3A & M2.3B (parallel) → M2.4 → Merge
 

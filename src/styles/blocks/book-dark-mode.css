@@ -77,7 +77,7 @@ body.dark .footer__title-btn {
 
 .dark .header__nav-link,
 body.dark .header__nav-link {
-  color: #F6F2EB !important;
+  color: var(--color-warm-cream) !important;
 }
 
 .dark .header__nav-link:hover,
@@ -87,7 +87,7 @@ body.dark .header__nav-link:hover {
 
 .dark .header__burger-button,
 body.dark .header__burger-button {
-  color: #F6F2EB !important;
+  color: var(--color-warm-cream) !important;
 }
 
 /* Header at top (transparent overlay) */
@@ -112,7 +112,7 @@ html.dark .section,
 html.dark .section--dark,
 html.dark .hero {
   background-color: #0F0F0F !important;
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -136,7 +136,7 @@ body.dark .section h5,
 body.dark .section h6,
 body.dark .hero h1,
 body.dark .hero h2 {
-  color: #FFF !important;
+  color: var(--color-warm-cream) !important;
 }
 
 /* All body text is light cream in dark mode */
@@ -150,7 +150,7 @@ body.dark .section .text-body,
 body.dark .section .text-lead,
 body.dark .section .text-fine,
 body.dark .hero p {
-  color: #CFC7BB !important;
+  color: var(--color-warm-tan) !important;
 }
 
 /* Eyebrows are neon pink */
@@ -210,7 +210,7 @@ body.dark .section .card .text-body {
 body.dark .section .tag {
   background-color: rgb(15 15 15 / 60%);
   border: 1px solid rgb(255 16 240 / 30%);
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
 }
 
 .dark .section .tag:hover,
@@ -319,7 +319,7 @@ body.dark .button--primary:hover {
 .dark .button--secondary,
 body.dark .button--secondary {
   background: transparent;
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
   border: 2px solid rgb(255 16 240 / 50%);
 }
 
@@ -337,7 +337,7 @@ body.dark .button--secondary:hover {
 
 .dark .form__label,
 body.dark .form__label {
-  color: #CFC7BB !important;
+  color: var(--color-warm-tan) !important;
   font-weight: 500;
 }
 
@@ -347,7 +347,7 @@ body.dark .form__input,
 body.dark .form__textarea {
   background-color: rgb(15 15 15 / 60%) !important;
   border: 1px solid rgb(255 16 240 / 20%) !important;
-  color: #F6F2EB !important;
+  color: var(--color-warm-cream) !important;
 }
 
 .dark .form__input::placeholder,
@@ -429,12 +429,12 @@ body.dark .card__category {
 
 .dark .card__title,
 body.dark .card__title {
-  color: #FFF !important;
+  color: var(--color-warm-cream) !important;
 }
 
 .dark .card__description,
 body.dark .card__description {
-  color: #CFC7BB !important;
+  color: var(--color-warm-tan) !important;
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -443,7 +443,7 @@ body.dark .card__description {
 
 .dark a,
 body.dark a {
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
   text-decoration: none;
   transition: all 0.3s ease;
 }
@@ -468,7 +468,7 @@ body.dark a:focus-visible {
 .dark .button--primary,
 body.dark .button--primary {
   background: linear-gradient(135deg, #FF10F0 0%, #BE00FE 100%) !important;
-  color: #FFF !important;
+  color: var(--color-warm-cream) !important;
   border: 1px solid rgb(255 16 240 / 30%);
   box-shadow: 
     0 var(--spacing-xs) 20px rgb(255 16 240 / 30%),
@@ -489,7 +489,7 @@ body.dark .button--primary:hover {
 .dark .button--secondary,
 body.dark .button--secondary {
   background-color: transparent !important;
-  color: #F6F2EB !important;
+  color: var(--color-warm-cream) !important;
   border: 1px solid rgb(244 255 60 / 30%) !important;
 }
 
@@ -533,17 +533,17 @@ body.dark h3,
 body.dark h4,
 body.dark h5,
 body.dark h6 {
-  color: #FFF !important;
+  color: var(--color-warm-cream) !important;
 }
 
 .dark p,
 body.dark p {
-  color: #F6F2EB !important;
+  color: var(--color-warm-cream) !important;
 }
 
 .dark .text-muted,
 body.dark .text-muted {
-  color: #CFC7BB !important;
+  color: var(--color-warm-tan) !important;
 }
 
 .dark .text-subtle,
@@ -680,7 +680,7 @@ body.dark blockquote {
   border-left: 3px solid #FF10F0 !important;
   padding-left: 20px;
   margin-left: 0;
-  color: #CFC7BB !important;
+  color: var(--color-warm-tan) !important;
   font-style: italic;
   background-color: rgb(255 16 240 / 5%);
   padding: var(--spacing-md) 20px;
@@ -689,7 +689,7 @@ body.dark blockquote {
 
 .dark blockquote p,
 body.dark blockquote p {
-  color: #CFC7BB !important;
+  color: var(--color-warm-tan) !important;
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -732,7 +732,7 @@ body.dark th {
 body.dark td {
   padding: 12px;
   border-bottom: 1px solid rgb(255 16 240 / 10%);
-  color: #F6F2EB !important;
+  color: var(--color-warm-cream) !important;
 }
 
 .dark tr:nth-child(even),
@@ -752,13 +752,13 @@ body.dark tr:hover {
 .dark ::selection,
 body.dark ::selection {
   background-color: rgb(255 16 240 / 30%);
-  color: #FFF;
+  color: var(--color-warm-cream);
 }
 
 .dark ::selection,
 body.dark ::selection {
   background-color: rgb(255 16 240 / 30%);
-  color: #FFF;
+  color: var(--color-warm-cream);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -801,7 +801,7 @@ body.dark .mobile-menu {
 
 .dark .mobile-menu__nav-link,
 body.dark .mobile-menu__nav-link {
-  color: #F6F2EB !important;
+  color: var(--color-warm-cream) !important;
 }
 
 .dark .mobile-menu__nav-link:hover,
@@ -814,7 +814,7 @@ body.dark .mobile-menu__nav-link[aria-current="page"] {
 
 .dark .mobile-menu__email-link,
 body.dark .mobile-menu__email-link {
-  color: #CFC7BB !important;
+  color: var(--color-warm-tan) !important;
 }
 
 .dark .mobile-menu__email-link:hover,
@@ -856,12 +856,12 @@ body.dark .footer {
 
 .dark .footer__tagline,
 body.dark .footer__tagline {
-  color: #CFC7BB !important;
+  color: var(--color-warm-tan) !important;
 }
 
 .dark .footer__link-btn,
 body.dark .footer__link-btn {
-  color: #F6F2EB !important;
+  color: var(--color-warm-cream) !important;
 }
 
 .dark .footer__link-btn:hover,
@@ -881,7 +881,7 @@ body.dark .footer__legal-link:hover {
 
 .dark .footer__copy-link,
 body.dark .footer__copy-link {
-  color: #F6F2EB !important;
+  color: var(--color-warm-cream) !important;
 }
 
 .dark .footer__copy-link:hover,

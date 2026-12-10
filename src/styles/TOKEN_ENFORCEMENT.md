@@ -1,5 +1,25 @@
 # Token Enforcement Rules
 
+**⚠️ This file is deprecated. See the master reference below.**
+
+---
+
+## Master Reference
+
+For complete token enforcement guidance, see:
+
+📖 **[DESIGN-SYSTEM-GUIDELINES.md](../../.github/specs/DESIGN-SYSTEM-GUIDELINES.md#enforcement--validation)**
+
+This master document covers:
+- Stylelint and ESLint enforcement rules
+- Configuration for token validation
+- Pre-commit hook integration
+- Continuous integration checks
+
+---
+
+## Quick Reference
+
 Custom stylelint rules that enforce design token usage across the codebase. These rules prevent hardcoded values and ensure all styling uses centralized SCSS token variables.
 
 ## Rules

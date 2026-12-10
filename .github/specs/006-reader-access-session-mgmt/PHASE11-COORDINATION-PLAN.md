@@ -42,7 +42,7 @@
 
 **Action Items:**
 
-```
+```text
 Priority: CRITICAL
 Timeline: This week
 
@@ -66,7 +66,7 @@ Timeline: This week
    Owner: Each team lead
    Task: Name backup if primary unavailable
    Done: 🔴 Pending
-```
+```text
 
 **Success Criteria:**
 - All team leads have PHASE11-STAGING-VALIDATION.md
@@ -87,7 +87,7 @@ Timeline: This week
 
 **Action Items:**
 
-```
+```text
 Priority: HIGH
 Timeline: Days 1-2 of Phase 11
 
@@ -125,7 +125,7 @@ Timeline: Days 1-2 of Phase 11
    Duration: 2-3 hours
    Dependencies: Monitoring tool access, dashboard templates
    Done: 🔴 Pending
-```
+```text
 
 **Success Criteria:**
 - Staging environment fully provisioned
@@ -148,7 +148,7 @@ Timeline: Days 1-2 of Phase 11
 
 **Action Items:**
 
-```
+```text
 Priority: HIGH
 Timeline: Days 2-3 of Phase 11
 
@@ -179,7 +179,7 @@ Timeline: Days 2-3 of Phase 11
    Duration: 2 hours
    Dependencies: All previous steps complete
    Done: 🔴 Pending
-```
+```text
 
 **Success Criteria:**
 - All 8 E2E test scenarios passing
@@ -201,7 +201,7 @@ Timeline: Days 2-3 of Phase 11
 
 **Action Items:**
 
-```
+```text
 Priority: HIGH
 Timeline: Days 3-7 of Phase 11
 
@@ -246,7 +246,7 @@ Timeline: Days 3-7 of Phase 11
    Duration: 48 hours (passive)
    Dependencies: All previous tests stable
    Done: 🔴 Pending
-```
+```text
 
 **Success Criteria:**
 - Session creation: <200ms p95 ✓
@@ -270,7 +270,7 @@ Timeline: Days 3-7 of Phase 11
 
 **Action Items:**
 
-```
+```text
 Priority: HIGH
 Timeline: Days 4-6 of Phase 11
 
@@ -315,7 +315,7 @@ Timeline: Days 4-6 of Phase 11
    Duration: 1 hour
    Dependencies: Remediation complete
    Done: 🔴 Pending
-```
+```text
 
 **Success Criteria:**
 - No CRITICAL vulnerabilities
@@ -343,7 +343,7 @@ Timeline: Days 4-6 of Phase 11
 
 **Action Items:**
 
-```
+```text
 Priority: CRITICAL
 Timeline: Day 7 of Phase 11
 
@@ -386,7 +386,7 @@ Timeline: Day 7 of Phase 11
    Dependencies: Monitoring configured
    Done: 🔴 Pending
    Sign-off: 🔴 Pending
-```
+```text
 
 **Success Criteria:**
 - All 5 team leads signed off
@@ -400,7 +400,7 @@ Timeline: Day 7 of Phase 11
 
 ## Critical Path Analysis
 
-```
+```text
 Day 1-2: Setup & Initial Validation
 ├─ Provision staging environment (Ops) ————————————┐
 ├─ Deploy code to staging (Ops) ———————————————────┤ 1-2 days
@@ -437,7 +437,7 @@ Day 10: Team Sign-Offs
 ├─ Product sign-off ────────┤
 ├─ Operations sign-off ──────┤
 └─ SRE sign-off ────────────┘
-```
+```text
 
 **Critical Path:** Setup → E2E Testing → Performance/Security (parallel) → Failover → Sign-offs  
 **Minimum Duration:** 7-10 days  
@@ -546,7 +546,7 @@ Day 10: Team Sign-Offs
 ### This Week
 
 **Email 1 (Dec 3): Phase 11 Staging Validation Announcement**
-```
+```text
 Subject: Phase 11 Staging Validation - Calendar Holds & Planning
 
 Team,
@@ -565,17 +565,17 @@ Questions? Reply-all. Let's sync this week.
 
 Thanks,
 [Project Lead]
-```
+```text
 
 **Meeting (Dec 4-5): Phase 11 Kick-off**
-```
+```text
 Agenda (1 hour):
 1. Phase 11 overview & timeline (10 min)
 2. Each team's responsibilities (15 min)
 3. Risk & mitigation planning (10 min)
 4. Q&A & confirmation (15 min)
 5. Next steps & daily standup time (10 min)
-```
+```text
 
 ### Week 1
 

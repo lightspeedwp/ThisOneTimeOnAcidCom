@@ -114,7 +114,7 @@ src/app/admin/
 │   ├── AdminLayout.test.tsx      # T010 tests (Phase 2b)
 │   └── ...
 └── index.ts                      # Barrel export
-```
+```text
 
 ## Testing
 
