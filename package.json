@@ -40,6 +40,8 @@
     "validate:tokens:phase1:file": "tsx scripts/validate-tokens-phase1.ts --file",
     "validate:tokens:phase2": "tsx scripts/validate-tokens-phase2.ts --staged",
     "validate:tokens:phase2:file": "tsx scripts/validate-tokens-phase2.ts --file",
+    "validate:suppression-syntax": "tsx scripts/validate-suppression-syntax.ts --staged",
+    "validate:suppression-syntax:file": "tsx scripts/validate-suppression-syntax.ts --file",
     "postinstall": "git rev-parse --git-dir >/dev/null 2>&1 || exit 0; lefthook install"
   },
   "dependencies": {

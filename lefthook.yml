@@ -56,6 +56,17 @@ pre-commit:
       skip:
         - merge
         - rebase
+    validate-suppression-syntax:
+      glob: '{src/**/*.{css,scss},src/**/*.{ts,tsx,js,jsx}}'
+      run: npm run validate:suppression-syntax -- --staged
+      fail_text: |
+        ❌ Spec 011 Suppression Syntax Validation Failed
+        Exception suppressions are invalid or improperly documented.
+        Review with: npm run validate:suppression-syntax:file <path>
+        See docs/A2.3-SUPPRESSION-SYNTAX.md for format guidelines.
+      skip:
+        - merge
+        - rebase
 
 # Pre-push: validate branch naming and build verification before pushing to remote
 # Logs errors without blocking push to allow Figma Make and automation to proceed
