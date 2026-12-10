@@ -37,7 +37,7 @@ Phase 8: Remediation & Delivery Completion
     ├── Task 8D-1: Run full test suite
     ├── Task 8D-2: Record integration E2E
     └── Task 8D-3: Final readback & validation
-```text
+```
 
 ---
 
@@ -562,7 +562,7 @@ Phase 8D (Integration): 1-2h (depends on 8A, 8B, 8C)
 Phase 8C (Delivery): 2-3h (can run parallel with 8B)
     ↓
 Phase 8D (Integration): 1-2h
-```text
+```
 
 **Recommended Sequence:** 8A → 8B || 8C → 8D (8B and 8C can overlap)
 

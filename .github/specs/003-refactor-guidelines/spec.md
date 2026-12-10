@@ -44,7 +44,7 @@ Consolidate and refactor 116 existing guideline documents plus 29 approved new d
 
 **D0 Resolution:** Decision gate RESOLVED. The existing protected-file approval policy (requiring `locked-files-guard` approval for `.github/` and protected paths) remains in force. This is a policy decision (no simplification).
 
-**Procedural Requirement for Phase 2:** S-documents (AGENTS.md, CONTRIBUTING.md, `.claude/skills/*`) are protected files and require formal approval before PR merge. This is a _workflow gate_, not a _decision gate_. See tasks.md T001.4 for pre-implementation approval readiness check.
+**Procedural Requirement for Phase 2:*_ S-documents (AGENTS.md, CONTRIBUTING.md, `.claude/skills/_`) are protected files and require formal approval before PR merge. This is a _workflow gate_, not a _decision gate_. See tasks.md T001.4 for pre-implementation approval readiness check.
 
 See [constitution amendment process](../../../.specify/memory/constitution.md#amendment-process) for policy change procedures.
 

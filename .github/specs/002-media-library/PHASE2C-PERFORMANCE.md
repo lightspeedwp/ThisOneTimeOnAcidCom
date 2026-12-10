@@ -565,7 +565,7 @@ const metrics = mediaGallery.getPerformanceMetrics('listAssets');
 ## References
 
 - *_Performance Tracking Code:__ `src/admin/services/_.ts` → `recordMetric()`
-- **Benchmark Tests:*_ `tests/admin/__/_.bench.ts`
+- *_Benchmark Tests:__ `tests/admin/__/_.bench.ts`
 - **Monitoring:** `src/admin/services/errorLogger.ts` → `getStatistics()`
 
 ---

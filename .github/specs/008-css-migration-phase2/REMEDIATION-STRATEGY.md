@@ -1,7 +1,7 @@
 # Spec 008 Hardcoded Color Remediation Strategy
 
-**Objective:** Replace in-system hardcoded colors with design tokens  
-**Branch:** `feat/spec-008-hard-coded-audit`  
+**Objective:** Replace in-system hardcoded colors with design tokens
+**Branch:** `feat/spec-008-hard-coded-audit`
 **Timeline:** Phase 1 (high-impact files), Phase 2 (remaining files)
 
 ---
@@ -22,38 +22,38 @@
 
 **Example replacement:**
 ```css
-/* BEFORE */
+/_ BEFORE _/
 color: #FFF !important;
 
-/* AFTER */
+/_ AFTER _/
 color: var(--color-warm-cream);
-```text
+```
 
 ---
 
 ### Category B: Warm-Cream Hex (#f6f2eb) → Token
 
-**Hardcoded value:** `#F6F2EB` or `#f6f2eb`  
-**Palette source:** warm-cream (rgb 246 242 235)  
-**Replacement:** `var(--color-warm-cream)`  
+**Hardcoded value:** `#F6F2EB` or `#f6f2eb`
+**Palette source:** warm-cream (rgb 246 242 235)
+**Replacement:** `var(--color-warm-cream)`
 **Files affected:** 26 instances
 
 **Example:**
 ```css
-/* BEFORE */
+/_ BEFORE _/
 color: #F6F2EB;
 
-/* AFTER */
+/_ AFTER _/
 color: var(--color-warm-cream);
-```text
+```
 
 ---
 
 ### Category C: Warm-Tan Hex (#cfc7bb) → Token
 
-**Hardcoded value:** `#CFC7BB` or `#cfc7bb`  
-**Palette source:** warm-tan (rgb 207 199 187)  
-**Replacement:** `var(--color-warm-tan)`  
+**Hardcoded value:** `#CFC7BB` or `#cfc7bb`
+**Palette source:** warm-tan (rgb 207 199 187)
+**Replacement:** `var(--color-warm-tan)`
 **Files affected:** ~15 instances
 
 ---
@@ -89,12 +89,12 @@ color: var(--color-warm-cream);
 
 **Example replacement:**
 ```css
-/* BEFORE */
+/_ BEFORE _/
 background: rgb(255 255 255 / 96%);
 
-/* AFTER */
+/_ AFTER _/
 background: var(--rgb-warm-cream-96);
-```text
+```
 
 ---
 
@@ -192,30 +192,30 @@ background: var(--rgb-warm-cream-96);
 ### CSS Variable Usage
 
 ```css
-/* Using token values directly */
+/_ Using token values directly _/
 color: var(--color-warm-cream);
 background: var(--color-warm-tan);
 border-color: var(--color-deepest-dark);
 
-/* Using opacity variants */
+/_ Using opacity variants _/
 background: var(--rgb-warm-cream-96);
 color: var(--rgb-deepest-dark-50);
 text-shadow: 0 0 10px var(--rgb-accent-yellow-80);
-```text
+```
 
 ### SCSS/CSS Integration
 
 Tokens are automatically available in all CSS files via `:root` variables. No imports needed.
 
 ```css
-/* Old way (hardcoded) */
+/_ Old way (hardcoded) _/
 color: #fff;
 background: rgb(255 255 255 / 90%);
 
-/* New way (tokens) */
+/_ New way (tokens) _/
 color: var(--color-warm-cream);
 background: var(--rgb-warm-cream-90);
-```text
+```
 
 ---
 
@@ -247,5 +247,5 @@ After each phase:
 
 ---
 
-**Status:** Ready to execute Phase 1  
+**Status:** Ready to execute Phase 1
 **Next Step:** Begin with book-dark-mode.css replacements

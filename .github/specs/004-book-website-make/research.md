@@ -91,7 +91,7 @@ This document analyzes the seven blocking decisions that prevent Prompts 3B (rec
 | C | Mailgun | Powerful API; strong developers; less newsletter-focused |
 | D | Other (AWS SES, Postmark, etc.) | Varies; requires evaluation |
 
-*_Decision__: ✅ APPROVED — Hybrid: Mailgun for transactional email + Brevo for newsletters. _Superseded 2026-11-19 in Spec 005: the original 2026-11-13 selection named SendGrid for transactional email; Mailgun replaced it (see `exports/GATE_3_FINAL_SIGN_OFF.md`).*
+__Decision__: ✅ APPROVED — Hybrid: Mailgun for transactional email + Brevo for newsletters. _Superseded 2026-11-19 in Spec 005: the original 2026-11-13 selection named SendGrid for transactional email; Mailgun replaced it (see `exports/GATE_3_FINAL_SIGN_OFF.md`)._
 
 **Impact on Prompt 3A**: Email template specification (subject line, body copy, footer branding) must match Mailgun's template syntax; Spec 005 owns this work. Newsletter link must direct to Brevo signup URL per Decision 6.
 
@@ -189,7 +189,7 @@ This document analyzes the seven blocking decisions that prevent Prompts 3B (rec
 1. Recovery-first race: **Option A** (Recovery takes precedence)
 2. Recovery lifetime: **Option A** (session refresh on recovery; absolute expiry 30 days after initial verification — recovery cannot extend access beyond that limit)
 3. Code expiry start: **Option A** (From code generation)
-4. Email service provider: *_SendGrid__ (API key + SMTP). _Superseded 2026-11-19 in Spec 005: Mailgun replaced SendGrid for transactional email (see `exports/GATE_3_FINAL_SIGN_OFF.md`)*
+4. Email service provider: __SendGrid__ (API key + SMTP). _Superseded 2026-11-19 in Spec 005: Mailgun replaced SendGrid for transactional email (see `exports/GATE_3_FINAL_SIGN_OFF.md`)_
 5. Manuscript status: **Not yet approved** (target: January 2027; exact approval date to be confirmed by Ash — using placeholder copy for now)
 6. Newsletter destination: **Brevo** (External signup link)
 7. Route enforcement: **Option A** (noindex meta tags + sitemap.xml exclusion; no robots.txt Disallow)

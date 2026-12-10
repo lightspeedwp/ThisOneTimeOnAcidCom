@@ -3,10 +3,10 @@
 **Version:** 1.0.0  
 **Status:** Ready for Assignment  
 **Date:** 2026-12-03  
-**Branch:** `feat/spec-005-phase-8-remediation`  
-**Plan Reference:** `phase-8-plan.md`
-
----
+**Version:** 1.0.0
+**Status:** Ready for Assignment
+**Date:** 2026-12-03
+**Branch:** `feat/spec-005-phase-8-remediation`
 
 **Version:** 1.0.0
 **Status:** Ready for Assignment
@@ -15,9 +15,9 @@
 **Priority:** 🔴 CRITICAL (Governance Violation)  
 **Effort:** 30 minutes  
 **Type:** Documentation  
-**Version:** 1.0.0
-**Status:** Ready for Assignment
-**Date:** 2026-12-03
+**Priority:** 🔴 CRITICAL (Governance Violation)
+**Effort:** 30 minutes
+**Type:** Documentation
 **Branch:** `feat/spec-005-phase-8-remediation`
 Update Constitution v1.0.1 Principle IV to reflect `src/content/` as canonical editorial content location, resolving governance misalignment identified in Phase 7 readback.
 **Priority:** 🔴 CRITICAL (Governance Violation)
@@ -27,7 +27,7 @@ Update Constitution v1.0.1 Principle IV to reflect `src/content/` as canonical e
    ```bash
    cd /home/user/ThisOneTimeOnAcidCom
    cat .specify/memory/constitution.md | grep -A 5 "Principle IV"
-**Priority:** 🔴 CRITICAL (Governance Violation)
+```bash
 **Effort:** 30 minutes
 **Type:** Documentation
 **Prerequisite:** None
@@ -35,13 +35,13 @@ Update Constitution v1.0.1 Principle IV to reflect `src/content/` as canonical e
 ```bash
    **Principle IV: Editorial Content Location**
    
-   Editorial content (characters, narratives, metadata, book assets) is maintained 
-   in `src/content/` as the canonical source of truth. This aligns with the unified 
-   source structure established in PR #608. The structure is:
-   
-```bash
 ```
-   - `src/content/meta.json` — Metadata
+   in `src/content/` as the canonical source of truth. This aligns with the unified 
+
+   Editorial content (characters, narratives, metadata, book assets) is maintained
+   in `src/content/` as the canonical source of truth. This aligns with the unified
+```
+
 
    Editorial content (characters, narratives, metadata, book assets) is maintained
    in `src/content/` as the canonical source of truth. This aligns with the unified
@@ -58,7 +58,7 @@ Update Constitution v1.0.1 Principle IV to reflect `src/content/` as canonical e
 ```
 - ✅ Amendment date and procedure recorded
 
-- ✅ Commit message references RA-T053
+```text
 ```
 #### Testing
 - Manual: `grep -A 10 "Principle IV" .specify/memory/constitution.md` → shows src/content/
@@ -77,10 +77,10 @@ Update Constitution v1.0.1 Principle IV to reflect `src/content/` as canonical e
 **Priority:** 🔴 CRITICAL (Security)  
 **Effort:** 30 minutes  
 **Type:** Code Change  
-**Prerequisite:** RA-T053 (governance complete)  
-**Blocks:** RA-T061 (build validation)
-
-#### Objective
+**Priority:** 🔴 CRITICAL (Security)
+**Effort:** 30 minutes
+**Type:** Code Change
+**Prerequisite:** RA-T053 (governance complete)
 Prevent protected chapters from being bundled in the public client bundle by restricting `BOOK_SOURCE_DIRECTORIES` to empty, until server-side chapter delivery (RA-T035/T037) is confirmed ready.
 **Priority:** 🔴 CRITICAL (Security)
 **Effort:** 30 minutes
@@ -89,41 +89,41 @@ Prevent protected chapters from being bundled in the public client bundle by res
    ```bash
    cat /home/user/ThisOneTimeOnAcidCom/src/app/utils/bookContentSource.ts | grep -A 5 "BOOK_SOURCE_DIRECTORIES"
    ```
-**Priority:** 🔴 CRITICAL (Security)
+```
 **Effort:** 30 minutes
-**Type:** Code Change
+   ```text
 **Prerequisite:** RA-T053 (governance complete)
    ```typescript
 ```
     * Temporarily empty to prevent protected chapters from bundling.
-   ```text
-    * Restriction reason: Protected chapters (ch-01-04) must not be included
+```
+```text
     * in the public client bundle. Chapter access is enforced server-side via
-    * /api/reader/chapters/{chapterId} with session validation.
+```
     * 
 ```
     * (E2E chapter delivery) are confirmed working, restore chapter paths here.
-```
     *
+```text
     */
    export const BOOK_SOURCE_DIRECTORIES = [];
    ```
     *
 4. **Verify no other chapter loading paths** (grep for hardcoded chapter refs)
-   ```bash
+   ```text
     *
    ```
-
+```
 5. **Run build to verify** (see RA-T061)
    ```text
 ```
 - `src/app/utils/bookContentSource.ts` (set `BOOK_SOURCE_DIRECTORIES = []`)
-```bash
-
 ```
-- ✅ `BOOK_SOURCE_DIRECTORIES = []` in source
+```text
 ```
-- ✅ No other chapter loading paths exist
+```
+```
+```text
 - ✅ File committed to git
 ```bash
 
@@ -146,10 +146,10 @@ Prevent protected chapters from being bundled in the public client bundle by res
 **Priority:** 🟠 HIGH (Validation)  
 **Effort:** 15 minutes  
 **Type:** Validation  
-**Prerequisite:** RA-T053, RA-T054  
-**Blocks:** None (gates exit of Phase 8A)
-
-#### Objective
+**Priority:** 🟠 HIGH (Validation)
+**Effort:** 15 minutes
+**Type:** Validation
+**Prerequisite:** RA-T053, RA-T054
 Confirm build completes cleanly without chapter bundles and document the temporary restriction in code comments and Phase 8 tasks.md.
 **Priority:** 🟠 HIGH (Validation)
 **Effort:** 15 minutes
@@ -158,35 +158,35 @@ Confirm build completes cleanly without chapter bundles and document the tempora
    ```bash
    cd /home/user/ThisOneTimeOnAcidCom
    npm run build
-**Priority:** 🟠 HIGH (Validation)
+```
 **Effort:** 15 minutes
 **Type:** Validation
 **Prerequisite:** RA-T053, RA-T054
    ```bash
 ```
    # Should return 0
-   ```
+```bash
 
 3. **Verify no chapter assets**
-   ```bash
+   ```text
    du -sh dist/assets | grep -i chapter || echo "No chapter assets found"
 ```bash
-   find dist -name "*ch-0*" -o -name "_chapter_" | wc -l
+```
 4. **Check build output for warnings**
 ```
-   npm run build 2>&1 | grep -i "chapter\|bundle" || echo "No chapter bundle warnings"
+   find dist -name "_ch-0_" -o -name "_chapter_" | wc -l
    ```
 ```bash
 ```bash
+   ```text
 ```
-   - Note build timestamp and verification results
 ```
 ```text
 - `dist/` (no chapter assets)
+```text
 ```
-
 ```
-   find dist -name "_ch-0_" -o -name "_chapter_" | wc -l
+```text
 - ✅ No chapter assets in `dist/` folder
 ```bash
 - ✅ Drift detection passes (manual check in GitHub)
@@ -197,7 +197,7 @@ Confirm build completes cleanly without chapter bundles and document the tempora
 - Verification: `find dist -name "*ch-0*" | wc -l` → 0
 - CI/CD: GitHub checks pass
 
-#### Verification
+- Verification: `find dist -name "_ch-0_" | wc -l` → 0
 - [ ] Build succeeds
 - [ ] No chapter assets in dist/
 - [ ] No warnings in output
@@ -213,10 +213,10 @@ Confirm build completes cleanly without chapter bundles and document the tempora
 **Priority:** 🔴 CRITICAL (Regression Fix)  
 **Effort:** 45 minutes  
 **Type:** Code Implementation  
-**Prerequisite:** RA-T061 (Phase 8A complete)  
-**Blocks:** RA-T063, RA-T064
-
-#### Objective
+**Priority:** 🔴 CRITICAL (Regression Fix)
+**Effort:** 45 minutes
+**Type:** Code Implementation
+**Prerequisite:** RA-T061 (Phase 8A complete)
 Restore `storeRecoveryAttempt()` calls in `netlify/functions/reader-verify.ts` to reinstate recovery persistence, fixing regression introduced in PR #653.
 **Priority:** 🔴 CRITICAL (Regression Fix)
 **Effort:** 45 minutes
@@ -225,22 +225,22 @@ Restore `storeRecoveryAttempt()` calls in `netlify/functions/reader-verify.ts` t
    ```bash
    cat /home/user/ThisOneTimeOnAcidCom/netlify/functions/reader-verify.ts | head -100
    ```
-**Priority:** 🔴 CRITICAL (Regression Fix)
+```bash
 **Effort:** 45 minutes
-**Type:** Code Implementation
+```
 **Prerequisite:** RA-T061 (Phase 8A complete)
 
 ```bash
    ```typescript
 ```
    
-   // Store recovery attempt for session recovery window
-   const recoveryWindowExpiry = new Date(Date.now() + 4 * 60 * 60 * 1000); // 4 hours
-   
+```
+```text
+
 ```bash
-     email: normalizeEmail(email),
-```typescript
-     codeConsumedAt: new Date(),
+   const recoveryWindowExpiry = new Date(Date.now() + 4 _ 60 _ 60 * 1000); // 4 hours
+
+```
 
      status: 'initiated',
    const recoveryWindowExpiry = new Date(Date.now() + 4 _ 60 _ 60 * 1000); // 4 hours
@@ -250,32 +250,32 @@ Restore `storeRecoveryAttempt()` calls in `netlify/functions/reader-verify.ts` t
 ```text
 
    grep "storeRecoveryAttempt" /home/user/ThisOneTimeOnAcidCom/netlify/functions/reader-verify.ts
-   const recoveryWindowExpiry = new Date(Date.now() + 4 _ 60 _ 60 * 1000); // 4 hours
+```
 
 
 ```
    ```typescript
    try {
-     await storeRecoveryAttempt(...);
-   } catch (error) {
+```text
+```
      // Log but don't fail verification — recovery is best-effort
      console.warn('[Recovery] Failed to store recovery attempt:', error);
 ```
    ```
 ```
-```bash
-
-#### Files to Modify
+```text
+```
+```text
 ```
 - Possibly: `netlify/lib/reader-access/store.ts` (verify storeRecoveryAttempt exists)
 ```text
-```
+```text
 - ✅ `storeRecoveryAttempt()` called on successful code verification
-- ✅ Function signature matches Phase 6 recovery design
-- ✅ 4-hour TTL set correctly (`4 * 60 * 60 * 1000` ms)
+```
+```text
 - ✅ Email normalized before storage
 - ✅ Device fingerprint included
-- ✅ Error handling for storage failures (don't fail verification)
+- ✅ 4-hour TTL set correctly (`4 _ 60 _ 60 * 1000` ms)
 ```
 
 #### Testing
@@ -296,10 +296,10 @@ Restore `storeRecoveryAttempt()` calls in `netlify/functions/reader-verify.ts` t
 **Priority:** 🟠 HIGH (Test Coverage)  
 **Effort:** 30 minutes  
 **Type:** Test Restoration  
-**Prerequisite:** RA-T062 (recovery storage restored)  
-**Blocks:** RA-T064
-
-#### Objective
+**Priority:** 🟠 HIGH (Test Coverage)
+**Effort:** 30 minutes
+**Type:** Test Restoration
+**Prerequisite:** RA-T062 (recovery storage restored)
 Remove `.skip` from recovery contract tests that were disabled in PR #653, re-enabling full recovery test coverage (8 tests).
 **Priority:** 🟠 HIGH (Test Coverage)
 **Effort:** 30 minutes
@@ -308,16 +308,16 @@ Remove `.skip` from recovery contract tests that were disabled in PR #653, re-en
    ```bash
    grep -rn "\.skip\|test.skip" /home/user/ThisOneTimeOnAcidCom/netlify/__tests__/ | grep -i recovery
    ```
-**Priority:** 🟠 HIGH (Test Coverage)
+```bash
 **Effort:** 30 minutes
-**Type:** Test Restoration
+```
 **Prerequisite:** RA-T062 (recovery storage restored)
    ```typescript
 ```bash
    ```
+```typescript
 ```
-   To this:
-   ```typescript
+   ```text
    test('should store recovery attempt on code consumption', async () => {
    ```
 ```typescript
@@ -331,22 +331,22 @@ Remove `.skip` from recovery contract tests that were disabled in PR #653, re-en
    ```bash
 ```
    npm run test:unit -- reader-verify -- --grep "recovery"
-   ```
+```bash
 ```typescript
    ```text
-```
-```
-```bash
-```bash
-   Expected: All pass, 0 skipped
    ```text
 ```
-- `netlify/__tests__/reader-verify.test.ts` (remove `.skip` from recovery tests)
+```text
+```bash
 ```text
 ```
-#### Acceptance Criteria
-- ✅ All 8 recovery tests re-enabled (no `.skip`)
 ```
+- `netlify/__tests__/reader-verify.test.ts` (remove `.skip` from recovery tests)
+```
+```text
+#### Acceptance Criteria
+```
+```text
 - ✅ No new test failures
 - ✅ Recovery test coverage matches Phase 6 spec
 - ✅ Commit message references RA-T063
@@ -369,10 +369,10 @@ Remove `.skip` from recovery contract tests that were disabled in PR #653, re-en
 **Priority:** 🟠 HIGH (Requirement)  
 **Effort:** 60 minutes  
 **Type:** E2E Test  
-**Prerequisite:** RA-T062, RA-T063 (recovery working)  
-**Blocks:** RA-T068 (integration)
-
-#### Objective
+**Priority:** 🟠 HIGH (Requirement)
+**Effort:** 60 minutes
+**Type:** E2E Test
+**Prerequisite:** RA-T062, RA-T063 (recovery working)
 Create Playwright E2E test recording the full recovery journey: request code → verify → close browser → auto-recovery within 4-hour window.
 **Priority:** 🟠 HIGH (Requirement)
 **Effort:** 60 minutes
@@ -381,33 +381,33 @@ Create Playwright E2E test recording the full recovery journey: request code →
    ```bash
    touch /home/user/ThisOneTimeOnAcidCom/e2e/reader-recovery.spec.ts
    ```
-**Priority:** 🟠 HIGH (Requirement)
+```bash
 **Effort:** 60 minutes
-**Type:** E2E Test
+```
 **Prerequisite:** RA-T062, RA-T063 (recovery working)
    
 ```bash
      
-```
+
        // Test implementation here
-     });
+
      
      test('should require re-verification after 4-hour window expiry', async ({ page }) => {
 
-     });
+
 
    ```
 
 ```typescript
+   ```text
 
-
-     // Step 1: Navigate to reader flow
+```
 
      
    ```text
      await page.fill('input[type="email"]', 'test@example.com');
-```
-```typescript
+
+```text
      
      // Step 3: Verify code (assume code is 123456 in test env)
      await page.fill('input[type="text"]', '123456');
@@ -415,23 +415,23 @@ Create Playwright E2E test recording the full recovery journey: request code →
      
      // Step 4: Confirm session created (verify Set-Cookie or session indicator)
 ```typescript
-     
 
-     await page.context().clearCookies(); // or use Playwright time control
+
+```
 
      // Step 6: Wait 1 second (within 4-hour window)
 
      
      // Step 7: Revisit reader
 
-     
+
      // Step 8: Confirm session recovered (no re-verify prompt)
      await expect(page).toContainText('Chapter 1');
 
      
 
 
-     await expect(page).toContainText(/Chapter 1|Part 1/);
+
 
 
 
@@ -449,18 +449,18 @@ Create Playwright E2E test recording the full recovery journey: request code →
      
      // Step 7: Confirm recovery expired (verify input re-appears)
 ```
-     await expect(page).not.toContainText('Chapter 1'); // No auto-recovery
+
    });
-```typescript
+```text
 
 5. **Run E2E tests**
-
+```
    cd /home/user/ThisOneTimeOnAcidCom
    npm run test:e2e -- e2e/reader-recovery.spec.ts
    ```
 
 
-6. **Run 3x to verify no flakiness**
+   ```text
 
    for i in {1..3}; do npm run test:e2e -- e2e/reader-recovery.spec.ts; done
    ```
@@ -468,20 +468,20 @@ Create Playwright E2E test recording the full recovery journey: request code →
 ```
 ```
 
-#### Acceptance Criteria
+```text
 ```bash
 - ✅ Scenario 1 (auto-recovery) passing
    ```text
 ```
 - ✅ No flakiness (passes 3 consecutive runs)
-- ✅ Clear test naming and comments
-- ✅ Commit message references RA-T064
+```
+```text
 ```bash
 #### Testing
 ```
-- Flakiness: Run 3x in succession
+```
 - Manual: Verify test logic matches recovery design
-
+```text
 #### Verification
 - [ ] E2E test file created
 - [ ] 2 scenarios implemented
@@ -499,10 +499,10 @@ Create Playwright E2E test recording the full recovery journey: request code →
 **Priority:** 🔴 CRITICAL (Core Feature)  
 **Effort:** 75 minutes  
 **Type:** Code Implementation  
-**Prerequisite:** RA-T061 (bundling restricted)  
-**Blocks:** RA-T066, RA-T067
-
-#### Objective
+**Priority:** 🔴 CRITICAL (Core Feature)
+**Effort:** 75 minutes
+**Type:** Code Implementation
+**Prerequisite:** RA-T061 (bundling restricted)
 Modify `/api/reader/chapters/{chapterId}` endpoint to serve real chapter content from `netlify/functions/protected-content/` instead of placeholder text.
 **Priority:** 🔴 CRITICAL (Core Feature)
 **Effort:** 75 minutes
@@ -511,7 +511,7 @@ Modify `/api/reader/chapters/{chapterId}` endpoint to serve real chapter content
    ```bash
    ls -la /home/user/ThisOneTimeOnAcidCom/netlify/functions/protected-content/
    # Should show ch-01-part-1/, ch-02-part-1/, etc.
-**Priority:** 🔴 CRITICAL (Core Feature)
+```
 **Effort:** 75 minutes
 **Type:** Code Implementation
 **Prerequisite:** RA-T061 (bundling restricted)
@@ -520,7 +520,7 @@ Modify `/api/reader/chapters/{chapterId}` endpoint to serve real chapter content
    ```
 
 3. **Open `netlify/functions/reader-chapter.ts`**
-   ```bash
+```
    cat /home/user/ThisOneTimeOnAcidCom/netlify/functions/reader-chapter.ts | grep -A 20 "GET.*chapters"
    ```
 ```bash
@@ -529,31 +529,31 @@ Modify `/api/reader/chapters/{chapterId}` endpoint to serve real chapter content
 ```
    ```typescript
 ```bash
-```bash
+```text
 ```
    const functionDir = process.env.NETLIFY_FUNCTIONS_DIR || './netlify/functions';
 ```
-   
+```text
    try {
 ```typescript
-     
+
 ```
      const titleMatch = chapterContent.match(/^#\s+(.+)$/m);
-     const title = titleMatch ? titleMatch[1] : chapterId;
+
 ```text
 
 ```typescript
 ```
 
-```text
-     const wordCount = chapterContent.split(/\s+/).length;
-     
-
-       chapterId,
 ```
+```text
+     
+```
+       chapterId,
+
 
        format: 'html',
-       wordCount,
+```text
      });
 
      // Chapter not found or read error
@@ -566,27 +566,27 @@ Modify `/api/reader/chapters/{chapterId}` endpoint to serve real chapter content
    ```
 
 6. **Verify imports**
-   ```bash
+```
    grep "readFile\|marked" /home/user/ThisOneTimeOnAcidCom/netlify/functions/reader-chapter.ts
    # Add imports if missing
-   ```
+```bash
 
    ```text
-   ```bash
-   cd /home/user/ThisOneTimeOnAcidCom
 ```
-   ```
+   cd /home/user/ThisOneTimeOnAcidCom
+```text
+```
 
-   ```text
+```text
 ```
 - Possibly: `netlify/lib/chapter-loader.ts` (helper functions if needed)
-```
+```text
 ```bash
 - ✅ Chapter endpoint loads from `protected-content/{chapterId}/`
-   ```text
+```text
 ```
 - ✅ Word count calculated
-- ✅ No placeholder text in response
+```text
 ```bash
 - ✅ Commit message references RA-T065
 
@@ -611,10 +611,10 @@ Modify `/api/reader/chapters/{chapterId}` endpoint to serve real chapter content
 **Priority:** 🔴 CRITICAL (Security)  
 **Effort:** 30 minutes  
 **Type:** Validation  
-**Prerequisite:** RA-T065 (real loading implemented)  
-**Blocks:** RA-T067
-
-#### Objective
+**Priority:** 🔴 CRITICAL (Security)
+**Effort:** 30 minutes
+**Type:** Validation
+**Prerequisite:** RA-T065 (real loading implemented)
 Confirm session validation enforces authorization checks on chapter access, preventing unauthorized requests from receiving chapter content.
 **Priority:** 🔴 CRITICAL (Security)
 **Effort:** 30 minutes
@@ -623,32 +623,32 @@ Confirm session validation enforces authorization checks on chapter access, prev
    ```bash
    grep -A 30 "GET.*chapters" /home/user/ThisOneTimeOnAcidCom/netlify/functions/reader-chapter.ts | grep -i "session\|auth\|validate"
    ```
-**Priority:** 🔴 CRITICAL (Security)
+```bash
 **Effort:** 30 minutes
-**Type:** Validation
+```
 **Prerequisite:** RA-T065 (real loading implemented)
    
 ```bash
    const sessionCookie = req.headers.cookie?.split('; ').find(c => c.startsWith('reader-session='));
-```
+
      return response(401, { error: 'Unauthorized: no session' });
    }
    
    const sessionId = sessionCookie.split('=')[1];
 
-   // Validate session
+
 ```
    if (!session || session.status !== 'active' || session.expiresAt < new Date()) {
      return response(401, { error: 'Unauthorized: invalid or expired session' });
-```typescript
+```text
 
 
-   const chapterContent = await loadChapter(chapterId);
+```
    ...
    ```
 
 3. **Verify device fingerprint check**
-
+   ```text
 
 
 
@@ -663,8 +663,8 @@ Confirm session validation enforces authorization checks on chapter access, prev
 ```
 ```typescript
    test('should return 401 for invalid session', async () => {
-```bash
-   grep -A 5 "device._fingerprint\|fingerprint._check" /home/user/ThisOneTimeOnAcidCom/netlify/functions/reader-chapter.ts
+```text
+```
 ```
      });
      expect(response.statusCode).toBe(401);
@@ -683,20 +683,20 @@ Confirm session validation enforces authorization checks on chapter access, prev
    ```
 
 5. **Run contract tests**
-   ```bash
+```
 
    ```
-
+```bash
 #### Files to Verify
 ```
 - `netlify/lib/reader-access/session-service.ts` (validation helpers)
 
-```bash
+```text
 - ✅ Session validation enforced before chapter delivery
 ```
-- ✅ Invalid/expired session returns 401
 ```
-- ✅ Device fingerprint check active
+```
+```text
 - ✅ No timing-based vulnerabilities
 ```bash
 
@@ -717,10 +717,10 @@ Confirm session validation enforces authorization checks on chapter access, prev
 **Priority:** 🟠 HIGH (Requirement)  
 **Effort:** 60 minutes  
 **Type:** E2E Test  
-**Prerequisite:** RA-T065, RA-T066 (delivery working)  
-**Blocks:** RA-T068 (integration)
-
-#### Objective
+**Priority:** 🟠 HIGH (Requirement)
+**Effort:** 60 minutes
+**Type:** E2E Test
+**Prerequisite:** RA-T065, RA-T066 (delivery working)
 Create Playwright E2E test recording the full delivery journey: request → verify → access chapter → read real content.
 **Priority:** 🟠 HIGH (Requirement)
 **Effort:** 60 minutes
@@ -729,25 +729,25 @@ Create Playwright E2E test recording the full delivery journey: request → veri
    ```bash
    touch /home/user/ThisOneTimeOnAcidCom/e2e/reader-delivery.spec.ts
    ```
-**Priority:** 🟠 HIGH (Requirement)
+```
 **Effort:** 60 minutes
-**Type:** E2E Test
+   ```text
 **Prerequisite:** RA-T065, RA-T066 (delivery working)
    
 ```
      
-   ```text
+
        // Test implementation here
-     });
-     
+
+```text
      test('should block chapter access for unauthorized request', async ({ page, context }) => {
 
-     });
+
 
    ```
 
 ```typescript
-
+```
 
 ```
 
@@ -758,14 +758,14 @@ Create Playwright E2E test recording the full delivery journey: request → veri
 ```
      
      // Step 3: Verify code
-     await page.fill('input[type="text"]', '123456');
+```text
 
      await expect(page).toContainText('Chapter 1');
      
 ```typescript
      const response = await page.request.get('/api/reader/chapters/ch-01-part-1', {
 
-     });
+```
 
 ```text
      const data = await response.json();
@@ -777,33 +777,33 @@ Create Playwright E2E test recording the full delivery journey: request → veri
      
      // Step 6: Navigate to chapter in UI
 
-     
+
      // Step 7: Verify chapter renders
      await expect(page).toContainText(/Chapter 1|Part 1/);
-   });
+
 
 
 4. **Implement Scenario 2: Unauthorized Access Blocked**
    ```typescript
 
      // Clear all cookies (no session)
-     await context.clearCookies();
+```typescript
      
 
      const response = await page.request.get('/api/reader/chapters/ch-01-part-1');
-     
+
 ```typescript
      expect(response.status()).toBe(401);
-     
-     // Step 3: Verify no content delivered
 
-     expect(data.error).toBeTruthy();
+```
+
+
      expect(data.content).toBeUndefined();
 
    ```
 
 
-
+   ```text
    cd /home/user/ThisOneTimeOnAcidCom
    npm run test:e2e -- e2e/reader-delivery.spec.ts
 
@@ -814,7 +814,7 @@ Create Playwright E2E test recording the full delivery journey: request → veri
    ```
 
 #### Files to Create
-- `e2e/reader-delivery.spec.ts` (new Playwright E2E test)
+   ```text
 ```
 #### Acceptance Criteria
 - ✅ E2E test file created
@@ -822,14 +822,14 @@ Create Playwright E2E test recording the full delivery journey: request → veri
    ```text
 - ✅ Real chapter content verified in response
 ```
-- ✅ Clear test naming
+```
 - ✅ Commit message references RA-T067
-```bash
+```text
 #### Testing
 ```
-- Flakiness: Run 3x in succession
+```
 - Manual: Verify chapter content is real (not placeholder)
-
+```text
 #### Verification
 - [ ] E2E test file created
 - [ ] 2 scenarios implemented
@@ -848,10 +848,10 @@ Create Playwright E2E test recording the full delivery journey: request → veri
 **Priority:** 🟠 HIGH (Validation)  
 **Effort:** 30 minutes  
 **Type:** Validation  
-**Prerequisite:** RA-T062, RA-T063, RA-T064, RA-T065, RA-T066, RA-T067  
-**Blocks:** RA-T069
-
-#### Objective
+**Priority:** 🟠 HIGH (Validation)
+**Effort:** 30 minutes
+**Type:** Validation
+**Prerequisite:** RA-T062, RA-T063, RA-T064, RA-T065, RA-T066, RA-T067
 Execute complete test suite to verify all regressions fixed and no new failures introduced. Target: 1200+ tests passing, 0 skipped, 0 failed.
 **Priority:** 🟠 HIGH (Validation)
 **Effort:** 30 minutes
@@ -860,7 +860,7 @@ Execute complete test suite to verify all regressions fixed and no new failures 
    ```bash
    cd /home/user/ThisOneTimeOnAcidCom
    npm test 2>&1 | tee test-results.log
-**Priority:** 🟠 HIGH (Validation)
+```
 **Effort:** 30 minutes
 **Type:** Validation
 **Prerequisite:** RA-T062, RA-T063, RA-T064, RA-T065, RA-T066, RA-T067
@@ -871,38 +871,38 @@ Execute complete test suite to verify all regressions fixed and no new failures 
    ```bash
    grep -E "passed|failed|skipped" test-results.log | tail -3
    ```
-   Expected:
-```bash
 ```
+```bash
+   ```text
    - 0 skipped (or only pre-existing skips)
 ```
-```bash
+```text
    ```bash
 ```
    ```
 ```
-5. **Specifically check recovery tests**
-   ```bash
-```bash
-   ```
-```bash
+```text
 ```
-   ```text
+```text
+   ```
+```
+```
+```
    - Check if failures are in Phase 8 code or pre-existing
    - Run individual test: `npm run test:unit -- <file>` to isolate
-```bash
+```text
 ```
    ```text
-
 ```
-- All test files pass
+```text
+```
 
-```bash
+```text
 - ✅ `npm test` exit code: 0
 ```
-- ✅ 0 test failures
+```
 - ✅ 0 recovery tests skipped
-- ✅ All reader-access tests passing
+```text
 - ✅ No new failures introduced
 
 #### Testing
@@ -924,10 +924,10 @@ Execute complete test suite to verify all regressions fixed and no new failures 
 **Priority:** 🟠 HIGH (Requirement)  
 **Effort:** 45 minutes  
 **Type:** E2E Test  
-**Prerequisite:** RA-T064, RA-T067 (recovery + delivery working)  
-**Blocks:** RA-T070
-
-#### Objective
+**Priority:** 🟠 HIGH (Requirement)
+**Effort:** 45 minutes
+**Type:** E2E Test
+**Prerequisite:** RA-T064, RA-T067 (recovery + delivery working)
 Create Playwright E2E test recording the full integration journey: recovery + delivery + reading flow in one continuous test.
 **Priority:** 🟠 HIGH (Requirement)
 **Effort:** 45 minutes
@@ -936,34 +936,34 @@ Create Playwright E2E test recording the full integration journey: recovery + de
    ```bash
    touch /home/user/ThisOneTimeOnAcidCom/e2e/reader-integration.spec.ts
    ```
-**Priority:** 🟠 HIGH (Requirement)
+```
 **Effort:** 45 minutes
-**Type:** E2E Test
+   ```text
 **Prerequisite:** RA-T064, RA-T067 (recovery + delivery working)
      // Phase 1: Request & Verify
 ```bash
      await page.fill('input[type="email"]', 'reader@example.com');
 ```
-     await page.fill('input[type="text"]', '123456');
+```
      await page.click('button:has-text("Verify")');
-     
+```text
      // Phase 2: Navigate to chapter
 ```bash
-     await expect(page).toContainText('Chapter 1');
+
 ```
-     // Phase 3: Close browser (simulate by clearing storage)
+```
      await page.context().clearCookies();
-```typescript
+```text
 
      await page.waitForTimeout(1000);
-     
+```
      // Phase 5: Return & Auto-Recover
      await page.goto('/the-book');
-     await expect(page).toContainText('Chapter 1'); // No re-verify prompt
+
      
 
      await page.click('a:has-text("Chapter 1")');
-     await expect(page).toContainText(/Chapter 1|Part 1/);
+
 
 
      await page.evaluate(() => window.scrollBy(0, 100));
@@ -972,7 +972,7 @@ Create Playwright E2E test recording the full integration journey: recovery + de
    ```
 
 
-
+   ```text
    npm run test:e2e -- e2e/reader-integration.spec.ts
    ```
 
@@ -980,24 +980,24 @@ Create Playwright E2E test recording the full integration journey: recovery + de
 ```
    for i in {1..3}; do npm run test:e2e -- e2e/reader-integration.spec.ts; done
 
-```bash
+```text
 #### Files to Create
 ```
-
 ```
-```bash
+```
+```text
 - ✅ Test covers full journey (recovery + delivery + read)
 ```bash
 - ✅ No flakiness (passes 3 runs)
 ```
-
+```
 #### Testing
-```bash
+```text
 - Flakiness: Run 3x in succession
 ```
-#### Verification
+```
 - [ ] Integration E2E test created
-- [ ] Full journey covered
+```text
 - [ ] Test passing
 - [ ] No flakiness
 - [ ] Commit created
@@ -1010,10 +1010,10 @@ Create Playwright E2E test recording the full integration journey: recovery + de
 **Priority:** 🟠 HIGH (Gate Check)  
 **Effort:** 30 minutes  
 **Type:** Validation  
-**Prerequisite:** RA-T068, RA-T069  
-**Blocks:** None (Phase 8 complete)
-
-#### Objective
+**Priority:** 🟠 HIGH (Gate Check)
+**Effort:** 30 minutes
+**Type:** Validation
+**Prerequisite:** RA-T068, RA-T069
 Verify all Phase 8 completion gates satisfied, create readback document, and confirm production readiness.
 **Priority:** 🟠 HIGH (Gate Check)
 **Effort:** 30 minutes
@@ -1039,24 +1039,26 @@ Verify all Phase 8 completion gates satisfied, create readback document, and con
    ```bash
    cat > .github/specs/005-reader-access/phase-8-readback.md << 'EOF'
    # Phase 8 Readback: Remediation & Delivery Completion
-   
+```
    **Date:** 2026-12-03
    **Status:** Complete
-   **Branch:** feat/spec-005-phase-8-remediation
+
    **Commit:** <latest commit hash>
 ```bash
    ## Completion Gates
    
 
    |------|----------|--------|
-   | Constitution IV amended | .specify/memory/constitution.md | ✅ |
+
    | Chapter bundling restricted | BOOK_SOURCE_DIRECTORIES = [] | ✅ |
 ```bash
 
+
+```
    | Recovery tests | 8/8 passing | ✅ |
 
 ```
-
+```text
 
 
    | Session validation | 401 on unauthorized | ✅ |
@@ -1064,6 +1066,7 @@ Verify all Phase 8 completion gates satisfied, create readback document, and con
 
    | Delivery E2E | e2e/reader-delivery.spec.ts passing | ✅ |
    | Full test suite | 1200+ passing, 0 failed | ✅ |
+
 
 
 
@@ -1101,25 +1104,25 @@ Verify all Phase 8 completion gates satisfied, create readback document, and con
    All 4 regressions fixed. Reader access feature is production-ready.
    Ready for PR review and merge.
    EOF
-```text
+```
 
 3. **Update CHANGELOG.md**
-```
+```text
    # Add to CHANGELOG.md under ## [Unreleased] ### Added
    echo "- **Specification 005 Phase 8: Remediation & Delivery Completion** ..."
-```text
+```
 
 4. **Commit all Phase 8 work**
-```
+```text
    git add -A
    git commit -m "Phase 8: Completion gates verified, production ready"
-```text
+```
 
 5. **Verify all commits**
-```
+```text
    git log --oneline | head -10
    # Should show all Phase 8 commits (RA-T053 through RA-T070)
-```text
+```
 
 #### Files to Create/Modify
 - `.github/specs/005-reader-access/phase-8-readback.md` (new)

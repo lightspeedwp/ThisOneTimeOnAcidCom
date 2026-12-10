@@ -80,11 +80,12 @@ Comprehensive accessibility audit of Phase 2c Media Library Foundation (T023–T
 ```text
 
 **Function:** REST API endpoints with filtering, sorting, pagination, metadata management
-
+```
 **Accessibility Considerations:**
 | Criterion | Status | Finding | Recommendation |
 |-----------|--------|---------|-----------------|
 | **Perceivable** | ⚠️ REVIEW | List responses should include accessible descriptions | Add `alt` or `description` field to asset metadata |
+
 
 
 | **Operable** | ✅ PASS | Pagination controls are well-defined (offset, limit) | Document offset-based pagination for client pagination UIs |
@@ -108,6 +109,7 @@ Comprehensive accessibility audit of Phase 2c Media Library Foundation (T023–T
 **Accessibility Considerations:**
 | Criterion | Status | Finding | Recommendation |
 |-----------|--------|---------|-----------------|
+
 
 
 | **Perceivable** | ⚠️ REVIEW | Search results should include relevance explanations | Add `relevanceScore` and `matchingFields` to results |
@@ -142,6 +144,7 @@ Comprehensive accessibility audit of Phase 2c Media Library Foundation (T023–T
 
 **Accessibility Considerations:**
 | Criterion | Status | Finding | Recommendation |
+
 
 
 |-----------|--------|---------|-----------------|

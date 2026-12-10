@@ -28,7 +28,7 @@
 **Example**:
 ```text
 codes/alice@example.com_1701686400000_a3f9e2c1
-```text
+```
 
 **Fields**:
 ```typescript
@@ -40,7 +40,7 @@ interface VerificationCode {
   consumed: boolean;      // marked true after redemption (for idempotency)
   consumedAt?: string;    // ISO 8601 UTC (when redeemed)
 }
-```text
+```
 
 **Operations**:
 - **Create**: Store new code with 10m TTL
@@ -62,7 +62,7 @@ interface VerificationCode {
 **Example**:
 ```text
 sessions/alice@example.com_device-abc-123_sess-def-456
-```text
+```
 
 **Fields**:
 ```typescript
@@ -76,7 +76,7 @@ interface Session {
   userAgent?: string;       // device browser + OS for display/verification
   ipAddress?: string;       // last known IP (for security context, not stored permanently)
 }
-```text
+```
 
 **Operations**:
 - **Create**: Generate sessionId, store with 30d TTL, set HttpOnly cookie
@@ -108,7 +108,7 @@ interface Session {
 activities/sess-def-456/1701686400000_created_evt-001
 activities/sess-def-456/1701686500000_renewed_evt-002
 activities/sess-def-456/1701686600000_terminated_evt-003
-```text
+```
 
 **Fields**:
 ```typescript
@@ -124,7 +124,7 @@ interface ActivityLog {
     reason?: string;       // e.g., "device_limit_exceeded" on termination
   };
 }
-```text
+```
 
 **Operations**:
 - **Append**: Write immutable activity log entry (no updates)
@@ -151,7 +151,7 @@ interface SessionPage {
 
 // Cursor format: base64(lastSessionId + '|' + sortTimestamp)
 // Example: base64('sess-abc-123|1701686400000')
-```text
+```
 
 **Query Logic**:
 1. List all sessions for email (prefix: `sessions/{email}_*`)

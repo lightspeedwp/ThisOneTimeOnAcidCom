@@ -445,7 +445,7 @@ Phase 4 (React/TS) ← depends on Phase 3
 Phase 5 (Testing) ← depends on Phase 4
   ↓
 v2.0.0 Release
-```text
+```
 
 **Critical Path:** Phase 1 → Phase 2 → Phase 3 (Tier 1)
 **Optional Path:** Phase 4 → Phase 5 (Tier 2, if time permits)
@@ -485,7 +485,7 @@ Weeks 3–6 (Dec 23–Jan 15): Phase 3 (20h) ← TIER 1 DEADLINE
 Weeks 6–7 (Jan 16–22):     Phase 4 (4h)  ← TIER 2
 Weeks 7–8 (Jan 23–31):     Phase 5 (8h)  ← TIER 2
 Week 8+ (Feb 1+):     Release v2.0.0 + Post-release validation
-```text
+```
 
 **Milestones:**
 - ✅ Dec 15: Phase 1 complete

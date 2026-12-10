@@ -489,7 +489,7 @@ Styling section to be added to CONTRIBUTING.md documenting BEM-only CSS rules.
 **Goal**: Document agent inventory, platform assessment, budget enforcement, and
 skill routing
 
-*_Independent Test__: Read `.claude/agents/_.md` and `.claude/skills/*.md`;
+__Independent Test__: Read `.claude/agents/_.md` and `.claude/skills/_.md`;
 confirm each has documented purpose, inputs, outputs, tools, permissions, and
 budget coverage
 

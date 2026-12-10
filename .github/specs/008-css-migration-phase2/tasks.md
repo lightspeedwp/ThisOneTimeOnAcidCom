@@ -148,7 +148,7 @@ Update all global CSS files to use design system tokens instead of hardcoded val
 npm run lint:css:check  # Must pass
 npm test                # 1169 tests passing
 npm run build           # Build succeeds
-```text
+```
 
 ---
 
@@ -226,7 +226,7 @@ npm test                     # All tests
 npm run lint:css:check       # Linting
 npm run build                # Build
 npm run audit:tokens         # Token audit (if exists)
-```text
+```
 
 **Labels:** `phase-1`, `m2.1`, `team-a`, `qa`, `validation`
 
@@ -315,7 +315,7 @@ npm run lint:css:check
 npm test  # Related tests passing
 # Manual: Toggle theme, test on 4 breakpoints
 # Manual: Run axe DevTools browser extension
-```text
+```
 
 ---
 
@@ -843,7 +843,7 @@ npm run build
 ## Labels
 
 `phase-X`, `m2.Y`, `team-a` / `team-b`, `tier-1` / `tier-2`, `page`, `qa`, etc.
-```text
+```
 
 ---
 
@@ -886,7 +886,7 @@ gh issue create --title "[M2.1] CSS Audit: Map existing CSS to design tokens" \
   --body "..." \
   --labels "phase-1,m2.1,team-a,audit" \
   --assignee @team-a-lead
-```text
+```
 
 **All 41 tasks:** Ready to assign to Team A lead + Team B lead
 

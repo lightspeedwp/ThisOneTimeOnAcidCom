@@ -138,7 +138,7 @@ Before appending Phase 8, run `/speckit-converge` again to obtain fresh snapshot
    - Explicit approval for Phase 8 append? (or recommend Path A: fix CodeRabbit findings first)
    - If Path A: approve the four CodeRabbit fixes? (esp. clarify decision 11 vs. Constitution IV)
 3. **Execute chosen path** (A or B above).
-4. **Lint:*_ `npm run validate:branch-name && npx markdownlint-cli2 ".github/specs/005-reader-access/__/_.md" --fix`.
+4. *_Lint:__ `npm run validate:branch-name && npx markdownlint-cli2 ".github/specs/005-reader-access/__/_.md" --fix`.
 5. **Commit & push:** Use required attribution; `git push -u origin docs/reader-access-alignment`.
 6. **Watch PR #611:** CodeRabbit review should update; CI may resolve or remain red on configs.
 

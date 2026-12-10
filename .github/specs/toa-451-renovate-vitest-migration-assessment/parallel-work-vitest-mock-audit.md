@@ -151,7 +151,7 @@ export default defineConfig({
     globals: true,  // ✅ Enables describe/test/expect without imports
     environment: 'node',
     include: [
-      '*_/scripts/__/_.test.{ts,js}',  // ✅ Covers scripts/__tests__/*.test.js
+      '__/scripts/__/_.test.{ts,js}',  // ✅ Covers scripts/__tests__/_.test.js
       '*_/tests/__/_.test.{ts,js}',
       '*_/_.test.{ts,js}',
     ],
@@ -176,7 +176,7 @@ export default defineConfig({
 
 | Metric | Jest Current | Vitest (Expected) | Status |
 | -------- | -------------- | ------------------- | -------- |
-| **Scope** | `scripts/*_/_.js` | `scripts/*_/_.{ts,js}` | ✅ Expanded (TS support) |
+| **Scope*_ | `scripts/__/_.js` | `scripts/*_/_.{ts,js}` | ✅ Expanded (TS support) |
 | **Files covered** | `test-figma-access.test.js` | Same | ✅ Same |
 | **Reporters** | JSON (default Jest) | text/json/html | ✅ More output options |
 | **Format** | Jest JSON schema | V8 JSON schema | ⚠️ Different (see CI strategy) |

@@ -71,7 +71,7 @@ Claude produces a **TypeScript component spec document** containing:
      onMenuToggle?: () => void;
      items?: NavItem[];
    }
-
+```typescript
 ```typescript
 ```typescript
      href: string;
@@ -79,18 +79,25 @@ Claude produces a **TypeScript component spec document** containing:
      isHidden?: boolean;
    }
    ```
-
+```
 2. **State & Variant Matrix** (markdown table)
 ```
    | Breakpoint | State | Style | Notes |
    | --- | --- | --- | --- |
    | Desktop (≥1024px) | default | Horizontal menu, Inter font, text color #F6F2EB | Links stacked horizontally |
-   | Desktop (≥1024px) | hover | Accent pink (#FF3AAE) + underline (2px solid) | Underline emphasizes state |
+```
    ```text
 ```
-   | Tablet (768–1023px) | hover/active | Same as desktop | Underline emphasis maintained |
-   | Mobile (<768px) | default | Hamburger icon visible, menu closed | Icon at top-right |
-   | Mobile (<768px) | open | Drawer overlay, links stacked vertically | Slide-in drawer from side |
+```text
+
+
+
+
+```
+```text
+
+
+
 
 
 
@@ -111,7 +118,7 @@ Claude produces a **TypeScript component spec document** containing:
 
 
 3. **Responsive CSS Structure** (SCSS pseudo-code)
-```scss
+```
    /_ Navigation Component _/
    .nav {
      font-family: var(--font-body); /_ Inter _/
@@ -145,7 +152,7 @@ Claude produces a **TypeScript component spec document** containing:
        &.open __menu { display: flex; flex-direction: column; }
      }
    }
-```
+```text
 
 4. **Accessibility Checklist** (WCAG 2.2 AA)
    - [ ] Link text is descriptive (Home, About, Book, Contact)

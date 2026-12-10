@@ -79,7 +79,7 @@
 
 ✅ **Verification method**: Manual search for `content/book/` across Spec 004 files
 
-✅ *_Result__ (updated 2026-11-26): no working Spec 004 file still points at `content/book/` as a source path. _Historical (2026-11-20): the first check found the references below pending; all were updated in the Phase 9 reconciliation (T076).*
+✅ __Result__ (updated 2026-11-26): no working Spec 004 file still points at `content/book/` as a source path. _Historical (2026-11-20): the first check found the references below pending; all were updated in the Phase 9 reconciliation (T076)._
 
 - data-model.md (lines 11, 15) — ✅ updated to `references/`
 - version-reconciliation.md (line 11) — ✅ updated to `references/`

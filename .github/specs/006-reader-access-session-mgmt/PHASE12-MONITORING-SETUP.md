@@ -32,7 +32,7 @@
 │  ├─ Error rates                                │
 │  └─ Latency percentiles                        │
 └─────────────────────────────────────────────────┘
-```text
+```
 
 ---
 
@@ -63,7 +63,7 @@ Session Error Rate (by endpoint)
 ├─ Alert: >1% for 5 minutes → Page on-call
 ├─ Alert: Spike >2x baseline → Page on-call
 └─ Dashboard: Real-time gauge + 7-day trend
-```text
+```
 
 **Configuration:**
 
@@ -87,7 +87,7 @@ metrics:
     period: 300s
     unit: Percent
     threshold: 1.0
-```text
+```
 
 ---
 
@@ -114,7 +114,7 @@ Database Metrics
 ├─ Replication Lag: <100ms (critical: <1s)
 ├─ Transaction Rollback Rate: Monitor
 └─ Deadlock Rate: Monitor
-```text
+```
 
 **Configuration:**
 
@@ -132,7 +132,7 @@ database:
   connection_pool_warning: 16
   query_timeout_ms: 5000
   replication_lag_warning_ms: 100
-```text
+```
 
 ---
 
@@ -161,7 +161,7 @@ Medium Priority (Log + Review daily):
 ├─ Slow query warnings
 ├─ Cache misses
 └─ Connection pool pressure
-```text
+```
 
 #### Sentry Configuration
 
@@ -204,7 +204,7 @@ export function captureError(error, context = {}) {
     level: 'fatal',  // or 'error', 'warning'
   });
 }
-```text
+```
 
 **Alert Rules:**
 
@@ -244,7 +244,7 @@ export function captureError(error, context = {}) {
 │ Incidents: 0 | Alerts: 0 | Errors: 142         │
 │                                                  │
 └──────────────────────────────────────────────────┘
-```text
+```
 
 **Components:**
 - Deployment progress bar
@@ -275,7 +275,7 @@ Concurrent Sessions                 Session Store Latency
 ├─ Current: 1,247                   ├─ Read latency p95: 18ms
 ├─ Peak: 2,100 (Nov 15)             ├─ Write latency p95: 25ms
 └─ Trend: ↑ 12% week-over-week      └─ Availability: 99.98%
-```text
+```
 
 ---
 
@@ -314,7 +314,7 @@ Alerts:
     threshold: 1000  # ms
     duration: 1m
     action: "PagerDuty: critical"
-```text
+```
 
 ### Post-Deployment Alerts (D+1 to D+7)
 
@@ -343,7 +343,7 @@ Alerts:
     threshold: 10
     duration: 5m
     action: "Slack: #ops"
-```text
+```
 
 ---
 
@@ -379,7 +379,7 @@ interface SessionLog {
     "source": "netlify-blobs"
   }
 }
-```text
+```
 
 ### Error Logs
 
@@ -398,7 +398,7 @@ interface ErrorLog {
   };
   severity: 'critical' | 'error' | 'warning';
 }
-```text
+```
 
 ### Log Aggregation
 
@@ -424,7 +424,7 @@ log_groups:
     filters:
       - pattern: "duration > 1000"
         metric_name: "SlowQueries"
-```text
+```
 
 ---
 
@@ -462,7 +462,7 @@ function health_check() {
     \"latency_p95\": \"$latency\"
   }" | tee -a health_check.log
 }
-```text
+```
 
 ### Daily Health Check (D+2 to D+7)
 
@@ -490,7 +490,7 @@ function daily_health_check() {
 
   echo "" >> health_report.log
 }
-```text
+```
 
 ---
 
@@ -573,7 +573,7 @@ weekly_report_template:
   - Performance trend: target <100ms p95
   - Security incidents: target 0
   - Customer feedback: NPS, satisfaction
-```text
+```
 
 ### Success Criteria
 

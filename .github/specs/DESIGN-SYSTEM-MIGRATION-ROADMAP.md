@@ -2,8 +2,8 @@
 
 **Consolidated timeline for Specs 008, 009, and 010 — CSS & token modernization.**
 
-**Version:** 1.0  
-**Status:** Specs 008 & 010 Active, Spec 009 Planned  
+**Version:** 1.0
+**Status:** Specs 008 & 010 Active, Spec 009 Planned
 **Last Updated:** 2026-12-10
 
 ---
@@ -22,8 +22,8 @@ Three major design system initiatives work together to modernize CSS token usage
 
 ## Spec 010: CSS Token Modernization ✅ COMPLETE
 
-**Branch:** `main` (merged Dec 10, 2026)  
-**PRs:** #784 (Phase 3), #788 (Phase 4), #789 (Phase 5)  
+**Branch:** `main` (merged Dec 10, 2026)
+**PRs:** #784 (Phase 3), #788 (Phase 4), #789 (Phase 5)
 **Spec Directory:** `.github/specs/010-css-token-modernization/`
 
 ### What Was Done
@@ -50,11 +50,11 @@ Three major design system initiatives work together to modernize CSS token usage
 
 ### Key Decisions Locked
 
-✅ **Semantic naming** – Purpose-first, not appearance (e.g., `--color-accent-pink` not `--pink-color`)  
-✅ **Theme-aware variables** – Dark/light support via theme switching  
-✅ **9-color palette** – deepest-dark, dark-purple, lighter-dark, warm-cream, warm-tan, warm-brown, accent-pink, accent-yellow, accent-purple  
-✅ **116+ tokens** – All mapped to semantic roles (text, background, accent, status, border)  
-✅ **Zero breaking changes** – Backward-compatible via aliases  
+✅ **Semantic naming** – Purpose-first, not appearance (e.g., `--color-accent-pink` not `--pink-color`)
+✅ **Theme-aware variables** – Dark/light support via theme switching
+✅ **9-color palette** – deepest-dark, dark-purple, lighter-dark, warm-cream, warm-tan, warm-brown, accent-pink, accent-yellow, accent-purple
+✅ **116+ tokens** – All mapped to semantic roles (text, background, accent, status, border)
+✅ **Zero breaking changes** – Backward-compatible via aliases
 
 ### Quality Gates Passed
 
@@ -69,9 +69,9 @@ Three major design system initiatives work together to modernize CSS token usage
 
 ## Spec 008: CSS Migration Phase 2 ⏳ IN PROGRESS
 
-**Branch:** `feat/spec-008-hard-coded-audit`  
-**PR:** #792 (draft, audit & tokens ready)  
-**Spec Directory:** `.github/specs/008-css-migration-phase2/`  
+**Branch:** `feat/spec-008-hard-coded-audit`
+**PR:** #792 (draft, audit & tokens ready)
+**Spec Directory:** `.github/specs/008-css-migration-phase2/`
 **Timeline:** Dec 11–14, 2026 (4 days, 11–17 hours total)
 
 ### What's Being Done
@@ -111,11 +111,11 @@ Categorize & document remaining colors:
 
 ### Key Decisions
 
-✅ **In-system colors only** – Map pure white/black to design tokens  
-✅ **Preserve decorative neons** – Keep out-of-system colors (design intent)  
-✅ **Maintain opacity values** – RGB token variants with opacity support  
-✅ **Zero hardcoded colors** – Target 100% token coverage (1,312/1,312)  
-✅ **1,690 tests must pass** – No regressions allowed  
+✅ **In-system colors only** – Map pure white/black to design tokens
+✅ **Preserve decorative neons** – Keep out-of-system colors (design intent)
+✅ **Maintain opacity values** – RGB token variants with opacity support
+✅ **Zero hardcoded colors** – Target 100% token coverage (1,312/1,312)
+✅ **1,690 tests must pass** – No regressions allowed
 
 ### Success Criteria
 
@@ -143,8 +143,8 @@ Categorize & document remaining colors:
 
 ## Spec 009: SASS Design System Migration 🔜 PLANNED
 
-**Status:** Q1 2027 (after Spec 008 completes)  
-**Estimated Timeline:** 2–3 weeks  
+**Status:** Q1 2027 (after Spec 008 completes)
+**Estimated Timeline:** 2–3 weeks
 **Spec Directory:** `.github/specs/009-sass-design-system-migration/`
 
 ### What Will Be Done
@@ -286,8 +286,8 @@ Spec 004 (Navigation) ✅ ← Foundation for Specs 008/009/010
 
 ---
 
-**Last Consolidated:** 2026-12-10  
-**Next Review:** Dec 15, 2026 (after Spec 008 completes)  
+**Last Consolidated:** 2026-12-10
+**Next Review:** Dec 15, 2026 (after Spec 008 completes)
 **Maintenance:** Update when specs change or new decisions locked
 
 🎯 **Unified roadmap for CSS & design system modernization. Single reference for all three initiatives.**

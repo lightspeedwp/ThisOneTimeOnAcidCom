@@ -45,7 +45,7 @@ Milestone 1.5 (Testing) [depends on 1.1–1.4 ✓]
   ├─ 1.5.4: Performance tests (load, latency)
   ├─ 1.5.5: Security audit & tests
   └─ 1.5.6: User testing & feedback
-```text
+```
 
 ---
 
@@ -778,7 +778,7 @@ Milestone 1.5 (Testing) [depends on 1.1–1.4 ✓]
                                   → (1.3.1–1.3.5 start)
                                   → (1.4.1–1.4.4 start)
                                   → (1.5.1–1.5.6)
-```text
+```
 
 **Parallelizable** (can run simultaneously):
 - 1.1.1 & 1.2.1 (independent schemas)

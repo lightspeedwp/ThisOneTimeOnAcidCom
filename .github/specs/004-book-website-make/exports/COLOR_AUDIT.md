@@ -6,7 +6,7 @@
 **Status**: Corrected 2026-11-20 (updated 2026-11-26). The first audit flagged `data-model.md` as pending but missed the non-baseline colours in the Prompt 3A/3C execution guides.
 
 
-> **Correction (Phase 9 reconciliation, 2026-11-20; updated 2026-11-26)**: An earlier version of this audit said no non-baseline colours were found. That was wrong: it checked the 3A/3C *contracts_ but not their _execution guides_. The tables below show the current status, and items marked _historical* record what the first audit found.
+> **Correction (Phase 9 reconciliation, 2026-11-20; updated 2026-11-26)*_: An earlier version of this audit said no non-baseline colours were found. That was wrong: it checked the 3A/3C _contracts_ but not their _execution guides_. The tables below show the current status, and items marked _historical* record what the first audit found.
 > - `contracts/prompt-3a-execution-guide.md`: `#1a1a1a`, `#ffffff`, `#e8d4b8`, `#d4a574`, `#8b0000`, `#ff6b6b` and other greys/status colours. **Marked superseded** with a notice pointing to `design-tokens.json` (Spec 005 owns this guide)
 > - `contracts/prompt-3c-execution-guide.md`: error colours `#8b0000` / `#ff6b6b`. **Marked superseded** in the same way
 > - `data-model.md`: example value `#1a1a1a`. **Replaced** with baseline `#F6F2EB`

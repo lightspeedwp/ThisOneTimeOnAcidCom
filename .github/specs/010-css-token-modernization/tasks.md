@@ -34,7 +34,7 @@ grep -r "--wp--preset--spacing" src/ | wc -l
 ```text
 ```
 ```text
-- [ ] Total variable count documented
+```
 - [ ] Count by category (colors, spacing, typography, etc.)
 - [ ] Any edge cases or special tokens noted
 - [ ] Results saved to `010-VARIABLE-AUDIT.txt`
@@ -110,13 +110,14 @@ grep -r "--wp--preset--spacing" src/ | wc -l
 
 **Format:**
 ```
-| Old Name | New Name | Category | Notes |
+```text
+
 
 
 |----------|----------|----------|-------|
 | --wp--preset--color--neon-pink | --color-neon-pink | Colors | Primary accent |
 | ... | ... | ... | ... |
-```text
+```
 
 **Acceptance:**
 - [ ] All colors mapped
@@ -154,7 +155,7 @@ grep -r "--wp--preset--spacing" src/ | wc -l
 **Description:** Commit all Phase 1 documentation
 
 **Commands:**
-```
+```text
 git add .github/specs/010-css-token-modernization/NAMING-CONVENTION.md
 git add .github/specs/010-css-token-modernization/MAPPING-TABLE.md
 git add .github/specs/010-css-token-modernization/MIGRATION-GUIDE.md
@@ -168,7 +169,7 @@ git commit -m "[010-T1.8] feat(spec-010): Define CSS token naming convention & m
 
 Co-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
-```text
+```
 
 **Acceptance:**
 - [ ] All Phase 1 files committed
@@ -186,11 +187,11 @@ Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
 **Description:** Understand current variable structure and organization
 
 **Commands:**
-```
+```text
 wc -l src/styles/_globals.scss
 grep -c "^--wp--preset--" src/styles/_globals.scss
 head -50 src/styles/_globals.scss  # Review structure
-```text
+```
 
 **Acceptance:**
 - [ ] Current file structure understood
@@ -205,7 +206,7 @@ head -50 src/styles/_globals.scss  # Review structure
 **Description:** Insert all new semantic CSS variables
 
 **Structure (organize by category):**
-```
+```text
 /_ ========== COLORS ========== _/
 --color-neon-pink: #FF1493;
 --color-gray-50: #F9FAFB;
@@ -225,7 +226,7 @@ head -50 src/styles/_globals.scss  # Review structure
 --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
 --radius-md: 0.375rem;
 /_ ... etc _/
-```text
+```
 
 **Acceptance:**
 - [ ] All new variables added
@@ -241,12 +242,12 @@ head -50 src/styles/_globals.scss  # Review structure
 **Description:** Map all old names to new names (backward compatibility)
 
 **Pattern:**
-```
+```text
 /_ Aliases for backward compatibility (deprecated in v2.0.0) _/
 --wp--preset--color--neon-pink: var(--color-neon-pink);
 --wp--preset--spacing--md: var(--spacing-md);
 /_ ... etc _/
-```text
+```
 
 **Acceptance:**
 - [ ] 100% of old variables aliased
@@ -262,7 +263,7 @@ head -50 src/styles/_globals.scss  # Review structure
 **Description:** Confirm no orphaned old variables
 
 **Commands:**
-```
+```text
 # Generate list of all old variables from original _globals.scss
 grep "^--wp--preset--" src/styles/_globals.scss | cut -d: -f1 | sort > old-vars.txt
 
@@ -270,7 +271,7 @@ grep "^--wp--preset--" src/styles/_globals.scss | cut -d: -f1 | sort > old-vars.
 while IFS= read -r var; do
   grep -q "$var:" src/styles/_globals.scss || echo "MISSING: $var"
 done < old-vars.txt
-```text
+```
 
 **Acceptance:**
 - [ ] All old variables have aliases
@@ -305,7 +306,7 @@ done < old-vars.txt
 **Description:** Commit updated `_globals.scss` with new variables and aliases
 
 **Commands:**
-```
+```text
 git add src/styles/_globals.scss
 git add .github/specs/010-css-token-modernization/ROLLBACK-STRATEGY.md
 git commit -m "[010-T2.6] feat(spec-010): Add semantic CSS variables & alias layer
@@ -320,7 +321,7 @@ CSS compiles: ✓
 
 Co-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
-```text
+```
 
 **Acceptance:**
 - [ ] `_globals.scss` updated and committed
@@ -344,11 +345,11 @@ Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
 **Description:** List all 5 files and old variable references
 
 **Commands:**
-```
+```text
 find src/styles/tokens/ -name "_.scss" -o -name "_.css" | wc -l
 grep -r "--wp--preset--" src/styles/tokens/ | wc -l
 grep -r "--wp--preset--" src/styles/tokens/
-```text
+```
 
 **Acceptance:**
 - [ ] 5 files identified
@@ -362,12 +363,12 @@ grep -r "--wp--preset--" src/styles/tokens/
 **Description:** Replace old variable names in all 5 files
 
 **Commands (example):**
-```
+```text
 # For each file, replace old names with new
 sed -i 's/--wp--preset--color--neon-pink/--color-neon-pink/g' src/styles/tokens/colors.scss
 sed -i 's/--wp--preset--spacing--/--spacing-/g' src/styles/tokens/spacing.scss
 # ... etc
-```text
+```
 
 **Acceptance:**
 - [ ] All 5 files updated
@@ -382,10 +383,10 @@ sed -i 's/--wp--preset--spacing--/--spacing-/g' src/styles/tokens/spacing.scss
 **Description:** Validate no regressions in Batch 1
 
 **Commands:**
-```
+```text
 npm test:unit
 npm run build
-```text
+```
 
 **Acceptance:**
 - [ ] All 1169+ tests pass
@@ -399,7 +400,7 @@ npm run build
 **Description:** Commit tokens/ migration
 
 **Commands:**
-```
+```text
 git add src/styles/tokens/
 git commit -m "[010-T3.1.4] refactor(tokens): Migrate to semantic CSS variable naming
 
@@ -413,7 +414,7 @@ Files: colors.scss, spacing.scss, typography.scss, effects.scss, gradients.scss
 
 Co-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
-```text
+```
 
 **Acceptance:**
 - [ ] Batch 1 committed
@@ -556,10 +557,10 @@ Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
 **Description:** Confirm zero old variable references remain
 
 **Commands:**
-```
+```text
 grep -r "--wp--preset--" src/styles/ 2>/dev/null | grep -v node_modules
 # Should return NOTHING (zero matches)
-```text
+```
 
 **Acceptance:**
 - [ ] Zero matches found
@@ -573,10 +574,10 @@ grep -r "--wp--preset--" src/styles/ 2>/dev/null | grep -v node_modules
 **Description:** Full test suite + build validation
 
 **Commands:**
-```
+```text
 npm test  # All 1169+ tests
 npm run build  # Production build
-```text
+```
 
 **Acceptance:**
 - [ ] All tests passing
@@ -603,10 +604,10 @@ npm run build  # Production build
 **Description:** Find all hardcoded old variable names in React/TS files
 
 **Commands:**
-```
+```text
 grep -r "--wp--preset--" src/ --include="_.tsx" --include="_.ts" --include="_.jsx" --include="_.js"
 grep -r "wp--preset" src/ --include="_.tsx" --include="_.ts"
-```text
+```
 
 **Acceptance:**
 - [ ] All hardcoded references identified
@@ -620,7 +621,7 @@ grep -r "wp--preset" src/ --include="_.tsx" --include="_.ts"
 **Description:** Replace hardcoded references in React/TS files
 
 **Example:**
-```
+```text
 // Before
 const styles = {
   color: 'var(--wp--preset--color--neon-pink)'
@@ -630,7 +631,7 @@ const styles = {
 const styles = {
   color: 'var(--color-neon-pink)'
 };
-```text
+```
 
 **Acceptance:**
 - [ ] All hardcoded references updated
@@ -656,10 +657,10 @@ const styles = {
 **Description:** Validate all component tests pass
 
 **Commands:**
-```
+```text
 npm test  # Full suite
 npm run build  # Production build
-```text
+```
 
 **Acceptance:**
 - [ ] All tests passing
@@ -687,9 +688,9 @@ npm run build  # Production build
 **Description:** Execute complete test suite and document results
 
 **Commands:**
-```
-npm test 2>&1 | tee 010-TEST-RESULTS.txt
 ```text
+npm test 2>&1 | tee 010-TEST-RESULTS.txt
+```
 
 **Acceptance:**
 - [ ] All 1169+ tests passing
@@ -762,11 +763,11 @@ npm test 2>&1 | tee 010-TEST-RESULTS.txt
 - Lighthouse score (if applicable)
 
 **Commands:**
-```
+```text
 du -sh src/styles/
 npm run build --time  # Build timing
 wc -l src/styles/_globals.scss  # Variable count
-```text
+```
 
 **Acceptance:**
 - [ ] CSS file size measured
@@ -805,7 +806,7 @@ wc -l src/styles/_globals.scss  # Variable count
 - Release notes — Explain reason for change
 
 **Example CHANGELOG entry:**
-```
+```text
 ## v2.0.0 (2027-02-01) - BREAKING
 
 ### Changed
@@ -817,9 +818,9 @@ wc -l src/styles/_globals.scss  # Variable count
 
 ### Migration Path
 1. Update your CSS to use new semantic variable names
-2. See `--color-*`, `--spacing-*`, `--font-_`, `--shadow-_`, `--radius-_`, `--z-_`, `--gradient-*`
+2. See `--color-_`, `--spacing-_`, `--font-_`, `--shadow-_`, `--radius-_`, `--z-_`, `--gradient-*`
 3. All functionality identical; only naming changed
-```text
+```
 
 **Acceptance:**
 - [ ] CHANGELOG.md updated with breaking change
@@ -834,11 +835,11 @@ wc -l src/styles/_globals.scss  # Variable count
 **Description:** Final production build validation
 
 **Commands:**
-```
+```text
 npm run build
 npm run build:analyze  # (if available)
 du -sh dist/  # Final bundle size
-```text
+```
 
 **Acceptance:**
 - [ ] Production build succeeds
@@ -853,7 +854,7 @@ du -sh dist/  # Final bundle size
 **Description:** Tag v2.0.0 and prepare for release
 
 **Commands:**
-```
+```text
 git tag -a v2.0.0 -m "Release v2.0.0: Remove WordPress CSS prefixes, modernize token system
 
 BREAKING CHANGE: Old --wp--preset--* variable names removed.
@@ -863,7 +864,7 @@ Semantic naming: --color-_, --spacing-_, --font-*, etc.
 All functionality identical; only naming changed.
 "
 git push origin v2.0.0
-```text
+```
 
 **Acceptance:**
 - [ ] v2.0.0 tag created
@@ -889,12 +890,12 @@ git push origin v2.0.0
 **Description:** Merge feature branch to main
 
 **Commands:**
-```
+```text
 git checkout main
 git pull origin main
 git merge feat/spec-010-css-token-modernization --no-ff -m "Merge spec-010: CSS token modernization (v2.0.0)"
 git push origin main
-```text
+```
 
 **Acceptance:**
 - [ ] Branch merged to main
@@ -908,7 +909,7 @@ git push origin main
 **Description:** Close GitHub issue with summary comment
 
 **Comment template:**
-```
+```text
 ✅ Spec 010 complete! All deliverables shipped:
 
 **What Changed:**
@@ -929,7 +930,7 @@ git push origin main
 - [Changelog](./CHANGELOG.md#v200-2027-02-01---breaking)
 
 **Migration Path:** See [MIGRATION-GUIDE.md](.github/specs/010-css-token-modernization/MIGRATION-GUIDE.md) for upgrade instructions.
-```text
+```
 
 **Acceptance:**
 - [ ] Issue closed
@@ -965,7 +966,7 @@ git push origin main
 
 ## Weekly Tracking Template
 
-```
+```text
 Week of Dec 10:
 - [ ] T1.1: Audit variables
 - [ ] T1.2: Color naming
@@ -992,7 +993,7 @@ Status: ___/5 complete
 Week of Jan 27:
 - [ ] T5.1–5.10: Testing & release
 Status: ___/10 complete
-```text
+```
 
 ---
 

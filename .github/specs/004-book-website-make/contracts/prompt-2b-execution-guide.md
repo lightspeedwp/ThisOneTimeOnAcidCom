@@ -66,14 +66,14 @@ Design the complete navigation component with all interactive states (default, h
 
 ### 3. Tablet Design (768-1023px)
 
-**Layout**:
+```
 - Same as desktop but with potential wrapping
 - If space is constrained, links may wrap to second line
 ```
 ```
 **States**:
 - Same as desktop (default, hover, active)
-
+```text
 **Typography**:
 - Font: Inter
 - Weight: 400 (default), 600 (active)
@@ -119,19 +119,19 @@ Design the complete navigation component with all interactive states (default, h
 CLOSED:                    OPEN:
 ┌─────────────────────┐   ┌─────────────────────────┐
 │              [≡]    │   │ ✕                       │
-│                     │   │                         │
+```
 │                     │   │ Home                    │
 │                     │   │ About                   │
 ```
 │                     │   │ Contact                 │
 │                     │   │                         │
 └─────────────────────┘   └─────────────────────────┘
-                          (semi-transparent backdrop behind)
+```text
 ```text
 
 ---
 
-## Design Specifications
+```
 
 ### Color Palette (Approved)
 
@@ -139,7 +139,8 @@ CLOSED:                    OPEN:
 | ---------- | ------------- | ----------- |
 | Primary Text | #0B0B10 | #F6F2EB |
 | Accent (hover/active) | #FF3AAE | #FF3AAE |
-| Backdrop Overlay | rgba(0,0,0,0.5) | rgba(0,0,0,0.7) |
+```text
+
 
 ### Responsive Breakpoints
 
@@ -215,7 +216,7 @@ Claude receives the design baseline and navigation specification, then produces 
 ```txt
 # Design Navigation Component — Prompt 2B
 
-Create a detailed design specification for the navigation component with:
+```
 
 ## Requirements
 1. Display 4 menu items: Home, About, Book, Contact
@@ -254,7 +255,7 @@ Claude produces:
    ```markdown
    ### Desktop Navigation (≥1024px)
    - Layout: Flexbox, flex-direction: row, justify-content: space-between
-   - Items: 4 horizontal items in one row
+```markdown
    - Spacing: gap: 2rem
    - Item styling: 16px Inter, medium weight
 ```
@@ -262,25 +263,28 @@ Claude produces:
 ```
    - Layout: Flexbox with wrapping
    - Items: 4 items, may wrap to 2 rows
-   - Spacing: gap: 1.5rem
+```text
    - Item styling: Same as desktop
 
 ```text
    - Hamburger button: 24×24px, top-right
    - Drawer: Overlay from left, 80–90% width
-   - Animation: Slide-in 0.3s ease
+```
    - Items: Stacked vertically, full-width
    - Font: 16–18px Inter, medium weight (larger for touch)
    ```
 
 2. **Component State Matrix**
-   ```markdown
+   ```text
    | Component | State | Appearance | Transition |
-   |-----------|-------|-----------|-----------|
 ```
-   | Navigation Item | Hover | Text: pink (#FF3AAE), underline | 0.2s ease |
-```markdown
 ```
+
+
+```text
+
+```
+```text
 
 
 

@@ -73,7 +73,7 @@ gates that downstream workflows depend on.
 - **Enforces**: R1.2 (branch naming: `{type}/{scope}-{title}`)
 - **Failure Mode**: Comments on PR with validation failure; lists valid type values
 - **Dependencies**: None (first-phase gate)
-- **Exemptions*_: `dependabot/_`, `renovate/_`, `release/_` bypass validation
+- *_Exemptions__: `dependabot/_`, `renovate/_`, `release/_` bypass validation
 
 ### changelog-unified.yml
 
@@ -93,7 +93,7 @@ gates that downstream workflows depend on.
 - **Inputs**: PR branch name; file changes; PR description
 - **Outputs**: Applied labels from canonical set (labels.yml)
 - **Blocking**: YES (must pass before PR merge; labeling failures block merges)
-- **Enforces**: R5.1 (label families: type:*, status:_, area:_, priority:_, meta:_)
+- **Enforces*_: R5.1 (label families: type:_, status:_, area:_, priority:_, meta:_)
 - **Failure Mode**: Posts comment if label assignment cannot be automated
 - **Dependencies**: Reads `.github/labels.yml` (protected file)
 
@@ -106,7 +106,7 @@ gates that downstream workflows depend on.
 - **Blocking**: YES (PR must use correct template)
 - **Enforces**: R5.2 (workflow-specific PR templates), GH-002 (local template routing)
 - **Failure Mode**: Comments suggesting template update; lists available templates
-- *_Dependencies__: Reads `.github/PULL_REQUEST*TEMPLATE/` templates
+- __Dependencies__: Reads `.github/PULL_REQUEST_TEMPLATE/` templates
 
 ### locked-files-guard.yml (Moved to Implementation per Q2 Clarification)
 
@@ -118,7 +118,7 @@ gates that downstream workflows depend on.
 - **Enforces**: R1.3 (protected files), GH-003 (CODEOWNERS authority)
 - **Protected Paths**: `.github/workflows/`, `CHANGELOG.md`, `AGENTS.md`, `guidelines/`, `.github/labels.yml`
 - **Failure Mode**: Blocks merge; comments with list of protected files modified
-- *_Dependencies__: On `pull_request`, runs after `branch-name-validation.yml` (knows branch is valid). On `push`, has no branch-name-validation dependency because `branch-name-validation.yml` runs only on `pull*request`.
+- __Dependencies__: On `pull_request`, runs after `branch-name-validation.yml` (knows branch is valid). On `push`, has no branch-name-validation dependency because `branch-name-validation.yml` runs only on `pull_request`.
 - **Override Process**: Requires CODEOWNERS approval (@ashley) via GitHub review
 
 ---

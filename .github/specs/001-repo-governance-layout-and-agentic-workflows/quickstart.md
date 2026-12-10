@@ -70,7 +70,7 @@ branch.
 
 **Goal**: Verify branch naming convention is enforced and validated.
 
-*_Setup__: You're on the unique branch recorded in `$validation_created*branch`.
+__Setup__: You're on the unique branch recorded in `$validation_created_branch`.
 
 **Test Commands**:
 

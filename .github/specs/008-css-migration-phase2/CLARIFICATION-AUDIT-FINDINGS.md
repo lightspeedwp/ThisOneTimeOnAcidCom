@@ -1,8 +1,8 @@
 # Spec 008: Clarification of Audit Findings & Remediation Strategy
-**Date:** 2026-12-10  
-**Status:** ✅ CLARIFIED & LOCKED  
-**Branch:** `feat/spec-008-hard-coded-audit`  
-**PR:** #792  
+**Date:** 2026-12-10
+**Status:** ✅ CLARIFIED & LOCKED
+**Branch:** `feat/spec-008-hard-coded-audit`
+**PR:** #792
 
 ---
 
@@ -73,18 +73,18 @@ Audit of 1,312 hardcoded color instances across 105 CSS files is complete. **All
 
 ### Available Tokens (All Created in Phase 0)
 ```scss
-/* Warm cream opacity variants */
---rgb-warm-cream-96, --rgb-warm-cream-90, --rgb-warm-cream-10, 
+/_ Warm cream opacity variants _/
+--rgb-warm-cream-96, --rgb-warm-cream-90, --rgb-warm-cream-10,
 --rgb-warm-cream-8, --rgb-warm-cream-5, --rgb-warm-cream-3
 
-/* Deepest dark opacity variants */
+/_ Deepest dark opacity variants _/
 --rgb-deepest-dark-95, --rgb-deepest-dark-94, --rgb-deepest-dark-90,
 --rgb-deepest-dark-50, --rgb-deepest-dark-30, --rgb-deepest-dark-20, --rgb-deepest-dark-10
 
-/* Accent colors opacity variants */
+/_ Accent colors opacity variants _/
 --rgb-accent-yellow-80, --rgb-accent-yellow-60, --rgb-accent-yellow-40
 --rgb-accent-pink-50, --rgb-accent-pink-20, --rgb-accent-pink-15
-```text
+```
 
 ### Success Criteria (Phase 2)
 - ✅ All `rgb(255 255 255 / X%)` → `--rgb-warm-cream-X%`
@@ -263,6 +263,6 @@ Audit of 1,312 hardcoded color instances across 105 CSS files is complete. **All
 
 ---
 
-**Clarification Status:** ✅ COMPLETE  
-**Decisions Locked:** Dec 10, 2026  
+**Clarification Status:** ✅ COMPLETE
+**Decisions Locked:** Dec 10, 2026
 **Ready for:** Implementation via `/speckit-plan` and `/speckit-tasks`

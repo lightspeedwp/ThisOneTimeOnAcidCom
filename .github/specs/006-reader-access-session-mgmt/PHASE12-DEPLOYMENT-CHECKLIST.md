@@ -379,7 +379,7 @@
 
 Time: _____ Issue: _____ Owner: _____ Resolution: _____
 
-```text
+```
 
 ---
 

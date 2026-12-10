@@ -129,7 +129,7 @@ Implement **time-bound session management** for reader access. Sessions expire 3
   last_accessed: ISO8601;       // for analytics only, not for expiry
   status: 'active' | 'expired' | 'revoked';
 }
-```text
+```
 
 ### Session Lifecycle
 ```text
@@ -138,7 +138,7 @@ Recovery → Session Created (recovery_timestamp)
          → Session Expired (time >= expiry)
          → Redirect to Recovery Flow
          → New Session Created (new recovery_timestamp)
-```text
+```
 
 ### Expiry Check Logic
 ```python
@@ -149,7 +149,7 @@ access_session(session_id):
     redirect to recovery flow
   else:
     allow access (no timestamp update)
-```text
+```
 
 ---
 

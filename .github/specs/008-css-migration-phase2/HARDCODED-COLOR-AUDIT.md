@@ -1,6 +1,6 @@
 # Spec 008 Hardcoded Color Audit Report
-**Date:** 2026-12-10  
-**Branch:** `feat/spec-008-hard-coded-audit`  
+**Date:** 2026-12-10
+**Branch:** `feat/spec-008-hard-coded-audit`
 **Previous Work:** PR #791 (105 CSS files migrated to design system v2.0)
 
 ## Executive Summary
@@ -30,7 +30,7 @@ warm-brown:    rgb(156 148 136)    / #9c9488
 accent-pink:   rgb(255 58 174)     / #ff3aae
 accent-yellow: rgb(244 255 60)     / #f4ff3c
 accent-purple: rgb(138 99 255)     / #8a63ff
-```text
+```
 
 ---
 
@@ -112,7 +112,7 @@ accent-purple: rgb(138 99 255)     / #8a63ff
 #1a0505  → Red tint (Hero 10% neon-red)
 #1a0a03  → Orange tint (Footer 10% neon-orange)
 #1a1a00  → Yellow tint (Featured 10% neon-yellow)
-```text
+```
 
 **Decision Needed:**
 - Are these used 2+ times that warrant tokenization?
@@ -133,7 +133,7 @@ accent-purple: rgb(138 99 255)     / #8a63ff
 #0A66C2       → LinkedIn
 #1a0218       → Instagram tint
 #BD081C       → Pinterest
-```text
+```
 
 **Decision Needed:**
 - Should brand colors be tokenized separately?
@@ -154,26 +154,26 @@ rgb(255 255 255 / 10%)  → warm-cream at 10% (borders)
 rgb(255 255 255 / 8%)   → warm-cream at 8%
 rgb(255 255 255 / 5%)   → warm-cream at 5%
 rgb(255 255 255 / 3%)   → warm-cream at 3%
-```text
+```
 
 **2. Black with opacity:**
 ```css
 rgb(0 0 0 / 20%)        → deepest-dark at 20% (shadows)
 rgb(15 15 15 / 94%)     → deepest-dark at ~94%
 rgb(15 15 15 / 90%)     → deepest-dark at ~90%
-```text
+```
 
 **3. Neon purple with opacity:**
 ```css
 rgb(190 0 254 / 10%)    → Neon purple at 10%
 rgb(190 0 254 / 5%)     → Neon purple at 5%
-```text
+```
 
 **4. Neon colors with opacity (decorative):**
 ```css
 rgb(255 16 240 / 50%)   → Neon pink at 50%
 rgb(0 247 255 / 50%)    → Neon cyan at 50%
-```text
+```
 
 **Action:** Create opacity variant tokens for frequently used combinations:
 - `--color-warm-cream-96`, `--color-warm-cream-90`, etc.
@@ -198,46 +198,46 @@ rgb(0 247 255 / 50%)    → Neon cyan at 50%
 
 **Step 1: Pure White → warm-cream**
 ```css
-/* BEFORE */
+/_ BEFORE _/
 color: #fff;
 background: #FFF !important;
 
-/* AFTER */
-color: rgb(246 242 235 / 100%);  /* or use var(--color-warm-cream) */
+/_ AFTER _/
+color: rgb(246 242 235 / 100%);  /_ or use var(--color-warm-cream) _/
 background: rgb(246 242 235 / 100%) !important;
-```text
+```
 
 **Step 2: Pure Black → deepest-dark**
 ```css
-/* BEFORE */
+/_ BEFORE _/
 color: #000;
 background: #0F0F0F;
 
-/* AFTER */
-color: rgb(11 11 16 / 100%);  /* or use var(--color-deepest-dark) */
+/_ AFTER _/
+color: rgb(11 11 16 / 100%);  /_ or use var(--color-deepest-dark) _/
 background: rgb(11 11 16 / 100%);
-```text
+```
 
 **Step 3: Warmtone Colors**
 ```css
-/* BEFORE */
+/_ BEFORE _/
 color: #CFC7BB;
 
-/* AFTER */
-color: rgb(207 199 187 / 100%);  /* warm-tan token */
-```text
+/_ AFTER _/
+color: rgb(207 199 187 / 100%);  /_ warm-tan token _/
+```
 
 ### Phase 2: Opacity Variants (Secondary Priority)
 
 **Decision:** Create opacity tokens if used 3+ times
 ```scss
-/* NEW: In _design-tokens.scss */
+/_ NEW: In _design-tokens.scss _/
 --color-warm-cream-96: rgb(246 242 235 / 96%);
 --color-warm-cream-90: rgb(246 242 235 / 90%);
 --color-warm-cream-10: rgb(246 242 235 / 10%);
 --color-deepest-dark-94: rgb(11 11 16 / 94%);
 --color-deepest-dark-90: rgb(11 11 16 / 90%);
-```text
+```
 
 ### Phase 3: Document Out-of-System (No Action)
 
@@ -303,6 +303,6 @@ color: rgb(207 199 187 / 100%);  /* warm-tan token */
 
 ---
 
-**Audit completed by:** Claude Haiku 4.5  
-**Audit date:** 2026-12-10  
+**Audit completed by:** Claude Haiku 4.5
+**Audit date:** 2026-12-10
 **Status:** Ready for remediation phase

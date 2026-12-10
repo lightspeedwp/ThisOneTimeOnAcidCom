@@ -52,7 +52,7 @@ Create centralized SCSS token file with all 116 tokens from Design System v2.0.0
 npm run build
 npm run lint:styles
 # Should pass with no errors in _tokens.scss
-```text
+```
 
 ---
 
@@ -118,7 +118,7 @@ npm run lint:styles
 npm run lint:styles:fix
 npm run lint:styles:strict
 # All should work and show helpful output
-```text
+```
 
 **Rules to Enforce:**
 - [ ] `color-no-hex`: Hardcoded colors forbidden; use tokens
@@ -165,7 +165,7 @@ git commit -m "test"  # Should BLOCK ✓
 sed -i 's/#ff0000/$color-primary/' test.scss
 git add test.scss
 git commit -m "test"  # Should PASS ✓
-```text
+```
 
 ---
 
@@ -275,7 +275,7 @@ Create Node.js script that identifies and categorizes CSS/SCSS violations using 
     }
   ]
 }
-```text
+```
 
 ---
 
@@ -356,7 +356,7 @@ src/styles/button.scss,45,Mixed,High,2,P1,Backlog,
 src/styles/form.scss,42,Mixed,High,2.5,P1,Backlog,
 src/components/Header.scss,38,Hardcoded,High,1.5,P1,Backlog,
 ...
-```text
+```
 
 ---
 
@@ -455,7 +455,7 @@ Replace: $1: $spacing-sm
 # Magic 16px → $spacing-md
 Find:    (padding|margin|gap):\s*16px
 Replace: $1: $spacing-md
-```text
+```
 
 **Testing:**
 ```bash
@@ -463,7 +463,7 @@ npm run lint:styles src/styles/button.scss
 npm run lint:styles src/styles/form.scss
 npm run lint:styles src/components/Header.scss
 # All should pass with 0 violations
-```text
+```
 
 ---
 
@@ -498,9 +498,9 @@ Find:    font-size:\s*16px
 Replace: font-size: $font-size-base
 
 # Box shadow → token
-Find:    box-shadow:\s*0\s*2px\s_4px\s_rgba\(0,\s_0,\s_0,\s*0.1\)
+Find:    box-shadow:\s_0\s_2px\s_4px\s_rgba\(0,\s_0,\s_0,\s*0.1\)
 Replace: box-shadow: $shadow-depth-1
-```text
+```
 
 ---
 
@@ -533,7 +533,7 @@ Process remaining P2 files (600+ violations) by applying category-specific find-
 ```bash
 npm run lint:styles src/*_/_.scss
 # Check violation count reduced to <100
-```text
+```
 
 ---
 
@@ -653,7 +653,7 @@ Set up SCSS variable autocomplete and documentation in VSCode and JetBrains IDEs
     "editor.suggestOnTriggerCharacters": true
   }
 }
-```text
+```
 
 ---
 
@@ -786,7 +786,7 @@ test('Button uses design tokens', async ({ page }) => {
   );
   expect(bgColor).toMatch(/rgb\(45, 27, 105\)/); // $color-dark-purple
 });
-```text
+```
 
 ---
 
@@ -864,7 +864,7 @@ npm run lint:styles:fix  # Should fix violations
 
 # 4. Verify fix
 npm run lint:styles:strict  # Should PASS ✓
-```text
+```
 
 ---
 
@@ -953,7 +953,7 @@ Write comprehensive release notes documenting Spec 009 completion and new standa
 - All new CSS must use design tokens
 - Pre-commit hook enforces compliance
 - CI/CD check validates every PR
-```text
+```
 
 ---
 

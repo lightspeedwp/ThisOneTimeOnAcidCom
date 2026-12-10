@@ -1,10 +1,10 @@
 # Design System Guidelines — Master Reference
 
-**Version:** 2.0.0  
-**Status:** ✅ Consolidated & Approved (Dec 10, 2026)  
-**Last Updated:** 2026-12-10  
-**Audience:** All developers (frontend, backend, full-stack), designers, documentation writers  
-**Token Count:** 180+ design tokens  
+**Version:** 2.0.0
+**Status:** ✅ Consolidated & Approved (Dec 10, 2026)
+**Last Updated:** 2026-12-10
+**Audience:** All developers (frontend, backend, full-stack), designers, documentation writers
+**Token Count:** 180+ design tokens
 
 ---
 
@@ -28,11 +28,11 @@
 
 **Design tokens are semantic, theme-aware variables that describe design decisions, not visual appearance.** They enable:
 
-✅ **Consistency** – One token, one decision, applied everywhere  
-✅ **Maintainability** – Change one token, update everywhere  
-✅ **Scalability** – Scale to 100+ files without manual updates  
-✅ **Accessibility** – Every token includes WCAG compliance notes  
-✅ **Theme Support** – Dark/light/custom themes without code changes  
+✅ **Consistency** – One token, one decision, applied everywhere
+✅ **Maintainability** – Change one token, update everywhere
+✅ **Scalability** – Scale to 100+ files without manual updates
+✅ **Accessibility** – Every token includes WCAG compliance notes
+✅ **Theme Support** – Dark/light/custom themes without code changes
 
 ### Why Semantic Naming Matters
 
@@ -99,8 +99,8 @@ Semantic names describe **purpose** (accent, background, text) not **appearance*
 **Specifies light/dark/custom theme variants:**
 
 ```css
---color-primary-text-dark    /* Dark theme variant */
---color-primary-text-light   /* Light theme variant */
+--color-primary-text-dark    /_ Dark theme variant _/
+--color-primary-text-light   /_ Light theme variant _/
 ```
 
 #### Variant (Optional)
@@ -146,7 +146,7 @@ xs, sm, md, lg, xl, 2xl, 3xl, ...
 
 ```scss
 $color-deepest-dark        #0a0e27   Primary dark
-$color-dark-purple         #2d1b4e   Secondary dark  
+$color-dark-purple         #2d1b4e   Secondary dark
 $color-lighter-dark        #4a3a6b   Tertiary dark
 $color-warm-cream          #f5f1e8   Primary light
 $color-warm-tan            #cfc7bb   Secondary light
@@ -191,13 +191,13 @@ $color-accent-purple       #9b59b6   Tertiary accent
 **Usage Examples:**
 
 ```css
-/* Button padding */
+/_ Button padding _/
 .button { padding: var(--spacing-sm) var(--spacing-md); }
 
-/* Card margins */
+/_ Card margins _/
 .card { margin-bottom: var(--spacing-lg); }
 
-/* Grid gaps */
+/_ Grid gaps _/
 .grid { gap: var(--spacing-md); }
 ```
 
@@ -324,7 +324,7 @@ $color-accent-purple       #9b59b6   Tertiary accent
 ### CSS Files
 
 ```css
-/* Use CSS custom property syntax with var() */
+/_ Use CSS custom property syntax with var() _/
 .button {
   padding: var(--spacing-sm) var(--spacing-md);
   background-color: var(--color-accent-pink);
@@ -397,13 +397,13 @@ Use the following tokens for consistent styling:
 
 **Example:**
 
-```css
+```
 .card {
   padding: var(--spacing-lg);
   background-color: var(--color-bg-secondary-dark);
   color: var(--color-text-primary-dark);
 }
-```
+```text
 
 ---
 
@@ -449,46 +449,46 @@ Use the following tokens for consistent styling:
 
 **No hardcoded colors (must use tokens):**
 
-```scss
-/* ❌ FAIL: Hardcoded color */
+```
+/_ ❌ FAIL: Hardcoded color _/
 .button { color: #e94b8e; }
 
-/* ✅ PASS: Token usage */
+/_ ✅ PASS: Token usage _/
 .button { color: var(--color-accent-pink); }
-```
+```text
 
 **No hardcoded spacing (must use tokens):**
 
-```scss
-/* ❌ FAIL: Hardcoded spacing */
+```
+/_ ❌ FAIL: Hardcoded spacing _/
 .button { padding: 12px 16px; }
 
-/* ✅ PASS: Token usage */
+/_ ✅ PASS: Token usage _/
 .button { padding: var(--spacing-sm) var(--spacing-md); }
-```
+```text
 
 ### ESLint Rules (JavaScript/TypeScript)
 
 **Require token imports:**
 
-```typescript
-/* ❌ FAIL: Hardcoded value */
+```
+/_ ❌ FAIL: Hardcoded value _/
 const style = { color: '#e94b8e' };
 
-/* ✅ PASS: Token usage */
+/_ ✅ PASS: Token usage _/
 import { tokens } from '@/tokens';
 const style = { color: tokens.colors.accentPink };
-```
+```text
 
 ### Pre-commit Hook Validation
 
 Runs before every commit:
 
-```bash
+```
 npm run lint:css              # CSS/SCSS validation
 npm run lint:js               # JavaScript validation
 npm run lint:json             # JSON schema validation
-```
+```text
 
 Prevents commits with:
 - Hardcoded colors without token equivalent
@@ -502,9 +502,9 @@ Prevents commits with:
 
 ### Spec 010: CSS Token Modernization ✅ COMPLETE
 
-**Status:** Merged to main (Dec 10, 2026)  
-**Work:** Modernized token naming convention across 128 CSS files  
-**Result:** All tokens now semantic, theme-aware, and WCAG compliant  
+**Status:** Merged to main (Dec 10, 2026)
+**Work:** Modernized token naming convention across 128 CSS files
+**Result:** All tokens now semantic, theme-aware, and WCAG compliant
 **Impact:** 1,690+ tests passing, zero visual regressions
 
 **Key Decisions:**
@@ -515,18 +515,18 @@ Prevents commits with:
 
 ### Spec 008: CSS Migration Phase 2 ⏳ IN PROGRESS
 
-**Status:** Dec 11–14, 2026 (Phase 1–3 remediation)  
-**Work:** Migrate 1,312 hardcoded colors → design tokens  
+**Status:** Dec 11–14, 2026 (Phase 1–3 remediation)
+**Work:** Migrate 1,312 hardcoded colors → design tokens
   - Phase 1: Safe hex replacements (~220 instances, 227 actual)
   - Phase 2: RGB opacity variants (~100 instances)
   - Phase 3: Custom color review (~50 instances)
-**Timeline:** 4 days, 11–17 hours total  
+**Timeline:** 4 days, 11–17 hours total
 **Success:** All 105 CSS files using tokens, zero hardcoded colors
 
 ### Spec 009: SASS Design System Migration 🔜 PLANNED
 
-**Status:** Q1 2027 (after Spec 008 completes)  
-**Work:** Extend SASS implementation, component token usage patterns  
+**Status:** Q1 2027 (after Spec 008 completes)
+**Work:** Extend SASS implementation, component token usage patterns
 **Timeline:** 2–3 weeks
 
 ---
@@ -537,39 +537,39 @@ Prevents commits with:
 
 **1. Identify what you need:**
 
-```text
+```
 "I need a primary text color" → --color-text-primary-dark
 "I need medium padding" → --spacing-md
 "I need a large heading" → --font-size-lg
-```
+```text
 
 **2. Search the inventory:**
 
-```bash
+```
 # Find all color tokens
 grep "color-" .github/specs/DESIGN-TOKEN-INVENTORY.md
 
 # Find token by keyword
 grep -i "accent" .github/specs/DESIGN-TOKEN-INVENTORY.md
-```
+```text
 
 **3. Use in your code:**
 
-```css
-/* CSS/SCSS */
-.component { color: var(--color-text-primary-dark); }
 ```
+/_ CSS/SCSS _/
+.component { color: var(--color-text-primary-dark); }
+```text
 
-```typescript
-/* JavaScript/TypeScript */
+```
+/_ JavaScript/TypeScript _/
 import { tokens } from '@/tokens';
 const textColor = tokens.colors.textPrimaryDark;
-```
+```text
 
-```markdown
+```
 <!-- Markdown -->
 Use `--color-text-primary-dark` for primary text.
-```
+```text
 
 ---
 
@@ -595,7 +595,7 @@ Use `--color-text-primary-dark` for primary text.
 
 **A:** Use theme-aware tokens:
 
-```css
+```
 :root {
   --color-text: var(--color-text-primary-dark);
 }
@@ -605,9 +605,9 @@ Use `--color-text-primary-dark` for primary text.
 }
 
 .component {
-  color: var(--color-text);  /* Automatically switches themes */
+  color: var(--color-text);  /_ Automatically switches themes _/
 }
-```
+```text
 
 ### Q: What's the difference between SCSS variables and CSS custom properties?
 
@@ -635,8 +635,8 @@ Use `--color-text-primary-dark` for primary text.
 
 ---
 
-**Last Consolidated:** 2026-12-10  
-**Next Review:** After Spec 008 completion (Dec 15, 2026)  
+**Last Consolidated:** 2026-12-10
+**Next Review:** After Spec 008 completion (Dec 15, 2026)
 **Maintenance:** Update when new tokens added or specs change
 
 ---

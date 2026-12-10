@@ -2,8 +2,8 @@
 
 **Complete reference for all design tokens in ThisOneTimeOnAcidCom.**
 
-**Version:** 2.0.0  
-**Last Updated:** 2026-12-10  
+**Version:** 2.0.0
+**Last Updated:** 2026-12-10
 **Total Tokens:** 180+ across 8 categories
 
 ---
@@ -207,7 +207,7 @@
 
 ---
 
-**Last Updated:** 2026-12-10  
+**Last Updated:** 2026-12-10
 **Next Update:** When new tokens added (after Spec 008 completion)
 
 For usage patterns across SCSS, CSS, JS, JSON, and Markdown, see **DESIGN-SYSTEM-GUIDELINES.md**.

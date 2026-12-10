@@ -41,7 +41,7 @@
 ## Constraint & Limitation Coverage
 
 - [ ] **CHK016** All constraints from § Scope & Constraints are reflected in at least one acceptance criterion or gate requirement
-- [ ] *_CHK017__ Preservation rules specify _what* is preserved (e.g., "all unique safeguards") and reference examples (e.g., "see G042 bundler guards")
+- [ ] __CHK017__ Preservation rules specify _what_ is preserved (e.g., "all unique safeguards") and reference examples (e.g., "see G042 bundler guards")
 - [ ] **CHK018** Skill reuse requirement (§ Scope & Constraints) maps to at least one task that validates existing skill compatibility
 - [ ] **CHK019** Non-destructive consolidation principle is defined operationally (not just stated philosophically)
 - [ ] **CHK020** "Protected-file approval requirement" (D0) has a specific reference (e.g., "AGENTS.md § 331–343", "locked-files-guard tool")
@@ -80,7 +80,7 @@
 
 ## Specification Scope Boundaries
 
-- [ ] **CHK036*_ Specification distinguishes between _this refactor_ (scope) and _future work* (out of scope) for 33 N-documents
+- [ ] *_CHK036__ Specification distinguishes between _this refactor_ (scope) and _future work* (out of scope) for 33 N-documents
 - [ ] **CHK037** Application code changes are explicitly listed as out of scope with at least one example (e.g., "TS/TSX/CSS changes")
 - [ ] **CHK038** CMS migration is mentioned as out of scope; specification does not assume CMS role or feature
 - [ ] **CHK039** PWA/service-worker creation is mentioned as out of scope (if applicable to project)

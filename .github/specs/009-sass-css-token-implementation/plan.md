@@ -41,7 +41,7 @@ Parallel: Spec 008 (SASS Architecture)
 
 ```text
 
-**Goal:**  
+```
 Create centralized token system with naming conventions, linting rules, and pre-commit hook.
 **Goal:**
 **Deliverables:**
@@ -141,7 +141,7 @@ $prefix-category-name
 - [ ] Naming pattern documented with rationale
 ```text
 - [ ] Guidance for creating new tokens
-- [ ] Migration guide for deprecated tokens
+```
 
 **Effort:** 1 person-day  
 **Owner:** Lead Developer + Ash (review)
@@ -262,12 +262,14 @@ The token enforcement runs through Lefthook's `css-tokens` command, which:
 |-------|-------|-------|
 
 
+
 | $color-deepest-dark | #0a0505 | Primary dark background |
 | $color-dark-purple | #2d1b69 | Secondary text, borders |
 | ... | ... | ... |
 
 ### Semantic Colors
 | Token | Value | Usage |
+
 
 
 |-------|-------|-------|

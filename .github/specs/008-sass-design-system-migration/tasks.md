@@ -433,7 +433,7 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - [ ] Linting runs without errors on existing code
 
 **Blockers:** Task 2.1.1
-**Testing:*_ `npx stylelint src/styles/__/_.scss`
+*_Testing:__ `npx stylelint src/styles/__/_.scss`
 
 ---
 
@@ -579,7 +579,7 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - [ ] Linting runs without errors
 
 **Blockers:** Task 2.2.2
-**Testing:*_ `npx stylelint src/styles/__/_.scss`
+*_Testing:__ `npx stylelint src/styles/__/_.scss`
 
 ---
 
@@ -616,7 +616,7 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - For each error, determine if:
   - **Legitimate violation:** Fix the SCSS code
   - **False positive:** Adjust rule or add exception
-  - *_Intentional:__ Add inline `/_ stylelint-disable-line */` comment
+  - __Intentional:__ Add inline `/_ stylelint-disable-line _/` comment
 - Iterate until clean linting
 
 **Deliverable:** Clean lint report

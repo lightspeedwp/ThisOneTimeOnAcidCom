@@ -92,7 +92,7 @@ When starting **Spec 002, 003, 004, 005**, etc.:
 - [ ] **Create new spec directory**: `.github/specs/{NNN-next-feature}/spec.md`
 - [ ] **Follow Spec Kit workflow**: `/speckit-specify` → `/speckit-clarify` → `/speckit-plan` → `/speckit-tasks`
 - [ ] **Reference Constitution**: Link to 7 Core Principles (Principle relevance varies by spec)
-- [ ] **Use branch pattern*_: `feat/spec-NNN-_`, `docs/spec-NNN-_`, `fix/spec-NNN-_`, etc.
+- [ ] *_Use branch pattern__: `feat/spec-NNN-_`, `docs/spec-NNN-_`, `fix/spec-NNN-_`, etc.
 - [ ] **Document child issues**: Map to 5-workstreams pattern (or adapt as needed)
 - [ ] **Request owner approval**: Phase gates documented in AGENTS.md
 - [ ] **Validate CI/CD**: All 10 workflows should trigger on PR push

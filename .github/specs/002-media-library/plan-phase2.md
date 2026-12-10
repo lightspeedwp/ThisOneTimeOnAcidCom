@@ -234,7 +234,7 @@ T008 → T012 (API client depends on structure)
      T023–T036 (asset management, can start while T019–T022 finishes)
        ↓
      T037–T047 (final polish)
-```text
+```
 
 ---
 

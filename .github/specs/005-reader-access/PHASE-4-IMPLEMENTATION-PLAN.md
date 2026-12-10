@@ -43,7 +43,7 @@ Phase 4 implements session management for returning readers: checking session st
 // - DELETE /api/reader/session → 204 (success)
 // - DELETE /api/reader/session (already ended) → 204 (idempotent)
 // - Renewal: code verify on active session renews expiresAt forward 30 days
-```text
+```
 
 **Success Criteria**: 5/5 tests passing
 
