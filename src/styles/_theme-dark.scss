@@ -1,0 +1,189 @@
+// ============================================================================
+// DARK THEME — CSS Custom Properties
+// ============================================================================
+//
+// Dark theme variant of design system tokens
+// Automatically applied to :root[data-theme="dark"] or :root (default)
+// Supports dynamic theme switching via CSS custom properties
+//
+// Token structure: --[category]-[semantic]-[variant]
+// Example: --color-accent-primary, --spacing-24, --font-size-base
+//
+// ============================================================================
+
+:root,
+:root[data-theme="dark"] {
+  // ════════════════════════════════════════════════════════════════════════
+  // COLOR TOKENS — Dark Theme Palette (40 total)
+  // ════════════════════════════════════════════════════════════════════════
+
+  // Accent Colors — Primary & Secondary (8)
+  --color-accent-primary: #{$color-accent-primary};
+  --color-accent-primary-hover: #{lighten($color-accent-primary, 10%)};
+  --color-accent-primary-focus: #{lighten($color-accent-primary, 15%)};
+  --color-accent-primary-active: #{lighten($color-accent-primary, 20%)};
+
+  --color-accent-secondary: #{$color-accent-secondary};
+  --color-accent-secondary-hover: #{lighten($color-accent-secondary, 10%)};
+  --color-accent-secondary-focus: #{lighten($color-accent-secondary, 15%)};
+  --color-accent-secondary-active: #{lighten($color-accent-secondary, 20%)};
+
+  // Background Colors — Dark Backgrounds (8)
+  --color-bg-primary: #{$color-bg-dark};
+  --color-bg-secondary: #{$color-bg-dark-secondary};
+  --color-bg-tertiary: #{$color-bg-dark-tertiary};
+  --color-bg-elevated: #{$color-bg-input-focus};
+  --color-bg-overlay: #{$color-bg-overlay};
+  --color-bg-muted: #{$color-bg-input};
+  --color-bg-hover: #{$color-bg-input-hover};
+  --color-bg-active: #{$color-bg-card};
+
+  // Text Colors — High Contrast on Dark (8)
+  --color-text-primary: #{$color-text-primary};
+  --color-text-secondary: #{$color-text-secondary};
+  --color-text-tertiary: #{$color-text-tertiary};
+  --color-text-muted: #{$color-text-muted};
+  --color-text-disabled: #555555;
+  --color-text-inverse: #1A1A1A;
+  --color-text-link: #{$color-text-link};
+  --color-text-link-visited: #{$color-text-link-hover};
+
+  // Border & Stroke Colors — Subtle Dividers (8)
+  --color-border-default: #{$color-border-default};
+  --color-border-subtle: #{$color-border-light};
+  --color-border-strong: #{$color-border-dark};
+  --color-border-input: #{$color-border-input};
+  --color-border-input-focus: #{$color-border-input-focus};
+  --color-border-error: #{$color-border-input-error};
+  --color-border-success: #{$color-text-success};
+  --color-border-warning: #{$color-text-warning};
+
+  // Additional Semantic Colors (8)
+  --color-success: #{$color-text-success};
+  --color-warning: #{$color-text-warning};
+  --color-error: #{$color-text-error};
+  --color-info: #{$color-accent-primary};
+  --color-neon-pink: #{$color-accent-primary};
+  --color-neon-yellow: #{$color-accent-secondary};
+  --color-neon-purple: #9D4EDD;
+  --color-neutral-50: #{$color-bg-dark};
+
+  // ════════════════════════════════════════════════════════════════════════
+  // SPACING TOKENS — Consistent Scale (20 total)
+  // ════════════════════════════════════════════════════════════════════════
+
+  // Fixed Spacing Scale (14)
+  --spacing-0: #{$spacing-0};
+  --spacing-2: #{$spacing-2};
+  --spacing-4: #{$spacing-4};
+  --spacing-8: #{$spacing-8};
+  --spacing-12: #{$spacing-12};
+  --spacing-16: #{$spacing-16};
+  --spacing-20: #{$spacing-20};
+  --spacing-24: #{$spacing-24};
+  --spacing-32: #{$spacing-32};
+  --spacing-40: #{$spacing-40};
+  --spacing-48: #{$spacing-48};
+  --spacing-56: #{$spacing-56};
+  --spacing-64: #{$spacing-64};
+  --spacing-128: 128px;
+
+  // Component-Specific Spacing (6)
+  --spacing-button-horizontal: #{$spacing-button-horizontal};
+  --spacing-button-vertical: #{$spacing-button-vertical};
+  --spacing-input-padding: #{$spacing-input-padding};
+  --spacing-card-padding: #{$spacing-card-padding};
+  --spacing-section-padding: #{$spacing-section-padding};
+  --spacing-section-gap: #{$spacing-section-gap};
+
+  // ════════════════════════════════════════════════════════════════════════
+  // TYPOGRAPHY TOKENS — Type Scale & Families (25 total)
+  // ════════════════════════════════════════════════════════════════════════
+
+  // Font Families (3)
+  --font-display: #{$typography-font-display};
+  --font-body: #{$typography-font-body};
+  --font-mono: #{$typography-font-mono};
+
+  // Font Sizes (10)
+  --font-size-xs: #{$typography-size-xs};
+  --font-size-sm: #{$typography-size-sm};
+  --font-size-base: #{$typography-size-base};
+  --font-size-lg: #{$typography-size-lg};
+  --font-size-xl: #{$typography-size-xl};
+  --font-size-2xl: #{$typography-size-2xl};
+  --font-size-3xl: #{$typography-size-3xl};
+  --font-size-4xl: #{$typography-size-4xl};
+  --font-size-5xl: #{$typography-size-5xl};
+  --font-size-6xl: #{$typography-size-6xl};
+
+  // Font Weights (4)
+  --font-weight-normal: #{$typography-weight-normal};
+  --font-weight-medium: #{$typography-weight-medium};
+  --font-weight-semibold: #{$typography-weight-semibold};
+  --font-weight-bold: #{$typography-weight-bold};
+
+  // Line Heights (5)
+  --line-height-tight: #{$typography-line-height-tight};
+  --line-height-normal: #{$typography-line-height-normal};
+  --line-height-relaxed: #{$typography-line-height-relaxed};
+  --line-height-loose: #{$typography-line-height-loose};
+  --line-height-body: #{$typography-line-height-body};
+
+  // Letter Spacing (3)
+  --letter-spacing-tight: #{$typography-letter-spacing-tight};
+  --letter-spacing-normal: #{$typography-letter-spacing-normal};
+  --letter-spacing-loose: #{$typography-letter-spacing-loose};
+
+  // ════════════════════════════════════════════════════════════════════════
+  // SHADOW TOKENS — Depth & Elevation (8 total)
+  // ════════════════════════════════════════════════════════════════════════
+
+  --shadow-sm: #{$shadow-sm};
+  --shadow-md: #{$shadow-md};
+  --shadow-lg: #{$shadow-lg};
+  --shadow-focus: #{$shadow-focus};
+  --shadow-accent-primary: #{$shadow-accent-primary};
+  --shadow-accent-secondary: #{$shadow-accent-secondary};
+  --shadow-inset: #{$shadow-inset};
+  --shadow-none: #{$shadow-none};
+
+  // ════════════════════════════════════════════════════════════════════════
+  // BORDER TOKENS — Radius & Width (8 total)
+  // ════════════════════════════════════════════════════════════════════════
+
+  --border-radius-sm: #{$border-radius-sm};
+  --border-radius-md: #{$border-radius-md};
+  --border-radius-lg: #{$border-radius-lg};
+  --border-radius-xl: #{$border-radius-xl};
+  --border-radius-full: #{$border-radius-full};
+  --border-radius-none: #{$border-radius-none};
+  --border-width-thin: #{$border-width-thin};
+  --border-width-thick: #{$border-width-thick};
+
+  // ════════════════════════════════════════════════════════════════════════
+  // TRANSITION TOKENS — Timing & Easing (8 total)
+  // ════════════════════════════════════════════════════════════════════════
+
+  --transition-duration-fast: #{$transition-duration-fast};
+  --transition-duration-normal: #{$transition-duration-normal};
+  --transition-duration-slow: #{$transition-duration-slow};
+  --transition-duration-slower: #{$transition-duration-slower};
+  --transition-easing-linear: #{$transition-easing-linear};
+  --transition-easing-in: #{$transition-easing-in};
+  --transition-easing-out: #{$transition-easing-out};
+  --transition-easing-in-out: #{$transition-easing-in-out};
+
+  // ════════════════════════════════════════════════════════════════════════
+  // Z-INDEX TOKENS — Layering & Stacking (8 total)
+  // ════════════════════════════════════════════════════════════════════════
+
+  --z-index-sticky: #{$z-index-sticky};
+  --z-index-fixed-nav: #{$z-index-fixed-nav};
+  --z-index-drawer: #{$z-index-drawer};
+  --z-index-dropdown: #{$z-index-dropdown};
+  --z-index-modal-overlay: #{$z-index-modal-overlay};
+  --z-index-modal: #{$z-index-modal};
+  --z-index-popover: #{$z-index-popover};
+  --z-index-tooltip: #{$z-index-tooltip};
+}
