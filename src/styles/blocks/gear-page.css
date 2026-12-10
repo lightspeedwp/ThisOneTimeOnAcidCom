@@ -67,7 +67,7 @@
   justify-content: space-between;
   align-items: center;
   padding: var(--spacing--fluid-sm) 0;
-  border-bottom: 1px solid rgb(255 255 255 / 10%);
+  border-bottom: 1px solid rgb(246 242 235 / 10%);
 }
 
 .gear-item:last-child {
@@ -114,7 +114,7 @@
 /* ── Brands section ── */
 .gear-page__brands {
   padding: var(--spacing--fluid-2xl) var(--spacing--fluid-xl);
-  border-top: 1px solid rgb(255 255 255 / 6%);
+  border-top: 1px solid rgb(246 242 235 / 6%);
 }
 
 .gear-brands-grid {
@@ -175,7 +175,7 @@
   font-size: 0.85rem;
   line-height: 1.5;
   padding-top: var(--spacing--fluid-sm);
-  border-top: 1px solid rgb(255 255 255 / 6%);
+  border-top: 1px solid rgb(246 242 235 / 6%);
   margin-top: auto;
   display: flex;
   align-items: flex-start;
@@ -204,7 +204,7 @@
 /* ── Kit wisdom ── */
 .gear-page__wisdom {
   padding: var(--spacing--fluid-2xl) var(--spacing--fluid-xl);
-  border-top: 1px solid rgb(255 255 255 / 6%);
+  border-top: 1px solid rgb(246 242 235 / 6%);
 }
 
 .gear-wisdom-list {
@@ -219,7 +219,7 @@
   align-items: flex-start;
   gap: 10px;
   padding: var(--spacing--fluid-sm) 0;
-  border-bottom: 1px solid rgb(255 255 255 / 6%);
+  border-bottom: 1px solid rgb(246 242 235 / 6%);
   color: var(--color-gray-300);
   line-height: 1.6;
 }
