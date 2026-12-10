@@ -483,10 +483,10 @@ accent-purple: #8a63ff (rgb(138, 99, 255))    ✅ Token: --color-accent-purple
 
 | Contrast Level | Text Size | Usage |
 |----------------|-----------|-------|
-| **AA (4.5:1)** | Small text (< 18px) | Standard body text, labels |
-| **AA (3:1)** | Large text (≥ 18px) | Headings, buttons |
-| **AAA (7:1)** | Small text (< 18px) | Emphasized/important text |
-| **AAA (4.5:1)** | Large text (≥ 18px) | Headings with less contrast |
+| **AA (4.5:1)** | Small text (< 18pt regular, < 14pt bold) | Standard body text, labels |
+| **AA (3:1)** | Large text (≥ 18pt regular, ≥ 14pt bold) | Headings, buttons |
+| **AAA (7:1)** | Small text (< 18pt regular, < 14pt bold) | Emphasized/important text |
+| **AAA (4.5:1)** | Large text (≥ 18pt regular, ≥ 14pt bold) | Headings with less contrast |
 
 ### Color Token WCAG Compliance Mapping
 
@@ -504,7 +504,7 @@ accent-purple: #8a63ff (rgb(138, 99, 255))    ✅ Token: --color-accent-purple
 
 | Token | White Text Contrast | Dark Text Contrast | Recommended Usage |
 |-------|-------------------|------------------|-------------------|
-| `--color-accent-pink` (#e94b8e) | 5.2:1 (✅ AA) | — | CTA buttons, alerts (white text only) |
+| `--color-accent-pink` (#ff3aae) | 3.25:1 (❌ Fails AA) | — | CTA backgrounds only; use cream text, not white |
 | `--color-accent-yellow` (#f4d03f) | 2.8:1 (❌ Fails) | 4.1:1 (✅ AA) | Warnings (dark text only) |
 | `--color-accent-purple` (#9b59b6) | 4.2:1 (✅ AA) | 1.9:1 (❌ Fails) | Secondary CTA (white text only) |
 
@@ -649,19 +649,20 @@ const style = { color: tokens.colors.accentPink };
 
 ### Pre-commit Hook Validation (All Specs)
 
-**Runs Before Every Commit:** [Source](../../../.github/specs/DESIGN-SYSTEM-GUIDELINES.md#pre-commit-hook-validation)
+**Runs Before Every Commit:** [Source](../../../lefthook.yml)
 
-```bash
-npm run lint:css              # CSS/SCSS validation
-npm run lint:js               # JavaScript validation
-npm run lint:json             # JSON schema validation
-```
+The lefthook configuration runs:
+1. **Branch name validation** — ensures branch follows `{type}/{scope}-{title}` pattern
+2. **Stylelint on CSS/SCSS** (`npx stylelint {staged_files}`) — checks styled CSS/SCSS with custom token enforcement rules
+3. **Conditional build check** — ensures the project builds before committing
 
-**Prevents Commits With:**
-- ❌ Hardcoded colors without token equivalent
-- ❌ Non-semantic token naming (e.g., `--big-pink-color`)
-- ❌ Unknown tokens (typos, missing definitions)
-- ❌ Accessibility violations (contrast ratios < 4.5:1 for AA)
+**Current Coverage:**
+- ✅ Stylelint validates staged CSS/SCSS files for syntax, unknown properties
+- ✅ Token enforcement plugin (`scripts/stylelint-token-rules.js`) performs custom token validation on CSS
+- ⚠️ Note: `.stylelintrc.json` excludes application and styles CSS from enforcement (`src/styles/**`, `src/pages/**`, `src/app/**`)
+- ❌ No runtime JavaScript/TypeScript linting before commit
+- ❌ No JSON schema validation
+- ❌ Contrast ratio compliance not enforced at pre-commit stage (requires manual review or CI validation)
 
 ### Test Coverage & Validation
 
