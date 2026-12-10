@@ -140,7 +140,7 @@ jobs:
 
       - name: Upload Linting Reports
         if: always()
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: linting-reports-node-${{ matrix.node-version }}
           path: |
