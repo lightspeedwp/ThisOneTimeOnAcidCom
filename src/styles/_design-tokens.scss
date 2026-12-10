@@ -245,6 +245,65 @@
   --viewport-height-default: 80vh;
   --viewport-height-tall: 90vh;
   --viewport-height-fullscreen: 100vh;
+
+  /* ===== RGB PALETTE PRIMITIVES — for opacity support =====
+     These match the hex primitives above but allow opacity modulation.
+     Used in: backgrounds, borders, text shadows, glows. */
+
+  /* Deepest dark: rgb(11 11 16) */
+  --rgb-deepest-dark: 11 11 16;
+  --rgb-deepest-dark-100: rgb(11 11 16 / 100%);
+  --rgb-deepest-dark-95: rgb(11 11 16 / 95%);
+  --rgb-deepest-dark-94: rgb(11 11 16 / 94%);
+  --rgb-deepest-dark-90: rgb(11 11 16 / 90%);
+  --rgb-deepest-dark-50: rgb(11 11 16 / 50%);
+  --rgb-deepest-dark-30: rgb(11 11 16 / 30%);
+  --rgb-deepest-dark-20: rgb(11 11 16 / 20%);
+  --rgb-deepest-dark-10: rgb(11 11 16 / 10%);
+
+  /* Warm cream: rgb(246 242 235) */
+  --rgb-warm-cream: 246 242 235;
+  --rgb-warm-cream-100: rgb(246 242 235 / 100%);
+  --rgb-warm-cream-96: rgb(246 242 235 / 96%);
+  --rgb-warm-cream-90: rgb(246 242 235 / 90%);
+  --rgb-warm-cream-10: rgb(246 242 235 / 10%);
+  --rgb-warm-cream-8: rgb(246 242 235 / 8%);
+  --rgb-warm-cream-5: rgb(246 242 235 / 5%);
+  --rgb-warm-cream-3: rgb(246 242 235 / 3%);
+
+  /* Dark purple: rgb(18 18 26) */
+  --rgb-dark-purple: 18 18 26;
+  --rgb-dark-purple-100: rgb(18 18 26 / 100%);
+
+  /* Lighter dark: rgb(23 23 34) */
+  --rgb-lighter-dark: 23 23 34;
+  --rgb-lighter-dark-100: rgb(23 23 34 / 100%);
+
+  /* Warm tan: rgb(207 199 187) */
+  --rgb-warm-tan: 207 199 187;
+  --rgb-warm-tan-100: rgb(207 199 187 / 100%);
+
+  /* Warm brown: rgb(156 148 136) */
+  --rgb-warm-brown: 156 148 136;
+  --rgb-warm-brown-100: rgb(156 148 136 / 100%);
+
+  /* Accent pink: rgb(255 58 174) */
+  --rgb-accent-pink: 255 58 174;
+  --rgb-accent-pink-100: rgb(255 58 174 / 100%);
+  --rgb-accent-pink-50: rgb(255 58 174 / 50%);
+  --rgb-accent-pink-20: rgb(255 58 174 / 20%);
+  --rgb-accent-pink-15: rgb(255 58 174 / 15%);
+
+  /* Accent yellow: rgb(244 255 60) */
+  --rgb-accent-yellow: 244 255 60;
+  --rgb-accent-yellow-100: rgb(244 255 60 / 100%);
+  --rgb-accent-yellow-80: rgb(244 255 60 / 80%);
+  --rgb-accent-yellow-60: rgb(244 255 60 / 60%);
+  --rgb-accent-yellow-40: rgb(244 255 60 / 40%);
+
+  /* Accent purple: rgb(138 99 255) */
+  --rgb-accent-purple: 138 99 255;
+  --rgb-accent-purple-100: rgb(138 99 255 / 100%);
 }
 
 /* ===== ACTIVE ALIASES — light (⚠️ pending; saved preference only) ===== */
