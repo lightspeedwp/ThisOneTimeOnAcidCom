@@ -13,7 +13,20 @@
     "property-no-unknown": null,
     "selector-pseudo-element-no-unknown": true,
     "at-rule-no-unknown": null,
-    "token/enforce-tokens": true
+    "token/enforce-tokens": {
+      "enforceColors": true,
+      "enforceSpacing": true,
+      "enforceFontSize": true,
+      "enforceShadows": true,
+      "enforceBorders": true
+    },
+    "color-no-hex": [
+      true,
+      {
+        "severity": "warning"
+      }
+    ],
+    "no-invalid-double-slash-comments": true
   },
   "ignoreFiles": [
     "node_modules/**",
