@@ -94,7 +94,7 @@
 }
 
 .dark .chip {
-  background-color: rgb(246 242 235 / 10%);
+  background-color: var(--rgb-warm-cream-10);
   color: var(--color-gray-300);
 }
 
@@ -151,7 +151,7 @@
 
 .breadcrumb-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 15px -3px rgb(11 11 16 / 10%);
+  box-shadow: 0 10px 15px -3px var(--rgb-deepest-dark-10);
   color: var(--color-cyberpunk-purple);
   border-color: var(--color-cyberpunk-purple);
 }
@@ -159,7 +159,7 @@
 .dark .breadcrumb-btn {
   background-color: rgb(15 15 15 / 80%);
   color: var(--color-warm-cream);
-  border: 1px solid rgb(246 242 235 / 10%);
+  border: 1px solid var(--rgb-warm-cream-10);
 }
 
 /* Story Section */
@@ -210,7 +210,7 @@
 .gallery-main-image__overlay {
   position: absolute;
   inset: 0;
-  background-color: rgb(11 11 16 / 30%);
+  background-color: var(--rgb-deepest-dark-30);
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -318,7 +318,7 @@
 .gallery-thumbnail__overlay {
   position: absolute;
   inset: 0;
-  background-color: rgb(11 11 16 / 40%);
+  background-color: var(--rgb-deepest-dark-40);
 }
 
 /* Event Info Card */
