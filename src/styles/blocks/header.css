@@ -9,20 +9,20 @@
   left: 0;
   width: 100%;
   z-index: var(--z-index--header);
-  background-color: rgb(255 255 255 / 85%);
+  background-color: rgb(246 242 235 / 85%);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgb(0 0 0 / 5%);
+  border-bottom: 1px solid rgb(11 11 16 / 5%);
   transition: all 0.3s ease;
 }
 
 .dark .header {
   /* Atomic black transparency */
-  background-color: rgb(15 15 15 / 70%); 
+  background-color: var(--rgb-atomic-black-70); 
 
   /* Fallback if variable works with rgba, but it's hex so hardcoding rgba relative to #0F0F0F is safer for transparency */
 
   /* #0F0F0F is 15, 15, 15 */
-  border-bottom: 1px solid rgb(255 255 255 / 5%);
+  border-bottom: 1px solid rgb(246 242 235 / 5%);
 }
 
 /* ── Transparent state — overlaying the homepage hero ── */
@@ -39,14 +39,14 @@
 
 /* ── Scrolled state — compact frosted glass ── */
 .header--scrolled {
-  background-color: rgb(255 255 255 / 92%);
+  background-color: rgb(246 242 235 / 92%);
   backdrop-filter: blur(var(--spacing-md));
-  box-shadow: 0 2px 20px rgb(0 0 0 / 8%);
+  box-shadow: 0 2px 20px rgb(11 11 16 / 8%);
 }
 
 .dark .header--scrolled {
-  background-color: rgb(15 15 15 / 88%);
-  box-shadow: 0 2px 20px rgb(0 0 0 / 40%);
+  background-color: var(--rgb-atomic-black-88);
+  box-shadow: 0 2px 20px rgb(11 11 16 / 40%);
 }
 
 /* Compact padding when scrolled */
@@ -65,8 +65,8 @@
 
 /* Dark mode: white text over dark hero */
 .dark .header--at-top .header__nav-link {
-  color: rgb(255 255 255 / 90%);
-  text-shadow: 0 1px var(--spacing-xs) rgb(0 0 0 / 50%);
+  color: rgb(246 242 235 / 90%);
+  text-shadow: 0 1px var(--spacing-xs) rgb(11 11 16 / 50%);
 }
 
 .dark .header--at-top .header__nav-link:hover,
@@ -100,18 +100,18 @@
 .dark .header--at-top .header__nav-link--active[data-nav-color="blue"] { color: var(--color-neon-blue); }
 
 .dark .header--at-top .header__nav-icon {
-  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 50%));
+  filter: drop-shadow(0 1px 2px rgb(11 11 16 / 50%));
 }
 
 .dark .header--at-top .header__burger-button {
-  color: rgb(255 255 255 / 90%);
-  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 50%));
+  color: rgb(246 242 235 / 90%);
+  filter: drop-shadow(0 1px 2px rgb(11 11 16 / 50%));
 }
 
 /* Light mode: dark text when header is transparent at top */
 html:not(.dark) .header--at-top .header__nav-link {
   color: var(--color-gray-800);
-  text-shadow: 0 1px 3px rgb(255 255 255 / 40%);
+  text-shadow: 0 1px 3px rgb(246 242 235 / 40%);
 }
 
 html:not(.dark) .header--at-top .header__nav-link:hover,
@@ -519,7 +519,7 @@ html:not(.dark) .header--at-top .header__burger-button {
 }
 
 .dark .header__search-close {
-  border-color: rgb(255 255 255 / 12%);
+  border-color: rgb(246 242 235 / 12%);
   color: var(--color-text-muted); /* #CFC7BB - 10.2:1 contrast (WCAG AAA) - FIXED */
 }
 

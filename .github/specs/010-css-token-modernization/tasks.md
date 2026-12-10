@@ -1,10 +1,10 @@
 # Specification 010 — Actionable Tasks
 
-**Total Tasks:** 41  
-**Effort:** ~38 hours  
-**Timeline:** Dec 10, 2026 — Jan 31, 2027  
-**Owner:** Ash Shaw (solo, flexible scheduling)  
-**Status:** 📋 Ready to Execute
+**Total Tasks:** 41
+**Total Tasks:** 41
+**Effort:** ~38 hours
+**Timeline:** Dec 10, 2026 — Jan 31, 2027
+**Owner:** Ash Shaw (solo, flexible scheduling)
 
 ---
 
@@ -19,22 +19,22 @@
 
 ## Phase 1: Define New Token Naming Convention
 
-**Duration:** Week 1 (Dec 10–15) | **Effort:** 2h | **Status:** 📋 Planned
+| **Duration:** Week 1 (Dec 10–15) | **Effort:** 2h | **Status:** 📋 Planned |
 
 ### Task 1.1: Audit Current CSS Variables
-**Effort:** 30min | **Priority:** HIGH  
-**Description:** Identify all current CSS variables and their counts by category
+| **Effort:** 30min | **Priority:** HIGH |
+| **Effort:** 30min | **Priority:** HIGH |
 
 ```bash
 # Commands
-grep -r "^--" src/styles/ | grep -v node_modules | wc -l
-grep -r "--wp--preset--color" src/ | wc -l
-grep -r "--wp--preset--spacing" src/ | wc -l
+| grep -r "^--" src/styles/ | grep -v node_modules | wc -l |
+| grep -r "--wp--preset--color" src/ | wc -l |
+| grep -r "--wp--preset--spacing" src/ | wc -l |
 # ... etc for other categories
-```
-
-**Acceptance:**
-- [ ] Total variable count documented
+```text
+```text
+```text
+```text
 - [ ] Count by category (colors, spacing, typography, etc.)
 - [ ] Any edge cases or special tokens noted
 - [ ] Results saved to `010-VARIABLE-AUDIT.txt`
@@ -44,8 +44,8 @@ grep -r "--wp--preset--spacing" src/ | wc -l
 ---
 
 ### Task 1.2: Document Color Naming Convention
-**Effort:** 20min | **Priority:** HIGH  
-**Description:** Define and document semantic color naming
+| **Effort:** 20min | **Priority:** HIGH |
+| **Effort:** 20min | **Priority:** HIGH |
 
 **Deliverable:** Section in `NAMING-CONVENTION.md`
 
@@ -59,8 +59,8 @@ grep -r "--wp--preset--spacing" src/ | wc -l
 ---
 
 ### Task 1.3: Document Spacing Naming Convention
-**Effort:** 20min | **Priority:** HIGH  
-**Description:** Define and document semantic spacing naming
+| **Effort:** 20min | **Priority:** HIGH |
+| **Effort:** 20min | **Priority:** HIGH |
 
 **Deliverable:** Section in `NAMING-CONVENTION.md`
 
@@ -73,8 +73,8 @@ grep -r "--wp--preset--spacing" src/ | wc -l
 ---
 
 ### Task 1.4: Document Typography Naming Convention
-**Effort:** 20min | **Priority:** HIGH  
-**Description:** Define and document semantic typography naming
+| **Effort:** 20min | **Priority:** HIGH |
+| **Effort:** 20min | **Priority:** HIGH |
 
 **Deliverable:** Section in `NAMING-CONVENTION.md`
 
@@ -88,8 +88,8 @@ grep -r "--wp--preset--spacing" src/ | wc -l
 ---
 
 ### Task 1.5: Document Effects Naming Convention
-**Effort:** 20min | **Priority:** HIGH  
-**Description:** Define and document shadows, radius, gradients, z-index naming
+| **Effort:** 20min | **Priority:** HIGH |
+| **Effort:** 20min | **Priority:** HIGH |
 
 **Deliverable:** Section in `NAMING-CONVENTION.md`
 
@@ -103,19 +103,23 @@ grep -r "--wp--preset--spacing" src/ | wc -l
 ---
 
 ### Task 1.6: Create Old → New Mapping Table
-**Effort:** 30min | **Priority:** HIGH  
-**Description:** Document all variable renames in a reference table
+| **Effort:** 30min | **Priority:** HIGH |
+| **Effort:** 30min | **Priority:** HIGH |
 
 **Deliverable:** `MAPPING-TABLE.md`
 
 **Format:**
-```markdown
-| Old Name | New Name | Category | Notes |
+```text
+```text
+
+
+
 |----------|----------|----------|-------|
+
 | --wp--preset--color--neon-pink | --color-neon-pink | Colors | Primary accent |
 | ... | ... | ... | ... |
-```
 
+```text
 **Acceptance:**
 - [ ] All colors mapped
 - [ ] All spacing values mapped
@@ -127,7 +131,7 @@ grep -r "--wp--preset--spacing" src/ | wc -l
 ---
 
 ### Task 1.7: Draft Migration Guide
-**Effort:** 30min | **Priority:** MEDIUM  
+| **Effort:** 30min | **Priority:** MEDIUM |
 **Description:** Create developer guide for using new variables
 
 **Deliverable:** `MIGRATION-GUIDE.md`
@@ -148,11 +152,11 @@ grep -r "--wp--preset--spacing" src/ | wc -l
 ---
 
 ### Task 1.8: Commit Phase 1 Deliverables
-**Effort:** 15min | **Priority:** HIGH  
+| **Effort:** 15min | **Priority:** HIGH |
 **Description:** Commit all Phase 1 documentation
 
 **Commands:**
-```bash
+```text
 git add .github/specs/010-css-token-modernization/NAMING-CONVENTION.md
 git add .github/specs/010-css-token-modernization/MAPPING-TABLE.md
 git add .github/specs/010-css-token-modernization/MIGRATION-GUIDE.md
@@ -166,8 +170,7 @@ git commit -m "[010-T1.8] feat(spec-010): Define CSS token naming convention & m
 
 Co-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
-```
-
+```text
 **Acceptance:**
 - [ ] All Phase 1 files committed
 - [ ] Commit message clear and descriptive
@@ -177,19 +180,18 @@ Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
 
 ## Phase 2: Create Mapping & Migration Path
 
-**Duration:** Week 2 (Dec 16–22) | **Effort:** 4h | **Status:** 📋 Planned
+| **Duration:** Week 2 (Dec 16–22) | **Effort:** 4h | **Status:** 📋 Planned |
 
 ### Task 2.1: Review Current `_globals.scss`
-**Effort:** 30min | **Priority:** HIGH  
+| **Effort:** 30min | **Priority:** HIGH |
 **Description:** Understand current variable structure and organization
 
 **Commands:**
-```bash
+```text
 wc -l src/styles/_globals.scss
 grep -c "^--wp--preset--" src/styles/_globals.scss
 head -50 src/styles/_globals.scss  # Review structure
-```
-
+```text
 **Acceptance:**
 - [ ] Current file structure understood
 - [ ] All old variable names identified
@@ -199,32 +201,31 @@ head -50 src/styles/_globals.scss  # Review structure
 ---
 
 ### Task 2.2: Add New Semantic Variables to `_globals.scss`
-**Effort:** 1h 30min | **Priority:** HIGH  
+| **Effort:** 1h 30min | **Priority:** HIGH |
 **Description:** Insert all new semantic CSS variables
 
 **Structure (organize by category):**
-```scss
-/* ========== COLORS ========== */
+```text
+/_ ========== COLORS ========== _/
 --color-neon-pink: #FF1493;
 --color-gray-50: #F9FAFB;
-/* ... etc */
+/_ ... etc _/
 
-/* ========== SPACING ========== */
+/_ ========== SPACING ========== _/
 --spacing-xs: 0.25rem;
 --spacing-sm: 0.5rem;
-/* ... etc */
+/_ ... etc _/
 
-/* ========== TYPOGRAPHY ========== */
+/_ ========== TYPOGRAPHY ========== _/
 --font-heading: 'Space Grotesk', sans-serif;
 --font-body: 'Inter', sans-serif;
-/* ... etc */
+/_ ... etc _/
 
-/* ========== EFFECTS ========== */
+/_ ========== EFFECTS ========== _/
 --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
 --radius-md: 0.375rem;
-/* ... etc */
-```
-
+/_ ... etc _/
+```text
 **Acceptance:**
 - [ ] All new variables added
 - [ ] Organized by category
@@ -235,17 +236,16 @@ head -50 src/styles/_globals.scss  # Review structure
 ---
 
 ### Task 2.3: Create Alias Layer
-**Effort:** 1h | **Priority:** HIGH  
+| **Effort:** 1h | **Priority:** HIGH |
 **Description:** Map all old names to new names (backward compatibility)
 
 **Pattern:**
-```scss
-/* Aliases for backward compatibility (deprecated in v2.0.0) */
+```text
+/_ Aliases for backward compatibility (deprecated in v2.0.0) _/
 --wp--preset--color--neon-pink: var(--color-neon-pink);
 --wp--preset--spacing--md: var(--spacing-md);
-/* ... etc */
-```
-
+/_ ... etc _/
+```text
 **Acceptance:**
 - [ ] 100% of old variables aliased
 - [ ] All aliases use `var()` reference to new names
@@ -256,20 +256,19 @@ head -50 src/styles/_globals.scss  # Review structure
 ---
 
 ### Task 2.4: Validate Alias Coverage
-**Effort:** 30min | **Priority:** HIGH  
+| **Effort:** 30min | **Priority:** HIGH |
 **Description:** Confirm no orphaned old variables
 
 **Commands:**
-```bash
+```text
 # Generate list of all old variables from original _globals.scss
-grep "^--wp--preset--" src/styles/_globals.scss | cut -d: -f1 | sort > old-vars.txt
+| grep "^--wp--preset--" src/styles/_globals.scss | cut -d: -f1 | sort > old-vars.txt |
 
 # Check if each is in aliases
 while IFS= read -r var; do
-  grep -q "$var:" src/styles/_globals.scss || echo "MISSING: $var"
+| grep -q "$var:" src/styles/_globals.scss || echo "MISSING: $var" |
 done < old-vars.txt
-```
-
+```text
 **Acceptance:**
 - [ ] All old variables have aliases
 - [ ] No orphaned variables found
@@ -279,7 +278,7 @@ done < old-vars.txt
 ---
 
 ### Task 2.5: Create Fallback Strategy Document
-**Effort:** 30min | **Priority:** MEDIUM  
+| **Effort:** 30min | **Priority:** MEDIUM |
 **Description:** Document what to do if migration fails
 
 **Deliverable:** `ROLLBACK-STRATEGY.md`
@@ -299,11 +298,11 @@ done < old-vars.txt
 ---
 
 ### Task 2.6: Commit Phase 2 Deliverables
-**Effort:** 15min | **Priority:** HIGH  
+| **Effort:** 15min | **Priority:** HIGH |
 **Description:** Commit updated `_globals.scss` with new variables and aliases
 
 **Commands:**
-```bash
+```text
 git add src/styles/_globals.scss
 git add .github/specs/010-css-token-modernization/ROLLBACK-STRATEGY.md
 git commit -m "[010-T2.6] feat(spec-010): Add semantic CSS variables & alias layer
@@ -318,8 +317,7 @@ CSS compiles: ✓
 
 Co-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
-```
-
+```text
 **Acceptance:**
 - [ ] `_globals.scss` updated and committed
 - [ ] All new variables present
@@ -331,23 +329,22 @@ Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
 
 ## Phase 3: Update CSS Files (Batched)
 
-**Duration:** Weeks 3–6 (Dec 23 — Jan 15) | **Effort:** 20h | **Status:** 📋 Planned
+| **Duration:** Weeks 3–6 (Dec 23 — Jan 15) | **Effort:** 20h | **Status:** 📋 Planned |
 
 **Strategy:** 5 batches, test after each, commit after each
 
 ### Batch 1: tokens/ Directory (5 files, ~1–2h)
 
 #### Task 3.1.1: Audit tokens/ Files
-**Effort:** 15min | **Priority:** HIGH  
+| **Effort:** 15min | **Priority:** HIGH |
 **Description:** List all 5 files and old variable references
 
 **Commands:**
-```bash
-find src/styles/tokens/ -name "*.scss" -o -name "*.css" | wc -l
-grep -r "--wp--preset--" src/styles/tokens/ | wc -l
+```text
+| find src/styles/tokens/ -name "_.scss" -o -name "_.css" | wc -l |
+| grep -r "--wp--preset--" src/styles/tokens/ | wc -l |
 grep -r "--wp--preset--" src/styles/tokens/
-```
-
+```text
 **Acceptance:**
 - [ ] 5 files identified
 - [ ] Old variable count: X
@@ -356,17 +353,16 @@ grep -r "--wp--preset--" src/styles/tokens/
 ---
 
 #### Task 3.1.2: Migrate tokens/ Files
-**Effort:** 1h | **Priority:** HIGH  
+| **Effort:** 1h | **Priority:** HIGH |
 **Description:** Replace old variable names in all 5 files
 
 **Commands (example):**
-```bash
+```text
 # For each file, replace old names with new
 sed -i 's/--wp--preset--color--neon-pink/--color-neon-pink/g' src/styles/tokens/colors.scss
 sed -i 's/--wp--preset--spacing--/--spacing-/g' src/styles/tokens/spacing.scss
 # ... etc
-```
-
+```text
 **Acceptance:**
 - [ ] All 5 files updated
 - [ ] Zero old variable references in tokens/
@@ -376,15 +372,14 @@ sed -i 's/--wp--preset--spacing--/--spacing-/g' src/styles/tokens/spacing.scss
 ---
 
 #### Task 3.1.3: Run Tests (Batch 1)
-**Effort:** 15min | **Priority:** HIGH  
+| **Effort:** 15min | **Priority:** HIGH |
 **Description:** Validate no regressions in Batch 1
 
 **Commands:**
-```bash
+```text
 npm test:unit
 npm run build
-```
-
+```text
 **Acceptance:**
 - [ ] All 1169+ tests pass
 - [ ] Build succeeds with zero errors/warnings
@@ -393,11 +388,11 @@ npm run build
 ---
 
 #### Task 3.1.4: Commit Batch 1
-**Effort:** 15min | **Priority:** HIGH  
+| **Effort:** 15min | **Priority:** HIGH |
 **Description:** Commit tokens/ migration
 
 **Commands:**
-```bash
+```text
 git add src/styles/tokens/
 git commit -m "[010-T3.1.4] refactor(tokens): Migrate to semantic CSS variable naming
 
@@ -411,8 +406,7 @@ Files: colors.scss, spacing.scss, typography.scss, effects.scss, gradients.scss
 
 Co-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
-```
-
+```text
 **Acceptance:**
 - [ ] Batch 1 committed
 - [ ] Tests passing after commit
@@ -423,7 +417,7 @@ Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
 ### Batch 2: effects/ Directory (2 files, ~1h)
 
 #### Task 3.2.1: Migrate effects/ Files
-**Effort:** 45min | **Priority:** HIGH  
+| **Effort:** 45min | **Priority:** HIGH |
 **Description:** Update 2 files in effects/
 
 **Acceptance:**
@@ -433,7 +427,7 @@ Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
 - [ ] Build succeeds
 
 #### Task 3.2.2: Commit Batch 2
-**Effort:** 15min | **Priority:** HIGH  
+| **Effort:** 15min | **Priority:** HIGH |
 **Description:** Commit effects/ migration
 
 **Acceptance:**
@@ -445,7 +439,7 @@ Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
 ### Batch 3: components/ Directory (7 files, ~2–3h)
 
 #### Task 3.3.1: Migrate components/ Files
-**Effort:** 2h | **Priority:** HIGH  
+| **Effort:** 2h | **Priority:** HIGH |
 **Description:** Update 7 component CSS files
 
 **Acceptance:**
@@ -455,7 +449,7 @@ Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
 - [ ] Build succeeds
 
 #### Task 3.3.2: Commit Batch 3
-**Effort:** 15min | **Priority:** HIGH  
+| **Effort:** 15min | **Priority:** HIGH |
 **Description:** Commit components/ migration
 
 **Acceptance:**
@@ -467,7 +461,7 @@ Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
 ### Batch 4: themes/ Directory (4 files, ~1–2h)
 
 #### Task 3.4.1: Migrate themes/ Files
-**Effort:** 1h 30min | **Priority:** HIGH  
+| **Effort:** 1h 30min | **Priority:** HIGH |
 **Description:** Update 4 theme files
 
 **Note:** Validate theme switching still works
@@ -479,7 +473,7 @@ Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
 - [ ] Build succeeds
 
 #### Task 3.4.2: Commit Batch 4
-**Effort:** 15min | **Priority:** HIGH  
+| **Effort:** 15min | **Priority:** HIGH |
 **Description:** Commit themes/ migration
 
 **Acceptance:**
@@ -493,7 +487,7 @@ Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
 **Strategy:** Split into 4 sub-batches
 
 #### Task 3.5.1: Migrate Structural Blocks (~25 files)
-**Effort:** 3h | **Priority:** HIGH  
+| **Effort:** 3h | **Priority:** HIGH |
 **Description:** Update layout, container, section blocks
 
 **Files:** Blocks with structural purpose (layout, container, section, row, column, etc.)
@@ -506,13 +500,13 @@ Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
 - [ ] Build succeeds
 
 #### Task 3.5.2: Commit Structural Blocks
-**Effort:** 15min | **Priority:** HIGH  
+| **Effort:** 15min | **Priority:** HIGH |
 
 **Acceptance:**
 - [ ] Sub-batch 1 committed
 
 #### Task 3.5.3: Migrate Content Blocks (~30 files)
-**Effort:** 4h | **Priority:** HIGH  
+| **Effort:** 4h | **Priority:** HIGH |
 **Description:** Update text, image, quote, heading blocks
 
 **Acceptance:**
@@ -521,10 +515,10 @@ Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
 - [ ] Build succeeds
 
 #### Task 3.5.4: Commit Content Blocks
-**Effort:** 15min | **Priority:** HIGH  
+| **Effort:** 15min | **Priority:** HIGH |
 
 #### Task 3.5.5: Migrate Interactive Blocks (~25 files)
-**Effort:** 3h | **Priority:** HIGH  
+| **Effort:** 3h | **Priority:** HIGH |
 **Description:** Update button, form, navigation, menu blocks
 
 **Acceptance:**
@@ -533,10 +527,10 @@ Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
 - [ ] Build succeeds
 
 #### Task 3.5.6: Commit Interactive Blocks
-**Effort:** 15min | **Priority:** HIGH  
+| **Effort:** 15min | **Priority:** HIGH |
 
 #### Task 3.5.7: Migrate Specialized Blocks (~23 files)
-**Effort:** 3h | **Priority:** HIGH  
+| **Effort:** 3h | **Priority:** HIGH |
 **Description:** Update table, carousel, gallery, custom blocks
 
 **Acceptance:**
@@ -545,20 +539,19 @@ Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
 - [ ] Build succeeds
 
 #### Task 3.5.8: Commit Specialized Blocks
-**Effort:** 15min | **Priority:** HIGH  
+| **Effort:** 15min | **Priority:** HIGH |
 
 ---
 
 ### Task 3.6: Full Grep Audit (All 126 Files)
-**Effort:** 30min | **Priority:** HIGH  
+| **Effort:** 30min | **Priority:** HIGH |
 **Description:** Confirm zero old variable references remain
 
 **Commands:**
-```bash
-grep -r "--wp--preset--" src/styles/ 2>/dev/null | grep -v node_modules
+```text
+| grep -r "--wp--preset--" src/styles/ 2>/dev/null | grep -v node_modules |
 # Should return NOTHING (zero matches)
-```
-
+```text
 **Acceptance:**
 - [ ] Zero matches found
 - [ ] Report: `010-GREP-AUDIT-FINAL.txt` (empty or "No matches")
@@ -567,15 +560,14 @@ grep -r "--wp--preset--" src/styles/ 2>/dev/null | grep -v node_modules
 ---
 
 ### Task 3.7: Final Phase 3 Test Run
-**Effort:** 30min | **Priority:** HIGH  
+| **Effort:** 30min | **Priority:** HIGH |
 **Description:** Full test suite + build validation
 
 **Commands:**
-```bash
+```text
 npm test  # All 1169+ tests
 npm run build  # Production build
-```
-
+```text
 **Acceptance:**
 - [ ] All tests passing
 - [ ] Build succeeds with zero errors/warnings
@@ -583,29 +575,28 @@ npm run build  # Production build
 
 ---
 
-**Phase 3 Checkpoint:**  
-✅ All 126 CSS files migrated  
-✅ All tests passing  
-✅ Build validates  
-✅ Zero old variable references  
+**Phase 3 Checkpoint:**
+✅ All 126 CSS files migrated
+✅ All tests passing
+✅ Build validates
+✅ Zero old variable references
 ✅ **TIER 1 COMPLETE** (by Jan 15)
 
 ---
 
 ## Phase 4: Update TypeScript/React Files
 
-**Duration:** Weeks 6–7 (Jan 16–22) | **Effort:** 4h | **Status:** 📋 Planned (TIER 2)
+| **Duration:** Weeks 6–7 (Jan 16–22) | **Effort:** 4h | **Status:** 📋 Planned (TIER 2) |
 
 ### Task 4.1: Search for Hardcoded References
-**Effort:** 30min | **Priority:** HIGH  
+| **Effort:** 30min | **Priority:** HIGH |
 **Description:** Find all hardcoded old variable names in React/TS files
 
 **Commands:**
-```bash
-grep -r "--wp--preset--" src/ --include="*.tsx" --include="*.ts" --include="*.jsx" --include="*.js"
-grep -r "wp--preset" src/ --include="*.tsx" --include="*.ts"
-```
-
+```text
+grep -r "--wp--preset--" src/ --include="_.tsx" --include="_.ts" --include="_.jsx" --include="_.js"
+grep -r "wp--preset" src/ --include="_.tsx" --include="_.ts"
+```text
 **Acceptance:**
 - [ ] All hardcoded references identified
 - [ ] List created: `010-HARDCODED-REFS.txt`
@@ -614,11 +605,11 @@ grep -r "wp--preset" src/ --include="*.tsx" --include="*.ts"
 ---
 
 ### Task 4.2: Update Component Files
-**Effort:** 2h | **Priority:** HIGH  
+| **Effort:** 2h | **Priority:** HIGH |
 **Description:** Replace hardcoded references in React/TS files
 
 **Example:**
-```tsx
+```text
 // Before
 const styles = {
   color: 'var(--wp--preset--color--neon-pink)'
@@ -628,8 +619,7 @@ const styles = {
 const styles = {
   color: 'var(--color-neon-pink)'
 };
-```
-
+```text
 **Acceptance:**
 - [ ] All hardcoded references updated
 - [ ] Zero old variable names in React/TS code
@@ -639,7 +629,7 @@ const styles = {
 ---
 
 ### Task 4.3: Update TypeScript Types
-**Effort:** 1h | **Priority:** MEDIUM  
+| **Effort:** 1h | **Priority:** MEDIUM |
 **Description:** Update any type definitions referencing CSS variables
 
 **Acceptance:**
@@ -650,15 +640,14 @@ const styles = {
 ---
 
 ### Task 4.4: Run Component Tests
-**Effort:** 30min | **Priority:** HIGH  
+| **Effort:** 30min | **Priority:** HIGH |
 **Description:** Validate all component tests pass
 
 **Commands:**
-```bash
+```text
 npm test  # Full suite
 npm run build  # Production build
-```
-
+```text
 **Acceptance:**
 - [ ] All tests passing
 - [ ] Build succeeds
@@ -667,7 +656,7 @@ npm run build  # Production build
 ---
 
 ### Task 4.5: Commit Phase 4
-**Effort:** 15min | **Priority:** HIGH  
+| **Effort:** 15min | **Priority:** HIGH |
 **Description:** Commit React/TS updates
 
 **Acceptance:**
@@ -678,17 +667,16 @@ npm run build  # Production build
 
 ## Phase 5: Testing & Validation
 
-**Duration:** Weeks 7–8 (Jan 23–31) | **Effort:** 8h | **Status:** 📋 Planned (TIER 2)
+| **Duration:** Weeks 7–8 (Jan 23–31) | **Effort:** 8h | **Status:** 📋 Planned (TIER 2) |
 
 ### Task 5.1: Run Full Test Suite
-**Effort:** 1h | **Priority:** HIGH  
+| **Effort:** 1h | **Priority:** HIGH |
 **Description:** Execute complete test suite and document results
 
 **Commands:**
-```bash
-npm test 2>&1 | tee 010-TEST-RESULTS.txt
-```
-
+```text
+| npm test 2>&1 | tee 010-TEST-RESULTS.txt |
+```text
 **Acceptance:**
 - [ ] All 1169+ tests passing
 - [ ] Test results logged to `010-TEST-RESULTS.txt`
@@ -698,7 +686,7 @@ npm test 2>&1 | tee 010-TEST-RESULTS.txt
 ---
 
 ### Task 5.2: Visual Regression Testing (Homepage)
-**Effort:** 1h | **Priority:** HIGH  
+| **Effort:** 1h | **Priority:** HIGH |
 **Description:** Test homepage appearance after migration
 
 **Method:**
@@ -718,7 +706,7 @@ npm test 2>&1 | tee 010-TEST-RESULTS.txt
 ---
 
 ### Task 5.3: Visual Regression Testing (About Page)
-**Effort:** 30min | **Priority:** HIGH  
+| **Effort:** 30min | **Priority:** HIGH |
 **Description:** Test about page appearance
 
 **Acceptance:**
@@ -729,7 +717,7 @@ npm test 2>&1 | tee 010-TEST-RESULTS.txt
 ---
 
 ### Task 5.4: Visual Regression Testing (Blog)
-**Effort:** 30min | **Priority:** HIGH  
+| **Effort:** 30min | **Priority:** HIGH |
 **Description:** Test blog index and single post pages
 
 **Acceptance:**
@@ -740,7 +728,7 @@ npm test 2>&1 | tee 010-TEST-RESULTS.txt
 ---
 
 ### Task 5.5: Visual Regression Testing (Remaining Pages)
-**Effort:** 1h | **Priority:** HIGH  
+| **Effort:** 1h | **Priority:** HIGH |
 **Description:** Test contact, events, speaking, media pages
 
 **Acceptance:**
@@ -751,7 +739,7 @@ npm test 2>&1 | tee 010-TEST-RESULTS.txt
 ---
 
 ### Task 5.6: Performance Baseline
-**Effort:** 1h | **Priority:** MEDIUM  
+| **Effort:** 1h | **Priority:** MEDIUM |
 **Description:** Measure CSS performance before & after
 
 **Metrics:**
@@ -760,12 +748,11 @@ npm test 2>&1 | tee 010-TEST-RESULTS.txt
 - Lighthouse score (if applicable)
 
 **Commands:**
-```bash
+```text
 du -sh src/styles/
 npm run build --time  # Build timing
 wc -l src/styles/_globals.scss  # Variable count
-```
-
+```text
 **Acceptance:**
 - [ ] CSS file size measured
 - [ ] Build time measured
@@ -776,7 +763,7 @@ wc -l src/styles/_globals.scss  # Variable count
 ---
 
 ### Task 5.7: Accessibility Audit
-**Effort:** 1h | **Priority:** MEDIUM  
+| **Effort:** 1h | **Priority:** MEDIUM |
 **Description:** Validate WCAG 2.2 AA compliance
 
 **Tools:** axe DevTools, Lighthouse, manual audit
@@ -794,7 +781,7 @@ wc -l src/styles/_globals.scss  # Variable count
 ---
 
 ### Task 5.8: Documentation & Changelog
-**Effort:** 1h | **Priority:** HIGH  
+| **Effort:** 1h | **Priority:** HIGH |
 **Description:** Update changelog and documentation
 
 **Files to update:**
@@ -803,11 +790,11 @@ wc -l src/styles/_globals.scss  # Variable count
 - Release notes — Explain reason for change
 
 **Example CHANGELOG entry:**
-```markdown
+```text
 ## v2.0.0 (2027-02-01) - BREAKING
 
 ### Changed
-- **BREAKING:** Remove WordPress-aligned CSS prefixes (`--wp--preset--*`)
+- *_BREAKING:__ Remove WordPress-aligned CSS prefixes (`--wp--preset--_`)
   - All CSS custom properties now use semantic naming
   - Examples: `--color-neon-pink`, `--spacing-md`, `--font-heading`
   - Migration guide: See [MIGRATION-GUIDE.md](./github/specs/010-css-token-modernization/MIGRATION-GUIDE.md)
@@ -815,10 +802,9 @@ wc -l src/styles/_globals.scss  # Variable count
 
 ### Migration Path
 1. Update your CSS to use new semantic variable names
-2. See `--color-*`, `--spacing-*`, `--font-*`, `--shadow-*`, `--radius-*`, `--z-*`, `--gradient-*`
+2. See `--color-_`, `--spacing-_`, `--font-_`, `--shadow-_`, `--radius-_`, `--z-_`, `--gradient-*`
 3. All functionality identical; only naming changed
-```
-
+```text
 **Acceptance:**
 - [ ] CHANGELOG.md updated with breaking change
 - [ ] Migration guide linked in release notes
@@ -828,16 +814,15 @@ wc -l src/styles/_globals.scss  # Variable count
 ---
 
 ### Task 5.9: Build Validation & Performance Check
-**Effort:** 30min | **Priority:** HIGH  
+| **Effort:** 30min | **Priority:** HIGH |
 **Description:** Final production build validation
 
 **Commands:**
-```bash
+```text
 npm run build
 npm run build:analyze  # (if available)
 du -sh dist/  # Final bundle size
-```
-
+```text
 **Acceptance:**
 - [ ] Production build succeeds
 - [ ] Zero build errors/warnings
@@ -847,22 +832,21 @@ du -sh dist/  # Final bundle size
 ---
 
 ### Task 5.10: Create Release Tag
-**Effort:** 30min | **Priority:** HIGH  
+| **Effort:** 30min | **Priority:** HIGH |
 **Description:** Tag v2.0.0 and prepare for release
 
 **Commands:**
-```bash
+```text
 git tag -a v2.0.0 -m "Release v2.0.0: Remove WordPress CSS prefixes, modernize token system
 
 BREAKING CHANGE: Old --wp--preset--* variable names removed.
 See MIGRATION-GUIDE.md for upgrade path.
 
-Semantic naming: --color-*, --spacing-*, --font-*, etc.
+Semantic naming: --color-_, --spacing-_, --font-*, etc.
 All functionality identical; only naming changed.
 "
 git push origin v2.0.0
-```
-
+```text
 **Acceptance:**
 - [ ] v2.0.0 tag created
 - [ ] Tag pushed to remote
@@ -871,11 +855,11 @@ git push origin v2.0.0
 
 ---
 
-**Phase 5 Checkpoint:**  
-✅ All tests passing  
-✅ Visual regression complete (8 pages)  
-✅ Performance baseline documented  
-✅ CHANGELOG.md updated  
+**Phase 5 Checkpoint:**
+✅ All tests passing
+✅ Visual regression complete (8 pages)
+✅ Performance baseline documented
+✅ CHANGELOG.md updated
 ✅ v2.0.0 tagged and released
 
 ---
@@ -883,17 +867,16 @@ git push origin v2.0.0
 ## Post-Release Tasks
 
 ### Task 6.1: Merge to Main
-**Effort:** 15min | **Priority:** HIGH  
+| **Effort:** 15min | **Priority:** HIGH |
 **Description:** Merge feature branch to main
 
 **Commands:**
-```bash
+```text
 git checkout main
 git pull origin main
 git merge feat/spec-010-css-token-modernization --no-ff -m "Merge spec-010: CSS token modernization (v2.0.0)"
 git push origin main
-```
-
+```text
 **Acceptance:**
 - [ ] Branch merged to main
 - [ ] CI passes on main
@@ -902,16 +885,16 @@ git push origin main
 ---
 
 ### Task 6.2: Close Issue #766
-**Effort:** 5min | **Priority:** HIGH  
+| **Effort:** 5min | **Priority:** HIGH |
 **Description:** Close GitHub issue with summary comment
 
 **Comment template:**
-```markdown
+```text
 ✅ Spec 010 complete! All deliverables shipped:
 
 **What Changed:**
 - Removed verbose --wp--preset--* variable names
-- Implemented semantic CSS variable naming (--color-*, --spacing-*, etc.)
+- Implemented semantic CSS variable naming (--color-_, --spacing-_, etc.)
 - All 126 CSS files migrated
 - v2.0.0 released with breaking change
 
@@ -927,8 +910,7 @@ git push origin main
 - [Changelog](./CHANGELOG.md#v200-2027-02-01---breaking)
 
 **Migration Path:** See [MIGRATION-GUIDE.md](.github/specs/010-css-token-modernization/MIGRATION-GUIDE.md) for upgrade instructions.
-```
-
+```text
 **Acceptance:**
 - [ ] Issue closed
 - [ ] Summary comment posted
@@ -973,25 +955,24 @@ Week of Dec 10:
 - [ ] T1.6: Mapping table
 - [ ] T1.7: Migration guide
 - [ ] T1.8: Commit Phase 1
-Status: ___/8 complete
+Status: _**/8 complete
 
 Week of Dec 16:
 - [ ] T2.1–2.6: Create alias layer
-Status: ___/6 complete
+Status: **_/6 complete
 
 Weeks of Dec 23, Dec 30, Jan 6, Jan 13:
 - [ ] T3.1–3.6: Migrate 126 CSS files (batched)
-Status: ___/5 batches complete
+Status: _**/5 batches complete
 
 Week of Jan 20:
 - [ ] T4.1–4.5: Update React/TS files
-Status: ___/5 complete
+Status: **_/5 complete
 
 Week of Jan 27:
 - [ ] T5.1–5.10: Testing & release
 Status: ___/10 complete
-```
-
+```text
 ---
 
 ## Notes
@@ -1004,10 +985,10 @@ Status: ___/10 complete
 
 ---
 
-**Task List Status:** ✅ Ready to Execute  
-**Total Tasks:** 41  
-**Est. Time:** ~38 hours  
+**Task List Status:** ✅ Ready to Execute
+**Total Tasks:** 41
+**Est. Time:** ~38 hours
 **Timeline:** Dec 10 — Jan 31, 2027
 
-Generated by Claude Haiku 4.5  
+Generated by Claude Haiku 4.5
 Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6

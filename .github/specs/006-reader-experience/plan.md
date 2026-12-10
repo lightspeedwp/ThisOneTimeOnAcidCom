@@ -1,8 +1,8 @@
 # Specification 006: Reader Experience — Implementation Plan
 
-**Status:** Clarifications resolved; plan ready for decomposition  
-**Timeline:** Week 3 Q1 2027  
-**Duration:** ~2–3 hours per phase  
+**Status:** Clarifications resolved; plan ready for decomposition
+**Timeline:** Week 3 Q1 2027
+**Duration:** ~2–3 hours per phase
 **Branch:** `feat/spec-006-reader-experience`
 
 ## Overview
@@ -13,8 +13,8 @@ Spec 006 (Reader Experience) delivers personalization, freemium monetization, an
 
 ### Phase 1: Reading History Collection (Silent, ~1 week)
 
-**Goal:** Collect reading data without displaying recommendations  
-**Effort:** Low (read/write to Blobs, no UI changes)  
+**Goal:** Collect reading data without displaying recommendations
+**Effort:** Low (read/write to Blobs, no UI changes)
 **Trigger:** Merge Spec 004 (PR #699)
 
 **Scope:**
@@ -45,8 +45,8 @@ Spec 006 (Reader Experience) delivers personalization, freemium monetization, an
 
 ### Phase 2: Recommendation Engine + Personalization UI (~2 weeks)
 
-**Goal:** Generate personalized recommendations based on reading history  
-**Effort:** Medium (ML model setup, caching, UI)  
+**Goal:** Generate personalized recommendations based on reading history
+**Effort:** Medium (ML model setup, caching, UI)
 **Trigger:** Phase 1 reads collected; sufficient data (~100 readers)
 
 **Scope:**
@@ -82,8 +82,8 @@ Spec 006 (Reader Experience) delivers personalization, freemium monetization, an
 
 ### Phase 3: Freemium Paywall + Analytics Dashboard (~2 weeks)
 
-**Goal:** Launch freemium model and prepare moderation analytics for Spec 008  
-**Effort:** High (paywall logic, UI, analytics pipeline)  
+**Goal:** Launch freemium model and prepare moderation analytics for Spec 008
+**Effort:** High (paywall logic, UI, analytics pipeline)
 **Trigger:** Phase 2 recommendations validated; ready for monetization
 
 **Scope:**
@@ -124,19 +124,25 @@ Spec 006 (Reader Experience) delivers personalization, freemium monetization, an
 ### Spec 005 Constraint Integration
 
 | Constraint | Phase 1 | Phase 2 | Phase 3 | Notes |
+
 |-----------|---------|---------|---------|-------|
 | **Resend (Decision 1)** | Email tracking | Rec click tracking | Upgrade emails | Consistent provider |
+
 | **Netlify Blobs (Decision 11)** | Reading history store | Rec cache | Subscription state | Atomic writes required |
 | **30-day session (Decision 5)** | Session tie | Rec reset on inactivity | Monthly limit per session | Broadcast Channel sync |
+
 | **Comments (Decision 5.5)** | (N/A) | (N/A) | Approval analytics | Pre-moderation feeds signals (C4) |
 | **12-month TTL (Decision 9)** | Privacy review | History purge logic | Analytics retention | Scheduled cleanup job |
+
 | **Netlify production (Decision 10)** | Auto-deploy on main | Feature flags (C6) | Gradual rollout | No manual gates |
 
 ### Dependencies on Other Specs
 
 | Spec | Why | Impact | Timeline |
+
 |------|-----|--------|----------|
 | **Spec 005** | Reader access (email, session, comments) | Prerequisite (must merge PR #699) | Blocks Phase 1 |
+
 | **Spec 007** | Subscriber payment processing (Stripe) | Freemium upgrade flow (Phase 3) | Parallel track (Spec 007 feeds Phase 3) |
 | **Spec 008** | Moderation dashboard | Analytics pipeline (Phase 3 feeds Spec 008) | Phase 3 → Phase 8 unidirectional |
 
@@ -145,8 +151,10 @@ Spec 006 (Reader Experience) delivers personalization, freemium monetization, an
 ## Effort Estimates
 
 | Phase | Tasks | Complexity | Estimate | Critical Path |
+
 |-------|-------|-----------|----------|---|
 | **Phase 1** | Reading history API, event tracking, encryption | Low | 1 week | ✓ Prerequisite for Phases 2–3 |
+
 | **Phase 2** | Recommendation algorithm, UI, privacy review | Medium | 2 weeks | ✓ Unlocks freemium value proposition |
 | **Phase 3** | Paywall logic, upgrade CTA, analytics pipeline | High | 2 weeks | ✓ Monetization go-live |
 
@@ -157,12 +165,16 @@ Spec 006 (Reader Experience) delivers personalization, freemium monetization, an
 ## Risk Mitigation
 
 | Risk | Impact | Mitigation | Owner |
+
 |------|--------|-----------|-------|
 | **Recommendation model spam** | Bad UX; reader distrust | Manual review in Phase 2.1; fallback to most-read | Ash (review) |
+
 | **Paywall too aggressive** | Low conversion; churn | A/B test limit (2 → 3 → 4 chapters) in Phase 3.2 | Product (Spec 007) |
 | **30-day session reset edge case** | Recommendation loss mid-read | Test Broadcast Channel sync; use rolling timer (not calendar reset) | Dev (Spec 006.1) |
+
 | **12-month TTL not enforced** | Privacy violation | Automated cleanup job; audit log checks | Ash (privacy review) |
 | **Resend delivery failure** | Upgrade email unsent | Fallback to in-app CTA; retry logic in Netlify Functions | Dev (Spec 006.3) |
+
 | **Feature flag misconfiguration** | Paywall rolls out to wrong readers | Manual gate testing (100% rollout in staging first) | QA (Spec 006.3) |
 
 ---

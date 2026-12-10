@@ -21,8 +21,7 @@ Ash approved this wording on 2026-11-13 by choosing the edited draft. It replace
 
 ```text
 Your reading code
-```txt
-
+```text
 **Email Body**:
 
 ```text
@@ -30,7 +29,9 @@ Hi,
 
 Here's your reading code for This One Time On Acid:
 
-    [CODE]
+```text
+[CODE]
+```text
 
 Enter it on the site to start reading.
 It works once and expires 10 minutes after it was sent.
@@ -38,15 +39,13 @@ It works once and expires 10 minutes after it was sent.
 Didn't ask for this? You can ignore this email.
 
 — Ash
-```txt
-
+```text
 **Footer**:
 
 ```text
 You're getting this because you asked for reading access. Want updates?
 [Join the newsletter]
-```txt
-
+```text
 `[CODE]` is the six-digit single-use code. `[Join the newsletter]` links to the Brevo sign-up page (Decision 6) and is optional; requesting a code never subscribes the reader.
 
 ### Form Specification

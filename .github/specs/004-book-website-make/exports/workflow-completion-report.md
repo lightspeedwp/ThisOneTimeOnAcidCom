@@ -21,10 +21,13 @@ Spec 004 (Book Website Figma Make Prompt Pack) documentation-only workflow is **
 <!-- markdownlint-disable MD060 -->
 
 | Document          | Status      | Purpose                                                                         |
+
 | ----------------- | ----------- | ------------------------------------------------------------------------------- |
 | **spec.md**       | ✅ Complete | Complete specification with 4 user stories, 10 requirements, 8 success criteria |
+
 | **plan.md**       | ✅ Complete | Technical approach, design system, source files, architecture overview          |
 | **research.md**   | ✅ Complete | Blocking decision analysis (7 decisions with 3–4 options each)                  |
+
 | **data-model.md** | ✅ Complete | Entity definitions (6 entities with fields, relationships, validation)          |
 | **quickstart.md** | ✅ Complete | Approval gates (Gate 1–3) with prerequisites and validation scenarios           |
 
@@ -35,16 +38,22 @@ Spec 004 (Book Website Figma Make Prompt Pack) documentation-only workflow is **
 <!-- markdownlint-disable MD060 -->
 
 | Prompt     | File                            | Status   | Completeness                  |
+
 | ---------- | ------------------------------- | -------- | ----------------------------- |
 | **1**      | prompt-1-navigation-exposure.md | ✅ Ready | 100% (unblocked)              |
+
 | **2A**     | prompt-2a-design-baseline.md    | ✅ Ready | 100% (unblocked)              |
 | **2B**     | prompt-2b-navigation-design.md  | ✅ Ready | 100% (unblocked)              |
+
 | **2B**     | prompt-2b-execution-guide.md    | ✅ Ready | 100% (supporting doc)         |
 | **3A**     | prompt-3a-reader-access.md      | ✅ Ready | 100% (blocked: Decisions 3–6) |
+
 | **3B**     | prompt-3b-recovery-flows.md     | ✅ Ready | 100% (blocked: Decisions 1–2) |
 | **3B**     | prompt-3b-execution-guide.md    | ✅ Ready | 100% (supporting doc)         |
+
 | **3C**     | prompt-3c-error-states.md       | ✅ Ready | 100% (blocked: Decision 3)    |
 | **3C**     | prompt-3c-execution-guide.md    | ✅ Ready | 100% (supporting doc)         |
+
 | **Guides** | blocking-decisions-audit.md     | ✅ Ready | 100% (reference doc)          |
 
 <!-- markdownlint-enable MD060 -->
@@ -58,10 +67,13 @@ Spec 004 (Book Website Figma Make Prompt Pack) documentation-only workflow is **
 <!-- markdownlint-disable MD060 -->
 
 | Report                 | File                                        | Status      | Purpose                          |
+
 | ---------------------- | ------------------------------------------- | ----------- | -------------------------------- |
 | **Gate 2 Summary**     | GATE_2_SIGN_OFF_SUMMARY.md                  | ✅ Complete | Design baseline approval summary |
+
 | **Gate 2 Detailed**    | GATE_2_READINESS_REPORT.md                  | ✅ Complete | Technical readiness validation   |
 | **Execution Plan**     | PROMPT_EXECUTION_PLAN.md                    | ✅ Complete | Phase roadmap and prompt status  |
+
 | **Blocking Decisions** | checklists/blocking-decisions-validation.md | ✅ Complete | Decision matrix validation       |
 
 <!-- markdownlint-enable MD060 -->
@@ -71,10 +83,13 @@ Spec 004 (Book Website Figma Make Prompt Pack) documentation-only workflow is **
 <!-- markdownlint-disable MD060 -->
 
 | Artifact              | File                                  | Status     | Purpose                                            |
+
 | --------------------- | ------------------------------------- | ---------- | -------------------------------------------------- |
 | **Decisions**         | decisions-selected.md                 | ✅ Created | Phase 9 T061 — Document resolved decisions         |
+
 | **Readiness**         | implementation-readiness-checklist.md | ✅ Created | Phase 9 T042 — Implementation readiness validation |
 | **Preflight**         | preflight-analysis-final.md           | ✅ Created | Phase 9 T043 — Final preflight analysis            |
+
 | **Design Validation** | design-baseline-validation.md         | ✅ Created | Phase 9 T064 — Design baseline approval            |
 
 <!-- markdownlint-enable MD060 -->
@@ -243,8 +258,7 @@ Spec 004 (Book Website Figma Make Prompt Pack) documentation-only workflow is **
 ✅ Status: Documentation artifacts created
 ✅ Ready for commit: Yes
 ✅ Ready for PR: Yes (create draft PR to main)
-```txt
-
+```text
 ---
 
 ## Handoff Checklist

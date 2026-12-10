@@ -14,8 +14,10 @@
 ### High-Level Phases
 
 | Phase | Name | Duration | Deliverable | Critical Path |
+
 |-------|------|----------|-------------|---|
 | **1** | Foundation | 1 week | CSS audit + legal pages | Unblocks both teams |
+
 | **2** | Parallel Work | 3 weeks | Tier 1 + Tier 2 pages | Main effort (parallelizable) |
 | **3** | Integration | 1 week | Merged main branch | Release ready |
 
@@ -23,8 +25,7 @@
 ```text
 M2.1 (CSS Audit) → M2.3A & M2.3B (Parallel) → M2.4 (Integration) → Merge
        Week 1           Weeks 2-4                    Week 5
-```
-
+```text
 **Key Insight:** M2.1 blocks both M2.3A and M2.3B, but once complete (Dec 15), teams work independently until M2.4 integration.
 
 ---
@@ -42,12 +43,16 @@ Establish CSS migration patterns, tokens, and baseline. Both teams depend on Pha
 #### Tasks
 
 | Task | Description | Files | Hours | Deadline |
+
 |------|-------------|-------|-------|----------|
-| **1.1** | Audit existing CSS | `src/**/*.css`, `src/**/*.scss` | 4–5h | Dec 11 |
+| *_1.1** | Audit existing CSS | `src/**/_.css`, `src/*_/_.scss` | 4–5h | Dec 11 |
+
 | **1.2** | Map old CSS → design tokens | Create migration matrix | 3–4h | Dec 12 |
 | **1.3** | Update global styles | `src/styles/global.css`, `src/styles/index.scss` | 4–5h | Dec 13 |
-| **1.4** | Update component base styles | `src/styles/_*.scss` files | 5–6h | Dec 14 |
+
+| *_1.4** | Update component base styles | `src/styles/**.scss` files | 5–6h | Dec 14 |
 | **1.5** | Create migration guide | `MIGRATION.md` (patterns, anti-patterns, gotchas) | 2–3h | Dec 15 |
+
 | **1.6** | Test & validate | Run `npm run lint:css` + visual regression | 1–2h | Dec 15 |
 
 **Deliverables:**
@@ -77,11 +82,14 @@ Establish CSS migration patterns, tokens, and baseline. Both teams depend on Pha
 #### Tasks
 
 | Task | Description | Files | Hours | Deadline |
+
 |------|-------------|-------|-------|----------|
-| **2.1** | Audit legal pages CSS | `src/app/components/pages/book-site/Privacy*.tsx` + others | 2–3h | Dec 11 |
+| *_2.1__ | Audit legal pages CSS | `src/app/components/pages/book-site/Privacy_.tsx` + others | 2–3h | Dec 11 |
+
 | **2.2** | Migrate PrivacyPage (book-site) | `src/app/components/pages/book-site/PrivacyPage.tsx` | 2–3h | Dec 12 |
 | **2.3** | Migrate TermsPage (book-site) | `src/app/components/pages/book-site/TermsPage.tsx` | 2–3h | Dec 13 |
-| **2.4** | Migrate legal/* pages | `src/app/components/pages/legal/*.tsx` (3 pages) | 4–5h | Dec 14 |
+
+| **2.4** | Migrate legal/_ pages | `src/app/components/pages/legal/_.tsx` (3 pages) | 4–5h | Dec 14 |
 | **2.5** | Test & validate | Responsive on 4 breakpoints + WCAG audit | 1–2h | Dec 15 |
 
 **Deliverables:**
@@ -149,10 +157,13 @@ Migrate 15 Tier 1 pages (Team A) and 25–30 Tier 2 pages (Team B) in parallel u
 **Effort:** 15–18 hours
 
 | Page | File | Type | Hours | Notes |
+
 |------|------|------|-------|-------|
 | **HomePage** | `src/app/components/pages/book-site/BookHomePage.tsx` | Hero/CTA | 4–5h | High visibility; hero section, buttons |
+
 | **AboutPage** | `src/app/components/pages/about/AboutPage.tsx` | Content | 3–4h | Typography, spacing, section breaks |
 | **ContactPage** | `src/app/components/pages/book-site/ContactPage.tsx` | Form | 3–4h | Form styling, input focus states |
+
 | **EventsPage** | `src/app/components/pages/book-site/EventsPage.tsx` | Archive | 4–5h | Event cards, filters, layout |
 
 **Deliverables:**
@@ -166,10 +177,13 @@ Migrate 15 Tier 1 pages (Team A) and 25–30 Tier 2 pages (Team B) in parallel u
 **Effort:** 15–18 hours
 
 | Page | File | Type | Hours | Notes |
+
 |------|------|------|-------|-------|
 | **MediaPressPage** | `src/app/components/pages/book-site/MediaPressPage.tsx` | Portfolio | 4–5h | Gallery grid, media cards |
+
 | **ReadDraftPage** | `src/app/components/pages/book-site/ReadDraftPage.tsx` | CTA | 3–4h | Call-to-action, button styles |
 | **JournalPage** | `src/app/components/pages/book-site/JournalPage.tsx` | Archive | 3–4h | Journal list, date formatting |
+
 | **JournalSinglePage** | `src/app/components/pages/book-site/JournalSinglePage.tsx` | Single | 3–4h | Article styling, breadcrumbs |
 
 **Deliverables:**
@@ -183,14 +197,19 @@ Migrate 15 Tier 1 pages (Team A) and 25–30 Tier 2 pages (Team B) in parallel u
 **Effort:** 20–25 hours
 
 | Page | File | Type | Hours | Notes |
+
 |------|------|------|-------|-------|
 | **HomePage (alt)** | `src/app/components/pages/home/HomePage.tsx` | Landing | 2–3h | Alternative home; reuse patterns |
+
 | **AboutAshPage** | `src/app/components/pages/book-site/AboutAshPage.tsx` | Bio | 3–4h | Author bio, photo, layout |
 | **PrivacyPage** | `src/app/components/pages/book-site/PrivacyPage.tsx` | Legal | 1–2h | Revisit from M2.2; final polish |
+
 | **TermsPage** | `src/app/components/pages/book-site/TermsPage.tsx` | Legal | 1–2h | Revisit from M2.2; final polish |
 | **PrivacyPolicy (legal)** | `src/app/components/pages/legal/PrivacyPolicy.tsx` | Legal | 1–2h | Revisit; alt version |
+
 | **TermsAndConditions (legal)** | `src/app/components/pages/legal/TermsAndConditions.tsx` | Legal | 1–2h | Revisit; alt version |
 | **AccessibilityStatementPage** | `src/app/components/pages/legal/AccessibilityStatementPage.tsx` | Legal | 2–3h | Accessibility statement |
+
 | **Error Pages** | `src/app/components/pages/NotFoundPage.tsx` + 500 | Errors | 2–3h | 404, 500 error pages |
 | **Final Polish** | All Tier 1 pages | QA/Consistency | 4–5h | Cross-page consistency check |
 
@@ -225,12 +244,16 @@ Migrate 15 Tier 1 pages (Team A) and 25–30 Tier 2 pages (Team B) in parallel u
 **Effort:** 15–18 hours
 
 | Page | File | Type | Hours | Notes |
+
 |------|------|------|-------|-------|
 | **BlogPage** | `src/app/components/pages/blog/BlogPage.tsx` | Archive | 3–4h | Blog list, filters, pagination |
+
 | **BlogPostPage** | `src/app/components/pages/blog/BlogPostPage.tsx` | Single | 3–4h | Article styling, metadata |
 | **BlogCategoryPage** | `src/app/components/pages/blog/BlogCategoryPage.tsx` | Category | 2–3h | Category archive layout |
+
 | **BlogTagPage** | `src/app/components/pages/blog/BlogTagPage.tsx` | Tag | 2–3h | Tag archive layout |
 | **PortfolioMainPage** | `src/app/components/pages/portfolio/PortfolioMainPage.tsx` | Archive | 3–4h | Portfolio grid, cards, filters |
+
 | **PortfolioDetailPage** | `src/app/components/pages/portfolio/PortfolioDetailPage.tsx` | Single | 2–3h | Project detail page |
 
 **Deliverables:**
@@ -243,12 +266,16 @@ Migrate 15 Tier 1 pages (Team A) and 25–30 Tier 2 pages (Team B) in parallel u
 **Effort:** 15–18 hours
 
 | Page | File | Type | Hours | Notes |
+
 |------|------|------|-------|-------|
 | **PortfolioCategoryPage** | `src/app/components/pages/portfolio/PortfolioCategoryPage.tsx` | Category | 2–3h | Category archive |
+
 | **PortfolioTagPage** | `src/app/components/pages/portfolio/PortfolioTagPage.tsx` | Tag | 2–3h | Tag archive |
 | **EventDetailPage** | `src/app/components/pages/events/EventDetailPage.tsx` | Single | 2–3h | Event detail styling |
+
 | **EventCategoryPage** | `src/app/components/pages/events/EventCategoryPage.tsx` | Category | 2–3h | Event category archive |
 | **PodcastsPage** | `src/app/components/pages/podcasts/PodcastsPage.tsx` | Archive | 3–4h | Podcast list, episodes |
+
 | **PodcastDetailPage** | `src/app/components/pages/podcasts/PodcastDetailPage.tsx` | Single | 2–3h | Podcast episode styling |
 
 **Deliverables:**
@@ -262,12 +289,16 @@ Migrate 15 Tier 1 pages (Team A) and 25–30 Tier 2 pages (Team B) in parallel u
 **Effort:** 20–30 hours
 
 | Page Category | Pages | Hours | Notes |
+
 |---|---|---|---|
 | **Podcast Archives** | PodcastCategoryPage, PodcastTagPage | 3–4h | Category/tag layouts |
+
 | **Videos** | VideosPage, VideoDetailPage, VideoCategoryPage, VideoTagPage | 5–6h | Video gallery, embeds |
 | **Other Archives** | GearPage, PressKitPage, FaqAggregatePage, SearchResultsPage | 5–6h | Various single/archive patterns |
+
 | **Landing Pages** | FestivalLandingPage, StickersPage, StyleGuidePage | 3–4h | Special landing templates |
 | **Shared Layouts** | TaxonomyArchiveLayout (refactor) | 2–3h | Reusable archive pattern |
+
 | **Final Polish** | All Tier 2 pages | 5–8h | Cross-page consistency, final QA |
 
 **Deliverables:**
@@ -283,8 +314,10 @@ Migrate 15 Tier 1 pages (Team A) and 25–30 Tier 2 pages (Team B) in parallel u
 **Weekly Standup Template:**
 
 | Week | Team A | Team B | Joint |
+
 |------|--------|--------|-------|
 | **Week 2 (Dec 23)** | 4/15 pages done (27%) | 5–6/25–30 pages done (20%) | Pace on track? Any blockers? |
+
 | **Week 3 (Dec 30)** | 8/15 pages done (53%) | 10–12/25–30 pages done (45%) | Adjust pace? Consistency checks? |
 | **Week 4 (Jan 7)** | 15/15 pages done ✅ | 25–30/25–30 pages done ✅ | Ready for M2.4? |
 
@@ -308,10 +341,13 @@ Cross-site QA, theme validation, performance audit, final merge to main.
 ### Tasks
 
 | Task | Description | Effort | Days | Deadline |
+
 |------|-------------|--------|------|----------|
 | **M2.4.1** | Consistency audit (spacing, colors, typography) | 2–3h | Jan 8–9 | Jan 9 |
+
 | **M2.4.2** | Theme switching validation (all 40+ pages) | 2–3h | Jan 10–11 | Jan 11 |
 | **M2.4.3** | Performance audit (Core Web Vitals baseline → now) | 1–2h | Jan 12 | Jan 12 |
+
 | **M2.4.4** | Accessibility final audit (sample pages) | 1–2h | Jan 13 | Jan 13 |
 | **M2.4.5** | Merge PR to main + tag v2.0.0 | 1–2h | Jan 14–15 | Jan 15 |
 
@@ -453,8 +489,7 @@ M2.4 (Integration & QA)
   ├─ Depends on: M2.3A + M2.3B complete
   ├─ Joint effort (both teams)
   └─ Outputs: Merged main, v2.0.0 tag
-```
-
+```text
 **Critical Path:** M2.1 → M2.3A & M2.3B (parallel) → M2.4 → Merge
 
 ---
@@ -464,8 +499,10 @@ M2.4 (Integration & QA)
 ### By Phase
 
 | Phase | M2.1 | M2.2 | M2.3A | M2.3B | M2.4 | **Total** |
+
 |-------|------|------|-------|-------|------|----------|
 | **Hours** | 20–25h | 12–15h | 60–70h | 60–75h | 8–10h | **160–195h** |
+
 | **Team** | A | A | A | B | A+B | — |
 | **FTE-Weeks** | 0.5 | 0.3 | 1.5 | 1.5 | 0.3 | **~4.1 FTE-weeks** |
 
@@ -474,12 +511,16 @@ M2.4 (Integration & QA)
 ### By Week
 
 | Week | Team A Hours | Team B Hours | Joint Hours | Total |
+
 |------|-------|-------|-------|-------|
 | **Week 1** | 20–25h (M2.1 + M2.2) | — | — | 20–25h |
+
 | **Week 2** | 15–18h (4 pages) | 15–18h (5–6 pages) | — | 30–36h |
 | **Week 3** | 15–18h (4 pages) | 15–18h (5–6 pages) | — | 30–36h |
+
 | **Week 4** | 20–25h (7 pages + polish) | 20–30h (13–18 pages + polish) | — | 40–55h |
 | **Week 5** | — | — | 8–10h (integration) | 8–10h |
+
 | **TOTAL** | 70–86h | 50–66h | 8–10h | **128–162h** |
 
 **Resource Plan:**
@@ -492,12 +533,16 @@ M2.4 (Integration & QA)
 ## 7. Risk & Mitigation
 
 | Risk | Probability | Impact | Mitigation |
+
 |------|-------------|--------|-----------|
 | **Schedule slip on M2.1** | Medium | High (blocks both teams) | Assign most experienced dev; daily standup |
+
 | **WCAG AA violations found late** | Medium | High (delays merge) | Automated axe-core in CI; manual spot-checks weekly |
 | **Performance regression** | Low | High (can't ship) | Lighthouse CI from day 1; track CSS bundle size |
+
 | **Merge conflicts** | Low | Medium (rework needed) | Clear file separation; merge frequently |
 | **Team communication breakdown** | Low | High (duplicated work) | Daily standup + weekly checkpoint; Slack channel |
+
 | **Page complexity underestimated** | Medium | Medium (timeline slip) | Use Week 2 as calibration; adjust pace weekly |
 | **CSS tooling issues (Vite/PostCSS)** | Low | High (blocks all work) | Validate build on day 1; keep rollback plan |
 
@@ -577,18 +622,25 @@ M2.4 (Integration & QA)
 ### By Milestone
 
 | Milestone | Deliverable | Format | Owner |
+
 |-----------|-------------|--------|-------|
 | **M2.1** | CSS audit report | Markdown | Team A |
+
 | **M2.1** | Migration guide | Markdown | Team A |
 | **M2.1** | Updated token files | SCSS/CSS | Team A |
+
 | **M2.2** | 5 migrated legal pages | TypeScript/SCSS | Team A |
 | **M2.3A** | 15 migrated Tier 1 pages | TypeScript/SCSS | Team A |
+
 | **M2.3B** | 25–30 migrated Tier 2 pages | TypeScript/SCSS | Team B |
 | **M2.4** | Consistency audit report | Markdown | Joint |
+
 | **M2.4** | Theme validation report | Markdown | Joint |
 | **M2.4** | Performance report | Markdown | Joint |
+
 | **M2.4** | Accessibility audit | Markdown | Joint |
 | **M2.4** | Release notes | Markdown | Team A lead |
+
 | **Final** | Merged PR + v2.0.0 tag | Git | Joint |
 
 ---
@@ -615,7 +667,7 @@ M2.4 (Integration & QA)
 **M2.3A (Tier 1 Pages):**
 - 15 pages in `src/app/components/pages/` (book-site, home, about, legal)
 - 0 CSS files (pages use inline styles or CSS modules)
-- Related test files (`*.test.ts`, `*.spec.ts`)
+- Related test files (`_.test.ts`, `_.spec.ts`)
 
 **M2.3B (Tier 2 Pages):**
 - 25–30 pages in `src/app/components/pages/` (blog, portfolio, podcasts, videos, etc.)

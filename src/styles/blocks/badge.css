@@ -28,7 +28,7 @@
 /* Variants */
 .badge--default {
   background-color: var(--color--primary);
-  color: #fff;
+  color: var(--color-warm-cream);
   border-color: transparent;
 }
 
@@ -56,7 +56,7 @@
 
 .badge--destructive {
   background-color: var(--color--neon-red);
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .badge--destructive:hover {

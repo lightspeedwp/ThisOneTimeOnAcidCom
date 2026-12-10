@@ -1,7 +1,7 @@
 # Spec 008: Performance & Scale — Task Breakdown
 
-**Generated**: 2026-12-03  
-**Status**: Draft (pending clarification decisions)  
+**Generated**: 2026-12-03
+**Status**: Draft (pending clarification decisions)
 **Total Tasks**: 42 actionable items across 6 phases
 
 ---
@@ -945,14 +945,17 @@
 ## Effort Summary by Role
 
 | Role | Hours | Tasks |
+
 |------|-------|-------|
 | Backend Engineer | 70h | P1 (24h), P2 (10h), P3 (24h), P5 (8h), P6 (4h) |
+
 | Frontend Engineer | 32h | P4 (28h), P6 (4h) |
 | DevOps/Ops | 12h | P2 (6h), P5 (4h), P6 (2h) |
+
 | Tech Lead | 6h | Planning, decisions, sign-off |
 | **Total** | **120h** | **42 tasks** |
 
 ---
 
-*Task breakdown prepared 2026-12-03*  
-*Ready for execution pending clarification decisions and owner approval*
+_Task breakdown prepared 2026-12-03_
+_Ready for execution pending clarification decisions and owner approval_

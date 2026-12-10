@@ -1,6 +1,6 @@
 # Validation Checklist & Operational Runbook
 
-**Version**: 2.0 | **Updated**: 2026-12-01 | **Status**: Ready for Implementation (TOA-282, TOA-286)
+| **Version**: 2.0 | **Updated**: 2026-12-01 | **Status**: Ready for Implementation (TOA-282, TOA-286) |
 
 ## Purpose
 
@@ -111,7 +111,7 @@ For an asset to move from `draft` to `published`, it MUST pass all checks below.
 **Purpose**: Verify MIME type, dimensions, and file integrity (FR-004, FR-006).
 
 **Method**:
-1. **MIME Type Check**: Does `format` match a standard MIME type (image/*, application/pdf, etc.)?
+1. *_MIME Type Check__: Does `format` match a standard MIME type (image/_, application/pdf, etc.)?
 2. **Dimension Check**: If dimensions is an object, are `width`, `height`, and `unit` all present and numeric (width > 0, height > 0)?
 3. **File Integrity Check**: Does the stored file (in `storage_ref`) exist and have matching `content_hash`? (Verify during Blobs upload)
 
@@ -214,11 +214,19 @@ For an asset to move from `draft` to `published`, it MUST pass all checks below.
  │ Broken       │              Log: Format/integrity issue
  │ Reference    │              Owner Action: Reformat or Reupload
  └──┬───────┬───┘
-    │       │
+```text
+│       │
+```text
  Pass│      │Fail (if refs exist)
-    │       └──────────────────────────┐
-    │                                  │
-    ▼                                  ▼
+```text
+│       └──────────────────────────┐
+```text
+```text
+│                                  │
+```text
+```text
+▼                                  ▼
+```text
 ┌──────────────┐              [Block Publication]
 │ Alt Text     │              Log: Broken reference
 │ Verification │              Owner Action: Resolve reference
@@ -234,8 +242,7 @@ Pass│      │Fail
 │ lifecycle_status →   │                or Keep as Draft
 │ "published"          │
 └──────────────────────┘
-```txt
-
+```text
 ---
 
 ## 3. Validation Result Logging
@@ -246,15 +253,14 @@ Each check creates a `ValidationResult` record (see data-model.md § ValidationR
 {
   "result_id": "UUID",
   "asset_id": "asset-UUID",
-  "check_type": "provenance_check | duplicate_detection | metadata_completeness | format_validation | broken_reference | alt_text_verification",
-  "status": "pass | fail | partial",
-  "severity": "critical | high | low",
+| "check_type": "provenance_check | duplicate_detection | metadata_completeness | format_validation | broken_reference | alt_text_verification", |
+| "status": "pass | fail | partial", |
+| "severity": "critical | high | low", |
   "details": "Human-readable explanation",
   "timestamp": "ISO-8601",
   "run_id": "batch-identifier (optional)"
 }
-```txt
-
+```text
 **Stored In**: Git-tracked JSON file (e.g., `.github/assets/validation-reports.json` or per-asset reports)
 
 ---
@@ -279,7 +285,7 @@ Each check creates a `ValidationResult` record (see data-model.md § ValidationR
    - Compute or note content hash (will be computed at upload)
 
 2. **Gather Metadata** (Fill in template)
-   ```text
+```text
    - Provenance: [TOA source or commissioned from X]
    - Format: [MIME type, e.g., image/png]
    - Dimensions: { width: N, height: M, unit: "px" }
@@ -289,23 +295,20 @@ Each check creates a `ValidationResult` record (see data-model.md § ValidationR
    - Credits: [creator name or "unknown"]
    - Rights Notes: [license or "unknown"]
    - Usages: [optional contexts, e.g., website.hero]
-   ```
-
+```text
 3. **Upload Asset to Netlify Blobs** (Phase 1: CLI)
-   ```bash
+```bash
    netlify blobs:set toamedia:ASSET_FILENAME asset_file_path
    # Returns: storage_ref (note it)
-   ```
-
+```text
 4. **Generate Asset ID**
-   ```bash
+```bash
    asset_id=$(uuidgen)  # Generates UUID v4
-   content_hash=$(sha256sum asset_file_path | cut -d' ' -f1)
-   ```
-
+| content_hash=$(sha256sum asset_file_path | cut -d' ' -f1) |
+```text
 5. **Create Catalogue Entry**
    - Add record to `.github/assets/catalogue.json`:
-   ```json
+```json
    {
      "asset_id": "UUID",
      "content_hash": "SHA-256",
@@ -324,16 +327,14 @@ Each check creates a `ValidationResult` record (see data-model.md § ValidationR
      "created_at": "ISO-8601 now",
      "updated_at": "ISO-8601 now"
    }
-   ```
-
+```text
 6. **Commit and Open PR**
-   ```bash
+```bash
    git add .github/assets/catalogue.json
    git commit -m "Add asset: [caption or asset_id]"
    git push origin feature/add-asset-{date}
    # Open PR for review
-   ```
-
+```text
 7. **Review & Approve** (maintainer)
    - Verify provenance is TOA source
    - Check metadata completeness
@@ -363,13 +364,12 @@ Each check creates a `ValidationResult` record (see data-model.md § ValidationR
    - Verify `updated_at` timestamp is current
 
 3. **Commit and PR**
-   ```bash
+```bash
    git add .github/assets/catalogue.json
    git commit -m "Publish asset: [asset_id or caption]"
    git push origin feature/publish-asset-{date}
    # Open PR; request approval from maintainer
-   ```
-
+```text
 4. **Approval & Merge**
    - Maintainer confirms validation results in PR
    - Merges to `main`
@@ -420,13 +420,12 @@ Each check creates a `ValidationResult` record (see data-model.md § ValidationR
    - Verify no broken references remain
 
 5. **Commit and PR**
-   ```bash
+```bash
    git add .github/assets/catalogue.json src/...
    git commit -m "Retire asset [asset_id]; migrate to [replacement or note]"
    git push origin feature/retire-asset-{date}
    # Open PR with migration plan
-   ```
-
+```text
 6. **Review & Merge**
    - Maintainer confirms all references migrated
    - Merges to `main`
@@ -460,13 +459,12 @@ Each check creates a `ValidationResult` record (see data-model.md § ValidationR
    - Verify `updated_at` timestamp is current
 
 3. **Commit and PR**
-   ```bash
+```bash
    git add .github/assets/catalogue.json
    git commit -m "Restore asset [asset_id]: [reason]"
    git push origin feature/restore-asset-{date}
    # Open PR; justify restoration
-   ```
-
+```text
 4. **Review & Merge**
    - Maintainer confirms restoration reasoning
    - Merges to `main`
@@ -538,6 +536,6 @@ Each check creates a `ValidationResult` record (see data-model.md § ValidationR
 
 ---
 
-**Version**: 2.0 | **Updated**: 2026-12-01 | **Status**: Ready for Pilot Validation (TOA-282) and Operational Handover (TOA-286)
+| **Version**: 2.0 | **Updated**: 2026-12-01 | **Status**: Ready for Pilot Validation (TOA-282) and Operational Handover (TOA-286) |
 
 **Reference**: `.github/specs/002-media-library/spec.md` v2.0 (FR-014–017, US4)

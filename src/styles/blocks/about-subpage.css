@@ -440,7 +440,7 @@
 .book-cover__subtitle {
   font-family: var(--font-family--brand-body);
   font-size: var(--font-size-xs);
-  color: rgb(255 255 255 / 85%);
+  color: rgb(246 242 235 / 85%);
   letter-spacing: 0.05em;
 }
 
@@ -461,8 +461,8 @@
   letter-spacing: 0.08em;
   padding: 0.25rem 0.75rem;
   border-radius: var(--radius-full);
-  background: rgb(0 0 0 / 25%);
-  color: rgb(255 255 255 / 90%);
+  background: rgb(11 11 16 / 25%);
+  color: rgb(246 242 235 / 90%);
 }
 
 /* ── Book Chapter Previews (accent-driven) ── */

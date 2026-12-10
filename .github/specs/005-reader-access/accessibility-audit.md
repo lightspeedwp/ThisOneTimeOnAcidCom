@@ -42,41 +42,52 @@ Reader Access components demonstrate strong semantic HTML structure and keyboard
 - **Impact:** Screen reader users won't know the timer is live-updating
 - **WCAG:** 2.4.3 Focus Order (Low priority; informational only)
 - **Fix:**
-  ```jsx
-  <div className="reader-access-form__timer" aria-live="polite" aria-label="Time remaining for code verification">
-    Time remaining: {formatTime(timeLeft)}
+```jsx
+  <div className="reader-access-form**timer" aria-live="polite" aria-label="Time remaining for code verification">
+```text
+Time remaining: {formatTime(timeLeft)}
+```text
   </div>
-  ```
-
+```text
 **Issue #2: Code expiry state transition**
 - **Location:** Line 188-190 (enter-code state rendering)
 - **Description:** When code expires, legend changes from "Check your email" to "Code expired" but no announcement to screen reader
 - **Impact:** Users may not realize their window closed
 - **WCAG:** 2.4.3 Focus Order, 4.1.2 Name, Role, Value (Low priority; non-critical)
 - **Recommendation:** Add aria-live announcement when state changes:
-  ```jsx
+```jsx
   {isCodeExpired && (
-    <div role="alert" aria-live="assertive" className="sr-only">
+```text
+<div role="alert" aria-live="assertive" className="sr-only">
+```text
       Your verification code has expired. Please request a new one.
-    </div>
+```text
+</div>
+```text
   )}
-  ```
-
+```text
 **Issue #3: Loading state feedback**
 - **Location:** Line 56, 85, 110 (loading state handling)
 - **Description:** Button text changes (e.g., "Sending…" → "Request code") but `aria-busy` not set
 - **Impact:** Screen readers may not announce the busy state clearly
 - **WCAG:** 4.1.2 Name, Role, Value (Low priority; UX improvement)
 - **Fix:** Add to submit button:
-  ```jsx
+```jsx
   <button
-    type="submit"
-    className="reader-access-form__submit"
-    disabled={isLoading}
-    aria-busy={isLoading}
+```text
+type="submit"
+```text
+```text
+className="reader-access-form**submit"
+```text
+```text
+disabled={isLoading}
+```text
+```text
+aria-busy={isLoading}
+```text
   >
-  ```
-
+```text
 ---
 
 ### reader-access-form.css
@@ -108,9 +119,9 @@ Reader Access components demonstrate strong semantic HTML structure and keyboard
 - **Impact:** Secondary text (timer, labels) may be hard to read for low-vision users
 - **WCAG:** 1.4.3 Contrast (Minimum) - meets AA, but AAA target is 7:1
 - **Recommendation:** Consider using `#555` or `#444` for better contrast
-  ```css
+```css
   --color-text-secondary: var(--color-text-secondary, #555);
-  ```
+```text
   - New contrast: **7.8:1** (exceeds AAA)
 
 **Issue #5: Placeholder text contrast**
@@ -119,13 +130,16 @@ Reader Access components demonstrate strong semantic HTML structure and keyboard
 - **Impact:** Placeholders may fall below 3:1 contrast ratio
 - **WCAG:** 1.4.11 Non-text Contrast (Enhanced)
 - **Recommendation:** Explicitly set placeholder color:
-  ```css
+```css
   .reader-access-form__input::placeholder {
-    color: var(--color-text-secondary);
-    opacity: 1;
+```text
+color: var(--color-text-secondary);
+```text
+```text
+opacity: 1;
+```text
   }
-  ```
-
+```text
 ---
 
 ## Reader-Visible States
@@ -133,16 +147,22 @@ Reader Access components demonstrate strong semantic HTML structure and keyboard
 All 10 reader-visible states from `reader-access.ts` have been implemented in `ReaderAccessForm.tsx` and use consistent messaging. No additional a11y issues beyond the form component itself.
 
 | State | Copy Clarity | A11y Notes |
+
 | --- | --- | --- |
 | request-pending | ✅ Clear | "Sending code..." state |
+
 | request-received | ✅ Clear | "Check your email within 10 minutes" |
 | delivery-uncertain | ✅ Clear | "Email may be delayed" |
+
 | verified | ✅ Clear | "Access granted" success state |
 | code-invalid | ✅ Clear | "Code not recognised" error state |
+
 | code-expired | ✅ Clear | "Code expired" error state |
 | code-used | ✅ Clear | "Code already used" error state |
+
 | limited | ✅ Clear | "Too many attempts" rate limit |
 | provider-failure | ✅ Clear | "Email service error" fallback |
+
 | content-unavailable | ✅ Clear | "Chapter not available" message |
 
 ---

@@ -12,14 +12,19 @@ Represents an authenticated reader's access to protected content. One session pe
 ### Attributes
 
 | Attribute | Type | Required | Purpose |
+
 |-----------|------|----------|---------|
 | `sessionId` | UUID/ULID | Yes | Unique session identifier (token) |
+
 | `email` | string | Yes | Reader's verified email (identity) |
 | `deviceId` | string | Yes | Device fingerprint (User-Agent + IP + characteristics) |
+
 | `createdAt` | ISO 8601 timestamp | Yes | When session established (after verification) |
 | `expiresAt` | ISO 8601 timestamp | Yes | Current expiry (auto-updated on activity) |
+
 | `renewedAt` | ISO 8601 timestamp | Yes | Timestamp of last activity/renewal |
 | `terminatedAt` | ISO 8601 timestamp | No | When session ended (logout or expiry); null if active |
+
 | `status` | enum | Yes | `active` \| `expired` \| `terminated` |
 | `chapterId` | string | No | Most recently accessed chapter (for analytics) |
 
@@ -65,8 +70,7 @@ REACTIVATION (new verification after expiry)
   → Action: Create new session with new sessionId
   → State: active (previous session not reused)
   → Rationale: Security; avoids token-reuse attacks
-```txt
-
+```text
 ### Relationships
 
 - **Many-to-One to Reader**: Multiple sessions per reader email (up to concurrent device limit)
@@ -82,10 +86,13 @@ Optional entity for tracking concurrent device limits. Can be derived from Sessi
 ### Attributes (if persisted)
 
 | Attribute | Type | Purpose |
+
 |-----------|------|---------|
 | `deviceId` | string | Fingerprint identifier (User-Agent + IP + timezone + screen resolution) |
+
 | `email` | string | Reader email associated with device |
 | `sessionCount` | integer | Count of active sessions from this device |
+
 | `lastActivityAt` | ISO 8601 | Most recent access time |
 
 ### Validation Rules
@@ -108,12 +115,16 @@ Records of session lifecycle events for operational visibility and analytics.
 ### Attributes
 
 | Attribute | Type | Purpose |
+
 |-----------|------|---------|
 | `eventId` | UUID | Unique event identifier |
+
 | `sessionId` | UUID | Session this event belongs to |
 | `email` | string | Reader email |
+
 | `eventType` | enum | `created` \| `renewed` \| `terminated` \| `expired` |
 | `timestamp` | ISO 8601 | When event occurred |
+
 | `ipAddress` | string | Reader's IP at event time |
 | `userAgent` | string | Browser/device info |
 
@@ -133,8 +144,7 @@ Sessions are stored in Netlify Blobs using consistent strong-write mode.
 
 ```txt
 key = "session:${email}:${deviceId}"
-```txt
-
+```text
 Composite key ensures one active session per device per reader.
 
 ### Value Structure (JSON)
@@ -151,8 +161,7 @@ Composite key ensures one active session per device per reader.
   "status": "active",
   "chapterId": "01-part-1"
 }
-```txt
-
+```text
 ### Consistency Guarantees
 
 - **Strong consistency**: All writes are immediately visible to subsequent reads
@@ -164,12 +173,16 @@ Composite key ensures one active session per device per reader.
 ## Computed Fields (Not Stored)
 
 | Field | Computation |
+
 |-------|-------------|
 | `isExpired` | `expiresAt` ≤ now |
+
 | `isActive` | `status` = "active" AND `expiresAt` > now |
 | `isTerminated` | `terminatedAt` ≠ null |
+
 | `secondsToExpiry` | max(0, `expiresAt` - now) |
 | `daysSinceRenewal` | (now - `renewedAt`) / 86400 |
+
 | `remainingDeviceSlots` | concurrentDeviceLimit - activeSessionCount(email) |
 
 ---
@@ -252,8 +265,7 @@ Initial schema with:
       ↓
    [Reader Logs Out Immediately]
    → 401 response on next request
-```txt
-
+```text
 ---
 
 ## Next Steps: Contracts

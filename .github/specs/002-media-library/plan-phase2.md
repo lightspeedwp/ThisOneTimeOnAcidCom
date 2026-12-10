@@ -1,8 +1,8 @@
 # Implementation Plan: TOA Media Library Phase 2 — Admin UI & Content Owner Workflows
 
-**Status:** Phase 2 Planning — Ready for Task Decomposition  
-**Date:** 2026-12-02  
-**Branch:** `feat/media-library-phase2-admin`  
+**Status:** Phase 2 Planning — Ready for Task Decomposition
+**Date:** 2026-12-02
+**Branch:** `feat/media-library-phase2-admin`
 **Specification:** [spec-phase2.md](spec-phase2.md)
 
 ---
@@ -28,14 +28,19 @@
 ### Technology Stack
 
 | Layer | Technology | Rationale |
+
 |-------|-----------|-----------|
 | **Framework** | React 18+ | Existing project framework |
+
 | **Build** | Vite | Phase 1 uses Vite, fast builds |
 | **Form State** | react-hook-form + Zod | Lightweight, type-safe validation |
+
 | **UI Components** | shadcn/ui | Existing design system in Phase 1 |
 | **API Client** | axios or fetch | Simple HTTP requests |
+
 | **State Mgmt** | Context API or Zustand | Minimal overhead for single-user |
 | **Testing** | Jest + Playwright | Phase 1 test infrastructure |
+
 | **Styling** | Tailwind CSS | Existing design system |
 
 ### Dependencies from Phase 1
@@ -234,8 +239,7 @@ T008 → T012 (API client depends on structure)
      T023–T036 (asset management, can start while T019–T022 finishes)
        ↓
      T037–T047 (final polish)
-```
-
+```text
 ---
 
 ## Quality Gates
@@ -278,13 +282,16 @@ T008 → T012 (API client depends on structure)
 ### Environments
 
 | Env | URL | Branch | Deploy | Media API |
+
 |-----|-----|--------|--------|-----------|
 | Local | `localhost:5173` | `feat/media-library-phase2-admin` | `npm run dev` | Local Netlify Functions (`npm run netlify:dev`) |
+
 | Netlify Preview | Deploy preview | `feat/media-library-phase2-admin` | Netlify deploy preview | Netlify Functions (same deploy) |
-| Vercel Preview (Client Only) | `*.vercel.app` | `feat/media-library-phase2-admin` | Vercel auto-deploy | Calls production backend at `thisonetimeonacidcom.com/api/media/*` |
+| Vercel Preview (Client Only) | `_.vercel.app` | `feat/media-library-phase2-admin` | Vercel auto-deploy | Calls production backend at `thisonetimeonacidcom.com/api/media/_` |
+
 | Production | `thisonetimeonacidcom.com` | `main` | Auto on merge to main | Netlify Functions on production |
 
-**Note:** Vercel Preview builds the React client but cannot serve backend functions. It proxies `/api/media/*` requests to the production Netlify backend for testing. Full end-to-end testing must use Netlify Deploy Preview.
+*_Note:__ Vercel Preview builds the React client but cannot serve backend functions. It proxies `/api/media/_` requests to the production Netlify backend for testing. Full end-to-end testing must use Netlify Deploy Preview.
 
 ### Pre-Merge Checklist
 
@@ -303,12 +310,16 @@ T008 → T012 (API client depends on structure)
 ## Risk Assessment
 
 | Risk | Impact | Probability | Mitigation |
+
 |------|--------|-------------|-----------|
 | **Bearer token XSS vulnerability** | Critical | Medium | Tight CSP, localStorage review, Phase 3 HTTP-only cookies |
+
 | **Duplicate detection UX confusion** | High | Medium | Clear variant dialog, documentation, E2E tests |
 | **Performance regression on large asset list** | High | Medium | Pagination, debounced search, performance baseline tests |
+
 | **Accessibility non-compliance** | Medium | Low | WCAG 2.2 AA audit in Phase 2d, E2E tests with keyboard |
 | **Concurrent upload conflicts** | Medium | Low | Phase 1 handles optimistic locking, Phase 2 shows error |
+
 | **Storage metadata limit exceeded** | Low | Low | Explicit size check before Blobs write (Phase 1 T006) |
 
 ---
@@ -334,5 +345,5 @@ T008 → T012 (API client depends on structure)
 
 ---
 
-**Version:** 2.0-phase2 | **Created:** 2026-12-02 | **Status:** Ready for Implementation Planning  
+| **Version:** 2.0-phase2 | **Created:** 2026-12-02 | **Status:** Ready for Implementation Planning |
 **Next Command:** `/speckit-plan` to generate Phase 2 implementation details

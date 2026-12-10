@@ -1,10 +1,10 @@
 # Session Management Checklist: Reader Access Session Management (Phase 3)
 
-**Purpose**: Requirements-quality review for Phase 3 session lifecycle, security, and API contracts. Tests clarity, completeness, consistency, and measurability of *written requirements*, not implementation.
+**Purpose**: Requirements-quality review for Phase 3 session lifecycle, security, and API contracts. Tests clarity, completeness, consistency, and measurability of _written requirements_, not implementation.
 
 **Created**: 2026-11-19
 
-**Feature**: [spec.md](../spec.md) | [Data Model](../data-model.md) | [API Contracts](../contracts/session-api.md) | [Implementation Tasks](../tasks.md)
+| **Feature**: [spec.md](../spec.md) | [Data Model](../data-model.md) | [API Contracts](../contracts/session-api.md) | [Implementation Tasks](../tasks.md) |
 
 **Review Ownership**: This is a reviewer-owned requirements-quality artifact. Mark `[x]` only when the reviewer determines the requirements-quality criterion is satisfied. `[x]` means requirements are clear and complete; it does NOT mean implementation is done.
 

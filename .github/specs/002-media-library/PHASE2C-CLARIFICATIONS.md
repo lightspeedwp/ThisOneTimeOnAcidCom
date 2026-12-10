@@ -1,7 +1,7 @@
 # Phase 2c Clarifications & Decisions
 
-**Status:** Specification clarifications documented  
-**Date:** 2026-12-02  
+**Status:** Specification clarifications documented
+**Date:** 2026-12-02
 **Phase:** 2c (Asset Management Foundation)
 
 ---
@@ -16,7 +16,7 @@
 - **A (Recommended):** Versioned structure `/assets/v1/{assetId}/{filename}` with metadata stored separately at `/assets/v1/{assetId}/metadata.json`
   - **Pros:** Clear separation of binary and metadata, versioning allows future changes, easy to migrate to v2
   - **Cons:** Slight overhead for metadata reads
-  
+
 - **B:** Flat structure `/assets/{assetId}/{filename}` with metadata embedded in Blobs metadata tags
   - **Pros:** Simpler paths
   - **Cons:** Netlify Blobs metadata tags have size limits, less flexible for future changes
@@ -78,7 +78,7 @@
 - **A (Phase 2c):** In-memory index built from asset metadata during initialization
   - Pros: No external service, fast searches on small collections (<1000 assets)
   - Cons: Doesn't scale beyond 1000-5000 assets, index rebuild on server restart
-  
+
 - **B (Phase 2d+):** Netlify Blobs-based index or external search service (Algolia, MeiliSearch)
   - Pros: Scalable, persistent, can be used by frontend
   - Cons: Additional service, more complex implementation
@@ -140,12 +140,16 @@
 ## Success Criteria Validation
 
 | Criterion | Clarification | Status |
+
 |-----------|---------------|--------|
 | **SC-C1:** All T023–T028 tasks have acceptance criteria met | Detailed in Phase 2c spec; refinement complete | ✅ Ready |
+
 | **SC-C2:** 100+ unit tests for asset management layer | Minimum test targets set (T023: 10, T024: 15, T025: 20, T026: 15, T027: 18, T028: varies) | ✅ Ready |
 | **SC-C3:** Performance baselines established | Storage <100ms, search <200ms for 1000 assets | ✅ Ready |
+
 | **SC-C4:** WCAG 2.2 AA compliance for gallery UI | Testing patterns from Phase 2b proven; Phase 2c will follow | ✅ Ready |
 | **SC-C5:** Documentation complete | Specification complete; architecture guide queued for T028 | ✅ Ready |
+
 | **SC-C6:** All CI checks green | Established in Phase 2a/2b; maintained for Phase 2c | ✅ Ready |
 
 ---
@@ -179,7 +183,7 @@
    - Depends on: T023–T027
    - Quality gate for Phase 2d handoff
 
-**Critical Path:** T023 → T024 → T025+T026 (parallel) → T027 → T028  
+**Critical Path:** T023 → T024 → T025+T026 (parallel) → T027 → T028
 **Estimated Duration:** 10–14 days (matches Phase 2 planning)
 
 ---
@@ -203,12 +207,16 @@
 ## Questions Resolved ✅
 
 | Question | Answer | Reference |
+
 |----------|--------|-----------|
 | Which fields are immutable? | assetId, content_hash, filename, format, size_bytes, created_at | C2 |
+
 | How are assets organized in storage? | Versioned paths: `/assets/v1/{assetId}/{filename}` | C1 |
 | What pagination strategy? | Offset-based (limit, offset); default limit 20, max 100 | C3 |
+
 | When should we retry errors? | Transient (timeout, 5xx, 429); 3 retries max with exponential backoff | C5 |
 | What's the search scope? | In-memory index for <1000 assets; upgrade to backend service in Phase 2d | C4 |
+
 | How is audit logging handled? | ISO8601 timestamp, operation type, asset ID, user, changes, result | C6 |
 
 ---
@@ -224,4 +232,4 @@
 
 **Clarifications approved and ready for implementation.**
 
-*Created 2026-12-02 by Claude Haiku 4.5*
+_Created 2026-12-02 by Claude Haiku 4.5_

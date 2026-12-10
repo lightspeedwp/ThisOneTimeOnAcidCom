@@ -1,12 +1,16 @@
 # TOA - Figma Make specification and prompt pack — Book website launch
 
 | Field | Value |
+
 | -- | -- |
 | Version | 1.0.0 |
+
 | Document status | Draft specification and prompts — stage execution separately approval-gated |
 | Last revised | 2026-11-09 (Asia/Bangkok) |
+
 | Intended operator | Ash |
 | Target environment | Existing personal-book Figma Make project; current editable revision unverified |
+
 | Repository evidence | `lightspeedwp/ThisOneTimeOnAcidCom`, inspected `develop` commit `84242de7857e1ec03742e20aaaf1df469f44355f` |
 | Authority boundary | Saving this document does not authorise implementation, Git operations, publication or deployment |
 
@@ -147,21 +151,26 @@ checkpoint and explicitly selects the next stage.
 
 On resumption, verify the current Make source again. A commit/push statement
 does not itself establish that Make and GitHub are synchronised.
-```txt
-
+```text
 ## 3. Requirements and acceptance model
 
 | ID | Requirement | Acceptance evidence |
+
 | -- | -- | -- |
 | BASE-01 | Identify current Make sources and revision limits. | File-equivalence table and explicit gaps. |
+
 | BASE-02 | Use a specification-first, approval-gated sequence. | Requirements, plan and tasks remain traceable; no automatic implementation. |
 | NAV-01 | Remove deferred navigation exposure without deleting pages. | Exact entries removed; retained routes unchanged. |
+
 | NAV-02 | Apply recorded sitemap-card treatment. | Correct omissions/withholdings; reading entry preserved. |
 | THEME-01 | Apply approved foundations through explicit mappings. | Source-to-token-to-consumer comparison. |
+
 | THEME-02 | Preserve light support and saved-light preferences. | Approved switching/persistence contract and verification evidence. |
 | GUIDE-01 | Refine the existing nine-section style guide. | Existing route/anchors preserved; no duplicate surface. |
+
 | POD-01 | Support an intentional one-episode experience. | Archive/detail work without invented additional episodes. |
 | POD-02 | Use approved real audio and equivalent checked text. | Identified revisions, eligibility, rights and credits. |
+
 | POD-03 | Provide truthful playback and recovery states. | Actual media-backed behaviour or honest unavailability. |
 | SAFE-01 | Preserve manual GitHub and release boundaries. | No automatic commit, push, publication or deployment. |
 
@@ -226,7 +235,7 @@ src/app/components/pages/podcasts/PodcastDetailPage.tsx
 
 4. Trace active imports/consumers. Similar names are not proof of use.
 5. Return a parity table:
-   reference path | actual path | consumer | status | relevant difference.
+| reference path | actual path | consumer | status | relevant difference. |
 6. Prepare:
    - prioritised user stories;
    - requirements using this document’s stable IDs;
@@ -264,8 +273,7 @@ F. Proposed first bounded implementation stage.
 
 Stop without editing, executing tests, publishing or deploying.
 Do not issue the implementation-complete commit checkpoint.
-```txt
-
+```text
 ## 5. Prompt 1 — navigation implementation proposal
 
 **Priority 1. Narrow scope; independent of visual-system reconciliation.**
@@ -364,8 +372,7 @@ and scrolling; report existing failures separately.
 
 After exact approval and bounded resumption authority, implement only this
 stage. Perform only authorised checks. Follow the manual GitHub checkpoint.
-```txt
-
+```text
 ## 6. Prompt 2A — shared-theme reconciliation
 
 **Priority 2. Proposal first; shared repairs are not automatically part of** [TOA-445](https://linear.app/lightspeedwp/issue/TOA-445)**.**
@@ -419,8 +426,9 @@ Verify actual paths, import order, specificity, aliases and consumers.
 
 RETURN
 1. Mapping table:
-   approved role | current variable/value | definition | consumer |
-   theme behaviour | conflict | proposed disposition.
+| approved role | current variable/value | definition | consumer |
+
+| theme behaviour | conflict | proposed disposition. |
 2. Theme-state trace:
    provider mounting, control state, root class/data attribute, storage key,
    module initialisation and missing-context behaviour.
@@ -446,8 +454,7 @@ be reported separately. Preserve the AAA target without claiming compliance.
 
 Implement only after exact mappings, affected files and scope are approved,
 with separate resumption authority. Stop at its own GitHub checkpoint.
-```txt
-
+```text
 ## 7. Prompt 2B — existing style-guide refinement
 
 **Start after relevant theme mappings are resolved.**
@@ -513,8 +520,7 @@ Do not silently perform shared-theme repairs here.
 
 After exact stage approval, implement only approved sections.
 Report checks accurately and stop at the manual GitHub checkpoint.
-```txt
-
+```text
 ## 8. Prompt 3A — podcast decisions and data contract
 
 **Do not begin implementation until material editorial/media decisions are resolved.**
@@ -562,8 +568,9 @@ Do not infer approval from publishedAt, filenames or mock data.
 
 RETURN
 Field-level contract:
-field | source authority | current consumer | proposed transformation |
-validation | missing-input behaviour | eligibility.
+| field | source authority | current consumer | proposed transformation |
+
+| validation | missing-input behaviour | eligibility. |
 
 Identify unpublished-content exclusion before public bundling.
 Do not invent an adapter/parser path. Label any new file as proposed.
@@ -575,8 +582,7 @@ Return exact data-file changes only after source decisions are resolved.
 Implement approved data-contract work only within its own bounded stage.
 Do not simultaneously register routes or implement playback.
 Stop at the manual GitHub checkpoint.
-```txt
-
+```text
 ## 9. Prompt 3B — podcast routing and archive/detail experience
 
 ```text
@@ -630,8 +636,7 @@ Do not implement playback, add global navigation exposure, RSS, analytics,
 offline support or external platform links without separate approval.
 
 After exact approval, implement only this stage and stop at its checkpoint.
-```txt
-
+```text
 ## 10. Prompt 3C — genuine accessible playback
 
 ```text
@@ -688,8 +693,7 @@ directory submissions, analytics, providers or publication.
 Report real playback evidence separately from static inspection.
 If required playback verification is unavailable, report the blocker rather
 than claiming a successful player. Follow the manual GitHub checkpoint.
-```txt
-
+```text
 ## 11. Sequencing, unresolved inputs and completion
 
 ### Required order
@@ -723,5 +727,6 @@ Document persistence in Linear does not save a copy into Make or the repository.
 ## Changelog
 
 | Version | Date | Change |
+
 | -- | -- | -- |
 | 1.0.0 | 2026-11-09 (Asia/Bangkok) | Initial recording of the staged Figma Make specification, file-level prompts, approval gates, preservation requirements and manual GitHub checkpoints. No implementation, Git operations, publication or deployment authorised by saving. |

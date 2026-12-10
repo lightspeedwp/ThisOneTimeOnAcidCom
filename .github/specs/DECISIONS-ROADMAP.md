@@ -1,7 +1,7 @@
 # 📋 Specs 005–008 Decision Roadmap
 
-**Status:** ✅ All decision-capture files created and committed  
-**Branch:** `claude/intelligent-einstein-gvg6rm`  
+**Status:** ✅ All decision-capture files created and committed
+**Branch:** `claude/intelligent-einstein-gvg6rm`
 **Timeline:** Week 2–4 Q1 2027
 
 ---
@@ -11,10 +11,13 @@
 Four decision-capture documents are now ready for Ash's review:
 
 | Spec | File | Status | Your Action |
+
 |------|------|--------|---|
 | **005** | `.github/specs/005-reader-access/DECISIONS.md` | ✅ Complete (5 decisions) | Review & approve week 2 |
+
 | **006** | `.github/specs/006-reader-experience/DECISIONS.md` | 🔵 Template (pending cascade) | Activate after Spec 005 |
 | **007** | `.github/specs/007-collaboration-tools/DECISIONS.md` | 🔵 Template (pending cascade) | Activate after Spec 006 |
+
 | **008** | `.github/specs/008-performance-scale/DECISIONS.md` | 🔵 Template (pending cascade) | Activate after Spec 007 |
 
 ---
@@ -132,7 +135,6 @@ Week 5: Consolidated PR (all specs regenerated)
          ↓
 Week 5: Merge to main
 ```text
-
 **Key principle:** No decision cascades until upstream decisions are locked. This prevents rework and ensures consistency.
 
 ---
@@ -224,12 +226,11 @@ Files created:
 
 Next step: Ash reviews Spec 005 decisions
 ```text
-
 ---
 
 **Questions?** Reply in this document or in individual DECISIONS.md files for specific questions on trade-offs.
 
 ---
 
-*Last updated: 2026-12-03*  
-*Created by: Claude Haiku 4.5*
+_Last updated: 2026-12-03_
+_Created by: Claude Haiku 4.5_

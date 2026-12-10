@@ -51,7 +51,7 @@
   font-family: var(--font-family--brand-title);
   font-weight: 700;
   font-size: 140px;
-  fill: #fff;
+  fill: var(--color-warm-cream);
 }
 
 .logo__text-tagline {
@@ -59,7 +59,7 @@
   font-weight: 400;
   font-size: var(--spacing-xl);
   letter-spacing: 0.4em;
-  fill: rgb(255 255 255 / 80%);
+  fill: rgb(246 242 235 / 80%);
 }
 
 /* Light mode overrides for text if needed, 

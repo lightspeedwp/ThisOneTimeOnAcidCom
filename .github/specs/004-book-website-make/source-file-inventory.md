@@ -11,12 +11,16 @@
 Complete documentation of six specification files in `references/` (moved from `content/book/` in Phase 9) that serve as authoritative sources for the Claude Code prompt pack feature.
 
 | File ID | Document Name | Current Version | Status | Recency | Evidence |
+
 | --------- | --------------- | ----------------- | -------- | --------- | ---------- |
 | **01** | Book Website Claude Code specification and prompt pack | v1.0.0 | ✓ CURRENT | 2026-11-09 | Master execution contract |
+
 | **02** | Claude Code companion session plan | v1.0.4 | ✓ CURRENT | 2026-11-09 | Companion planning document |
 | **03** | Book website brief — author decisions and launch scope | v1.3.0 | ✓ CURRENT | 2026-11-09 | Scope and author decisions |
+
 | **04** | Design brief — Book website and verified reading experience | v1.1.2 | ✓ CURRENT | 2026-11-08 | Design requirements & baseline |
 | **05** | Design and reader decision register | v1.9.0 | ✓ CURRENT | 2026-11-09 | Design decisions & candidates |
+
 | **06** | PRD — Website and reading experience | v1.1.1 | ⚠️ OLDER | 2026-11-04 | Provisional draft PRD |
 
 ---
@@ -211,17 +215,22 @@ Complete documentation of six specification files in `references/` (moved from `
 **Application**:
 
 | Topic | File 01 | File 02 | File 03 | File 04 | File 05 | File 06 | Winner | Rationale |
+
 | ------- | --------- | --------- | --------- | --------- | --------- | --------- | -------- | ----------- |
 | **Design Baseline** | Reference | Reference | Reference | v1.1.2 | v1.9.0 | v1.1.1 | **File 04/05** | File 04 is specification authority; File 05 is most current (v1.9.0) confirmation |
+
 | **Reader Access Policy** | Framework | Reference | Scope | Reference | v1.9.0 | v1.1.1 | **File 05** | v1.9.0 (current) vs v1.1.1 (5 days old) |
 | **Navigation Exposure** | Staging | Proposal | **v1.3.0 Decisions** | Reference | v1.9.0 | Reference | **File 03** | Author decisions are authoritative; File 05 confirms (v1.9.0) |
+
 | **Approval Boundaries** | Master | Plan | Scope | Brief | **Register** | Draft | **File 05** | Decision register (v1.9.0) is authoritative source |
 
 ### Conflicts Identified
 
 | Conflict | Files Involved | Resolution | Impact |
+
 | ---------- | ---------------- | ----------- | -------- |
 | **Version Age (File 06)** | File 06 (v1.1.1, 2026-11-04) vs Files 01/02/03/05 (2026-11-09) | File 05 takes precedence for reader access policy as the decision register (topic authority, not version number) | Low impact; File 06 marked as provisional draft; recommendations for v1.2.0 update noted |
+
 | **Reader Access Details** | File 02 (companion plan) vs File 05 (decision register) | File 05 (v1.9.0, most current) authoritative | Low impact; File 02 is companion planning, not authoritative |
 | **Scope Specification** | File 03 (v1.3.0 author decisions) vs File 06 (v1.1.1 scope) | File 03 takes precedence for scope decisions as the author-decisions record | Low impact; File 06 is provisional draft; File 03 reflects latest author decisions (27 Oct, 3 Nov 2026) |
 
@@ -239,12 +248,16 @@ No single file is authoritative for every conflict. A recorded-version discrepan
 ## Timestamps & File Tracking
 
 | File | Created | Last Revised | Age (days) | Recency Status |
+
 | ------ | --------- | -------------- | ----------- | ---------------- |
 | 01-book-website-specification.md | Unknown | 2026-11-09 | Current | ✓ Current (today) |
+
 | 02-companion-session-plan.md | Unknown | 2026-11-09 | Current | ✓ Current (today) |
 | 03-author-decisions-launch-scope.md | Unknown | 2026-11-09 | Current | ✓ Current (today) |
+
 | 04-design-brief.md | Unknown | 2026-11-08 | 1 day | ✓ Current (yesterday) |
 | 05-design-reader-decision-register.md | Unknown | 2026-11-09 | Current | ✓ Current (today) |
+
 | 06-website-reading-prd.md | Unknown | 2026-11-04 | 5 days | ⚠️ Older |
 
 **Recency Summary**: 5 of 6 files current (updated 2026-11-08 or 2026-11-09); 1 file 5 days old (File 06, marked as provisional draft)
@@ -254,12 +267,16 @@ No single file is authoritative for every conflict. A recorded-version discrepan
 ## Authority Matrix
 
 | File | Primary Authority | Secondary Authority | Use Case | Precedence |
+
 | ------ | ------------------- | --------------------- | ---------- | ----------- |
 | **01** | Ash (author) | Specification author | Master execution contract | Highest (orchestrates all prompts) |
+
 | **02** | Planning team | Ash | Companion session planning | Supporting (complements File 01) |
 | **03** | Ash (author decisions) | Scope team | Launch scope definition | Authoritative (author decisions) |
+
 | **04** | Ash (design authority) | Design team | Design baseline specification | Locked (no changes during preflight) |
 | **05** | Ash (decision authority) | Design team | Current decision register | Highest version (v1.9.0); overrides others |
+
 | **06** | Ash (project lead) | Product team | Product requirements | Supporting (provisional draft; File 05 governs reader access policy) |
 
 ---
@@ -285,19 +302,22 @@ File 05 (Decision Register) ← AUTHORITATIVE CURRENT SOURCE
   ├─ Builds on File 04 (Design Brief)
   ├─ Incorporates File 03 (Author Decisions)
   └─ Supersedes File 06 (Provisional Draft)
-```txt
-
+```text
 ---
 
 ## Inventory Compliance (FR-001)
 
 | Requirement | Status | Evidence | Notes |
+
 | ------------- | -------- | ---------- | ------- |
 | All 6 source files analyzed | ✓ | Detailed file records above (01–06) | Complete |
+
 | Versions extracted | ✓ | Version column: v1.0.0, v1.0.4, v1.3.0, v1.1.2, v1.9.0, v1.1.1 | All versions documented |
 | Update timestamps documented | ✓ | Last Revised column: dates range 2026-11-04 to 2026-11-09 | Complete timestamp audit |
+
 | Reconciliation status recorded | ✓ | Reconciliation Status column shows ✓ AUTHORITATIVE or ⚠️ OLDER | Clear status notation |
 | Authority documented | ✓ | Authority Matrix section shows primary/secondary authorities | Role clarity |
+
 | Conflicts identified | ✓ | Conflicts Identified table shows zero critical conflicts | Transparent conflict analysis |
 | Precedence rule applied | ✓ | Version Precedence Rule section documents within-document revision precedence and per-topic authority | Rule followed per FR-002 |
 
@@ -314,4 +334,4 @@ File 05 (Decision Register) ← AUTHORITATIVE CURRENT SOURCE
 
 ---
 
-**Inventoried**: 2026-11-09 | **Convergence Task**: T056 (FR-001 compliance) | **Authoritative Source**: File 05 (v1.9.0)
+| **Inventoried**: 2026-11-09 | **Convergence Task**: T056 (FR-001 compliance) | **Authoritative Source**: File 05 (v1.9.0) |
