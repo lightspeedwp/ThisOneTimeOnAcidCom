@@ -5,24 +5,6 @@ All notable changes to the Ash Shaw Makeup Portfolio will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.0] - 2026-12-06
-
-**Specification 004: Book Website Navigation — Complete ✅**
-**Plus M1.5 Hardening: Token Enforcement Rules & CSS Audit Baseline**
-
-### Deliverables
-
-**Spec 004 Deliverables:**
-1. ✅ Navigation Exposure Rules (Prompt 1)
-2. ✅ Design System v2.0.0 (Prompt 2A)
-3. ✅ Navigation Component (Prompt 2B)
-
-**M1.5 Hardening Deliverables:**
-1. ✅ 7 Token Enforcement Rules (Phase 1 + M1.5)
-2. ✅ CSS/SCSS Audit Baseline (5,394 violations)
-3. ✅ Violation Reports & Prioritization (P1/P2/P3)
-4. ✅ All 1,585 Unit Tests Passing
-
 ## [Unreleased]
 
 ### Added
@@ -160,6 +142,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Reader access endpoints crashed at runtime** — restored the verification-code and recovery storage functions removed from `store.ts`, and handled the real Netlify Blobs `list()` result shape so session creation no longer throws.
 - **Reader API routing** — `/api/reader/code-requests` and `/api/reader/verifications` now reach their functions; `/api/reader/chapters/{id}` routes to the session-validated chapter endpoint, and chapter content reads the `sessionToken` cookie the app actually sets.
 
+
+## [1.0.0] - 2026-12-06
+
+**Specification 004: Book Website Navigation — Complete ✅**
+**Plus M1.5 Hardening: Token Enforcement Rules & CSS Audit Baseline**
+
+### Deliverables
+
+**Spec 004 Deliverables:**
+1. ✅ Navigation Exposure Rules (Prompt 1)
+2. ✅ Design System v2.0.0 (Prompt 2A)
+3. ✅ Navigation Component (Prompt 2B)
+
+**M1.5 Hardening Deliverables:**
+1. ✅ 7 Token Enforcement Rules (Phase 1 + M1.5)
+2. ✅ CSS/SCSS Audit Baseline (5,394 violations)
+3. ✅ Violation Reports & Prioritization (P1/P2/P3)
+4. ✅ All 1,585 Unit Tests Passing
 ### Fixed
 
 ## [1.0.0] - 2026-11-09
@@ -171,3 +171,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Specification 003 documentation finalization** — Resolved markdown linting errors (MD009 trailing whitespace) in spec.md and checklists/requirements.md for Phase 2 guidelines refactor implementation (PR #524)
 
 ### Added
+
+[Unreleased]: https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/releases/tag/v1.0.0
