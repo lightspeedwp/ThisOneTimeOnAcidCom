@@ -2,15 +2,33 @@
 
 Centralized styling for ThisOneTimeOnAcidCom using CSS custom properties (design tokens) for consistency, maintainability, and scalability.
 
+## 🎯 Master Reference
+
+**For comprehensive design token guidance, see:**
+
+📖 **[DESIGN-SYSTEM-GUIDELINES.md](../../.github/specs/DESIGN-SYSTEM-GUIDELINES.md)** (Master Reference)
+- Single-source-of-truth for all design token guidance
+- Usage across SCSS, CSS, JS/TS, JSON, Markdown
+- Naming convention, enforcement rules, onboarding
+
+🔖 **[DESIGN-TOKEN-INVENTORY.md](../../.github/specs/DESIGN-TOKEN-INVENTORY.md)** (Complete Listing)
+- All 180+ tokens organized by category
+- RGB values, usage context, WCAG compliance notes
+- Quick reference for each token category
+
+📋 **[DESIGN-SYSTEM-MIGRATION-ROADMAP.md](../../.github/specs/DESIGN-SYSTEM-MIGRATION-ROADMAP.md)** (Timeline)
+- Specs 008/009/010 consolidated roadmap
+- Decisions locked, success metrics, dependencies
+
+---
+
 ## Overview
 
 The design system is organized into **modular token files** and **component styles**, all using semantic token naming conventions. This ensures single-source-of-truth updates and prevents hardcoded values across the codebase.
 
-## Token Reference
+## Quick Reference
 
-### Complete Token Taxonomy
-
-See [`TOKEN_TAXONOMY.md`](./TOKEN_TAXONOMY.md) for comprehensive documentation of **180+ design tokens** including:
+**180+ design tokens across 8 categories:**
 
 - **Colors** (50+ tokens) – Brand palette, backgrounds, text, borders, status indicators
 - **Spacing** (20+ tokens) – 8px base unit scale from 4px to 96px
@@ -25,7 +43,7 @@ Each token includes:
 - **Value** (px, rem, RGB, HSL)
 - **Use case** – Where and how to apply
 - **WCAG accessibility notes** – Contrast ratios for colors
-- **100+ implementation examples** – Before/after code snippets
+- **Implementation examples** – Before/after code snippets
 
 ## Token Files
 
@@ -58,7 +76,7 @@ Each token includes:
   color: var(--color-text-primary-dark);
   border: 1px solid var(--color-border-primary);
 }
-```
+```text
 
 ### Using Spacing Tokens
 
@@ -76,7 +94,7 @@ Each token includes:
   margin-bottom: var(--spacing-md);
   gap: var(--spacing-sm);
 }
-```
+```text
 
 ### Using Typography Tokens
 
@@ -96,15 +114,15 @@ h1 {
   font-weight: var(--font-weight-bold);
   line-height: 1;
 }
-```
+```text
 
 ## Naming Conventions
 
 All tokens follow a **semantic three-tier naming pattern**:
 
-```
+```text
 --{category}-{semantic-type}-{variant}
-```
+```text
 
 ### Tier 1: Category
 - `color` – Color values
@@ -157,19 +175,19 @@ For full naming guidance, see [`TOKEN_TAXONOMY.md`](./TOKEN_TAXONOMY.md#naming-c
   --color-accent-green-hover: #1e8449;    /* 15% darker for feedback */
   --color-accent-green-disabled: #aed6a4; /* 50% opacity light */
 }
-```
+```text
 
 **Step 2:** Document in TOKEN_TAXONOMY.md
 
 ```markdown
 | `--color-accent-green` | `#27ae60` | rgb(39, 174, 96) | Success, positive CTA | 4.5:1 (white) | WCAG AA |
-```
+```text
 
 **Step 3:** Run linting
 
 ```bash
 npm run lint:css
-```
+```text
 
 **Step 4:** Update README.md reference (this file)
 
@@ -221,7 +239,7 @@ Example component structure:
   box-shadow: none;
   cursor: not-allowed;
 }
-```
+```text
 
 ## Linting & Validation
 
@@ -235,7 +253,7 @@ npm run lint:css
 
 # Fix auto-fixable issues
 npm run lint:css --fix
-```
+```text
 
 ### Token Validation Rules
 
@@ -268,7 +286,7 @@ button:focus-visible {
   outline: var(--border-width-thick) solid var(--color-border-focus);
   outline-offset: 2px;
 }
-```
+```text
 
 ## Developer Workflow & Onboarding
 
@@ -290,8 +308,8 @@ VS Code is pre-configured with 25+ snippets for rapid token insertion:
 
 ## Related Documentation
 
-- **Specification:** `.github/specs/009-sass-design-system-migration/`
-- **Phase 3 Specification:** `.github/specs/009-sass-design-system-migration/PHASE-3-SPECIFICATION.md`
+- **Specification:** `.github/specs/008-sass-design-system-migration/`
+- **Phase 3 Specification:** `.github/specs/008-sass-design-system-migration/PHASE-3-SPECIFICATION.md`
 - **Token Taxonomy:** [`TOKEN_TAXONOMY.md`](./TOKEN_TAXONOMY.md) (complete reference)
 - **Developer Onboarding:** [`ONBOARDING-M3.md`](../.claude/ONBOARDING-M3.md)
 - **Contributing:** `CONTRIBUTING.md`

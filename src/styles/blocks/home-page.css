@@ -198,7 +198,7 @@
 
 .loading-toast__inner {
   background-color: var(--color-gray-900);
-  color: #fff;
+  color: var(--color-warm-cream);
   padding: var(--spacing--fluid-sm) var(--spacing--fluid-md);
   border-radius: var(--radius-full);
   box-shadow: var(--shadow-md);

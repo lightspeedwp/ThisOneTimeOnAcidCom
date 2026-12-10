@@ -157,7 +157,7 @@
 }
 
 .dark .events-page__filter-btn {
-  border-color: rgb(255 255 255 / 10%);
+  border-color: rgb(246 242 235 / 10%);
   color: var(--color-gray-400);
 }
 
@@ -174,7 +174,7 @@
 .events-page__filter-btn--active {
   background: var(--color-neon-green-text);
   border-color: var(--color-neon-green-text);
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .dark .events-page__filter-btn--active {

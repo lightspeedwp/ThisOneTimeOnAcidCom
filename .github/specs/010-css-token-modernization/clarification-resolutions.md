@@ -118,7 +118,7 @@ Are there any trade-offs between file size optimization and code clarity? Which 
 
 /* After: 17 chars (60% shorter) */
 --color-neon-pink
-```
+```text
 
 Both are clear AND shorter—no compromise needed.
 

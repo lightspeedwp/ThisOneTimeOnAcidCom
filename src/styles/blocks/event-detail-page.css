@@ -284,12 +284,12 @@
 /* Cancelled / missed dot muted */
 .edition-entry__dot--muted {
   border-color: var(--color-gray-300);
-  background: rgb(0 0 0 / 3%);
+  background: rgb(11 11 16 / 3%);
 }
 
 .dark .edition-entry__dot--muted {
-  border-color: rgb(255 255 255 / 15%);
-  background: rgb(255 255 255 / 4%);
+  border-color: rgb(246 242 235 / 15%);
+  background: rgb(246 242 235 / 4%);
 }
 
 .edition-entry__dot--muted .edition-entry__dot-year {
@@ -360,12 +360,12 @@
 
 .edition-entry__status-badge--missed {
   color: var(--color-gray-400);
-  background: rgb(0 0 0 / 4%);
+  background: rgb(11 11 16 / 4%);
 }
 
 .dark .edition-entry__status-badge--missed {
   color: var(--color-gray-500);
-  background: rgb(255 255 255 / 5%);
+  background: rgb(246 242 235 / 5%);
 }
 
 /* Edition body */
@@ -476,7 +476,7 @@
 }
 
 .dark .event-detail__faq-item {
-  border-color: rgb(255 255 255 / 8%);
+  border-color: rgb(246 242 235 / 8%);
 }
 
 .event-detail__faq-question {

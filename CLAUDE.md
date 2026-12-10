@@ -9,6 +9,30 @@ organisation-wide guidance first:
 > - [Repository Root AGENTS.md](AGENTS.md) — Follow these rules for all
 work in this session
 
+## 🎨 Design System Guidance
+
+**Primary Reference:** Read these before CSS/design token work:
+
+1. **[DESIGN-SYSTEM-GUIDELINES.md](/.github/specs/DESIGN-SYSTEM-GUIDELINES.md)** (Master Reference)
+   - Unified naming convention across SCSS, CSS, JS/TS, JSON, Markdown
+   - 180+ tokens organized by 8 categories
+   - Usage patterns for all file types
+   - Enforcement rules & validation
+
+2. **[DESIGN-TOKEN-INVENTORY.md](/.github/specs/DESIGN-TOKEN-INVENTORY.md)** (Complete Catalog)
+   - All 180+ tokens with RGB values
+   - Quick reference by category
+   - WCAG compliance notes
+
+3. **[DESIGN-SYSTEM-MIGRATION-ROADMAP.md](/.github/specs/DESIGN-SYSTEM-MIGRATION-ROADMAP.md)** (Timeline)
+   - Specs 008/009/010 consolidated roadmap
+   - Locked decisions & success metrics
+   - Implementation dependencies
+
+**Key Principle:** Always use design tokens or CSS variable names in all files (SCSS, CSS, JS/TS, JSON, Markdown). Never hardcode colors, spacing, or typography values.
+
+---
+
 ## Shared custom skills and roles
 
 Custom skills in `.claude/skills/` link to `.agents/skills/`. Native agent

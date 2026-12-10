@@ -11,7 +11,7 @@
 
 .dark .uv-makeup-section {
   background-color: var(--color--atomic-black);
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 /* Inner content wrapper — positioned above background effects */
@@ -135,16 +135,16 @@
 }
 
 .dark .uv-makeup-section__nav-button {
-  background-color: rgb(255 255 255 / 10%);
-  border-color: rgb(255 255 255 / 20%);
-  color: #fff;
+  background-color: rgb(246 242 235 / 10%);
+  border-color: rgb(246 242 235 / 20%);
+  color: var(--color-warm-cream);
   box-shadow: none;
 }
 
 .uv-makeup-section__nav-button:hover:not(:disabled) {
   background-color: var(--color-cyberpunk-purple);
   border-color: var(--color-cyberpunk-purple);
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .dark .uv-makeup-section__nav-button:hover:not(:disabled) {
@@ -252,7 +252,7 @@
 
 .dark .uv-makeup-section__dot {
   border: none;
-  background-color: rgb(255 255 255 / 20%);
+  background-color: rgb(246 242 235 / 20%);
 }
 
 .uv-makeup-section__dot--active {
@@ -270,7 +270,7 @@
 }
 
 .dark .uv-makeup-section__dot--inactive:hover {
-  background-color: rgb(255 255 255 / 40%);
+  background-color: rgb(246 242 235 / 40%);
 }
 
 /* Helper Classes for Responsive Layouts */

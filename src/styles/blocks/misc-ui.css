@@ -153,7 +153,7 @@
 }
 
 .dark .breadcrumb-link:hover {
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .breadcrumb-page {
@@ -162,7 +162,7 @@
 }
 
 .dark .breadcrumb-page {
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .breadcrumb-separator {
@@ -346,7 +346,7 @@
 
 .calendar-day-selected {
   background-color: var(--color-cyberpunk-purple) !important;
-  color: #fff !important;
+  color: var(--color-warm-cream) !important;
 }
 
 .calendar-day-today {
@@ -403,7 +403,7 @@
 }
 
 .toggle-group[data-variant='outline'] {
-  box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+  box-shadow: 0 1px 2px rgb(11 11 16 / 5%);
 }
 
 .toggle-group-item[data-variant='outline'] {
@@ -531,7 +531,7 @@
 }
 
 .dark .input-otp-caret {
-  background-color: #fff;
+  background-color: var(--color-warm-cream);
 }
 
 @keyframes caret-blink {

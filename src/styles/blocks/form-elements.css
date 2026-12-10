@@ -36,7 +36,7 @@
 .dark .textarea {
   background-color: var(--color-gray-900);
   border-color: var(--color-gray-800);
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .dark .input:focus-visible,
@@ -72,7 +72,7 @@
 .checkbox[data-state="checked"] {
   background-color: var(--color-cyberpunk-purple);
   border-color: var(--color-cyberpunk-purple);
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .checkbox:disabled {
@@ -158,7 +158,7 @@
 }
 
 .dark .label {
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .label-disabled {
@@ -200,7 +200,7 @@
 .dark .select-trigger {
   background-color: var(--color-gray-900);
   border-color: var(--color-gray-800);
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .select-icon {
@@ -225,7 +225,7 @@
 .dark .select-content {
   background-color: var(--color-gray-900);
   border-color: var(--color-gray-800);
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .select-content[data-state='open'] {
@@ -417,7 +417,7 @@
   width: 1rem;
   border-radius: 50%;
   background-color: var(--color--base);
-  box-shadow: 0 2px var(--spacing-xs) rgb(0 0 0 / 20%);
+  box-shadow: 0 2px var(--spacing-xs) rgb(11 11 16 / 20%);
   transition: transform 0.2s;
   transform: translateX(0);
 }

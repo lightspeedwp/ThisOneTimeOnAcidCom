@@ -35,7 +35,7 @@ Phase 5 validates the complete CSS token modernization through testing, visual r
 Branch: feat/spec-010-phase-5
 Base: origin/main (includes Phase 4 work)
 Commits: Ready to add testing & validation
-```
+```text
 
 ---
 
@@ -47,7 +47,7 @@ Commits: Ready to add testing & validation
 
 ```bash
 npm test 2>&1 | tee .github/specs/010-css-token-modernization/010-TEST-RESULTS.txt
-```
+```text
 
 **Acceptance:**
 - [ ] All 1,690+ tests passing
@@ -67,7 +67,7 @@ npm test 2>&1 | tee .github/specs/010-css-token-modernization/010-TEST-RESULTS.t
 npm run build
 du -sh dist/
 wc -l src/styles/_globals.scss
-```
+```text
 
 **Acceptance:**
 - [ ] Production build succeeds
@@ -100,7 +100,7 @@ wc -l src/styles/_globals.scss
 **Option A: Playwright functional tests (non-visual)**
 ```bash
 npx playwright test
-```
+```text
 ⚠️ Note: Runs functional tests only. No visual regression comparisons produced (no screenshot assertions in suite).
 
 **Option B: Manual visual baseline comparison (recommended)**
@@ -119,7 +119,7 @@ npx playwright test
 # - Take screenshot at desktop (1440px), tablet (768px), mobile (375px)
 # - Compare visually against pre-migration baseline
 # - Document any CSS-related visual changes
-```
+```text
 
 **Acceptance for each page:**
 - [ ] Functional test passes (Option A) or visual comparison complete (Option B)
@@ -152,7 +152,7 @@ echo "Font tokens:" && grep -e "--font-" src/styles/_globals.scss src/styles/_de
 
 # File sizes (built)
 ls -lh dist/assets/*.css
-```
+```text
 
 **Document in:** `010-PERFORMANCE-BASELINE.md`
 
@@ -206,7 +206,7 @@ grep -r -e "--wp--preset--" src/ 2>/dev/null | grep -v "node_modules" | grep -v 
 # Document in: 010-FINAL-GREP-AUDIT.txt
 grep -r -e "--wp--preset--" src/ 2>/dev/null | grep -v "node_modules" | grep -v "_design-tokens.scss" | grep -v "_globals.scss" > .github/specs/010-css-token-modernization/010-FINAL-GREP-AUDIT.txt
 # Should be empty (no active component usage)
-```
+```text
 
 **Acceptance:**
 - [ ] Zero active component usage found
@@ -257,7 +257,7 @@ grep -r -e "--wp--preset--" src/ 2>/dev/null | grep -v "node_modules" | grep -v 
 2. Update React/TypeScript components that reference old names
 3. Use new naming convention for all future token definitions
 4. See documentation in `.github/specs/010-css-token-modernization/`
-```
+```text
 
 **Acceptance:**
 - [ ] CHANGELOG.md updated with v2.0.0 entry
@@ -277,7 +277,7 @@ grep -r -e "--wp--preset--" src/ 2>/dev/null | grep -v "node_modules" | grep -v 
 git add .github/specs/010-css-token-modernization/010-*.txt CHANGELOG.md
 git commit -m "docs(spec-010): Phase 5 test results, baselines, and v2.0.0 release notes"
 git push origin feat/spec-010-phase-5
-```
+```text
 
 **Acceptance:**
 - [ ] All Phase 5 reports committed
@@ -300,7 +300,7 @@ git push origin main
 
 # Wait for main CI to pass on GitHub
 # Check: https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/actions
-```
+```text
 
 **Acceptance:**
 - [ ] Phase 5 branch merged to main
@@ -341,7 +341,7 @@ Migration: See .github/specs/010-css-token-modernization/
 "
 
 git push origin v2.0.0
-```
+```text
 
 **Acceptance:**
 - [ ] v2.0.0 tag created on main
@@ -361,7 +361,7 @@ git push origin v2.0.0
 gh release create v2.0.0 \
   --title "v2.0.0: CSS Token Modernization" \
   --notes "See tag message for release notes"
-```
+```text
 
 **Or via GitHub UI:**
 1. Go to https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/releases
@@ -426,7 +426,7 @@ color: var(--wp--preset--color--neon-pink);
 
 // After (new)
 color: var(--color-neon-pink);
-```
+```text
 
 **Migration Required:** Update any hardcoded references to old variable names.
 
@@ -465,7 +465,7 @@ Quality Gates:
 - [ ] Performance stable
 - [ ] Accessibility audit passed
 - [ ] CI green on main
-```
+```text
 
 ---
 

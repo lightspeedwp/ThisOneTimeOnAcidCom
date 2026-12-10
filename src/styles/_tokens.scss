@@ -1,20 +1,258 @@
-// ════════════════════════════════════════════════════════════════════════
-// SCSS DESIGN TOKENS — This One Time on Acid
-// ════════════════════════════════════════════════════════════════════════
-//
-// Source of Truth: All design values organized by category
-// Naming Convention: See src/styles/TOKEN_NAMING_CONVENTION.md
-// Status: Phase 1, Milestone 1.3 (SCSS Integration)
-// Architecture: Modular token partials for maintainability (180+ tokens)
-//
-// Import order: colors → spacing → typography → shadows → dimensions
-// This ensures all primitives are defined before dependents.
-//
-// ════════════════════════════════════════════════════════════════════════
+/**
+ * Design System Tokens v2.0.0
+ *
+ * Semantic-first token definitions for ThisOneTimeOnAcidCom
+ * Based on live site design extraction and Spec 008 naming convention
+ *
+ * Generated: 2026-12-10 (Phase 1C-1)
+ * Total Tokens: 116 (40 colors + 20 spacing + 25 typography + 8 shadows + 8 borders + 8 transitions + 8 z-index)
+ *
+ * Naming Standard: $[category]-[semantic]-[variant]
+ * See: src/styles/NAMING.md for complete naming convention
+ *
+ * Usage: Import this file in your SCSS to access all tokens
+ * @import 'tokens';
+ */
 
-// Import organized token partials
-@import './colors';
-@import './spacing';
-@import './typography';
-@import './shadows';
-@import './dimensions';
+// ============================================================================
+// COLOR TOKENS (40 total)
+// ============================================================================
+
+// Primary Semantic Colors (12)
+$color-accent-primary: #FF1493;           // Main action color (magenta)
+$color-accent-primary-hover: #E91E8C;     // Hover state (darker magenta)
+$color-accent-primary-active: #D00C6D;    // Pressed/active state
+$color-accent-primary-focus: #FF1493;     // Focus outline color
+$color-accent-primary-light: #FF6BB8;     // Light variant for subtle states
+$color-accent-primary-dark: #CC0A6E;      // Dark variant for emphasis
+
+$color-accent-secondary: #CCFF00;         // Secondary action (lime-yellow)
+$color-accent-secondary-hover: #B3E600;   // Secondary hover
+$color-accent-secondary-active: #99CC00;  // Secondary active
+$color-accent-secondary-light: #FFFF99;   // Light secondary
+$color-accent-secondary-dark: #99CC00;    // Dark secondary
+$color-accent-secondary-focus: #CCFF00;   // Secondary focus
+
+// Background Colors (8)
+$color-bg-dark: #0a0a0a;                  // Main page background
+$color-bg-dark-secondary: #1a1a1a;        // Secondary background (sections)
+$color-bg-dark-tertiary: #2a2a2a;         // Tertiary background (nested)
+$color-bg-overlay: rgba(10, 10, 10, 0.8); // Modal/drawer overlay
+$color-bg-input: #1a1a1a;                 // Form input background
+$color-bg-input-hover: #252525;           // Input on hover
+$color-bg-input-focus: #2a2a2a;           // Input on focus
+$color-bg-card: #0f0f0f;                  // Card background
+
+// Text Colors (10)
+$color-text-primary: #FFFFFF;             // Main body text
+$color-text-secondary: #CCCCCC;           // Secondary text (subtitles)
+$color-text-tertiary: #999999;            // Tertiary text (muted)
+$color-text-muted: #666666;               // Disabled/muted text
+$color-text-inverse: #0a0a0a;             // Text on light background (future: light mode)
+$color-text-link: #FF1493;                // Link text (magenta)
+$color-text-link-hover: #E91E8C;          // Link on hover
+$color-text-error: #FF6B6B;               // Error message text
+$color-text-success: #51CF66;             // Success message text
+$color-text-warning: #FFD43B;             // Warning message text
+
+// Border & Stroke Colors (10)
+$color-border-default: #333333;           // Default border
+$color-border-light: #1a1a1a;             // Light border (subtle dividers)
+$color-border-dark: #4a4a4a;              // Dark border (emphasis)
+$color-border-accent: #FF1493;            // Accent border (magenta outlines)
+$color-border-input: #CCCCCC;             // Form input border
+$color-border-input-focus: #FF1493;       // Input focus border (magenta)
+$color-border-input-error: #FF6B6B;       // Error input border
+$color-border-disabled: #666666;          // Disabled border
+$color-border-divider: #1a1a1a;           // Divider lines (HR, section dividers)
+$color-border-card: #333333;              // Card outline
+
+// ============================================================================
+// SPACING TOKENS (20 total)
+// ============================================================================
+
+// Fixed Spacing Scale (14)
+$spacing-0: 0;                            // No space
+$spacing-2: 2px;                          // Micro spacing
+$spacing-4: 4px;                          // Micro-small
+$spacing-6: 6px;                          // Extra small
+$spacing-8: 8px;                          // Small padding
+$spacing-12: 12px;                        // Button padding
+$spacing-16: 16px;                        // Mobile padding
+$spacing-20: 20px;                        // Small section gap
+$spacing-24: 24px;                        // Standard gap (cards, sections)
+$spacing-32: 32px;                        // Medium gap
+$spacing-40: 40px;                        // Large section padding
+$spacing-48: 48px;                        // Extra large gap
+$spacing-56: 56px;                        // Hero spacing
+$spacing-64: 64px;                        // Maximum spacing
+
+// Component-Specific Spacing (6)
+$spacing-button-horizontal: 12px;         // Button padding (left-right)
+$spacing-button-vertical: 12px;           // Button padding (top-bottom)
+$spacing-input-padding: 12px 16px;        // Form input padding
+$spacing-card-padding: 24px;              // Card internal spacing
+$spacing-section-padding: 40px;           // Section padding (desktop: 40px, mobile: 24px via media query)
+$spacing-section-gap: 24px;               // Gap between sections
+
+// ============================================================================
+// TYPOGRAPHY TOKENS (25 total)
+// ============================================================================
+
+// Font Families (3)
+$typography-font-display: 'Space Grotesk', sans-serif;      // Headings (H1–H3)
+$typography-font-body: 'Inter', sans-serif;                 // Body text, default
+$typography-font-mono: 'Courier New', monospace;            // Code, technical text
+
+// Font Sizes (10)
+$typography-size-xs: 12px;                // Labels, captions
+$typography-size-sm: 14px;                // Small text
+$typography-size-base: 16px;              // Body text, buttons
+$typography-size-lg: 18px;                // Large body
+$typography-size-xl: 20px;                // Small heading
+$typography-size-2xl: 24px;               // Heading H3
+$typography-size-3xl: 32px;               // Heading H2
+$typography-size-4xl: 36px;               // Large heading
+$typography-size-5xl: 48px;               // Hero heading (H1)
+$typography-size-6xl: 56px;               // Display heading
+
+// Font Weights (4)
+$typography-weight-normal: 400;           // Body text
+$typography-weight-medium: 500;           // Emphasis
+$typography-weight-semibold: 600;         // Subheadings
+$typography-weight-bold: 700;             // Headings, buttons
+
+// Line Heights (5)
+$typography-line-height-tight: 1.2;       // Headings
+$typography-line-height-normal: 1.5;      // Default text
+$typography-line-height-relaxed: 1.6;     // Body paragraphs
+$typography-line-height-loose: 1.8;       // Long-form content
+$typography-line-height-body: 1.75;       // Standard body text
+
+// Letter Spacing (3)
+$typography-letter-spacing-tight: -0.02em;   // Compressed text
+$typography-letter-spacing-normal: 0;       // Default spacing
+$typography-letter-spacing-loose: 0.05em;   // Expanded text
+
+// ============================================================================
+// SHADOW TOKENS (8 total)
+// ============================================================================
+
+$shadow-none: none;                       // No shadow
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);                    // Subtle card shadow
+$shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.06); // Standard card shadow
+$shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05); // Elevated shadow
+$shadow-focus: 0 0 0 2px rgba(255, 20, 147, 0.1);            // Focus ring shadow
+$shadow-accent-primary: 0 0 20px rgba(255, 20, 147, 0.4);    // Magenta glow (focus indicator)
+$shadow-accent-secondary: 0 0 20px rgba(190, 0, 254, 0.4);   // Purple glow
+$shadow-inset: inset 0 2px 4px rgba(0, 0, 0, 0.1);           // Pressed state shadow
+
+// ============================================================================
+// BORDER TOKENS (8 total)
+// ============================================================================
+
+// Border Radius (6)
+$border-radius-none: 0;                   // Square corners
+$border-radius-sm: 4px;                   // Subtle rounding
+$border-radius-md: 8px;                   // Standard rounding
+$border-radius-lg: 12px;                  // Generous rounding
+$border-radius-xl: 16px;                  // Large rounding
+$border-radius-full: 9999px;              // Pill buttons
+
+// Border Width (2)
+$border-width-thin: 1px;                  // Default border
+$border-width-thick: 2px;                 // Emphasis border
+
+// ============================================================================
+// TRANSITION TOKENS (8 total)
+// ============================================================================
+
+// Duration (4)
+$transition-duration-fast: 150ms;         // Quick hover effects
+$transition-duration-normal: 200ms;       // Standard transitions
+$transition-duration-slow: 300ms;         // Noticeable transitions
+$transition-duration-slower: 500ms;       // Modal/drawer animations
+
+// Easing Function (4)
+$transition-easing-in: ease-in;           // Exiting motion (accelerating)
+$transition-easing-out: ease-out;         // Entering motion (decelerating)
+$transition-easing-in-out: ease-in-out;   // Both directions (smooth)
+$transition-easing-linear: linear;        // Constant speed
+
+// ============================================================================
+// Z-INDEX TOKENS (8 total)
+// ============================================================================
+
+$z-index-sticky: 100;                     // Sticky elements (headers, footers)
+$z-index-fixed-nav: 1050;                 // Fixed navigation bar
+$z-index-drawer: 1040;                    // Navigation drawer
+$z-index-dropdown: 1000;                  // Dropdown menus
+$z-index-modal-overlay: 1999;             // Modal backdrop
+$z-index-modal: 2000;                     // Modal dialog
+$z-index-popover: 3000;                   // Popovers, tooltips parent
+$z-index-tooltip: 4000;                   // Tooltips (highest)
+
+// ============================================================================
+// BACKWARD COMPATIBILITY ALIASES
+// ============================================================================
+// For Phase 2 migration: existing SCSS files expect old variable names
+// These aliases will be removed once all files are refactored to use new tokens
+
+// Font families
+$font-display: $typography-font-display;
+$font-heading: $typography-font-display;
+$font-body: $typography-font-body;
+$font-ui: $typography-font-body;
+$font-mono: $typography-font-mono;
+
+// Font sizes
+$font-body-size-16: $typography-size-base;
+$font-ui-size-14: $typography-size-sm;
+$font-ui-size-16: $typography-size-base;
+
+// Line heights
+$line-height-tight: $typography-line-height-tight;
+$line-height-normal: $typography-line-height-normal;
+
+// Spacing shortcuts
+$spacing-xs: $spacing-8;
+$spacing-sm: $spacing-12;
+$spacing-md: $spacing-16;
+$spacing-lg: $spacing-24;
+$spacing-xl: $spacing-32;
+
+// Transitions
+$transition-fast: $transition-duration-fast;
+$transition-base: $transition-duration-normal;
+$transition-slow: $transition-duration-slow;
+$easing-ease-out: ease-out;
+
+// ============================================================================
+// USAGE EXAMPLES
+// ============================================================================
+//
+// Color Usage:
+//   background-color: $color-accent-primary;
+//   color: $color-text-primary;
+//   border-color: $color-border-input-focus;
+//
+// Spacing Usage:
+//   padding: $spacing-24;
+//   margin-bottom: $spacing-16;
+//   gap: $spacing-section-gap;
+//
+// Typography Usage:
+//   font-family: $typography-font-display;
+//   font-size: $typography-size-base;
+//   font-weight: $typography-weight-bold;
+//   line-height: $typography-line-height-body;
+//
+// Effects Usage:
+//   box-shadow: $shadow-md;
+//   border-radius: $border-radius-md;
+//   transition: all $transition-duration-normal $transition-easing-in-out;
+//
+// Layout Usage:
+//   z-index: $z-index-modal;
+//
+// ============================================================================

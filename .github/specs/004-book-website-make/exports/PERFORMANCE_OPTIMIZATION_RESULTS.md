@@ -74,7 +74,7 @@ rollupOptions: {
     }
   }
 }
-```
+```text
 
 ---
 
