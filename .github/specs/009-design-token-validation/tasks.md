@@ -556,7 +556,7 @@ Tasks are organized by phase with clear effort estimates, dependencies, and acce
 
 ## Task Dependencies Graph
 
-```
+```text
 Phase 0 Foundation
 ├─ T0.1: JSON Schema
 ├─ T0.2: Stylelint Rules → T0.4

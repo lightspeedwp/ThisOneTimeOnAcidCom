@@ -63,6 +63,7 @@ Implement a comprehensive design token validation infrastructure enabling automa
 **Effort:** 40–50 hours
 
 **Milestones:**
+
 | Milestone | Date | Criteria |
 |-----------|------|----------|
 | Mapping complete | Jan 3 | All 220 hex instances mapped to tokens |
@@ -95,6 +96,7 @@ Implement a comprehensive design token validation infrastructure enabling automa
 **Effort:** 25–30 hours
 
 **Milestones:**
+
 | Milestone | Date | Criteria |
 |-----------|------|----------|
 | New tokens added | Jan 16 | RGB opacity variants in design system |
@@ -127,6 +129,7 @@ Implement a comprehensive design token validation infrastructure enabling automa
 **Effort:** 15–20 hours
 
 **Milestones:**
+
 | Milestone | Date | Criteria |
 |-----------|------|----------|
 | Instances categorized | Jan 24 | All 50 items categorized (decorative/brand/custom) |
@@ -148,7 +151,7 @@ Implement a comprehensive design token validation infrastructure enabling automa
 ## 3. Task Dependencies & Critical Path
 
 ### Dependency Chain
-```
+```text
 Phase 0 (Schema & Rules)
     ↓
     └─→ Phase 1 (Hex Remediation: 220 instances)
@@ -268,6 +271,7 @@ Phase 0 (Schema & Rules)
 ## 7. Success Metrics & Quality Gates
 
 ### Primary Success Metrics
+
 | Metric | Target | Verification |
 |--------|--------|---------------|
 | Token validation coverage | 100% of CSS/SCSS files | Linting report on all 105 files |

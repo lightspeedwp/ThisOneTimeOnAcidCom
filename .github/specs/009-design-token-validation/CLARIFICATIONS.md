@@ -39,7 +39,7 @@
 | **CI <60s** | ✅ Achievable | Full linting (CSS/SCSS/JSON/JS) ~20–30s, schema validation ~5–10s, drift detection ~10–15s = ~40–50s total |
 | **Flexibility** | ⚠️ One-way | Can't relax targets after Phase 1; must optimize if threshold exceeded |
 
-**Strategy:** 
+**Strategy:**
 - Profile each tool individually in Dec
 - Implement parallel execution where possible (CSS + JSON linting in parallel)
 - Use Stylelint's caching mechanism
@@ -188,7 +188,7 @@ Decision: Centralized metadata + inline context comments.
 | **Custom** | Edge cases; require manual review | `rgb(15 15 15 / X%)`, custom hover states | Review case-by-case |
 
 **Decision Tree:**
-```
+```text
 Is it in the design system?
   → YES: Migrate to token
   → NO: Is it a third-party brand?
