@@ -227,7 +227,7 @@ Linting:
 ├── .stylelintrc.json         ← stylelint config + design system rules
 ├── .stylelintignore          ← Files exempt from linting
 └── scripts/token-audit.js    ← Violation audit tool
-```
+```text
 
 ### Token Categories (116 total)
 

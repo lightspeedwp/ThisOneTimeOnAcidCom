@@ -173,7 +173,7 @@ src/admin/
 │   └── mediaApiClient.ts          (Phase 2a - T013)
 └── types/
     └── validation.ts              (Phase 2a - T014)
-```
+```text
 
 ### Testing Infrastructure Proven ✅
 

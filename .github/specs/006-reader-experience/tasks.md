@@ -309,7 +309,7 @@ Phase 2: 2.1 → 2.2 → 2.3 → 2.4 → 2.5 (sequential, 2 weeks)
 Phase 3: 3.1 → 3.2 → 3.3 → 3.4 → 3.5 (sequential, 2 weeks)
 
 Parallel track: Spec 007 (payments) can run during Phase 2
-```
+```text
 
 **Total:** ~40–52 hours (5 weeks assuming 8h/day, 1 dev per role)
 

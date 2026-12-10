@@ -232,7 +232,7 @@ Phase 3 (Refactoring): Dec 7–10 ⏳
 Phase 4 (CI/CD): Dec 11–13 ⏳
 Phase 5 (Validation): Dec 14–18 ⏳
 Target Completion: Dec 18, 2026 ✅
-```
+```text
 
 ---
 

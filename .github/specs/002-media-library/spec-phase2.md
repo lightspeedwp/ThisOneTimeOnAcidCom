@@ -122,7 +122,7 @@ src/admin/
 │   └── MediaAdmin.tsx             (Entry point)
 └── services/
     └── mediaApiClient.ts          (T012 API client)
-```
+```text
 
 ### Data Flow
 
@@ -183,7 +183,7 @@ const AssetUploadSchema = z.object({
   print_suitable: z.boolean(),
   file: z.instanceof(File).refine(f => f.size <= 50 _ 1024 _ 1024, "Max 50 MiB"),
 });
-```
+```text
 
 ### Server-Side Validation (Phase 1 & 2)
 

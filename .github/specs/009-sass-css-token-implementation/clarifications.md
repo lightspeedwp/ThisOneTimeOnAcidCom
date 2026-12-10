@@ -29,7 +29,7 @@ Rationale: Preserves backward compatibility during transition phase; allows grac
 // _tokens.scss
 // DEPRECATED: Use $color-primary-dark instead (removed in v3.0.0)
 $color-primary-old: #2d1b69;
-```
+```text
 
 **Decision:** ⏳ Awaiting Ashley's approval (Q1 2027 planning phase)
 
@@ -56,7 +56,7 @@ Rationale: 897 violations must not propagate; CI catch is too late (re-run credi
 # .git/hooks/pre-commit
 npm run lint:styles:strict
 # Exit 1 if failures found
-```
+```text
 
 **Decision:** ⏳ Awaiting Ashley's approval (Q1 2027 planning phase)
 
@@ -84,7 +84,7 @@ Rationale: 897 violations are in codebase we own; vendor code is not our respons
 {
   "ignoreFiles": ["node_modules/**", "dist/**", "public/**"]
 }
-```
+```text
 
 **Decision:** ⏳ Awaiting Ashley's approval (Q1 2027 planning phase)
 
@@ -223,7 +223,7 @@ fi
 
 echo "✅ CSS tokens compliant. Proceeding with commit."
 exit 0
-```
+```text
 
 ### Linting Config Example (Option C)
 
@@ -241,7 +241,7 @@ exit 0
     "scss/dollar-variable-pattern": "^[a-z]([a-z0-9-]*)?$"
   }
 }
-```
+```text
 
 ### Deprecation Pattern Example (Option A)
 
@@ -258,7 +258,7 @@ $color-primary-old: #2d1b69; // Same value; migration period for existing code
 
 // Migration guide in TOKENS.md:
 // - $color-primary-old → $color-primary (before 2027-06-30)
-```
+```text
 
 ---
 

@@ -105,16 +105,16 @@
 }
 
 .dark .why-section__nav-button {
-  background-color: rgb(255 255 255 / 10%);
-  border-color: rgb(255 255 255 / 20%);
-  color: #fff;
+  background-color: rgb(246 242 235 / 10%);
+  border-color: rgb(246 242 235 / 20%);
+  color: var(--color-warm-cream);
   box-shadow: none;
 }
 
 .why-section__nav-button:hover:not(:disabled) {
   background-color: var(--color-cyberpunk-purple);
   border-color: var(--color-cyberpunk-purple);
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .dark .why-section__nav-button:hover:not(:disabled) {
@@ -194,7 +194,7 @@
 
 .dark .why-section__dot {
   border: none;
-  background-color: rgb(255 255 255 / 20%);
+  background-color: rgb(246 242 235 / 20%);
 }
 
 .why-section__dot--active {
@@ -212,7 +212,7 @@
 }
 
 .dark .why-section__dot--inactive:hover {
-  background-color: rgb(255 255 255 / 40%);
+  background-color: rgb(246 242 235 / 40%);
 }
 
 /* ──────────────────────────────────────────────
@@ -235,14 +235,14 @@
 }
 
 .dark .feature-card {
-  background-color: rgb(255 255 255 / 3%);
+  background-color: rgb(246 242 235 / 3%);
   border-color: var(--color-gray-800);
 }
 
 .feature-card:hover {
   transform: translateY(-5px);
   border-color: var(--color-cyberpunk-purple);
-  box-shadow: 0 10px 30px rgb(0 0 0 / 10%);
+  box-shadow: 0 10px 30px rgb(11 11 16 / 10%);
 }
 
 .dark .feature-card:hover {

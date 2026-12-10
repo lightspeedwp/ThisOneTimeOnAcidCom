@@ -147,7 +147,7 @@ Phase 2d is fully backward compatible:
 // No caching, sequential updates
 const asset = await mediaGallery.getAssetDetail(assetId);
 await mediaGallery.updateAssetMetadata(assetId, updates);
-```
+```text
 
 **After (Phase 2d):**
 ```typescript
@@ -157,7 +157,7 @@ await batchUpdateAssets([
   { assetId: id1, caption: 'New' },
   { assetId: id2, caption: 'New' }
 ], updateFn); // 2x faster
-```
+```text
 
 ### For Operators
 
@@ -165,7 +165,7 @@ await batchUpdateAssets([
 ```bash
 curl https://api.thisonetimeonacid.com/api/health/circuit-breaker
 # Shows circuit breaker state, cache efficiency, performance
-```
+```text
 
 **New Fallback:** Search degradation
 - If search index down, automatically fall back to metadata search

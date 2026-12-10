@@ -338,7 +338,7 @@ Dec 10 ────────────────────────�
 │  └─ Release v2.0.0 (Jan 15)
 │
 └─ Ready for Spec 005 (Reader Access) planning ✅ Feb 1
-```
+```text
 
 ---
 

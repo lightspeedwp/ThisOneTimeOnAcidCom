@@ -396,7 +396,7 @@ P6: Load Testing & Validation (W5–W6) [depends on P1–P5]
 P2: Email Delivery (W2–W3) [independent]
 
 P4: Reader Performance & CDN (W3–W5) [depends on Spec 007]
-```
+```text
 
 **Critical path**: P1 → P3 → P5 → P6 (8 weeks if sequential, but P2 & P4 parallel)
 

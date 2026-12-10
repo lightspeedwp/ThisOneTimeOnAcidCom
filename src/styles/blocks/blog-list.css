@@ -108,7 +108,7 @@
 .dark .blog-card {
   /* Match slider-card dark mode style: Atomic Black glass */
   background-color: rgb(20 20 20 / 60%);
-  border-color: rgb(255 255 255 / 10%);
+  border-color: rgb(246 242 235 / 10%);
   backdrop-filter: blur(10px);
 }
 
@@ -181,7 +181,7 @@
   z-index: 1;
 
   /* Light mode */
-  background-color: rgb(255 255 255 / 92%);
+  background-color: rgb(246 242 235 / 92%);
   color: var(--color-gray-800);
   backdrop-filter: blur(var(--spacing-xs));
 }
@@ -202,7 +202,7 @@
 }
 
 .dark .blog-card__title {
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .blog-card__excerpt {
@@ -231,7 +231,7 @@
 }
 
 .dark .blog-card__footer {
-  border-color: rgb(255 255 255 / 10%);
+  border-color: rgb(246 242 235 / 10%);
   color: var(--color-gray-400);
 }
 

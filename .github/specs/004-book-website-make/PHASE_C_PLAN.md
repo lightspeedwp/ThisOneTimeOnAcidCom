@@ -216,7 +216,7 @@ git commit -m "Phase C: Domain 1 - Responsive Design Validation
 
 Tests: tests/e2e/responsive-design.spec.ts
 Evidence: exports/responsive-design-report.md"
-```
+```text
 
 ---
 
