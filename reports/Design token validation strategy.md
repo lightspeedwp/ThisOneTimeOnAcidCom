@@ -1013,7 +1013,7 @@ No documented process for requesting or approving exceptions to token enforcemen
 
 **Documented Exception Policy (Add to CONTRIBUTING.md):**
 
-```text
+```markdown
 # Design Token Exceptions
 
 ## When to Request an Exception
@@ -1026,7 +1026,6 @@ Request an exception **only if**:
 ## How to Request an Exception
 
 1. Add a `stylelint-disable` comment with reason:
-
    ```scss
    /* stylelint-disable-next-line property-no-hardcoded-token */
    /* Reason: Neon pink glow (decorative effect). See: Spec 008, Phase 3, out-of-system colors */
