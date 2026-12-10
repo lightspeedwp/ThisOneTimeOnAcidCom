@@ -117,7 +117,7 @@ This repository uses [Renovate](https://docs.renovatebot.com) to automate depend
 This repository uses [Vitest](https://vitest.dev) for unit testing.
 
 **Configuration:** `vitest.config.ts`
-**Test patterns:*_ `scripts/__/_.test.js`, `tests/*_/_.test.js`
+*_Test patterns:__ `scripts/__/_.test.js`, `tests/*_/_.test.js`
 *_Coverage:__ V8 reporter, `scripts/__/_.js`
 **Coverage threshold:** [TBD if enforced]
 

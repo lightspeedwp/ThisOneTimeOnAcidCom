@@ -750,7 +750,7 @@ _Generated: 2026-10-25 (Phase 6 Convergence); Updated: 2026-11-12 (Phase 8 Conve
 
 ### Critical Blockers
 
-- [x] **T074*_ [CRITICAL] Resolve merge conflict markers in 12 guideline files per Constitution II, spec preservation rules (contradicts) — __COMPLETE__ (all 12 files resolved: pointer version retained for each; `find guidelines -name "_.md" -exec grep -l "<<<<<<" {} \;` returns zero files)
+- [x] *_T074__ [CRITICAL] Resolve merge conflict markers in 12 guideline files per Constitution II, spec preservation rules (contradicts) — __COMPLETE__ (all 12 files resolved: pointer version retained for each; `find guidelines -name "_.md" -exec grep -l "<<<<<<" {} \;` returns zero files)
   - **Files**: `guidelines/data-models.md`, `guidelines/dark-mode-implementation.md`, `guidelines/content-type-colours.md`, `guidelines/_archive/wordpress-migration-guide.md`, `guidelines/_archive/wordpress-preset-system.md`, `guidelines/_archive/wordpress-block-patterns.md`, `guidelines/nova-news-dark-mode.md`, `guidelines/image-optimization.md`, `guidelines/performance-optimization.md`, `guidelines/ARCHITECTURE.md`, `guidelines/css-architecture.md`, `guidelines/pwa-implementation.md`
   - **Origin**: T049 pointer operations (commits ed06602, 2c3b0f5, 38f1962) introduced merge conflict markers that were never resolved
   - **Action**: For each file, inspect both sides of the conflict marker, choose the correct resolution (typically the pointer version for archival files, the content version for active files), remove all `<<<<<<<`, `=======`, `>>>>>>>` markers
@@ -763,4 +763,4 @@ _Generated: 2026-10-25 (Phase 6 Convergence); Updated: 2026-11-12 (Phase 8 Conve
   - **Issue**: Two tasks shared ID T055 — line 549 (execution order violation, unchecked) and line 562 (identity contradiction, checked)
   - **Action**: Renumber the second T055 (identity contradiction) to T055b or the next available sequential ID; update any cross-references
   - **Resolution**: Second T055 (identity contradiction, checked) renumbered to T055b; range references T055–T064 remain valid (T055 is the canonical unchecked task, T055b is a variant within the range)
-  - *_Acceptance__: `grep -cP '^\- \[[ x]\] \_\_T055\_\*' tasks.md` returns exactly 1 unique task definition (excludes T055b and cross-references)
+  - __Acceptance__: `grep -cP '^\- \[[ x]\] \_\_T055\_\_' tasks.md` returns exactly 1 unique task definition (excludes T055b and cross-references)

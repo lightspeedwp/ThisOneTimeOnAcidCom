@@ -67,26 +67,29 @@ Claude produces a **TypeScript component spec document** containing:
    ```typescript
    interface NavigationProps {
      currentPath: string;
-     isOpen?: boolean;
+```typescript
      onMenuToggle?: () => void;
      items?: NavItem[];
    }
 ```typescript
 ```typescript
 ```typescript
-     href: string;
+```
      isActive?: boolean;
-     isHidden?: boolean;
+```
    }
    ```
 ```
 2. **State & Variant Matrix** (markdown table)
-```
+   ```text
    | Breakpoint | State | Style | Notes |
    | --- | --- | --- | --- |
-   | Desktop (≥1024px) | default | Horizontal menu, Inter font, text color #F6F2EB | Links stacked horizontally |
+```text
+
+
+
 ```
-   ```text
+```text
 ```
 ```text
 

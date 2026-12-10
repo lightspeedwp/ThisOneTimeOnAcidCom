@@ -64,18 +64,18 @@ Design the complete navigation component with all interactive states (default, h
 └─────────────────────────────────────────┘
 ```text
 
-### 3. Tablet Design (768-1023px)
+```
 
 ```
 - Same as desktop but with potential wrapping
-- If space is constrained, links may wrap to second line
+```text
 ```
 ```
 **States**:
-- Same as desktop (default, hover, active)
+```text
 ```text
 **Typography**:
-- Font: Inter
+```
 - Weight: 400 (default), 600 (active)
 ```text
 
@@ -117,11 +117,11 @@ Design the complete navigation component with all interactive states (default, h
 **Example Visuals**:
 ```text
 CLOSED:                    OPEN:
-┌─────────────────────┐   ┌─────────────────────────┐
+```
 │              [≡]    │   │ ✕                       │
 ```
 │                     │   │ Home                    │
-│                     │   │ About                   │
+```text
 ```
 │                     │   │ Contact                 │
 │                     │   │                         │
@@ -129,15 +129,16 @@ CLOSED:                    OPEN:
 ```text
 ```text
 
----
+```
 
 ```
 
-### Color Palette (Approved)
+```text
 
 ```
 | ---------- | ------------- | ----------- |
 | Primary Text | #0B0B10 | #F6F2EB |
+
 | Accent (hover/active) | #FF3AAE | #FF3AAE |
 ```text
 
@@ -214,10 +215,10 @@ Claude receives the design baseline and navigation specification, then produces 
 
 **Example Input Prompt**:
 ```txt
-# Design Navigation Component — Prompt 2B
-
 ```
 
+```
+```text
 ## Requirements
 1. Display 4 menu items: Home, About, Book, Contact
 2. Support 3 responsive breakpoints:
@@ -253,7 +254,7 @@ Claude produces:
 
 1. **Component Layout Specifications** (for each breakpoint)
    ```markdown
-   ### Desktop Navigation (≥1024px)
+```
    - Layout: Flexbox, flex-direction: row, justify-content: space-between
 ```markdown
    - Spacing: gap: 2rem
@@ -261,10 +262,10 @@ Claude produces:
 ```
 
 ```
-   - Layout: Flexbox with wrapping
+```text
    - Items: 4 items, may wrap to 2 rows
 ```text
-   - Item styling: Same as desktop
+```
 
 ```text
    - Hamburger button: 24×24px, top-right
@@ -273,11 +274,12 @@ Claude produces:
    - Items: Stacked vertically, full-width
    - Font: 16–18px Inter, medium weight (larger for touch)
    ```
-
-2. **Component State Matrix**
    ```text
-   | Component | State | Appearance | Transition |
+2. **Component State Matrix**
 ```
+   | Component | State | Appearance | Transition |
+
+```text
 ```
 
 

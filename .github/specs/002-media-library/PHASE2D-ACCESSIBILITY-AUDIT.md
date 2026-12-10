@@ -83,8 +83,9 @@ Comprehensive accessibility audit of Phase 2c Media Library Foundation (T023–T
 ```
 **Accessibility Considerations:**
 | Criterion | Status | Finding | Recommendation |
-|-----------|--------|---------|-----------------|
+```text
 | **Perceivable** | ⚠️ REVIEW | List responses should include accessible descriptions | Add `alt` or `description` field to asset metadata |
+
 
 
 
@@ -112,6 +113,7 @@ Comprehensive accessibility audit of Phase 2c Media Library Foundation (T023–T
 
 
 
+
 | **Perceivable** | ⚠️ REVIEW | Search results should include relevance explanations | Add `relevanceScore` and `matchingFields` to results |
 | **Operable** | ✅ PASS | Search query input can be keyboard-driven | Ensure admin UI implements keyboard search |
 | **Understandable** | ✅ PASS | Faceted results are clear | Display facet labels and counts clearly |
@@ -120,7 +122,7 @@ Comprehensive accessibility audit of Phase 2c Media Library Foundation (T023–T
 **Search Response Example:**
 ```json
 ```
-  "results": [
+```text
     {
       "assetId": "asset-123",
       "relevanceScore": 0.92,
@@ -134,7 +136,7 @@ Comprehensive accessibility audit of Phase 2c Media Library Foundation (T023–T
 }
 ```text
 ```
-**Recommendation:** Admin UI should display `highlights` with marked matches for screen reader users.
+```text
 
 ---
 
@@ -147,6 +149,7 @@ Comprehensive accessibility audit of Phase 2c Media Library Foundation (T023–T
 
 
 
+
 |-----------|--------|---------|-----------------|
 | **Perceivable** | ✅ PASS | Error logs include human-readable messages | Logging format is accessible ✅ |
 | **Operable** | ⚠️ REVIEW | Circuit breaker state changes should be surfaced to users | Add status endpoint: GET /api/health/circuit-breaker |
@@ -154,7 +157,7 @@ Comprehensive accessibility audit of Phase 2c Media Library Foundation (T023–T
 | **Robust** | ✅ PASS | Error handling is consistent across services | No change needed |
 
 **Error Classification Review:**
-```text
+```
 Transient Errors (Retry):
 ✅ TIMEOUT — wait and retry
 ✅ RATE_LIMIT — back off and retry
@@ -164,7 +167,7 @@ Permanent Errors (Don't Retry):
 ✅ VALIDATION_ERROR — user must fix input
 ✅ NOT_FOUND — asset doesn't exist
 ✅ AUTHORIZATION_ERROR — user lacks permission
-```
+```text
 
 **Recommendation:** Admin UI should display error type and retry status clearly (e.g., "Network error (retrying...)" vs "Invalid input (fix and resubmit)").
 
@@ -175,7 +178,7 @@ Permanent Errors (Don't Retry):
 ### Error Response Standard
 
 **All error responses should follow this structure:**
-```json
+```
 {
   "error": {
     "type": "ERROR_TYPE",
@@ -189,7 +192,7 @@ Permanent Errors (Don't Retry):
     }
   }
 }
-```
+```text
 
 **Accessibility Benefit:** Screen reader users and clients can programmatically determine:
 - Whether to show the error (statusCode)

@@ -43,7 +43,7 @@ Parallel: Spec 008 (SASS Architecture)
 
 ```
 Create centralized token system with naming conventions, linting rules, and pre-commit hook.
-**Goal:**
+```text
 **Deliverables:**
 - ✅ `src/styles/_tokens.scss` with 116 tokens organized by category
 - ✅ Token naming convention document (`NAMING_CONVENTIONS.md`)
@@ -62,7 +62,7 @@ Create centralized token system with naming conventions, linting rules, and pre-
 // src/styles/_tokens.scss
 ```
 // COLORS (40 tokens)
-// Palette: 9 colors × 4 shades
+```text
 $color-deepest-dark: #0a0505;
 $color-dark-purple: #2d1b69;
 // ... (38 more)
@@ -98,7 +98,7 @@ $transition-duration-fast: 150ms;
 
 ```
 - [ ] All 116 tokens from Design System v2.0.0 mapped to `$variable-name` format
-- [ ] Tokens organized by 7 categories with clear comments
+```text
 - [ ] No duplicate values; each token defined once
 - [ ] File compiles without SASS errors
 
@@ -113,7 +113,7 @@ $transition-duration-fast: 150ms;
 **Content:**
 ```markdown
 # Token Naming Conventions
-
+```
 ## Pattern
 $prefix-category-name
 
@@ -263,12 +263,14 @@ The token enforcement runs through Lefthook's `css-tokens` command, which:
 
 
 
+
 | $color-deepest-dark | #0a0505 | Primary dark background |
 | $color-dark-purple | #2d1b69 | Secondary text, borders |
 | ... | ... | ... |
 
 ### Semantic Colors
 | Token | Value | Usage |
+
 
 
 

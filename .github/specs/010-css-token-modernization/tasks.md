@@ -1,6 +1,6 @@
 # Specification 010 — Actionable Tasks
 
-**Total Tasks:** 41  
+**Total Tasks:** 41
 **Total Tasks:** 41
 **Effort:** ~38 hours
 **Timeline:** Dec 10, 2026 — Jan 31, 2027
@@ -22,7 +22,7 @@
 **Duration:** Week 1 (Dec 10–15) | **Effort:** 2h | **Status:** 📋 Planned
 
 ### Task 1.1: Audit Current CSS Variables
-**Effort:** 30min | **Priority:** HIGH  
+**Effort:** 30min | **Priority:** HIGH
 **Effort:** 30min | **Priority:** HIGH
 
 ```bash
@@ -31,10 +31,10 @@ grep -r "^--" src/styles/ | grep -v node_modules | wc -l
 grep -r "--wp--preset--color" src/ | wc -l
 grep -r "--wp--preset--spacing" src/ | wc -l
 # ... etc for other categories
-```text
 ```
 ```text
 ```
+```text
 - [ ] Count by category (colors, spacing, typography, etc.)
 - [ ] Any edge cases or special tokens noted
 - [ ] Results saved to `010-VARIABLE-AUDIT.txt`
@@ -44,7 +44,7 @@ grep -r "--wp--preset--spacing" src/ | wc -l
 ---
 
 ### Task 1.2: Document Color Naming Convention
-**Effort:** 20min | **Priority:** HIGH  
+**Effort:** 20min | **Priority:** HIGH
 **Effort:** 20min | **Priority:** HIGH
 
 **Deliverable:** Section in `NAMING-CONVENTION.md`
@@ -59,7 +59,7 @@ grep -r "--wp--preset--spacing" src/ | wc -l
 ---
 
 ### Task 1.3: Document Spacing Naming Convention
-**Effort:** 20min | **Priority:** HIGH  
+**Effort:** 20min | **Priority:** HIGH
 **Effort:** 20min | **Priority:** HIGH
 
 **Deliverable:** Section in `NAMING-CONVENTION.md`
@@ -73,7 +73,7 @@ grep -r "--wp--preset--spacing" src/ | wc -l
 ---
 
 ### Task 1.4: Document Typography Naming Convention
-**Effort:** 20min | **Priority:** HIGH  
+**Effort:** 20min | **Priority:** HIGH
 **Effort:** 20min | **Priority:** HIGH
 
 **Deliverable:** Section in `NAMING-CONVENTION.md`
@@ -88,7 +88,7 @@ grep -r "--wp--preset--spacing" src/ | wc -l
 ---
 
 ### Task 1.5: Document Effects Naming Convention
-**Effort:** 20min | **Priority:** HIGH  
+**Effort:** 20min | **Priority:** HIGH
 **Effort:** 20min | **Priority:** HIGH
 
 **Deliverable:** Section in `NAMING-CONVENTION.md`
@@ -103,7 +103,7 @@ grep -r "--wp--preset--spacing" src/ | wc -l
 ---
 
 ### Task 1.6: Create Old → New Mapping Table
-**Effort:** 30min | **Priority:** HIGH  
+**Effort:** 30min | **Priority:** HIGH
 **Effort:** 30min | **Priority:** HIGH
 
 **Deliverable:** `MAPPING-TABLE.md`

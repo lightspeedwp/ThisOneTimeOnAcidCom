@@ -93,7 +93,7 @@ gates that downstream workflows depend on.
 - **Inputs**: PR branch name; file changes; PR description
 - **Outputs**: Applied labels from canonical set (labels.yml)
 - **Blocking**: YES (must pass before PR merge; labeling failures block merges)
-- **Enforces*_: R5.1 (label families: type:_, status:_, area:_, priority:_, meta:_)
+- *_Enforces__: R5.1 (label families: type:_, status:_, area:_, priority:_, meta:_)
 - **Failure Mode**: Posts comment if label assignment cannot be automated
 - **Dependencies**: Reads `.github/labels.yml` (protected file)
 

@@ -42,7 +42,7 @@ This assessment evaluates replacing **Dependabot with Renovate** and **Jest with
 | ----------- | ---------------- | ---------- |
 | **Runner** | Jest ^30.5.2 | `package.json`, line 96 |
 | **Transform** | @swc/jest ^0.2.39 | `jest.config.js`, line 4 |
-| **Test Discovery** | `**/scripts/*_/_.test.js`<br/>`*_/tests/__/_.test.js` | `jest.config.js`, lines 7–10 |
+| **Test Discovery** | `*_/scripts/__/_.test.js`<br/>`*_/tests/__/_.test.js` | `jest.config.js`, lines 7–10 |
 | **Coverage** | V8 (via Jest default) | `jest.config.js` lines 11–14 |
 | **Module Mapping** | None for Vite `@` alias | `jest.config.js` — **GAP** |
 | **CI Invocation** | `npx jest --config jest.config.js --ci --json --outputFile=jest-report.json` | `.github/workflows/tests.yml`, line 109 |
@@ -56,7 +56,7 @@ This assessment evaluates replacing **Dependabot with Renovate** and **Jest with
 | **Coverage** | @vitest/coverage-v8 5.0.5 | `package.json`, line 92 |
 | **Configuration** | `vitest.config.ts` exists | File inspected |
 | **Config Coverage** | Globals, V8, text/json/html reporters, 10s timeout | `vitest.config.ts`, lines 12–17 |
-| **Test Discovery** | `**/scripts/*_/_.test.{ts,js}`<br/>`**/tests/*_/_.test.{ts,js}`<br/>`*_/_.test.{ts,js}` | `vitest.config.ts`, lines 8–11 |
+| **Test Discovery** | `**/scripts/*_/_.test.{ts,js}`<br/>`*_/tests/__/_.test.{ts,js}`<br/>`*_/_.test.{ts,js}` | `vitest.config.ts`, lines 8–11 |
 | **npm Script** | **NOT FOUND** | `package.json` test scripts use Jest only |
 
 #### Dependency Updates (Dependabot)
@@ -323,7 +323,7 @@ Vitest report (excerpt):
 
 | Scenario | Action | Reversibility |
 | ---------- | -------- | ---------------- |
-| Vitest tests fail | **Restore all Phase 2 changes (comprehensive rollback):** (1) Restore Jest-based test files by reverting vi.* mock rewrites to jest._ equivalents across scripts/__/_.test.js and scripts/lib/*_/_.test.js; (2) Restore jest and @swc/jest dependencies via `npm install jest @swc/jest`; (3) Restore npm scripts: `test`, `test:watch`, `test:coverage` to original Jest commands in package.json; (4) Restore jest.config.js configuration; (5) Re-enable Jest in CI by reverting `.github/workflows/tests.yml` to Jest runner; (6) Delete vitest.config.ts if added; (7) Verify all Jest-based tests run and pass with `npm test` | ✓ Complete |
+| Vitest tests fail | **Restore all Phase 2 changes (comprehensive rollback):*_ (1) Restore Jest-based test files by reverting vi._ mock rewrites to jest._ equivalents across scripts/__/_.test.js and scripts/lib/*_/_.test.js; (2) Restore jest and @swc/jest dependencies via `npm install jest @swc/jest`; (3) Restore npm scripts: `test`, `test:watch`, `test:coverage` to original Jest commands in package.json; (4) Restore jest.config.js configuration; (5) Re-enable Jest in CI by reverting `.github/workflows/tests.yml` to Jest runner; (6) Delete vitest.config.ts if added; (7) Verify all Jest-based tests run and pass with `npm test` | ✓ Complete |
 | Mock rewrites incomplete | Keep Jest; pause Vitest work; revert test file changes | ✓ Complete |
 | Coverage gap revealed | Investigate diff; may indicate bug or coverage loss | Case-by-case |
 | CI comparison breaks | Revert reporter config; restore previous comparison script | ✓ Complete |

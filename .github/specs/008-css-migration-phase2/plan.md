@@ -43,7 +43,7 @@ Establish CSS migration patterns, tokens, and baseline. Both teams depend on Pha
 
 | Task | Description | Files | Hours | Deadline |
 |------|-------------|-------|-------|----------|
-| **1.1*_ | Audit existing CSS | `src/__/_.css`, `src/*_/_.scss` | 4–5h | Dec 11 |
+| *_1.1__ | Audit existing CSS | `src/__/_.css`, `src/*_/_.scss` | 4–5h | Dec 11 |
 | **1.2** | Map old CSS → design tokens | Create migration matrix | 3–4h | Dec 12 |
 | **1.3** | Update global styles | `src/styles/global.css`, `src/styles/index.scss` | 4–5h | Dec 13 |
 | *_1.4__ | Update component base styles | `src/styles/__.scss` files | 5–6h | Dec 14 |

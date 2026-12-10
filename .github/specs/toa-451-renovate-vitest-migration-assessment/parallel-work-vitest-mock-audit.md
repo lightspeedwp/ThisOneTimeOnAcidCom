@@ -176,7 +176,7 @@ export default defineConfig({
 
 | Metric | Jest Current | Vitest (Expected) | Status |
 | -------- | -------------- | ------------------- | -------- |
-| **Scope*_ | `scripts/__/_.js` | `scripts/*_/_.{ts,js}` | ✅ Expanded (TS support) |
+| *_Scope__ | `scripts/__/_.js` | `scripts/*_/_.{ts,js}` | ✅ Expanded (TS support) |
 | **Files covered** | `test-figma-access.test.js` | Same | ✅ Same |
 | **Reporters** | JSON (default Jest) | text/json/html | ✅ More output options |
 | **Format** | Jest JSON schema | V8 JSON schema | ⚠️ Different (see CI strategy) |

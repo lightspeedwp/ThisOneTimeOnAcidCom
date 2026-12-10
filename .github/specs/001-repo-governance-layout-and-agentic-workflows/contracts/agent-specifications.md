@@ -81,7 +81,7 @@ not advisory).
 - **Input**: tasks.md; project state (source code, configuration)
 - **Output**: Committed code changes; progress tracking; validation reports
 - **Tools**: All tools (Read, Write, Edit, Bash, Agent, Artifact, etc.)
-- *_Permissions__: `file_write` (unrestricted), `file_read` (unrestricted), `git_write`, `github*api` (PR creation, comments)
+- __Permissions__: `file_write` (unrestricted), `file_read` (unrestricted), `git_write`, `github_api` (PR creation, comments)
 - **Protection Scope**: No host-side pre-write control is configured for these permissions. The planned `locked-files-guard.yml` and required CODEOWNERS review gate merges after writes and commits; they do not prevent local edits or commits. Protected-file changes must receive CODEOWNERS approval (@ashley) via PR review before merge.
 - **Budget**: 200k+ tokens/session (hard limit per Q3, variable by task complexity)
 - **Called From**: User manual invocation after `speckit-tasks`
@@ -117,7 +117,7 @@ not advisory).
 - **Called From**: GitHub Actions (labeling-unified.yml); manual invocation
 - **Validation**: All assigned labels must be from canonical set (labels.yml families)
 - **Integration**: Works with `labeling-unified.yml` workflow
-- **Constraints*_: Prefixed labels only (type:_, status:_, area:_, priority:_, meta:_)
+- *_Constraints__: Prefixed labels only (type:_, status:_, area:_, priority:_, meta:_)
 
 #### changelog-agent
 
@@ -198,7 +198,7 @@ not advisory).
 - **Input**: Research question; context about task
 - **Output**: Analysis report; recommendations; code examples
 - **Tools**: All tools (flexible for research needs)
-- *_Permissions__: `file_read`, `file_write` (temporary artifacts), `web_read`, `agent*spawn`
+- __Permissions__: `file_read`, `file_write` (temporary artifacts), `web_read`, `agent_spawn`
 - **Budget**: 100k+ tokens/session (hard limit per Q3, task-dependent)
 - **Called From**: User delegation for research; complex analysis tasks
 - **Validation**: Results must be well-reasoned; sources cited where applicable

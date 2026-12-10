@@ -39,7 +39,7 @@
 - ✅ **Decision 1**: Recovery-first race condition → **Option A**: Recovery takes precedence
 - ✅ **Decision 2**: Recovery lifetime eligibility → **Option A**: 30-day absolute expiry + session refresh on recovery
 - ✅ **Decision 3**: Code expiry start time → **Option A**: From code generation
-- ✅ **Decision 4*_: Email service provider → __Hybrid__: Mailgun (transactional) + Brevo (newsletter). _Mailgun superseded the original SendGrid choice in Spec 005 on 2026-11-19*
+- ✅ *_Decision 4__: Email service provider → __Hybrid__: Mailgun (transactional) + Brevo (newsletter). _Mailgun superseded the original SendGrid choice in Spec 005 on 2026-11-19*
 - ✅ **Decision 5**: Manuscript publication readiness → **Early release**: Build screens now; chapters published individually as Ash approves
 - ✅ **Decision 6**: Newsletter destination → **Brevo**: External signup link
 - ✅ **Decision 7**: Route enforcement verification → **Option A**: Noindex meta tags + sitemap exclusion

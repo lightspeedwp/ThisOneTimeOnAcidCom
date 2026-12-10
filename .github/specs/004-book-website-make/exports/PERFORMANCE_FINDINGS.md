@@ -38,6 +38,7 @@
 
 
 
+
 | `/` (home) | 29.0 MB | 2208 ms |
 | `/the-book` | 26.9 MB | 1678 ms |
 | `/read-the-draft` | 26.9 MB | 1589 ms |
@@ -45,6 +46,7 @@
 
 ### Mobile
 | Route | Total Size | Load Time |
+
 
 
 

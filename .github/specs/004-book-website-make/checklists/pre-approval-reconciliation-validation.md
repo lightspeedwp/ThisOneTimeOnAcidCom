@@ -89,7 +89,7 @@ This final reconciliation validation spans all Phase 8 convergence outputs (T052
 | **Prompt 3B** (Recovery Flows) | Template | ➡️ Handed over to Spec 005 | Decisions 1, 2 resolved 2026-11-13 | Spec 005 owns |
 | **Prompt 3C** (Error States) | Template | ➡️ Handed over to Spec 005 | Decision 3 resolved 2026-11-13 | Spec 005 owns |
 
-**Verdict*_ (revised 2026-11-20): ✅ __PASS__ under the revised SC-003 scope — Prompts 1, 2A and 2B each reach ≥95% (100%, 95%, 100%). Prompts 3A–3C belong to Spec 005. _Historical: the 2026-11-11 verdict passed four prompts on their 95% average while Prompt 2A was at 89%; a per-prompt threshold does not allow that.*
+*_Verdict__ (revised 2026-11-20): ✅ __PASS__ under the revised SC-003 scope — Prompts 1, 2A and 2B each reach ≥95% (100%, 95%, 100%). Prompts 3A–3C belong to Spec 005. _Historical: the 2026-11-11 verdict passed four prompts on their 95% average while Prompt 2A was at 89%; a per-prompt threshold does not allow that.*
 
 ---
 

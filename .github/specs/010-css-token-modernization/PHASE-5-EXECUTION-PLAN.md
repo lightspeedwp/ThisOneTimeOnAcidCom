@@ -39,7 +39,7 @@ Commits: Ready to add testing & validation
 ```
 ```text
 ```
-## Execution Checklist
+```text
 
 ### Task 5.1: Full Test Suite Validation
 
@@ -49,7 +49,7 @@ Commits: Ready to add testing & validation
 ```
 ```text
 ```
-**Acceptance:**
+```text
 - [ ] All 1,690+ tests passing
 - [ ] Zero new failures
 - [ ] Test results logged
@@ -64,7 +64,7 @@ Commits: Ready to add testing & validation
 **Effort:** 30min | **Priority:** HIGH
 
 ```bash
-npm run build
+```
 du -sh dist/
 wc -l src/styles/_globals.scss
 ```text
@@ -123,7 +123,7 @@ wc -l src/styles/_globals.scss
 ```
 ```text
 ```
-- [ ] Compared against baseline (pre-migration state)
+```text
 - [ ] Zero unexpected visual changes
 - [ ] Any expected changes documented
 
@@ -137,7 +137,7 @@ wc -l src/styles/_globals.scss
 
 ```bash
 ```
-du -sh src/styles/
+```text
 
 # CSS size (built, in assets)
 find dist/assets -name "*.css" -exec du -sh {} +
@@ -154,7 +154,7 @@ echo "Font tokens:" && grep -e "--font-" src/styles/_globals.scss src/styles/_de
 ls -lh dist/assets/*.css
 ```text
 ```
-**Document in:** `010-PERFORMANCE-BASELINE.md`
+```text
 
 **Acceptance:**
 - [ ] CSS size measured (source & minified)
@@ -209,7 +209,7 @@ grep -r -e "--wp--preset--" src/ 2>/dev/null | grep -v "node_modules" | grep -v 
 ```text
 ```
 ```text
-- [ ] Zero active component usage found
+```
 - [ ] Report generated
 - [ ] Logged in Phase 5 deliverables
 - [ ] Backward-compatible aliases in _design-tokens.scss verified present
@@ -260,7 +260,7 @@ grep -r -e "--wp--preset--" src/ 2>/dev/null | grep -v "node_modules" | grep -v 
 ```text
 ```
 ```text
-- [ ] CHANGELOG.md updated with v2.0.0 entry
+```
 - [ ] Breaking change clearly marked
 - [ ] Migration guide linked
 - [ ] Timeline & completion status documented
@@ -294,7 +294,7 @@ git push origin feat/spec-010-phase-5
 ```bash
 ```
 ```text
-git pull origin main
+```
 git merge feat/spec-010-phase-5 --no-ff -m "Merge Phase 5: CSS Token Modernization Testing & Release (v2.0.0)"
 git push origin main
 
@@ -318,7 +318,7 @@ git push origin main
 
 ```bash
 ```
-git checkout main
+```text
 git pull origin main
 
 # Create annotated tag
@@ -344,7 +344,7 @@ git push origin v2.0.0
 ```text
 ```
 ```text
-- [ ] v2.0.0 tag created on main
+```
 - [ ] Tag message clear and descriptive
 - [ ] Tag pushed to remote
 - [ ] Points to validated main commit
@@ -364,7 +364,7 @@ git push origin v2.0.0
 ```text
 ```
 ```text
-1. Go to https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/releases
+```
 2. Click "Draft a new release"
 3. Select tag: v2.0.0
 4. Title: "v2.0.0: CSS Token Modernization"
@@ -399,6 +399,7 @@ All deliverables shipped and validated:
 
 ## Implementation Timeline
 | Phase | Work | Completion |
+
 
 
 

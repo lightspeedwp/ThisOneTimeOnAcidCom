@@ -80,7 +80,7 @@
 
 ## Specification Scope Boundaries
 
-- [ ] *_CHK036__ Specification distinguishes between _this refactor_ (scope) and _future work* (out of scope) for 33 N-documents
+- [ ] __CHK036__ Specification distinguishes between _this refactor_ (scope) and _future work_ (out of scope) for 33 N-documents
 - [ ] **CHK037** Application code changes are explicitly listed as out of scope with at least one example (e.g., "TS/TSX/CSS changes")
 - [ ] **CHK038** CMS migration is mentioned as out of scope; specification does not assume CMS role or feature
 - [ ] **CHK039** PWA/service-worker creation is mentioned as out of scope (if applicable to project)
