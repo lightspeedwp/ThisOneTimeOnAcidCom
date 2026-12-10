@@ -35,7 +35,7 @@ Parallel: Spec 008 (SASS Architecture)
   ├─ Week 1–2: Create SCSS structure
   ├─ Week 2–3: Sync token definitions
   └─ Week 4–6: Build compilation + linting
-```
+```text
 
 ---
 
@@ -94,7 +94,7 @@ $z-index-dropdown: 100;
 // TRANSITIONS (8 tokens)
 $transition-duration-fast: 150ms;
 // ... (7 more)
-```
+```text
 
 **Success Criteria:**
 - [ ] All 116 tokens from Design System v2.0.0 mapped to `$variable-name` format
@@ -135,7 +135,7 @@ $prefix-category-name
 ❌ $primary-color (wrong order)
 ❌ $pad-16 (magic number, not semantic)
 ❌ $colorPrimary (camelCase, not snake-case)
-```
+```text
 
 **Success Criteria:**
 - [ ] Naming pattern documented with rationale
@@ -172,7 +172,7 @@ $prefix-category-name
     }]
   }
 }
-```
+```text
 
 **Success Criteria:**
 - [ ] stylelint installed and configured
@@ -216,7 +216,7 @@ fi
 
 echo "✅ CSS tokens compliant. Commit allowed."
 exit 0
-```
+```text
 
 **npm Scripts to Add:**
 ```json
@@ -227,7 +227,7 @@ exit 0
     "lint:css:fix": "stylelint 'src/**/*.{css,scss}' --fix"
   }
 }
-```
+```text
 
 **Pre-commit Enforcement via Lefthook:**
 The token enforcement runs through Lefthook's `css-tokens` command, which:
@@ -292,7 +292,7 @@ $spacing-unit = 8px (base)
   box-shadow: $shadow-depth-1;
   transition: background $transition-duration-fast $transition-easing-ease-out;
 }
-```
+```text
 
 ### ❌ Incorrect (Hardcoded Values)
 ```scss
@@ -302,7 +302,7 @@ $spacing-unit = 8px (base)
   border-radius: 4px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
-```
+```text
 
 ## Migration Guide
 When you encounter hardcoded values or old token names:
@@ -389,7 +389,7 @@ const report = {
   bySeverity: { error: 600, warning: 297 },
   detailedList: [ ... ]
 };
-```
+```text
 
 **Success Criteria:**
 - [ ] Script identifies all 897 violations (or count ± 5%)
@@ -453,7 +453,7 @@ const report = {
 
 **P3 (Nice-to-have, Week 5+):**
 - ... (150 violations)
-```
+```text
 
 **Success Criteria:**
 - [ ] Report shows exact violation counts by category
@@ -476,7 +476,7 @@ File | Violations | Category | Severity | Effort (hrs) | Priority | Assigned | S
 src/styles/button.scss | 45 | Hardcoded colors | High | 2 | P1 | — | Backlog
 src/styles/form.scss | 42 | Mixed violations | High | 2.5 | P1 | — | Backlog
 ...
-```
+```text
 
 **Success Criteria:**
 - [ ] Every violation assigned to a file
@@ -588,7 +588,7 @@ Replace 897 hardcoded values with token references, reducing violations to <5.
 # Hardcoded purple → $color-dark-purple
 Find:    color:\s*#2d1b69
 Replace: color: $color-dark-purple
-```
+```text
 
 **For .css files** (use CSS custom properties):
 ```text
@@ -607,7 +607,7 @@ Replace: $1: $spacing-md
 # Font family → $font-family-primary
 Find:    font-family:\s*['\"]?Space\s+Grotesk['\"]?
 Replace: font-family: $font-family-primary
-```
+```text
 
 ---
 
@@ -671,7 +671,7 @@ jobs:
         with:
           name: token-violations-report
           path: exports/violation-audit-report.json
-```
+```text
 
 **Success Criteria:**
 - [ ] Workflow triggers on PR and push
@@ -700,7 +700,7 @@ jobs:
     "editor.suggestOnTriggerCharacters": true
   }
 }
-```
+```text
 
 **JetBrains Setup:**
 - Enable SCSS support (built-in)
@@ -716,7 +716,7 @@ jobs:
 $color-deepest-dark: #0a0505;
 $color-dark-purple: #2d1b69;
 // ... all 116 tokens with inline documentation
-```
+```text
 
 **Success Criteria:**
 - [ ] SCSS autocomplete works in VSCode
@@ -745,7 +745,7 @@ $color-dark-purple: #2d1b69;
   color: $color-primary;        // ✅ Correct
   color: #2d1b69;               // ❌ Wrong
 }
-```
+```text
 
 ### Using Spacing
 ```scss
@@ -753,7 +753,7 @@ $color-dark-purple: #2d1b69;
   padding: $spacing-md $spacing-lg; // ✅ Correct
   padding: 16px 32px;               // ❌ Wrong
 }
-```
+```text
 
 ## Token Categories
 
@@ -786,7 +786,7 @@ $color-dark-purple: #2d1b69;
   box-shadow: $shadow-depth-1;
   transition: all $transition-duration-fast $transition-easing-ease-out;
 }
-```
+```text
 
 ## When to Use Tokens vs. Create New
 
@@ -879,7 +879,7 @@ test('All CSS variables resolve correctly', async ({ page }) => {
   expect(cssVars.colorPrimary.trim()).toBe('#2d1b69');
   expect(cssVars.spacingUnit.trim()).toBe('8px');
 });
-```
+```text
 
 **Success Criteria:**
 - [ ] Playwright tests cover main components
@@ -944,7 +944,7 @@ Confirm <5 violations remain and all enforcement mechanisms working.
 Signed: Claude Haiku 4.5  
 Date: 2027-02-20  
 Status: **READY FOR PRODUCTION**
-```
+```text
 
 **Success Criteria:**
 - [ ] Violations reduced to <5 (goal achieved)
@@ -1054,7 +1054,7 @@ Status: **READY FOR PRODUCTION**
 - Deprecated tokens tracked and migrated by v3.0.0
 
 See: .github/specs/009-sass-css-token-implementation/
-```
+```text
 
 **Success Criteria:**
 - [ ] PR merged to main
@@ -1093,7 +1093,7 @@ Phase 5: Validation ✅
 
 Spec 008 (Parallel) ✅
   └─ SYNC: Week 2–3 (align token definitions)
-```
+```text
 
 ---
 
@@ -1133,7 +1133,7 @@ Week 6: Validation & Sign-off (Feb 24–28)
   └─ DONE ✅
 
 Merge to main & release v2.1.0 by end of February
-```
+```text
 
 ---
 

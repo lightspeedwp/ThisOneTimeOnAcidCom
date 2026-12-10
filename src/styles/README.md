@@ -102,7 +102,7 @@ h1 {
 
 All tokens follow a **semantic three-tier naming pattern**:
 
-```
+```text
 --{category}-{semantic-type}-{variant}
 ```
 
@@ -290,8 +290,8 @@ VS Code is pre-configured with 25+ snippets for rapid token insertion:
 
 ## Related Documentation
 
-- **Specification:** `.github/specs/009-sass-design-system-migration/`
-- **Phase 3 Specification:** `.github/specs/009-sass-design-system-migration/PHASE-3-SPECIFICATION.md`
+- **Specification:** `.github/specs/008-sass-design-system-migration/`
+- **Phase 3 Specification:** `.github/specs/008-sass-design-system-migration/PHASE-3-SPECIFICATION.md`
 - **Token Taxonomy:** [`TOKEN_TAXONOMY.md`](./TOKEN_TAXONOMY.md) (complete reference)
 - **Developer Onboarding:** [`ONBOARDING-M3.md`](../.claude/ONBOARDING-M3.md)
 - **Contributing:** `CONTRIBUTING.md`

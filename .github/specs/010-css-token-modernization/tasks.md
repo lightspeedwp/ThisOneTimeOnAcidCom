@@ -31,7 +31,7 @@ grep -r "^--" src/styles/ | grep -v node_modules | wc -l
 grep -r "--wp--preset--color" src/ | wc -l
 grep -r "--wp--preset--spacing" src/ | wc -l
 # ... etc for other categories
-```
+```text
 
 **Acceptance:**
 - [ ] Total variable count documented
@@ -114,7 +114,7 @@ grep -r "--wp--preset--spacing" src/ | wc -l
 |----------|----------|----------|-------|
 | --wp--preset--color--neon-pink | --color-neon-pink | Colors | Primary accent |
 | ... | ... | ... | ... |
-```
+```text
 
 **Acceptance:**
 - [ ] All colors mapped
@@ -166,7 +166,7 @@ git commit -m "[010-T1.8] feat(spec-010): Define CSS token naming convention & m
 
 Co-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
-```
+```text
 
 **Acceptance:**
 - [ ] All Phase 1 files committed
@@ -188,7 +188,7 @@ Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
 wc -l src/styles/_globals.scss
 grep -c "^--wp--preset--" src/styles/_globals.scss
 head -50 src/styles/_globals.scss  # Review structure
-```
+```text
 
 **Acceptance:**
 - [ ] Current file structure understood
@@ -223,7 +223,7 @@ head -50 src/styles/_globals.scss  # Review structure
 --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
 --radius-md: 0.375rem;
 /* ... etc */
-```
+```text
 
 **Acceptance:**
 - [ ] All new variables added
@@ -244,7 +244,7 @@ head -50 src/styles/_globals.scss  # Review structure
 --wp--preset--color--neon-pink: var(--color-neon-pink);
 --wp--preset--spacing--md: var(--spacing-md);
 /* ... etc */
-```
+```text
 
 **Acceptance:**
 - [ ] 100% of old variables aliased
@@ -268,7 +268,7 @@ grep "^--wp--preset--" src/styles/_globals.scss | cut -d: -f1 | sort > old-vars.
 while IFS= read -r var; do
   grep -q "$var:" src/styles/_globals.scss || echo "MISSING: $var"
 done < old-vars.txt
-```
+```text
 
 **Acceptance:**
 - [ ] All old variables have aliases
@@ -318,7 +318,7 @@ CSS compiles: ✓
 
 Co-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
-```
+```text
 
 **Acceptance:**
 - [ ] `_globals.scss` updated and committed
@@ -346,7 +346,7 @@ Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
 find src/styles/tokens/ -name "*.scss" -o -name "*.css" | wc -l
 grep -r "--wp--preset--" src/styles/tokens/ | wc -l
 grep -r "--wp--preset--" src/styles/tokens/
-```
+```text
 
 **Acceptance:**
 - [ ] 5 files identified
@@ -365,7 +365,7 @@ grep -r "--wp--preset--" src/styles/tokens/
 sed -i 's/--wp--preset--color--neon-pink/--color-neon-pink/g' src/styles/tokens/colors.scss
 sed -i 's/--wp--preset--spacing--/--spacing-/g' src/styles/tokens/spacing.scss
 # ... etc
-```
+```text
 
 **Acceptance:**
 - [ ] All 5 files updated
@@ -383,7 +383,7 @@ sed -i 's/--wp--preset--spacing--/--spacing-/g' src/styles/tokens/spacing.scss
 ```bash
 npm test:unit
 npm run build
-```
+```text
 
 **Acceptance:**
 - [ ] All 1169+ tests pass
@@ -411,7 +411,7 @@ Files: colors.scss, spacing.scss, typography.scss, effects.scss, gradients.scss
 
 Co-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
-```
+```text
 
 **Acceptance:**
 - [ ] Batch 1 committed
@@ -557,7 +557,7 @@ Claude-Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6"
 ```bash
 grep -r "--wp--preset--" src/styles/ 2>/dev/null | grep -v node_modules
 # Should return NOTHING (zero matches)
-```
+```text
 
 **Acceptance:**
 - [ ] Zero matches found
@@ -574,7 +574,7 @@ grep -r "--wp--preset--" src/styles/ 2>/dev/null | grep -v node_modules
 ```bash
 npm test  # All 1169+ tests
 npm run build  # Production build
-```
+```text
 
 **Acceptance:**
 - [ ] All tests passing
@@ -604,7 +604,7 @@ npm run build  # Production build
 ```bash
 grep -r "--wp--preset--" src/ --include="*.tsx" --include="*.ts" --include="*.jsx" --include="*.js"
 grep -r "wp--preset" src/ --include="*.tsx" --include="*.ts"
-```
+```text
 
 **Acceptance:**
 - [ ] All hardcoded references identified
@@ -628,7 +628,7 @@ const styles = {
 const styles = {
   color: 'var(--color-neon-pink)'
 };
-```
+```text
 
 **Acceptance:**
 - [ ] All hardcoded references updated
@@ -657,7 +657,7 @@ const styles = {
 ```bash
 npm test  # Full suite
 npm run build  # Production build
-```
+```text
 
 **Acceptance:**
 - [ ] All tests passing
@@ -687,7 +687,7 @@ npm run build  # Production build
 **Commands:**
 ```bash
 npm test 2>&1 | tee 010-TEST-RESULTS.txt
-```
+```text
 
 **Acceptance:**
 - [ ] All 1169+ tests passing
@@ -764,7 +764,7 @@ npm test 2>&1 | tee 010-TEST-RESULTS.txt
 du -sh src/styles/
 npm run build --time  # Build timing
 wc -l src/styles/_globals.scss  # Variable count
-```
+```text
 
 **Acceptance:**
 - [ ] CSS file size measured
@@ -817,7 +817,7 @@ wc -l src/styles/_globals.scss  # Variable count
 1. Update your CSS to use new semantic variable names
 2. See `--color-*`, `--spacing-*`, `--font-*`, `--shadow-*`, `--radius-*`, `--z-*`, `--gradient-*`
 3. All functionality identical; only naming changed
-```
+```text
 
 **Acceptance:**
 - [ ] CHANGELOG.md updated with breaking change
@@ -836,7 +836,7 @@ wc -l src/styles/_globals.scss  # Variable count
 npm run build
 npm run build:analyze  # (if available)
 du -sh dist/  # Final bundle size
-```
+```text
 
 **Acceptance:**
 - [ ] Production build succeeds
@@ -861,7 +861,7 @@ Semantic naming: --color-*, --spacing-*, --font-*, etc.
 All functionality identical; only naming changed.
 "
 git push origin v2.0.0
-```
+```text
 
 **Acceptance:**
 - [ ] v2.0.0 tag created
@@ -892,7 +892,7 @@ git checkout main
 git pull origin main
 git merge feat/spec-010-css-token-modernization --no-ff -m "Merge spec-010: CSS token modernization (v2.0.0)"
 git push origin main
-```
+```text
 
 **Acceptance:**
 - [ ] Branch merged to main
@@ -927,7 +927,7 @@ git push origin main
 - [Changelog](./CHANGELOG.md#v200-2027-02-01---breaking)
 
 **Migration Path:** See [MIGRATION-GUIDE.md](.github/specs/010-css-token-modernization/MIGRATION-GUIDE.md) for upgrade instructions.
-```
+```text
 
 **Acceptance:**
 - [ ] Issue closed
@@ -990,7 +990,7 @@ Status: ___/5 complete
 Week of Jan 27:
 - [ ] T5.1–5.10: Testing & release
 Status: ___/10 complete
-```
+```text
 
 ---
 
