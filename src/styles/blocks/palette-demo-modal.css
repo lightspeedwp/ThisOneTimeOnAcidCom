@@ -259,7 +259,7 @@
 
 .demo-section__nav-link {
   color: var(--color-warm-cream);
-  opacity: 0.6;
+  opacity: 0.75;
   text-decoration: none;
   padding: 0.5rem 1rem;
 }
