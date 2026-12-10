@@ -11,6 +11,38 @@ This document defines what constitutes "valid" token usage across CSS, SCSS, Jav
 
 ---
 
+## Validation Contracts
+
+### Core Contract
+
+**All token values must be explicitly defined in the design system.**
+
+No hardcoded values are allowed. Every pixel, color, duration, and size must map to a design token or approved exception.
+
+### Enforcement Levels
+
+| Level | Scope | Enforcement | Phase |
+|-------|-------|-------------|-------|
+| **Strict** | All CSS/SCSS/JS/JSON files | Pre-commit + CI/CD block | 1 |
+| **Approval-Based** | Opacity variants + derived tokens | Exception tracking + audit log | 2 |
+| **Audit Trail** | Decorative/brand colors | Logged but allowed | 3 |
+
+### Validation Matrix
+
+| Category | Forbidden Values | Use Instead | Phase | Enforcement |
+|----------|------------------|-------------|-------|--------------|
+| **Colors** | `#000000`, `#FFFFFF`, any unnnamed hex | Design system token from DESIGN-TOKEN-INVENTORY.md | 1 | Strict |
+| **Spacing** | Hardcoded px (`16px`, `24px`) | `--spacing-*` variable or rem units | 1 | Strict |
+| **Typography** | Hardcoded `font-family`, `font-size` | `--font-*` or `--font-size-*` variables | 1 | Strict |
+| **Shadows** | Hardcoded `box-shadow` values | `--shadow-*` variables | 1 | Strict |
+| **Borders** | Hardcoded `border-radius`, `border-width` | `--border-*` variables | 1 | Strict |
+| **Z-Index** | Hardcoded numbers (10, 100, 1000) | `--z-index-*` variables | 1 | Strict |
+| **Animations** | Hardcoded `duration`, `easing` | `--animation-*` variables | 1 | Strict |
+| **Opacity Variants** | Named colors + opacity (requires approval) | `rgb(RGB values / opacity %)` with exception | 2 | Approval |
+| **Decorative Colors** | Custom brand/legacy colors | Phase 3 exception with audit trail | 3 | Logged |
+
+---
+
 ## 1. Color Tokens
 
 ### Valid Usage
@@ -43,16 +75,23 @@ background: #FFFFFF;
 
 ### Forbidden Static Values
 
-| Value | Reason | Use Instead |
-|-------|--------|-------------|
-| `#000000` (pure black) | Harsh contrast, accessibility risk | `--color-deepest-dark` (RGB 20 23 26) |
-| `#FFFFFF` (pure white) | Too bright, eye strain | `--color-warm-cream` (RGB 246 242 235) |
-| Any unnnamed hex (#ABC123) | Outside design system | Use DESIGN-TOKEN-INVENTORY.md to find equivalent |
+| Value | Reason | Use Instead | Enforcement |
+|-------|--------|-------------|--------------|
+| `#000000` (pure black) | Harsh contrast, accessibility risk | `--color-deepest-dark` (RGB 20 23 26) | Pre-commit block |
+| `#FFFFFF` (pure white) | Too bright, eye strain | `--color-warm-cream` (RGB 246 242 235) | Pre-commit block |
+| Any unnamed hex (#ABC123) | Outside design system | Use DESIGN-TOKEN-INVENTORY.md to find equivalent | CI/CD report + fix suggestion |
+| Any RGB without token reference | Hardcoded value | Design system token only | Phase 1: block; Phase 2+: approval required |
 
-### Exceptions
+### Validation Rules
+
+**Contract:** Every color value in CSS/SCSS must be a CSS variable reference (`var(--color-*)`) or SCSS variable (`$color-*`).
+
+**Exceptions:**
 - **Phase 1:** NO exceptions (strict enforcement)
 - **Phase 2:** Opacity variants allowed with explicit approval (e.g., `rgb(246 242 235 / 50%)`)
 - **Phase 3:** Decorative colors (neon glows, brand assets) with audit trail
+
+**Enforcement:** Pre-commit hook scans staged files for hardcoded colors and blocks commits that violate Phase 1 rules.
 
 ---
 
@@ -87,6 +126,23 @@ Tokens: xs (4px), sm (8px), md (16px), lg (24px), xl (32px), 2xl (48px), 3xl (64
 Conversion: 1px ≈ 0.0625rem, 16px = 1rem
 ```
 
+### Validation Rules
+
+**Contract:** Every spacing value must use `--spacing-*` variable or rem-based units (which map to spacing tokens).
+
+**Forbidden:** Hardcoded pixel values (e.g., `padding: 16px`).
+
+**Mapping Rules:**
+- 4px ≡ var(--spacing-xs) or 0.25rem
+- 8px ≡ var(--spacing-sm) or 0.5rem
+- 16px ≡ var(--spacing-md) or 1rem
+- 24px ≡ var(--spacing-lg) or 1.5rem
+- 32px ≡ var(--spacing-xl) or 2rem
+- 48px ≡ var(--spacing-2xl) or 3rem
+- 64px ≡ var(--spacing-3xl) or 4rem
+
+**Enforcement:** Pre-commit hook scans for hardcoded px values and blocks commits in Phase 1 files.
+
 ---
 
 ## 3. Typography Tokens
@@ -116,11 +172,29 @@ font-size: 18px;
 line-height: 1.6;
 ```
 
+### Validation Rules
+
+**Contract:** Typography properties MUST use design system variables. No hardcoded font families, sizes, weights, or line-heights.
+
+**Mapping Rules:**
+- Font family: Use `--font-primary` (Space Grotesk) or `--font-secondary` (Inter)
+- Font size: Use `--font-size-{xs,sm,md,lg,xl,2xl}` (never hardcoded px)
+- Font weight: Use `--font-weight-{light,normal,medium,bold,black}` (never numeric)
+- Line height: Use `--line-height-{tight,normal,loose}` (never raw decimals)
+
+**Forbidden:**
+- `font-family: 'Space Grotesk', sans-serif;` → Use `var(--font-primary)`
+- `font-size: 18px;` → Use `var(--font-size-md)`
+- `font-weight: 700;` → Use `var(--font-weight-bold)`
+- `line-height: 1.6;` → Use `var(--line-height-normal)`
+
+**Enforcement:** Pre-commit hook and CI/CD detect hardcoded typography properties and block Phase 1 commits.
+
 ### Typography Categories
-- **Font Families:** `--font-primary`, `--font-secondary`
-- **Font Sizes:** `--font-size-xs`, `--font-size-sm`, `--font-size-md`, etc.
+- **Font Families:** `--font-primary` (Space Grotesk), `--font-secondary` (Inter)
+- **Font Sizes:** `--font-size-xs`, `--font-size-sm`, `--font-size-md`, `--font-size-lg`, `--font-size-xl`, `--font-size-2xl`
 - **Line Heights:** `--line-height-tight`, `--line-height-normal`, `--line-height-loose`
-- **Font Weights:** `--font-weight-regular`, `--font-weight-bold`, etc.
+- **Font Weights:** `--font-weight-light`, `--font-weight-normal`, `--font-weight-medium`, `--font-weight-bold`, `--font-weight-black`
 
 ---
 
@@ -146,6 +220,22 @@ box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 /* ❌ INVALID: Arbitrary blur/spread */
 box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.15);
 ```
+
+### Validation Rules
+
+**Contract:** All shadows must use `--shadow-*` variables. No hardcoded shadow definitions.
+
+**Shadow Tokens:**
+- `--shadow-xs` (smallest elevation)
+- `--shadow-sm` (small elevation)
+- `--shadow-md` (medium elevation)
+- `--shadow-lg` (large elevation)
+- `--shadow-xl` (extra large elevation)
+- `--shadow-inset` (inner shadow)
+
+**Stacking Allowed:** Multiple shadows can be combined: `box-shadow: var(--shadow-sm), var(--shadow-inset);`
+
+**Enforcement:** CI/CD detects hardcoded box-shadow values and suggests replacement with design token.
 
 ---
 
@@ -173,9 +263,22 @@ border-radius: 8px;
 border-width: 2px;
 ```
 
-### Border Values
-- **Radius:** `--border-radius-sm` (2px), `--border-radius-md` (4px), `--border-radius-lg` (8px)
+### Validation Rules
+
+**Contract:** All border properties must use `--border-*` variables. No hardcoded border-radius or border-width values.
+
+**Border Tokens:**
+- **Radius:** `--border-radius-sm` (2px), `--border-radius-md` (4px), `--border-radius-lg` (8px), `--border-radius-full` (99999px for circles)
 - **Width:** `--border-width-default` (1px), `--border-width-thick` (2px)
+
+**Mapping Rules:**
+- 2px border-radius ≡ var(--border-radius-sm)
+- 4px border-radius ≡ var(--border-radius-md)
+- 8px border-radius ≡ var(--border-radius-lg)
+- 1px border-width ≡ var(--border-width-default)
+- 2px border-width ≡ var(--border-width-thick)
+
+**Enforcement:** Pre-commit hook blocks hardcoded border properties in Phase 1 files. CI/CD suggests replacements.
 
 ---
 
@@ -197,11 +300,17 @@ z-index: 1000;
 z-index: 9999;
 ```
 
-### Z-Index Hierarchy
+### Validation Rules
+
+**Contract:** All z-index values must use `--z-index-*` variables. No hardcoded numbers.
+
+**Z-Index Hierarchy (Strictly Ordered):**
 - `--z-index-dropdown` (10): Dropdowns, popovers
 - `--z-index-sticky` (100): Sticky headers/footers
 - `--z-index-modal` (1000): Modal overlays
 - `--z-index-tooltip` (1100): Tooltips
+
+**Enforcement:** Pre-commit hook blocks hardcoded z-index values and enforces hierarchy. CI/CD validates no custom z-index values exist.
 
 ---
 
@@ -223,9 +332,23 @@ transition: color 150ms ease-out;
 animation: fadeIn 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
 ```
 
-### Animation Values
+### Validation Rules
+
+**Contract:** All animation durations and easing functions must use `--animation-*` variables. No hardcoded values.
+
+**Animation Tokens:**
 - **Duration:** `--animation-duration-fast` (150ms), `--animation-duration-normal` (300ms), `--animation-duration-slow` (500ms)
-- **Easing:** `--animation-easing-ease-in`, `--animation-easing-ease-out`, `--animation-easing-ease-in-out`
+- **Easing:** `--animation-easing-linear`, `--animation-easing-ease-in`, `--animation-easing-ease-out`, `--animation-easing-ease-in-out`
+
+**Mapping Rules:**
+- 150ms ≡ var(--animation-duration-fast)
+- 300ms ≡ var(--animation-duration-normal)
+- 500ms ≡ var(--animation-duration-slow)
+- ease-in ≡ var(--animation-easing-ease-in)
+- ease-out ≡ var(--animation-easing-ease-out)
+- ease-in-out ≡ var(--animation-easing-ease-in-out)
+
+**Enforcement:** CI/CD detects hardcoded durations/easing and suggests design token replacement. No cubic-bezier allowed without exception.
 
 ---
 
@@ -356,6 +479,65 @@ const padding = '16px';
 
 ---
 
+---
+
+## 13. Summary: Validation Contracts (A2.1)
+
+### What We Defined
+
+**Validation Contracts** are formal specifications that define exactly what constitutes "valid" token usage for each category.
+
+Each contract specifies:
+1. **Forbidden Values:** Which hardcoded values are not allowed
+2. **Required Usage:** What must be used instead (design token)
+3. **Enforcement:** How violations are detected and blocked
+4. **Phase:** When enforcement applies (1=strict, 2=approval, 3=logged)
+
+### Enforcement Architecture
+
+```
+Pre-Commit Hook (Phase 1)
+├── Scan staged files
+├── Detect forbidden values
+├── Match against validation contracts
+└── Block commit if Phase 1 violation found
+
+CI/CD Pipeline (Phase 1–3)
+├── Scan all files (staged + unstaged)
+├── Check forbidden patterns
+├── Validate exceptions are recorded
+├── Report violations with suggestions
+└── Block merge if critical violations
+
+Audit Script (Phase 2–3)
+├── Query tokens by phase/status
+├── Track exception approvals
+├── Generate compliance reports
+└── Alert on expiring exceptions
+```
+
+### Token Categories Covered
+
+| Category | Forbidden | Use Instead | Enforcement |
+|----------|-----------|-------------|-------------|
+| Colors | `#000000`, `#FFFFFF`, unnamed hex | `--color-*` variables | Strict (block) |
+| Spacing | Hardcoded px (`16px`) | `--spacing-*` or rem | Strict (block) |
+| Typography | Hardcoded font properties | `--font-*` variables | Strict (block) |
+| Shadows | Hardcoded `box-shadow` | `--shadow-*` variables | CI/CD (report) |
+| Borders | Hardcoded radius/width | `--border-*` variables | Strict (block) |
+| Z-Index | Hardcoded numbers (10, 1000) | `--z-index-*` variables | Strict + hierarchy check |
+| Animations | Hardcoded duration/easing | `--animation-*` variables | Strict (block) |
+| Opacity Variants | RGB + opacity (Phase 2+) | Requires exception approval | Phase 2: approval |
+
+### Next Steps
+
+- **A2.2:** Exception Approval Workflow — Define how Phase 2/3 exceptions are approved
+- **A2.3:** Suppression Syntax — Comment syntax for documenting exceptions
+- **A3:** WCAG Compliance Framework — Extend validation with contrast checking
+- **A4:** Exception Governance Model — Build audit trail for all exceptions
+
+---
+
 **Last Updated:** Dec 10, 2026  
-**Phase:** A2.1 (Work In Progress)  
+**Phase:** A2.1 ✅ Complete  
 **Next:** A2.2 Exception Approval Workflow

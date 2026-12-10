@@ -134,6 +134,92 @@
           "description": "Last compliance verification timestamp"
         }
       }
+    },
+    "validation_rules": {
+      "type": "object",
+      "description": "Token usage validation contracts (Phase A2.1)",
+      "properties": {
+        "enforcement_level": {
+          "type": "string",
+          "enum": ["strict", "approval_based", "audit_trail"],
+          "description": "Overall enforcement level (strict=Phase1, approval=Phase2, audit=Phase3)"
+        },
+        "forbidden_values": {
+          "type": "object",
+          "description": "Mapping of forbidden values to required replacements",
+          "properties": {
+            "colors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "value": { "type": "string", "description": "Forbidden value (e.g., '#000000')" },
+                  "reason": { "type": "string", "description": "Why this value is forbidden" },
+                  "use_instead": { "type": "string", "description": "Recommended token or replacement" }
+                }
+              }
+            },
+            "spacing": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "pattern": { "type": "string", "description": "Regex pattern matching forbidden values (e.g., '[0-9]+px')" },
+                  "reason": { "type": "string" },
+                  "use_instead": { "type": "string", "description": "Use --spacing-* variables or rem units" }
+                }
+              }
+            },
+            "typography": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "property": { "type": "string", "enum": ["font-family", "font-size", "font-weight", "line-height"] },
+                  "forbidden": { "type": "string", "description": "Hardcoded values not allowed" },
+                  "use_instead": { "type": "string", "description": "Use --font-* design tokens" }
+                }
+              }
+            }
+          }
+        },
+        "validation_by_phase": {
+          "type": "object",
+          "description": "Validation rules per phase",
+          "properties": {
+            "phase_1": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string", "const": "Strict Enforcement" },
+                "enforcement": { "type": "string", "const": "Pre-commit hook blocks violations" },
+                "exceptions_allowed": { "type": "boolean", "const": false },
+                "scope": { "type": "string", "description": "Files affected by Phase 1 (220 hex fixes from Spec 008)" }
+              }
+            },
+            "phase_2": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string", "const": "Approval-Based (Opacity Variants)" },
+                "enforcement": { "type": "string", "const": "Exception tracking + CI/CD validation" },
+                "exceptions_allowed": { "type": "boolean", "const": true },
+                "scope": { "type": "string", "description": "88 RGB/RGBA opacity cases" },
+                "approval_required": { "type": "boolean", "const": true },
+                "audit_trail": { "type": "boolean", "const": true }
+              }
+            },
+            "phase_3": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string", "const": "Logged Exceptions (Decorative Colors)" },
+                "enforcement": { "type": "string", "const": "Audit trail only, exceptions recorded" },
+                "exceptions_allowed": { "type": "boolean", "const": true },
+                "scope": { "type": "string", "description": "50 neon glows, brand assets, third-party colors" },
+                "approval_required": { "type": "boolean", "const": true }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "required": ["version", "tokens"],
@@ -141,6 +227,25 @@
     "colorToken": {
       "type": "object",
       "description": "Color token with preset triplet pattern + WCAG + exceptions + derived variants",
+      "examples": [
+        {
+          "name": "Deep Darkest",
+          "slug": "color-deepest-dark",
+          "value": "rgb(20, 23, 26)",
+          "rgb": "20, 23, 26",
+          "category": "palette",
+          "usage": "text color on light backgrounds, primary dark theme color",
+          "wcag_level": "AAA",
+          "contrast_white": 15.1,
+          "contrast_black": 1.0
+        }
+      ],
+      "validation_contract": {
+        "contract_id": "A2.1-COLOR-TOKENS",
+        "contract_version": "1.0.0",
+        "forbidden_values": ["#000000", "#FFFFFF", "rgb(0, 0, 0)", "rgb(255, 255, 255)"],
+        "enforcement": "Phase 1: Strict (pre-commit block); Phase 2+: Exception tracking"
+      },
       "properties": {
         "name": {
           "type": "string",
@@ -252,6 +357,24 @@
     "spacingToken": {
       "type": "object",
       "description": "Spacing token using 8px base unit scale",
+      "examples": [
+        {
+          "name": "Medium",
+          "slug": "spacing-md",
+          "value": "1rem",
+          "scale": "md",
+          "px_value": 16,
+          "rem_value": 1.0,
+          "usage": "default padding, standard gap"
+        }
+      ],
+      "validation_contract": {
+        "contract_id": "A2.1-SPACING-TOKENS",
+        "contract_version": "1.0.0",
+        "forbidden_pattern": "[0-9]+px (hardcoded pixel values)",
+        "allowed_pattern": "var(--spacing-*) or [0-9]+rem (rem-based units)",
+        "enforcement": "Phase 1: Strict (pre-commit block)"
+      },
       "properties": {
         "name": {
           "type": "string",
@@ -295,6 +418,29 @@
     "typographyToken": {
       "type": "object",
       "description": "Typography token (font families, sizes, weights, line-height)",
+      "examples": [
+        {
+          "name": "Size Large",
+          "slug": "font-size-lg",
+          "category": "size",
+          "value": "1.125rem",
+          "px_value": 18,
+          "rem_value": 1.125,
+          "usage": "subheadings, prominent body text"
+        }
+      ],
+      "validation_contract": {
+        "contract_id": "A2.1-TYPOGRAPHY-TOKENS",
+        "contract_version": "1.0.0",
+        "forbidden": {
+          "font_family": "hardcoded font names (e.g., 'Space Grotesk')",
+          "font_size": "hardcoded px values (e.g., 18px)",
+          "font_weight": "numeric values (e.g., 700)",
+          "line_height": "raw decimals (e.g., 1.6)"
+        },
+        "required": "Use --font-* design token variables",
+        "enforcement": "Phase 1: Strict (pre-commit block)"
+      },
       "properties": {
         "name": {
           "type": "string",
@@ -354,6 +500,25 @@
     "shadowToken": {
       "type": "object",
       "description": "Shadow token for elevation and depth",
+      "examples": [
+        {
+          "name": "Medium Shadow",
+          "slug": "shadow-md",
+          "value": "0 4px 12px rgba(0, 0, 0, 0.1)",
+          "elevation_level": 2,
+          "blur_radius": 12,
+          "spread_radius": 0,
+          "opacity": 0.1,
+          "usage": "medium elevation, card shadows"
+        }
+      ],
+      "validation_contract": {
+        "contract_id": "A2.1-SHADOW-TOKENS",
+        "contract_version": "1.0.0",
+        "forbidden": "hardcoded box-shadow values (e.g., '0 1px 3px rgba(0,0,0,0.1)')",
+        "required": "Use --shadow-* design token variables only",
+        "enforcement": "Phase 1: Strict (CI/CD detection)"
+      },
       "properties": {
         "name": {
           "type": "string",
@@ -407,6 +572,27 @@
     "borderToken": {
       "type": "object",
       "description": "Border token (radius or width)",
+      "examples": [
+        {
+          "name": "Medium Radius",
+          "slug": "border-radius-md",
+          "type": "radius",
+          "value": "4px",
+          "px_value": 4,
+          "roundness": "moderate",
+          "usage": "standard border-radius"
+        }
+      ],
+      "validation_contract": {
+        "contract_id": "A2.1-BORDER-TOKENS",
+        "contract_version": "1.0.0",
+        "forbidden": {
+          "radius": "hardcoded values (e.g., 8px)",
+          "width": "hardcoded values (e.g., 2px)"
+        },
+        "required": "Use --border-radius-* and --border-width-* variables",
+        "enforcement": "Phase 1: Strict (pre-commit block)"
+      },
       "properties": {
         "name": {
           "type": "string",
@@ -456,6 +642,25 @@
     "zIndexToken": {
       "type": "object",
       "description": "Z-index token for stacking layers",
+      "examples": [
+        {
+          "name": "Modal",
+          "slug": "z-index-modal",
+          "value": 1000,
+          "layer": "modal",
+          "usage": "modal overlays, dialogs",
+          "blocks_interaction_below": true,
+          "needs_backdrop": true
+        }
+      ],
+      "validation_contract": {
+        "contract_id": "A2.1-Z-INDEX-TOKENS",
+        "contract_version": "1.0.0",
+        "forbidden": "hardcoded z-index numbers (e.g., 10, 100, 1000, 9999)",
+        "required": "Use --z-index-* design token variables only",
+        "hierarchy": "Must maintain strictly increasing order: dropdown(10) < sticky(100) < modal(1000) < tooltip(1100)",
+        "enforcement": "Phase 1: Strict (pre-commit block + CI hierarchy validation)"
+      },
       "properties": {
         "name": {
           "type": "string",
@@ -530,6 +735,29 @@
     "animationToken": {
       "type": "object",
       "description": "Animation token for durations and easing functions",
+      "examples": [
+        {
+          "name": "Duration Fast",
+          "slug": "animation-duration-fast",
+          "category": "duration",
+          "value": "150ms",
+          "ms_value": 150,
+          "speed": "fast",
+          "usage": "quick feedback, micro-interactions"
+        }
+      ],
+      "validation_contract": {
+        "contract_id": "A2.1-ANIMATION-TOKENS",
+        "contract_version": "1.0.0",
+        "forbidden": {
+          "duration": "hardcoded values (e.g., 150ms, 300ms, 500ms)",
+          "easing": "hardcoded functions (e.g., ease-out, cubic-bezier)"
+        },
+        "required": "Use --animation-duration-* and --animation-easing-* variables",
+        "allowed_durations": ["150ms", "300ms", "500ms"],
+        "allowed_easing": ["linear", "ease-in", "ease-out", "ease-in-out"],
+        "enforcement": "Phase 1: Strict (pre-commit block)"
+      },
       "properties": {
         "name": {
           "type": "string",
