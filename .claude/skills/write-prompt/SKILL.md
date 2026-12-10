@@ -3,7 +3,7 @@ name: write-prompt
 description: Write effective prompts for ThisOneTimeOnAcidCom work, integrated with SpecKit workflow and project conventions.
 metadata:
   category: prompt-engineering
-  enabled: 'True'
+  enabled: true
   tags: prompting, workflow, speckit, branch-strategy, pr-workflow
   compatible-agents:
     - branches-agent
@@ -15,7 +15,8 @@ metadata:
     - speckit-plan
     - speckit-tasks
     - speckit-implement
-    - pr-review-workflow
+    - speckit-checklist
+    - pr-review
     - branch-validation
     - changelog
 ---
@@ -69,7 +70,8 @@ Every prompt you write should include:
 ### 4. **Relevant Skills & Agents**
    - If starting a feature: reference `/speckit-specify` → `/speckit-clarify` → `/speckit-plan` → `/speckit-tasks`
    - If implementing: reference `/speckit-implement`
-   - If reviewing: reference `/pr-review-workflow`
+   - If validating: reference `/speckit-checklist`
+   - If reviewing: reference `/pr-review`
    - If managing branches: reference `branches-agent`
    - If documenting: reference `/changelog`
 
@@ -148,7 +150,7 @@ When your prompt involves a specification:
 
 4. **Validation Phase**
    - Use `/speckit-checklist` to verify completeness
-   - Use `/pr-review-workflow` to handle review cycles
+   - Use `/pr-review` to handle review cycles
 
 ## Prompt Structure Template
 
@@ -179,7 +181,7 @@ When your prompt involves a specification:
 - `/speckit-specify` (if starting a feature)
 - `/speckit-plan` (if planning implementation)
 - `/branch-validation` (before pushing)
-- `/pr-review-workflow` (during review)
+- `/pr-review` (during review)
 
 ## Success Criteria
 - [ ] Branch name validated (`npm run validate:branch-name`)
@@ -197,7 +199,7 @@ When your prompt involves a specification:
 ## Motivation & Context
 [Why this change, what problem it solves]
 
-## Changed Files
+## File Edit Plan
 [Table of changed files, change type, line numbers]
 
 ## Testing
@@ -212,7 +214,9 @@ When your prompt involves a specification:
 - [ ] CHANGELOG.md updated
 - [ ] PR follows template format
 
-🤖 Generated with Claude Code
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01CADHZi5V2DLqx5VWNSDh2d
 ```
 
 ## Example Prompts
@@ -245,7 +249,7 @@ Current mobile nav doesn't meet WCAG 2.2 AA standards.
 - `/speckit-specify` → Define accessibility requirements
 - `/speckit-clarify` → Resolve device/focus management questions
 - `/speckit-plan` → Timeline for implementation
-- `/pr-review-workflow` → Coordinate review with accessibility team
+- `/pr-review` → Coordinate review with accessibility team
 
 ## Success Criteria
 - [ ] WCAG 2.2 AA compliance verified
@@ -300,9 +304,10 @@ Performance regression introduced in v2.0.0.
 - `/speckit-plan` — Build detailed implementation plans
 - `/speckit-tasks` — Decompose plans into tasks
 - `/speckit-implement` — Guide implementation execution
+- `/speckit-checklist` — Validate spec completion
 - `/branch-validation` — Validate branch names
 - `/changelog` — Update changelog entries
-- `/pr-review-workflow` — Manage PR review cycles
+- `/pr-review` — Manage PR review cycles
 
 ## Tips
 
