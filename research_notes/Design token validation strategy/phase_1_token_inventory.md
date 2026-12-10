@@ -229,6 +229,7 @@ Three specifications define validation layers: Spec 010 (complete, merged) moder
 - Configuration drift detection: No drift allowed, all configs verified before merge
 
 **Success Metrics (Locked across all specs):** — [Source: DESIGN-SYSTEM-MIGRATION-ROADMAP.md](/.github/specs/DESIGN-SYSTEM-MIGRATION-ROADMAP.md)
+
 | Metric | Spec 008 Target | Spec 010 Achieved | Status |
 |--------|-----------------|------------------|--------|
 | Hardcoded colors migrated | 1,312/1,312 | — | ⏳ 227/1,312 (Phase 1) |

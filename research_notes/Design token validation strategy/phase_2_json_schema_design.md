@@ -182,7 +182,7 @@ WCAG compliance validation should include: (1) color contrast ratio checks (4.5:
 ### Cited Findings
 
 - **WCAG Compliance in Token Inventory:** TOA's token inventory documents WCAG AA compliance for all color tokens:
-  ```
+  ```text
   | Token | Value | RGB | Usage | WCAG AA |
   |-------|-------|-----|-------|---------|
   | `--color-accent-pink` | `#e94b8e` | rgb(233, 75, 142) | Primary CTA button | 5.2:1 (white) |
@@ -252,7 +252,7 @@ The schema should distinguish between three token types: (1) **Brand Primitives*
 ### Cited Findings
 
 - **Brand Primitives (Strictly Validated):** TOA's design system defines 9 brand primitives with explicit WCAG compliance documentation:
-  ```
+  ```text
   | Token | Value | RGB | Usage | WCAG AA |
   | `--color-deepest-dark` | `#0a0e27` | rgb(10, 14, 39) | Primary dark background | 9.2:1 (white text) |
   | `--color-accent-pink` | `#e94b8e` | rgb(233, 75, 142) | Primary CTA, alerts | 5.2:1 (white) |
@@ -260,7 +260,7 @@ The schema should distinguish between three token types: (1) **Brand Primitives*
   — [Design Token Inventory § Brand Primitives](/.github/specs/DESIGN-TOKEN-INVENTORY.md)
 
 - **Semantic Colors (Derived with Validation):** TOA defines semantic color variants (text, background, accent, status) derived from primitives with guaranteed contrast ratios:
-  ```
+  ```text
   | Token | Value | RGB | Usage | WCAG AA |
   | `--color-text-primary-dark` | `#f5f1e8` | rgb(245, 241, 232) | Main text on dark backgrounds | 9.2:1 |
   | `--color-status-success` | `#27ae60` | rgb(39, 174, 96) | Success states | 4.5:1 (white) |
@@ -293,7 +293,7 @@ The schema should support exception workflows through a `governance_metadata` ob
 ### Cited Findings
 
 - **Decision Locking Pattern in CLAUDE.md:** TOA uses explicit decision locking for specifications:
-  ```
+  ```text
   | Decision | Status | Timeline | Details |
   |----------|--------|----------|---------|
   | **D1: Merge Spec 004** | ✅ **LOCKED** | Dec 3–5, 2026 | PR #699 → main, tag v1.0.0 |
@@ -389,14 +389,14 @@ Relationships between tokens (alias-of, derived-from, theme-override-of) should 
   These follow implicit darkening/lightening rules but lack explicit formula documentation. — [Design Token Inventory § Accents](/.github/specs/DESIGN-TOKEN-INVENTORY.md)
 
 - **Theme Overrides:** TOA's naming convention supports theme-specific tokens:
-  ```
+  ```css
   --color-text-primary-dark    /_ Dark theme variant _/
   --color-text-primary-light   /_ Light theme variant _/
   ```
   These demonstrate theme-specific relationship patterns. — [Design System Guidelines § Theme](/.github/specs/DESIGN-SYSTEM-GUIDELINES.md)
 
 - **Naming Convention Support for Variants:** The guidelines define variant naming support:
-  ```
+  ```text
   | Variant | Meaning | Example |
   | `hover` | Hovered state | `--color-accent-pink-hover` |
   | `active` | Active/pressed state | `--color-accent-pink-active` |

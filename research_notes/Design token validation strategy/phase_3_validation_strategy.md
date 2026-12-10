@@ -15,7 +15,7 @@ Validation should target CSS/SCSS files primarily (highest risk for token compli
 ### Cited Findings
 
 - **CSS/SCSS Files (Primary Target):** The existing token-audit.js and stylelint-token-rules.js scripts scan `src/**/*.{css,scss}` files, excluding token definition files and auto-generated stylesheets — [ThisOneTimeOnAcidCom/scripts/token-audit.js](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/blob/feat/spec-008-hard-coded-audit/scripts/token-audit.js)
-  
+
 - **JS/TypeScript Files (Secondary Target):** While less common, hardcoded values can appear in React component styles, theme objects, and style-in-JS libraries. The existing project uses Emotion and styled-components, requiring validation of imported token usage — [ThisOneTimeOnAcidCom/package.json](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/blob/main/package.json) (dependencies: `@emotion/react`, `@emotion/styled`)
 
 - **JSON Files (Tertiary Target):** Design token source files (e.g., `tokens.json`, `design-tokens.json`) and configuration files should be validated to ensure they reference only standardized token names and values — no ad-hoc palette additions
@@ -205,7 +205,7 @@ A **three-tier pre-commit hook strategy** minimizes friction: (1) validate stage
   ```
   This avoids validating the entire codebase on every commit.
 
-- **Performance Expectations:** 
+- **Performance Expectations:**
   - Stylelint on 10–20 staged CSS/SCSS files: ~500ms–1s
   - Stylelint on 105+ CSS/SCSS files (full audit): ~3–5s
   - npm build (Vite): ~2–3s
@@ -241,14 +241,14 @@ A **three-tier pre-commit hook strategy** minimizes friction: (1) validate stage
         glob: '*.{ts,tsx,js,jsx,json,css,scss,md}'
         run: npm run validate:branch-name
         skip: [merge, rebase]
-      
+
       # Tier 2: Token enforcement (warnings, medium speed)
       css-tokens:
         glob: 'src/**/*.{css,scss}'
         run: npx stylelint {staged_files} --config .stylelintrc.json
         severity: 'warning'  # Doesn't block commit
         skip: [merge, rebase]
-      
+
       # Tier 3: Build validation (informational, slow)
       build-check:
         glob: '{src/**/*,package.json}'
@@ -306,7 +306,7 @@ CI/CD validation should use a **progressive enforcement model**: warn for all vi
   ```yaml
   name: Token Validation (CI/CD)
   on: [pull_request]
-  
+
   jobs:
     token-validation:
       runs-on: ubuntu-latest
@@ -338,17 +338,17 @@ CI/CD validation should use a **progressive enforcement model**: warn for all vi
 - **PR Comment Template:**
   ```markdown
   ## 🎨 Token Validation Report
-  
+
   | Severity | Count | Status |
   |----------|-------|--------|
   | 🔴 Critical | 2 | ❌ FAIL |
   | 🟡 High | 5 | ⚠️ WARNING |
   | 🟢 Medium | 8 | ℹ️ INFO |
-  
+
   ### Critical Violations
   - `book-dark-mode.css:34` - Hardcoded `#FFFFFF` → use `var(--color-warm-cream)`
   - `ebook-enhanced-contrast.css:102` - Hardcoded `rgb(0 0 0 / 20%)` → use `var(--rgb-deepest-dark-20)`
-  
+
   **Action Required:** Fix critical violations or request review override.
   ```
 
@@ -393,6 +393,7 @@ Design token validation should complete in **<2 seconds for staged files** and *
 ### Inferences
 
 - **Performance Target Matrix:**
+
   | Scenario | Target Time | Acceptable Range |
   |----------|-------------|------------------|
   | Staged files (pre-commit) | <2s | 1–3s |
@@ -411,10 +412,10 @@ Design token validation should complete in **<2 seconds for staged files** and *
   ```bash
   # Staged file validation (Lefthook pre-commit)
   npx stylelint {staged_files} --config .stylelintrc.json --max-warnings 0
-  
+
   # Full audit with caching
   npx stylelint 'src/**/*.{css,scss}' --config .stylelintrc.json --cache --cache-location .stylelintcache
-  
+
   # Parallel processing (for CI/CD)
   find src -name "*.{css,scss}" | xargs -P 4 -I {} npx stylelint {} --config .stylelintrc.json
   ```
@@ -436,7 +437,7 @@ Validation feedback should provide **line numbers, file paths, violation reason,
 ### Cited Findings
 
 - **Stylelint Output Format:**
-  ```
+  ```bash
   src/styles/book-dark-mode.css
    34:5  ✖  Color value must reference a $color-* token (hardcoded hex). Got: #FFFFFF  token/enforce-tokens
   ```
@@ -450,43 +451,43 @@ Validation feedback should provide **line numbers, file paths, violation reason,
   - File count and total instance count per category — [token-audit.js](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/blob/feat/spec-008-hard-coded-audit/scripts/token-audit.js)
 
 - **Violation Categorization (from audit.js):**
-  ```
-  HARDCODED_COLOR, MAGIC_NUMBER, FONT_REFERENCE, SHADOW_VIOLATION, 
+  ```text
+  HARDCODED_COLOR, MAGIC_NUMBER, FONT_REFERENCE, SHADOW_VIOLATION,
   BORDER_VIOLATION, SPACING_VIOLATION, FONT_SIZE_VIOLATION, OTHER
   ```
 
 ### Inferences
 
 - **CLI Feedback Template:**
-  ```
+  ```text
   ❌ CRITICAL: Token violation in src/styles/book-dark-mode.css
-  
+
   Line 34, Column 5
   Property: color
   Current: #FFFFFF
   Suggestion: Use var(--color-warm-cream) or var(--rgb-warm-cream-96)
   Category: Hardcoded in-system color (Phase 1 remediation)
-  
+
   Allowed alternatives:
     - var(--color-warm-cream)         [9-color palette]
     - var(--rgb-warm-cream-96)        [with 96% opacity]
-  
+
   Fix: Replace #FFFFFF with var(--color-warm-cream)
   ```
 
 - **PR Comment Feedback Template:**
   ```markdown
   ### 🔴 Critical: 2 violations found
-  
+
   #### book-dark-mode.css
   - **Line 34:** `color: #FFFFFF` → Use `var(--color-warm-cream)` [warm-cream]
   - **Line 102:** `background: rgb(0 0 0 / 20%)` → Use `var(--rgb-deepest-dark-20)` [deepest-dark, 20% opacity]
-  
+
   #### ebook-enhanced-contrast.css
-  
+
   ### 🟡 Warning: 5 violations found
   - **Line 55:** `color: #FF10F0` (Neon pink — decorative, review for consistency)
-  
+
   ### Next Steps
   1. Replace critical violations with suggested tokens
   2. For warnings, review and document if intentional
@@ -544,6 +545,7 @@ Design token compliance tracking should monitor **three key metrics**: (1) viola
 ### Inferences
 
 - **Key Metrics Dashboard:**
+
   | Metric | Description | Target | Current (Phase 0) |
   |--------|-------------|--------|-------------------|
   | Compliance % | Percentage of CSS/SCSS files with zero violations | 100% | 0% (1,312 violations) |
@@ -595,7 +597,7 @@ Design token compliance tracking should monitor **three key metrics**: (1) viola
       npm run audit:tokens > exports/violation-audit-report.json
       node scripts/generate-compliance-dashboard.js
       echo "COMPLIANCE_PERCENTAGE=$(jq '.summary.compliance_percentage' exports/violation-audit-report.json)" >> $GITHUB_ENV
-  
+
   - name: Post compliance badge to PR
     uses: actions/github-script@v7
     with:
@@ -611,20 +613,20 @@ Design token compliance tracking should monitor **three key metrics**: (1) viola
 - **Monthly Compliance Report (email/Slack):**
   ```markdown
   ## Design Token Compliance — December 2026
-  
+
   ### Summary
   - **Total Violations:** 1,312 → 1,085 (17% reduction)
   - **Compliance:** 0% → 15%
   - **Target:** 100% by Jan 31, 2027
-  
+
   ### By Phase
   - Phase 1 (Hex safe replacements): 227 violations → 0 (COMPLETE ✅)
   - Phase 2 (RGB opacity variants): 88 violations → 10 (89% complete)
   - Phase 3 (Custom/decorative review): 997 violations → 1,075 (pending)
-  
+
   ### Top Contributors
   - Ash Shaw: 227 violations fixed (Phase 1)
-  
+
   ### Blockers
   - Phase 3 decision on decorative colors still pending
   ```
