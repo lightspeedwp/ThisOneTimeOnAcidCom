@@ -1,0 +1,387 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Design Token Validation Schema",
+  "description": "JSON schema for validating ThisOneTimeOnAcidCom's design system tokens",
+  "version": "1.0.0",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Schema version identifier"
+    },
+    "version": {
+      "type": "string",
+      "description": "Design system version (semantic versioning)"
+    },
+    "tokens": {
+      "type": "object",
+      "description": "Root container for all token categories",
+      "properties": {
+        "colors": {
+          "type": "object",
+          "description": "Color design tokens (9 palette + variants)",
+          "patternProperties": {
+            "^[a-z0-9-]+$": {
+              "$ref": "#/definitions/colorToken"
+            }
+          }
+        },
+        "spacing": {
+          "type": "object",
+          "description": "Spacing tokens (units, padding, margin, gap)",
+          "patternProperties": {
+            "^[a-z0-9-]+$": {
+              "$ref": "#/definitions/spacingToken"
+            }
+          }
+        },
+        "typography": {
+          "type": "object",
+          "description": "Typography tokens (font families, sizes, weights, line heights)",
+          "patternProperties": {
+            "^[a-z0-9-]+$": {
+              "$ref": "#/definitions/typographyToken"
+            }
+          }
+        },
+        "shadows": {
+          "type": "object",
+          "description": "Shadow design tokens",
+          "patternProperties": {
+            "^[a-z0-9-]+$": {
+              "$ref": "#/definitions/shadowToken"
+            }
+          }
+        },
+        "borders": {
+          "type": "object",
+          "description": "Border design tokens (radius, width)",
+          "patternProperties": {
+            "^[a-z0-9-]+$": {
+              "$ref": "#/definitions/borderToken"
+            }
+          }
+        },
+        "z-index": {
+          "type": "object",
+          "description": "Z-index / stacking context tokens",
+          "patternProperties": {
+            "^[a-z0-9-]+$": {
+              "$ref": "#/definitions/zIndexToken"
+            }
+          }
+        },
+        "gradients": {
+          "type": "object",
+          "description": "Gradient design tokens",
+          "patternProperties": {
+            "^[a-z0-9-]+$": {
+              "$ref": "#/definitions/gradientToken"
+            }
+          }
+        },
+        "animations": {
+          "type": "object",
+          "description": "Animation design tokens (duration, easing)",
+          "patternProperties": {
+            "^[a-z0-9-]+$": {
+              "$ref": "#/definitions/animationToken"
+            }
+          }
+        }
+      },
+      "required": ["colors", "spacing", "typography"]
+    },
+    "exceptions": {
+      "type": "object",
+      "description": "Token exceptions and approvals (3-phase governance)",
+      "properties": {
+        "phase_1": {
+          "type": "array",
+          "description": "Phase 1: Strict enforcement (no exceptions)",
+          "items": {
+            "$ref": "#/definitions/exception"
+          }
+        },
+        "phase_2": {
+          "type": "array",
+          "description": "Phase 2: Opacity variants (88 cases, explicit approval)",
+          "items": {
+            "$ref": "#/definitions/exception"
+          }
+        },
+        "phase_3": {
+          "type": "array",
+          "description": "Phase 3: Decorative colors (50 cases, audit trail)",
+          "items": {
+            "$ref": "#/definitions/exception"
+          }
+        }
+      }
+    },
+    "compliance": {
+      "type": "object",
+      "description": "WCAG compliance metadata",
+      "properties": {
+        "wcag_level": {
+          "type": "string",
+          "enum": ["AA", "AAA"],
+          "description": "Target compliance level"
+        },
+        "last_verified": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last compliance verification timestamp"
+        }
+      }
+    }
+  },
+  "required": ["version", "tokens"],
+  "definitions": {
+    "colorToken": {
+      "type": "object",
+      "description": "Color token with preset triplet pattern + WCAG + exceptions",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Human-readable token name (e.g., 'Primary Blue')"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Machine-readable slug (e.g., 'color-primary-blue')"
+        },
+        "value": {
+          "type": "string",
+          "description": "Color value (hex, rgb, hsl, or token reference)"
+        },
+        "wcag_level": {
+          "type": "string",
+          "enum": ["AA", "AAA", "none"],
+          "description": "WCAG compliance level for this token"
+        },
+        "light_theme_equivalent": {
+          "type": "string",
+          "description": "Reference to light theme equivalent token (if applicable)"
+        },
+        "usage": {
+          "type": "string",
+          "description": "Intended usage context (e.g., 'text', 'background', 'accent')"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["palette", "accent", "semantic"],
+          "description": "Token category within colors"
+        },
+        "exception_phase": {
+          "type": "integer",
+          "enum": [1, 2, 3],
+          "description": "If this token is an exception, which phase? (null = no exception)"
+        }
+      },
+      "required": ["name", "slug", "value"]
+    },
+    "spacingToken": {
+      "type": "object",
+      "description": "Spacing token",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "value": {
+          "type": "string",
+          "description": "Spacing value (px, rem, etc.)"
+        },
+        "usage": {
+          "type": "string"
+        }
+      },
+      "required": ["name", "slug", "value"]
+    },
+    "typographyToken": {
+      "type": "object",
+      "description": "Typography token",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "font_family": {
+          "type": "string"
+        },
+        "font_size": {
+          "type": "string"
+        },
+        "font_weight": {
+          "type": "string"
+        },
+        "line_height": {
+          "type": "string"
+        },
+        "usage": {
+          "type": "string"
+        }
+      },
+      "required": ["name", "slug", "font_family"]
+    },
+    "shadowToken": {
+      "type": "object",
+      "description": "Shadow token",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "value": {
+          "type": "string",
+          "description": "Shadow CSS value"
+        },
+        "light_theme_equivalent": {
+          "type": "string"
+        }
+      },
+      "required": ["name", "slug", "value"]
+    },
+    "borderToken": {
+      "type": "object",
+      "description": "Border token (radius, width)",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "value": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["radius", "width"]
+        }
+      },
+      "required": ["name", "slug", "value"]
+    },
+    "zIndexToken": {
+      "type": "object",
+      "description": "Z-index token",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "value": {
+          "type": "integer"
+        },
+        "usage_context": {
+          "type": "string"
+        }
+      },
+      "required": ["name", "slug", "value"]
+    },
+    "gradientToken": {
+      "type": "object",
+      "description": "Gradient token",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "value": {
+          "type": "string",
+          "description": "Gradient CSS value"
+        },
+        "wcag_compliant": {
+          "type": "boolean"
+        }
+      },
+      "required": ["name", "slug", "value"]
+    },
+    "animationToken": {
+      "type": "object",
+      "description": "Animation token",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "easing": {
+          "type": "string"
+        },
+        "accessibility_notes": {
+          "type": "string"
+        }
+      },
+      "required": ["name", "slug"]
+    },
+    "exception": {
+      "type": "object",
+      "description": "Token exception with approval audit trail",
+      "properties": {
+        "phase": {
+          "type": "integer",
+          "enum": [1, 2, 3]
+        },
+        "tokens_affected": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of token slugs this exception applies to"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Why this exception exists"
+        },
+        "approved_by": {
+          "type": "string",
+          "description": "Name/email of approver"
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Approval timestamp (ISO-8601)"
+        },
+        "valid_until": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "Expiration date (ISO-8601) or null for indefinite"
+        },
+        "file": {
+          "type": "string",
+          "description": "File where exception is used"
+        },
+        "line_numbers": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": ["phase", "tokens_affected", "reason", "approved_by", "approved_at"]
+    }
+  }
+}
