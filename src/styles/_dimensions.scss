@@ -13,6 +13,13 @@ $radius-2xl: 1.5rem;     // 24px
 $radius-full: 9999px;    // Pill/full-round
 $radius-circle: 50%;     // Circle
 
+// ─── BORDER RADIUS — CSS CUSTOM PROPERTY BRIDGES (Phase 1.2: Design System v2.0)
+$radius-none-css: var(--radius-none);       // 0px
+$radius-tight-css: var(--radius-tight);     // 4px
+$radius-default-css: var(--radius-default); // 8px
+$radius-large-css: var(--radius-large);     // 12px
+$radius-circle-css: var(--radius-circle);   // 50%
+
 // ─── BORDER WIDTH
 $border-width-thin: 1px;
 $border-width-thick: 4px;

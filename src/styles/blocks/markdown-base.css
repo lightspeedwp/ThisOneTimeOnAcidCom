@@ -31,20 +31,20 @@
 
 /* ── Default custom property values ── */
 [data-md-theme] {
-  --md-heading-color: var(--wp--preset--color--neutral-900);
-  --md-heading-color-dark: var(--wp--preset--color--neutral-50);
-  --md-h1-size: var(--wp--preset--font-size--900);
-  --md-h2-size: var(--wp--preset--font-size--700);
-  --md-h3-size: var(--wp--preset--font-size--500);
-  --md-h4-size: var(--wp--preset--font-size--400);
-  --md-h5-size: var(--wp--preset--font-size--300);
-  --md-h6-size: var(--wp--preset--font-size--200);
+  --md-heading-color: var(--color-gray-900);
+  --md-heading-color-dark: var(--color-gray-50);
+  --md-h1-size: var(--font-size-5xl);
+  --md-h2-size: var(--font-size-3xl);
+  --md-h3-size: var(--font-size-xl);
+  --md-h4-size: var(--font-size-lg);
+  --md-h5-size: var(--font-size-base);
+  --md-h6-size: var(--font-size-sm);
   --md-h2-border: 2px solid var(--md-accent);
   --md-h2-pb: 0.5rem;
-  --md-p-size: var(--wp--preset--font-size--300);
+  --md-p-size: var(--font-size-base);
   --md-p-mb: 1.5rem;
-  --md-p-color: var(--wp--preset--color--neutral-700);
-  --md-p-color-dark: var(--wp--preset--color--neutral-300);
+  --md-p-color: var(--color-gray-700);
+  --md-p-color-dark: var(--color-gray-300);
 }
 
 /* ── Headings ── */
@@ -114,12 +114,12 @@
 .md__ul li,
 .md__ol li {
   margin-bottom: 0.5rem;
-  color: var(--wp--preset--color--neutral-700);
+  color: var(--color-gray-700);
 }
 
 .dark .md__ul li,
 .dark .md__ol li {
-  color: var(--wp--preset--color--neutral-300);
+  color: var(--color-gray-300);
 }
 
 .md__ul li::marker {
@@ -153,38 +153,38 @@
 .md__code {
   font-family: var(--md-font-mono);
   font-size: 0.9em;
-  background: var(--wp--preset--color--neutral-100);
+  background: var(--color-gray-100);
   color: var(--md-accent);
   padding: 0.2rem 0.4rem;
-  border-radius: var(--wp--preset--border-radius--sm);
+  border-radius: var(--radius-sm);
 }
 
 .dark .md__code {
-  background: var(--wp--preset--color--neutral-900);
+  background: var(--color-gray-900);
 }
 
 /* ── Code block (pre) ── */
 .md__pre {
-  background: var(--wp--preset--color--neutral-100);
+  background: var(--color-gray-100);
   border: 1px solid var(--md-accent);
-  border-radius: var(--wp--preset--border-radius--md);
+  border-radius: var(--radius-md);
   padding: 1.5rem;
   overflow-x: auto;
   margin-bottom: 1.5rem;
 }
 
 .dark .md__pre {
-  background: var(--wp--preset--color--neutral-900);
+  background: var(--color-gray-900);
 }
 
 .md__code-block {
   font-family: var(--md-font-mono);
-  font-size: var(--wp--preset--font-size--200);
-  color: var(--wp--preset--color--neutral-800);
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-800);
 }
 
 .dark .md__code-block {
-  color: var(--wp--preset--color--neutral-200);
+  color: var(--color-gray-200);
 }
 
 /* ── Blockquote ── */
@@ -194,11 +194,11 @@
   margin-left: 0;
   margin-bottom: 1.5rem;
   font-style: italic;
-  color: var(--wp--preset--color--neutral-600);
+  color: var(--color-gray-600);
 }
 
 .dark .md__blockquote {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
 }
 
 /* ── Table ── */
@@ -206,16 +206,16 @@
   width: 100%;
   border-collapse: collapse;
   margin-bottom: 1.5rem;
-  border: 1px solid var(--wp--preset--color--neutral-200);
+  border: 1px solid var(--color-gray-200);
 }
 
 .dark .md__table {
-  border-color: var(--wp--preset--color--neutral-800);
+  border-color: var(--color-gray-800);
 }
 
 .md__table th {
   background: var(--md-accent);
-  color: var(--wp--preset--color--atomic-black);
+  color: var(--color--atomic-black);
   font-weight: 700;
   padding: 0.75rem 1rem;
   text-align: left;
@@ -223,13 +223,13 @@
 
 .md__table td {
   padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--wp--preset--color--neutral-200);
-  color: var(--wp--preset--color--neutral-700);
+  border-bottom: 1px solid var(--color-gray-200);
+  color: var(--color-gray-700);
 }
 
 .dark .md__table td {
-  border-bottom-color: var(--wp--preset--color--neutral-800);
-  color: var(--wp--preset--color--neutral-300);
+  border-bottom-color: var(--color-gray-800);
+  color: var(--color-gray-300);
 }
 
 /* ── Horizontal rule ── */

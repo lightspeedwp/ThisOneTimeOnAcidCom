@@ -16,69 +16,69 @@
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  background: linear-gradient(135deg, $color-warm-cream 0%, lighten($color-warm-cream, 2%) 100%);
-  padding: $spacing-8;
+  background: linear-gradient(135deg, var(--color-warm-cream) 0%, var(--color-warm-cream-light) 100%);
+  padding: var(--spacing-lg);
 }
 
 .error-boundary-content {
-  background: $color-warm-cream;
-  border-radius: $radius-md;
-  box-shadow: $shadow-md;
-  padding: $spacing-12 $spacing-8;
+  background: var(--color-warm-cream);
+  border-radius: var(--radius-default);
+  box-shadow: var(--card-shadow);
+  padding: var(--spacing-2xl) var(--spacing-lg);
   max-width: 500px;
   text-align: center;
 }
 
 .error-icon {
-  font-size: $font-heading-size-48;
-  margin-bottom: $spacing-8;
+  font-size: var(--font-heading-size-48);
+  margin-bottom: var(--spacing-lg);
   display: block;
 }
 
 .error-title {
-  margin: 0 0 $spacing-4 0;
-  font-size: $font-heading-size-40;
-  font-weight: $font-heading-weight-700;
-  color: $color-primary-text-dark;
-  line-height: $line-height-tight;
+  margin: 0 0 var(--spacing-sm) 0;
+  font-size: var(--font-heading-size-40);
+  font-weight: var(--font-heading-weight-700);
+  color: var(--color-primary-text);
+  line-height: var(--line-height-tight);
 }
 
 .error-message {
-  margin: 0 0 $spacing-16 0;
-  font-size: $font-body-size-16;
-  color: $color-secondary-text-dark;
-  line-height: $line-height-normal;
+  margin: 0 0 var(--spacing-xl) 0;
+  font-size: var(--font-body-size-16);
+  color: var(--color-secondary-text);
+  line-height: var(--line-height-normal);
 }
 
 .error-details {
-  margin: $spacing-16 0;
+  margin: var(--spacing-xl) 0;
   text-align: left;
 }
 
 .error-details summary {
   cursor: pointer;
-  color: $color-primary-text-dark;
-  font-weight: $font-body-weight-500;
-  padding: $spacing-6;
-  background-color: lighten($color-warm-cream, 3%);
-  border-radius: $radius-sm;
+  color: var(--color-primary-text);
+  font-weight: var(--font-body-weight-500);
+  padding: var(--spacing-sm);
+  background-color: var(--color-panel-light);
+  border-radius: var(--radius-tight);
   user-select: none;
 }
 
 .error-details summary:hover {
-  background-color: lighten($color-warm-cream, 5%);
+  background-color: var(--color-panel-hover);
 }
 
 .error-stack {
-  margin: $spacing-8 0 0 0;
-  padding: $spacing-8;
-  background-color: lighten($color-warm-cream, 3%);
-  border: $border-width-thin solid lighten($color-warm-cream, 7%);
-  border-radius: $radius-sm;
-  font-size: $font-ui-size-12;
-  color: $color-primary-text-dark;
+  margin: var(--spacing-lg) 0 0 0;
+  padding: var(--spacing-lg);
+  background-color: var(--color-panel-light);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-tight);
+  font-size: var(--font-ui-size-12);
+  color: var(--color-secondary-text);
   overflow-x: auto;
-  line-height: $line-height-normal;
+  line-height: var(--line-height-normal);
 }
 
 .error-stack code {
@@ -87,19 +87,19 @@
 
 .error-actions {
   display: flex;
-  gap: $spacing-8;
+  gap: var(--spacing-lg);
   flex-direction: column;
 }
 
 .error-button {
-  min-height: $spacing-20;
-  padding: $spacing-6 $spacing-12;
+  min-height: 44px;
+  padding: var(--spacing-sm) var(--spacing-md);
   border: none;
-  border-radius: $radius-sm;
-  font-size: $font-body-size-16;
-  font-weight: $font-ui-weight-600;
+  border-radius: var(--radius-default);
+  font-size: var(--font-body-size-16);
+  font-weight: var(--font-ui-weight-600);
   cursor: pointer;
-  transition: all $transition-duration-normal;
+  transition: all var(--nav-transition);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -107,44 +107,44 @@
 }
 
 .error-button-primary {
-  background-color: $color-accent-pink;
-  color: $color-warm-cream;
+  background-color: var(--button-bg-primary);
+  color: var(--button-text-primary);
 }
 
 .error-button-primary:hover {
-  background-color: lighten($color-accent-pink, 10%);
-  box-shadow: $shadow-md;
+  background-color: var(--button-bg-primary-hover);
+  box-shadow: var(--card-shadow-hover);
 }
 
 .error-button-primary:active {
-  background-color: darken($color-accent-pink, 10%);
+  background-color: var(--button-bg-primary-active);
 }
 
 .error-button-secondary {
-  background-color: lighten($color-warm-cream, 5%);
-  color: $color-primary-text-dark;
+  background-color: var(--button-bg-secondary);
+  color: var(--button-text-secondary);
 }
 
 .error-button-secondary:hover {
-  background-color: lighten($color-warm-cream, 10%);
+  background-color: var(--button-bg-secondary-hover);
 }
 
 .error-button-secondary:active {
-  background-color: lighten($color-warm-cream, 7%);
+  background-color: var(--button-bg-secondary-active);
 }
 
 /* Mobile */
 @media (max-width: 767px) {
   .error-boundary-content {
-    padding: $spacing-12 $spacing-8;
+    padding: var(--spacing-2xl) var(--spacing-lg);
   }
 
   .error-title {
-    font-size: $font-heading-size-32;
+    font-size: var(--font-heading-size-32);
   }
 
   .error-message {
-    font-size: $font-body-size-14;
+    font-size: var(--font-body-size-14);
   }
 
   .error-actions {
@@ -159,47 +159,47 @@
 /* Dark Mode */
 @media (prefers-color-scheme: dark) {
   .error-boundary {
-    background: linear-gradient(135deg, $color-deepest-dark 0%, $color-dark-purple 100%);
+    background: linear-gradient(135deg, var(--color-deepest-dark) 0%, var(--color-dark-purple) 100%);
   }
 
   .error-boundary-content {
-    background: $color-dark-purple;
-    box-shadow: 0 4px 16px rgb(0 0 0 / 30%);
+    background: var(--color-dark-purple);
+    box-shadow: var(--card-shadow-dark);
   }
 
   .error-title {
-    color: $color-primary-text-dark;
+    color: var(--color-primary-text);
   }
 
   .error-message {
-    color: $color-secondary-text-dark;
+    color: var(--color-secondary-text);
   }
 
   .error-details summary {
-    color: $color-secondary-text-dark;
-    background-color: $color-deepest-dark;
+    color: var(--color-secondary-text);
+    background-color: var(--color-panel);
   }
 
   .error-details summary:hover {
-    background-color: darken($color-deepest-dark, 5%);
+    background-color: var(--color-panel-hover);
   }
 
   .error-stack {
-    background-color: $color-deepest-dark;
-    border-color: $color-lighter-dark;
-    color: $color-secondary-text-dark;
+    background-color: var(--color-panel);
+    border-color: var(--color-border);
+    color: var(--color-secondary-text);
   }
 
   .error-button-secondary {
-    background-color: $color-lighter-dark;
-    color: $color-primary-text-dark;
+    background-color: var(--button-bg-secondary);
+    color: var(--button-text-secondary);
   }
 
   .error-button-secondary:hover {
-    background-color: lighten($color-lighter-dark, 10%);
+    background-color: var(--button-bg-secondary-hover);
   }
 
   .error-button-secondary:active {
-    background-color: $color-lighter-dark;
+    background-color: var(--button-bg-secondary-active);
   }
 }

@@ -17,6 +17,7 @@ ThisOneTimeOnAcidCom repository governance and feature development.
 | 007 | book-distribution | Book Distribution Pages (Newsletter, Read the Draft, Ebook) | Draft | @ashley | 2026-12-01 | 2026-12-01 | [.github/specs/007-book-distribution-pages/](./007-book-distribution-pages/) |
 | 008 | performance-scale | Performance & Scale (cascade from Specs 005–007) | Draft | @ashley | 2026-12-03 | 2026-12-04 | [.github/specs/008-performance-scale/](./008-performance-scale/) |
 | 009 | sass-design-system | SASS Design System Migration | Draft | @ashley | 2026-12-02 | 2026-12-04 | [.github/specs/009-sass-design-system-migration/](./009-sass-design-system-migration/) |
+| 010 | css-token-modernization | Remove WordPress CSS Prefixes & Modernize Token System | 📋 Specification | @ashley | 2026-12-09 | 2026-12-09 | [.github/specs/010-css-token-modernization/](./010-css-token-modernization/) |
 
 ---
 
@@ -92,5 +93,5 @@ catalog, moving the row to an "Archived Specifications" section below.
 
 ---
 
-*Last updated: 2026-12-04*
-*Next specification number: 010*
+*Last updated: 2026-12-09*
+*Next specification number: 011*

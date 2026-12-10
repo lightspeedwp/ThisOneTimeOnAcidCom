@@ -7,11 +7,11 @@
 /* ── Page Shell ── */
 .stickers-page {
   min-height: 100vh;
-  background: var(--wp--preset--color--neutral-50);
+  background: var(--color-gray-50);
 }
 
 .dark .stickers-page {
-  background: var(--wp--preset--color--atomic-black);
+  background: var(--color--atomic-black);
 }
 
 /* ══════════════════════════════════════
@@ -20,7 +20,7 @@
 
 .stickers-page__hero {
   padding-top: calc(5rem + clamp(1.5rem, 1.35rem + 0.714vw, 2rem));
-  padding-bottom: var(--wp--preset--spacing--fluid-lg);
+  padding-bottom: var(--spacing--fluid-lg);
   text-align: center;
   background:
     linear-gradient(
@@ -42,26 +42,26 @@
 }
 
 .stickers-page__hero-content {
-  max-width: var(--wp--preset--layout--content);
+  max-width: var(--layout--content);
   margin: 0 auto;
-  padding: 0 var(--wp--preset--spacing--section-horizontal);
+  padding: 0 var(--spacing--section-horizontal);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--wp--preset--spacing--fluid-sm);
+  gap: var(--spacing--fluid-sm);
 }
 
 /* Badge pill */
 .stickers-page__hero-badge {
   display: inline-block;
-  font-family: var(--wp--preset--font-family--brand-body);
-  font-size: var(--wp--preset--font-size--100);
+  font-family: var(--font-family--brand-body);
+  font-size: var(--font-size-xs);
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  color: var(--wp--preset--color--neon-pink-text);
+  color: var(--color-neon-pink-text);
   background: rgb(255 16 240 / 6%);
   padding: 6px 18px;
-  border-radius: var(--wp--preset--border-radius--full);
+  border-radius: var(--radius-full);
   border: 1px solid rgb(255 16 240 / 15%);
 }
 
@@ -73,11 +73,11 @@
 /* Description */
 .stickers-page__hero-desc {
   max-width: 38rem;
-  color: var(--wp--preset--color--neutral-600);
+  color: var(--color-gray-600);
 }
 
 .dark .stickers-page__hero-desc {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
 }
 
 /* ══════════════════════════════════════
@@ -85,19 +85,19 @@
    ══════════════════════════════════════ */
 
 .stickers-page__controls {
-  max-width: var(--wp--preset--layout--wide);
+  max-width: var(--layout--wide);
   margin: 0 auto;
-  padding: 0 var(--wp--preset--spacing--section-horizontal);
+  padding: 0 var(--spacing--section-horizontal);
   display: flex;
   flex-direction: column;
-  gap: var(--wp--preset--spacing--fluid-sm);
-  padding-bottom: var(--wp--preset--spacing--fluid-md);
+  gap: var(--spacing--fluid-sm);
+  padding-bottom: var(--spacing--fluid-md);
 }
 
 /* ── Search Row ── */
 .stickers-page__search-row {
   display: flex;
-  gap: var(--wp--preset--spacing--fluid-sm);
+  gap: var(--spacing--fluid-sm);
   align-items: center;
   flex-wrap: wrap;
 }
@@ -116,44 +116,44 @@
   transform: translateY(-50%);
   width: 18px;
   height: 18px;
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
   pointer-events: none;
 }
 
 .stickers-page__search-input {
   width: 100%;
   padding: 10px var(--spacing-md) 10px 44px;
-  border: 1px solid var(--wp--preset--color--neutral-300);
-  border-radius: var(--wp--preset--border-radius--full);
-  background: var(--wp--preset--color--base);
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--radius-full);
+  background: var(--color--base);
   color: var(--foreground);
-  font-family: var(--wp--preset--font-family--brand-body);
-  font-size: var(--wp--preset--font-size--200);
+  font-family: var(--font-family--brand-body);
+  font-size: var(--font-size-sm);
   transition: border-color 200ms ease, box-shadow 200ms ease;
 }
 
 .stickers-page__search-input::placeholder {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
 }
 
 .stickers-page__search-input:focus {
   outline: none;
-  border-color: var(--wp--preset--color--neon-pink);
+  border-color: var(--color-neon-pink);
   box-shadow: 0 0 12px rgb(255 16 240 / 18%);
 }
 
 .dark .stickers-page__search-input {
   background: rgb(255 255 255 / 4%);
-  border-color: var(--wp--preset--color--neutral-700);
-  color: var(--wp--preset--color--neutral-100);
+  border-color: var(--color-gray-700);
+  color: var(--color-gray-100);
 }
 
 .dark .stickers-page__search-input::placeholder {
-  color: var(--wp--preset--color--neutral-600);
+  color: var(--color-gray-600);
 }
 
 .dark .stickers-page__search-input:focus {
-  border-color: var(--wp--preset--color--neon-pink);
+  border-color: var(--color-neon-pink);
   box-shadow: 0 0 var(--spacing-md) rgb(255 16 240 / 35%);
 }
 
@@ -163,12 +163,12 @@
   align-items: center;
   gap: var(--spacing-sm);
   padding: 10px 20px;
-  border: 1px solid var(--wp--preset--color--neon-purple);
-  border-radius: var(--wp--preset--border-radius--full);
+  border: 1px solid var(--color-cyberpunk-purple);
+  border-radius: var(--radius-full);
   background: transparent;
-  color: var(--wp--preset--color--neon-purple-text);
-  font-family: var(--wp--preset--font-family--brand-body);
-  font-size: var(--wp--preset--font-size--100);
+  color: var(--color-cyberpunk-purple-text);
+  font-family: var(--font-family--brand-body);
+  font-size: var(--font-size-xs);
   cursor: pointer;
   transition: all 200ms ease;
   white-space: nowrap;
@@ -180,13 +180,13 @@
 }
 
 .stickers-page__random-btn:focus-visible {
-  outline: 3px solid var(--wp--preset--color--neon-pink);
+  outline: 3px solid var(--color-neon-pink);
   outline-offset: 2px;
 }
 
 .dark .stickers-page__random-btn {
-  border-color: var(--wp--preset--color--neon-purple);
-  color: var(--wp--preset--color--neon-purple);
+  border-color: var(--color-cyberpunk-purple);
+  color: var(--color-cyberpunk-purple);
 }
 
 .dark .stickers-page__random-btn:hover {
@@ -213,15 +213,15 @@
 }
 
 .stickers-page__themes-label {
-  font-family: var(--wp--preset--font-family--brand-body);
-  font-size: var(--wp--preset--font-size--100);
+  font-family: var(--font-family--brand-body);
+  font-size: var(--font-size-xs);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--wp--preset--color--neutral-500);
+  color: var(--color-gray-500);
 }
 
 .dark .stickers-page__themes-label {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
 }
 
 .stickers-page__chip {
@@ -229,31 +229,31 @@
   align-items: center;
   gap: 6px;
   padding: 7px var(--spacing-md);
-  border: 1px solid var(--wp--preset--color--neutral-300);
-  border-radius: var(--wp--preset--border-radius--full);
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--radius-full);
   background: transparent;
-  color: var(--wp--preset--color--neutral-700);
-  font-family: var(--wp--preset--font-family--brand-body);
-  font-size: var(--wp--preset--font-size--100);
+  color: var(--color-gray-700);
+  font-family: var(--font-family--brand-body);
+  font-size: var(--font-size-xs);
   cursor: pointer;
   transition: all 200ms ease;
   white-space: nowrap;
 }
 
 .stickers-page__chip:hover {
-  border-color: var(--wp--preset--color--neon-purple);
-  color: var(--wp--preset--color--neon-purple-text);
+  border-color: var(--color-cyberpunk-purple);
+  color: var(--color-cyberpunk-purple-text);
   box-shadow: 0 0 var(--spacing-sm) rgb(190 0 254 / 12%);
 }
 
 .stickers-page__chip:focus-visible {
-  outline: 3px solid var(--wp--preset--color--neon-pink);
+  outline: 3px solid var(--color-neon-pink);
   outline-offset: 2px;
 }
 
 .stickers-page__chip--active {
-  background: var(--wp--preset--color--neon-purple);
-  border-color: var(--wp--preset--color--neon-purple);
+  background: var(--color-cyberpunk-purple);
+  border-color: var(--color-cyberpunk-purple);
   color: #fff;
   box-shadow: 0 0 10px rgb(190 0 254 / 25%);
   padding: var(--spacing-xs) 12px;
@@ -268,19 +268,19 @@
 
 /* Dark mode chips */
 .dark .stickers-page__chip {
-  border-color: var(--wp--preset--color--neutral-700);
-  color: var(--wp--preset--color--neutral-300);
+  border-color: var(--color-gray-700);
+  color: var(--color-gray-300);
 }
 
 .dark .stickers-page__chip:hover {
-  border-color: var(--wp--preset--color--neon-purple);
-  color: var(--wp--preset--color--neon-purple);
+  border-color: var(--color-cyberpunk-purple);
+  color: var(--color-cyberpunk-purple);
   box-shadow: 0 0 10px rgb(190 0 254 / 25%);
 }
 
 .dark .stickers-page__chip--active {
-  background: var(--wp--preset--color--neon-purple);
-  border-color: var(--wp--preset--color--neon-purple);
+  background: var(--color-cyberpunk-purple);
+  border-color: var(--color-cyberpunk-purple);
   color: #fff;
   box-shadow: 0 0 var(--spacing-md) rgb(190 0 254 / 50%);
 }
@@ -295,70 +295,70 @@
    ══════════════════════════════════════ */
 
 .stickers-page__body {
-  max-width: var(--wp--preset--layout--wide);
+  max-width: var(--layout--wide);
   margin: 0 auto;
-  padding: 0 var(--wp--preset--spacing--section-horizontal)
-    var(--wp--preset--spacing--section-vertical);
+  padding: 0 var(--spacing--section-horizontal)
+    var(--spacing--section-vertical);
 }
 
 /* ── Count Badge ── */
 .stickers-page__count {
   text-align: center;
-  color: var(--wp--preset--color--neutral-500);
-  font-family: var(--wp--preset--font-family--brand-body);
-  font-size: var(--wp--preset--font-size--100);
-  padding-bottom: var(--wp--preset--spacing--fluid-md);
+  color: var(--color-gray-500);
+  font-family: var(--font-family--brand-body);
+  font-size: var(--font-size-xs);
+  padding-bottom: var(--spacing--fluid-md);
 }
 
 .stickers-page__count-number {
-  color: var(--wp--preset--color--neon-pink-text);
+  color: var(--color-neon-pink-text);
 }
 
 /* ── Empty State ── */
 .stickers-page__empty {
   text-align: center;
-  padding: var(--wp--preset--spacing--fluid-xl) 0;
-  color: var(--wp--preset--color--neutral-500);
-  font-family: var(--wp--preset--font-family--brand-body);
-  font-size: var(--wp--preset--font-size--200);
+  padding: var(--spacing--fluid-xl) 0;
+  color: var(--color-gray-500);
+  font-family: var(--font-family--brand-body);
+  font-size: var(--font-size-sm);
 }
 
 .dark .stickers-page__empty {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
 }
 
 /* ── Grid ── */
 .stickers-page__grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--wp--preset--spacing--fluid-md);
+  gap: var(--spacing--fluid-md);
 }
 
 @media (width >= 600px) {
   .stickers-page__grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--wp--preset--spacing--fluid-lg);
+    gap: var(--spacing--fluid-lg);
   }
 }
 
 @media (width >= 1024px) {
   .stickers-page__grid {
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--wp--preset--spacing--fluid-lg);
+    gap: var(--spacing--fluid-lg);
   }
 }
 
 @media (width >= 1440px) {
   .stickers-page__grid {
     grid-template-columns: repeat(4, 1fr);
-    gap: var(--wp--preset--spacing--fluid-xl);
+    gap: var(--spacing--fluid-xl);
   }
 }
 
 @media (width >= 1800px) {
   .stickers-page__grid {
     grid-template-columns: repeat(5, 1fr);
-    gap: var(--wp--preset--spacing--fluid-2xl);
+    gap: var(--spacing--fluid-2xl);
   }
 }
 
@@ -390,9 +390,9 @@
 }
 
 .polaroid:focus-visible {
-  outline: 3px solid var(--wp--preset--color--neon-pink);
+  outline: 3px solid var(--color-neon-pink);
   outline-offset: 3px;
-  box-shadow: var(--wp--preset--shadow--neon-pink);
+  box-shadow: var(--shadow--neon-pink);
 }
 
 /* ── POLAROID — DARK MODE ── */
@@ -423,27 +423,27 @@
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 2px;
-  background-color: var(--wp--preset--color--neutral-100);
+  background-color: var(--color-gray-100);
 }
 
 .dark .polaroid__image {
-  background-color: var(--wp--preset--color--neutral-800);
+  background-color: var(--color-gray-800);
 }
 
 /* ── Label ── */
 .polaroid__label {
   padding: 10px 12px 14px;
   text-align: center;
-  font-family: var(--wp--preset--font-family--brand-body);
-  font-size: var(--wp--preset--font-size--100);
-  color: var(--wp--preset--color--neutral-600);
+  font-family: var(--font-family--brand-body);
+  font-size: var(--font-size-xs);
+  color: var(--color-gray-600);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .dark .polaroid__label {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
 }
 
 /* ══════════════════════════════════════
@@ -513,7 +513,7 @@
   .polaroid--highlighted {
     animation: none;
     box-shadow:
-      0 0 0 3px var(--wp--preset--color--neon-purple),
+      0 0 0 3px var(--color-cyberpunk-purple),
       0 0 var(--spacing-md) rgb(190 0 254 / 30%);
   }
 }

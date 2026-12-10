@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sun, Moon, Wrench } from '@phosphor-icons/react';
+import { Sun, Moon } from '@phosphor-icons/react';
 import { useTheme } from './ThemeProvider';
 import '../../../styles/blocks/theme-switcher.css';
 
@@ -30,16 +30,6 @@ export function ThemeSwitcher() {
         title: "Dark mode"
       },
       React.createElement(Moon, { weight: theme === 'dark' ? "fill" : "regular", size: 16 })
-    ),
-    React.createElement(
-      "button",
-      {
-        className: "theme-switcher__option" + (theme === 'brutalist' ? " theme-switcher__option--active" : ""),
-        onClick: function() { setTheme('brutalist'); },
-        "aria-label": "Brutalist mode",
-        title: "Brutalist mode"
-      },
-      React.createElement(Wrench, { weight: theme === 'brutalist' ? "fill" : "regular", size: 16 })
     )
   );
 }

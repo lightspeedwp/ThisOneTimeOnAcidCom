@@ -1,14 +1,14 @@
 /* Portfolio Main Page Styles */
 
 .portfolio-main-page {
-  background-color: var(--wp--preset--color--base);
+  background-color: var(--color--base);
   min-height: 100vh;
   position: relative;
   overflow: hidden;
 }
 
 .dark .portfolio-main-page {
-  background-color: var(--wp--preset--color--atomic-black);
+  background-color: var(--color--atomic-black);
 }
 
 /* Header */
@@ -22,20 +22,20 @@
 }
 
 .portfolio-page-header__subtitle {
-  margin-top: var(--wp--preset--spacing--fluid-sm);
-  font-family: var(--wp--preset--font-family--brand-body);
+  margin-top: var(--spacing--fluid-sm);
+  font-family: var(--font-family--brand-body);
   font-size: clamp(1rem, 0.9rem + 0.5vw, 1.35rem);
   letter-spacing: 0.15em;
   text-transform: uppercase;
   background: linear-gradient(
     90deg,
-    var(--wp--preset--color--neon-pink),
-    var(--wp--preset--color--neon-purple),
-    var(--wp--preset--color--neon-cyan),
-    var(--wp--preset--color--neon-green),
-    var(--wp--preset--color--neon-yellow),
-    var(--wp--preset--color--neon-orange),
-    var(--wp--preset--color--neon-pink)
+    var(--color-neon-pink),
+    var(--color-cyberpunk-purple),
+    var(--color-neon-cyan),
+    var(--color-neon-green),
+    var(--color-neon-yellow),
+    var(--color--neon-orange),
+    var(--color-neon-pink)
   );
   background-size: 300% 100%;
   background-clip: text;
@@ -51,26 +51,26 @@
 :root .portfolio-page-header__subtitle {
   background-image: linear-gradient(
     90deg,
-    var(--wp--preset--color--neon-pink-text),
-    var(--wp--preset--color--neon-purple-text),
-    var(--wp--preset--color--neon-cyan-text),
-    var(--wp--preset--color--neon-green-text),
-    var(--wp--preset--color--neon-yellow-text),
-    var(--wp--preset--color--neon-orange-text),
-    var(--wp--preset--color--neon-pink-text)
+    var(--color-neon-pink-text),
+    var(--color-cyberpunk-purple-text),
+    var(--color-neon-cyan-text),
+    var(--color-neon-green-text),
+    var(--color-neon-yellow-text),
+    var(--color--neon-orange-text),
+    var(--color-neon-pink-text)
   );
 }
 
 .dark .portfolio-page-header__subtitle {
   background-image: linear-gradient(
     90deg,
-    var(--wp--preset--color--neon-pink),
-    var(--wp--preset--color--neon-purple),
-    var(--wp--preset--color--neon-cyan),
-    var(--wp--preset--color--neon-green),
-    var(--wp--preset--color--neon-yellow),
-    var(--wp--preset--color--neon-orange),
-    var(--wp--preset--color--neon-pink)
+    var(--color-neon-pink),
+    var(--color-cyberpunk-purple),
+    var(--color-neon-cyan),
+    var(--color-neon-green),
+    var(--color-neon-yellow),
+    var(--color--neon-orange),
+    var(--color-neon-pink)
   );
   filter: brightness(1.15);
 }
@@ -88,14 +88,14 @@
 }
 
 .portfolio-page-header__content {
-  max-width: var(--wp--preset--layout--content);
+  max-width: var(--layout--content);
   margin: 0 auto;
-  padding: 0 var(--wp--preset--spacing--section-horizontal);
+  padding: 0 var(--spacing--section-horizontal);
 }
 
 /* Category Filters */
 .category-filters-section {
-  padding-bottom: var(--wp--preset--spacing--fluid-lg);
+  padding-bottom: var(--spacing--fluid-lg);
   padding-top: 0;
 }
 
@@ -104,44 +104,44 @@
 
 /* Content Section */
 .portfolio-content-section {
-  padding-bottom: var(--wp--preset--spacing--section-vertical);
+  padding-bottom: var(--spacing--section-vertical);
 }
 
 .portfolio-content-container {
   width: 100%;
-  max-width: var(--wp--preset--layout--wide);
+  max-width: var(--layout--wide);
   margin-left: auto;
   margin-right: auto;
-  padding-left: var(--wp--preset--spacing--section-horizontal);
-  padding-right: var(--wp--preset--spacing--section-horizontal);
+  padding-left: var(--spacing--section-horizontal);
+  padding-right: var(--spacing--section-horizontal);
 }
 
 /* Skeleton Loading */
 .portfolio-card-skeleton {
-  background-color: var(--wp--preset--color--base);
-  border-radius: var(--wp--preset--border-radius--lg);
+  background-color: var(--color--base);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: var(--wp--preset--shadow--card);
-  border: 1px solid var(--wp--preset--color--neutral-200);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-gray-200);
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 .dark .portfolio-card-skeleton {
-  background-color: var(--wp--preset--color--neutral-900);
-  border-color: var(--wp--preset--color--neutral-800);
+  background-color: var(--color-gray-900);
+  border-color: var(--color-gray-800);
 }
 
 .portfolio-card-skeleton__image {
   aspect-ratio: 16 / 9;
-  background-color: var(--wp--preset--color--neutral-200);
+  background-color: var(--color-gray-200);
 }
 
 .dark .portfolio-card-skeleton__image {
-  background-color: var(--wp--preset--color--neutral-800);
+  background-color: var(--color-gray-800);
 }
 
 .portfolio-card-skeleton__content {
-  padding: var(--wp--preset--spacing--fluid-md);
+  padding: var(--spacing--fluid-md);
 }
 
 .skeleton-bar--w-25 { width: 25%; }
@@ -151,35 +151,35 @@
 /* Error State */
 .portfolio-error {
   text-align: center;
-  padding: var(--wp--preset--spacing--fluid-xl) 0;
+  padding: var(--spacing--fluid-xl) 0;
 }
 
 /* Empty State */
 .portfolio-empty {
   text-align: center;
-  padding: var(--wp--preset--spacing--fluid-xl) 0;
+  padding: var(--spacing--fluid-xl) 0;
 }
 
 .portfolio-empty__title {
-  font-size: var(--wp--preset--font-size--600);
+  font-size: var(--font-size-2xl);
   font-weight: 500;
-  color: var(--wp--preset--color--neutral-600);
-  margin-bottom: var(--wp--preset--spacing--fluid-md);
+  color: var(--color-gray-600);
+  margin-bottom: var(--spacing--fluid-md);
 }
 
 .dark .portfolio-empty__title {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
 }
 
 .portfolio-empty__message {
-  font-size: var(--wp--preset--font-size--300);
-  color: var(--wp--preset--color--neutral-500);
-  margin-bottom: var(--wp--preset--spacing--fluid-lg);
+  font-size: var(--font-size-base);
+  color: var(--color-gray-500);
+  margin-bottom: var(--spacing--fluid-lg);
 }
 
 /* Pagination Wrapper */
 .pagination-wrapper {
-  margin-top: var(--wp--preset--spacing--fluid-2xl);
+  margin-top: var(--spacing--fluid-2xl);
 }
 
 .mobile-quick-nav {
@@ -190,22 +190,22 @@
 }
 
 .mobile-nav-btn {
-  font-size: var(--wp--preset--font-size--100);
-  color: var(--wp--preset--color--neon-purple);
+  font-size: var(--font-size-xs);
+  color: var(--color-cyberpunk-purple);
   background: none;
   border: none;
   cursor: pointer;
 }
 
 .mobile-nav-btn:disabled {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
   cursor: not-allowed;
 }
 
 .mobile-swipe-hint {
   text-align: center;
   margin-top: 1.5rem;
-  color: var(--wp--preset--color--neutral-500);
+  color: var(--color-gray-500);
   font-size: 0.75rem;
 }
 
@@ -222,33 +222,33 @@
   padding: 0.75rem 1rem; /* px-4 py-3 */
   min-height: 44px;
   font-size: 0.875rem; /* text-sm */
-  font-family: var(--wp--preset--font-family--brand-body);
+  font-family: var(--font-family--brand-body);
   font-weight: 500; /* font-medium */
   background: rgb(255 255 255 / 80%); /* bg-white/80 */
-  border: 1px solid var(--wp--preset--color--neutral-300);
-  border-radius: var(--wp--preset--border-radius--md);
-  color: var(--wp--preset--color--neutral-700);
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--radius-md);
+  color: var(--color-gray-700);
   transition: all 200ms ease;
-  box-shadow: var(--wp--preset--shadow--action-btn);
+  box-shadow: var(--shadow--action-btn);
   touch-action: manipulation;
 }
 
 .pagination-nav-button:hover:not(:disabled) {
-  background: var(--wp--preset--color--base);
-  border-color: var(--wp--preset--color--neon-purple);
-  color: var(--wp--preset--color--neon-purple);
-  box-shadow: var(--wp--preset--shadow--card-hover);
+  background: var(--color--base);
+  border-color: var(--color-cyberpunk-purple);
+  color: var(--color-cyberpunk-purple);
+  box-shadow: var(--shadow-md-hover);
 }
 
 .dark .pagination-nav-button {
   background: rgb(20 20 20 / 80%);
-  border-color: var(--wp--preset--color--neutral-700);
-  color: var(--wp--preset--color--neutral-300);
+  border-color: var(--color-gray-700);
+  color: var(--color-gray-300);
 }
 
 .dark .pagination-nav-button:hover:not(:disabled) {
-  border-color: var(--wp--preset--color--neon-purple);
-  color: var(--wp--preset--color--neon-purple);
+  border-color: var(--color-cyberpunk-purple);
+  color: var(--color-cyberpunk-purple);
   box-shadow: 0 0 10px rgb(190 0 254 / 30%);
 }
 
@@ -259,7 +259,7 @@
 
 .pagination-nav-button:focus {
   outline: none;
-  box-shadow: var(--wp--preset--shadow--focus-ring-pink);
+  box-shadow: var(--shadow--focus-ring-pink);
 }
 
 /* ==========================================================================
@@ -270,15 +270,15 @@
 /* Main wrapper */
 .portfolio-main {
   min-height: 100vh;
-  background-color: var(--wp--preset--color--base);
-  color: var(--wp--preset--color--contrast);
+  background-color: var(--color--base);
+  color: var(--color--contrast);
   position: relative;
   overflow: hidden;
 }
 
 .dark .portfolio-main {
-  background-color: var(--wp--preset--color--atomic-black);
-  color: var(--wp--preset--color--neutral-200);
+  background-color: var(--color--atomic-black);
+  color: var(--color-gray-200);
 }
 
 /* Hero header with fixed-header offset */
@@ -305,60 +305,60 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--wp--preset--spacing--fluid-xs);
+  gap: var(--spacing--fluid-xs);
 }
 
 /* Tag / category icon in header */
 .portfolio-main__header-icon {
-  color: var(--wp--preset--color--neon-purple-text);
+  color: var(--color-cyberpunk-purple-text);
   width: 2.5rem;
   height: 2.5rem;
 }
 
 .dark .portfolio-main__header-icon {
-  color: var(--wp--preset--color--neon-purple);
+  color: var(--color-cyberpunk-purple);
   filter: drop-shadow(0 0 var(--spacing-sm) rgb(190 0 254 / 40%));
 }
 
 /* Entry count text */
 .portfolio-main__count {
-  font-family: var(--wp--preset--font-family--brand-body);
-  font-size: var(--wp--preset--font-size--200);
-  color: var(--wp--preset--color--neutral-500);
+  font-family: var(--font-family--brand-body);
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-500);
   margin-bottom: 0;
 }
 
 .portfolio-main__count strong {
-  color: var(--wp--preset--color--neon-purple-text);
+  color: var(--color-cyberpunk-purple-text);
 }
 
 .dark .portfolio-main__count {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
 }
 
 .dark .portfolio-main__count strong {
-  color: var(--wp--preset--color--neon-purple);
+  color: var(--color-cyberpunk-purple);
 }
 
 /* Sort & filter toolbar area */
 .portfolio-main__toolbar {
   display: flex;
   flex-direction: column;
-  gap: var(--wp--preset--spacing--fluid-md);
-  padding-bottom: var(--wp--preset--spacing--fluid-lg);
+  gap: var(--spacing--fluid-md);
+  padding-bottom: var(--spacing--fluid-lg);
 }
 
 /* Sort label */
 .portfolio-main__sort-label {
-  font-family: var(--wp--preset--font-family--brand-body);
-  font-size: var(--wp--preset--font-size--100);
-  color: var(--wp--preset--color--neutral-500);
+  font-family: var(--font-family--brand-body);
+  font-size: var(--font-size-xs);
+  color: var(--color-gray-500);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
 
 .dark .portfolio-main__sort-label {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
 }
 
 /* Sort chip row */
@@ -377,15 +377,15 @@
 }
 
 .portfolio-main__related-label {
-  font-family: var(--wp--preset--font-family--brand-body);
-  font-size: var(--wp--preset--font-size--100);
-  color: var(--wp--preset--color--neutral-500);
+  font-family: var(--font-family--brand-body);
+  font-size: var(--font-size-xs);
+  color: var(--color-gray-500);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
 
 .dark .portfolio-main__related-label {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
 }
 
 .portfolio-main__related-chips {
@@ -397,12 +397,12 @@
 /* Divider between toolbar and grid */
 .portfolio-main__divider {
   border: none;
-  border-top: 1px solid var(--wp--preset--color--neutral-200);
-  margin-bottom: var(--wp--preset--spacing--fluid-lg);
+  border-top: 1px solid var(--color-gray-200);
+  margin-bottom: var(--spacing--fluid-lg);
 }
 
 .dark .portfolio-main__divider {
-  border-top-color: var(--wp--preset--color--neutral-800);
+  border-top-color: var(--color-gray-800);
 }
 
 /* ==========================================================================
@@ -410,35 +410,35 @@
    ========================================================================== */
 .portfolio-main .error-card {
   text-align: center;
-  padding: var(--wp--preset--spacing--fluid-xl);
-  background-color: var(--wp--preset--color--neutral-50);
-  border-radius: var(--wp--preset--border-radius--lg);
+  padding: var(--spacing--fluid-xl);
+  background-color: var(--color-gray-50);
+  border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--wp--preset--spacing--fluid-sm);
-  color: var(--wp--preset--color--neutral-500);
+  gap: var(--spacing--fluid-sm);
+  color: var(--color-gray-500);
 }
 
 .dark .portfolio-main .error-card {
-  background-color: var(--wp--preset--color--neutral-900);
-  color: var(--wp--preset--color--neutral-400);
+  background-color: var(--color-gray-900);
+  color: var(--color-gray-400);
 }
 
 .portfolio-main .error-title {
-  font-family: var(--wp--preset--font-family--brand-heading);
-  font-size: var(--wp--preset--font-size--600);
-  color: var(--wp--preset--color--contrast);
+  font-family: var(--font-family--brand-heading);
+  font-size: var(--font-size-2xl);
+  color: var(--color--contrast);
 }
 
 .dark .portfolio-main .error-title {
-  color: var(--wp--preset--color--neutral-200);
+  color: var(--color-gray-200);
 }
 
 .portfolio-main .error-message {
-  color: var(--wp--preset--color--neutral-600);
+  color: var(--color-gray-600);
 }
 
 .dark .portfolio-main .error-message {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
 }

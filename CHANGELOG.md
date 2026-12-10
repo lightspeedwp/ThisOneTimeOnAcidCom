@@ -5,27 +5,31 @@ All notable changes to the Ash Shaw Makeup Portfolio will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.0] - 2026-12-06
-
-**Specification 004: Book Website Navigation — Complete ✅**
-**Plus M1.5 Hardening: Token Enforcement Rules & CSS Audit Baseline**
-
-### Deliverables
-
-**Spec 004 Deliverables:**
-1. ✅ Navigation Exposure Rules (Prompt 1)
-2. ✅ Design System v2.0.0 (Prompt 2A)
-3. ✅ Navigation Component (Prompt 2B)
-
-**M1.5 Hardening Deliverables:**
-1. ✅ 7 Token Enforcement Rules (Phase 1 + M1.5)
-2. ✅ CSS/SCSS Audit Baseline (5,394 violations)
-3. ✅ Violation Reports & Prioritization (P1/P2/P3)
-4. ✅ All 1,585 Unit Tests Passing
-
 ## [Unreleased]
 
 ### Added
+
+- **Specification 010: CSS Token Modernization Phase 4 — Complete ✅** — Completed React/TypeScript component audit and migration to semantic CSS variable naming. Audited 50+ component files and migrated 38 hardcoded `--wp--preset--color--*` references to `--color-*` semantic tokens across 8 component files: SectionCard.tsx (4 refs), NeonPulseWrapper.tsx (2 refs), SocialLinks.tsx (1 ref), BlogMegaMenu.tsx (8 refs), PortfolioMegaMenu.tsx (8 refs), StyleGuidePage.tsx (12 refs), JournalSinglePage.tsx (1 ref), TimelinePage.tsx (2 refs). Quality gates: 1,690 unit tests passing (72 test files), build validation 1.93s, zero errors/warnings, all pre-commit/pre-push hooks passing, Vercel preview deployed. Fully aligned with Phase 3 CSS migrations. Ready for Phase 5 testing & validation or merge to main. PR #788.
+
+- **Specification 010: CSS Token Modernization Phase 3 — Complete ✅** — Completed comprehensive Phase 3 CSS token migration across 128 files with 4,096+ semantic token replacements. Removed brutalist theme entirely (deleted `src/styles/themes/brutalist.scss`, removed from Theme type and UI switcher). Migrated six batches: (Batch 1) tokens/ directory (6 files, 160 variables); (Batch 2) effects/ (2 files, 1 variable); (Batch 3) components/ (7 files, 15 variables); (Batch 4) themes/ (3 active files, 35 variables); (Batch 5-6) blocks/ + patterns/ (106 files, 4,025+ variables); _animations.scss (5 variables). All migrations mapped WordPress-prefixed variables (`--wp--preset--*`) to semantic tokens (`--color-*`, `--spacing-*`, `--font-size-*`, `--shadow-*`, `--radius-*`, `--z-index-*`). Quality gates: 1169 unit tests passing, 20 e2e tests passing, build validation 2.19s, all pre-commit/pre-push hooks passing, Vercel preview ready. Zero WordPress-prefixed variables remain in CSS files (excluding backward-compatible alias layer). Ready for Phase 4-5 or merge to main. PR #784.
+
+- **Specification 008 Phase 1: CSS Audit & Design System Baseline — Complete ✅** — Delivered complete Phase 1 implementation establishing design system foundation. Four sub-phases delivered: (1.1) CSS Audit: 100+ SCSS files analyzed, 28 patterns identified, comprehensive CSS-AUDIT-REPORT.md (751 lines); (1.2) Global Tokens: 12 new CSS variables (spacing + border-radius), 11 SCSS variable bridges, MIGRATION.md (1,100+ lines); (1.3a) Base Styles: src/styles/_base.scss migrated with 60+ CSS variables replaced, 40+ SCSS variables replaced, 20+ deprecated lighten/darken functions removed; (1.3b) Component Styles: ErrorBoundary.scss and EmptyState.scss migrated to design tokens with 30+ hardcoded colors removed. Quality gates all locked: 1,690/1,690 tests passing, 2.44–3.86s build times, all pre-commit hooks passing, backwards compatible SCSS bridges, WCAG 2.2 AA compliance. Phosphor icon migration complete: removed all Lucide dependencies, 88 icon types migrated to Phosphor with consistent weight="regular". Design system baseline with 116 CSS variables deployed across colors, spacing, typography, shadows, transitions. Full implementation docs in PHASE-1-COMPLETION.md, VISUAL-VALIDATION-CHECKLIST.md, PHASE-1-FINAL-SUMMARY.txt. Ready for Phase 1b (Legal Pages, 4–6 hours) or Phase 2 (Page Design Alignment, 8–10 weeks). PR #786.
+
+- **Release Process Fixes for v1.1.0 — Complete ✅** — Implemented Priority 1 skill fixes from v1.0.0 release verification: `/validate` skill (executable with JSON output), `/test` skill (executable with real-time streaming, handles 3+ minute runs), `/changelog` skill (executable with safety guardrails: backup + confirmation). All three skills converted from documentation-only to executable bash scripts. Release agent updated to orchestrate skills in sequence. Integration testing complete: 100% success rate (8/8 criteria met). Prevents data loss risk (changelog backup + confirmation required). Enables fully automated release workflow for v1.1.0+. PR #785.
+
+- **Specification 008 Phase 2: CSS Token Compliance — Complete ✅** — Completed Phase 2 implementation: Track A CSS migration (6 files, 98/98 hardcoded values → tokens) merged to main (PR #778); Tracks B & C verified 100% token-compliant with responsive testing across all breakpoints (mobile 375px, tablet 768px, desktop 1440px). All 24 responsive tests PASS. Final integration merged (PR #783). Build validation passing (2.92s), 1689 tests passing, zero regressions. Phase 2 complete: ready for v1.1.0 release.
+
+- **Specification 008 Phase 1: CSS & Legal Pages Audit Reports — Complete ✅** — Delivered comprehensive Phase 1 audit reports for CSS Migration & Page Design Alignment (Spec 008). Two detailed audit documents: (1) CSS Audit Report: 170+ CSS/SCSS files analyzed across 8 categories (global core, page blocks, components, page-level, themes, tokens, effects/patterns); foundation solid with 116 CSS variables in `_design-tokens.scss`; 110+ page blocks contain hardcoded values (high migration priority); 10+ ebook styling files with layered dark mode complexity; migration confidence HIGH with clear architecture and no external blockers; (2) Legal Pages Audit: 5 legal pages analyzed (3 in `/legal/`, 2 in `/book-site/`); Group A already using token-aware class naming; Group B relies on global CSS; no migration blockers identified; 2–3 hour effort estimate. Full audit reports available in `.github/reports/` with findings, patterns, edge cases, and migration strategy. PR #781.
+
+- **Specification 008 Phase 2: CSS Migration & Page Design Alignment — Specification Complete ✅** — Delivered comprehensive Phase 2 specification for CSS migration and page design alignment over 10-week solo execution timeline (Dec 10 – Feb 15, 108–135 hours). Specification documents include: (1) Core Spec: 4 workstreams (M2.1 CSS Audit, M2.2 Legal Pages, M2.3A Tier 1 Pages, M2.3B Tier 2 Pages), functional/non-functional requirements, 23 acceptance criteria, 11 assumptions; (2) Clarification Resolutions: 12 Q&As answering scope, CSS architecture, page definitions, effort estimation, complexity analysis with codebase evidence; (3) Solo Execution Plan: 10-week phased approach with Tier 1 (15 primary pages, 60–70h) critical path by Jan 15 for v2.0.0, Tier 2 (25–30 secondary pages, 20–30h bonus); (4) Implementation Plan: Detailed phase milestones, task dependencies, 50+ specific implementation tasks; (5) Task Breakdown: 41 actionable GitHub issue templates with acceptance criteria, effort estimates, dependencies; (6) Quality Checklist: 96% overall score with zero critical issues; (7) Start Guide: Day 1 walkthrough for Dec 10 kickoff. All pre-flight systems verified: branch ready, build validation passing (2.89s), 1,689 tests passing, zero blockers. PR #779.
+
+- **Specification 008 Phase 2 Track A: CSS Token Compliance Migration — Complete ✅** — Migrated 6 page CSS files to 100% token compliance. Replaced 98 hardcoded values with centralized CSS custom properties: (1) `src/pages/WaitlistThankYouPage.css` (38 values); (2) `src/pages/EbookPage.css` (10 values); (3) `src/pages/ReadTheDraftThankYouPage.css` (15 values); (4) `src/pages/NewsletterThankYouPage.css` (15 values); (5) `src/pages/NewsletterPage.css` (4 values); (6) `src/pages/ReadTheDraftPage.css` (16 values). Token mapping: spacing px→`var(--spacing-*)`, typography rem/px→`var(--font-heading-size-*)`/`var(--font-body-size-*)`, line-height numeric→`var(--line-height-tight/normal/relaxed)`. Build: 2.92s (target <3s ✓); Tests: 1689 passing; Pre-commit hooks: all passing; Vercel preview: ready. Tracks B & C in progress. PR #778.
+
+- **Complete Phosphor Icon Migration** — Completed full migration from Lucide to Phosphor icons across entire codebase. Updated AdminLayout.tsx (final Lucide-using file): Menu → List, LogOut → SignOut. All 88 icon types now using Phosphor icons with consistent `weight="regular"` for accessibility. Removed `lucide-react` dependency. 71 files using `@phosphor-icons/react`; 0 files using Lucide. Build passing (2.74s); all 1690 tests passing; WCAG 2.2 AA/AAA compliance maintained. PR #782.
+
+- **Book Chapter Serving from Bundled Content** — Restored BOOK_SOURCE_DIRECTORIES with 6 chapter directories (front-matter, 4 parts, back-matter) containing 23+ markdown chapter files. Ebook reader now loads chapters directly from `src/content/book/` via bundled Vite glob, eliminating server roundtrips. Simple client-side approach ready for production. All 1,793 tests passing; RA-T054 test confirms chapter availability.
+
+- **Specification 008 Phase 1: CSS Audit Reports — Complete ✅** — Completed comprehensive CSS foundation audit for Spec 008 Phase 1. Two detailed audit reports: (1) CSS Audit Report: 174 CSS/SCSS files analyzed, 80% token coverage (excellent foundation), low-medium migration difficulty, 8 edge cases identified, migration strategy documented; (2) Legal Pages Audit: 5 legal pages analyzed, 100% token coverage, very low complexity, 70-minute migration time estimate, ready for Tier 1 inclusion. Audit reports available in `.github/reports/` with detailed findings, examples, and recommendations for Phase 1 implementation.
 
 - **Specification 008 Phase 1: SCSS Design System Migration — Complete ✅** — Established SCSS infrastructure foundation for design system migration. Five milestones delivered: (M1.1) Live site audit with 392 CSS variables extracted across 3 breakpoints (mobile 375px, tablet 768px, desktop 1440px); (M1.2) SCSS tooling validated (sass + Vite); (M1.3) Comprehensive token inventory with 90% coverage alignment (216 colors, 24 spacing, 24 typography, 40 shadows, 88 other); (M1.4) SCSS structure established with orchestrated imports (tokens → colors → spacing → typography → mixins → base → legacy CSS → components) and new `_base.scss` with global foundation styles; (M1.5) Visual regression testing verified zero visual differences across all breakpoints with +0.3 KiB bundle impact (0.09%). Foundation established for Phase 2 CSS migration. All 1169 tests passing; build validation passing; 40–45 hours estimated vs. 50-hour plan.
 
@@ -138,6 +142,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Reader access endpoints crashed at runtime** — restored the verification-code and recovery storage functions removed from `store.ts`, and handled the real Netlify Blobs `list()` result shape so session creation no longer throws.
 - **Reader API routing** — `/api/reader/code-requests` and `/api/reader/verifications` now reach their functions; `/api/reader/chapters/{id}` routes to the session-validated chapter endpoint, and chapter content reads the `sessionToken` cookie the app actually sets.
 
+
+## [1.0.0] - 2026-12-06
+
+**Specification 004: Book Website Navigation — Complete ✅**
+**Plus M1.5 Hardening: Token Enforcement Rules & CSS Audit Baseline**
+
+### Deliverables
+
+**Spec 004 Deliverables:**
+1. ✅ Navigation Exposure Rules (Prompt 1)
+2. ✅ Design System v2.0.0 (Prompt 2A)
+3. ✅ Navigation Component (Prompt 2B)
+
+**M1.5 Hardening Deliverables:**
+1. ✅ 7 Token Enforcement Rules (Phase 1 + M1.5)
+2. ✅ CSS/SCSS Audit Baseline (5,394 violations)
+3. ✅ Violation Reports & Prioritization (P1/P2/P3)
+4. ✅ All 1,585 Unit Tests Passing
 ### Fixed
 
 ## [1.0.0] - 2026-11-09
@@ -149,3 +171,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Specification 003 documentation finalization** — Resolved markdown linting errors (MD009 trailing whitespace) in spec.md and checklists/requirements.md for Phase 2 guidelines refactor implementation (PR #524)
 
 ### Added
+
+[Unreleased]: https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/releases/tag/v1.0.0

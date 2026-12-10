@@ -2,10 +2,10 @@
 .video-player {
   position: relative;
   width: 100%;
-  border-radius: var(--wp--preset--border-radius--lg);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   background-color: #000;
-  box-shadow: var(--wp--preset--shadow--lg);
+  box-shadow: var(--shadow-lg);
 }
 
 .video-player:hover .video-player__controls {
@@ -53,7 +53,7 @@
   appearance: none;
   width: 12px;
   height: 12px;
-  background: var(--wp--preset--color--neon-pink);
+  background: var(--color-neon-pink);
   border-radius: 50%;
   cursor: pointer;
 }
@@ -87,7 +87,7 @@
 
 .video-player__btn:hover {
   transform: scale(1.1);
-  color: var(--wp--preset--color--neon-pink);
+  color: var(--color-neon-pink);
 }
 
 .video-player__btn svg {
@@ -152,8 +152,8 @@
 }
 
 .video-player__overlay-btn:hover .video-player__play-icon {
-  background-color: var(--wp--preset--color--neon-pink);
-  border-color: var(--wp--preset--color--neon-pink);
+  background-color: var(--color-neon-pink);
+  border-color: var(--color-neon-pink);
   transform: scale(1.1);
 }
 
@@ -170,7 +170,7 @@
 
 .video-player__title {
   color: #fff;
-  font-family: var(--wp--preset--font-family--brand-heading);
+  font-family: var(--font-family--brand-heading);
   font-size: 1.125rem;
   font-weight: 600;
   text-shadow: 0 2px var(--spacing-xs) rgb(0 0 0 / 50%);
@@ -198,11 +198,11 @@
   width: 100%;
   height: 100%;
   border: none;
-  border-radius: var(--wp--preset--border-radius--lg);
+  border-radius: var(--radius-lg);
 }
 
 .dark .video-player--embed {
-  box-shadow: var(--wp--preset--shadow--neon-md);
+  box-shadow: var(--shadow--neon-md);
 }
 
 /* Lightbox variant — maximise space */

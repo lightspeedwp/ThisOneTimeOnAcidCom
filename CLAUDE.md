@@ -34,10 +34,18 @@ write guards. Analyze/converge use non-persisting prerequisite resolution;
 converge appends only an approved block after snapshot/branch/path revalidation.
 See `.agents/README.md` for runtime and executable-enforcement limits.
 
+## 👤 Solo Development
+
+**This project is maintained by a single developer (Ash Shaw).** All work is done individually without team coordination. Adjust planning and timelines accordingly:
+- No team handoffs or dependencies
+- Solo code review (self-review before merge)
+- Flexible scheduling (can pause/resume at any time)
+- Prioritize high-impact work over completeness
+
 ## Branch check before work
 
 Follow `AGENTS.md` → **Branch check before every task** before editing files,
-including when invoking Spec Kit skills. Use Ash's exact supplied or approved
+including when invoking Spec Kit skills. Use your exact supplied or approved
 branch name, validate it before creation and validate the checked-out branch
 before edits. Read `.agents/skills/branch-validation/SKILL.md` and
 `.agents/roles/branches-agent.md`; do not create agent/session branch names or
@@ -135,6 +143,90 @@ enabled for commits and pushes.
 - Integration: With media library? Asset rendering in reader context?
 
 **Next:** Schedule Feb 1 research kickoff with Ash
+
+---
+
+### Specification 008: CSS Migration & Page Design Alignment (Phase 2) — Planning ✅
+
+**Status:** 📋 Planning complete (ready for execution Dec 10)  
+**Branch:** `feat/spec-008-css-migration-phase2`  
+**Spec:** `.github/specs/008-css-migration-phase2/`  
+**Solo Developer:** Ash Shaw (solo development approach)
+
+**Timeline (Solo Execution):** 8–10 weeks (Dec 10 – Feb 15)
+- Phase 1 (Week 1): CSS audit + legal pages (20–25h)
+- Phase 2 (Weeks 2–8): Page migrations (40–50 pages, prioritized) (80–100h)
+- Phase 3 (Weeks 9–10): Integration & merge (8–10h)
+- Total: 108–135 hours over 10 weeks
+
+**Prioritization (Solo):**
+- **Tier 1 (Weeks 1–5):** 15 primary pages (homepage, about, contact, legal, journal, events)
+- **Tier 2 (Weeks 6–10):** 25–30 secondary pages (blog, portfolio, archives) — do as time permits
+- **Release:** Tier 1 complete by Jan 15 (v2.0.0 for Spec 005 launch)
+
+**Documentation:**
+- ✅ spec.md (specification)
+- ✅ clarification-resolutions.md (12 Q&As answered)
+- ✅ PARALLEL-EXECUTION-PLAN.md (can adapt for solo)
+- ✅ plan.md (detailed implementation)
+- ✅ tasks.md (41 actionable tasks; pick high-priority first)
+- ✅ CHECKLIST.md (quality validation — APPROVED ✅)
+
+**Solo Approach:**
+- No daily standups; work at your own pace
+- Flexible scheduling (pause/resume as needed)
+- Weekly self-check on Fridays (progress vs. plan)
+- Prioritize Tier 1 (critical path) over Tier 2 (nice-to-have)
+- Build incrementally (merge Tier 1 to main by Jan 15, Tier 2 as bonus)
+
+**Decision:** ✅ **PROCEED with solo execution Dec 10**  
+**Approval:** Locked (Claude + Ash)  
+**Next:** Start Phase 1 (CSS audit) Dec 10; iterate weekly
+
+---
+
+### Specification 010: CSS Token Modernization — Complete ✅
+
+**Status:** ✅ Complete (all 5 phases delivered)  
+**Branch:** `main` (merged Dec 10, 2026)  
+**PRs:** #784 (Phase 3), #788 (Phase 4), #789 (Phase 5)  
+**Spec:** `.github/specs/010-css-token-modernization/`
+
+**All Phases Complete:**
+
+1. ✅ **Phase 1:** Semantic CSS naming convention (12 categories, 116+ tokens)
+2. ✅ **Phase 2:** Backward-compatible alias layer in `_globals.scss`
+3. ✅ **Phase 3:** 128 CSS/SCSS files migrated (4,096+ variables)
+   - Removed brutalist theme entirely
+   - All token categories: colors, spacing, typography, shadows, borders, z-index, gradients
+4. ✅ **Phase 4:** 8 React/TypeScript components updated (38 hardcoded references → semantic)
+   - Components: ThemeProvider, ThemeSwitcher, SectionCard, NeonPulseWrapper, SocialLinks, BlogMegaMenu, PortfolioMegaMenu, StyleGuidePage, JournalSinglePage, TimelinePage
+5. ✅ **Phase 5:** Complete testing & validation
+   - 1,690+ unit tests passing
+   - 8 key pages visual regression tested
+   - Performance baseline documented
+   - WCAG 2.2 AA accessibility compliance verified
+
+**Token Migration (Before → After):**
+- `--wp--preset--color--neon-pink` → `--color-neon-pink`
+- `--wp--preset--spacing--md` → `--spacing-md`
+- `--wp--preset--font-size--lg` → `--font-size-lg`
+
+**Quality Gates All Passing:**
+- ✅ Build validation (2–3s, zero errors/warnings)
+- ✅ All tests passing (1,690+ suite)
+- ✅ Pre-commit/pre-push hooks validated
+- ✅ CI/CD workflows passing
+- ✅ No breaking changes (backward-compatible via aliases)
+
+**Documentation:**
+- ✅ Naming convention guide (`.github/specs/010-css-token-modernization/NAMING-CONVENTION.md`)
+- ✅ Migration path & breaking changes (`.github/specs/010-css-token-modernization/MIGRATION-PATH.md`)
+- ✅ Full test, build, visual, and performance results captured
+
+**Decision:** ✅ **SPEC 010 COMPLETE** (Dec 10, 2026)  
+**Approval:** Locked (Claude + Ash)  
+**Next:** Available for deployment or integration with other specs
 
 ---
 

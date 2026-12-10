@@ -5,42 +5,42 @@
 
 /* ── Hero ── */
 .gear-page__hero {
-  padding: var(--wp--preset--spacing--fluid-2xl) 0;
-  background-color: var(--wp--preset--color--atomic-black);
+  padding: var(--spacing--fluid-2xl) 0;
+  background-color: var(--color--atomic-black);
   background-size: cover;
   background-position: center;
 }
 
 /* ── Content ── */
 .gear-page__content {
-  padding-bottom: var(--wp--preset--spacing--fluid-xl);
+  padding-bottom: var(--spacing--fluid-xl);
 }
 
 /* ── Category grid ── */
 .gear-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: var(--wp--preset--spacing--fluid-xl);
-  padding: var(--wp--preset--spacing--fluid-xl);
+  gap: var(--spacing--fluid-xl);
+  padding: var(--spacing--fluid-xl);
 }
 
 .gear-category-card {
   background: rgb(15 15 15 / 60%);
   backdrop-filter: blur(10px);
-  border: 1px solid var(--wp--preset--color--neutral-800);
-  border-radius: var(--wp--preset--border-radius--xl);
-  padding: var(--wp--preset--spacing--fluid-lg);
+  border: 1px solid var(--color-gray-800);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing--fluid-lg);
   transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
 .gear-category-card:hover {
   transform: translateY(-5px);
-  border-color: var(--wp--preset--color--neon-cyan);
+  border-color: var(--color-neon-cyan);
   box-shadow: 0 0 20px rgb(0 255 255 / 10%);
 }
 
 .gear-category-header {
-  margin-bottom: var(--wp--preset--spacing--fluid-lg);
+  margin-bottom: var(--spacing--fluid-lg);
   text-align: center;
 }
 
@@ -52,8 +52,8 @@
   height: 64px;
   background: rgb(0 255 255 / 10%);
   border-radius: 50%;
-  margin-bottom: var(--wp--preset--spacing--fluid-sm);
-  color: var(--wp--preset--color--neon-cyan);
+  margin-bottom: var(--spacing--fluid-sm);
+  color: var(--color-neon-cyan);
 }
 
 .gear-item-list {
@@ -66,7 +66,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: var(--wp--preset--spacing--fluid-sm) 0;
+  padding: var(--spacing--fluid-sm) 0;
   border-bottom: 1px solid rgb(255 255 255 / 10%);
 }
 
@@ -81,18 +81,18 @@
 
 .gear-item__name {
   font-weight: 600;
-  color: var(--wp--preset--color--white);
+  color: var(--color-white);
 }
 
 .gear-item__desc {
   font-size: 0.85em;
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
 }
 
 .gear-item__usage {
   font-size: 0.85em;
   font-weight: 500;
-  color: var(--wp--preset--color--neon-green);
+  color: var(--color-neon-green);
   background: rgb(0 255 0 / 10%);
   padding: 2px var(--spacing-sm);
   border-radius: var(--spacing-xs);
@@ -103,24 +103,24 @@
 
 /* ── Section headers (shared) ── */
 .gear-page__section-title {
-  margin-bottom: var(--wp--preset--spacing--fluid-xs);
+  margin-bottom: var(--spacing--fluid-xs);
 }
 
 .gear-page__section-desc {
-  margin-bottom: var(--wp--preset--spacing--fluid-lg);
+  margin-bottom: var(--spacing--fluid-lg);
   max-width: 640px;
 }
 
 /* ── Brands section ── */
 .gear-page__brands {
-  padding: var(--wp--preset--spacing--fluid-2xl) var(--wp--preset--spacing--fluid-xl);
+  padding: var(--spacing--fluid-2xl) var(--spacing--fluid-xl);
   border-top: 1px solid rgb(255 255 255 / 6%);
 }
 
 .gear-brands-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--wp--preset--spacing--fluid-lg);
+  gap: var(--spacing--fluid-lg);
 }
 
 @media (width >= 600px) {
@@ -137,44 +137,44 @@
 
 .gear-brand-card {
   background: rgb(15 15 15 / 60%);
-  border: 1px solid var(--wp--preset--color--neutral-800);
-  border-radius: var(--wp--preset--border-radius--xl);
-  padding: var(--wp--preset--spacing--fluid-lg);
+  border: 1px solid var(--color-gray-800);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing--fluid-lg);
   display: flex;
   flex-direction: column;
   transition: border-color 0.3s ease, transform 0.3s ease;
 }
 
 .gear-brand-card:hover {
-  border-color: var(--wp--preset--color--neon-orange);
+  border-color: var(--color--neon-orange);
   transform: translateY(-3px);
   box-shadow: 0 0 20px rgb(255 140 0 / 8%);
 }
 
 .gear-brand-card__name {
-  color: var(--wp--preset--color--neon-orange);
+  color: var(--color--neon-orange);
   margin-bottom: 2px;
 }
 
 .gear-brand-card__tagline {
-  color: var(--wp--preset--color--neutral-500);
+  color: var(--color-gray-500);
   font-style: italic;
   font-size: 0.82rem;
-  margin-bottom: var(--wp--preset--spacing--fluid-sm);
+  margin-bottom: var(--spacing--fluid-sm);
 }
 
 .gear-brand-card__specialty {
-  color: var(--wp--preset--color--neutral-300);
+  color: var(--color-gray-300);
   font-size: 0.9rem;
   line-height: 1.6;
-  margin-bottom: var(--wp--preset--spacing--fluid-md);
+  margin-bottom: var(--spacing--fluid-md);
 }
 
 .gear-brand-card__featured {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
   font-size: 0.85rem;
   line-height: 1.5;
-  padding-top: var(--wp--preset--spacing--fluid-sm);
+  padding-top: var(--spacing--fluid-sm);
   border-top: 1px solid rgb(255 255 255 / 6%);
   margin-top: auto;
   display: flex;
@@ -183,27 +183,27 @@
 }
 
 .gear-brand-card__star {
-  color: var(--wp--preset--color--neon-yellow);
+  color: var(--color-neon-yellow);
   flex-shrink: 0;
   margin-top: 2px;
 }
 
 .gear-brand-card__link {
   display: inline-block;
-  margin-top: var(--wp--preset--spacing--fluid-sm);
-  color: var(--wp--preset--color--neon-cyan);
+  margin-top: var(--spacing--fluid-sm);
+  color: var(--color-neon-cyan);
   font-size: 0.82rem;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .gear-brand-card__link:hover {
-  color: var(--wp--preset--color--white);
+  color: var(--color-white);
 }
 
 /* ── Kit wisdom ── */
 .gear-page__wisdom {
-  padding: var(--wp--preset--spacing--fluid-2xl) var(--wp--preset--spacing--fluid-xl);
+  padding: var(--spacing--fluid-2xl) var(--spacing--fluid-xl);
   border-top: 1px solid rgb(255 255 255 / 6%);
 }
 
@@ -218,9 +218,9 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: var(--wp--preset--spacing--fluid-sm) 0;
+  padding: var(--spacing--fluid-sm) 0;
   border-bottom: 1px solid rgb(255 255 255 / 6%);
-  color: var(--wp--preset--color--neutral-300);
+  color: var(--color-gray-300);
   line-height: 1.6;
 }
 
@@ -229,14 +229,14 @@
 }
 
 .gear-wisdom-bullet {
-  color: var(--wp--preset--color--neon-cyan);
+  color: var(--color-neon-cyan);
   flex-shrink: 0;
   margin-top: var(--spacing-xs);
 }
 
 /* ── Resources CTA ── */
 .gear-page__cta {
-  padding: var(--wp--preset--spacing--fluid-xl);
+  padding: var(--spacing--fluid-xl);
 }
 
 .gear-cta-card {
@@ -245,9 +245,9 @@
   justify-content: space-between;
   text-decoration: none;
   background: rgb(0 255 65 / 6%);
-  border: 1px solid var(--wp--preset--color--neon-green);
-  border-radius: var(--wp--preset--border-radius--xl);
-  padding: var(--wp--preset--spacing--fluid-lg) var(--wp--preset--spacing--fluid-xl);
+  border: 1px solid var(--color-neon-green);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing--fluid-lg) var(--spacing--fluid-xl);
   transition: background 0.3s ease, transform 0.3s ease;
 }
 
@@ -261,20 +261,20 @@
 }
 
 .gear-cta-card__title {
-  color: var(--wp--preset--color--neon-green);
-  margin-bottom: var(--wp--preset--spacing--fluid-xs);
+  color: var(--color-neon-green);
+  margin-bottom: var(--spacing--fluid-xs);
 }
 
 .gear-cta-card__description {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
   font-size: 0.9rem;
   line-height: 1.5;
   max-width: 560px;
 }
 
 .gear-cta-card__arrow {
-  color: var(--wp--preset--color--neon-green);
-  margin-left: var(--wp--preset--spacing--fluid-md);
+  color: var(--color-neon-green);
+  margin-left: var(--spacing--fluid-md);
   transition: transform 0.2s ease;
   flex-shrink: 0;
 }

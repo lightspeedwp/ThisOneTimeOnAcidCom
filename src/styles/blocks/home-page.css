@@ -1,14 +1,14 @@
 /* Home Page Styles */
 
 /* ════════════════════════════════════════════════════════════
-   HOMEPAGE SECTION PADDING — Standard Fluid Values
-   Vertical:   clamp(3rem, 1.5rem + 4vw, 5rem)     → var(--spacing-2xl) – 80px
-   Horizontal: clamp(1.5rem, 1.35rem + 0.714vw, 2rem) → var(--spacing-lg) – var(--spacing-xl)
+   HOMEPAGE SECTION PADDING — Design System Tokens
+   Vertical:   var(--spacing-2xl) (48px)
+   Horizontal: var(--spacing-lg) (24px)
    ════════════════════════════════════════════════════════════ */
 
 /* Standard padding for all content sections between hero and footer */
 .home-page-layout > section:not(.hero) {
-  padding: clamp(3rem, 1.5rem + 4vw, 5rem) clamp(1.5rem, 1.35rem + 0.714vw, 2rem);
+  padding: var(--spacing-2xl) var(--spacing-lg);
 }
 
 /* Remove redundant padding from inner container wrappers */
@@ -26,7 +26,7 @@
 .home-page-layout > section:not(.hero) > .testimonials-section__container {
   display: flex;
   flex-direction: column;
-  gap: var(--wp--preset--spacing--block-gap);
+  gap: var(--spacing--block-gap);
 }
 
 /* ── WhySection ── Reset child margins → parent gap handles spacing */
@@ -101,7 +101,7 @@
 .home-page-layout .festival-countdown__cta-section {
   display: flex;
   flex-direction: column;
-  gap: var(--wp--preset--spacing--block-gap);
+  gap: var(--spacing--block-gap);
 }
 
 /* ── InstagramFeed ── */
@@ -114,7 +114,7 @@
 }
 
 .home-page-layout .instagram-feed__header-col {
-  gap: var(--wp--preset--spacing--block-gap);
+  gap: var(--spacing--block-gap);
 }
 
 /* ── UVMakeupSection ── */
@@ -142,12 +142,12 @@
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  padding: var(--wp--preset--spacing--fluid-lg);
+  padding: var(--spacing--fluid-lg);
 }
 
 .homepage-loading__content {
   width: 100%;
-  max-width: var(--wp--preset--layout--content);
+  max-width: var(--layout--content);
   margin: 0 auto;
 }
 
@@ -157,27 +157,27 @@
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  padding: var(--wp--preset--spacing--fluid-lg);
+  padding: var(--spacing--fluid-lg);
 }
 
 .homepage-error__content {
   text-align: center;
-  max-width: var(--wp--preset--layout--content);
+  max-width: var(--layout--content);
 }
 
 .homepage-error__icon-wrapper {
-  margin-bottom: var(--wp--preset--spacing--fluid-lg);
+  margin-bottom: var(--spacing--fluid-lg);
 }
 
 .homepage-error__icon {
   font-size: 3rem;
-  margin-bottom: var(--wp--preset--spacing--fluid-md);
+  margin-bottom: var(--spacing--fluid-md);
 }
 
 .homepage-error__actions {
   display: flex;
   justify-content: center;
-  gap: var(--wp--preset--spacing--fluid-md);
+  gap: var(--spacing--fluid-md);
 }
 
 /* Hero Actions */
@@ -190,38 +190,38 @@
 /* Loading Toast */
 .loading-toast {
   position: fixed;
-  bottom: var(--wp--preset--spacing--fluid-lg);
-  right: var(--wp--preset--spacing--fluid-lg);
-  z-index: var(--wp--preset--z-index--toast);
+  bottom: var(--spacing--fluid-lg);
+  right: var(--spacing--fluid-lg);
+  z-index: var(--z-index--toast);
   animation: slideIn 0.3s ease-out;
 }
 
 .loading-toast__inner {
-  background-color: var(--wp--preset--color--neutral-900);
+  background-color: var(--color-gray-900);
   color: #fff;
-  padding: var(--wp--preset--spacing--fluid-sm) var(--wp--preset--spacing--fluid-md);
-  border-radius: var(--wp--preset--border-radius--full);
-  box-shadow: var(--wp--preset--shadow--card);
+  padding: var(--spacing--fluid-sm) var(--spacing--fluid-md);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
 }
 
 .dark .loading-toast__inner {
-  background-color: var(--wp--preset--color--neutral-800);
-  border: 1px solid var(--wp--preset--color--neutral-700);
+  background-color: var(--color-gray-800);
+  border: 1px solid var(--color-gray-700);
 }
 
 .loading-toast__content {
   display: flex;
   align-items: center;
-  gap: var(--wp--preset--spacing--fluid-sm);
-  font-size: var(--wp--preset--font-size--100);
+  gap: var(--spacing--fluid-sm);
+  font-size: var(--font-size-xs);
   font-weight: 500;
 }
 
 .loading-spinner {
   width: 1rem;
   height: 1rem;
-  border: 2px solid rgb(255 255 255 / 30%);
-  border-top-color: #fff;
+  border: 2px solid rgb(246 242 235 / 30%);
+  border-top-color: var(--color-warm-cream);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -230,5 +230,5 @@
 
 /* Hero Scroll Arrow Override */
 .hero__scroll-arrow {
-  margin-top: var(--wp--preset--spacing--fluid-xl);
+  margin-top: var(--spacing--fluid-xl);
 }

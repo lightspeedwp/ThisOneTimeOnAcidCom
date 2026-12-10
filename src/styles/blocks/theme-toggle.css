@@ -19,7 +19,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--wp--preset--color--neon-pink);  /* Neon pink border for visibility */
+  border: 2px solid var(--color-neon-pink);  /* Neon pink border for visibility */
   background-color: #FFF;
   color: #0F0F0F;  /* Dark text for contrast */
   cursor: pointer;
@@ -33,19 +33,19 @@
 .dark .theme-toggle {
   background-color: rgb(15 15 15 / 80%);
   border-color: rgb(255 16 240 / 40%);  /* Neon pink border */
-  color: var(--wp--preset--color--neon-pink);
+  color: var(--color-neon-pink);
   box-shadow: 0 0 12px rgb(255 16 240 / 20%);
 }
 
 /* ── Hover States ── */
 .theme-toggle:hover {
   transform: rotate(15deg) scale(1.05);
-  border-color: var(--wp--preset--color--neon-pink);
+  border-color: var(--color-neon-pink);
   box-shadow: 0 0 20px rgb(255 16 240 / 30%);
 }
 
 .dark .theme-toggle:hover {
-  border-color: var(--wp--preset--color--neon-yellow);
+  border-color: var(--color-neon-yellow);
   background-color: rgb(15 15 15 / 95%);
   box-shadow: 
     0 0 20px rgb(255 16 240 / 40%),
@@ -55,16 +55,16 @@
 /* ── Focus State ── */
 .theme-toggle:focus {
   outline: none;
-  box-shadow: 0 0 0 3px var(--wp--preset--color--neon-pink);
+  box-shadow: 0 0 0 3px var(--color-neon-pink);
 }
 
 .theme-toggle:focus-visible {
-  outline: 3px solid var(--wp--preset--color--neon-pink);
+  outline: 3px solid var(--color-neon-pink);
   outline-offset: 2px;
 }
 
 .dark .theme-toggle:focus-visible {
-  outline-color: var(--wp--preset--color--neon-yellow);
+  outline-color: var(--color-neon-yellow);
   box-shadow: 0 0 20px rgb(244 255 60 / 50%);
 }
 
@@ -85,20 +85,20 @@
 }
 
 .theme-toggle:hover .theme-toggle__icon--sun {
-  color: var(--wp--preset--color--neon-yellow);
-  filter: drop-shadow(0 0 var(--spacing-sm) var(--wp--preset--color--neon-yellow));
+  color: var(--color-neon-yellow);
+  filter: drop-shadow(0 0 var(--spacing-sm) var(--color-neon-yellow));
   transform: rotate(45deg) scale(1.1);
 }
 
 /* Moon Icon (Dark Mode) */
 .theme-toggle__icon--moon {
-  color: var(--wp--preset--color--neon-pink);
-  filter: drop-shadow(0 0 var(--spacing-xs) var(--wp--preset--color--neon-pink));
+  color: var(--color-neon-pink);
+  filter: drop-shadow(0 0 var(--spacing-xs) var(--color-neon-pink));
 }
 
 .dark .theme-toggle:hover .theme-toggle__icon--moon {
-  color: var(--wp--preset--color--neon-yellow);
-  filter: drop-shadow(0 0 var(--spacing-sm) var(--wp--preset--color--neon-yellow));
+  color: var(--color-neon-yellow);
+  filter: drop-shadow(0 0 var(--spacing-sm) var(--color-neon-yellow));
   transform: scale(1.1);
 }
 

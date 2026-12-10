@@ -89,73 +89,73 @@ export function StyleGuidePage() {
   var colorPalette: ColorSwatch[] = [
     {
       name: 'Atomic Black',
-      variable: '--wp--preset--color--atomic-black',
+      variable: '--color-atomic-black',
       hex: '#0F0F0F',
       description: 'Primary background color for dark mode'
     },
     {
       name: 'Dark Charcoal',
-      variable: '--wp--preset--color--dark-charcoal',
+      variable: '--color-dark-charcoal',
       hex: '#12121A',
       description: 'Secondary background for panels'
     },
     {
       name: 'Dark Panel',
-      variable: '--wp--preset--color--dark-panel',
+      variable: '--color-dark-panel',
       hex: '#171722',
       description: 'Elevated surface background'
     },
     {
       name: 'Neon Pink',
-      variable: '--wp--preset--color--neon-pink',
+      variable: '--color-neon-pink',
       hex: '#FF10F0',
       description: 'Primary brand color - main CTAs and accents'
     },
     {
       name: 'Neon Yellow',
-      variable: '--wp--preset--color--neon-yellow',
+      variable: '--color-neon-yellow',
       hex: '#F4FF3C',
       description: 'Secondary accent - highlights and warnings'
     },
     {
       name: 'Neon Magenta',
-      variable: '--wp--preset--color--neon-magenta',
+      variable: '--color-neon-magenta',
       hex: '#D4008C',
       description: 'Gradient accent color'
     },
     {
       name: 'UV Violet',
-      variable: '--wp--preset--color--uv-violet',
+      variable: '--color-uv-violet',
       hex: '#8A63FF',
       description: 'Tertiary accent - special highlights'
     },
     {
       name: 'Text Light',
-      variable: '--wp--preset--color--text-light',
+      variable: '--color-text-light',
       hex: '#F6F2EB',
       description: 'Primary text color in dark mode'
     },
     {
       name: 'Text Muted',
-      variable: '--wp--preset--color--text-muted',
+      variable: '--color-text-muted',
       hex: '#CFC7BB',
       description: 'Secondary text - less emphasis'
     },
     {
       name: 'Text Fine',
-      variable: '--wp--preset--color--text-fine',
+      variable: '--color-text-fine',
       hex: '#9C9488',
       description: 'Tertiary text - minimal emphasis'
     },
     {
       name: 'Light Gray',
-      variable: '--wp--preset--color--light-gray',
+      variable: '--color-light-gray',
       hex: '#F0F0F0',
       description: 'Light mode background'
     },
     {
       name: 'Lighter Gray',
-      variable: '--wp--preset--color--lighter-gray',
+      variable: '--color-lighter-gray',
       hex: '#FAFAFA',
       description: 'Light mode elevated background'
     },

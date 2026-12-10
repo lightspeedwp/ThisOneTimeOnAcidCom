@@ -48,14 +48,14 @@
 
 /* Text Styles inside SVG */
 .logo__text-brand {
-  font-family: var(--wp--preset--font-family--brand-title);
+  font-family: var(--font-family--brand-title);
   font-weight: 700;
   font-size: 140px;
   fill: #fff;
 }
 
 .logo__text-tagline {
-  font-family: var(--wp--preset--font-family--brand-body);
+  font-family: var(--font-family--brand-body);
   font-weight: 400;
   font-size: var(--spacing-xl);
   letter-spacing: 0.4em;

@@ -6,10 +6,10 @@
 
 /* Card Container */
 .slider-card {
-  background-color: var(--wp--preset--color--base);
-  border-radius: var(--wp--preset--border-radius--lg);
+  background-color: var(--color--base);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: var(--wp--preset--shadow--card);
+  box-shadow: var(--shadow-md);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   border: 1px solid var(--border);
   display: flex;
@@ -28,7 +28,7 @@
 
 .slider-card:hover {
   transform: translateY(-var(--spacing-xs));
-  box-shadow: var(--wp--preset--shadow--card-hover);
+  box-shadow: var(--shadow-md-hover);
 }
 
 .dark .slider-card:hover {
@@ -37,8 +37,8 @@
 }
 
 .slider-card:focus-visible {
-  box-shadow: var(--wp--preset--shadow--focus-ring-strong);
-  border-color: var(--wp--preset--color--neon-purple);
+  box-shadow: var(--shadow--focus-ring-strong);
+  border-color: var(--color-cyberpunk-purple);
 }
 
 /* ==========================================================================
@@ -51,7 +51,7 @@
   overflow: hidden;
   background-size: cover;
   background-position: center;
-  background-color: var(--wp--preset--color--neutral-200);
+  background-color: var(--color-gray-200);
 }
 
 /* Video Overlay */
@@ -88,7 +88,7 @@
   transform: scale(1.1);
   background-color: rgb(255 255 255 / 30%);
   border-color: #fff;
-  box-shadow: var(--wp--preset--shadow--neon-purple);
+  box-shadow: var(--shadow--neon-purple);
 }
 
 .slider-card__play-icon {
@@ -110,7 +110,7 @@
   backdrop-filter: blur(var(--spacing-xs));
   color: #fff;
   padding: var(--spacing-xs) 12px;
-  border-radius: var(--wp--preset--border-radius--full);
+  border-radius: var(--radius-full);
   font-size: 0.6875rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -128,7 +128,7 @@
 .slider-card__category.clickable:hover {
   transform: scale(1.05);
   filter: brightness(1.2);
-  box-shadow: var(--wp--preset--shadow--neon-sm);
+  box-shadow: var(--shadow--neon-sm);
 }
 
 /* ==========================================================================
@@ -168,7 +168,7 @@
 }
 
 .slider-card__nav-btn:hover {
-  background-color: var(--wp--preset--color--neon-purple);
+  background-color: var(--color-cyberpunk-purple);
   transform: translateY(-50%) scale(1.1);
   box-shadow: 0 0 10px rgb(190 0 254 / 50%);
 }
@@ -190,7 +190,7 @@
   transform: translateX(-50%);
   background-color: rgb(0 0 0 / 60%);
   padding: 0.25rem 0.75rem;
-  border-radius: var(--wp--preset--border-radius--full);
+  border-radius: var(--radius-full);
   color: #fff;
   font-size: 0.75rem;
   font-weight: 500;
@@ -238,9 +238,9 @@
 }
 
 .slider-card__dot--active {
-  background-color: var(--wp--preset--color--neon-pink);
+  background-color: var(--color-neon-pink);
   transform: scale(1.2);
-  box-shadow: var(--wp--preset--shadow--neon-pink-dot);
+  box-shadow: var(--shadow--neon-pink-dot);
 }
 
 .slider-card__dot--inactive {
@@ -255,7 +255,7 @@
   background-color: rgb(0 0 0 / 60%);
   color: #fff;
   padding: 0.25rem 0.5rem;
-  border-radius: var(--wp--preset--border-radius--md);
+  border-radius: var(--radius-md);
   font-size: 0.75rem;
   font-weight: 600;
   opacity: 0;
@@ -277,13 +277,13 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: var(--wp--preset--spacing--fluid-xs);
+  gap: var(--spacing--fluid-xs);
 }
 
 /* Title — brand heading */
 .slider-card__title {
-  font-family: var(--wp--preset--font-family--brand-heading);
-  font-size: var(--wp--preset--font-size--400, 1.25rem);
+  font-family: var(--font-family--brand-heading);
+  font-size: var(--font-size-lg, 1.25rem);
   font-weight: 700;
   margin: 0;
   color: var(--foreground);
@@ -296,10 +296,10 @@
 
 /* Subtitle / tagline — uppercase accent */
 .slider-card__subtitle {
-  font-family: var(--wp--preset--font-family--brand-body);
-  font-size: var(--wp--preset--font-size--100, 0.75rem);
+  font-family: var(--font-family--brand-body);
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 600;
-  color: var(--wp--preset--color--neutral-500);
+  color: var(--color-gray-500);
   margin: 0;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -307,7 +307,7 @@
 }
 
 .dark .slider-card__subtitle {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
 }
 
 /* ==========================================================================
@@ -316,7 +316,7 @@
    ========================================================================== */
 .slider-card__footer {
   margin-top: auto;
-  padding-top: var(--wp--preset--spacing--fluid-xs);
+  padding-top: var(--spacing--fluid-xs);
   border-top: 1px solid var(--border);
 }
 
@@ -336,15 +336,15 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--wp--preset--font-family--brand-body);
-  font-size: var(--wp--preset--font-size--100, 0.75rem);
+  font-family: var(--font-family--brand-body);
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 500;
-  color: var(--wp--preset--color--neon-pink-text);
+  color: var(--color-neon-pink-text);
   white-space: nowrap;
 }
 
 .dark .slider-card__date {
-  color: var(--wp--preset--color--neon-pink);
+  color: var(--color-neon-pink);
   text-shadow: 0 0 10px rgb(255 16 240 / 35%);
 }
 
@@ -360,16 +360,16 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  font-family: var(--wp--preset--font-family--brand-body);
-  font-size: var(--wp--preset--font-size--100, 0.75rem);
+  font-family: var(--font-family--brand-body);
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 600;
   background: transparent;
-  color: var(--wp--preset--color--neon-purple-text);
-  border: 1.5px solid var(--wp--preset--color--neon-purple);
+  color: var(--color-cyberpunk-purple-text);
+  border: 1.5px solid var(--color-cyberpunk-purple);
   -webkit-text-fill-color: initial;
   background-clip: border-box;
   padding: 6px var(--spacing-md);
-  border-radius: var(--wp--preset--border-radius--full);
+  border-radius: var(--radius-full);
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   white-space: nowrap;
@@ -377,22 +377,22 @@
 }
 
 .dark .slider-card__action-btn {
-  color: var(--wp--preset--color--neon-purple);
-  border-color: var(--wp--preset--color--neon-purple);
+  color: var(--color-cyberpunk-purple);
+  border-color: var(--color-cyberpunk-purple);
   box-shadow: 0 0 10px rgb(190 0 254 / 20%);
 }
 
 .slider-card__action-btn:hover {
   filter: none;
-  background-color: var(--wp--preset--color--neon-purple);
+  background-color: var(--color-cyberpunk-purple);
   color: #fff;
-  border-color: var(--wp--preset--color--neon-purple);
+  border-color: var(--color-cyberpunk-purple);
   transform: translateY(-2px);
-  box-shadow: var(--wp--preset--shadow--action-btn-hover);
+  box-shadow: var(--shadow--action-btn-hover);
 }
 
 .dark .slider-card__action-btn:hover {
-  box-shadow: var(--wp--preset--shadow--action-btn-glow);
+  box-shadow: var(--shadow--action-btn-glow);
 }
 
 .slider-card__action-icon {

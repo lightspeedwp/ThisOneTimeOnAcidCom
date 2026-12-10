@@ -4,7 +4,7 @@
 
 /* Grid mode — blockGap between cards */
 .rgs-grid {
-  gap: var(--wp--preset--spacing--block-gap);
+  gap: var(--spacing--block-gap);
 }
 
 .rgs-grid-item {
@@ -22,18 +22,18 @@
   top: 50%;
   transform: translateY(-50%);
   z-index: 10;
-  background-color: var(--wp--preset--color--base);
-  border: 1px solid var(--wp--preset--color--neutral-200);
+  background-color: var(--color--base);
+  border: 1px solid var(--color-gray-200);
   border-radius: 50%;
   width: 3rem;
   height: 3rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--wp--preset--color--neutral-700);
+  color: var(--color-gray-700);
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: var(--wp--preset--shadow--md);
+  box-shadow: var(--shadow-md);
 }
 
 .dark .rgs-nav-button {
@@ -44,8 +44,8 @@
 }
 
 .rgs-nav-button:hover:not(:disabled) {
-  background-color: var(--wp--preset--color--neon-purple);
-  border-color: var(--wp--preset--color--neon-purple);
+  background-color: var(--color-cyberpunk-purple);
+  border-color: var(--color-cyberpunk-purple);
   color: #fff;
 }
 
@@ -82,8 +82,8 @@
 /* Slider Viewport */
 .rgs-viewport {
   overflow: hidden;
-  margin: 0 calc(var(--wp--preset--spacing--block-gap) / -2);
-  padding: calc(var(--wp--preset--spacing--block-gap) / 2);
+  margin: 0 calc(var(--spacing--block-gap) / -2);
+  padding: calc(var(--spacing--block-gap) / 2);
 }
 
 .rgs-track {
@@ -94,7 +94,7 @@
 }
 
 .rgs-slide {
-  padding: 0 calc(var(--wp--preset--spacing--block-gap) / 2);
+  padding: 0 calc(var(--spacing--block-gap) / 2);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -128,8 +128,8 @@
   width: 0.75rem;
   height: 0.75rem;
   border-radius: 50%;
-  border: 1px solid var(--wp--preset--color--neutral-300);
-  background-color: var(--wp--preset--color--neutral-100);
+  border: 1px solid var(--color-gray-300);
+  background-color: var(--color-gray-100);
   cursor: pointer;
   transition: all 0.3s ease;
 }
@@ -140,8 +140,8 @@
 }
 
 .rgs-dot--active {
-  background-color: var(--wp--preset--color--neon-pink) !important;
-  border-color: var(--wp--preset--color--neon-pink) !important;
+  background-color: var(--color-neon-pink) !important;
+  border-color: var(--color-neon-pink) !important;
   transform: scale(1.2);
 }
 
@@ -150,7 +150,7 @@
 }
 
 .rgs-dot--inactive:hover {
-  background-color: var(--wp--preset--color--neutral-300);
+  background-color: var(--color-gray-300);
 }
 
 .dark .rgs-dot--inactive:hover {

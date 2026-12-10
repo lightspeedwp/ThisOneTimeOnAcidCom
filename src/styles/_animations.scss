@@ -2,20 +2,45 @@
    ASH SHAW MAKEUP PORTFOLIO
    CENTRALIZED ANIMATIONS
    Version: 2.0.0 - Terminal Boot Sequence (Phase 1)
-   Last Updated: March 12, 2026
+   Last Updated: December 9, 2026 (Phase 2.1 token alignment)
    ============================================
 
    This file contains all common keyframe animations
    used across the application to eliminate duplication
    and improve maintainability.
 
-   Performance Notes:
-   - All animations respect prefers-reduced-motion
-   - Mobile optimizations included
-   - GPU acceleration via transform/opacity
-   
-   Animation Count: 29 keyframes
-   New in v2.0.0: Terminal Boot Sequence (6 animations)
+   Design System Integration:
+   - Colors: Use --color-* and --color-neon-* tokens (see _design-tokens.scss)
+   - Spacing: Motion distances (px) follow design spacing scale
+   - Timing: Coordinated with --transition-* tokens for consistency
+   - Performance: GPU acceleration via transform/opacity only
+
+   Accessibility:
+   - All animations respect prefers-reduced-motion (WCAG 2.1 AAA)
+   - Mobile optimizations included (reduced intensity, CPU efficiency)
+   - Data saver mode for slow connections
+
+   Animation Count: 29 keyframes + 6 terminal boot animations
+   Phase 2.1 Update: Enhanced token documentation and color token usage
+   ============================================ */
+
+/* ============================================
+   ANIMATION DESIGN TOKENS & PATTERNS
+   ============================================
+
+   Duration Patterns (from design system):
+   - Fast:   0.15–0.2s  (micro-interactions)
+   - Base:   0.3–0.4s   (component transitions)
+   - Slow:   0.6–1s     (emphasis animations)
+
+   Motion Distance Patterns:
+   - Micro:  4–6px      (subtle shifts)
+   - Small:  8–12px     (focused movements)
+   - Medium: 15–20px    (slide/fade entrance)
+   - Large:  28–30px    (dramatic reveals)
+
+   Easing: Prefer ease-in-out or cubic-bezier for natural feel
+   Performance: GPU-accelerated via transform/opacity only
    ============================================ */
 
 /* ============================================
@@ -184,7 +209,7 @@
 
   to { 
     box-shadow: 0 0 40px rgb(190 0 254 / 60%); 
-    border-color: var(--wp--preset--color--neon-purple); 
+    border-color: var(--color-cyberpunk-purple); 
   }
 }
 
@@ -194,11 +219,11 @@
  */
 @keyframes neonPulsePink {
   from { 
-    box-shadow: 0 0 10px var(--wp--preset--color--neon-pink); 
+    box-shadow: 0 0 10px var(--color-neon-pink); 
   }
 
   to { 
-    box-shadow: 0 0 25px var(--wp--preset--color--neon-pink); 
+    box-shadow: 0 0 25px var(--color-neon-pink); 
   }
 }
 
@@ -414,15 +439,15 @@
 @keyframes neonPulseCTA {
   0%, 100% {
     box-shadow: 
-      0 0 5px var(--wp--preset--color--neon-pink),
-      0 0 10px var(--wp--preset--color--neon-pink),
+      0 0 5px var(--color-neon-pink),
+      0 0 10px var(--color-neon-pink),
       0 0 15px rgb(255 16 240 / 40%);
   }
 
   50% {
     box-shadow: 
-      0 0 10px var(--wp--preset--color--neon-pink),
-      0 0 20px var(--wp--preset--color--neon-pink),
+      0 0 10px var(--color-neon-pink),
+      0 0 20px var(--color-neon-pink),
       0 0 30px rgb(255 16 240 / 60%);
   }
 }
@@ -431,18 +456,19 @@
  * Success Pulse - Form success state animation
  * Used by: .form--success state
  * Green neon pulse to indicate successful submission
+ * Uses --color-success token for semantic success indication
  */
 @keyframes successPulse {
   0%, 100% {
-    border-color: #39FF14;
-    box-shadow: 
+    border-color: var(--color-success, #39FF14);
+    box-shadow:
       0 0 5px rgb(57 255 20 / 30%),
       0 0 10px rgb(57 255 20 / 20%);
   }
 
   50% {
-    border-color: #39FF14;
-    box-shadow: 
+    border-color: var(--color-success, #39FF14);
+    box-shadow:
       0 0 15px rgb(57 255 20 / 50%),
       0 0 25px rgb(57 255 20 / 30%),
       0 0 35px rgb(57 255 20 / 20%);

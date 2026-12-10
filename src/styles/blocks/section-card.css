@@ -2,7 +2,7 @@
 .section-card {
   position: relative;
   width: 100%;
-  border-radius: var(--wp--preset--border-radius--2xl);
+  border-radius: var(--border-radius--2xl);
   overflow: hidden;
   padding: 1px; /* To show border */
 }
@@ -11,7 +11,7 @@
 .section-card__border {
   position: absolute;
   inset: 0;
-  border-radius: var(--wp--preset--border-radius--2xl);
+  border-radius: var(--border-radius--2xl);
   z-index: 0;
   opacity: 0.5;
 }
@@ -23,9 +23,9 @@
 /* Card Content Background */
 .section-card__content {
   position: relative;
-  background-color: var(--wp--preset--color--neutral-50);
-  border-radius: var(--wp--preset--border-radius--2xl);
-  padding: var(--wp--preset--spacing--fluid-2xl);
+  background-color: var(--color-gray-50);
+  border-radius: var(--border-radius--2xl);
+  padding: var(--spacing--fluid-2xl);
   overflow: hidden;
   z-index: 1;
 }
@@ -54,7 +54,7 @@
   z-index: 10;
   display: flex;
   flex-direction: column;
-  gap: var(--wp--preset--spacing--fluid-lg);
+  gap: var(--spacing--fluid-lg);
 }
 
 /* ──────────────────────────────────────────────
@@ -133,27 +133,27 @@
 .section-card__body {
   display: flex;
   flex-direction: column;
-  gap: var(--wp--preset--spacing--fluid-md);
-  color: var(--wp--preset--color--neutral-700);
+  gap: var(--spacing--fluid-md);
+  color: var(--color-gray-700);
 }
 
 .dark .section-card__body {
-  color: var(--wp--preset--color--neutral-300);
+  color: var(--color-gray-300);
 }
 
 .section-card__actions {
-  margin-top: var(--wp--preset--spacing--fluid-md);
+  margin-top: var(--spacing--fluid-md);
 }
 
 /* Quote */
 .section-card__quote {
   position: relative;
-  font-family: var(--wp--preset--font-family--brand-heading);
+  font-family: var(--font-family--brand-heading);
   font-size: 1.5rem;
   line-height: 1.4;
   font-style: italic;
   padding-left: 1.5rem;
-  border-left: var(--spacing-xs) solid var(--section-accent, var(--wp--preset--color--neon-pink));
+  border-left: var(--spacing-xs) solid var(--section-accent, var(--color-neon-pink));
   margin-top: 1rem;
 }
 
@@ -162,16 +162,16 @@
 /* ACCESSIBILITY: Use accessible text variants that auto-switch between light/dark modes */
 
 /* These map to the 'theme.titleColor' etc. passed from props */
-.section-card .text-neon-pink { color: var(--wp--preset--color--neon-pink-text); }
-.section-card .text-neon-purple { color: var(--wp--preset--color--neon-purple-text); }
-.section-card .text-neon-cyan { color: var(--wp--preset--color--neon-blue-text); } /* Mapping cyan to blue for consistency */
-.section-card .text-neon-green { color: var(--wp--preset--color--neon-green-text); }
-.section-card .text-neon-yellow { color: var(--wp--preset--color--neon-yellow-text); }
-.section-card .text-neon-orange { color: var(--wp--preset--color--neon-orange-text); }
-.section-card .text-neon-red { color: var(--wp--preset--color--neon-red-text); }
-.section-card .text-neon-blue { color: var(--wp--preset--color--neon-blue-text); }
+.section-card .text-neon-pink { color: var(--color-neon-pink-text); }
+.section-card .text-neon-purple { color: var(--color-cyberpunk-purple-text); }
+.section-card .text-neon-cyan { color: var(--color-neon-blue-text); } /* Mapping cyan to blue for consistency */
+.section-card .text-neon-green { color: var(--color-neon-green-text); }
+.section-card .text-neon-yellow { color: var(--color-neon-yellow-text); }
+.section-card .text-neon-orange { color: var(--color--neon-orange-text); }
+.section-card .text-neon-red { color: var(--color--neon-red-text); }
+.section-card .text-neon-blue { color: var(--color-neon-blue-text); }
 
-.border-neon-pink { border-color: var(--wp--preset--color--neon-pink); }
-.border-neon-purple { border-color: var(--wp--preset--color--neon-purple); }
-.border-neon-cyan { border-color: var(--wp--preset--color--neon-blue); }
-.border-neon-green { border-color: var(--wp--preset--color--neon-green); }
+.border-neon-pink { border-color: var(--color-neon-pink); }
+.border-neon-purple { border-color: var(--color-cyberpunk-purple); }
+.border-neon-cyan { border-color: var(--color-neon-blue); }
+.border-neon-green { border-color: var(--color-neon-green); }

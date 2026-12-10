@@ -11,30 +11,30 @@
 
 :root {
   /* ===== SPACING SCALE (component shorthand) ===== */
-  --spacing-xs: var(--wp--preset--spacing--10);     /* 8px */
-  --spacing-sm: var(--wp--preset--spacing--20);     /* 16px */
-  --spacing-md: var(--wp--preset--spacing--30);     /* 24px */
-  --spacing-lg: var(--wp--preset--spacing--40);     /* 32px */
-  --spacing-xl: var(--wp--preset--spacing--50);     /* 40px */
-  --spacing-2xl: var(--wp--preset--spacing--60);    /* 48px */
-  --spacing-3xl: var(--wp--preset--spacing--70);    /* 64px */
+  --spacing-xs: var(--spacing-xs);     /* 8px */
+  --spacing-sm: var(--spacing-sm);     /* 16px */
+  --spacing-md: var(--spacing-md);     /* 24px */
+  --spacing-lg: var(--spacing-lg);     /* 32px */
+  --spacing-xl: var(--spacing-xl);     /* 40px */
+  --spacing-2xl: var(--spacing-2xl);    /* 48px */
+  --spacing-3xl: var(--spacing-3xl);    /* 64px */
 
   /* ===== TYPOGRAPHY SIZE SCALE (component shorthand) ===== */
-  --font-size-xs: var(--wp--preset--font-size--100);   /* 12px */
-  --font-size-sm: var(--wp--preset--font-size--200);   /* 14px */
-  --font-size-base: var(--wp--preset--font-size--300); /* 16px */
-  --font-size-lg: var(--wp--preset--font-size--400);   /* 18px */
-  --font-size-xl: var(--wp--preset--font-size--500);   /* 20px */
-  --font-size-2xl: var(--wp--preset--font-size--600);  /* 24px */
-  --font-size-3xl: var(--wp--preset--font-size--700);  /* 30px */
+  --font-size-xs: var(--font-size-xs);   /* 12px */
+  --font-size-sm: var(--font-size-sm);   /* 14px */
+  --font-size-base: var(--font-size-base); /* 16px */
+  --font-size-lg: var(--font-size-lg);   /* 18px */
+  --font-size-xl: var(--font-size-xl);   /* 20px */
+  --font-size-2xl: var(--font-size-2xl);  /* 24px */
+  --font-size-3xl: var(--font-size-3xl);  /* 30px */
 
   /* ===== TYPOGRAPHY FAMILIES ===== */
-  --font-heading: var(--wp--preset--font-family--heading);
-  --font-body: var(--wp--preset--font-family--body);
-  --font-mono: var(--wp--preset--font-family--monospace);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-monospace);
 
   /* ===== TYPOGRAPHY UI SCALE ===== */
-  --font-ui: var(--wp--preset--font-family--body);
+  --font-ui: var(--font-body);
   --font-ui-size-12: 12px;
   --font-ui-size-14: 14px;
   --font-ui-size-16: 16px;

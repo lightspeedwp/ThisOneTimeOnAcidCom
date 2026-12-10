@@ -74,14 +74,14 @@ export function TimelinePage() {
   }, []);
 
   function getCategoryColor(categories: TimelineCategory[]): string {
-    if (categories.length === 0) return 'var(--wp--preset--color--neon-pink)';
+    if (categories.length === 0) return 'var(--color-neon-pink)';
     for (var i = 0; i < timelineCategoryMeta.length; i++) {
       var meta = timelineCategoryMeta[i];
       if (categories.indexOf(meta.id) !== -1) {
         return meta.neonColour;
       }
     }
-    return 'var(--wp--preset--color--neon-pink)';
+    return 'var(--color-neon-pink)';
   }
 
   function handleFilterChange(event: React.ChangeEvent<HTMLSelectElement>) {

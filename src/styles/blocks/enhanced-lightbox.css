@@ -2,7 +2,7 @@
 .lightbox-overlay {
   position: fixed;
   inset: 0;
-  z-index: var(--wp--preset--z-index--overlay);
+  z-index: var(--z-index--overlay);
   background-color: rgb(0 0 0 / 95%);
   backdrop-filter: blur(10px);
   animation: fadeIn 0.3s ease-out;
@@ -54,9 +54,9 @@
 }
 
 .lightbox-btn:hover {
-  background: var(--wp--preset--color--neon-purple);
-  border-color: var(--wp--preset--color--neon-purple);
-  box-shadow: var(--wp--preset--shadow--neon-sm);
+  background: var(--color-cyberpunk-purple);
+  border-color: var(--color-cyberpunk-purple);
+  box-shadow: var(--shadow--neon-sm);
   transform: scale(1.05);
 }
 
@@ -73,7 +73,7 @@
   gap: 0.5rem;
   background: rgb(255 255 255 / 10%);
   border: 1px solid rgb(255 255 255 / 20%);
-  border-radius: var(--wp--preset--border-radius--full);
+  border-radius: var(--radius-full);
   padding: 0.5rem 1rem;
   color: #fff;
   font-size: 0.875rem;
@@ -83,9 +83,9 @@
 }
 
 .lightbox-btn-text:hover {
-  background: var(--wp--preset--color--neon-purple);
-  border-color: var(--wp--preset--color--neon-purple);
-  box-shadow: var(--wp--preset--shadow--neon-sm);
+  background: var(--color-cyberpunk-purple);
+  border-color: var(--color-cyberpunk-purple);
+  box-shadow: var(--shadow--neon-sm);
 }
 
 /* Mobile Toggle Button */
@@ -130,7 +130,7 @@
 
 .lightbox-nav-arrow:hover {
   background: rgb(0 0 0 / 60%);
-  color: var(--wp--preset--color--neon-cyan);
+  color: var(--color-neon-cyan);
 }
 
 .lightbox-nav-arrow--prev { left: 0; }
@@ -166,8 +166,8 @@
 }
 
 .lightbox-image--centered {
-  border-radius: var(--wp--preset--border-radius--lg);
-  box-shadow: var(--wp--preset--shadow--xl);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
 }
 
 .lightbox-image--zoomed {
@@ -216,9 +216,9 @@
 }
 
 .lightbox-dot--active {
-  background-color: var(--wp--preset--color--neon-purple);
+  background-color: var(--color-cyberpunk-purple);
   transform: scale(1.2);
-  box-shadow: var(--wp--preset--shadow--neon-sm);
+  box-shadow: var(--shadow--neon-sm);
 }
 
 .lightbox-dot--inactive {
@@ -256,14 +256,14 @@
 
 .lightbox-text-title {
   font-size: 1.25rem;
-  font-family: var(--wp--preset--font-family--brand-heading);
+  font-family: var(--font-family--brand-heading);
   font-weight: 500;
   margin-bottom: 0.75rem;
 }
 
 .lightbox-text-description {
   font-size: 1rem;
-  font-family: var(--wp--preset--font-family--brand-body);
+  font-family: var(--font-family--brand-body);
   opacity: 0.8;
   line-height: 1.6;
   margin-bottom: 1rem;
@@ -317,9 +317,9 @@
 }
 
 .lightbox-thumbnail-btn--active {
-  border-color: var(--wp--preset--color--neon-purple);
+  border-color: var(--color-cyberpunk-purple);
   opacity: 1;
-  box-shadow: var(--wp--preset--shadow--neon-sm);
+  box-shadow: var(--shadow--neon-sm);
 }
 
 .lightbox-thumbnail-btn:hover {
@@ -407,7 +407,7 @@
 .enhanced-lightbox__swipe-text {
   color: rgb(255 255 255 / 80%);
   font-size: 0.875rem;
-  font-family: var(--wp--preset--font-family--brand-body);
+  font-family: var(--font-family--brand-body);
   font-weight: 500;
 }
 

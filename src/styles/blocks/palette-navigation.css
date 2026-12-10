@@ -11,7 +11,7 @@
     height: fit-content;
     max-height: calc(100vh - 100px);
     overflow-y: auto;
-    border-right: 2px solid var(--wp--preset--color--neutral-300);
+    border-right: 2px solid var(--color-gray-300);
     padding-right: 1rem;
     width: 180px;
     flex-shrink: 0;
@@ -30,11 +30,11 @@
   .palette-navigation__link {
     display: block;
     padding: 0.625rem 0.75rem;
-    border-radius: var(--wp--preset--border-radius--md);
-    font-family: var(--wp--preset--font-family--brand-body);
-    font-size: var(--wp--preset--font-size--50);
+    border-radius: var(--radius-md);
+    font-family: var(--font-family--brand-body);
+    font-size: var(--font-size--50);
     font-weight: 500;
-    color: var(--wp--preset--color--neutral-700);
+    color: var(--color-gray-700);
     text-decoration: none;
     transition: all 0.2s ease;
     border: 1px solid transparent;
@@ -44,33 +44,33 @@
   }
 
   .dark .palette-navigation__link {
-    color: var(--wp--preset--color--neutral-300);
+    color: var(--color-gray-300);
   }
 
   .palette-navigation__link:hover {
     background-color: rgb(190 0 254 / 8%);
-    border-color: var(--wp--preset--color--neon-purple);
-    color: var(--wp--preset--color--neon-purple);
+    border-color: var(--color-cyberpunk-purple);
+    color: var(--color-cyberpunk-purple);
   }
 
   .dark .palette-navigation__link:hover {
     background-color: rgb(255 16 240 / 12%);
-    border-color: var(--wp--preset--color--neon-pink);
-    color: var(--wp--preset--color--neon-pink);
+    border-color: var(--color-neon-pink);
+    color: var(--color-neon-pink);
     box-shadow: 0 0 var(--spacing-md) rgb(255 16 240 / 30%);
   }
 
   .palette-navigation__link--active {
     background: linear-gradient(135deg, rgb(190 0 254 / 15%), rgb(31 81 255 / 15%));
-    border-color: var(--wp--preset--color--neon-purple);
-    color: var(--wp--preset--color--neon-purple);
+    border-color: var(--color-cyberpunk-purple);
+    color: var(--color-cyberpunk-purple);
     font-weight: 600;
   }
 
   .dark .palette-navigation__link--active {
     background: linear-gradient(135deg, rgb(255 16 240 / 20%), rgb(31 81 255 / 20%));
-    border-color: var(--wp--preset--color--neon-pink);
-    color: var(--wp--preset--color--neon-pink);
+    border-color: var(--color-neon-pink);
+    color: var(--color-neon-pink);
     box-shadow: 0 0 20px rgb(255 16 240 / 40%);
   }
 }
@@ -81,16 +81,16 @@
     position: sticky;
     top: 60px;
     z-index: 100;
-    background-color: var(--wp--preset--color--base);
-    border-bottom: 2px solid var(--wp--preset--color--neutral-300);
-    margin-bottom: var(--wp--preset--spacing--fluid-lg);
-    padding: var(--wp--preset--spacing--fluid-sm) 0;
+    background-color: var(--color--base);
+    border-bottom: 2px solid var(--color-gray-300);
+    margin-bottom: var(--spacing--fluid-lg);
+    padding: var(--spacing--fluid-sm) 0;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
 
   .dark .palette-navigation {
-    background-color: var(--wp--preset--color--atomic-black);
+    background-color: var(--color--atomic-black);
     border-bottom-color: rgb(255 255 255 / 15%);
   }
 
@@ -98,7 +98,7 @@
     display: flex;
     flex-direction: row;
     gap: 0.5rem;
-    padding: 0 var(--wp--preset--spacing--fluid-md);
+    padding: 0 var(--spacing--fluid-md);
     min-width: max-content;
   }
 
@@ -106,46 +106,46 @@
     display: inline-block;
     white-space: nowrap;
     padding: 0.5rem 1rem;
-    border-radius: var(--wp--preset--border-radius--full);
-    font-family: var(--wp--preset--font-family--brand-body);
-    font-size: var(--wp--preset--font-size--100);
+    border-radius: var(--radius-full);
+    font-family: var(--font-family--brand-body);
+    font-size: var(--font-size-xs);
     font-weight: 500;
-    color: var(--wp--preset--color--neutral-700);
+    color: var(--color-gray-700);
     text-decoration: none;
-    background-color: var(--wp--preset--color--neutral-100);
-    border: 1px solid var(--wp--preset--color--neutral-300);
+    background-color: var(--color-gray-100);
+    border: 1px solid var(--color-gray-300);
     transition: all 0.2s ease;
   }
 
   .dark .palette-navigation__link {
-    color: var(--wp--preset--color--neutral-200);
+    color: var(--color-gray-200);
     background-color: rgb(255 255 255 / 8%);
     border-color: rgb(255 255 255 / 20%);
   }
 
   .palette-navigation__link:hover {
     background-color: rgb(190 0 254 / 10%);
-    border-color: var(--wp--preset--color--neon-purple);
-    color: var(--wp--preset--color--neon-purple);
+    border-color: var(--color-cyberpunk-purple);
+    color: var(--color-cyberpunk-purple);
   }
 
   .dark .palette-navigation__link:hover {
     background-color: rgb(255 16 240 / 15%);
-    border-color: var(--wp--preset--color--neon-pink);
-    color: var(--wp--preset--color--neon-pink);
+    border-color: var(--color-neon-pink);
+    color: var(--color-neon-pink);
   }
 
   .palette-navigation__link--active {
     background: linear-gradient(135deg, rgb(190 0 254 / 20%), rgb(31 81 255 / 20%));
-    border-color: var(--wp--preset--color--neon-purple);
-    color: var(--wp--preset--color--neon-purple);
+    border-color: var(--color-cyberpunk-purple);
+    color: var(--color-cyberpunk-purple);
     font-weight: 600;
   }
 
   .dark .palette-navigation__link--active {
     background: linear-gradient(135deg, rgb(255 16 240 / 25%), rgb(31 81 255 / 25%));
-    border-color: var(--wp--preset--color--neon-pink);
-    color: var(--wp--preset--color--neon-pink);
+    border-color: var(--color-neon-pink);
+    color: var(--color-neon-pink);
   }
 }
 
@@ -156,7 +156,7 @@
   }
 
   .palette-navigation::-webkit-scrollbar-track {
-    background: var(--wp--preset--color--neutral-200);
+    background: var(--color-gray-200);
   }
 
   .dark .palette-navigation::-webkit-scrollbar-track {
@@ -164,12 +164,12 @@
   }
 
   .palette-navigation::-webkit-scrollbar-thumb {
-    background: var(--wp--preset--color--neon-purple);
+    background: var(--color-cyberpunk-purple);
     border-radius: 2px;
   }
 
   .dark .palette-navigation::-webkit-scrollbar-thumb {
-    background: var(--wp--preset--color--neon-pink);
+    background: var(--color-neon-pink);
   }
 }
 

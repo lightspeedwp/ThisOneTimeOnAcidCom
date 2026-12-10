@@ -7,7 +7,7 @@
 .sticker-lightbox {
   position: fixed;
   inset: 0;
-  z-index: var(--wp--preset--z-index--modal);
+  z-index: var(--z-modal);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -25,7 +25,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--wp--preset--spacing--fluid-sm);
+  gap: var(--spacing--fluid-sm);
   max-width: 90vw;
   max-height: 90vh;
 }
@@ -66,20 +66,20 @@
 .sticker-lightbox__label {
   padding: 14px var(--spacing-md) 20px;
   text-align: center;
-  font-family: var(--wp--preset--font-family--brand-body);
-  font-size: var(--wp--preset--font-size--200);
-  color: var(--wp--preset--color--neutral-700);
+  font-family: var(--font-family--brand-body);
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-700);
 }
 
 .dark .sticker-lightbox__label {
-  color: var(--wp--preset--color--neutral-300);
+  color: var(--color-gray-300);
 }
 
 /* ── Nav Buttons (shared) ── */
 .sticker-lightbox__nav {
   width: 44px;
   height: 44px;
-  border-radius: var(--wp--preset--border-radius--full);
+  border-radius: var(--radius-full);
   background: rgb(255 255 255 / 12%);
   color: #fff;
   display: flex;
@@ -96,7 +96,7 @@
 }
 
 .sticker-lightbox__nav:focus-visible {
-  outline: 3px solid var(--wp--preset--color--neon-pink);
+  outline: 3px solid var(--color-neon-pink);
   outline-offset: 2px;
 }
 
@@ -120,7 +120,7 @@
   display: none;
   align-items: center;
   justify-content: center;
-  gap: var(--wp--preset--spacing--fluid-md);
+  gap: var(--spacing--fluid-md);
 }
 
 /* Desktop counter */
@@ -153,7 +153,7 @@
   right: 0;
   width: 40px;
   height: 40px;
-  border-radius: var(--wp--preset--border-radius--full);
+  border-radius: var(--radius-full);
   background: rgb(255 255 255 / 10%);
   color: #fff;
   display: flex;
@@ -168,14 +168,14 @@
 }
 
 .sticker-lightbox__close:focus-visible {
-  outline: 3px solid var(--wp--preset--color--neon-pink);
+  outline: 3px solid var(--color-neon-pink);
   outline-offset: 2px;
 }
 
 /* ── Counter (shared) ── */
 .sticker-lightbox__counter {
-  font-family: var(--wp--preset--font-family--brand-body);
-  font-size: var(--wp--preset--font-size--100);
+  font-family: var(--font-family--brand-body);
+  font-size: var(--font-size-xs);
   color: rgb(255 255 255 / 50%);
 }
 

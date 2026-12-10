@@ -25,14 +25,14 @@ import '../../../styles/blocks/mega-menu.css';
 
 /** Neon rainbow colours cycled across category dots */
 const NEON_COLORS = [
-  'var(--wp--preset--color--neon-green)',
-  'var(--wp--preset--color--neon-blue)',
-  'var(--wp--preset--color--neon-pink)',
-  'var(--wp--preset--color--neon-orange)',
-  'var(--wp--preset--color--neon-purple)',
-  'var(--wp--preset--color--neon-cyan)',
-  'var(--wp--preset--color--neon-yellow)',
-  'var(--wp--preset--color--neon-red)',
+  'var(--color-neon-green)',
+  'var(--color-neon-blue)',
+  'var(--color-neon-pink)',
+  'var(--color-neon-orange)',
+  'var(--color-neon-purple)',
+  'var(--color-neon-cyan)',
+  'var(--color-neon-yellow)',
+  'var(--color-neon-red)',
 ];
 
 interface PortfolioMegaMenuProps {

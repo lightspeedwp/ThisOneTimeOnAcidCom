@@ -2,7 +2,7 @@
   display: inline-block;
   width: 2px;
   height: 1.1em;
-  background: var(--color-accent-pink);
+  background: var(--color-neon-pink);
   vertical-align: text-bottom;
   margin-left: 1px;
   animation: cursorBlink 0.8s steps(1) infinite;

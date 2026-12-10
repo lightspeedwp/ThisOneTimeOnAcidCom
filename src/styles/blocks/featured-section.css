@@ -1,6 +1,6 @@
 /* Featured Section Block Styles */
 .featured-section {
-  padding: var(--wp--preset--spacing--section-vertical) 0;
+  padding: var(--spacing--section-vertical) 0;
   position: relative;
   overflow: hidden;
   background-color: transparent;
@@ -8,13 +8,13 @@
 
 .featured-section__header {
   text-align: center;
-  max-width: var(--wp--preset--layout--content);
+  max-width: var(--layout--content);
   margin: 0 auto;
   position: relative;
   z-index: 10;
   display: flex;
   flex-direction: column;
-  gap: var(--wp--preset--spacing--fluid-md);
+  gap: var(--spacing--fluid-md);
 }
 
 .featured-section__title {
@@ -22,13 +22,13 @@
 }
 
 .featured-section__description {
-  color: var(--wp--preset--color--neutral-500);
+  color: var(--color-gray-500);
 
   /* Inherits text-body-guideline styles */
 }
 
 .dark .featured-section__description {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
 }
 
 /* Slider Wrapper */
@@ -42,18 +42,18 @@
   top: 50%;
   transform: translateY(-50%);
   z-index: 10;
-  background-color: var(--wp--preset--color--base);
-  border: 1px solid var(--wp--preset--color--neutral-200);
+  background-color: var(--color--base);
+  border: 1px solid var(--color-gray-200);
   border-radius: 50%;
   width: 3rem;
   height: 3rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--wp--preset--color--neutral-700);
+  color: var(--color-gray-700);
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: var(--wp--preset--shadow--md);
+  box-shadow: var(--shadow-md);
 }
 
 .dark .featured-section__nav-button {
@@ -64,13 +64,13 @@
 }
 
 .featured-section__nav-button:hover:not(:disabled) {
-  background-color: var(--wp--preset--color--neon-purple);
-  border-color: var(--wp--preset--color--neon-purple);
+  background-color: var(--color-cyberpunk-purple);
+  border-color: var(--color-cyberpunk-purple);
   color: #fff;
 }
 
 .dark .featured-section__nav-button:hover:not(:disabled) {
-  box-shadow: var(--wp--preset--shadow--neon-purple-hover);
+  box-shadow: var(--shadow--neon-purple-hover);
 }
 
 .featured-section__nav-button:disabled {
@@ -112,8 +112,8 @@
 /* Slider Viewport */
 .featured-section__slider-viewport {
   overflow: hidden;
-  margin: 0 calc(var(--wp--preset--spacing--block-gap) / -2);
-  padding: calc(var(--wp--preset--spacing--block-gap) / 2);
+  margin: 0 calc(var(--spacing--block-gap) / -2);
+  padding: calc(var(--spacing--block-gap) / 2);
 }
 
 .featured-section__track {
@@ -127,7 +127,7 @@
 .featured-section__slide {
   /* Desktop Default: 3 columns */
   flex: 0 0 33.333%;
-  padding: 0 calc(var(--wp--preset--spacing--block-gap) / 2);
+  padding: 0 calc(var(--spacing--block-gap) / 2);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -181,8 +181,8 @@
   width: 0.75rem;
   height: 0.75rem;
   border-radius: 50%;
-  border: 1px solid var(--wp--preset--color--neutral-300);
-  background-color: var(--wp--preset--color--neutral-100);
+  border: 1px solid var(--color-gray-300);
+  background-color: var(--color-gray-100);
   cursor: pointer;
   transition: all 0.3s ease;
 }
@@ -193,17 +193,17 @@
 }
 
 .featured-section__dot--active {
-  background-color: var(--wp--preset--color--neon-pink) !important;
-  border-color: var(--wp--preset--color--neon-pink) !important;
+  background-color: var(--color-neon-pink) !important;
+  border-color: var(--color-neon-pink) !important;
   transform: scale(1.2);
 }
 
 .dark .featured-section__dot--active {
-  box-shadow: var(--wp--preset--shadow--neon-pink-dot);
+  box-shadow: var(--shadow--neon-pink-dot);
 }
 
 .featured-section__dot--inactive:hover {
-  background-color: var(--wp--preset--color--neutral-300);
+  background-color: var(--color-gray-300);
 }
 
 .dark .featured-section__dot--inactive:hover {
@@ -214,7 +214,7 @@
 .featured-section__cta-container {
   display: flex;
   justify-content: center;
-  margin-top: var(--wp--preset--spacing--fluid-xl);
+  margin-top: var(--spacing--fluid-xl);
   position: relative;
   z-index: 10;
 }

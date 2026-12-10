@@ -116,7 +116,7 @@
 
 /* Gap Utilities (using spacing presets) */
 .gap-fluid-3xl {
-  gap: var(--wp--preset--spacing--fluid-2xl); /* Fallback to largest avail if 3xl not defined, or define custom */
+  gap: var(--spacing--fluid-2xl); /* Fallback to largest avail if 3xl not defined, or define custom */
 }
 
 /* Layout Containers */
@@ -132,8 +132,8 @@
 
 .layout-section-bordered {
   padding-top: 2rem;
-  border-top: 1px solid var(--wp--preset--color--neutral-100);
-  border-bottom: 1px solid var(--wp--preset--color--neutral-100);
+  border-top: 1px solid var(--color-gray-100);
+  border-bottom: 1px solid var(--color-gray-100);
   transition: border-color 0.3s ease, background-color 0.3s ease;
 }
 
@@ -142,7 +142,7 @@
 }
 
 .layout-section-bg-default {
-  background-color: var(--wp--preset--color--base);
+  background-color: var(--color--base);
 }
 
 .dark .layout-section-bg-default {

@@ -8,10 +8,10 @@
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  background: var(--wp--preset--color--neutral-100);
+  background: var(--color-gray-100);
   display: flex;
   flex-direction: column;
-  max-width: var(--wp--preset--layout--wide); /* 1440px cap */
+  max-width: var(--layout--wide); /* 1440px cap */
   margin: 0 auto;
   width: 100%;
 
@@ -52,7 +52,7 @@
 }
 
 .dark .ebook-reader {
-  background: var(--wp--preset--color--atomic-black);
+  background: var(--color--atomic-black);
 }
 
 /* ── Hero (slim header above the book) ── */
@@ -89,7 +89,7 @@ body.ebook-fullscreen .ebook-reader {
 }
 
 body.ebook-fullscreen .ebook-reader__hero {
-  padding-top: var(--wp--preset--spacing--fluid-sm);
+  padding-top: var(--spacing--fluid-sm);
 }
 
 /* ══════════════════════════════════════
@@ -232,7 +232,7 @@ body.ebook-fullscreen .ebook-reader__hero {
     min-height: 0;
     align-items: center;
     justify-content: center;
-    padding: 0 var(--wp--preset--spacing--fluid-sm);
+    padding: 0 var(--spacing--fluid-sm);
     width: 100%;
   }
 }
@@ -295,12 +295,12 @@ body.ebook-fullscreen .ebook-reader__hero {
 
 .ebook-reader__page--left {
   left: 0;
-  border-radius: var(--wp--preset--border-radius--md) 0 0 var(--wp--preset--border-radius--md);
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
 }
 
 .ebook-reader__page--right {
   right: 0;
-  border-radius: 0 var(--wp--preset--border-radius--md) var(--wp--preset--border-radius--md) 0;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
 }
 
 /* ── Page inner (no scroll — content is pre-paginated to fit) ── */
@@ -314,12 +314,12 @@ body.ebook-fullscreen .ebook-reader__hero {
 
   /* Light mode: warm off-white paper */
   background: #FAFAF7;
-  color: var(--wp--preset--color--neutral-800);
+  color: var(--color-gray-800);
 }
 
 .dark .ebook-reader__page-inner {
-  background: var(--wp--preset--color--atomic-black);
-  color: var(--wp--preset--color--neutral-200);
+  background: var(--color--atomic-black);
+  color: var(--color-gray-200);
 }
 
 /* Inner shadow on the spine edge (spread mode only) */
@@ -384,28 +384,28 @@ body.ebook-fullscreen .ebook-reader__hero {
   z-index: 2;
   flex-shrink: 0;
   padding: 0.5rem 0 0.25rem;
-  font-family: var(--wp--preset--font-family--brand-body);
+  font-family: var(--font-family--brand-body);
   font-size: var(--ebook-page-number-size);
   letter-spacing: 0.05em;
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
   text-align: center;
   background: #FAFAF7;
 }
 
 .dark .ebook-reader__page-number {
-  color: var(--wp--preset--color--neutral-600);
-  background: var(--wp--preset--color--atomic-black);
+  color: var(--color-gray-600);
+  background: var(--color--atomic-black);
 }
 
 /* Page number background matches special page types */
 .ebook-page--cover .ebook-reader__page-number,
 .ebook-page--back-cover .ebook-reader__page-number {
-  background: var(--wp--preset--color--neon-pink);
+  background: var(--color-neon-pink);
   color: rgb(255 255 255 / 50%);
 }
 
 .ebook-page--part-title .ebook-reader__page-number,
 .ebook-page--appendix-title .ebook-reader__page-number {
-  background: var(--wp--preset--color--atomic-black);
-  color: var(--wp--preset--color--neutral-600);
+  background: var(--color--atomic-black);
+  color: var(--color-gray-600);
 }

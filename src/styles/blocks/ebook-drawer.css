@@ -25,7 +25,7 @@
 .ebook-drawer {
   position: fixed;
   z-index: 95;
-  background: var(--wp--preset--color--base);
+  background: var(--color--base);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -36,13 +36,13 @@
   left: 0;
   right: 0;
   max-height: 75dvh;
-  border-radius: var(--wp--preset--border-radius--lg) var(--wp--preset--border-radius--lg) 0 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   transform: translateY(100%);
   box-shadow: 0 -var(--spacing-xs) var(--spacing-xl) rgb(0 0 0 / 15%);
 }
 
 .dark .ebook-drawer {
-  background: var(--wp--preset--color--atomic-black);
+  background: var(--color--atomic-black);
   box-shadow: 0 -var(--spacing-xs) var(--spacing-xl) rgb(0 0 0 / 50%);
 }
 
@@ -56,7 +56,7 @@
     inset: 0 0 0 auto;
     width: clamp(18rem, 15rem + 10vw, 24rem);
     max-height: 100dvh;
-    border-radius: var(--wp--preset--border-radius--lg) 0 0 var(--wp--preset--border-radius--lg);
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
     transform: translateX(100%);
   }
 
@@ -71,22 +71,22 @@
   align-items: center;
   justify-content: space-between;
   padding: clamp(0.75rem, 0.6rem + 0.5vw, 1rem) clamp(1rem, 0.8rem + 0.5vw, 1.25rem);
-  border-bottom: 1px solid var(--wp--preset--color--neutral-200);
+  border-bottom: 1px solid var(--color-gray-200);
   flex-shrink: 0;
 }
 
 .dark .ebook-drawer__header {
-  border-bottom-color: var(--wp--preset--color--neutral-800);
+  border-bottom-color: var(--color-gray-800);
 }
 
 .ebook-drawer__title {
-  font-family: var(--wp--preset--font-family--brand-heading);
+  font-family: var(--font-family--brand-heading);
   font-size: clamp(0.9rem, 0.8rem + 0.3vw, 1.1rem);
   color: var(--foreground);
 }
 
 .dark .ebook-drawer__title {
-  color: var(--wp--preset--color--neutral-100);
+  color: var(--color-gray-100);
 }
 
 /* List */
@@ -105,43 +105,43 @@
   border: 0;
   background: transparent;
   cursor: pointer;
-  font-family: var(--wp--preset--font-family--brand-body);
+  font-family: var(--font-family--brand-body);
   font-size: clamp(0.8rem, 0.7rem + 0.3vw, 0.95rem);
   line-height: 1.4;
-  color: var(--wp--preset--color--neutral-600);
+  color: var(--color-gray-600);
   padding: clamp(0.4rem, 0.35rem + 0.15vw, 0.55rem) clamp(1rem, 0.8rem + 0.5vw, 1.25rem);
   transition: background 150ms ease, color 150ms ease;
 }
 
 .ebook-drawer__item:hover {
-  background: var(--wp--preset--color--neutral-100);
+  background: var(--color-gray-100);
   color: var(--foreground);
 }
 
 .dark .ebook-drawer__item {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-gray-400);
 }
 
 .dark .ebook-drawer__item:hover {
   background: rgb(255 255 255 / 4%);
-  color: var(--wp--preset--color--neutral-200);
+  color: var(--color-gray-200);
 }
 
 .ebook-drawer__item:focus-visible {
-  outline: 3px solid var(--wp--preset--color--neon-pink);
+  outline: 3px solid var(--color-neon-pink);
   outline-offset: -3px;
 }
 
 /* Section headers (part titles, front/back matter) */
 .ebook-drawer__item--section {
-  font-family: var(--wp--preset--font-family--brand-heading);
+  font-family: var(--font-family--brand-heading);
   font-size: clamp(0.75rem, 0.65rem + 0.25vw, 0.85rem);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--wp--preset--color--neon-pink-text);
+  color: var(--color-neon-pink-text);
   padding-top: clamp(0.6rem, 0.5rem + 0.2vw, 0.8rem);
   margin-top: clamp(0.25rem, 0.15rem + 0.15vw, 0.4rem);
-  border-top: 1px solid var(--wp--preset--color--neutral-200);
+  border-top: 1px solid var(--color-gray-200);
 }
 
 .ebook-drawer__item--section:first-child {
@@ -150,12 +150,12 @@
 }
 
 .dark .ebook-drawer__item--section {
-  color: var(--wp--preset--color--neon-pink);
-  border-top-color: var(--wp--preset--color--neutral-800);
+  color: var(--color-neon-pink);
+  border-top-color: var(--color-gray-800);
 }
 
 .dark .ebook-drawer__item--section:hover {
-  color: var(--wp--preset--color--neon-pink);
+  color: var(--color-neon-pink);
 }
 
 /* Indented chapter items */
@@ -165,7 +165,7 @@
 
 /* Active indicator */
 .ebook-drawer__item--active {
-  color: var(--wp--preset--color--neon-pink-text);
+  color: var(--color-neon-pink-text);
   background: rgb(255 16 240 / 4%);
 }
 
@@ -174,20 +174,20 @@
   display: inline-block;
   width: var(--spacing-xs);
   height: var(--spacing-xs);
-  border-radius: var(--wp--preset--border-radius--full);
-  background: var(--wp--preset--color--neon-pink);
+  border-radius: var(--radius-full);
+  background: var(--color-neon-pink);
   margin-right: 0.5rem;
   vertical-align: middle;
 }
 
 .dark .ebook-drawer__item--active {
-  color: var(--wp--preset--color--neon-pink);
+  color: var(--color-neon-pink);
   background: rgb(255 16 240 / 6%);
 }
 
 /* ── Drawer Groups (collapsible parts) ── */
 .ebook-drawer__group {
-  border-bottom: 1px solid var(--wp--preset--color--neutral-200);
+  border-bottom: 1px solid var(--color-gray-200);
 }
 
 .ebook-drawer__group:last-child {
@@ -195,7 +195,7 @@
 }
 
 .dark .ebook-drawer__group {
-  border-bottom-color: var(--wp--preset--color--neutral-800);
+  border-bottom-color: var(--color-gray-800);
 }
 
 .ebook-drawer__group-header {
@@ -206,15 +206,15 @@
 }
 
 .ebook-drawer__group-title {
-  font-family: var(--wp--preset--font-family--brand-heading);
+  font-family: var(--font-family--brand-heading);
   font-size: clamp(0.7rem, 0.6rem + 0.2vw, 0.8rem);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--wp--preset--color--neutral-500);
+  color: var(--color-gray-500);
 }
 
 .dark .ebook-drawer__group-title {
-  color: var(--wp--preset--color--neutral-500);
+  color: var(--color-gray-500);
 }
 
 .ebook-drawer__group-toggle {
@@ -226,23 +226,23 @@
   border: 0;
   background: transparent;
   cursor: pointer;
-  color: var(--wp--preset--color--neutral-500);
-  border-radius: var(--wp--preset--border-radius--sm);
+  color: var(--color-gray-500);
+  border-radius: var(--radius-sm);
   transition: background 150ms ease, color 150ms ease;
 }
 
 .ebook-drawer__group-toggle:hover {
-  background: var(--wp--preset--color--neutral-100);
+  background: var(--color-gray-100);
   color: var(--foreground);
 }
 
 .dark .ebook-drawer__group-toggle:hover {
   background: rgb(255 255 255 / 4%);
-  color: var(--wp--preset--color--neutral-200);
+  color: var(--color-gray-200);
 }
 
 .ebook-drawer__group-toggle:focus-visible {
-  outline: 3px solid var(--wp--preset--color--neon-pink);
+  outline: 3px solid var(--color-neon-pink);
   outline-offset: -3px;
 }
 
