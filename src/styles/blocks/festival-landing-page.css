@@ -14,7 +14,7 @@
 .festival-landing-bg-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to bottom, rgb(15 15 15 / 40%) 0%, var(--color--atomic-black) 100%);
+    background: linear-gradient(to bottom, var(--rgb-atomic-black-40) 0%, var(--color--atomic-black) 100%);
     pointer-events: none;
 }
 
@@ -31,7 +31,7 @@
     margin-top: calc(-1 * var(--spacing--fluid-xl));
     position: relative;
     z-index: 10;
-    background: rgb(15 15 15 / 80%);
+    background: var(--rgb-atomic-black-80);
     backdrop-filter: blur(15px);
     border-radius: var(--radius-xl);
     padding: var(--spacing--fluid-xl);
