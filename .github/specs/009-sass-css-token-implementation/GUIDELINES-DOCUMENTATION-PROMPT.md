@@ -75,7 +75,7 @@ Document font families, sizes, weights, line-heights:
 - `$typography-size-xs` through `$typography-size-6xl`
 - Rendered examples at each size
 - Responsive scaling per breakpoint:
-  ```
+  ```text
   Desktop:  48px H1
   Tablet:   36px H1
   Mobile:   28px H1

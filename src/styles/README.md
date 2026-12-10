@@ -102,7 +102,7 @@ h1 {
 
 All tokens follow a **semantic three-tier naming pattern**:
 
-```
+```text
 --{category}-{semantic-type}-{variant}
 ```
 
