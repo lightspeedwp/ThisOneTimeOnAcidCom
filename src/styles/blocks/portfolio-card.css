@@ -98,7 +98,7 @@
   letter-spacing: 0.05em;
   color: var(--color-warm-cream);
   backdrop-filter: blur(var(--spacing-xs));
-  background-color: rgb(15 15 15 / 70%);
+  background-color: var(--rgb-atomic-black-70);
   cursor: pointer;
   transition: all 0.2s ease;
   text-decoration: none;
@@ -211,7 +211,7 @@
   letter-spacing: 0.05em;
   color: var(--color-warm-cream);
   backdrop-filter: blur(var(--spacing-xs));
-  background-color: rgb(15 15 15 / 70%);
+  background-color: var(--rgb-atomic-black-70);
 }
 
 .portfolio-card__category.clickable {

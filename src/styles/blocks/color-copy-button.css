@@ -21,8 +21,8 @@
 }
 
 .dark .color-copy-button {
-  background: linear-gradient(135deg, rgb(246 242 235 / 8%), rgb(255 255 255 / 4%));
-  border-color: rgb(246 242 235 / 20%);
+  background: linear-gradient(135deg, var(--rgb-warm-cream-8), var(--rgb-warm-cream-4));
+  border-color: var(--rgb-warm-cream-20);
   color: var(--color-gray-200);
 }
 

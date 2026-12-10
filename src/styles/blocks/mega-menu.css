@@ -26,7 +26,7 @@
 }
 
 .dark .mega-menu {
-  background: rgb(15 15 15 / 96%);
+  background: var(--rgb-atomic-black-96);
   border-color: rgb(246 242 235 / 8%);
   box-shadow: 0 12px var(--spacing-2xl) rgb(11 11 16 / 60%),
               0 0 1px rgb(246 242 235 / 6%);

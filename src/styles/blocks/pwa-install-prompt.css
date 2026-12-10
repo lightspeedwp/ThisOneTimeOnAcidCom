@@ -20,7 +20,7 @@
 .pwa-install-prompt__overlay {
   position: absolute;
   inset: 0;
-  background: rgb(15 15 15 / 80%);
+  background: var(--rgb-atomic-black-80);
   backdrop-filter: blur(var(--spacing-xs));
   animation: fadeIn 0.3s ease-out;
 }
@@ -41,7 +41,7 @@
 }
 
 .dark .pwa-install-prompt__container {
-  background: rgb(15 15 15 / 95%);
+  background: var(--rgb-atomic-black-95);
   border-color: var(--color-cyberpunk-purple);
 }
 

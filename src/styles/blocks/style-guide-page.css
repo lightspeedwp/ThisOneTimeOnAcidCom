@@ -69,7 +69,7 @@
   background: transparent;
   border: 1px solid rgb(255 16 240 / 20%);
   border-radius: var(--spacing-xs);
-  color: #FFF;
+  color: var(--color-warm-cream);
   font-family: var(--font-family--brand-body);
   font-size: 14px;
   cursor: pointer;
@@ -129,7 +129,7 @@
 
 .style-guide-page__intro {
   margin-bottom: var(--spacing-xl);
-  color: #FFF;
+  color: var(--color-warm-cream);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -151,9 +151,9 @@
   font-size: clamp(3rem, 6vw, 5rem);
   color: var(--color-neon-yellow);
   text-shadow: 
-    0 0 10px rgb(244 255 60 / 80%),
-    0 0 20px rgb(244 255 60 / 60%),
-    0 0 30px rgb(244 255 60 / 40%);
+    0 0 10px var(--rgb-accent-yellow-80),
+    0 0 20px var(--rgb-accent-yellow-60),
+    0 0 30px var(--rgb-accent-yellow-40);
 }
 
 .style-guide-page__brand p {
@@ -199,7 +199,7 @@
 .style-guide-page__color-name {
   font-family: var(--font-family--brand-heading);
   font-size: 18px;
-  color: #FFF;
+  color: var(--color-warm-cream);
   margin-bottom: var(--spacing-sm);
 }
 
@@ -260,12 +260,12 @@
 .style-guide-page__type-specimen h3,
 .style-guide-page__type-specimen h4 {
   margin-bottom: 12px;
-  color: #FFF;
+  color: var(--color-warm-cream);
 }
 
 .style-guide-page__type-specimen .text-body {
   margin-bottom: 12px;
-  color: #FFF;
+  color: var(--color-warm-cream);
 }
 
 .style-guide-page__type-specimen code {
@@ -391,7 +391,7 @@
 }
 
 .style-guide-page__icon-item svg {
-  color: #FFF;
+  color: var(--color-warm-cream);
   margin-bottom: var(--spacing-sm);
 }
 
@@ -473,7 +473,7 @@ body.dark .style-guide-page__subtitle {
 
 .dark .style-guide-page__nav-list button,
 body.dark .style-guide-page__nav-list button {
-  background: rgb(15 15 15 / 60%);
+  background: var(--rgb-atomic-black-60);
   border-color: rgb(255 16 240 / 20%);
   color: var(--color--text-light);
 }
@@ -515,7 +515,7 @@ body.dark .style-guide-page__component-group,
 body.dark .style-guide-page__tag-group,
 body.dark .style-guide-page__icon-item,
 body.dark .style-guide-page__pattern-group {
-  background: rgb(15 15 15 / 60%);
+  background: var(--rgb-atomic-black-60);
   border-color: rgb(255 16 240 / 20%);
 }
 
