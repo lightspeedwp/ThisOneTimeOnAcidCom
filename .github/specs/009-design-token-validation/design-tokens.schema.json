@@ -1,0 +1,468 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://thisonetimeonacidcom.local/schemas/design-tokens.json",
+  "title": "ThisOneTimeOnAcidCom Design Tokens Schema",
+  "description": "Comprehensive schema for validating design token definitions with WCAG compliance, relationships, and approval workflows.",
+  "version": "1.0.0",
+  "type": "object",
+  "required": ["metadata", "tokens"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "description": "Schema and document metadata",
+      "required": ["name", "version", "generated"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the design token set"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "description": "Semantic version (MAJOR.MINOR.PATCH)"
+        },
+        "generated": {
+          "type": "string",
+          "format": "date",
+          "description": "ISO 8601 date when tokens were generated"
+        },
+        "source": {
+          "type": "string",
+          "description": "Source or tool that generated the tokens"
+        },
+        "approval": {
+          "type": "object",
+          "description": "Approval status by token category",
+          "properties": {
+            "colors": { "enum": ["proposed", "approved", "released", "deprecated"] },
+            "typography": { "enum": ["proposed", "approved", "released", "deprecated"] },
+            "spacing": { "enum": ["proposed", "approved", "released", "deprecated"] },
+            "shadows": { "enum": ["proposed", "approved", "released", "deprecated"] },
+            "borders": { "enum": ["proposed", "approved", "released", "deprecated"] },
+            "zIndex": { "enum": ["proposed", "approved", "released", "deprecated"] },
+            "gradients": { "enum": ["proposed", "approved", "released", "deprecated"] },
+            "transitions": { "enum": ["proposed", "approved", "released", "deprecated"] }
+          }
+        },
+        "ownerApproval": {
+          "type": "object",
+          "description": "Owner approval details",
+          "properties": {
+            "approvedBy": { "type": "string" },
+            "approvedAt": { "type": "string", "format": "date-time" },
+            "notes": { "type": "string" }
+          }
+        }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "description": "Design tokens organized by category",
+      "properties": {
+        "colors": {
+          "type": "object",
+          "description": "Color tokens",
+          "additionalProperties": {
+            "$ref": "#/definitions/colorToken"
+          }
+        },
+        "spacing": {
+          "type": "object",
+          "description": "Spacing tokens (margins, padding)",
+          "additionalProperties": {
+            "$ref": "#/definitions/spacingToken"
+          }
+        },
+        "typography": {
+          "type": "object",
+          "description": "Typography tokens (fonts, sizes, weights)",
+          "additionalProperties": {
+            "$ref": "#/definitions/typographyToken"
+          }
+        },
+        "shadows": {
+          "type": "object",
+          "description": "Shadow tokens",
+          "additionalProperties": {
+            "$ref": "#/definitions/shadowToken"
+          }
+        },
+        "borders": {
+          "type": "object",
+          "description": "Border tokens",
+          "additionalProperties": {
+            "$ref": "#/definitions/borderToken"
+          }
+        },
+        "zIndex": {
+          "type": "object",
+          "description": "Z-index tokens",
+          "additionalProperties": {
+            "$ref": "#/definitions/zIndexToken"
+          }
+        },
+        "gradients": {
+          "type": "object",
+          "description": "Gradient tokens",
+          "additionalProperties": {
+            "$ref": "#/definitions/gradientToken"
+          }
+        },
+        "transitions": {
+          "type": "object",
+          "description": "Transition/animation tokens",
+          "additionalProperties": {
+            "$ref": "#/definitions/transitionToken"
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "description": "Define relationships between tokens (contrast pairs, scales, families)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": ["contrast-pair", "scale", "family", "derived"],
+            "description": "Type of relationship"
+          },
+          "tokens": {
+            "type": "array",
+            "description": "Related token names",
+            "items": { "type": "string" }
+          },
+          "metadata": {
+            "type": "object",
+            "description": "Additional relationship metadata"
+          }
+        }
+      }
+    },
+    "exceptions": {
+      "type": "array",
+      "description": "Documented exceptions to validation rules",
+      "items": {
+        "type": "object",
+        "required": ["tokenName", "category", "rationale"],
+        "properties": {
+          "tokenName": { "type": "string" },
+          "category": {
+            "enum": ["decorative", "brand", "custom", "third-party"],
+            "description": "Exception category"
+          },
+          "rationale": { "type": "string" },
+          "approvedBy": { "type": "string" },
+          "approvedAt": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "baseToken": {
+      "type": "object",
+      "required": ["value", "category"],
+      "properties": {
+        "value": {
+          "type": "string",
+          "description": "The actual token value"
+        },
+        "category": {
+          "type": "string",
+          "description": "Token category (color, spacing, typography, etc.)"
+        },
+        "type": {
+          "type": "string",
+          "description": "Token type (hex, rgb, px, rem, font-family, etc.)"
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-readable description of the token"
+        },
+        "usageExamples": {
+          "type": "array",
+          "description": "Examples of where this token is used",
+          "items": { "type": "string" }
+        },
+        "deprecated": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether this token is deprecated"
+        },
+        "deprecatedAt": {
+          "type": "string",
+          "format": "date",
+          "description": "Date when token was deprecated"
+        },
+        "replacedBy": {
+          "type": "string",
+          "description": "Name of replacement token if deprecated"
+        },
+        "aliases": {
+          "type": "array",
+          "description": "Alternative names for backward compatibility",
+          "items": { "type": "string" }
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "description": "Version when token was introduced"
+        },
+        "approval": {
+          "enum": ["proposed", "approved", "released"],
+          "default": "proposed",
+          "description": "Approval status"
+        }
+      }
+    },
+    "colorToken": {
+      "allOf": [
+        { "$ref": "#/definitions/baseToken" },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string",
+              "pattern": "^(#[0-9A-Fa-f]{6}|rgb\\([0-9, /%]+\\)|rgba\\([0-9, /%]+\\))$",
+              "description": "Color value in hex, rgb, or rgba format"
+            },
+            "wcag": {
+              "type": "object",
+              "description": "WCAG compliance information",
+              "properties": {
+                "level": {
+                  "enum": ["AA", "AAA"],
+                  "description": "WCAG conformance level"
+                },
+                "contrastRatios": {
+                  "type": "object",
+                  "description": "Contrast ratios against reference colors",
+                  "additionalProperties": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 21
+                  }
+                },
+                "minTextSize": {
+                  "type": "object",
+                  "description": "Minimum text size for compliance",
+                  "properties": {
+                    "normal": { "type": "string" },
+                    "bold": { "type": "string" }
+                  }
+                },
+                "exemptFor": {
+                  "type": "array",
+                  "description": "Uses where WCAG is not required (decorative, etc.)",
+                  "items": { "type": "string" }
+                }
+              }
+            },
+            "colorSpace": {
+              "enum": ["sRGB", "P3", "Display-P3"],
+              "default": "sRGB",
+              "description": "Color space the value is in"
+            },
+            "lightness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Perceived lightness (0-100)"
+            }
+          }
+        }
+      ]
+    },
+    "spacingToken": {
+      "allOf": [
+        { "$ref": "#/definitions/baseToken" },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string",
+              "pattern": "^[0-9]+(px|rem|em|%)$",
+              "description": "Spacing value with unit"
+            },
+            "scale": {
+              "type": "string",
+              "description": "Scale this token belongs to (e.g., 'major-third', '8px-grid')"
+            },
+            "baseValue": {
+              "type": "number",
+              "description": "Base value for scale calculations"
+            }
+          }
+        }
+      ]
+    },
+    "typographyToken": {
+      "allOf": [
+        { "$ref": "#/definitions/baseToken" },
+        {
+          "type": "object",
+          "properties": {
+            "fontFamily": {
+              "type": "string",
+              "description": "Font family name"
+            },
+            "fontSize": {
+              "type": "string",
+              "pattern": "^[0-9]+(px|rem|em)$",
+              "description": "Font size with unit"
+            },
+            "fontWeight": {
+              "type": "integer",
+              "enum": [100, 200, 300, 400, 500, 600, 700, 800, 900],
+              "description": "Font weight (100-900)"
+            },
+            "lineHeight": {
+              "type": "number",
+              "description": "Line height (unitless multiplier or px/rem)"
+            },
+            "letterSpacing": {
+              "type": "string",
+              "description": "Letter spacing value"
+            },
+            "textTransform": {
+              "enum": ["none", "uppercase", "lowercase", "capitalize"],
+              "default": "none"
+            },
+            "fontFamily": {
+              "type": "array",
+              "description": "List of font families in preference order",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      ]
+    },
+    "shadowToken": {
+      "allOf": [
+        { "$ref": "#/definitions/baseToken" },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string",
+              "description": "Shadow value (e.g., '0 4px 6px rgba(0,0,0,0.1)')"
+            },
+            "offsetX": { "type": "number" },
+            "offsetY": { "type": "number" },
+            "blur": { "type": "number" },
+            "spread": { "type": "number" },
+            "color": { "type": "string" },
+            "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "elevation": {
+              "type": "integer",
+              "description": "Elevation level (1-5 or similar scale)"
+            }
+          }
+        }
+      ]
+    },
+    "borderToken": {
+      "allOf": [
+        { "$ref": "#/definitions/baseToken" },
+        {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "string",
+              "pattern": "^[0-9]+(px|rem)$",
+              "description": "Border width"
+            },
+            "style": {
+              "enum": ["solid", "dashed", "dotted", "double"],
+              "description": "Border style"
+            },
+            "color": {
+              "type": "string",
+              "description": "Border color"
+            },
+            "radius": {
+              "type": "string",
+              "description": "Border radius"
+            }
+          }
+        }
+      ]
+    },
+    "zIndexToken": {
+      "allOf": [
+        { "$ref": "#/definitions/baseToken" },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "integer",
+              "description": "Z-index value"
+            },
+            "layer": {
+              "type": "string",
+              "description": "Layer name (e.g., 'base', 'dropdown', 'modal', 'tooltip')"
+            }
+          }
+        }
+      ]
+    },
+    "gradientToken": {
+      "allOf": [
+        { "$ref": "#/definitions/baseToken" },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string",
+              "description": "Gradient value (CSS gradient syntax)"
+            },
+            "type": {
+              "enum": ["linear", "radial", "conic"],
+              "description": "Gradient type"
+            },
+            "colors": {
+              "type": "array",
+              "description": "Color stops",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "color": { "type": "string" },
+                  "position": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "transitionToken": {
+      "allOf": [
+        { "$ref": "#/definitions/baseToken" },
+        {
+          "type": "object",
+          "properties": {
+            "duration": {
+              "type": "string",
+              "pattern": "^[0-9]+(ms|s)$",
+              "description": "Transition duration"
+            },
+            "timingFunction": {
+              "type": "string",
+              "description": "Timing function (ease, ease-in, ease-out, cubic-bezier, etc.)"
+            },
+            "delay": {
+              "type": "string",
+              "pattern": "^[0-9]+(ms|s)$",
+              "description": "Transition delay"
+            },
+            "properties": {
+              "type": "array",
+              "description": "CSS properties to transition",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
