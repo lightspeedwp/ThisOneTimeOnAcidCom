@@ -46,7 +46,7 @@ class Phase1Validator {
 
   private loadSchema() {
     try {
-      const schemaPath = path.join(process.cwd(), 'src/schemas/design-tokens.schema.json');
+      const schemaPath = path.join(process.cwd(), 'config/design-tokens.schema.json');
       const schemaContent = fs.readFileSync(schemaPath, 'utf-8');
       this.designTokenSchema = JSON.parse(schemaContent);
     } catch (error) {
@@ -266,7 +266,7 @@ class Phase1Validator {
     console.error('═'.repeat(60));
     console.error('Phase 1 is STRICT—no exceptions allowed.');
     console.error('Replace all hardcoded colors with design tokens from:');
-    console.error('  src/schemas/design-tokens.schema.json (tokens.colors)\n');
+    console.error('  config/design-tokens.schema.json (tokens.colors)\n');
   }
 }
 

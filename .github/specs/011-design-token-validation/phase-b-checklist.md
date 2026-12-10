@@ -24,7 +24,7 @@
 - [x] Create `scripts/validate-tokens-phase1.ts` validator script
   - Detect Phase 1 files (from PHASE-1-FILES.txt or git history) ✅
   - Scan for hardcoded colors: hex (#FF1493), RGB (rgb(255,20,147)) ✅
-  - Check if any value exists in `src/schemas/design-tokens.schema.json` ✅
+  - Check if any value exists in `config/design-tokens.schema.json` ✅
   - Report violations with file:line:col and suggested replacement ✅
   - Exit with error if violations found (blocks commit) ✅
   
@@ -205,7 +205,7 @@
 
 ### B3.3: Compliance Reporting & Trending (0.5 hours)
 - [ ] Create `scripts/report-compliance.ts` report generator
-  - Input: `src/schemas/design-tokens.schema.json` + `config/token-exceptions.json`
+  - Input: `config/design-tokens.schema.json` + `config/token-exceptions.json`
   - Output: Compliance report (JSON + markdown)
   
 - [ ] Generate compliance report

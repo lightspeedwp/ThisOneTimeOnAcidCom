@@ -25,7 +25,7 @@
 - [ ] Map TOA's naming convention to preset triplet (name, slug, value)
 - [ ] Create base JSON schema skeleton with TOA token categories
 - [ ] Document schema version and evolution strategy
-- [ ] **Deliverable:** `src/schemas/design-tokens.schema.json` (skeleton)
+- [x] **Deliverable:** `config/design-tokens.schema.json` ✅
 - **Status:** ⬜ Not Started
 
 ### A1.2: Token Category Definitions (1 hour)
