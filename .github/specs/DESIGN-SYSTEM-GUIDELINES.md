@@ -36,7 +36,7 @@
 
 ### Why Semantic Naming Matters
 
-```
+```text
 ❌ BAD:    --pink-color, --big-spacing, --dark-bg
 ✅ GOOD:   --color-accent-pink, --spacing-lg, --color-bg-primary-dark
 ```
@@ -59,7 +59,7 @@ Semantic names describe **purpose** (accent, background, text) not **appearance*
 
 ### Base Pattern
 
-```
+```text
 {category}-{semantic}[-{theme}][-{variant}][-{scale}]
 ```
 
@@ -98,7 +98,7 @@ Semantic names describe **purpose** (accent, background, text) not **appearance*
 
 **Specifies light/dark/custom theme variants:**
 
-```
+```css
 --color-primary-text-dark    /* Dark theme variant */
 --color-primary-text-light   /* Light theme variant */
 ```
@@ -118,7 +118,7 @@ Semantic names describe **purpose** (accent, background, text) not **appearance*
 
 **For multi-level tokens (spacing, font size, shadow):**
 
-```
+```text
 xs, sm, md, lg, xl, 2xl, 3xl, ...
 0, 1, 2, 3, 4, 5  (shadows, z-index)
 ```
@@ -404,7 +404,6 @@ Use the following tokens for consistent styling:
   color: var(--color-text-primary-dark);
 }
 ```
-```
 
 ---
 
@@ -538,7 +537,7 @@ Prevents commits with:
 
 **1. Identify what you need:**
 
-```
+```text
 "I need a primary text color" → --color-text-primary-dark
 "I need medium padding" → --spacing-md
 "I need a large heading" → --font-size-lg

@@ -170,7 +170,7 @@ Categorize & document remaining colors:
 
 ### December 2026
 
-```
+```text
 Dec 1-10:   Spec 010 ✅ COMPLETE
               └─ CSS token modernization merged to main
 
@@ -185,7 +185,7 @@ Dec 15:     Spec 008 Merge PR #792 to main
 
 ### January 2027
 
-```
+```text
 Jan 1-27:   Spec 002 (Media Library) Evaluation
               └─ Provider evaluation (Git LFS vs Netlify vs Cloudinary)
 
@@ -195,7 +195,7 @@ Jan 25:     Spec 002 Decision Locked
 
 ### February–March 2027
 
-```
+```text
 Feb 1-28:   Spec 005 (Reader Access) Research & Planning
               └─ Spec 005 draft ready by Feb 28
 
@@ -209,7 +209,7 @@ Mar 1+:     Spec 009 (SASS Migration) Implementation
 
 ## Dependency Graph
 
-```
+```text
 Spec 010 (Token Modernization) ✅
     ↓
     └→ Spec 008 (Color Remediation) ⏳
