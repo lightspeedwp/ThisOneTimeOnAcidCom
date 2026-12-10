@@ -44,6 +44,8 @@
     "validate:suppression-syntax:file": "tsx scripts/validate-suppression-syntax.ts --file",
     "validate:tokens": "tsx scripts/validate-tokens-comprehensive.ts",
     "validate:tokens:report": "tsx scripts/validate-tokens-comprehensive.ts --report",
+    "query:exceptions": "tsx scripts/query-exceptions.ts",
+    "manage:exceptions": "tsx scripts/manage-exceptions.ts",
     "postinstall": "git rev-parse --git-dir >/dev/null 2>&1 || exit 0; lefthook install"
   },
   "dependencies": {

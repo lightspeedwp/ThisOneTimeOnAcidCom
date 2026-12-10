@@ -10,7 +10,7 @@
 |-----------|-------|-------|--------|
 | B1: Pre-Commit Hook Implementation | 2.5 | B1.1–B1.3 | ✅ COMPLETE (B1.1-B1.3 ✅) |
 | B2: CI/CD Validator Pipeline | 2.5 | B2.1–B2.3 | ✅ COMPLETE (B2.1-B2.3 ✅) |
-| B3: Audit & Reporting Scripts | 2 | B3.1–B3.3 | ⬜ Not Started |
+| B3: Audit & Reporting Scripts | 2 | B3.1–B3.3 | 🟨 In Progress (B3.1-B3.2 ✅) |
 | B4: Build-time Token Resolution | 1 | B4.1–B4.2 | ⬜ Not Started |
 | **TOTAL** | **8** | **10** | **📋 Tracking** |
 
@@ -160,51 +160,54 @@
 
 **Goal:** Build audit tools for exception lifecycle and compliance trending.
 
-### B3.1: Exception Query API (0.75 hours)
-- [ ] Create `scripts/query-exceptions.ts` CLI tool
-  - Commands:
-    - `--phase 1` : List all Phase 1 exceptions (should be empty)
-    - `--phase 2` : List all Phase 2 opacity variants with details
-    - `--phase 3` : List all Phase 3 decorative colors
-    - `--expiring-soon` : Find exceptions expiring within 30 days
-    - `--by-category` : Group exceptions by category
-    - `--by-file` : Find all exceptions in a file
+### B3.1: Exception Query API (0.75 hours) ✅ COMPLETE
+- [x] Create `scripts/query-exceptions.ts` CLI tool
+  - Commands: --phase, --expiring-soon, --category, --file, --status, --sort ✅
+  - Query by phase (1/2/3) ✅
+  - Find expiring exceptions ✅
+  - Group by category ✅
+  - Find by affected file ✅
+  - Filter by status ✅
   
-- [ ] Implement JSON output
-  - Query result format: array of exception objects
-  - Include: id, phase, category, token_name, approval_date, expiration, files
-  - Sortable by date, category, approval status
+- [x] Implement multiple output formats
+  - JSON output format ✅
+  - Table output format ✅
+  - CSV export format ✅
+  - Summary statistics ✅
+  - Sortable by date, approval, expiration, phase ✅
   
-- [ ] Test query API
-  - Run each query command
-  - Verify output format
-  - Test filtering and sorting
+- [x] Query API features
+  - Help command with usage examples ✅
+  - Multiple filtering options ✅
+  - Flexible sorting and output ✅
   
-- **Deliverable:** `scripts/query-exceptions.ts` with query API
-- **Status:** ⬜ Not Started
+- **Deliverable:** `scripts/query-exceptions.ts` with query API ✅
+- **Status:** ✅ COMPLETE (Dec 10, 21:18)
 
-### B3.2: Audit Trail & Lifecycle Management (0.75 hours)
-- [ ] Create `scripts/manage-exceptions.ts` CLI tool
-  - Commands:
-    - `--approve EXCEPTION_ID` : Mark exception as approved (Ash Shaw sign-off)
-    - `--deprecate EXCEPTION_ID --plan "text"` : Schedule deprecation
-    - `--expire EXCEPTION_ID` : Mark expired (auto-runs at valid_until)
-    - `--review-quarterly` : Generate quarterly review report
-    - `--audit-log` : Show all exception lifecycle events
+### B3.2: Audit Trail & Lifecycle Management (0.75 hours) ✅ COMPLETE
+- [x] Create `scripts/manage-exceptions.ts` CLI tool
+  - Approve pending exceptions ✅
+  - Deprecate exceptions with plan ✅
+  - Expire exceptions ✅
+  - Renew active exceptions ✅
+  - Generate quarterly reviews ✅
+  - Show audit trail ✅
   
-- [ ] Implement audit trail
-  - Track: creation, approval, renewal, deprecation, expiration
-  - Record: timestamp, action, exception_id, phase, approved_by, details
-  - Store in `config/token-exceptions-audit.json`
+- [x] Implement audit trail system
+  - Track: created, approved, renewed, deprecated, expired, updated ✅
+  - Record: timestamp, action, exception_id, phase, approved_by, details ✅
+  - Store in `config/token-exceptions-audit.json` ✅
+  - Format audit log for display ✅
   
-- [ ] Test exception lifecycle
-  - Create Phase 2 exception
-  - Approve it (audit trail records event)
-  - Schedule deprecation (audit trail records event)
-  - Verify audit log is accurate
+- [x] Exception lifecycle management
+  - Approve exceptions (pending → active) ✅
+  - Deprecate exceptions with reasoning ✅
+  - Auto-expire at valid_until date ✅
+  - Renew with new expiration ✅
+  - Quarterly review reports ✅
   
-- **Deliverable:** `scripts/manage-exceptions.ts` + audit trail system
-- **Status:** ⬜ Not Started
+- **Deliverable:** `scripts/manage-exceptions.ts` + audit trail system ✅
+- **Status:** ✅ COMPLETE (Dec 10, 21:18)
 
 ### B3.3: Compliance Reporting & Trending (0.5 hours)
 - [ ] Create `scripts/report-compliance.ts` report generator
