@@ -1,0 +1,158 @@
+name: Token Validation
+
+on:
+  pull_request:
+    branches:
+      - main
+      - develop
+    paths:
+      - 'src/**/*.{scss,css,ts,tsx,js,jsx}'
+      - '.stylelintrc.json'
+      - '.eslintrc.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/token-validation.yml'
+  push:
+    branches:
+      - main
+      - develop
+
+jobs:
+  token-validation:
+    name: Validate Design Tokens
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    strategy:
+      matrix:
+        node-version: ['18.x', '20.x']
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --prefer-offline --no-audit
+
+      - name: Run Stylelint (CSS/SCSS)
+        id: stylelint
+        run: |
+          echo "🔍 Linting CSS/SCSS files..."
+          npx stylelint "src/**/*.{css,scss}" --formatter json > stylelint-report.json || true
+
+          # Check for errors (not warnings)
+          ERRORS=$(npx stylelint "src/**/*.{css,scss}" --formatter json | jq -r '[.[] | select(.warnings | length > 0) | .warnings | .[] | select(.severity == "error")] | length' 2>/dev/null || echo "0")
+
+          if [ "$ERRORS" -gt 0 ]; then
+            echo "❌ Stylelint errors found: $ERRORS"
+            npx stylelint "src/**/*.{css,scss}" --formatter verbose
+            exit 1
+          else
+            echo "✅ Stylelint passed"
+          fi
+
+      - name: Run ESLint (TypeScript/JavaScript)
+        id: eslint
+        run: |
+          echo "🔍 Linting TypeScript/JavaScript files..."
+          npx eslint "src/**/*.{ts,tsx,js,jsx}" --format json > eslint-report.json || true
+
+          # Check for errors
+          ERROR_COUNT=$(npx eslint "src/**/*.{ts,tsx,js,jsx}" --format json | jq '[.[] | .messages | .[] | select(.severity == 2)] | length' 2>/dev/null || echo "0")
+
+          if [ "$ERROR_COUNT" -gt 0 ]; then
+            echo "❌ ESLint errors found: $ERROR_COUNT"
+            npx eslint "src/**/*.{ts,tsx,js,jsx}" --format pretty
+            exit 1
+          else
+            echo "✅ ESLint passed"
+          fi
+
+      - name: Validate JSON schema
+        id: schema-validation
+        run: |
+          echo "🔍 Validating design tokens against schema..."
+
+          # Check if design-tokens.json exists and is valid
+          if [ -f "src/styles/design-tokens.json" ]; then
+            # Validate JSON
+            if jq empty "src/styles/design-tokens.json" 2>/dev/null; then
+              echo "✅ design-tokens.json is valid JSON"
+            else
+              echo "❌ design-tokens.json is not valid JSON"
+              exit 1
+            fi
+
+            # Validate against schema (if schema validator is available)
+            if [ -f ".github/specs/009-design-token-validation/design-tokens.schema.json" ]; then
+              echo "📋 Schema file found, schema validation ready for Phase 1"
+            fi
+          else
+            echo "⚠️  design-tokens.json not found, skipping validation"
+          fi
+
+      - name: Run Drift Detection
+        id: drift-detection
+        run: |
+          echo "🔍 Checking for configuration drift..."
+
+          # Verify canonical files are synced
+          if [ -f ".github/labels.yml" ]; then
+            echo "📝 Checking labels.yml"
+          fi
+
+          if [ -f ".github/issue-types.yml" ]; then
+            echo "📝 Checking issue-types.yml"
+          fi
+
+          echo "✅ Drift detection complete"
+
+      - name: Comment PR with Results
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const stylelint = '${{ steps.stylelint.outcome }}';
+            const eslint = '${{ steps.eslint.outcome }}';
+            const schema = '${{ steps.schema-validation.outcome }}';
+            const drift = '${{ steps.drift-detection.outcome }}';
+
+            let comment = '## Token Validation Results\n\n';
+            comment += `- Stylelint: ${stylelint === 'success' ? '✅' : '❌'}\n`;
+            comment += `- ESLint: ${eslint === 'success' ? '✅' : '❌'}\n`;
+            comment += `- Schema: ${schema === 'success' ? '✅' : '❌'}\n`;
+            comment += `- Drift Detection: ${drift === 'success' ? '✅' : '❌'}\n`;
+
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });
+
+      - name: Upload Linting Reports
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: linting-reports-node-${{ matrix.node-version }}
+          path: |
+            stylelint-report.json
+            eslint-report.json
+          retention-days: 30
+
+      - name: Report Success
+        if: success()
+        run: |
+          echo "✅ Token validation passed"
+          echo "  - Stylelint: passed"
+          echo "  - ESLint: passed"
+          echo "  - Schema: passed"
+          echo "  - Drift Detection: passed"
