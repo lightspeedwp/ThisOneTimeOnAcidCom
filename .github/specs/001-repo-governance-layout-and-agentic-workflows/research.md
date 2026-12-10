@@ -126,14 +126,14 @@ CODEOWNERS, and protection rules; validates routing and enforcement.
 ### R5: Spec Kit Routing & Regression Testing (SPEC-001, R9.1–R9.2)
 
 **Question**: Does Spec Kit feature directory routing work correctly when
-explicitly setting SPECIFY*FEATURE*DIRECTORY?
+explicitly setting SPECIFY_FEATURE_DIRECTORY?
 
 **Current Evidence**:
 
 - ✅ SPEC-001 approved: `.github/specs/` is canonical
 - ✅ Spec created at
   `.github/specs/001-repo-governance-layout-and-agentic-workflows/spec.md`
-- ✅ Setup-plan.sh works with `SPECIFY*FEATURE*DIRECTORY` env var
+- ✅ Setup-plan.sh works with `SPECIFY_FEATURE_DIRECTORY` env var
 - ✅ Speckit baseline: 103/104 (approved)
 
 **Validation Approach**:
@@ -327,7 +327,7 @@ contributor understanding.
 | `.specify/` | SpecKit configuration & memory | SpecKit CLI, `/speckit-*` skills | `.specify/memory/`, feature directories | No | Configuration: `init-options.json`, `extensions.yml` |
 | `content/` | Markdown content for features (book, blog, events, etc.) | Next.js app, `npm run build` | Compiled into dist during build | No | Subdirs: `about/`, `blog/`, `book/`, `events/`, `faq/` |
 | `dist/` | Production build output | Web servers (Netlify), CI/CD | Built artifacts (HTML, JS, CSS) | No | **GENERATED**: `npm run build` creates this; commit ignored |
-| `docs/` | Developer & contributor documentation | Contributors, agents, CI/CD | Markdown files (committed) | No | Includes: AnthropicPlatforms.md, BRANCH*NAMING*LOCAL.md, testing guides, etc. |
+| `docs/` | Developer & contributor documentation | Contributors, agents, CI/CD | Markdown files (committed) | No | Includes: AnthropicPlatforms.md, BRANCH_NAMING_LOCAL.md, testing guides, etc. |
 | `e2e/` | E2E test fixtures & configuration | Playwright, `npm run test:e2e` | Test reports, screenshots (local) | No | Alternative to `tests/e2e/`; structure TBD |
 | `guidelines/` | Design & development standards | Components, CI/CD validation | BEM stylesheets, component guides | **YES** | **LOCKED**: CSS architecture, patterns, components, sections |
 | `node_modules/` | NPM dependencies | All build/test commands | JavaScript modules | No | **GENERATED** & **IGNORED**: `npm ci` creates; never committed |
@@ -337,7 +337,7 @@ contributor understanding.
 | `recovered-assets/` | Recovered/archived design assets | Manual staging, Figma Make | Figma asset references, media library backups | No | Pilot batch for T011 (Figma API validation) |
 | `reports/` | Project audits, analysis, metrics | Contributors, auditors | Markdown reports (committed) | No | Categories: `audit/`, `validation/`, `metrics/` (per T022) |
 | `scripts/` | Build, validation, and utility scripts | `npm run` commands, CI/CD, developers | Exit codes, logs, generated test output | **YES (AGENTS.md)** | Includes: validate-branch-name.js, parse-journal-markdown.ts, Figma scripts, etc. |
-| `src/` | Application source code (React, TypeScript) | Vite, `npm run dev`, `npm run build` | dist/ (bundled app) | No | Subdirs: `app/`, `styles/`, `_*tests*_/` |
+| `src/` | Application source code (React, TypeScript) | Vite, `npm run dev`, `npm run build` | dist/ (bundled app) | No | Subdirs: `app/`, `styles/`, `__tests__/` |
 | `tasks/` | Task tracking & project management | Contributors, status updates | Markdown task lists (committed) | **YES (AGENTS.md)** | `task-list.md` is protected; never delete |
 | `tests/` | Test suites (Jest, Bats, Playwright) | `npm test` commands | Coverage reports, test logs | No | Subdirs: unit tests, build.bats, e2e/ (Playwright) |
 
@@ -383,7 +383,7 @@ contributor understanding.
 - `build.bats` – Bats build verification
 - `e2e/` – Playwright end-to-end tests
 
-**`.github/specs/001-repo-governance-*/`** – Specification artefacts
+*_`.github/specs/001-repo-governance-_/`** – Specification artefacts
 
 - `spec.md` – Requirements & acceptance criteria
 - `plan.md` – Implementation plan
@@ -398,7 +398,7 @@ contributor understanding.
 
 | Pattern | Purpose | Generator | Cleanup Method |
 | --- | --- | --- | --- |
-| `node*modules/` | NPM dependencies | `npm ci` | `rm -rf node*modules/` |
+| `node_modules/` | NPM dependencies | `npm ci` | `rm -rf node_modules/` |
 | `dist/` | Production build | `npm run build` | `rm -rf dist/` |
 | `.vite/` | Vite cache | Vite dev server | Auto-cleaned on restart |
 | `.netlify/` | Netlify local cache | Netlify CLI | Auto-cleaned on redeploy |

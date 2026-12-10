@@ -54,14 +54,14 @@
 ```text
 MAILGUN_API_KEY: <your-sandbox-key>
 MAILGUN_DOMAIN: sandbox<uuid>.mailgun.org
-```text
+```
 
 **Test Steps:**
 1. [ ] Create sandbox account on Mailgun
 2. [ ] Generate API key
 3. [ ] Add to `.env.local`
 4. [ ] Test email sending:
-   ```bash
+```bash
    # In Node REPL
    const mailgun = require('mailgun.js');
    const client = mailgun.client({username: 'api', key: 'YOUR_KEY'});
@@ -71,7 +71,7 @@ MAILGUN_DOMAIN: sandbox<uuid>.mailgun.org
      subject: 'Test',
      text: 'Hello'
    });
-   ```
+```
 
 **Verify:**
 - [ ] Email received within 2 seconds
@@ -85,7 +85,7 @@ MAILGUN_DOMAIN: sandbox<uuid>.mailgun.org
 ```text
 MAILGUN_API_KEY: <your-production-key>
 MAILGUN_DOMAIN: example.com (or mail.example.com)
-```text
+```
 
 **Setup Steps:**
 1. [ ] Purchase domain or add subdomain
@@ -102,7 +102,7 @@ MX      mail              10 mxa.mailgun.org
 MX      mail              10 mxb.mailgun.org
 CNAME   email.example.com mg.example.com
 TXT     mg.example.com    <mailgun-verification>
-```text
+```
 
 **Verify:**
 - [ ] Domain verified in Mailgun dashboard
@@ -132,7 +132,7 @@ POST /mailgun.org/lists
 POST /mailgun.org/lists
   Address: read-draft@example.com
   Description: Read the Draft subscribers
-```text
+```
 
 **Verify:**
 - [ ] All 3 lists created
@@ -191,7 +191,7 @@ POST /mailgun.org/lists
 # Check domain stats
 curl -s --user 'api:YOUR_KEY' \
   https://api.mailgun.net/v3/example.com/stats?event=sent
-```text
+```
 
 ---
 
@@ -202,7 +202,7 @@ curl -s --user 'api:YOUR_KEY' \
 // In reader-session.ts
 const expiry = new Date();
 expiry.setDate(expiry.getDate() + 30); // Exactly 30 days
-```text
+```
 
 **Verification:**
 - [ ] Sessions created with expires_at exactly 30 days out
@@ -214,7 +214,7 @@ expiry.setDate(expiry.getDate() + 30); // Exactly 30 days
 // In subscriber.ts & verification flow
 const expiry = new Date();
 expiry.setHours(expiry.getHours() + 24); // Exactly 24 hours
-```text
+```
 
 **Verification:**
 - [ ] Tokens created with expires_at exactly 24 hours out
@@ -227,7 +227,7 @@ expiry.setHours(expiry.getHours() + 24); // Exactly 24 hours
 // In verify-token.ts
 await blobsStore.delete(`verification-token:${token}`);
 // Delete immediately after verification, before creating session
-```text
+```
 
 **Verification:**
 - [ ] Token deleted immediately on verification
@@ -244,7 +244,7 @@ const progress = {
   last_visit: Date.now(),
 };
 localStorage.setItem('toa_reading_progress', JSON.stringify(progress));
-```text
+```
 
 **Verification:**
 - [ ] Progress saved on chapter change
@@ -258,7 +258,7 @@ localStorage.setItem('toa_reading_progress', JSON.stringify(progress));
 const events = JSON.parse(localStorage.getItem('toa_analytics_queue') || '[]');
 events.push(event);
 localStorage.setItem('toa_analytics_queue', JSON.stringify(events));
-```text
+```
 
 **Verification:**
 - [ ] Events queue in localStorage

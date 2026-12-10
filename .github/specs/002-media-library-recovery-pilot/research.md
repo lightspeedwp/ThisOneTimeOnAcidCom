@@ -72,7 +72,7 @@
 - Use Node.js native `Promise.all()` with concurrency limit (simple pattern)
 - Alternative: Import `p-queue` (4KB) if queue management becomes complex
 - Pseudocode:
-  ```javascript
+```javascript
   const queue = []
   const active = new Set()
   for (const asset of assets) {
@@ -85,7 +85,7 @@
       active.add(extract(asset))
     }
   }
-  ```
+```
 - Benefit: Stays within rate limits, respects concurrency cap
 
 ---

@@ -214,7 +214,7 @@
 3. Checks email (mocked) → sees 6-digit code
 4. Enters code → session cookie set
 5. Navigates to /ebook/chapter-1 → chapter renders
-```txt
+```
 
 **Journey 2: Code Expiry (Q-07)**
 ```txt
@@ -222,7 +222,7 @@
 2. Wait 11 minutes (or mock time)
 3. Try to verify → sees "code expired" message
 4. Request new code → succeeds
-```txt
+```
 
 **Journey 3: Invalid Code (Q-11–Q-13)**
 ```txt
@@ -230,7 +230,7 @@
 2. Enter wrong code 5 times → rate limited (429)
 3. Request new code → succeeds
 4. Verify new code → reads chapter
-```txt
+```
 
 **Test Coverage**:
 - Happy path

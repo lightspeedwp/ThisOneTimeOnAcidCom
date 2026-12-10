@@ -128,7 +128,7 @@ Checked `CONTRIBUTING.md` for BEM styling documentation:
 3. Update `.github/specs/CATALOG.md` to mark TOA-241 as COMPLETE
 
 4. Commit with message:
-   ```bash
+```bash
    docs: T065 COMPLETION.md for Spec 001 – Repository Governance (TOA-241)
 
    All 8 phases complete:
@@ -151,7 +151,7 @@ Checked `CONTRIBUTING.md` for BEM styling documentation:
    - ✅ GitHub Discussions enabled (manual)
    - ✅ Spec Kit regression tests passing (103/104)
    - ✅ Application behavior preserved
-   ```
+```
 
 **Expected Timeline**: ~2 minutes (automated)
 

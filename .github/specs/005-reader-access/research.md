@@ -13,7 +13,7 @@ No provider, network, runtime or deployment check was run for this research.
 - **Decision**: Netlify Functions on the existing Netlify site issue and verify codes, manage sessions and serve protected chapters.
 - **Rationale**: Keeps one host (`netlify.toml` already configures the site and an edge function); avoids Supabase, which the constitution excludes.
 - **Alternatives considered**: Edge Functions gating chapter routes; a separate hosted passwordless service; leaving it unresolved.
-- **Open point**: confirm that function routes take precedence over the SPA fallback (`/*` → `/index.html`) in `netlify.toml` for the chosen paths.
+- *_Open point__: confirm that function routes take precedence over the SPA fallback (`/_` → `/index.html`) in `netlify.toml` for the chosen paths.
 
 ## R-02 Storage for codes, access records and sessions
 
@@ -29,7 +29,7 @@ No provider, network, runtime or deployment check was run for this research.
 - **Status**: ⏸️ **BLOCKER** (Decision 2 / Decision 11) — Must be resolved before RA-T028 commits chapters 1–4
 - **Decision (constraint)**: The protected edition must be readable only by the chapter function. It must not be matched by the eager `import.meta.glob` in `src/app/utils/bookContentLoader.ts`, which bundles every file matched by `BOOK_SOURCE_GLOBS` into the client.
 - **Blocker**: This repository is **public**. Any Git-tracked location (including `src/server/book/`) exposes chapters in clone/Git history forever. RA-004 (browser/application access) does not cover repository access. Must resolve storage location before committing manuscript.
-- **Current state (static inspection at `d3b0694`)**: `content/` has moved to `src/content/` (PR #608). `BOOK_SOURCE_GLOBS` in `src/app/utils/bookContentSource.ts` now matches only `/src/content/book/<dir>/*.md` for the six chapter directories (`00-front-matter` … `05-back-matter`), so the planning documents at the `src/content/book/` root are excluded, but the manuscript chapters in those directories are bundled.
+- *_Current state (static inspection at `d3b0694`)__: `content/` has moved to `src/content/` (PR #608). `BOOK_SOURCE_GLOBS` in `src/app/utils/bookContentSource.ts` now matches only `/src/content/book/<dir>/_.md` for the six chapter directories (`00-front-matter` … `05-back-matter`), so the planning documents at the `src/content/book/` root are excluded, but the manuscript chapters in those directories are bundled.
 - **Storage options to resolve**:
   1. **Non-Git location**: Fetch chapters from Netlify Blobs or external source at build/deployment time (safest)
   2. **Private repository**: Move codebase to private (aligns with confidentiality)
@@ -64,7 +64,7 @@ No provider, network, runtime or deployment check was run for this research.
 - **Status**: ✅ Proposal VALIDATED (2026-12-02)
 - **Decision (confirmed)**: an opaque random session identifier in an `HttpOnly`, `Secure`, `SameSite=Lax` first-party cookie; the email and reader identity stay server-side; sign-out deletes the server session and clears the cookie.
 - **Rationale**: Meets RA-005 (no email in the browser credential; sign-out invalidates server access). HttpOnly prevents script access to the cookie; Secure ensures transport over HTTPS; SameSite=Lax provides mitigation against CSRF but requires server-side verification. Scopes access to one browser profile (RA-004).
-- **Validation result** (RA-T024, PR #652): Netlify Functions fully support HttpOnly, Secure, SameSite cookie attributes (unit tests in session-cookie.test.ts). Session storage in Netlify Blobs allows server-side session revocation. Session rotation on renewal tested. Note: HttpOnly prevents *script* access but does not prevent XSS attacks (which are input-encoding concerns); SameSite helps but requires server-side CSRF token validation for complete protection. ✅ Proposal validated for Netlify platform support.
+- *_Validation result__ (RA-T024, PR #652): Netlify Functions fully support HttpOnly, Secure, SameSite cookie attributes (unit tests in session-cookie.test.ts). Session storage in Netlify Blobs allows server-side session revocation. Session rotation on renewal tested. Note: HttpOnly prevents _script* access but does not prevent XSS attacks (which are input-encoding concerns); SameSite helps but requires server-side CSRF token validation for complete protection. ✅ Proposal validated for Netlify platform support.
 - **Alternatives considered**: tokens in `localStorage` (readable by scripts; rejected); self-contained signed tokens (cannot be revoked server-side without a store).
 - **Implementation status**: Complete (unit/mock tests). See RA-T024, tests/reader-access/session-cookie.test.ts, netlify/lib/reader-access/session-cookie.ts (256-bit opaque token). Production validation pending during Phase 2.
 
@@ -105,7 +105,7 @@ No provider, network, runtime or deployment check was run for this research.
 - **Trigger**: Push to `main` auto-deploys to production
 - **Vercel role**: Preview builds only (GitHub App for PR/feature branches)
 - **Rationale**: Netlify already in place; auto-deploy on `main` standard for Phase 1 → Phase 2 transition (small, testable changes); single host reduces configuration complexity.
-- **Next action**: Confirm `netlify.toml` lines 40–42 route `/api/reader/*` before the SPA fallback (already verified in RA-T019).
+- *_Next action__: Confirm `netlify.toml` lines 40–42 route `/api/reader/_` before the SPA fallback (already verified in RA-T019).
 
 ---
 

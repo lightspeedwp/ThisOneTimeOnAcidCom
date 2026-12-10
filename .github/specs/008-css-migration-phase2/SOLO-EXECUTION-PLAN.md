@@ -1,10 +1,10 @@
 # Specification 008: Solo Execution Plan
 
-**Developer:** Ash Shaw (Solo)  
-**Timeline:** 10 weeks (Dec 10, 2026 – Feb 15, 2027)  
-**Effort:** 108–135 hours total  
-**Pace:** 10–15 hours/week (flexible, self-paced)  
-**Release (Tier 1):** Jan 15, 2027 (v2.0.0)  
+**Developer:** Ash Shaw (Solo)
+**Timeline:** 10 weeks (Dec 10, 2026 – Feb 15, 2027)
+**Effort:** 108–135 hours total
+**Pace:** 10–15 hours/week (flexible, self-paced)
+**Release (Tier 1):** Jan 15, 2027 (v2.0.0)
 **Bonus (Tier 2):** As time permits through Feb 15
 
 ---
@@ -38,7 +38,7 @@ Weeks 9-10 (Feb 6-15):     INTEGRATION & POLISH
                            Effort: 8-10h
 
 TOTAL: 108-135 hours over 10 weeks (10-15 hours/week average)
-```text
+```
 
 ---
 
@@ -254,7 +254,7 @@ npm run build             # Ensure build succeeds
 
 # Quick check
 npm run lint:css:check && npm test && echo "✅ All good"
-```text
+```
 
 ### Weekly Review
 
@@ -271,7 +271,7 @@ npm run build  # Note build time
 # Review what changed
 git status
 git log --oneline -10    # Recent commits
-```text
+```
 
 ### Before Merge
 
@@ -281,7 +281,7 @@ npm test                  # All 1169 passing?
 npm run lint:css:check    # Linting clean?
 npm run build             # Build succeeds?
 git status                # Working tree clean?
-```text
+```
 
 ---
 
@@ -303,7 +303,7 @@ Week X+1:
 - Status: ✅ On pace
 - Notes: Reused button/spacing patterns from Week 1 (faster)
 - Next week: Try 5 pages?
-```text
+```
 
 ---
 
@@ -365,8 +365,8 @@ Week X+1:
 
 **Timeline:** 🟢 **READY FOR SOLO EXECUTION**
 
-**Start:** Dec 10 (Day 1, Task 1.1: CSS audit)  
-**Release:** Jan 15 (v2.0.0)  
+**Start:** Dec 10 (Day 1, Task 1.1: CSS audit)
+**Release:** Jan 15 (v2.0.0)
 **Bonus:** Feb 15 (Tier 2 if time permits)
 
 Good luck! 🚀

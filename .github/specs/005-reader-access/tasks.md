@@ -54,7 +54,7 @@ Existing IDs and meanings are kept.
 
 ## Phase 1: Setup (shared infrastructure)
 
-- [x] RA-T019 Create netlify/functions/ and netlify/lib/reader-access/, and confirm in netlify.toml that function paths under /api/reader/ are served before the `/*` → `/index.html` fallback (R-01) — ✅ VERIFIED (2026-11-19): netlify.toml lines 40–42 route /api/reader/* before SPA fallback; directories created. Maps RA-001.
+- [x] RA-T019 Create netlify/functions/ and netlify/lib/reader-access/, and confirm in netlify.toml that function paths under /api/reader/ are served before the `/_` → `/index.html` fallback (R-01) — ✅ VERIFIED (2026-11-19): netlify.toml lines 40–42 route /api/reader/_ before SPA fallback; directories created. Maps RA-001.
 - [x] RA-T020 Add Resend SDK and Netlify Blobs client to package.json and package-lock.json with npm on Node 24; validate lockfile consistency — ✅ COMPLETE (2026-12-02): resend@^3.0.0, @netlify/blobs@^6.2.0 in package.json. Maps RA-006.
 - [x] RA-T021 [P] Create src/app/data/mock/reader-access.ts holding visitor copy for every reader-visible state (`request-pending`, `request-received`, `delivery-uncertain`, `verified`, `code-invalid`, `code-expired`, `code-used`, `limited`, `provider-failure`, `content-unavailable`); code wording must say "within 10 minutes of requesting it" — ✅ COMPLETE (2026-11-19): All 10 states present with correct wording; helper function implemented. Maps RA-003/RA-008.
 
@@ -228,7 +228,7 @@ T012–T021 and T039–T051 remain in 004.
 Phase 0 → Phase 1 → Phase 2 → US1 (MVP) → US2
                               ↘ US3
 RA-T007 ───────────────────────→ US4
-```txt
+```
 
 ## Parallel examples
 
@@ -241,7 +241,7 @@ RA-T030 code-request.test.ts  |  RA-T031 verify.test.ts  |  RA-T032 chapter.test
 
 # US3:
 RA-T044 ThankYouPage.tsx  |  RA-T045 WaitlistPage.tsx
-```txt
+```
 
 ## Implementation strategy
 

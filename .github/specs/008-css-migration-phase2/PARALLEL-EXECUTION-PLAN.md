@@ -1,8 +1,8 @@
 # Specification 008: Parallel Execution Plan (Tier 1 + Tier 2)
 
-**Decision:** Tier 1 + Tier 2 in parallel  
-**Approved by:** Ash Shaw  
-**Date:** 2026-12-09  
+**Decision:** Tier 1 + Tier 2 in parallel
+**Approved by:** Ash Shaw
+**Date:** 2026-12-09
 **Status:** 🟢 Ready for Implementation Planning
 
 ---
@@ -20,7 +20,7 @@ Instead of sequential execution (Option B: 6–7 weeks), **run Tier 1 and Tier 2
 ## Timeline: Parallel Execution
 
 ### Phase 1: Shared Foundation (Week 1) — Dec 10–16
-**Duration:** 1 week  
+**Duration:** 1 week
 **Deliverables:** CSS patterns, tokens, migration guide
 
 | Workstream | Task | Owner | Hours | Deadline |
@@ -28,14 +28,14 @@ Instead of sequential execution (Option B: 6–7 weeks), **run Tier 1 and Tier 2
 | **M2.1** | CSS Migration Audit + Global Styles | Team A | 20–25h | Dec 15 |
 | **M2.2** | Legal Pages (5 pages) Migration | Team B | 12–15h | Dec 15 |
 
-**Parallelization:** ✅ M2.1 & M2.2 run simultaneously  
-**Blocking:** M2.1 output (CSS patterns) enables M2.3  
+**Parallelization:** ✅ M2.1 & M2.2 run simultaneously
+**Blocking:** M2.1 output (CSS patterns) enables M2.3
 **Checkpoint:** All global CSS tokens ready by Dec 15; both teams unblock M2.3
 
 ---
 
 ### Phase 2: Parallel Page Updates (Weeks 2–4) — Dec 17–Jan 15
-**Duration:** 4 weeks  
+**Duration:** 4 weeks
 **Parallelization:** Tier 1 (Team A) + Tier 2 (Team B) simultaneously
 
 #### Team A: Tier 1 Pages (Primary)
@@ -63,7 +63,7 @@ Instead of sequential execution (Option B: 6–7 weeks), **run Tier 1 and Tier 2
 ---
 
 ### Phase 3: Integration & Unified QA (Week 5) — Jan 13–15
-**Duration:** 3–4 days  
+**Duration:** 3–4 days
 **Deliverables:** Cross-site consistency, theme validation, performance audit
 
 | Workstream | Task | Owner | Hours | Deadline |
@@ -86,7 +86,7 @@ Instead of sequential execution (Option B: 6–7 weeks), **run Tier 1 and Tier 2
 | **Resources** | 1 developer (serial) | 2 developers (parallel) | +1 FTE |
 | **Risk** | Low (simple) | Medium (coordination) | Manageable |
 
-**Timeline Compression:** Sequential takes 6–7 weeks; parallel takes **5 weeks** (Dec 10–Jan 15).  
+**Timeline Compression:** Sequential takes 6–7 weeks; parallel takes **5 weeks** (Dec 10–Jan 15).
 **Cost:** Requires 2 developers instead of 1; total effort stays same.
 
 ---
@@ -94,8 +94,8 @@ Instead of sequential execution (Option B: 6–7 weeks), **run Tier 1 and Tier 2
 ## Team Structure & Responsibilities
 
 ### Team A: Tier 1 (Primary Pages)
-**Focus:** Homepage, about, contact, events, legal, 404/500  
-**Characteristics:** High-visibility pages; home/product flow  
+**Focus:** Homepage, about, contact, events, legal, 404/500
+**Characteristics:** High-visibility pages; home/product flow
 **Developer Profile:** Front-end specialist, accessibility-focused
 
 **Pages (15 total):**
@@ -124,8 +124,8 @@ Instead of sequential execution (Option B: 6–7 weeks), **run Tier 1 and Tier 2
 ---
 
 ### Team B: Tier 2 (Secondary/Archive Pages)
-**Focus:** Blog, portfolio, podcasts, videos, event details, galleries  
-**Characteristics:** Archive/taxonomy layouts; content collections  
+**Focus:** Blog, portfolio, podcasts, videos, event details, galleries
+**Characteristics:** Archive/taxonomy layouts; content collections
 **Developer Profile:** Specializes in repeatable patterns, gallery/grid components
 
 **Pages (25–30 total):**
@@ -178,25 +178,25 @@ Instead of sequential execution (Option B: 6–7 weeks), **run Tier 1 and Tier 2
 ## Coordination & Risk Management
 
 ### Shared Dependencies
-✅ **M2.1 CSS Audit** — Both teams depend on this  
+✅ **M2.1 CSS Audit** — Both teams depend on this
 - Completed by Dec 15
 - Delivers: token mapping, migration patterns, global CSS updates
 - Both teams use same patterns/tokens
 
-✅ **M2.2 Legal Pages** — Tier 1 uses directly  
+✅ **M2.2 Legal Pages** — Tier 1 uses directly
 - Completed by Dec 15
 - Delivers: legal page migration as reference for Tier 1
 
 ### Conflict Prevention
-✅ **Code Split:** Tier 1 (pages A–M) vs. Tier 2 (pages N–Z)  
+✅ **Code Split:** Tier 1 (pages A–M) vs. Tier 2 (pages N–Z)
 - Minimal merge conflicts (different files)
 - Clear separation: primary vs. archive pages
 
-✅ **Token Reuse:** Both teams use same CSS tokens  
+✅ **Token Reuse:** Both teams use same CSS tokens
 - No conflicting decisions
 - Consistency enforced by shared _design-tokens.scss
 
-✅ **Testing:** Parallel test runs (GitHub Actions matrix)  
+✅ **Testing:** Parallel test runs (GitHub Actions matrix)
 - Each team runs tests independently
 - M2.4 runs unified tests on combined code
 
@@ -338,7 +338,7 @@ Dec 10 ────────────────────────�
 │  └─ Release v2.0.0 (Jan 15)
 │
 └─ Ready for Spec 005 (Reader Access) planning ✅ Feb 1
-```text
+```
 
 ---
 
@@ -402,20 +402,20 @@ Dec 10 ────────────────────────�
 
 ## Success Indicators
 
-✅ **Week 1 (Dec 15):** M2.1 & M2.2 100% complete  
-✅ **Week 2 (Dec 23):** 25% of Tier 1 + 25% of Tier 2 done  
-✅ **Week 3 (Jan 1):** 50% of Tier 1 + 50% of Tier 2 done  
-✅ **Week 4 (Jan 10):** 100% of Tier 1 + 100% of Tier 2 done  
-✅ **Week 5 (Jan 15):** M2.4 complete; ready to merge  
+✅ **Week 1 (Dec 15):** M2.1 & M2.2 100% complete
+✅ **Week 2 (Dec 23):** 25% of Tier 1 + 25% of Tier 2 done
+✅ **Week 3 (Jan 1):** 50% of Tier 1 + 50% of Tier 2 done
+✅ **Week 4 (Jan 10):** 100% of Tier 1 + 100% of Tier 2 done
+✅ **Week 5 (Jan 15):** M2.4 complete; ready to merge
 
 ---
 
-**Decision:** Tier 1 + Tier 2 in parallel  
-**Timeline:** 5 weeks (Dec 10–Jan 15)  
-**Effort:** 135–155 hours (same as sequential)  
-**Resources:** 2 developers (instead of 1)  
-**Risk:** Medium (coordination-heavy, but manageable)  
-**Benefit:** 1–2 week timeline savings + complete CSS modernization  
+**Decision:** Tier 1 + Tier 2 in parallel
+**Timeline:** 5 weeks (Dec 10–Jan 15)
+**Effort:** 135–155 hours (same as sequential)
+**Resources:** 2 developers (instead of 1)
+**Risk:** Medium (coordination-heavy, but manageable)
+**Benefit:** 1–2 week timeline savings + complete CSS modernization
 
 🚀 **Ready to execute. Approve and assign teams?**
 

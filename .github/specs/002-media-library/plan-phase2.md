@@ -1,8 +1,8 @@
 # Implementation Plan: TOA Media Library Phase 2 — Admin UI & Content Owner Workflows
 
-**Status:** Phase 2 Planning — Ready for Task Decomposition  
-**Date:** 2026-12-02  
-**Branch:** `feat/media-library-phase2-admin`  
+**Status:** Phase 2 Planning — Ready for Task Decomposition
+**Date:** 2026-12-02
+**Branch:** `feat/media-library-phase2-admin`
 **Specification:** [spec-phase2.md](spec-phase2.md)
 
 ---
@@ -234,7 +234,7 @@ T008 → T012 (API client depends on structure)
      T023–T036 (asset management, can start while T019–T022 finishes)
        ↓
      T037–T047 (final polish)
-```text
+```
 
 ---
 
@@ -281,10 +281,10 @@ T008 → T012 (API client depends on structure)
 |-----|-----|--------|--------|-----------|
 | Local | `localhost:5173` | `feat/media-library-phase2-admin` | `npm run dev` | Local Netlify Functions (`npm run netlify:dev`) |
 | Netlify Preview | Deploy preview | `feat/media-library-phase2-admin` | Netlify deploy preview | Netlify Functions (same deploy) |
-| Vercel Preview (Client Only) | `*.vercel.app` | `feat/media-library-phase2-admin` | Vercel auto-deploy | Calls production backend at `thisonetimeonacidcom.com/api/media/*` |
+| Vercel Preview (Client Only) | `_.vercel.app` | `feat/media-library-phase2-admin` | Vercel auto-deploy | Calls production backend at `thisonetimeonacidcom.com/api/media/_` |
 | Production | `thisonetimeonacidcom.com` | `main` | Auto on merge to main | Netlify Functions on production |
 
-**Note:** Vercel Preview builds the React client but cannot serve backend functions. It proxies `/api/media/*` requests to the production Netlify backend for testing. Full end-to-end testing must use Netlify Deploy Preview.
+*_Note:__ Vercel Preview builds the React client but cannot serve backend functions. It proxies `/api/media/_` requests to the production Netlify backend for testing. Full end-to-end testing must use Netlify Deploy Preview.
 
 ### Pre-Merge Checklist
 
@@ -334,5 +334,5 @@ T008 → T012 (API client depends on structure)
 
 ---
 
-**Version:** 2.0-phase2 | **Created:** 2026-12-02 | **Status:** Ready for Implementation Planning  
+**Version:** 2.0-phase2 | **Created:** 2026-12-02 | **Status:** Ready for Implementation Planning
 **Next Command:** `/speckit-plan` to generate Phase 2 implementation details

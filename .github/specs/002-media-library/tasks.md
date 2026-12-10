@@ -1,7 +1,7 @@
 # Tasks: TOA Media Library Phase 2 — Admin UI & Content Owner Workflows
 
-**Specification**: [spec-phase2.md](spec-phase2.md)  
-**Implementation Plan**: [plan-phase2.md](plan-phase2.md)  
+**Specification**: [spec-phase2.md](spec-phase2.md)
+**Implementation Plan**: [plan-phase2.md](plan-phase2.md)
 **Data Model**: [data-model.md](data-model.md)
 
 ---
@@ -15,7 +15,7 @@ Phase 2 delivers an authenticated admin dashboard for content owners (Ash Shaw) 
 - **Phase 2c (US2)**: Asset management, editing, retirement + server CRUD
 - **Phase 2d (Polish)**: Accessibility, error handling, performance, documentation
 
-**MVP Scope**: Complete Phase 2a + Phase 2b (US1) for a working upload interface  
+**MVP Scope**: Complete Phase 2a + Phase 2b (US1) for a working upload interface
 **Timeline**: 10–14 days (1–2 developers)
 
 ---
@@ -428,7 +428,7 @@ Phase 2b (T013–T028) ← Server endpoints must be ready
 Phase 2b Tests (T019–T022)
     ↓
 [US1 validated]
-```text
+```
 
 ### Full Implementation (All Phases)
 
@@ -441,7 +441,7 @@ Phase 2b (T013–T028) ← Parallel client + server
 Phase 2c (T023–T033) ← Can start after Phase 2a
     ↓
 Phase 2d (T034–T047) ← Can overlap with Phase 2c
-```text
+```
 
 ### Parallel Opportunities Within Phases
 
@@ -511,14 +511,14 @@ Each user story (US1, US2) is independently testable after Phase 2a completes. O
 
 ## Task Format Validation Checklist
 
-✅ **Format**: All tasks follow `- [ ] [ID] [P?] [Story?] Description with file path`  
-✅ **IDs**: Sequential T001–T047, no gaps  
-✅ **Parallelizable**: [P] marked only for tasks with different files and no dependencies  
-✅ **Story Labels**: [US1] or [US2] for user story tasks; no label for setup/foundational/polish  
-✅ **File Paths**: Every task includes exact file path (src/admin/components/..., tests/e2e/..., etc.)  
-✅ **Checklist Boxes**: All tasks start with `- [ ]`  
-✅ **Independently Testable**: Each user story can be verified on its own after Phase 2a  
-✅ **MVP Scope**: Phase 2a + Phase 2b = working upload interface (minimum viable product)  
+✅ **Format**: All tasks follow `- [ ] [ID] [P?] [Story?] Description with file path`
+✅ **IDs**: Sequential T001–T047, no gaps
+✅ **Parallelizable**: [P] marked only for tasks with different files and no dependencies
+✅ **Story Labels**: [US1] or [US2] for user story tasks; no label for setup/foundational/polish
+✅ **File Paths**: Every task includes exact file path (src/admin/components/..., tests/e2e/..., etc.)
+✅ **Checklist Boxes**: All tasks start with `- [ ]`
+✅ **Independently Testable**: Each user story can be verified on its own after Phase 2a
+✅ **MVP Scope**: Phase 2a + Phase 2b = working upload interface (minimum viable product)
 
 ---
 

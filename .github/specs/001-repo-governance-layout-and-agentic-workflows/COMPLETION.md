@@ -10,11 +10,11 @@ owner: "@ashley"
 
 # Specification-001 Completion Report
 
-**Feature:** TOA-241 – Repository Governance Infrastructure  
-**Specification:** 001-repo-governance-layout-and-agentic-workflows  
+**Feature:** TOA-241 – Repository Governance Infrastructure
+**Specification:** 001-repo-governance-layout-and-agentic-workflows
 **Status:** ✅ **ARCHIVED — All 9 phases complete; Phase 9 convergence 100%; Formal closure complete (2026-12-02)**
-**Delivery Date:** October 25, 2026  
-**Formal Archival:** December 2, 2026  
+**Delivery Date:** October 25, 2026
+**Formal Archival:** December 2, 2026
 **Owner Sign-Off:** @ashley approved Phase 9 Handoff Checklist (2026-10-25 14:22 UTC); Formal closure validated (2026-12-02)
 **Session:** https://claude.ai/code/session_01ECUfntYjr3GzZcRFXFhnJZ
 
@@ -186,7 +186,7 @@ PR #429's [Jest head job](https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/a
 
 | Task | Purpose | Type | Status | Details |
 | --- | --- | --- | --- | --- |
-| T060 | PR template routing verification | Phase 9 Task | ✅ Complete | All four routing test PRs verified (483–485, 488): feat/*/fix/*/docs/*/proto/* correctly route to named templates with type labels. PR descriptions preserved in all cases. Named-template selection precedence and content preservation confirmed. |
+| T060 | PR template routing verification | Phase 9 Task | ✅ Complete | All four routing test PRs verified (483–485, 488): feat/_/fix/_/docs/_/proto/_ correctly route to named templates with type labels. PR descriptions preserved in all cases. Named-template selection precedence and content preservation confirmed. |
 | T065 | Final handoff documentation | Documentation | ✅ Complete | COMPLETION.md updated with owner sign-off recorded. Phase 9 convergence assessment complete. All prerequisites met: (1) T060 ✅, (2) T061 ✅, (3) T062 ✅, (4) Owner sign-off ✅. Specification ready for merge to main. |
 
 **Note:** T061 and T062 were completed via GitHub Settings UI by owner (@ashley). T064 is cancelled following the owner-approved guard removal recorded above and in tasks.md; this supersedes the older guard rerun instructions. T060 verification is complete with evidence confirming template precedence and content preservation. T065 final handoff (COMPLETION.md update) is now complete with owner sign-off recorded on 2026-10-25.
@@ -332,7 +332,7 @@ All 9 implementation phases delivered. Phase 9 convergence 100% complete.
 Jest 601/601 verified in CI; Bats 12/12 reported passing.
 SpecKit 103/104 is the accepted baseline; Playwright configured, not executed.
 T060–T065 all complete. Owner sign-off recorded. Ready for production merge.
-```txt
+```
 
 ### Handoff Checklist
 - ✅ Specification artifacts complete and merged to develop

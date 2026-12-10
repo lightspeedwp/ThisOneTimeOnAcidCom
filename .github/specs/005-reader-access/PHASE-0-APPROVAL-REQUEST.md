@@ -239,7 +239,7 @@ RA-T007: Renewal duration = 30 days
 RA-T009: Privacy reviewer = Ash (product owner)
          Support access = Ash sole authorized operator; all access logged
          Deletion procedure = Scheduled application cleanup (check last auth, delete 12m inactive, revoke access)
-```txt
+```
 
 ---
 

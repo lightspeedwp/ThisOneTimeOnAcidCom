@@ -220,7 +220,7 @@ Task: T010 - Session validation hook
 # Run sequentially (dependencies):
 Task: T008 - Email template builder (after T006, T007)
 Task: T011 - API response handler (after T006)
-```text
+```
 
 ---
 
@@ -242,7 +242,7 @@ Task: T027 - Ebook styling (US2)
 # Sequential dependencies within stories:
 Task: T013 - Subscribe API (after T012 model)
 Task: T019 - Verify token API (after T018 model)
-```text
+```
 
 ---
 

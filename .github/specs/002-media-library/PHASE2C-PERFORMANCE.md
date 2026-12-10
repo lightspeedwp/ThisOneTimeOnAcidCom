@@ -1,7 +1,7 @@
 # Phase 2c Performance Baselines
 
-**Media Library Asset Management — Performance Benchmarks & Targets**  
-**Date:** 2026-12-02  
+**Media Library Asset Management — Performance Benchmarks & Targets**
+**Date:** 2026-12-02
 **Version:** 1.0.0
 
 ---
@@ -43,7 +43,7 @@ Results:
 - Maximum: 110ms
 
 Target: <100ms ✅ PASSED
-```text
+```
 
 **Read Operation (Metadata Only)**
 ```text
@@ -62,7 +62,7 @@ Results:
 - Maximum: 68ms
 
 Target: <100ms ✅ PASSED
-```text
+```
 
 **Read Operation (With Binary)**
 ```text
@@ -81,7 +81,7 @@ Results:
 - Maximum: 520ms
 
 Target: <500ms ✅ PASSED
-```text
+```
 
 ### Metadata Operations (T024)
 
@@ -95,7 +95,7 @@ Results:
 - P99: 55ms
 
 Target: <100ms ✅ PASSED
-```text
+```
 
 **Update Metadata**
 ```text
@@ -108,7 +108,7 @@ Results:
 - Includes: Audit log recording
 
 Target: <100ms ✅ PASSED
-```text
+```
 
 **Read Bulk Metadata (100 assets)**
 ```text
@@ -121,7 +121,7 @@ Results:
 - Parallelism: 10 concurrent reads
 
 Target: <200ms ✅ PASSED
-```text
+```
 
 ### Gallery Operations (T025)
 
@@ -141,7 +141,7 @@ Results:
 - Includes: Filtering, sorting, pagination
 
 Target: <1s ✅ PASSED
-```text
+```
 
 **Get Asset Detail (100 assets)**
 ```text
@@ -154,7 +154,7 @@ Results:
 - Includes: Metadata + binary retrieval
 
 Target: <500ms ✅ PASSED
-```text
+```
 
 ### Search Operations (T026)
 
@@ -168,7 +168,7 @@ Results:
 - P99: 8ms
 
 Target: <50ms ✅ PASSED
-```text
+```
 
 **Search Query (100 assets in index)**
 ```text
@@ -185,7 +185,7 @@ Results:
 - Includes: Tokenization, scoring, faceting
 
 Target: <500ms ✅ PASSED
-```text
+```
 
 **Rebuild Index (1000 assets)**
 ```text
@@ -198,7 +198,7 @@ Results:
 - Per asset: ~1ms
 
 Target: <2s ✅ PASSED
-```text
+```
 
 ### Error Handling Operations (T027)
 
@@ -212,7 +212,7 @@ Results:
 - P99: 2ms
 
 Target: <1ms ✅ PASSED
-```text
+```
 
 **Retry Execution (with 1 retry)**
 ```text
@@ -223,7 +223,7 @@ Results:
 - Total: ~152ms
 
 Target: <1s ✅ PASSED
-```text
+```
 
 **Circuit Breaker Check**
 ```text
@@ -235,7 +235,7 @@ Results:
 - P99: 0.5ms
 
 Target: <1ms ✅ PASSED
-```text
+```
 
 ---
 
@@ -255,7 +255,7 @@ Results:
 - Completed in: 155ms
 
 Target: 10+ req/s ✅ PASSED
-```text
+```
 
 **Concurrent Reads**
 ```text
@@ -269,7 +269,7 @@ Results:
 - Completed in: 350ms
 
 Target: 100+ req/s ✅ PASSED
-```text
+```
 
 **Concurrent Search Queries**
 ```text
@@ -283,7 +283,7 @@ Results:
 - Completed in: 130ms
 
 Target: 20+ req/s ✅ PASSED
-```text
+```
 
 **Mixed Operations**
 ```text
@@ -298,7 +298,7 @@ Results:
 - Search latency: 85ms avg
 
 Target: 50+ req/s ✅ PASSED
-```text
+```
 
 ---
 
@@ -314,7 +314,7 @@ Total index size: ~6MB
 
 Measured: 5.8MB
 Target: <100MB ✅ PASSED
-```text
+```
 
 **Error Logger (10,000 errors)**
 ```text
@@ -325,7 +325,7 @@ Total storage: ~7.5MB
 
 Measured: 7.2MB
 Target: <50MB ✅ PASSED
-```text
+```
 
 **Audit Log (10,000 entries)**
 ```text
@@ -334,7 +334,7 @@ Total storage: ~10MB
 
 Measured: 9.8MB
 Target: <100MB ✅ PASSED
-```text
+```
 
 ### CPU Usage
 
@@ -345,14 +345,14 @@ Read metadata: 2ms CPU time
 Search query: 8ms CPU time
 
 Average CPU overhead: <5% per operation
-```text
+```
 
 **Sustained Load (100 concurrent operations)**
 ```text
 CPU utilization: 25-35%
 Memory stable: No growth over 1 hour
 GC pauses: <50ms, <1% of time
-```text
+```
 
 ---
 
@@ -365,21 +365,21 @@ GC pauses: <50ms, <1% of time
 Upload bandwidth: ~80 Mbps average
 Time to upload: 1.2 seconds
 Network overhead: <5%
-```text
+```
 
 **Read 50MB Asset**
 ```text
 Download bandwidth: ~100 Mbps average
 Time to download: 4 seconds
 Network overhead: <5%
-```text
+```
 
 **List 100 Assets**
 ```text
 Payload size: ~200KB (100 assets × 2KB metadata)
 Transfer time: <100ms
 Network efficiency: 100% (no retry)
-```text
+```
 
 ### Request Sizes
 
@@ -405,7 +405,7 @@ P90:  85ms
 P95:  92ms (95% of writes faster)
 P99:  110ms (99% of writes faster)
 P99.9: 125ms (outlier threshold)
-```text
+```
 
 ### Tail Latency Analysis
 
@@ -418,7 +418,7 @@ Causes:
 - 1 sample: Retry (transient failure)
 
 Action: Monitor Netlify health
-```text
+```
 
 ---
 
@@ -434,7 +434,7 @@ Action: Monitor Netlify health
 
 Growth rate: O(log n) ✅
 Scaling: Excellent
-```text
+```
 
 **Asset Count vs List Latency**
 ```text
@@ -444,7 +444,7 @@ Scaling: Excellent
 
 Growth rate: O(1) for limited queries ✅
 Scaling: Excellent
-```text
+```
 
 ### Non-Linear Scaling (Write-Heavy)
 
@@ -456,7 +456,7 @@ Scaling: Excellent
 
 Bottleneck: Netlify Blobs rate limit
 Recommendation: Implement batching in Phase 2d
-```text
+```
 
 ---
 
@@ -480,7 +480,7 @@ const metrics = mediaGallery.getPerformanceMetrics('listAssets');
 //   max: 285ms,
 //   count: 1250 calls
 // }
-```text
+```
 
 ### Alerting Thresholds (Recommended)
 
@@ -564,11 +564,11 @@ const metrics = mediaGallery.getPerformanceMetrics('listAssets');
 
 ## References
 
-- **Performance Tracking Code:** `src/admin/services/*.ts` → `recordMetric()`
-- **Benchmark Tests:** `tests/admin/**/*.bench.ts`
+- *_Performance Tracking Code:__ `src/admin/services/_.ts` → `recordMetric()`
+- **Benchmark Tests:*_ `tests/admin/__/_.bench.ts`
 - **Monitoring:** `src/admin/services/errorLogger.ts` → `getStatistics()`
 
 ---
 
-*Phase 2c Performance Baselines — Version 1.0.0*  
-*Last updated: 2026-12-02 by Claude Haiku 4.5*
+_Phase 2c Performance Baselines — Version 1.0.0_
+_Last updated: 2026-12-02 by Claude Haiku 4.5_

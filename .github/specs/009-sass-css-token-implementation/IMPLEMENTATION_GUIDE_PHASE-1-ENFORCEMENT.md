@@ -1,8 +1,8 @@
 # Specification 009: Phase 1 — Token Enforcement Setup
 
-**Status:** 🚀 READY TO START (Dec 4, 2026)  
-**Foundation:** Spec 008 Phase 1 (MERGED TO MAIN)  
-**Timeline:** 2 weeks (Dec 4–18)  
+**Status:** 🚀 READY TO START (Dec 4, 2026)
+**Foundation:** Spec 008 Phase 1 (MERGED TO MAIN)
+**Timeline:** 2 weeks (Dec 4–18)
 **Goal:** Establish enforcement mechanisms (pre-commit hook, stylelint hardening, CI validation)
 
 ---
@@ -43,8 +43,8 @@
 
 ### **Task: Create Pre-commit Hook for Token Enforcement**
 
-**Time: 2 hours**  
-**Effort: 4 hours total (scope 2 hours today)**  
+**Time: 2 hours**
+**Effort: 4 hours total (scope 2 hours today)**
 **Success Criteria:**
 - [ ] `.git/hooks/pre-commit` script created
 - [ ] Hook runs stylelint before commit
@@ -60,7 +60,7 @@ Check what stylelint is already doing:
 
 ```bash
 npm run lint:css:check
-```text
+```
 
 Expected: Passes (since Spec 008 set it up). This is the baseline.
 
@@ -71,12 +71,12 @@ The token enforcement hook is already configured in `.lefthook.yaml` via the `cs
 The existing configuration:
 ```yaml
 css-tokens:
-  glob: 'src/**/*.{css,scss}'
+  glob: 'src/*_/_.{css,scss}'
   run: npx stylelint {staged_files}
   skip: merge
   description: 'Enforce CSS/SCSS token compliance'
   stage_fixed: true
-```text
+```
 
 **To enable it:** No changes needed—Lefthook is already integrated via `npm run postinstall`. The hook will:
 - Run stylelint on staged CSS/SCSS files only (prevents blocking docs-only commits)
@@ -88,7 +88,7 @@ Verify Lefthook is active:
 ```bash
 npx lefthook install
 npx lefthook list
-```text
+```
 
 #### **Step 3: Verify Token Enforcement** (15 min)
 
@@ -110,7 +110,7 @@ rm src/styles/test-violation.scss
 
 # Verify Lefthook configuration
 npx lefthook list
-```text
+```
 
 #### **Step 4: Document the Bypass Policy** (10 min)
 
@@ -123,7 +123,7 @@ Create `docs/TOKEN_ENFORCEMENT_BYPASS_POLICY.md`:
 
 Pre-commit hooks block commits with CSS token violations. In emergencies only, you can bypass:
 
-```bash
+```
 git commit --no-verify
 ```text
 
@@ -140,7 +140,7 @@ git commit --no-verify
 ## Logging
 
 Commits with `--no-verify` are visible in `git log`:
-```bash
+```
 git log --oneline --grep="no-verify"
 ```text
 
@@ -157,7 +157,7 @@ The hook will reject your commit. Options:
 
 Add bypass policy documentation to tracked files:
 
-```bash
+```
 # Create bypass policy documentation
 mkdir -p docs
 cat > docs/TOKEN_ENFORCEMENT_BYPASS_POLICY.md << 'POLICY'
@@ -167,7 +167,7 @@ Pre-commit hooks block commits with CSS token violations via Lefthook. In emerge
 
 ```bash
 git commit --no-verify
-```text
+```
 
 **Use cases (rare):**
 - Production hotfix that must ship without refactoring
@@ -184,7 +184,7 @@ git commit --no-verify
 Commits with `--no-verify` can be found in git history:
 ```bash
 git log --all --oneline | grep -i "no-verify"
-```text
+```
 
 Excessive bypasses should trigger team review.
 
@@ -252,7 +252,7 @@ After completing Phase 1 M1.4, verify:
 ## 🛠️ Tools & Environment
 
 **Ensure you have:**
-```bash
+```
 # Check Node.js
 node --version          # v20+
 
@@ -315,7 +315,7 @@ npm run lint:css:check  # Should pass
 
 ---
 
-*Implementation guide (enforcement-focused) created: 2026-12-04*  
-*Branch: feat/spec-009-sass-token-implementation*  
-*Timeline: Dec 4–18 (Phase 1)*  
-*Status: BUILD ON SPEC 008, NOT REPEAT IT*
+_Implementation guide (enforcement-focused) created: 2026-12-04_
+_Branch: feat/spec-009-sass-token-implementation_
+_Timeline: Dec 4–18 (Phase 1)_
+_Status: BUILD ON SPEC 008, NOT REPEAT IT_

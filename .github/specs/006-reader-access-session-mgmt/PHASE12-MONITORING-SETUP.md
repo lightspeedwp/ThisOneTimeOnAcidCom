@@ -1,8 +1,8 @@
 # Phase 12 Monitoring Setup — Spec 006 Reader Access Session Management
 
-**Status:** 🔄 Ready for configuration  
-**Date:** 2026-12-03  
-**Platforms:** Sentry, CloudWatch/Datadog, Netlify Functions  
+**Status:** 🔄 Ready for configuration
+**Date:** 2026-12-03
+**Platforms:** Sentry, CloudWatch/Datadog, Netlify Functions
 
 ---
 
@@ -32,7 +32,7 @@
 │  ├─ Error rates                                │
 │  └─ Latency percentiles                        │
 └─────────────────────────────────────────────────┘
-```text
+```
 
 ---
 
@@ -63,7 +63,7 @@ Session Error Rate (by endpoint)
 ├─ Alert: >1% for 5 minutes → Page on-call
 ├─ Alert: Spike >2x baseline → Page on-call
 └─ Dashboard: Real-time gauge + 7-day trend
-```text
+```
 
 **Configuration:**
 
@@ -75,19 +75,19 @@ metrics:
     period: 60s
     unit: Milliseconds
     threshold: 500
-    
+
   session_validation_latency:
     statistic: Percentile95
     period: 60s
     unit: Milliseconds
     threshold: 200
-    
+
   session_error_rate:
     statistic: Average
     period: 300s
     unit: Percent
     threshold: 1.0
-```text
+```
 
 ---
 
@@ -114,7 +114,7 @@ Database Metrics
 ├─ Replication Lag: <100ms (critical: <1s)
 ├─ Transaction Rollback Rate: Monitor
 └─ Deadlock Rate: Monitor
-```text
+```
 
 **Configuration:**
 
@@ -125,14 +125,14 @@ functions:
   cpu_threshold: 90     # percent
   timeout_ms: 30000
   cold_start_budget: 2000
-  
+
 # Database Monitoring
 database:
   connection_pool_max: 20
   connection_pool_warning: 16
   query_timeout_ms: 5000
   replication_lag_warning_ms: 100
-```text
+```
 
 ---
 
@@ -161,7 +161,7 @@ Medium Priority (Log + Review daily):
 ├─ Slow query warnings
 ├─ Cache misses
 └─ Connection pool pressure
-```text
+```
 
 #### Sentry Configuration
 
@@ -183,7 +183,7 @@ Sentry.init({
       },
     }),
   ],
-  
+
   // Session tracking
   beforeSend(event, hint) {
     // Filter out expected errors
@@ -204,7 +204,7 @@ export function captureError(error, context = {}) {
     level: 'fatal',  // or 'error', 'warning'
   });
 }
-```text
+```
 
 **Alert Rules:**
 
@@ -244,7 +244,7 @@ export function captureError(error, context = {}) {
 │ Incidents: 0 | Alerts: 0 | Errors: 142         │
 │                                                  │
 └──────────────────────────────────────────────────┘
-```text
+```
 
 **Components:**
 - Deployment progress bar
@@ -275,7 +275,7 @@ Concurrent Sessions                 Session Store Latency
 ├─ Current: 1,247                   ├─ Read latency p95: 18ms
 ├─ Peak: 2,100 (Nov 15)             ├─ Write latency p95: 25ms
 └─ Trend: ↑ 12% week-over-week      └─ Availability: 99.98%
-```text
+```
 
 ---
 
@@ -290,31 +290,31 @@ Alerts:
     threshold: 0
     duration: 1m
     action: "PagerDuty: critical"
-    
+
   - name: "Session Store Unavailable"
     metric: "netlify_blobs.availability"
     threshold: 95
     duration: 1m
     action: "PagerDuty: critical"
-    
+
   - name: "Error Rate Critical"
     metric: "errors.rate"
     threshold: 5  # percent
     duration: 2m
     action: "PagerDuty: critical + Slack: #incidents"
-    
+
   - name: "Latency SLA Breach"
     metric: "session.validation.p95"
     threshold: 500  # ms
     duration: 5m
     action: "PagerDuty: warning + Slack: #ops"
-    
+
   - name: "Replication Lag Critical"
     metric: "db.replication.lag"
     threshold: 1000  # ms
     duration: 1m
     action: "PagerDuty: critical"
-```text
+```
 
 ### Post-Deployment Alerts (D+1 to D+7)
 
@@ -325,25 +325,25 @@ Alerts:
     threshold: 0.1  # percent
     duration: 15m
     action: "Slack: #ops"
-    
+
   - name: "Latency Elevated"
     metric: "session.validation.p95"
     threshold: 150  # ms
     duration: 10m
     action: "Slack: #ops"
-    
+
   - name: "Cache Hit Rate Low"
     metric: "cache.hit_rate"
     threshold: 85  # percent
     duration: 15m
     action: "Slack: #ops"
-    
+
   - name: "Database Slow Queries"
     metric: "db.slow_query_count"
     threshold: 10
     duration: 5m
     action: "Slack: #ops"
-```text
+```
 
 ---
 
@@ -379,7 +379,7 @@ interface SessionLog {
     "source": "netlify-blobs"
   }
 }
-```text
+```
 
 ### Error Logs
 
@@ -398,7 +398,7 @@ interface ErrorLog {
   };
   severity: 'critical' | 'error' | 'warning';
 }
-```text
+```
 
 ### Log Aggregation
 
@@ -412,19 +412,19 @@ log_groups:
     filters:
       - pattern: "[ERROR]"
         metric_name: "SessionErrors"
-        
+
   - name: "/netlify/blobs/session-store"
     retention_days: 30
     filters:
       - pattern: "latency > 100"
         metric_name: "SlowBlobOperations"
-        
+
   - name: "/database/queries"
     retention_days: 14
     filters:
       - pattern: "duration > 1000"
         metric_name: "SlowQueries"
-```text
+```
 
 ---
 
@@ -438,21 +438,21 @@ log_groups:
 # Run every hour during deployment window
 function health_check() {
   timestamp=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
-  
+
   # Check 1: API Endpoints
   curl -s -o /dev/null -w "%{http_code}" https://api.thisonetimeonacid.com/health
-  
+
   # Check 2: Session Creation
   response=$(curl -s -X POST https://api.thisonetimeonacid.com/sessions/create \
     -H "Content-Type: application/json" \
     -d '{"email": "test@example.com"}')
-  
+
   # Check 3: Error Rate
   errors=$(curl -s https://monitoring.example.com/metrics?name=errors.rate)
-  
+
   # Check 4: Latency
   latency=$(curl -s https://monitoring.example.com/metrics?name=session.validation.p95)
-  
+
   # Report
   echo "{
     \"timestamp\": \"$timestamp\",
@@ -462,7 +462,7 @@ function health_check() {
     \"latency_p95\": \"$latency\"
   }" | tee -a health_check.log
 }
-```text
+```
 
 ### Daily Health Check (D+2 to D+7)
 
@@ -471,26 +471,26 @@ function health_check() {
 
 function daily_health_check() {
   date=$(date -u +"%Y-%m-%d")
-  
+
   echo "=== Daily Health Check: $date ===" >> health_report.log
   echo "" >> health_report.log
-  
+
   # Uptime check
   echo "✓ Uptime: $(curl -s https://status.example.com | jq '.uptime_percent')" >> health_report.log
-  
+
   # Performance trends
   echo "✓ Error Rate 24h: $(curl -s https://monitoring/metrics?range=24h&metric=errors.rate)" >> health_report.log
   echo "✓ Latency p95 24h: $(curl -s https://monitoring/metrics?range=24h&metric=session.validation.p95)" >> health_report.log
-  
+
   # Security checks
   echo "✓ Security Incidents: $(curl -s https://sentry/security_incidents?since=24h)" >> health_report.log
-  
+
   # Database checks
   echo "✓ DB Replication Lag: $(curl -s https://db-monitor/replication_lag)" >> health_report.log
-  
+
   echo "" >> health_report.log
 }
-```text
+```
 
 ---
 
@@ -566,14 +566,14 @@ metrics_to_track:
   - database_query_latency
   - cache_hit_rate
   - user_satisfaction_score
-  
+
 weekly_report_template:
   - Uptime: target 99.9%
   - Error rate trend: target <0.05%
   - Performance trend: target <100ms p95
   - Security incidents: target 0
   - Customer feedback: NPS, satisfaction
-```text
+```
 
 ### Success Criteria
 
@@ -599,5 +599,5 @@ weekly_report_template:
 
 ---
 
-**Last Updated:** 2026-12-03  
+**Last Updated:** 2026-12-03
 **Status:** Ready for Configuration

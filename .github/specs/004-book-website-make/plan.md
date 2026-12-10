@@ -39,7 +39,7 @@
 - ✅ **Decision 1**: Recovery-first race condition → **Option A**: Recovery takes precedence
 - ✅ **Decision 2**: Recovery lifetime eligibility → **Option A**: 30-day absolute expiry + session refresh on recovery
 - ✅ **Decision 3**: Code expiry start time → **Option A**: From code generation
-- ✅ **Decision 4**: Email service provider → **Hybrid**: Mailgun (transactional) + Brevo (newsletter). *Mailgun superseded the original SendGrid choice in Spec 005 on 2026-11-19*
+- ✅ **Decision 4**: Email service provider → *_Hybrid__: Mailgun (transactional) + Brevo (newsletter). _Mailgun superseded the original SendGrid choice in Spec 005 on 2026-11-19*
 - ✅ **Decision 5**: Manuscript publication readiness → **Early release**: Build screens now; chapters published individually as Ash approves
 - ✅ **Decision 6**: Newsletter destination → **Brevo**: External signup link
 - ✅ **Decision 7**: Route enforcement verification → **Option A**: Noindex meta tags + sitemap exclusion
@@ -50,7 +50,7 @@
 
 ## Constitution Check
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+_GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 
 ✅ **Specification-First Development**: Feature begins with written specification; Spec Kit workflow applied correctly (Specification → Clarification → Planning → Task Decomposition)
 
@@ -86,7 +86,7 @@
 │   └── prompt-3c-error-states.md
 ├── checklists/requirements.md           # Quality validation (all items passing)
 └── tasks.md                             # Phase 2 output (/speckit.tasks command)
-```txt
+```
 
 ### Source Code (repository root)
 
@@ -102,7 +102,7 @@
 ├── 04-design-brief.md                   # Design requirements (v1.1.2)
 ├── 05-design-reader-decision-register.md # Design tracking (v1.9.0)
 └── 06-website-reading-prd.md            # Product requirements (v1.1.1)
-```txt
+```
 
 **Structure Decision**: Documentation-only package. No code structure required. Source specifications analyzed, reconciled, and staged for Claude Code execution. All deliverables remain in `.github/specs/004-book-website-make/` with no backend/frontend splits or implementation code paths.
 

@@ -48,7 +48,7 @@ newsletter, purpose-limited records and no launch offline manuscript access.
 
 ## Constitution Check
 
-*GATE: evaluated before Phase 0 and re-checked after Phase 1 (constitution v1.0.0).*
+_GATE: evaluated before Phase 0 and re-checked after Phase 1 (constitution v1.0.0)._
 
 | Principle | Assessment | Status |
 | --- | --- | --- |
@@ -100,7 +100,7 @@ Space Grotesk headings and Inter body/UI apply.
 ├── sources.md
 ├── crosswalk.md
 └── verification.md
-```txt
+```
 
 ### Source Code (repository root) — proposed, not created
 
@@ -121,7 +121,7 @@ src/app/
 src/styles/blocks/                    # BEM blocks for forms and states
 src/content/book/                     # current manuscript location (moved from content/ in PR #608); protected edition location — Owner decision (R-03)
 tests/ and colocated tests            # Vitest/Jest units; Playwright journeys
-```txt
+```
 
 **Structure Decision**: keep the single application and add server functions
 under `netlify/functions/`. Exact file names are proposals for later task

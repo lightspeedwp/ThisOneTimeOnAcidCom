@@ -1,7 +1,7 @@
 # Phase 2d Error Recovery & Circuit Breaker Tuning
 
-**Media Library Asset Management — Resilience & Graceful Degradation**  
-**Date:** 2026-12-02  
+**Media Library Asset Management — Resilience & Graceful Degradation**
+**Date:** 2026-12-02
 **Version:** 1.0.0
 
 ---
@@ -37,7 +37,7 @@ Attempt 2: Wait 100ms + jitter(10%)
 Attempt 3: Wait 200ms + jitter(10%)
 Attempt 4: Wait 400ms + jitter(10%)
 Failure: Return error after 700ms total
-```text
+```
 
 ### Permanent Errors (Don't Retry)
 
@@ -64,7 +64,7 @@ Failure: Return error after 700ms total
   volumeThreshold: 10,        // Minimum requests before opening
   rollingWindow: 10000        // 10 second window for failure counting
 }
-```text
+```
 
 ### State Machine
 
@@ -76,7 +76,7 @@ OPEN (reject all requests)
 HALF_OPEN (allow limited requests)
   ↓ [2 successes] OR [1 failure]
   → CLOSED       OR → OPEN
-```text
+```
 
 ### Tuning Recommendations
 
@@ -93,7 +93,7 @@ HALF_OPEN (allow limited requests)
 
 ### Strategy 1: Search Fallback
 
-**Problem:** Search index fails → all search requests fail  
+**Problem:** Search index fails → all search requests fail
 **Solution:** Fallback to metadata search (slower but functional)
 
 ```typescript
@@ -103,13 +103,13 @@ async function searchAssets(query: SearchQuery) {
     return await searchIndex.search(query);
   } catch (error) {
     if (isTransientError(error)) throw error; // Retry via circuit breaker
-    
+
     // Graceful degradation: search metadata instead
     console.warn('Search index unavailable, using metadata search');
     return await assetMetadata.search(query);
   }
 }
-```text
+```
 
 **Performance Impact:**
 - Normal: 65ms (BM25 index)
@@ -118,7 +118,7 @@ async function searchAssets(query: SearchQuery) {
 
 ### Strategy 2: Cache Bypass
 
-**Problem:** Cache service fails → no cached responses  
+**Problem:** Cache service fails → no cached responses
 **Solution:** Bypass cache, hit backend directly
 
 ```typescript
@@ -132,7 +132,7 @@ async function getAssetWithFallback(assetId: string) {
     return await storage.read(assetId);
   }
 }
-```text
+```
 
 **Performance Impact:**
 - Normal: 32ms (cache hit)
@@ -141,20 +141,20 @@ async function getAssetWithFallback(assetId: string) {
 
 ### Strategy 3: Read-Only Mode
 
-**Problem:** Storage write fails → uploads blocked  
+**Problem:** Storage write fails → uploads blocked
 **Solution:** Reject new uploads, allow reads
 
 ```typescript
 async function uploadAsset(file: Blob, metadata: AssetMetadata) {
   const circuitState = circuitBreaker.getState();
-  
+
   if (circuitState === 'OPEN') {
     // System is degraded, don't accept new writes
     throw new Error(
       'Media library is in read-only mode. Retry in a few minutes.'
     );
   }
-  
+
   try {
     return await assetStorage.write(file, metadata);
   } catch (error) {
@@ -163,7 +163,7 @@ async function uploadAsset(file: Blob, metadata: AssetMetadata) {
     throw error;
   }
 }
-```text
+```
 
 **User Experience:**
 - Uploads rejected: "Service temporarily unavailable"
@@ -180,7 +180,7 @@ async function uploadAsset(file: Blob, metadata: AssetMetadata) {
 app.get('/api/health/circuit-breaker', (req, res) => {
   const state = circuitBreaker.getState();
   const errorStats = errorLogger.getStatistics();
-  
+
   return res.json({
     status: state === 'CLOSED' ? 'healthy' : 'degraded',
     circuitBreaker: {
@@ -198,7 +198,7 @@ app.get('/api/health/circuit-breaker', (req, res) => {
     },
   });
 });
-```text
+```
 
 **Admin UI Usage:**
 - Display system health indicator
@@ -217,7 +217,7 @@ app.get('/api/health/circuit-breaker', (req, res) => {
     "message": "Request failed"
   }
 }
-```text
+```
 
 ### After (Actionable)
 ```json
@@ -234,7 +234,7 @@ app.get('/api/health/circuit-breaker', (req, res) => {
     }
   }
 }
-```text
+```
 
 **Screen Reader Friendly:**
 - `userMessage`: Read aloud to users
@@ -257,7 +257,7 @@ for (let i = 0; i < 15; i++) {
     expect(circuitBreaker.getState()).toBe(i > 5 ? 'OPEN' : 'CLOSED');
   }
 }
-```text
+```
 
 **Expected Behavior:**
 - Requests 1-5: CLOSED, retries working
@@ -278,7 +278,7 @@ expect(circuitBreaker.getState()).toBe('HALF_OPEN');
 // First success → back to CLOSED
 await circuitBreaker.execute(() => service.read());
 expect(circuitBreaker.getState()).toBe('CLOSED');
-```text
+```
 
 **Expected Behavior:**
 - OPEN → HALF_OPEN (after timeout)
@@ -307,7 +307,7 @@ for (const failure of failures) {
 // System should still handle reads
 const asset = await search.query();
 expect(asset).toBeDefined();
-```text
+```
 
 **Expected Behavior:**
 - Multiple failures don't cascade
@@ -349,7 +349,7 @@ Write Performance:
 Search Performance:
 - Latency (P95): 120ms ✅
 - Fallback active: No
-```text
+```
 
 ---
 
@@ -360,13 +360,13 @@ Search Performance:
 **Step 1: Assess Damage**
 ```bash
 curl https://api.thisonetimeonacid.com/api/health/circuit-breaker
-```text
+```
 
 **Step 2: Check Logs**
 ```bash
 errorLogger.getStatistics()
 // Output: { totalErrors: 50, lastError: {...}, errorsByType: {...} }
-```text
+```
 
 **Step 3: Decide Action**
 
@@ -383,7 +383,7 @@ errorLogger.getStatistics()
 circuitBreaker.getState() // Should be CLOSED
 errorLogger.getStatistics().errorRate // Should be <1%
 cache.getHitRate() // Should be >60%
-```text
+```
 
 ---
 
@@ -403,6 +403,6 @@ cache.getHitRate() // Should be >60%
 
 ---
 
-*Phase 2d Error Recovery & Circuit Breaker Tuning — Version 1.0.0*  
-*Last updated: 2026-12-02 by Claude Haiku 4.5*
+_Phase 2d Error Recovery & Circuit Breaker Tuning — Version 1.0.0_
+_Last updated: 2026-12-02 by Claude Haiku 4.5_
 

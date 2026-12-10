@@ -1,8 +1,8 @@
 # Specification 009: Owner Decisions & Approvals
 
-**Status:** ✅ **ALL DECISIONS APPROVED**  
-**Approved By:** @ashley  
-**Approval Date:** 2026-12-04  
+**Status:** ✅ **ALL DECISIONS APPROVED**
+**Approved By:** @ashley
+**Approval Date:** 2026-12-04
 **Effective Date:** Jan 13, 2027 (Spec 009 kickoff)
 
 ---
@@ -32,7 +32,7 @@ $color-primary: #2d1b69;
 $color-primary-old: #2d1b69; // Migration guide in TOKENS.md
 
 // Migration: $color-primary-old → $color-primary (before 2027-06-30)
-```text
+```
 
 **Timeline:** Deprecation policy takes effect Phase 1 (Week 1)
 
@@ -79,7 +79,7 @@ fi
 
 echo "✅ CSS tokens compliant. Commit allowed."
 exit 0
-```text
+```
 
 **Bypass Policy:**
 - `git commit --no-verify` allowed for emergencies only
@@ -111,9 +111,9 @@ exit 0
 {
   "extends": "stylelint-config-standard-scss",
   "ignoreFiles": ["node_modules/**", "dist/**", "public/**"],
-  "rules": { /* ... */ }
+  "rules": { /_ ... _/ }
 }
-```text
+```
 
 **Audit Scope (897 violations):**
 - ✅ `src/styles/` (global styles)
@@ -168,7 +168,7 @@ Week 5–6: Final Push (Parallel)
 ├─ Spec 009: Edge cases + documentation
 ├─ Sync Point 3: Integration testing
 └─ Both merge to main by end of Week 6
-```text
+```
 
 **Sync Points (Weekly 1-hour meetings):**
 
@@ -260,7 +260,7 @@ Goal: 897 → <5 violations (>99% reduction)
 Release: v2.1.0 (end of February)
 
 See you at kickoff! 🚀
-```text
+```
 
 ---
 
@@ -290,8 +290,8 @@ See you at kickoff! 🚀
 
 ---
 
-**Approved By:** Ashley  
-**Approval Date:** 2026-12-04  
-**Specification:** 009-sass-css-token-implementation  
-**Branch:** feat/spec-009-sass-token-implementation  
+**Approved By:** Ashley
+**Approval Date:** 2026-12-04
+**Specification:** 009-sass-css-token-implementation
+**Branch:** feat/spec-009-sass-token-implementation
 **Status:** ✅ **READY FOR EXECUTION**

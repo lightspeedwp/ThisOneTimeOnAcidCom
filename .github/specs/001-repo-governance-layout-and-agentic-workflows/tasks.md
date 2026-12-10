@@ -387,7 +387,7 @@ TOA-253, TOA-272
     tests/ @ashley
     docs/ @ashley
 
-```text
+```
 
 - Document CODEOWNERS in `CONTRIBUTING.md` under "Code Ownership"
 - Explain how CODEOWNERS interacts with branch protection
@@ -489,7 +489,7 @@ Styling section to be added to CONTRIBUTING.md documenting BEM-only CSS rules.
 **Goal**: Document agent inventory, platform assessment, budget enforcement, and
 skill routing
 
-**Independent Test**: Read `.claude/agents/*.md` and `.claude/skills/*.md`;
+*_Independent Test__: Read `.claude/agents/_.md` and `.claude/skills/*.md`;
 confirm each has documented purpose, inputs, outputs, tools, permissions, and
 budget coverage
 

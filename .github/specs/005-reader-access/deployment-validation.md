@@ -36,7 +36,7 @@ Evidence:
   from = "/api/reader/*"
   to = "/.netlify/functions/reader-:splat"
   status = 200
-```txt
+```
 
 ✅ **Verified:**
 - Routes `/api/reader/*` to Netlify Functions
@@ -61,7 +61,7 @@ Evidence:
   from = "/*"
   to = "/index.html"
   status = 200
-```txt
+```
 
 ✅ **Verified:**
 - Fallback to index.html for all unmatched routes (React Router SPA)
@@ -114,7 +114,7 @@ Evidence:
 [build.environment]
   NODE_VERSION = "24"
   NPM_VERSION = "10"
-```txt
+```
 
 ✅ **Verified:**
 - Node 24 available in Netlify build environment

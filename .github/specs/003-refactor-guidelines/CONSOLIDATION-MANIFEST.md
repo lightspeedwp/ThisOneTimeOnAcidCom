@@ -257,6 +257,6 @@
 
 ---
 
-*Manifest Created: 2026-11-09*
-*Authority: D4 (Owner) & D5 (Implementation Guidance)*
-*Specification: [spec.md](./spec.md) | [requirements.md](./checklists/requirements.md)*
+_Manifest Created: 2026-11-09_
+_Authority: D4 (Owner) & D5 (Implementation Guidance)_
+_Specification: [spec.md](./spec.md) | [requirements.md](./checklists/requirements.md)_

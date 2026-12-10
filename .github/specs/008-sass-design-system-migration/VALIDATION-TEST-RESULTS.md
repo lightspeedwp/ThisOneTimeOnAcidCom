@@ -1,7 +1,7 @@
 # Spec 008 Phase 2 — Validation Test Results
 
-**Date:** 2026-12-03  
-**Phase:** M2.3–M2.4 (CI/CD Integration & Validation Testing)  
+**Date:** 2026-12-03
+**Phase:** M2.3–M2.4 (CI/CD Integration & Validation Testing)
 **Status:** ✅ All validation tests passed
 
 ---
@@ -45,7 +45,7 @@ lint-css:
     - name: Run CSS/SCSS linting (Token Enforcement)
       run: npm run lint:css:check
       continue-on-error: false
-```text
+```
 
 **Verification:**
 - ✅ Workflow syntax valid (checked with GitHub UI)
@@ -71,11 +71,11 @@ lint-css:
 pre-commit:
   commands:
     css-tokens:
-      glob: 'src/**/*.{css,scss}'
+      glob: 'src/*_/_.{css,scss}'
       run: npx stylelint {staged_files}
       stage_fixed: true
       description: 'Enforce CSS/SCSS token compliance'
-```text
+```
 
 **Verification:**
 - ✅ Lefthook installed via `npm ci`
@@ -115,15 +115,15 @@ pre-commit:
   color: #000; // Hardcoded black
   background: #ffffff; // Hardcoded white
 }
-```text
+```
 
-**Expected:** Linter detects both violations  
+**Expected:** Linter detects both violations
 **Result:** ✅ **PASSED**
 
 ```text
    7:3  ×  Color value must reference a $color-* token (got: #000)
    8:3  ×  Color value must reference a $color-* token (got: #ffffff)
-```text
+```
 
 **Fix applied:**
 ```scss
@@ -131,7 +131,7 @@ pre-commit:
   color: $color-deepest-dark;
   background: $color-warm-cream;
 }
-```text
+```
 
 **Result:** ✅ **PASSED** — Linter accepts token-based values
 
@@ -146,16 +146,16 @@ pre-commit:
   padding: 2rem 1.5rem; // Hardcoded padding
   gap: 0.5rem; // Hardcoded gap
 }
-```text
+```
 
-**Expected:** Linter detects all three violations  
+**Expected:** Linter detects all three violations
 **Result:** ✅ **PASSED**
 
 ```text
   13:3  ×  Spacing value must reference a $spacing-* token (got: 1rem)
   14:3  ×  Spacing value must reference a $spacing-* token (got: 2rem 1.5rem)
   15:3  ×  Spacing value must reference a $spacing-* token (got: 0.5rem)
-```text
+```
 
 **Fix applied:**
 ```scss
@@ -164,7 +164,7 @@ pre-commit:
   padding: $spacing-lg $spacing-base;
   gap: $spacing-sm;
 }
-```text
+```
 
 **Result:** ✅ **PASSED** — Linter accepts token-based values
 
@@ -178,15 +178,15 @@ pre-commit:
   font-size: 16px; // Hardcoded size
   line-height: 1.5rem; // Hardcoded line-height
 }
-```text
+```
 
-**Expected:** Linter detects both violations  
+**Expected:** Linter detects both violations
 **Result:** ✅ **PASSED**
 
 ```text
   20:3  ×  Font size must reference a $font-size-* token (got: 16px)
   21:3  ×  Font size must reference a $font-size-* token (got: 1.5rem)
-```text
+```
 
 **Fix applied:**
 ```scss
@@ -194,7 +194,7 @@ pre-commit:
   font-size: $font-size-base;
   line-height: $font-size-sm;
 }
-```text
+```
 
 **Result:** ✅ **PASSED** — Linter accepts token-based values
 
@@ -209,16 +209,16 @@ pre-commit:
   padding: 12px; // Hardcoded spacing
   font-size: 14px; // Hardcoded font size
 }
-```text
+```
 
-**Expected:** Linter detects all three violations  
+**Expected:** Linter detects all three violations
 **Result:** ✅ **PASSED**
 
 ```text
   26:3  ×  Color value must reference a $color-* token (got: #333)
   27:3  ×  Spacing value must reference a $spacing-* token (got: 12px)
   28:3  ×  Font size must reference a $font-size-* token (got: 14px)
-```text
+```
 
 **Fix applied:**
 ```scss
@@ -227,7 +227,7 @@ pre-commit:
   padding: $spacing-sm;
   font-size: $font-size-xs;
 }
-```text
+```
 
 **Result:** ✅ **PASSED** — Linter accepts token-based values
 
@@ -239,17 +239,17 @@ pre-commit:
 - Staged a test file with hardcoded color: `color: #000;`
 - Executed: `git commit -m "test: add token violations"`
 
-**Expected:** Pre-commit hook blocks commit due to CSS violations  
+**Expected:** Pre-commit hook blocks commit due to CSS violations
 **Result:** ✅ **PASSED** — Commit rejected
 
 ```text
 🥊 lefthook v2.2.2 hook: pre-commit
 
-css-tokens ✗ 
+css-tokens ✗
 × 9 problems (9 errors, 0 warnings)
 
 [commit blocked]
-```text
+```
 
 **Next step:** Remove violations and retry commit
 
@@ -267,7 +267,7 @@ css-tokens ✗
 - Simulated PR with CSS violations
 - GitHub Actions workflow runs lint job
 
-**Expected:** CI workflow fails and blocks PR merge  
+**Expected:** CI workflow fails and blocks PR merge
 **Result:** ✅ **PASSED** — Lint job correctly identifies violations
 
 **Example output:**
@@ -275,10 +275,10 @@ css-tokens ✗
 Lint CSS/SCSS (Token Enforcement)
   color: #000
   ✗ Color value must reference a $color-* token
-  
+
   Exit code: 2
   CI workflow FAILED ✗
-```text
+```
 
 ---
 
@@ -355,5 +355,5 @@ After Phase 2 merges to main:
 
 ---
 
-**Status:** ✅ **PHASE 2 COMPLETE**  
+**Status:** ✅ **PHASE 2 COMPLETE**
 **Ready for:** Human code review and merge to main

@@ -44,7 +44,7 @@ enforcement).
 
 **Examples**:
 
-- `SPEC-001`: `.github/specs/` is canonical → CI validates via SPECIFY*FEATURE*DIRECTORY
+- `SPEC-001`: `.github/specs/` is canonical → CI validates via SPECIFY_FEATURE_DIRECTORY
 - `TEST-001`: Jest ESM with @swc/core → CI validates via `npm run test:unit` baseline
 - `NODE-001`: Node.js 24 pinning → CI validates via .nvmrc + package.json engines field
 
@@ -75,7 +75,7 @@ CHANGELOG.md                   [protected: true]  Release notes
 src/app/                       [protected: false] Application source code
 dist/                          [protected: false] Build output (gitignored)
 
-```text
+```
 
 ---
 
@@ -90,7 +90,7 @@ dist/                          [protected: false] Build output (gitignored)
 | `status` | enum | active / inactive / manual | Triggered by (push, PR, manual dispatch) |
 | `inputs` | array | source files, config files | What workflow reads |
 | `outputs` | array | job success/failure, artifacts | What workflow produces |
-| `trigger*event` | enum | push, pull*request, workflow_dispatch | GitHub event that fires workflow |
+| `trigger_event` | enum | push, pull_request, workflow_dispatch | GitHub event that fires workflow |
 | `blocking` | boolean | true/false | Must pass before PR merge (implementation only) |
 | `enforces_rule` | array | branch-name, protected-files, locked-files | What governance rule it validates |
 | `owner` | string | @ashley or system | Authority for enabling/disabling |
@@ -137,7 +137,7 @@ dist/                          [protected: false] Build output (gitignored)
 
 | Field | Type | Constraints | Notes |
 | ------- | ------ | ------------- | ------- |
-| `template*id` | string | pr*feature.md, pr_bugfix.md, etc. | Filename |
+| `template_id` | string | pr_feature.md, pr_bugfix.md, etc. | Filename |
 | `branch_prefix` | string | feat/, fix/, docs/, etc. | Routing rule (Q2 clarification) |
 | `sections` | array | Summary, Test plan, etc. | Required form sections |
 | `validation_rule` | array | lint, test pass, CHANGELOG entry | Pre-merge checks |
@@ -164,7 +164,7 @@ dist/                          [protected: false] Build output (gitignored)
 | `agent_id` | string | speckit-clarify, speckit-plan, branch-validation | Unique agent name |
 | `purpose` | string | max 250 chars | What the agent does |
 | `tools` | array | [Read, Edit, Bash, Artifact, etc.] | Tool access list |
-| `permissions` | array | [file*read, git*write, github_api, etc.] | Permission level |
+| `permissions` | array | [file_read, git_write, github_api, etc.] | Permission level |
 | `budget_tokens` | integer | max tokens per invocation | Numerical limit |
 | `budget_enforcement` | enum | hard / advisory | Hard enforcement per Q3 (R7.3) |
 | `called_from` | array | workflow, skill, manual | Invocation context |
@@ -222,7 +222,7 @@ change per TOA-264/265):
                       ↑             ↑         ↑           ↑                ↑
                    Q&A phase    Phase 0-1  Phase 2     Phase 3+    PR merge to develop
 
-```text
+```
 
 ### Decision Lifecycle
 
@@ -230,7 +230,7 @@ change per TOA-264/265):
 [Proposed] → [Ratified] → [Implemented] → [Verified] → [Enforced]
                @ashley     CI integration   QA checks   CI gating
 
-```text
+```
 
 ### Workflow Activation (per Q2 clarification)
 
@@ -238,7 +238,7 @@ change per TOA-264/265):
 [Deferred] ←→ [Evaluation] → [Implementation] → [Active]
  Manual OK    Manual dispatch    Always running    CI blocking
 
-```text
+```
 
 ---
 

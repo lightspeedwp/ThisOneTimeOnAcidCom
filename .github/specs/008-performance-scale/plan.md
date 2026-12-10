@@ -1,7 +1,7 @@
 # Spec 008: Performance & Scale — Implementation Plan
 
-**Timeline**: Week 1–6 Q1 2027 (6 weeks, parallel phases possible)  
-**Effort**: ~120 engineering hours + 20 hours ops/monitoring  
+**Timeline**: Week 1–6 Q1 2027 (6 weeks, parallel phases possible)
+**Effort**: ~120 engineering hours + 20 hours ops/monitoring
 **Status**: Draft (pending clarification decisions)
 
 ---
@@ -396,7 +396,7 @@ P6: Load Testing & Validation (W5–W6) [depends on P1–P5]
 P2: Email Delivery (W2–W3) [independent]
 
 P4: Reader Performance & CDN (W3–W5) [depends on Spec 007]
-```text
+```
 
 **Critical path**: P1 → P3 → P5 → P6 (8 weeks if sequential, but P2 & P4 parallel)
 
@@ -458,5 +458,5 @@ After deployment, measure and track:
 
 ---
 
-*Implementation plan prepared 2026-12-03*  
-*Awaiting clarification decisions (C1–C8) and owner approval before execution*
+_Implementation plan prepared 2026-12-03_
+_Awaiting clarification decisions (C1–C8) and owner approval before execution_

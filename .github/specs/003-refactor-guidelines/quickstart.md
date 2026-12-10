@@ -47,7 +47,7 @@ ls -la
 #   drwxr-xr-x checklists/
 
 # 3. Verify all design artifacts reference spec correctly
-grep -l "Specification 003" *.md contracts/*.md
+grep -l "Specification 003" _.md contracts/_.md
 # Expected: All *.md files in this directory
 
 # 4. Verify gate decisions are documented in research.md
@@ -66,7 +66,7 @@ if grep -i "TODO\|FIXME\|XXX" research.md >/dev/null 2>&1; then
 else
   echo "✓ No unresolved markers"
 fi
-```txt
+```
 
 **Expected Outcome:**
 - ✅ All Phase 1 artifacts present
@@ -100,7 +100,7 @@ ls -la .agents/skills/*/SKILL.md AGENTS.md CONTRIBUTING.md .claude/skills/INVENT
 grep -E "^### [0-9]+\. (Guideline|Supporting|New Guidance|Pointer)" \
   .github/specs/003-refactor-guidelines/data-model.md
 # Expected: 4 sections (G, S, N, P entities)
-```txt
+```
 
 **Expected Outcome:**
 - ✅ Guideline file count matches spec (116)
@@ -132,7 +132,7 @@ grep -A 5 "^### D[1-6]:\|^### D8:" \
   .github/specs/003-refactor-guidelines/checklists/requirements.md | \
   grep "Owner Input Needed"
 # Expected: 7 matches (one per pending gate)
-```txt
+```
 
 **Expected Outcome:**
 - ✅ All 8 gates documented
@@ -167,7 +167,7 @@ grep -l "Acceptance Criteria" contracts/*.md
 # 4. Verify no acceptance criteria are marked "NOT IMPLEMENTED"
 grep -i "not implemented\|todo" contracts/*.md
 # Expected: No results (all criteria are scoped)
-```txt
+```
 
 **Expected Outcome:**
 - ✅ Three contracts present and complete
@@ -196,7 +196,7 @@ grep -h "\[.*\](\./" spec.md plan.md research.md data-model.md \
 grep "\[.*#" spec.md plan.md research.md data-model.md | \
   grep -v "Constitution § \|AGENTS.md § \|CONTRIBUTING.md § "
 # Expected: No results (external anchors OK; internal anchors should use explicit links)
-```txt
+```
 
 **Expected Outcome:**
 - ✅ All internal links point to existing files
@@ -222,7 +222,7 @@ grep -E "Principle (I|II|III|IV|V|VI|VII)" research.md
 # 3. Verify status is COMPLIANT
 grep "COMPLIANT\|Constitutional alignment" research.md
 # Expected: Found
-```txt
+```
 
 **Expected Outcome:**
 - ✅ All 7 constitutional principles documented
@@ -242,7 +242,7 @@ cd .github/specs/003-refactor-guidelines
 # Make executable and run
 chmod +x validate-phase1.sh
 ./validate-phase1.sh
-```txt
+```
 
 The script:
 - Derives the repository root dynamically (works in any clone location)
@@ -295,7 +295,7 @@ Use this checklist to confirm Phase 1 is complete and identify what blocks Phase
 ```bash
 cd /home/user/ThisOneTimeOnAcidCom
 SPECIFY_FEATURE_DIRECTORY=.github/specs/003-refactor-guidelines /speckit-plan
-```txt
+```
 
 ### If a gate is marked RESOLVED but should be PENDING:
 
@@ -304,7 +304,7 @@ SPECIFY_FEATURE_DIRECTORY=.github/specs/003-refactor-guidelines /speckit-plan
 **Fix:** Check requirements.md for the gate definition:
 ```bash
 grep -A 10 "^### D[X]:" .github/specs/003-refactor-guidelines/checklists/requirements.md
-```txt
+```
 
 ### If data model count doesn't match repository:
 
@@ -314,7 +314,7 @@ grep -A 10 "^### D[X]:" .github/specs/003-refactor-guidelines/checklists/require
 ```bash
 find guidelines -name "*.md" | wc -l  # Get current count
 git log --oneline -1 b7c3c44  # Verify baseline commit
-```txt
+```
 
 ---
 
@@ -328,4 +328,4 @@ git log --oneline -1 b7c3c44  # Verify baseline commit
 
 ---
 
-*Quickstart complete 2026-10-24 | Phase 1 design artifacts generated | Ready for gate resolutions*
+_Quickstart complete 2026-10-24 | Phase 1 design artifacts generated | Ready for gate resolutions_

@@ -1,8 +1,8 @@
 # Phase 12: Production Deployment — Spec 006 Reader Access Session Management
 
-**Status:** 🔄 Planning  
-**Date:** 2026-12-03  
-**Spec:** [Spec 006](spec.md)  
+**Status:** 🔄 Planning
+**Date:** 2026-12-03
+**Spec:** [Spec 006](spec.md)
 **Previous Phase:** [Phase 11 - Staging Validation](../006-reader-access-session-mgmt/spec.md)
 
 ---
@@ -99,7 +99,7 @@ Traffic Switch:
 ├── 10% → Green (5 min)
 ├── 50% → Green (15 min)
 └── 100% → Green (30 min)
-```text
+```
 
 **Deployment Timeline (8-hour window, 2-5 PM UTC)**
 
@@ -228,7 +228,7 @@ IF any of these conditions occur:
   - Security alert triggered
   - Customer complaints spike
 THEN immediately rollback to Blue
-```text
+```
 
 ### Manual Rollback Steps
 
@@ -267,7 +267,7 @@ THEN immediately rollback to Blue
 - Session renewal latency (p50, p95, p99)
 - Error rates by endpoint
 - Database connection pool usage
-```text
+```
 
 **Infrastructure Health**
 ```text
@@ -276,7 +276,7 @@ THEN immediately rollback to Blue
 - Network connectivity
 - Database replication lag
 - Backup status
-```text
+```
 
 **Security Metrics**
 ```text
@@ -285,7 +285,7 @@ THEN immediately rollback to Blue
 - Rate limit violations
 - SSL certificate expiry
 - Audit log entries
-```text
+```
 
 ### Alert Configuration
 
@@ -390,6 +390,6 @@ Production deployment is considered successful when:
 
 ---
 
-**Owner:** Deployment Team  
-**Last Updated:** 2026-12-03  
+**Owner:** Deployment Team
+**Last Updated:** 2026-12-03
 **Status:** 🔄 Ready for Phase 11 Completion

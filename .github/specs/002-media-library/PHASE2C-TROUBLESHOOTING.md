@@ -1,7 +1,7 @@
 # Phase 2c Troubleshooting Guide
 
-**Media Library Asset Management — Common Issues & Solutions**  
-**Date:** 2026-12-02  
+**Media Library Asset Management — Common Issues & Solutions**
+**Date:** 2026-12-02
 **Version:** 1.0.0
 
 ---
@@ -33,7 +33,7 @@ console.log(`Avg: ${metrics.avg}ms, Max: ${metrics.max}ms`);
 // Check error rate
 const stats = errorLogger.getStatistics();
 console.log(`Errors: ${stats.totalErrors}`);
-```text
+```
 
 ### Common Causes & Solutions
 
@@ -77,11 +77,11 @@ const consistency = await searchIndex.checkConsistency(expectedIds);
 if (!consistency.consistent) {
   console.log('Missing:', consistency.missing);
   console.log('Extra:', consistency.extra);
-  
+
   // Rebuild if corrupted
   await searchIndex.rebuildIndex(allAssets);
 }
-```text
+```
 
 #### Cause 4: Too Many Concurrent Operations
 
@@ -108,7 +108,7 @@ console.log(state); // Should be CLOSED, is OPEN?
 
 const errors = errorLogger.getSeverityLogs(ErrorSeverity.ERROR);
 errors.forEach(e => console.log(e.message));
-```text
+```
 
 ### Root Causes & Recovery
 
@@ -129,7 +129,7 @@ errors.forEach(e => console.log(e.message));
 // Manual recovery (only if necessary)
 resilientExecutor.resetCircuitBreaker();
 // WARNING: Verify root cause first
-```text
+```
 
 #### Cause 2: Threshold Too Strict
 
@@ -145,7 +145,7 @@ const executor = new ResilientExecutor(
   { maxRetries: 4 }, // Increase retries
   { failureThreshold: 10 } // Increase threshold
 );
-```text
+```
 
 #### Cause 3: Misconfigured Timeout
 
@@ -158,12 +158,12 @@ const executor = new ResilientExecutor(
 ```typescript
 // Increase retry timeout
 const executor = new ResilientExecutor(
-  { 
+  {
     maxRetries: 3,
     maxDelayMs: 20000 // Increase from 10000
   }
 );
-```text
+```
 
 ---
 
@@ -182,7 +182,7 @@ console.log({
   missing: consistency.missing.length,
   extra: consistency.extra.length
 });
-```text
+```
 
 ### Common Causes
 
@@ -201,7 +201,7 @@ await searchIndex.indexAsset(asset);
 
 // Verify
 const results = await searchIndex.search({ query: asset.filename });
-```text
+```
 
 #### Cause 2: Index Corrupted or Incomplete
 
@@ -219,7 +219,7 @@ console.log(`Indexed: ${result.indexed}, Failed: ${result.failed}`);
 // Verify rebuild
 const stats = await searchIndex.getIndexStats();
 console.log(`Health: ${stats.indexHealth}`);
-```text
+```
 
 #### Cause 3: Stale Cache
 
@@ -249,7 +249,7 @@ console.log(`Health: ${stats.indexHealth}`);
     "statusCode": 400
   }
 }
-```text
+```
 
 ### Immutable Field Mutation
 
@@ -281,7 +281,7 @@ await mediaGallery.updateAssetMetadata(assetId, {
   caption: 'New description',
   credits: 'New artist'
 });
-```text
+```
 
 ### Other Validation Errors
 
@@ -294,7 +294,7 @@ await mediaGallery.updateAssetMetadata(assetId, {
 { status: 'draft' }
 { status: 'published' }
 { status: 'retired' } // Only in delete, not in update
-```text
+```
 
 #### Invalid Array Elements
 ```typescript
@@ -303,7 +303,7 @@ await mediaGallery.updateAssetMetadata(assetId, {
 
 // ✅ Valid usages
 { usages: ['blog-post', 'social-media'] }
-```text
+```
 
 ---
 
@@ -323,7 +323,7 @@ console.log(`Total errors logged: ${stats.totalErrors}`);
 // Check search index size
 const indexStats = await searchIndex.getIndexStats();
 console.log(`Assets indexed: ${indexStats.indexedAssets}`);
-```text
+```
 
 ### Common Causes
 
@@ -345,7 +345,7 @@ errorLogger.clearOperation('upload');
 // Check eviction working
 const stats = errorLogger.getStatistics();
 // Should show <100 errors per operation
-```text
+```
 
 #### Cause 2: Search Index Too Large
 
@@ -365,7 +365,7 @@ console.log(`Memory per asset: ${sizePerAsset / 1024}KB`);
 // - Archive old assets
 // - Implement tiered indexing
 // - Use backend search service (Meilisearch)
-```text
+```
 
 #### Cause 3: Retained References
 
@@ -394,7 +394,7 @@ auditLog.forEach(entry => {
     console.log(`${entry.timestamp}: ${entry.operator}`);
   }
 });
-```text
+```
 
 ### Causes & Prevention
 
@@ -416,7 +416,7 @@ await mediaGallery.updateAssetMetadata(assetId, {
   caption: 'New',
   ifVersion: currentVersion // Only update if version matches
 });
-```text
+```
 
 #### Cause 2: Concurrent Deletes
 
@@ -435,7 +435,7 @@ const exists = await assetMetadata.exists(assetId);
 if (!exists) {
   throw new Error('Asset was deleted');
 }
-```text
+```
 
 ---
 
@@ -487,26 +487,26 @@ async function healthCheck() {
   console.log(`⚠️  Total errors: ${errorStats.totalErrors}`);
   console.log(`   By type:`, errorStats.errorsByType, '\n');
 }
-```text
+```
 
 ### Reset All Diagnostic State
 
 ```typescript
 async function resetDiagnosticState() {
   console.log('Resetting diagnostic state...');
-  
+
   // Clear error logs
   errorLogger.clear();
-  
+
   // Reset circuit breaker
   resilientExecutor.resetCircuitBreaker();
-  
+
   // Clear transient cache (if any)
   // Note: Do NOT clear actual data
-  
+
   console.log('✅ Reset complete');
 }
-```text
+```
 
 ---
 
@@ -538,7 +538,7 @@ const diagnostic = {
 
 // Save for investigation
 console.log(JSON.stringify(diagnostic, null, 2));
-```text
+```
 
 ---
 
@@ -572,9 +572,9 @@ console.log(JSON.stringify(diagnostic, null, 2));
 - **Health Check Script:** `scripts/health-check.ts`
 - **Diagnostic Commands:** `scripts/diagnose.ts`
 - **Error Logger:** `src/admin/services/errorLogger.ts`
-- **Performance Metrics:** `src/admin/services/*.ts` (recordMetric)
+- *_Performance Metrics:__ `src/admin/services/_.ts` (recordMetric)
 
 ---
 
-*Phase 2c Troubleshooting Guide — Version 1.0.0*  
-*Last updated: 2026-12-02 by Claude Haiku 4.5*
+_Phase 2c Troubleshooting Guide — Version 1.0.0_
+_Last updated: 2026-12-02 by Claude Haiku 4.5_

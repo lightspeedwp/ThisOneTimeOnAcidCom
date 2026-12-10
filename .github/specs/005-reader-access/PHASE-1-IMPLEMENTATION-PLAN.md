@@ -31,7 +31,7 @@ Phase 1 sets up the foundation for all reader-access functionality. It creates:
 **Deliverables**:
 - Create `netlify/functions/` directory (if not present)
 - Create `netlify/lib/reader-access/` directory for shared utilities
-- Verify `netlify.toml` routes `/api/reader/*` → Netlify Functions **before** `/*` → `/index.html` fallback
+- Verify `netlify.toml` routes `/api/reader/*` → Netlify Functions *_before__ `/_` → `/index.html` fallback
 
 **Files to create**:
 ```txt
@@ -44,7 +44,7 @@ netlify/functions/
 
 netlify/lib/reader-access/
   (empty directory; filled in Phase 2)
-```txt
+```
 
 **Files to update**:
 - `netlify.toml` — Add or confirm route precedence

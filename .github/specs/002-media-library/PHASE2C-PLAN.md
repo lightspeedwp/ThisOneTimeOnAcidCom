@@ -1,9 +1,9 @@
 # Phase 2c Implementation Plan: Asset Management Foundation
 
-**Status:** Detailed implementation plan  
-**Date:** 2026-12-02  
-**Phase:** 2c (T023–T028)  
-**Branch:** `feat/media-library-phase2c-asset-mgmt`  
+**Status:** Detailed implementation plan
+**Date:** 2026-12-02
+**Phase:** 2c (T023–T028)
+**Branch:** `feat/media-library-phase2c-asset-mgmt`
 **Base:** main (Phase 2a + 2b merged)
 
 ---
@@ -345,7 +345,7 @@ START
        │
        v
       DONE
-```text
+```
 
 **Optimal Execution Order:**
 1. **Days 1-4:** T023 (Storage) in parallel with T024 preparation
@@ -459,5 +459,5 @@ START
 
 **Implementation plan ready for execution.**
 
-*Created 2026-12-02 by Claude Haiku 4.5*  
-*Detailed task breakdown, dependencies, and testing strategy for Phase 2c (T023–T028)*
+_Created 2026-12-02 by Claude Haiku 4.5_
+_Detailed task breakdown, dependencies, and testing strategy for Phase 2c (T023–T028)_

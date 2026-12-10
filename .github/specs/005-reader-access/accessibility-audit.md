@@ -42,11 +42,11 @@ Reader Access components demonstrate strong semantic HTML structure and keyboard
 - **Impact:** Screen reader users won't know the timer is live-updating
 - **WCAG:** 2.4.3 Focus Order (Low priority; informational only)
 - **Fix:**
-  ```jsx
+```jsx
   <div className="reader-access-form__timer" aria-live="polite" aria-label="Time remaining for code verification">
     Time remaining: {formatTime(timeLeft)}
   </div>
-  ```
+```
 
 **Issue #2: Code expiry state transition**
 - **Location:** Line 188-190 (enter-code state rendering)
@@ -54,13 +54,13 @@ Reader Access components demonstrate strong semantic HTML structure and keyboard
 - **Impact:** Users may not realize their window closed
 - **WCAG:** 2.4.3 Focus Order, 4.1.2 Name, Role, Value (Low priority; non-critical)
 - **Recommendation:** Add aria-live announcement when state changes:
-  ```jsx
+```jsx
   {isCodeExpired && (
     <div role="alert" aria-live="assertive" className="sr-only">
       Your verification code has expired. Please request a new one.
     </div>
   )}
-  ```
+```
 
 **Issue #3: Loading state feedback**
 - **Location:** Line 56, 85, 110 (loading state handling)
@@ -68,14 +68,14 @@ Reader Access components demonstrate strong semantic HTML structure and keyboard
 - **Impact:** Screen readers may not announce the busy state clearly
 - **WCAG:** 4.1.2 Name, Role, Value (Low priority; UX improvement)
 - **Fix:** Add to submit button:
-  ```jsx
+```jsx
   <button
     type="submit"
     className="reader-access-form__submit"
     disabled={isLoading}
     aria-busy={isLoading}
   >
-  ```
+```
 
 ---
 
@@ -108,9 +108,9 @@ Reader Access components demonstrate strong semantic HTML structure and keyboard
 - **Impact:** Secondary text (timer, labels) may be hard to read for low-vision users
 - **WCAG:** 1.4.3 Contrast (Minimum) - meets AA, but AAA target is 7:1
 - **Recommendation:** Consider using `#555` or `#444` for better contrast
-  ```css
+```css
   --color-text-secondary: var(--color-text-secondary, #555);
-  ```
+```
   - New contrast: **7.8:1** (exceeds AAA)
 
 **Issue #5: Placeholder text contrast**
@@ -119,12 +119,12 @@ Reader Access components demonstrate strong semantic HTML structure and keyboard
 - **Impact:** Placeholders may fall below 3:1 contrast ratio
 - **WCAG:** 1.4.11 Non-text Contrast (Enhanced)
 - **Recommendation:** Explicitly set placeholder color:
-  ```css
+```css
   .reader-access-form__input::placeholder {
     color: var(--color-text-secondary);
     opacity: 1;
   }
-  ```
+```
 
 ---
 

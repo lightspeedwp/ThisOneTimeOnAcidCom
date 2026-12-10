@@ -1,7 +1,7 @@
 # Phase 2c Clarifications & Decisions
 
-**Status:** Specification clarifications documented  
-**Date:** 2026-12-02  
+**Status:** Specification clarifications documented
+**Date:** 2026-12-02
 **Phase:** 2c (Asset Management Foundation)
 
 ---
@@ -16,7 +16,7 @@
 - **A (Recommended):** Versioned structure `/assets/v1/{assetId}/{filename}` with metadata stored separately at `/assets/v1/{assetId}/metadata.json`
   - **Pros:** Clear separation of binary and metadata, versioning allows future changes, easy to migrate to v2
   - **Cons:** Slight overhead for metadata reads
-  
+
 - **B:** Flat structure `/assets/{assetId}/{filename}` with metadata embedded in Blobs metadata tags
   - **Pros:** Simpler paths
   - **Cons:** Netlify Blobs metadata tags have size limits, less flexible for future changes
@@ -78,7 +78,7 @@
 - **A (Phase 2c):** In-memory index built from asset metadata during initialization
   - Pros: No external service, fast searches on small collections (<1000 assets)
   - Cons: Doesn't scale beyond 1000-5000 assets, index rebuild on server restart
-  
+
 - **B (Phase 2d+):** Netlify Blobs-based index or external search service (Algolia, MeiliSearch)
   - Pros: Scalable, persistent, can be used by frontend
   - Cons: Additional service, more complex implementation
@@ -179,7 +179,7 @@
    - Depends on: T023–T027
    - Quality gate for Phase 2d handoff
 
-**Critical Path:** T023 → T024 → T025+T026 (parallel) → T027 → T028  
+**Critical Path:** T023 → T024 → T025+T026 (parallel) → T027 → T028
 **Estimated Duration:** 10–14 days (matches Phase 2 planning)
 
 ---
@@ -224,4 +224,4 @@
 
 **Clarifications approved and ready for implementation.**
 
-*Created 2026-12-02 by Claude Haiku 4.5*
+_Created 2026-12-02 by Claude Haiku 4.5_

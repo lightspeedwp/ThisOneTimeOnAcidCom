@@ -2,10 +2,10 @@
 
 **Status:** Ready for Execution  
 **Created:** 2026-12-04  
-**Timeline:** 6 weeks (Q1 2027)  
-**Owner:** @ashley  
-**Branch:** `feat/spec-009-sass-token-implementation`
-
+**Status:** Ready for Execution
+**Created:** 2026-12-04
+**Timeline:** 6 weeks (Q1 2027)
+**Owner:** @ashley
 ---
 
 ## Executive Summary
@@ -14,9 +14,9 @@ Implement programmatic CSS token enforcement across ThisOneTimeOnAcidCom in 6 we
 
 **Timeline:** Jan 13 – Feb 24, 2027 (6 weeks)  
 **Team:** 2–3 developers (1 FTE lead + 1–2 supporting)  
-**Key Dependency:** Spec 008 Week 1–2 deliverables (SCSS structure, `_tokens.scss`)  
-**Success Gate:** <5 violations in final audit + CI/CD enforcement enabled
-
+**Timeline:** Jan 13 – Feb 24, 2027 (6 weeks)
+**Team:** 2–3 developers (1 FTE lead + 1–2 supporting)
+**Key Dependency:** Spec 008 Week 1–2 deliverables (SCSS structure, `_tokens.scss`)
 ---
 
 ## Phase Breakdown
@@ -37,13 +37,13 @@ Parallel: Spec 008 (SASS Architecture)
   └─ Week 4–6: Build compilation + linting
 ```text
 
----
+```
 
-## Phase 1: Token System Foundation (Week 1–2)
+```text
 
 **Goal:**  
 Create centralized token system with naming conventions, linting rules, and pre-commit hook.
-
+**Goal:**
 **Deliverables:**
 - ✅ `src/styles/_tokens.scss` with 116 tokens organized by category
 - ✅ Token naming convention document (`NAMING_CONVENTIONS.md`)
@@ -60,7 +60,7 @@ Create centralized token system with naming conventions, linting rules, and pre-
 
 ```scss
 // src/styles/_tokens.scss
-
+```
 // COLORS (40 tokens)
 // Palette: 9 colors × 4 shades
 $color-deepest-dark: #0a0505;
@@ -96,7 +96,7 @@ $transition-duration-fast: 150ms;
 // ... (7 more)
 ```text
 
-**Success Criteria:**
+```
 - [ ] All 116 tokens from Design System v2.0.0 mapped to `$variable-name` format
 - [ ] Tokens organized by 7 categories with clear comments
 - [ ] No duplicate values; each token defined once
@@ -104,7 +104,7 @@ $transition-duration-fast: 150ms;
 
 **Effort:** 2 person-days  
 **Owner:** Lead Developer
-
+**Effort:** 2 person-days
 ---
 
 #### M1.2: Naming Convention Documentation (Days 2–3)
@@ -137,15 +137,15 @@ $prefix-category-name
 ❌ $colorPrimary (camelCase, not snake-case)
 ```text
 
-**Success Criteria:**
+```
 - [ ] Naming pattern documented with rationale
-- [ ] Examples for each category (do's and don'ts)
+```text
 - [ ] Guidance for creating new tokens
 - [ ] Migration guide for deprecated tokens
 
 **Effort:** 1 person-day  
 **Owner:** Lead Developer + Ash (review)
-
+**Effort:** 1 person-day
 ---
 
 #### M1.3: stylelint Configuration & Rules (Days 2–3)
@@ -154,14 +154,14 @@ $prefix-category-name
 **Configuration:**
 ```json
 {
-  "extends": "stylelint-config-standard-scss",
+```
   "ignoreFiles": ["node_modules/**", "dist/**", "public/**"],
   "rules": {
     "color-no-hex": [true, {
       "severity": "error",
       "message": "Use CSS variable (--color-*) or SCSS token ($color-*) instead of hardcoded hex"
     }],
-    "scss/no-global-function-calls": ["error"],
+      "message": "Use CSS variable (--color-_) or SCSS token ($color-_) instead of hardcoded hex"
     "scss/dollar-variable-pattern": ["^[a-z]([a-z0-9-]*)?$", {
       "message": "SCSS variables must be lowercase with hyphens: $variable-name"
     }],
@@ -174,7 +174,7 @@ $prefix-category-name
 }
 ```text
 
-**Success Criteria:**
+```
 - [ ] stylelint installed and configured
 - [ ] Runs locally: `npm run lint:styles`
 - [ ] Runs in CI: GitHub Actions workflow
@@ -183,7 +183,7 @@ $prefix-category-name
 
 **Effort:** 1.5 person-days  
 **Owner:** Lead Developer
-
+**Effort:** 1.5 person-days
 ---
 
 #### M1.4: Pre-commit Hook Implementation (Days 3–4)
@@ -218,18 +218,18 @@ echo "✅ CSS tokens compliant. Commit allowed."
 exit 0
 ```text
 
-**npm Scripts to Add:**
+```
 ```json
-{
-  "scripts": {
+```text
+```
     "lint:css:check": "stylelint 'src/**/*.{css,scss}' --formatter verbose",
     "lint:css:strict": "stylelint 'src/**/*.{css,scss}' --max-warnings 0",
-    "lint:css:fix": "stylelint 'src/**/*.{css,scss}' --fix"
-  }
-}
+    "lint:css:check": "stylelint 'src/*_/_.{css,scss}' --formatter verbose",
+    "lint:css:strict": "stylelint 'src/*_/_.{css,scss}' --max-warnings 0",
+    "lint:css:fix": "stylelint 'src/*_/_.{css,scss}' --fix"
 ```text
 
-**Pre-commit Enforcement via Lefthook:**
+```
 The token enforcement runs through Lefthook's `css-tokens` command, which:
 - Lints only staged CSS/SCSS files (prevents blocking unrelated commits)
 - Runs before commit via pre-commit hook
@@ -245,7 +245,7 @@ The token enforcement runs through Lefthook's `css-tokens` command, which:
 
 **Effort:** 1 person-day  
 **Owner:** Lead Developer
-
+**Effort:** 1 person-day
 ---
 
 #### M1.5: Token Reference Documentation (Days 4–5)
@@ -260,12 +260,16 @@ The token enforcement runs through Lefthook's `css-tokens` command, which:
 ### Palette Colors
 | Token | Value | Usage |
 |-------|-------|-------|
+
+
 | $color-deepest-dark | #0a0505 | Primary dark background |
 | $color-dark-purple | #2d1b69 | Secondary text, borders |
 | ... | ... | ... |
 
 ### Semantic Colors
 | Token | Value | Usage |
+
+
 |-------|-------|-------|
 | $color-text | maps to palette | All body text |
 | $color-text-secondary | maps to palette | Secondary text |
@@ -284,7 +288,7 @@ $spacing-unit = 8px (base)
 ## Usage Examples
 
 ### ✅ Correct Token Usage
-```scss
+```
 .button {
   color: $color-text;
   padding: $spacing-sm $spacing-md;
@@ -295,7 +299,7 @@ $spacing-unit = 8px (base)
 ```text
 
 ### ❌ Incorrect (Hardcoded Values)
-```scss
+```
 .button {
   color: #000;
   padding: 8px 16px;
@@ -316,7 +320,7 @@ When you encounter hardcoded values or old token names:
 - [ ] Migration guide helpful for developers
 - [ ] Ready for IDE integration (next phase)
 
-**Effort:** 1.5 person-days  
+**Effort:** 1.5 person-days
 **Owner:** Lead Developer + Technical Writer
 
 ---
@@ -345,7 +349,7 @@ When you encounter hardcoded values or old token names:
 
 ## Phase 2: Violation Audit & Triage (Week 2)
 
-**Goal:**  
+**Goal:**
 Identify, categorize, and prioritize all 897 token violations for refactoring.
 
 **Deliverables:**
@@ -362,24 +366,24 @@ Identify, categorize, and prioritize all 897 token violations for refactoring.
 **Deliverable:** `scripts/token-audit.js` script identifying and categorizing violations
 
 **Script Features:**
-```javascript
+```
 // scripts/token-audit.js
 
 const fs = require('fs');
 const path = require('path');
 
 // 1. Find all CSS/SCSS files
-const findStylesheets = (dir) => { /* ... */ };
+const findStylesheets = (dir) => { /_ ... _/ };
 
 // 2. Run stylelint on each file, capture violations
-const auditStyles = async () => { /* ... */ };
+const auditStyles = async () => { /_ ... _/ };
 
 // 3. Categorize violations:
 //    - Hardcoded colors (#ff0000, rgb(255, 0, 0))
 //    - Magic numbers (8px, 16px, not from $spacing-*)
 //    - Missing tokens (font: 'Arial' instead of $font-family-primary)
 //    - Invalid token references
-const categorizeViolations = (violations) => { /* ... */ };
+const categorizeViolations = (violations) => { /_ ... _/ };
 
 // 4. Generate report
 const report = {
@@ -398,7 +402,7 @@ const report = {
 - [ ] Violations categorized by severity (critical vs. minor)
 - [ ] JSON output for analysis and tracking
 
-**Effort:** 1.5 person-days  
+**Effort:** 1.5 person-days
 **Owner:** Lead Developer
 
 ---
@@ -407,11 +411,11 @@ const report = {
 **Deliverable:** `exports/violation-audit-report.md` with findings and triage
 
 **Report Structure:**
-```markdown
+```
 # Token Violation Audit Report
 
-**Date:** 2027-01-20  
-**Total Violations:** 897  
+**Date:** 2027-01-20
+**Total Violations:** 897
 **Audit Tool:** scripts/token-audit.js
 
 ## Summary by Category
@@ -462,7 +466,7 @@ const report = {
 - [ ] Violations tracked and assignable
 - [ ] Report reviewed with Ash for approval
 
-**Effort:** 1 person-day  
+**Effort:** 1 person-day
 **Owner:** Lead Developer + Ash (review)
 
 ---
@@ -471,7 +475,7 @@ const report = {
 **Deliverable:** `exports/violation-triage.csv` with refactoring task breakdown
 
 **Spreadsheet Columns:**
-```text
+```
 File | Violations | Category | Severity | Effort (hrs) | Priority | Assigned | Status
 src/styles/button.scss | 45 | Hardcoded colors | High | 2 | P1 | — | Backlog
 src/styles/form.scss | 42 | Mixed violations | High | 2.5 | P1 | — | Backlog
@@ -485,7 +489,7 @@ src/styles/form.scss | 42 | Mixed violations | High | 2.5 | P1 | — | Backlog
 - [ ] Spreadsheet exported to CSV for tracking
 - [ ] Ready for task assignment in Phase 3
 
-**Effort:** 0.5 person-days  
+**Effort:** 0.5 person-days
 **Owner:** Lead Developer
 
 ---
@@ -506,7 +510,7 @@ src/styles/form.scss | 42 | Mixed violations | High | 2.5 | P1 | — | Backlog
 
 ## Phase 3: Stylesheet Refactoring (Weeks 3–5)
 
-**Goal:**  
+**Goal:**
 Replace 897 hardcoded values with token references, reducing violations to <5.
 
 **Deliverables:**
@@ -534,7 +538,7 @@ Replace 897 hardcoded values with token references, reducing violations to <5.
 - [ ] Visual parity confirmed (no visual changes)
 - [ ] Pre-commit hook passes
 
-**Effort:** 3 person-days  
+**Effort:** 3 person-days
 **Owner:** Lead Developer + 1 supporting developer
 
 ---
@@ -554,7 +558,7 @@ Replace 897 hardcoded values with token references, reducing violations to <5.
 - [ ] Linter reports <50 warnings
 - [ ] No visual regressions
 
-**Effort:** 4 person-days  
+**Effort:** 4 person-days
 **Owner:** Lead Developer + 1–2 supporting developers
 
 ---
@@ -574,7 +578,7 @@ Replace 897 hardcoded values with token references, reducing violations to <5.
 - [ ] All warnings reviewed and justified
 - [ ] Ready for CI/CD integration
 
-**Effort:** 1.5 person-days  
+**Effort:** 1.5 person-days
 **Owner:** Lead Developer
 
 ---
@@ -584,14 +588,14 @@ Replace 897 hardcoded values with token references, reducing violations to <5.
 **Find-Replace Patterns (find: regex, replace: pattern):**
 
 **For .scss files** (use SCSS variables):
-```text
+```
 # Hardcoded purple → $color-dark-purple
 Find:    color:\s*#2d1b69
 Replace: color: $color-dark-purple
 ```text
 
 **For .css files** (use CSS custom properties):
-```text
+```
 # Hardcoded purple → var(--color-dark-purple)
 Find:    color:\s*#2d1b69
 Replace: color: var(--color-dark-purple)
@@ -622,7 +626,7 @@ Replace: font-family: $font-family-primary
 
 ## Phase 4: CI/CD Integration & Documentation (Week 5)
 
-**Goal:**  
+**Goal:**
 Integrate token validation into CI/CD and complete developer documentation.
 
 **Deliverables:**
@@ -639,7 +643,7 @@ Integrate token validation into CI/CD and complete developer documentation.
 **Deliverable:** `.github/workflows/token-compliance.yml` enforcing tokens in CI
 
 **Workflow:**
-```yaml
+```
 name: Token Compliance Check
 
 on: [pull_request, push]
@@ -649,22 +653,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'npm'
-      
+
       - name: Install dependencies
         run: npm ci
-      
+
       - name: Run CSS token linting
         run: npm run lint:styles:strict
-      
+
       - name: Run token audit
         run: node scripts/token-audit.js
-      
+
       - name: Upload violation report (if failures)
         if: failure()
         uses: actions/upload-artifact@v4
@@ -680,7 +684,7 @@ jobs:
 - [ ] Violation report generated and available
 - [ ] PR status updated (pass/fail)
 
-**Effort:** 1 person-day  
+**Effort:** 1 person-day
 **Owner:** Lead Developer
 
 ---
@@ -689,7 +693,7 @@ jobs:
 **Deliverable:** SCSS autocomplete setup for VSCode + JetBrains
 
 **VSCode Setup:**
-```json
+```
 // .vscode/settings.json
 {
   "scss.validate": true,
@@ -708,7 +712,7 @@ jobs:
 - Add custom inspections for token usage
 
 **Autocomplete File:**
-```scss
+```
 // src/styles/_completions.scss (optional for IDE hints)
 // This file provides autocomplete suggestions for SCSS variables
 
@@ -725,7 +729,7 @@ $color-dark-purple: #2d1b69;
 - [ ] JetBrains IDE configured similarly
 - [ ] Team tested on their machines
 
-**Effort:** 1 person-day  
+**Effort:** 1 person-day
 **Owner:** Lead Developer + team (testing)
 
 ---
@@ -734,7 +738,7 @@ $color-dark-purple: #2d1b69;
 **Deliverable:** `src/styles/README.md` with full usage guide
 
 **Documentation Contents:**
-```markdown
+```
 # Design System v2.0.0 CSS/SCSS Tokens
 
 ## Quick Start
@@ -745,7 +749,7 @@ $color-dark-purple: #2d1b69;
   color: $color-primary;        // ✅ Correct
   color: #2d1b69;               // ❌ Wrong
 }
-```text
+```
 
 ### Using Spacing
 ```scss
@@ -753,7 +757,7 @@ $color-dark-purple: #2d1b69;
   padding: $spacing-md $spacing-lg; // ✅ Correct
   padding: 16px 32px;               // ❌ Wrong
 }
-```text
+```
 
 ## Token Categories
 
@@ -786,7 +790,7 @@ $color-dark-purple: #2d1b69;
   box-shadow: $shadow-depth-1;
   transition: all $transition-duration-fast $transition-easing-ease-out;
 }
-```text
+```
 
 ## When to Use Tokens vs. Create New
 
@@ -813,13 +817,13 @@ Found a hardcoded value? Here's how to fix it:
 1. **Identify the type:** color, spacing, font, shadow, border, z-index
 2. **Look up the token:** Check `TOKENS.md` for the matching token
 3. **Replace in CSS:**
-   ```scss
+```scss
    // Before
    color: #2d1b69;
-   
+
    // After
    color: $color-dark-purple;
-   ```
+```
 4. **Test:** Run `npm run lint:styles` to verify
 5. **Commit:** Pre-commit hook will pass ✅
 
@@ -841,7 +845,7 @@ Check `TOKENS.md` or run `npm run lint:styles` for suggestions
 - [ ] Troubleshooting section covers common issues
 - [ ] Published to team wiki/docs site
 
-**Effort:** 1 person-day  
+**Effort:** 1 person-day
 **Owner:** Lead Developer + Technical Writer
 
 ---
@@ -855,19 +859,19 @@ Check `TOKENS.md` or run `npm run lint:styles` for suggestions
 
 test('Button component uses design tokens', async ({ page }) => {
   await page.goto('/components/button');
-  
+
   const button = page.locator('button').first();
-  const computedStyle = await button.evaluate(el => 
+  const computedStyle = await button.evaluate(el =>
     window.getComputedStyle(el)
   );
-  
+
   // Verify color is from design system (not hardcoded)
   expect(computedStyle.color).toMatch(/rgb\(45, 27, 105\)/); // $color-dark-purple
 });
 
 test('All CSS variables resolve correctly', async ({ page }) => {
   await page.goto('/');
-  
+
   const cssVars = await page.evaluate(() => {
     const styles = getComputedStyle(document.documentElement);
     return {
@@ -875,11 +879,11 @@ test('All CSS variables resolve correctly', async ({ page }) => {
       spacingUnit: styles.getPropertyValue('--spacing-unit'),
     };
   });
-  
+
   expect(cssVars.colorPrimary.trim()).toBe('#2d1b69');
   expect(cssVars.spacingUnit.trim()).toBe('8px');
 });
-```text
+```
 
 **Success Criteria:**
 - [ ] Playwright tests cover main components
@@ -888,14 +892,14 @@ test('All CSS variables resolve correctly', async ({ page }) => {
 - [ ] Tests pass with zero violations
 - [ ] Coverage >80% of styled components
 
-**Effort:** 1 person-day  
+**Effort:** 1 person-day
 **Owner:** QA Developer
 
 ---
 
 ## Phase 5: Validation & Sign-off (Week 6)
 
-**Goal:**  
+**Goal:**
 Confirm <5 violations remain and all enforcement mechanisms working.
 
 **Deliverables:**
@@ -916,9 +920,9 @@ Confirm <5 violations remain and all enforcement mechanisms working.
 ```markdown
 # Final Token Compliance Audit
 
-**Date:** 2027-02-20  
-**Before:** 897 violations  
-**After:** 2 violations (99.8% reduction)  
+**Date:** 2027-02-20
+**Before:** 897 violations
+**After:** 2 violations (99.8% reduction)
 **Status:** ✅ PASS
 
 ## Remaining Violations (2)
@@ -941,10 +945,10 @@ Confirm <5 violations remain and all enforcement mechanisms working.
 
 ## Sign-off
 
-Signed: Claude Haiku 4.5  
-Date: 2027-02-20  
+Signed: Claude Haiku 4.5
+Date: 2027-02-20
 Status: **READY FOR PRODUCTION**
-```text
+```
 
 **Success Criteria:**
 - [ ] Violations reduced to <5 (goal achieved)
@@ -952,7 +956,7 @@ Status: **READY FOR PRODUCTION**
 - [ ] Remaining violations documented and justified
 - [ ] Ready for release
 
-**Effort:** 1 person-day  
+**Effort:** 1 person-day
 **Owner:** Lead Developer
 
 ---
@@ -979,7 +983,7 @@ Status: **READY FOR PRODUCTION**
 - [ ] No false positives or negatives
 - [ ] Team confident in validation
 
-**Effort:** 0.5 person-days  
+**Effort:** 0.5 person-days
 **Owner:** Lead Developer
 
 ---
@@ -1006,7 +1010,7 @@ Status: **READY FOR PRODUCTION**
 - [ ] Onboarding docs distributed and accessible
 - [ ] Confidence level >90% from team survey
 
-**Effort:** 0.5 person-days  
+**Effort:** 0.5 person-days
 **Owner:** Lead Developer + Technical Writer
 
 ---
@@ -1054,7 +1058,7 @@ Status: **READY FOR PRODUCTION**
 - Deprecated tokens tracked and migrated by v3.0.0
 
 See: .github/specs/009-sass-css-token-implementation/
-```text
+```
 
 **Success Criteria:**
 - [ ] PR merged to main
@@ -1063,7 +1067,7 @@ See: .github/specs/009-sass-css-token-implementation/
 - [ ] Team notified of new standards
 - [ ] All enforcement mechanisms live in production
 
-**Effort:** 0.5 person-days  
+**Effort:** 0.5 person-days
 **Owner:** Lead Developer + Ash (approval)
 
 ---
@@ -1093,7 +1097,7 @@ Phase 5: Validation ✅
 
 Spec 008 (Parallel) ✅
   └─ SYNC: Week 2–3 (align token definitions)
-```text
+```
 
 ---
 
@@ -1133,7 +1137,7 @@ Week 6: Validation & Sign-off (Feb 24–28)
   └─ DONE ✅
 
 Merge to main & release v2.1.0 by end of February
-```text
+```
 
 ---
 
@@ -1177,6 +1181,6 @@ Merge to main & release v2.1.0 by end of February
 
 ---
 
-*Implementation plan created: 2026-12-04*  
-*Branch: `feat/spec-009-sass-token-implementation`*  
-*Next: Run `/speckit-tasks` to generate task list*
+_Implementation plan created: 2026-12-04_
+_Branch: `feat/spec-009-sass-token-implementation`_
+_Next: Run `/speckit-tasks` to generate task list_

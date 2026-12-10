@@ -1,7 +1,7 @@
 # Spec 008: Performance & Scale — Task Breakdown
 
-**Generated**: 2026-12-03  
-**Status**: Draft (pending clarification decisions)  
+**Generated**: 2026-12-03
+**Status**: Draft (pending clarification decisions)
 **Total Tasks**: 42 actionable items across 6 phases
 
 ---
@@ -954,5 +954,5 @@
 
 ---
 
-*Task breakdown prepared 2026-12-03*  
-*Ready for execution pending clarification decisions and owner approval*
+_Task breakdown prepared 2026-12-03_
+_Ready for execution pending clarification decisions and owner approval_

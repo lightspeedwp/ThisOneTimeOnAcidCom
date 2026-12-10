@@ -1,6 +1,6 @@
 # Specification 009 — Phase 2 Findings & Next Steps
 
-**Completed:** 2026-12-04  
+**Completed:** 2026-12-04
 **Status:** ✅ **Phase 2 Ready for M1.5 Hardening**
 
 ---
@@ -34,7 +34,7 @@
    - All 1169 tests passing
 
 2. **Token Adoption Successful**
-   - Components using `$color-*`, `$spacing-*`, `$font-size-*` tokens
+   - Components using `$color-_`, `$spacing-_`, `$font-size-*` tokens
    - Naming conventions followed across codebase
    - SCSS partial imports organized and semantic
    - Example: `src/components/BookmarksList.scss` fully compliant
@@ -62,9 +62,9 @@
 
 ⚠️ **Not Yet Enforced:**
 - Shadow tokens: `$shadow-*` (box-shadow, text-shadow)
-- Border tokens: `$border-radius-*`, `$border-width-*`
+- Border tokens: `$border-radius-_`, `$border-width-_`
 - Z-index tokens: `$z-index-*` (positioning layers)
-- Transition tokens: `$transition-duration-*`, `$transition-easing-*`
+- Transition tokens: `$transition-duration-_`, `$transition-easing-_`
 - Component CSS files (temporarily excluded, Phase 3 scope)
 
 **Potential Impact:** These gaps could contain 100-300+ violations once rules added
@@ -72,8 +72,8 @@
 ### Phase 1 Design Decisions (By Intention)
 
 The following files were **intentionally excluded** from Phase 1 enforcement:
-- `src/**/*.css` — Component CSS (defer to Phase 3 refactoring)
-- `src/**/*.module.css` — CSS Modules (defer to Phase 3)
+- `src/*_/_.css` — Component CSS (defer to Phase 3 refactoring)
+- `src/*_/_.module.css` — CSS Modules (defer to Phase 3)
 - `src/app/**` — App directory (platform-specific, Phase 3 scope)
 - `src/styles/_*.scss` — Partial token files (self-referential)
 
@@ -232,7 +232,7 @@ Phase 3 (Refactoring): Dec 7–10 ⏳
 Phase 4 (CI/CD): Dec 11–13 ⏳
 Phase 5 (Validation): Dec 14–18 ⏳
 Target Completion: Dec 18, 2026 ✅
-```text
+```
 
 ---
 
@@ -253,6 +253,6 @@ All Phase 2 deliverables (M2.1, M2.2, M2.3) completed and documented. Baseline e
 
 ---
 
-**Last Updated:** 2026-12-04T10:22:14Z  
-**Authored By:** Claude Haiku 4.5  
+**Last Updated:** 2026-12-04T10:22:14Z
+**Authored By:** Claude Haiku 4.5
 **Next Review:** After M1.5 completion

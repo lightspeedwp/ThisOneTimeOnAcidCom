@@ -1,7 +1,7 @@
 # CSS Token Naming Convention — Specification 010
 
-**Effective Date:** v1.0.0 (Feb 2027)  
-**Maintained By:** Ash Shaw  
+**Effective Date:** v1.0.0 (Feb 2027)
+**Maintained By:** Ash Shaw
 **Last Updated:** 2026-12-09
 
 ---
@@ -27,7 +27,7 @@ This document defines semantic, framework-agnostic CSS custom property naming co
 --color-surface          // Surface/card background
 --color-text             // Primary text color
 --color-text-secondary   // Secondary text color
-```text
+```
 
 ### Named Colors (Semantic)
 ```scss
@@ -39,7 +39,7 @@ This document defines semantic, framework-agnostic CSS custom property naming co
 --color-warning          // Warning state
 --color-success          // Success state
 --color-info             // Info state
-```text
+```
 
 ### Grayscale
 ```scss
@@ -55,7 +55,7 @@ This document defines semantic, framework-agnostic CSS custom property naming co
 --color-gray-900         // Darkest
 --color-black            // Pure black
 --color-white            // Pure white
-```text
+```
 
 ### Mapping (Old → New)
 
@@ -82,14 +82,14 @@ This document defines semantic, framework-agnostic CSS custom property naming co
 --spacing-2xl            // 3rem (48px)
 --spacing-3xl            // 4rem (64px)
 --spacing-4xl            // 6rem (96px)
-```text
+```
 
 ### Usage Examples
 ```scss
 padding: var(--spacing-md);
 margin: var(--spacing-lg) var(--spacing-sm);
 gap: var(--spacing-xs);
-```text
+```
 
 ### Mapping (Old → New)
 
@@ -111,7 +111,7 @@ gap: var(--spacing-xs);
 --font-body              // Body font (Inter)
 --font-mono              // Monospace font (for code)
 --font-system            // System font stack
-```text
+```
 
 ### Font Sizes
 ```scss
@@ -124,7 +124,7 @@ gap: var(--spacing-xs);
 --font-size-3xl          // 1.875rem (30px)
 --font-size-4xl          // 2.25rem (36px)
 --font-size-5xl          // 3rem (48px)
-```text
+```
 
 ### Font Weights
 ```scss
@@ -134,7 +134,7 @@ gap: var(--spacing-xs);
 --font-weight-semibold   // 600
 --font-weight-bold       // 700
 --font-weight-extrabold  // 800
-```text
+```
 
 ### Line Heights
 ```scss
@@ -142,14 +142,14 @@ gap: var(--spacing-xs);
 --line-height-normal     // 1.5
 --line-height-relaxed    // 1.75
 --line-height-loose      // 2
-```text
+```
 
 ### Letter Spacing
 ```scss
 --letter-spacing-tight   // -0.02em
 --letter-spacing-normal  // 0
 --letter-spacing-wide    // 0.05em
-```text
+```
 
 ### Usage Examples
 ```scss
@@ -158,7 +158,7 @@ font-size: var(--font-size-lg);
 font-weight: var(--font-weight-bold);
 line-height: var(--line-height-normal);
 letter-spacing: var(--letter-spacing-wide);
-```text
+```
 
 ### Mapping (Old → New)
 
@@ -181,7 +181,7 @@ letter-spacing: var(--letter-spacing-wide);
 --shadow-lg              // Large shadow (8-12px elevation)
 --shadow-xl              // Extra large shadow (16-24px)
 --shadow-2xl             // Maximum shadow (32px+)
-```text
+```
 
 ### Color-Specific Shadows
 ```scss
@@ -191,14 +191,14 @@ letter-spacing: var(--letter-spacing-wide);
 --shadow-neon-pink-lg    // Strong glow
 --shadow-purple-md       // Purple glow
 --shadow-none            // No shadow
-```text
+```
 
 ### Usage Examples
 ```scss
 box-shadow: var(--shadow-lg);
 box-shadow: var(--shadow-neon-pink-md);
 filter: drop-shadow(var(--shadow-sm));
-```text
+```
 
 ### Note
 Existing `--shadow-*` variables already follow semantic naming. These will be consolidated and standardized.
@@ -218,13 +218,13 @@ Existing `--shadow-*` variables already follow semantic naming. These will be co
 --radius-xl              // 1rem (16px)
 --radius-2xl             // 1.5rem (24px)
 --radius-full            // 9999px (fully rounded)
-```text
+```
 
 ### Usage Examples
 ```scss
 border-radius: var(--radius-md);
 border-top-left-radius: var(--radius-lg);
-```text
+```
 
 ---
 
@@ -241,13 +241,13 @@ border-top-left-radius: var(--radius-lg);
 --z-popover              // 60 (top popovers)
 --z-tooltip              // 70 (tooltips)
 --z-notification         // 80 (notifications/toasts)
-```text
+```
 
 ### Usage Examples
 ```scss
 z-index: var(--z-modal);
 z-index: var(--z-notification);
-```text
+```
 
 ### Note
 Existing `--z-*` variables already follow semantic naming. No changes needed; standard maintained.
@@ -265,13 +265,13 @@ Existing `--z-*` variables already follow semantic naming. No changes needed; st
 --gradient-cool          // Cool gradient (blues/purples)
 --gradient-monochrome    // Grayscale gradient
 --gradient-transparent   // Transparent to color fade
-```text
+```
 
 ### Usage Examples
 ```scss
 background: linear-gradient(135deg, var(--gradient-cyberpunk));
 background: radial-gradient(circle, var(--gradient-neon));
-```text
+```
 
 ### Note
 Existing `--gradient-*` variables already follow semantic naming. No changes needed; standard maintained.
@@ -283,7 +283,7 @@ Existing `--gradient-*` variables already follow semantic naming. No changes nee
 ### ✅ DO
 - Use lowercase with hyphens (`--my-variable`)
 - Use semantic names that describe purpose, not value
-- Group related tokens with prefixes (`--color-*`, `--spacing-*`)
+- Group related tokens with prefixes (`--color-_`, `--spacing-_`)
 - Use size scales (xs, sm, md, lg, xl) for consistency
 - Reference Tailwind/shadcn conventions where applicable
 
@@ -339,7 +339,7 @@ padding: var(--wp--preset--spacing--medium);
 // NEW (Use this)
 color: var(--color-neon-pink);
 padding: var(--spacing-md);
-```text
+```
 
 ### Why This Change?
 1. **Cleaner code** — Shorter, more readable variable names
@@ -364,7 +364,7 @@ border-color: var(--color-neon-pink);
 // Grayscale
 background: var(--color-gray-100);
 color: var(--color-gray-900);
-```text
+```
 
 #### Spacing
 ```scss
@@ -377,7 +377,7 @@ margin: var(--spacing-md) 0;
 
 // Gap (flexbox/grid)
 gap: var(--spacing-xs);
-```text
+```
 
 #### Typography
 ```scss
@@ -385,7 +385,7 @@ font-family: var(--font-heading);
 font-size: var(--font-size-lg);
 font-weight: var(--font-weight-bold);
 line-height: var(--line-height-normal);
-```text
+```
 
 ### Need Help?
 See the full specification at: `.github/specs/010-css-token-modernization/spec.md`

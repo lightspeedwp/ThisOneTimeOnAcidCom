@@ -1,8 +1,8 @@
 # Phase 2c Architecture Guide
 
-**Media Library Asset Management Foundation**  
-**Date:** 2026-12-02  
-**Version:** 1.0.0  
+**Media Library Asset Management Foundation**
+**Date:** 2026-12-02
+**Version:** 1.0.0
 **Status:** Specification Complete
 
 ---
@@ -52,7 +52,7 @@
                 │Netlify Blobs│  │Circuit Breaker│
                 │  Storage    │  │   Protection  │
                 └─────────────┘  └───────────────┘
-```text
+```
 
 ### Component Responsibilities
 
@@ -90,14 +90,14 @@ updateMetadata(assetId, updates) → Promise<UpdateResult>
 
 // Archive asset (soft delete)
 retireAsset(assetId) → Promise<RetireResult>
-```text
+```
 
 **Storage Path Structure:**
 ```text
 /assets/v1/{assetId}/{filename}        # Binary data
 /assets/v1/{assetId}/metadata.json     # Metadata
 /assets/v1/{assetId}/audit.jsonl       # Audit trail
-```text
+```
 
 **Performance Targets:**
 - Write: <100ms (atomic binary + metadata)
@@ -137,7 +137,7 @@ GET  /api/media                    List assets with filtering/sorting/pagination
 GET  /api/media/{assetId}          Retrieve asset detail + metadata
 PATCH /api/media/{assetId}         Update metadata fields
 DELETE /api/media/{assetId}        Retire asset (soft delete)
-```text
+```
 
 **List Query Parameters:**
 - `offset` - Pagination offset (default 0)
@@ -169,7 +169,7 @@ DELETE /api/media/{assetId}        Retire asset (soft delete)
   "limit": 20,
   "hasMore": true
 }
-```text
+```
 
 ### 4. Search Index (T026)
 
@@ -203,7 +203,7 @@ DELETE /api/media/{assetId}        Retire asset (soft delete)
   "limit": 20,
   "offset": 0
 }
-```text
+```
 
 **Response:**
 ```json
@@ -233,7 +233,7 @@ DELETE /api/media/{assetId}        Retire asset (soft delete)
     ]
   }
 }
-```text
+```
 
 ### 5. Error Handling & Retry Logic (T027)
 
@@ -259,7 +259,7 @@ Attempt 2: 100ms + jitter
 Attempt 3: 200ms + jitter
 Attempt 4: 400ms + jitter
 Max: 3 retries, 10 second timeout
-```text
+```
 
 **Circuit Breaker:**
 ```text
@@ -272,7 +272,7 @@ HALF_OPEN (allow test request)
 CLOSED (recovery complete)
   ↓ [any failure]
 OPEN (circuit reopens)
-```text
+```
 
 ---
 
@@ -298,7 +298,7 @@ interface AssetMetadata {
   status: "draft" | "published" | "retired";
   updatedAt: ISO8601;                 // Last update
 }
-```text
+```
 
 ### SearchIndexEntry
 
@@ -316,7 +316,7 @@ interface SearchIndexEntry {
   updatedAt: ISO8601;
   relevanceScore: number;             // Calculated during search
 }
-```text
+```
 
 ### ErrorLogEntry
 
@@ -335,7 +335,7 @@ interface ErrorLogEntry {
   retryCount: number;                 // Retry attempts
   circuitBreakerState?: CircuitBreakerState;
 }
-```text
+```
 
 ---
 
@@ -353,7 +353,7 @@ interface ErrorLogEntry {
     "statusCode": 400
   }
 }
-```text
+```
 
 **HTTP Status Codes:**
 - `200` - Success
@@ -410,7 +410,7 @@ interface ErrorLogEntry {
 // Test file: tests/admin/services/mediaGallery.test.ts
 describe('MediaGallery', () => {
   let gallery: MediaGallery;
-  
+
   beforeEach(() => {
     // Setup test instance
     gallery = new MediaGallery();
@@ -422,16 +422,16 @@ describe('MediaGallery', () => {
       { status: 'published', ... },
       { status: 'draft', ... }
     ];
-    
+
     // Act: Call function
     const result = gallery.filterByStatus(assets, 'published');
-    
+
     // Assert: Verify result
     expect(result).toHaveLength(1);
     expect(result[0].status).toBe('published');
   });
 });
-```text
+```
 
 ### Integration Testing
 
@@ -443,10 +443,10 @@ describe('AssetMetadata Integration', () => {
   it('creates asset and records audit entry', async () => {
     // Arrange
     const metadata: AssetMetadata = { ... };
-    
+
     // Act
     const created = await assetMetadata.create(metadata);
-    
+
     // Assert: Check metadata AND audit log
     expect(created.assetId).toBeDefined();
     const audit = await auditLog.getByAssetId(created.assetId);
@@ -454,7 +454,7 @@ describe('AssetMetadata Integration', () => {
     expect(audit[0].operation).toBe('CREATE');
   });
 });
-```text
+```
 
 ### API Testing
 
@@ -465,21 +465,21 @@ describe('AssetMetadata Integration', () => {
 describe('GET /api/media', () => {
   it('returns paginated results with facets', async () => {
     // Arrange: Setup test data
-    
+
     // Act: Call API handler
     const result = await handleListAssets({
       offset: 0,
       limit: 20,
       status: 'published'
     });
-    
+
     // Assert: Verify contract
     expect(result.status).toBe(200);
     expect(result.body).toMatchSchema(ListAssetsResponseSchema);
     expect(result.body.total).toBeGreaterThan(0);
   });
 });
-```text
+```
 
 ### Error Handling Testing
 
@@ -493,16 +493,16 @@ describe('RetryHandler', () => {
     const operation = vi.fn()
       .mockRejectedValueOnce(new Error('timeout'))
       .mockResolvedValueOnce('success');
-    
+
     // Act
     const result = await retryHandler.execute(operation);
-    
+
     // Assert
     expect(result.success).toBe(true);
     expect(result.retryCount).toBe(1);
   });
 });
-```text
+```
 
 ---
 
@@ -626,5 +626,5 @@ describe('RetryHandler', () => {
 
 ---
 
-*Phase 2c Architecture Guide — Version 1.0.0*  
-*Last updated: 2026-12-02 by Claude Haiku 4.5*
+_Phase 2c Architecture Guide — Version 1.0.0_
+_Last updated: 2026-12-02 by Claude Haiku 4.5_

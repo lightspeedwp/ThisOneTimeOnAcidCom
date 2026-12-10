@@ -47,7 +47,7 @@ Each option below is a complete, ready-to-implement Renovate configuration corre
     ]
   }
 }
-```txt
+```
 
 **lightspeedwp/.github `renovate.json` (canonical):**
 
@@ -95,7 +95,7 @@ Each option below is a complete, ready-to-implement Renovate configuration corre
   "semanticCommitType": "deps",
   "commitMessagePrefix": "chore(deps):"
 }
-```txt
+```
 
 **Pros:**
 - Single source of truth for org-wide policy
@@ -188,7 +188,7 @@ Each option below is a complete, ready-to-implement Renovate configuration corre
     }
   }
 }
-```txt
+```
 
 **Pros:**
 - Immediate implementation; no coordination with org governance
@@ -261,7 +261,7 @@ Each option below is a complete, ready-to-implement Renovate configuration corre
     ]
   }
 }
-```txt
+```
 
 **ThisOneTimeOnAcidCom `.github/renovate.json`:**
 
@@ -280,7 +280,7 @@ Each option below is a complete, ready-to-implement Renovate configuration corre
     "area:ci"
   ]
 }
-```txt
+```
 
 **⚠️ BLOCKING ISSUE:** The preset paths (`renovate-presets/renovate`, etc.) must be published in `lightspeedwp/.github` repository before this configuration can be deployed. As of now, the upstream repo has no root `renovate.json` or preset directory. **Action Required:** Either (1) publish the presets to `lightspeedwp/.github` on the develop branch, or (2) change the preset reference to an approved preset that is already available upstream. See Part 4 (Blocking: Upstream Preset Availability) for details.
 

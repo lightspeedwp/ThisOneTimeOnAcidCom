@@ -1,9 +1,9 @@
 # Phase C Polish: Final Refinements
 
-**Specification**: 004 - Book Website Navigation Routing & SEO Enforcement  
-**Phase**: C (Optional Polish)  
-**Branch**: `feat/spec-004-phase-c-polish`  
-**Base**: `main` (ead4d46 — Phase 2a Admin UI Foundation)  
+**Specification**: 004 - Book Website Navigation Routing & SEO Enforcement
+**Phase**: C (Optional Polish)
+**Branch**: `feat/spec-004-phase-c-polish`
+**Base**: `main` (ead4d46 — Phase 2a Admin UI Foundation)
 **Status**: 🚀 Ready to Start
 
 ---
@@ -130,8 +130,8 @@ Level AAA (highest conformance) across:
 
 ### A11y Testing Strategy
 
-**Automated**: axe-core (Playwright integration) — fast, broad coverage  
-**Manual**: Keyboard + screen reader testing — edge cases, semantic accuracy  
+**Automated**: axe-core (Playwright integration) — fast, broad coverage
+**Manual**: Keyboard + screen reader testing — edge cases, semantic accuracy
 **Contract**: WCAG 2.2 AAA reference (`wcag-2.2-aaa-checklist.md`)
 
 ### Evidence Location
@@ -202,8 +202,8 @@ Level AAA (highest conformance) across:
 
 ## Git Strategy
 
-**Branch**: `feat/spec-004-phase-c-polish` (created)  
-**Commits**: One per domain (C1 Responsive, C2 Performance, C3 A11y)  
+**Branch**: `feat/spec-004-phase-c-polish` (created)
+**Commits**: One per domain (C1 Responsive, C2 Performance, C3 A11y)
 **PR**: Draft PR when ready, mark ready for review upon completion
 
 **Commit Format**:
@@ -216,7 +216,7 @@ git commit -m "Phase C: Domain 1 - Responsive Design Validation
 
 Tests: tests/e2e/responsive-design.spec.ts
 Evidence: exports/responsive-design-report.md"
-```text
+```
 
 ---
 
@@ -232,7 +232,7 @@ Evidence: exports/responsive-design-report.md"
 
 **Work Summary** (2.5 hours invested):
 - ✅ Created comprehensive Playwright test suite (6 breakpoints, 6 test domains)
-- ✅ Fixed `body::before` using `width: 100vw` → `inset: 0` 
+- ✅ Fixed `body::before` using `width: 100vw` → `inset: 0`
 - ✅ Fixed hero decorative elements (50vw/60vw/40vw → %)
 - ✅ Fixed sitemap gradient line (100vw → inset positioning)
 - ✅ Added global `box-sizing: border-box` for padding containment
@@ -292,8 +292,8 @@ Evidence: exports/responsive-design-report.md"
 
 ## Phase C2b: Performance Optimization — COMPLETE ✅
 
-**Scope**: Code-splitting for large pages  
-**Effort**: 2 hours  
+**Scope**: Code-splitting for large pages
+**Effort**: 2 hours
 **Result**: Main bundle 622 KB → 345 KB (44% reduction, 277 KB saved)
 
 **Implementation**:
@@ -313,5 +313,5 @@ Evidence: exports/responsive-design-report.md"
 - Image optimization (lazy-load, WebP)
 - Tree-shaking verification
 
-**Last Updated**: 2026-12-02 17:45 UTC  
+**Last Updated**: 2026-12-02 17:45 UTC
 **Status**: Phase C2b Complete → Phase C3 Ready to Start

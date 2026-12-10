@@ -35,7 +35,7 @@ This guide walks through the approval and execution flow for the Figma Make prom
 | 1. Recovery-first race condition (Options: A/B/C/D) | ✅ A | APPROVED |
 | 2. Recovery lifetime eligibility (Options: A/B/C/D) | ✅ A | APPROVED |
 | 3. Code expiry start time (Options: A/B/C) | ✅ A | APPROVED |
-| 4. Email service provider (Options: A/B/C/D) | ✅ Hybrid (SendGrid + Brevo). *Superseded 2026-11-19 in Spec 005: Mailgun replaced SendGrid for transactional email (see `exports/GATE_3_FINAL_SIGN_OFF.md`)* | APPROVED |
+| 4. Email service provider (Options: A/B/C/D) | ✅ Hybrid (SendGrid + Brevo). _Superseded 2026-11-19 in Spec 005: Mailgun replaced SendGrid for transactional email (see `exports/GATE_3_FINAL_SIGN_OFF.md`)_ | APPROVED |
 | 5. Manuscript publication readiness (Options: A/B/C) | ❌ C (not yet approved) | DECIDED — blocks Prompts 3A–3C |
 | 6. Newsletter destination (Options: A/B/C/D) | ✅ B | APPROVED |
 | 7. Route enforcement verification (Options: A/B/C/D) | ✅ A | APPROVED |
@@ -44,8 +44,8 @@ This guide walks through the approval and execution flow for the Figma Make prom
 - ✅ Decision 1 (Recovery race): A—Recovery takes precedence
 - ✅ Decision 2 (Recovery lifetime): A—session refresh on recovery; absolute expiry 30 days after initial verification
 - ✅ Decision 3 (Code expiry): A—From generation
-- ✅ Decision 4 (Email provider): Hybrid—SendGrid (transactional) + Brevo (newsletter). *Superseded 2026-11-19 in Spec 005: Mailgun replaced SendGrid for transactional email (see `exports/GATE_3_FINAL_SIGN_OFF.md`)*
-- ✅ Decision 5 (Manuscript status): revised 2026-11-13 — early release: build reader screens now; chapters published individually once Ash approves each. *Originally: not yet approved*
+- ✅ Decision 4 (Email provider): Hybrid—SendGrid (transactional) + Brevo (newsletter). _Superseded 2026-11-19 in Spec 005: Mailgun replaced SendGrid for transactional email (see `exports/GATE_3_FINAL_SIGN_OFF.md`)_
+- ✅ Decision 5 (Manuscript status): revised 2026-11-13 — early release: build reader screens now; chapters published individually once Ash approves each. _Originally: not yet approved_
 - ✅ Decision 6 (Newsletter destination): B—Brevo external signup
 - ✅ Decision 7 (Route enforcement): A—noindex meta tags + sitemap.xml exclusion; no robots.txt Disallow
 
@@ -384,7 +384,7 @@ Once all blocking decisions are resolved:
 Refer to:
 - **Blocking decisions**: See `research.md` for detailed analysis of each decision
 - **Design details**: See `data-model.md` for entity definitions and relationships
-- **Exact prompts**: See `contracts/prompt-*.md` files for complete specifications
+- *_Exact prompts__: See `contracts/prompt-_.md` files for complete specifications
 - **Acceptance criteria**: Embedded in each contract file
 
 **Ready to proceed?** Complete the three gates above and the execution gates in [spec.md](./spec.md); then Prompts 1, 2A and 2B can be executed. Prompts 3A–3C wait for manuscript approval.

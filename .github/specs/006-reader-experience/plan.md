@@ -1,8 +1,8 @@
 # Specification 006: Reader Experience — Implementation Plan
 
-**Status:** Clarifications resolved; plan ready for decomposition  
-**Timeline:** Week 3 Q1 2027  
-**Duration:** ~2–3 hours per phase  
+**Status:** Clarifications resolved; plan ready for decomposition
+**Timeline:** Week 3 Q1 2027
+**Duration:** ~2–3 hours per phase
 **Branch:** `feat/spec-006-reader-experience`
 
 ## Overview
@@ -13,8 +13,8 @@ Spec 006 (Reader Experience) delivers personalization, freemium monetization, an
 
 ### Phase 1: Reading History Collection (Silent, ~1 week)
 
-**Goal:** Collect reading data without displaying recommendations  
-**Effort:** Low (read/write to Blobs, no UI changes)  
+**Goal:** Collect reading data without displaying recommendations
+**Effort:** Low (read/write to Blobs, no UI changes)
 **Trigger:** Merge Spec 004 (PR #699)
 
 **Scope:**
@@ -45,8 +45,8 @@ Spec 006 (Reader Experience) delivers personalization, freemium monetization, an
 
 ### Phase 2: Recommendation Engine + Personalization UI (~2 weeks)
 
-**Goal:** Generate personalized recommendations based on reading history  
-**Effort:** Medium (ML model setup, caching, UI)  
+**Goal:** Generate personalized recommendations based on reading history
+**Effort:** Medium (ML model setup, caching, UI)
 **Trigger:** Phase 1 reads collected; sufficient data (~100 readers)
 
 **Scope:**
@@ -82,8 +82,8 @@ Spec 006 (Reader Experience) delivers personalization, freemium monetization, an
 
 ### Phase 3: Freemium Paywall + Analytics Dashboard (~2 weeks)
 
-**Goal:** Launch freemium model and prepare moderation analytics for Spec 008  
-**Effort:** High (paywall logic, UI, analytics pipeline)  
+**Goal:** Launch freemium model and prepare moderation analytics for Spec 008
+**Effort:** High (paywall logic, UI, analytics pipeline)
 **Trigger:** Phase 2 recommendations validated; ready for monetization
 
 **Scope:**

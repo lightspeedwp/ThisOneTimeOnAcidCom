@@ -45,7 +45,7 @@ Milestone 1.5 (Testing) [depends on 1.1–1.4 ✓]
   ├─ 1.5.4: Performance tests (load, latency)
   ├─ 1.5.5: Security audit & tests
   └─ 1.5.6: User testing & feedback
-```text
+```
 
 ---
 
@@ -778,7 +778,7 @@ Milestone 1.5 (Testing) [depends on 1.1–1.4 ✓]
                                   → (1.3.1–1.3.5 start)
                                   → (1.4.1–1.4.4 start)
                                   → (1.5.1–1.5.6)
-```text
+```
 
 **Parallelizable** (can run simultaneously):
 - 1.1.1 & 1.2.1 (independent schemas)
@@ -790,20 +790,20 @@ Milestone 1.5 (Testing) [depends on 1.1–1.4 ✓]
   - 1.1.1, 1.1.2, 1.1.3 (backend)
   - 1.2.1, 1.2.2 (backend)
   - 1.1.5 (frontend, parallelizable)
-  
+
 - **Sprint 2** (Weeks 3–4):
   - 1.1.4 (complete invite system)
   - 1.2.3, 1.2.4, 1.2.5 (complete workflow)
   - 1.3.1, 1.3.2, 1.3.3 (concurrent editing)
-  
+
 - **Sprint 3** (Weeks 5–6):
   - 1.3.4, 1.3.5 (complete editing + UI)
   - 1.4.1, 1.4.2, 1.4.3, 1.4.4 (UI & discovery)
-  
+
 - **Sprint 4** (Weeks 7–8):
   - 1.5.1, 1.5.2, 1.5.3 (critical path testing)
   - Performance review & fixes
-  
+
 - **Sprint 5** (Weeks 9–10):
   - 1.5.4, 1.5.5 (perf, security)
   - 1.5.6 (user testing & feedback)
@@ -851,6 +851,6 @@ Milestone 1.5 (Testing) [depends on 1.1–1.4 ✓]
 
 ---
 
-*Task breakdown prepared by Claude Haiku 4.5*  
-*Created: 2026-12-04*  
-*Status: Ready for sprint planning and task assignment*
+_Task breakdown prepared by Claude Haiku 4.5_
+_Created: 2026-12-04_
+_Status: Ready for sprint planning and task assignment_

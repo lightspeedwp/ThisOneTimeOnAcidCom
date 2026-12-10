@@ -1,8 +1,8 @@
 # Specification 006: Reader Experience
 
-**Status:** Spec 005 decisions locked; Spec 006 clarification phase  
-**Branch:** `feat/spec-006-reader-experience`  
-**Timeline:** Week 3 Q1 2027  
+**Status:** Spec 005 decisions locked; Spec 006 clarification phase
+**Branch:** `feat/spec-006-reader-experience`
+**Timeline:** Week 3 Q1 2027
 **Duration:** ~2–3 hours per cascade cycle
 
 ## Overview

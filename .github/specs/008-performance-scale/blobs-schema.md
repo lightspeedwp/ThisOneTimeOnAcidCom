@@ -1,8 +1,8 @@
 # Spec 008 P1: Netlify Blobs Storage Schema
 
-**Status**: Implemented for Spec 008 P1  
-**Version**: 1.0.0  
-**Last Updated**: 2026-12-04  
+**Status**: Implemented for Spec 008 P1
+**Version**: 1.0.0
+**Last Updated**: 2026-12-04
 **TTL Strategy**: Resource-specific with automatic cleanup
 
 ---
@@ -21,14 +21,14 @@
 
 ### 1. Verification Codes (10-minute TTL)
 
-**Purpose**: Email verification for first-time reader access  
-**TTL**: 10 minutes (expires at request time + 10m)  
+**Purpose**: Email verification for first-time reader access
+**TTL**: 10 minutes (expires at request time + 10m)
 **Key Format**: `codes/{email}_{timestamp}_{hash}`
 
 **Example**:
 ```text
 codes/alice@example.com_1701686400000_a3f9e2c1
-```text
+```
 
 **Fields**:
 ```typescript
@@ -40,7 +40,7 @@ interface VerificationCode {
   consumed: boolean;      // marked true after redemption (for idempotency)
   consumedAt?: string;    // ISO 8601 UTC (when redeemed)
 }
-```text
+```
 
 **Operations**:
 - **Create**: Store new code with 10m TTL
@@ -55,14 +55,14 @@ interface VerificationCode {
 
 ### 2. Sessions (30-day rolling TTL)
 
-**Purpose**: Reader authentication & device tracking  
-**TTL**: 30 days from last activity (rolling window)  
+**Purpose**: Reader authentication & device tracking
+**TTL**: 30 days from last activity (rolling window)
 **Key Format**: `sessions/{email}_{deviceId}_{sessionId}`
 
 **Example**:
 ```text
 sessions/alice@example.com_device-abc-123_sess-def-456
-```text
+```
 
 **Fields**:
 ```typescript
@@ -76,7 +76,7 @@ interface Session {
   userAgent?: string;       // device browser + OS for display/verification
   ipAddress?: string;       // last known IP (for security context, not stored permanently)
 }
-```text
+```
 
 **Operations**:
 - **Create**: Generate sessionId, store with 30d TTL, set HttpOnly cookie
@@ -99,8 +99,8 @@ interface Session {
 
 ### 3. Activity Logs (12-month TTL, immutable append-only)
 
-**Purpose**: Audit trail for session events (creation, renewal, termination)  
-**TTL**: 12 months (privacy retention policy from Spec 005)  
+**Purpose**: Audit trail for session events (creation, renewal, termination)
+**TTL**: 12 months (privacy retention policy from Spec 005)
 **Key Format**: `activities/{sessionId}/{timestamp}_{eventType}_{eventId}`
 
 **Example**:
@@ -108,7 +108,7 @@ interface Session {
 activities/sess-def-456/1701686400000_created_evt-001
 activities/sess-def-456/1701686500000_renewed_evt-002
 activities/sess-def-456/1701686600000_terminated_evt-003
-```text
+```
 
 **Fields**:
 ```typescript
@@ -124,7 +124,7 @@ interface ActivityLog {
     reason?: string;       // e.g., "device_limit_exceeded" on termination
   };
 }
-```text
+```
 
 **Operations**:
 - **Append**: Write immutable activity log entry (no updates)
@@ -151,7 +151,7 @@ interface SessionPage {
 
 // Cursor format: base64(lastSessionId + '|' + sortTimestamp)
 // Example: base64('sess-abc-123|1701686400000')
-```text
+```
 
 **Query Logic**:
 1. List all sessions for email (prefix: `sessions/{email}_*`)
@@ -159,7 +159,7 @@ interface SessionPage {
 3. Return 20 at a time + cursor for next page
 4. Client passes cursor on next request; server parses it, seeks to that position, returns next 20
 
-**Latency Target**: < 100ms p95 for 100+ concurrent readers  
+**Latency Target**: < 100ms p95 for 100+ concurrent readers
 **Optimization**: Use Blobs list() with prefix filtering, not full scan
 
 ---

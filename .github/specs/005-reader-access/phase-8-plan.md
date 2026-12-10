@@ -1,18 +1,18 @@
 # Specification 005 — Phase 8: Implementation Plan
 
-**Version:** 1.0.0  
-**Status:** Ready for Implementation  
-**Date:** 2026-12-03  
-**Branch:** `feat/spec-005-phase-8-remediation`  
+**Version:** 1.0.0
+**Status:** Ready for Implementation
+**Date:** 2026-12-03
+**Branch:** `feat/spec-005-phase-8-remediation`
 **Specification:** `phase-8-spec.md`
 
 ## Executive Summary
 
 Phase 8 implementation follows a **4-phase sequential approach** delivering remediation (governance/security), restoration (recovery), completion (chapter delivery), and integration (validation). Each phase has clear completion criteria and E2E testing requirements.
 
-**Critical Path:** 8A → 8B → 8C → 8D (sequential; 8B/8C can partially overlap)  
-**Total Effort:** 6-10 hours (single developer)  
-**Risk Level:** Medium (recovery regression is known issue; delivery is new code)  
+**Critical Path:** 8A → 8B → 8C → 8D (sequential; 8B/8C can partially overlap)
+**Total Effort:** 6-10 hours (single developer)
+**Risk Level:** Medium (recovery regression is known issue; delivery is new code)
 **Success Metric:** All 4 regressions fixed + 1200+ tests passing + E2E journeys recorded
 
 ---
@@ -37,16 +37,16 @@ Phase 8: Remediation & Delivery Completion
     ├── Task 8D-1: Run full test suite
     ├── Task 8D-2: Record integration E2E
     └── Task 8D-3: Final readback & validation
-```text
+```
 
 ---
 
 ## Milestone 8A: Governance & Security
 
-**Duration:** 1-2 hours  
-**Effort:** Low  
-**Risk:** Very Low (documentation + configuration, no logic changes)  
-**Blockers:** None  
+**Duration:** 1-2 hours
+**Effort:** Low
+**Risk:** Very Low (documentation + configuration, no logic changes)
+**Blockers:** None
 **Dependencies:** Spec review complete
 
 ### Objective
@@ -60,8 +60,8 @@ Establish governance compliance and prevent unauthorized chapter bundling.
 
 ### Task 8A-1: Amend Constitution IV
 
-**Effort:** 30 minutes  
-**Priority:** CRITICAL  
+**Effort:** 30 minutes
+**Priority:** CRITICAL
 
 **What to do:**
 1. Open `.specify/memory/constitution.md`
@@ -87,7 +87,7 @@ Establish governance compliance and prevent unauthorized chapter bundling.
 
 ### Task 8A-2: Restrict Chapter Bundling
 
-**Effort:** 30 minutes  
+**Effort:** 30 minutes
 **Priority:** CRITICAL (Security)
 
 **What to do:**
@@ -116,7 +116,7 @@ Establish governance compliance and prevent unauthorized chapter bundling.
 
 ### Task 8A-3: Verify Build & Document
 
-**Effort:** 15 minutes  
+**Effort:** 15 minutes
 **Priority:** High
 
 **What to do:**
@@ -144,10 +144,10 @@ Establish governance compliance and prevent unauthorized chapter bundling.
 
 ## Milestone 8B: Recovery Restoration
 
-**Duration:** 2-3 hours  
-**Effort:** Medium  
-**Risk:** Medium (regression fix; recovery is complex)  
-**Blockers:** Milestone 8A must be complete  
+**Duration:** 2-3 hours
+**Effort:** Medium
+**Risk:** Medium (regression fix; recovery is complex)
+**Blockers:** Milestone 8A must be complete
 **Dependencies:** Recovery infrastructure operational (Netlify Blobs)
 
 ### Objective
@@ -161,7 +161,7 @@ Restore recovery functionality by reinstatating RecoveryAttempt persistence and 
 
 ### Task 8B-1: Reinstate Recovery Storage
 
-**Effort:** 45 minutes  
+**Effort:** 45 minutes
 **Priority:** CRITICAL (Regression fix)
 
 **What to do:**
@@ -169,15 +169,15 @@ Restore recovery functionality by reinstatating RecoveryAttempt persistence and 
 2. Locate the code flow for successful verification (code consumed)
 3. Find where `storeRecoveryAttempt()` was removed (check git blame for PR #653)
 4. Reinstate the call with proper parameters:
-   ```typescript
+```typescript
    await storeRecoveryAttempt({
      email,
      deviceFingerprint,
      codeConsumedAt: new Date(),
-     recoveryWindowExpiry: new Date(Date.now() + 4 * 60 * 60 * 1000), // 4 hours
+     recoveryWindowExpiry: new Date(Date.now() + 4 _ 60 _ 60 * 1000), // 4 hours
      status: 'initiated'
    });
-   ```
+```
 5. Verify Netlify Blobs key path is consistent with Phase 6 design
 6. Test locally with mock Blobs
 
@@ -200,7 +200,7 @@ Restore recovery functionality by reinstatating RecoveryAttempt persistence and 
 
 ### Task 8B-2: Re-enable Recovery Tests
 
-**Effort:** 30 minutes  
+**Effort:** 30 minutes
 **Priority:** High
 
 **What to do:**
@@ -230,13 +230,13 @@ Restore recovery functionality by reinstatating RecoveryAttempt persistence and 
 
 ### Task 8B-3: Record Recovery E2E Journey
 
-**Effort:** 60 minutes  
+**Effort:** 60 minutes
 **Priority:** High (Requirement)
 
 **What to do:**
 1. Create Playwright E2E test: `e2e/reader-recovery.spec.ts` or add to existing reader-access E2E
 2. Test scenario: **Browser Close → Auto-Recovery**
-   ```text
+```text
    Step 1: Visit reader flow, request code, verify code
    Step 2: Get session cookie (verify Set-Cookie header)
    Step 3: Close browser tab (simulate by clearing session storage)
@@ -244,14 +244,14 @@ Restore recovery functionality by reinstatating RecoveryAttempt persistence and 
    Step 5: Revisit reader flow
    Step 6: Confirm session recovered (no re-verification needed)
    Step 7: Verify chapter accessible
-   ```
+```
 3. Add second scenario: **Recovery Expiry**
-   ```text
+```text
    Step 1-3: Same as above
    Step 4: Mock time advance 5 hours (past 4-hour window)
    Step 5: Revisit reader flow
    Step 6: Confirm recovery expired (requires new code verification)
-   ```
+```
 4. Run test: `npm run test:e2e` (or Playwright CLI)
 5. Verify test passes
 
@@ -275,10 +275,10 @@ Restore recovery functionality by reinstatating RecoveryAttempt persistence and 
 
 ## Milestone 8C: Protected Chapter Delivery
 
-**Duration:** 2-3 hours  
-**Effort:** Medium  
-**Risk:** Medium (new logic; chapter loading complex)  
-**Blockers:** Milestone 8A must be complete (bundling restricted)  
+**Duration:** 2-3 hours
+**Effort:** Medium
+**Risk:** Medium (new logic; chapter loading complex)
+**Blockers:** Milestone 8A must be complete (bundling restricted)
 **Dependencies:** Milestone 8B can run in parallel (no dependency)
 
 ### Objective
@@ -292,7 +292,7 @@ Complete protected chapter delivery by serving real chapter content instead of p
 
 ### Task 8C-1: Implement Real Chapter Loading
 
-**Effort:** 75 minutes  
+**Effort:** 75 minutes
 **Priority:** CRITICAL (Core feature)
 
 **What to do:**
@@ -301,12 +301,12 @@ Complete protected chapter delivery by serving real chapter content instead of p
 3. Open `netlify/functions/reader-chapter.ts` (endpoint for /api/reader/chapters/{id})
 4. Locate where placeholder text is currently returned
 5. Replace with real chapter loading:
-   ```typescript
+```typescript
    // Inside GET /api/reader/chapters/{chapterId}
    const chapterPath = `${process.env.NETLIFY_FUNCTIONS_DIR}/protected-content/${chapterId}/index.md`;
    const chapterContent = await readFile(chapterPath, 'utf8');
    const html = marked.parse(chapterContent); // or convert markdown to HTML
-   
+
    return response(200, {
      chapterId,
      title: extractTitle(chapterContent),
@@ -314,7 +314,7 @@ Complete protected chapter delivery by serving real chapter content instead of p
      format: 'html',
      wordCount: calculateWordCount(html)
    });
-   ```
+```
 6. Test locally with mock chapter data
 
 **Acceptance Criteria:**
@@ -338,21 +338,21 @@ Complete protected chapter delivery by serving real chapter content instead of p
 
 ### Task 8C-2: Verify Session Validation
 
-**Effort:** 30 minutes  
+**Effort:** 30 minutes
 **Priority:** CRITICAL (Security)
 
 **What to do:**
 1. Open `netlify/functions/reader-chapter.ts`
 2. Locate session validation logic (should check cookie or session ID)
 3. Verify flow:
-   ```text
+```text
    GET /api/reader/chapters/ch-01-part-1 (with session cookie)
    → Extract session from HttpOnly cookie
    → Validate session not expired
    → Check device fingerprint matches
    → If valid → return chapter (200)
    → If invalid → return 401 Unauthorized
-   ```
+```
 4. Add test: Unauthorized request (no session) returns 401
 5. Add test: Expired session returns 401
 6. Run contract tests
@@ -378,13 +378,13 @@ Complete protected chapter delivery by serving real chapter content instead of p
 
 ### Task 8C-3: Record Delivery E2E Journey
 
-**Effort:** 60 minutes  
+**Effort:** 60 minutes
 **Priority:** High (Requirement)
 
 **What to do:**
 1. Create Playwright E2E test: `e2e/reader-delivery.spec.ts` or add to existing reader-access E2E
 2. Test scenario: **Request → Verify → Access Chapter**
-   ```text
+```text
    Step 1: Visit reader flow
    Step 2: Request code (POST /api/reader/code-requests)
    Step 3: Verify code (POST /api/reader/verify)
@@ -392,13 +392,13 @@ Complete protected chapter delivery by serving real chapter content instead of p
    Step 5: Access chapter (GET /api/reader/chapters/ch-01-part-1)
    Step 6: Verify response includes real chapter content (not placeholder)
    Step 7: Verify chapter renders in reader UI
-   ```
+```
 3. Add second scenario: **Unauthorized Access Blocked**
-   ```text
+```text
    Step 1: Try to access chapter without session (GET /api/reader/chapters/ch-01-part-1)
    Step 2: Verify 401 response
    Step 3: Confirm chapter not delivered
-   ```
+```
 4. Run test: `npm run test:e2e`
 5. Verify test passes
 
@@ -422,10 +422,10 @@ Complete protected chapter delivery by serving real chapter content instead of p
 
 ## Milestone 8D: Integration & Validation
 
-**Duration:** 1-2 hours  
-**Effort:** Low  
-**Risk:** Low (validation only)  
-**Blockers:** Milestones 8A, 8B, 8C must be complete  
+**Duration:** 1-2 hours
+**Effort:** Low
+**Risk:** Low (validation only)
+**Blockers:** Milestones 8A, 8B, 8C must be complete
 **Dependencies:** None
 
 ### Objective
@@ -439,7 +439,7 @@ Validate all regressions fixed, run full test suite, and confirm production read
 
 ### Task 8D-1: Run Full Test Suite
 
-**Effort:** 30 minutes  
+**Effort:** 30 minutes
 **Priority:** High
 
 **What to do:**
@@ -470,13 +470,13 @@ Validate all regressions fixed, run full test suite, and confirm production read
 
 ### Task 8D-2: Record Integration E2E Journey
 
-**Effort:** 45 minutes  
+**Effort:** 45 minutes
 **Priority:** High (Requirement)
 
 **What to do:**
 1. Create Playwright E2E test: `e2e/reader-integration.spec.ts`
 2. Test scenario: **Full Reader Journey (Recovery + Delivery)**
-   ```text
+```text
    Step 1: Request code and verify
    Step 2: Get session, navigate to chapter
    Step 3: Close browser (simulate recovery)
@@ -486,7 +486,7 @@ Validate all regressions fixed, run full test suite, and confirm production read
    Step 7: Access same chapter or different chapter
    Step 8: Verify real chapter content displayed
    Step 9: Scroll through chapter (verify rendering)
-   ```
+```
 3. Run test: `npm run test:e2e`
 4. Verify test passes without flakiness
 
@@ -508,7 +508,7 @@ Validate all regressions fixed, run full test suite, and confirm production read
 
 ### Task 8D-3: Final Readback & Completion
 
-**Effort:** 30 minutes  
+**Effort:** 30 minutes
 **Priority:** High
 
 **What to do:**
@@ -562,7 +562,7 @@ Phase 8D (Integration): 1-2h (depends on 8A, 8B, 8C)
 Phase 8C (Delivery): 2-3h (can run parallel with 8B)
     ↓
 Phase 8D (Integration): 1-2h
-```text
+```
 
 **Recommended Sequence:** 8A → 8B || 8C → 8D (8B and 8C can overlap)
 
@@ -640,5 +640,5 @@ After Phase 8 Implementation Plan Approval:
 
 ---
 
-**Approval Required:** Team review of 4-phase plan, timeline, and resource estimates  
+**Approval Required:** Team review of 4-phase plan, timeline, and resource estimates
 **Next Skill:** `/speckit-tasks` (to generate RA-T053–RA-T064+ detailed task list)

@@ -163,5 +163,5 @@
 
 ---
 
-*Source: Phase 2 Source Validation executed on 2026-10-26*
-*Next: Complete T037–T043 for Phase 3 (Verification & Handoff)*
+_Source: Phase 2 Source Validation executed on 2026-10-26_
+_Next: Complete T037–T043 for Phase 3 (Verification & Handoff)_

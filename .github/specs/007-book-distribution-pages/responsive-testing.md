@@ -197,7 +197,7 @@ npm run dev
 # 3. Click device toggle (Cmd+Shift+M)
 
 # 4. Test viewport sizes
-```text
+```
 
 ### Manual Testing Devices (If Available)
 - [ ] iPhone SE (375px)
@@ -232,7 +232,7 @@ npm run dev
 // Performance API checks
 window.performance.timing.loadEventEnd - window.performance.timing.navigationStart
 // Should be <3000ms
-```text
+```
 
 ---
 

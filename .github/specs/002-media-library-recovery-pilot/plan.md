@@ -54,7 +54,7 @@ Phase 1b recovers 10–15 high-priority Figma assets from the Figma Make project
 
 ## Constitution Check
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+_GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 
 **Phase 1b Constitution Alignment:**
 
@@ -87,7 +87,7 @@ Phase 1b recovers 10–15 high-priority Figma assets from the Figma Make project
 │   └── extraction-manifest.schema.json    # Schema for extraction-manifest.json
 ├── quickstart.md                # Phase 1 output — Run extraction, validate, and generate report
 └── tasks.md                     # Phase 2 output (/speckit-tasks) — T010–T015 task breakdown
-```txt
+```
 
 ### Source Code (CLI scripts + assets)
 
@@ -122,7 +122,7 @@ recovered-assets/               # T012 output directory
 .github/reports/toa-media-library/
 ├── FULL-CATALOGUE.json          # Phase 1a output; updated by T014 with recovery status
 └── RECOVERY-PILOT-REPORT.md     # T015 output: findings, metrics, Phase 2 recommendations
-```txt
+```
 
 **Structure Decision**: Phase 1b is a CLI tool (extraction + validation scripts) with no frontend changes. All scripts are Node.js ES modules. Recovered assets are stored in a versioned recovered-assets/ directory; JSON manifests coordinate extraction and validation. The layout supports Phase 2 scaling: scripts are reusable, manifest schema is extensible, and reporting integrates with Phase 2 planning.
 

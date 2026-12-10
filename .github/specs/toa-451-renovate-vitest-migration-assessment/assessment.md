@@ -42,7 +42,7 @@ This assessment evaluates replacing **Dependabot with Renovate** and **Jest with
 | ----------- | ---------------- | ---------- |
 | **Runner** | Jest ^30.5.2 | `package.json`, line 96 |
 | **Transform** | @swc/jest ^0.2.39 | `jest.config.js`, line 4 |
-| **Test Discovery** | `**/scripts/**/*.test.js`<br/>`**/tests/**/*.test.js` | `jest.config.js`, lines 7–10 |
+| **Test Discovery** | `**/scripts/*_/_.test.js`<br/>`**/tests/*_/_.test.js` | `jest.config.js`, lines 7–10 |
 | **Coverage** | V8 (via Jest default) | `jest.config.js` lines 11–14 |
 | **Module Mapping** | None for Vite `@` alias | `jest.config.js` — **GAP** |
 | **CI Invocation** | `npx jest --config jest.config.js --ci --json --outputFile=jest-report.json` | `.github/workflows/tests.yml`, line 109 |
@@ -56,7 +56,7 @@ This assessment evaluates replacing **Dependabot with Renovate** and **Jest with
 | **Coverage** | @vitest/coverage-v8 5.0.5 | `package.json`, line 92 |
 | **Configuration** | `vitest.config.ts` exists | File inspected |
 | **Config Coverage** | Globals, V8, text/json/html reporters, 10s timeout | `vitest.config.ts`, lines 12–17 |
-| **Test Discovery** | `**/scripts/**/*.test.{ts,js}`<br/>`**/tests/**/*.test.{ts,js}`<br/>`**/*.test.{ts,js}` | `vitest.config.ts`, lines 8–11 |
+| **Test Discovery** | `**/scripts/*_/_.test.{ts,js}`<br/>`**/tests/*_/_.test.{ts,js}`<br/>`**/*.test.{ts,js}` | `vitest.config.ts`, lines 8–11 |
 | **npm Script** | **NOT FOUND** | `package.json` test scripts use Jest only |
 
 #### Dependency Updates (Dependabot)
@@ -163,11 +163,11 @@ This assessment evaluates replacing **Dependabot with Renovate** and **Jest with
 
 | Suite | Runner | Files | Discovery | Status |
 | ------- | -------- | ------- | ----------- | -------- |
-| **Unit (scripts)** | Jest | `scripts/__tests__/*.test.js` | Jest pattern only | Active |
-| **Unit (tests)** | Jest | `tests/**/*.test.js` | Jest pattern only | Active |
-| **Native Node** | `node --test` | `tests/*.test.mjs` | Via `npm run test:native` | Active |
+| *_Unit (scripts)__ | Jest | `scripts/__tests__/_.test.js` | Jest pattern only | Active |
+| **Unit (tests)*_ | Jest | `tests/__/_.test.js` | Jest pattern only | Active |
+| *_Native Node__ | `node --test` | `tests/_.test.mjs` | Via `npm run test:native` | Active |
 | **Build** | Bats | `tests/build.bats` | Via `npm run test:build` | Active |
-| **E2E** | Playwright | `e2e/*.spec.ts` | Via `npm run test:e2e` | Configured |
+| *_E2E__ | Playwright | `e2e/_.spec.ts` | Via `npm run test:e2e` | Configured |
 | **Spec Kit** | `node --test` | `tests/speckit.test.mjs` | Via direct invocation | Active |
 
 **Total: 6 test suites; Jest covers 2 of 6 (unit only)**
@@ -207,7 +207,7 @@ This assessment evaluates replacing **Dependabot with Renovate** and **Jest with
 // Current (test-figma-access.test.js, line 10)
 describe('Figma Access Validation Script', () => {
   // Vitest: requires `import { describe, test } from 'vitest'` OR globals: true
-```txt
+```
 
 **Migration Path:** Use globals (already configured in `vitest.config.ts` line 5).
 
@@ -262,7 +262,7 @@ Jest report (excerpt):
     }
   ]
 }
-```txt
+```
 
 Vitest report (excerpt):
 ```json
@@ -280,7 +280,7 @@ Vitest report (excerpt):
     }
   ]
 }
-```txt
+```
 
 **Key Difference:** Vitest omits `numFailingTests` from per-file entries; it only includes `success` at root level. The comparison script reads `assertionResults` to count failures, so this difference does not break comparison. The existing `compare-jest-failures.cjs` can parse both formats using its assertion-level fallback logic.
 
@@ -313,7 +313,7 @@ Vitest report (excerpt):
 | ------ | ----------- | ----------- | ---------- |
 | **Config works** | Vitest runs locally: `npx vitest run --config vitest.config.ts` | TBD | Requires execution |
 | **Test discovery** | All Jest tests found by Vitest | TBD | Requires execution |
-| **Mock compatibility** | Jest mocks rewritten as `vi.*` equivalents | TBD | Requires code audit + rewrite |
+| *_Mock compatibility__ | Jest mocks rewritten as `vi._` equivalents | TBD | Requires code audit + rewrite |
 | **Coverage same** | V8 coverage reports same metrics as Jest | TBD | Requires execution + comparison |
 | **CI reporter** | `--reporter=json` outputs Jest-compatible format (or workaround) | TBD | Requires investigation |
 | **Comparison runs** | Updated `compare-jest-failures.cjs` passes on identical test sets | TBD | Requires script update + execution |
@@ -323,7 +323,7 @@ Vitest report (excerpt):
 
 | Scenario | Action | Reversibility |
 | ---------- | -------- | ---------------- |
-| Vitest tests fail | **Restore all Phase 2 changes (comprehensive rollback):** (1) Restore Jest-based test files by reverting vi.* mock rewrites to jest.* equivalents across scripts/**/*.test.js and scripts/lib/**/*.test.js; (2) Restore jest and @swc/jest dependencies via `npm install jest @swc/jest`; (3) Restore npm scripts: `test`, `test:watch`, `test:coverage` to original Jest commands in package.json; (4) Restore jest.config.js configuration; (5) Re-enable Jest in CI by reverting `.github/workflows/tests.yml` to Jest runner; (6) Delete vitest.config.ts if added; (7) Verify all Jest-based tests run and pass with `npm test` | ✓ Complete |
+| Vitest tests fail | **Restore all Phase 2 changes (comprehensive rollback):** (1) Restore Jest-based test files by reverting vi.* mock rewrites to jest.* equivalents across scripts/*_/_.test.js and scripts/lib/*_/_.test.js; (2) Restore jest and @swc/jest dependencies via `npm install jest @swc/jest`; (3) Restore npm scripts: `test`, `test:watch`, `test:coverage` to original Jest commands in package.json; (4) Restore jest.config.js configuration; (5) Re-enable Jest in CI by reverting `.github/workflows/tests.yml` to Jest runner; (6) Delete vitest.config.ts if added; (7) Verify all Jest-based tests run and pass with `npm test` | ✓ Complete |
 | Mock rewrites incomplete | Keep Jest; pause Vitest work; revert test file changes | ✓ Complete |
 | Coverage gap revealed | Investigate diff; may indicate bug or coverage loss | Case-by-case |
 | CI comparison breaks | Revert reporter config; restore previous comparison script | ✓ Complete |
@@ -520,7 +520,7 @@ Pre-Check Checklist
 ├─ [ ] One-week observation shows consistent schedule
 ├─ [ ] No runner quota issues
 └─ [ ] Approval from Ash Shaw to enable full schedule
-```txt
+```
 
 **Rollback:** Disable Renovate bot; re-enable Dependabot (if still preferred).
 
@@ -537,7 +537,7 @@ Pre-Check Checklist
 ├─ [ ] No environment variable mismatches (vi.stubEnv)
 ├─ [ ] Native, build, E2E, Spec Kit suites unaffected
 └─ [ ] Approval from Ash Shaw to migrate test:unit script
-```txt
+```
 
 **Rollback:** Revert to Jest config; keep Vitest alongside for gradual cutover.
 

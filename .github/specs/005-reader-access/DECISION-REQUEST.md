@@ -141,7 +141,7 @@ Each response updates `decision-gates.md` automatically.
 **Approved by**: Ash Shaw
 **Date**: YYYY-MM-DD
 **Notes**: [any context or trade-off reasoning]
-```txt
+```
 
 ---
 
@@ -162,7 +162,7 @@ Each response updates `decision-gates.md` automatically.
 
 **Approved by**: Ash Shaw
 **Date**: YYYY-MM-DD
-```txt
+```
 
 ---
 
@@ -188,7 +188,7 @@ Each response updates `decision-gates.md` automatically.
 
 **Approved by**: Ash Shaw
 **Date**: YYYY-MM-DD
-```txt
+```
 
 ---
 
@@ -209,7 +209,7 @@ Each response updates `decision-gates.md` automatically.
 
 **Approved by**: Ash Shaw
 **Date**: YYYY-MM-DD
-```txt
+```
 
 ---
 
@@ -225,7 +225,7 @@ Each response updates `decision-gates.md` automatically.
 
 **Status**: [Ready to proceed / Blocked until verified]
 **Date**: YYYY-MM-DD
-```txt
+```
 
 ---
 

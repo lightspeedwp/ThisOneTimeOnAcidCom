@@ -46,7 +46,7 @@ This research phase resolves technical unknowns and documents evidence-pending d
 ```bash
 $ find guidelines -type f -name "*.md" | wc -l
 116
-```txt
+```
 
 **Status:** ✅ VERIFIED — No discrepancy between spec and actual repository
 
@@ -63,12 +63,12 @@ $ find guidelines -type f -name "*.md" | wc -l
 
 **Resolution (Proposed):**
 - Add `aiops` entry to `typeMap` in `scripts/pr-template-router.js`:
-  ```javascript
+```javascript
   aiops: {
     template: 'docs',
     labels: ['type:documentation']
   }
-  ```
+```
 - **Verification Method:**
   1. Run `npm run validate:branch-name -- --branch aiops/refactor-guidelines` to confirm naming
   2. Test router mapping: `node scripts/pr-template-router.js aiops/refactor-guidelines` should output `{ template: 'docs', labels: ['type:documentation'] }`
@@ -199,4 +199,4 @@ All gates (D0–D8) have been resolved with evidence recorded in [requirements.m
 
 ---
 
-*Research complete 2026-10-24 | Updated 2026-10-25 | All gates resolved; Phase 2 implementation UNBLOCKED*
+_Research complete 2026-10-24 | Updated 2026-10-25 | All gates resolved; Phase 2 implementation UNBLOCKED_

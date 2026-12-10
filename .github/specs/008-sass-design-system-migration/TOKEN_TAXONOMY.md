@@ -2,8 +2,8 @@
 
 **Complete reference for Spec 008 SCSS Design System Migration**
 
-**Version:** 1.0.0  
-**Last Updated:** 2026-12-03  
+**Version:** 1.0.0
+**Last Updated:** 2026-12-03
 **Status:** Phase 3 Milestone 3.1 (Documentation)
 
 ---
@@ -36,10 +36,10 @@
 
 **I need to style text:**
 ```scss
-color: var(--color-primary-text-dark);        /* Main body text */
-color: var(--color-secondary-text-dark);      /* Secondary info */
-font-size: var(--font-body-size-16);          /* Standard text */
-```text
+color: var(--color-primary-text-dark);        /_ Main body text _/
+color: var(--color-secondary-text-dark);      /_ Secondary info _/
+font-size: var(--font-body-size-16);          /_ Standard text _/
+```
 
 **I need to style a button:**
 ```scss
@@ -47,26 +47,26 @@ background-color: var(--button-bg-primary-dark);
 color: var(--button-text-primary-dark);
 padding: var(--spacing-md) var(--spacing-lg);
 border-radius: var(--radius-md);
-```text
+```
 
 **I need spacing:**
 ```scss
-margin-bottom: var(--spacing-md);             /* 16px */
-padding: var(--spacing-lg);                   /* 24px */
-gap: var(--spacing-sm);                       /* 8px */
-```text
+margin-bottom: var(--spacing-md);             /_ 16px _/
+padding: var(--spacing-lg);                   /_ 24px _/
+gap: var(--spacing-sm);                       /_ 8px _/
+```
 
 **I need a shadow:**
 ```scss
-box-shadow: var(--shadow-sm);                 /* Cards */
-box-shadow: var(--shadow-lg);                 /* Modals */
-```text
+box-shadow: var(--shadow-sm);                 /_ Cards _/
+box-shadow: var(--shadow-lg);                 /_ Modals _/
+```
 
 **I need animation:**
 ```scss
 transition: all var(--transition-fast) var(--ease-out-cubic);
 animation: spin 1s var(--ease-linear) infinite;
-```text
+```
 
 ---
 
@@ -117,7 +117,7 @@ All tokens are named by **semantic purpose**, not visual value:
 
 ❌ --font-24-bold                  (Technical values)
 ✅ --font-heading-size-24          (Semantic: heading size 24)
-```text
+```
 
 ---
 
@@ -228,17 +228,17 @@ Spacing does not scale automatically. Use media queries to adapt:
 
 ```scss
 .container {
-  padding: var(--spacing-lg);         /* Desktop: 24px */
-  
+  padding: var(--spacing-lg);         /_ Desktop: 24px _/
+
   @media (max-width: 768px) {
-    padding: var(--spacing-md);       /* Tablet: 16px */
+    padding: var(--spacing-md);       /_ Tablet: 16px _/
   }
-  
+
   @media (max-width: 480px) {
-    padding: var(--spacing-sm);       /* Mobile: 8px */
+    padding: var(--spacing-sm);       /_ Mobile: 8px _/
   }
 }
-```text
+```
 
 ---
 
@@ -410,7 +410,7 @@ Elevation-based shadow scale:
 
 ```text
 --{type}-{category}-{modifier}
-```text
+```
 
 **Example:** `--color-primary-text-dark`
 - Type: `color` (what it is)
@@ -509,7 +509,7 @@ transition: all var(--transition-fast) var(--ease-out-cubic);
 &:hover {
   box-shadow: var(--shadow-md);
 }
-```text
+```
 
 **Card:**
 ```scss
@@ -523,7 +523,7 @@ box-shadow: var(--shadow-sm);
   box-shadow: var(--shadow-md);
   border-color: var(--card-border-hover-dark);
 }
-```text
+```
 
 **Form Input:**
 ```scss
@@ -543,7 +543,7 @@ font-size: var(--font-body-size-16);
 &.error {
   border-color: var(--form-input-error-border-dark);
 }
-```text
+```
 
 **Navigation Link:**
 ```scss
@@ -565,7 +565,7 @@ font-weight: var(--font-ui-weight-500);
 &:focus {
   outline: 2px solid var(--nav-focus-ring-dark);
 }
-```text
+```
 
 ---
 
@@ -583,7 +583,7 @@ button {
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(11, 11, 16, 0.12);
 }
-```text
+```
 
 **After:**
 ```scss
@@ -595,7 +595,7 @@ button {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
 }
-```text
+```
 
 **Benefits:**
 - ✅ Consistent design across components
@@ -630,5 +630,5 @@ button {
 
 **Next Step:** Task 8 — QA & Review (verification, accessibility validation, design authority approval)
 
-*Last Updated: 2026-12-03*  
-*Ready for Review and Quality Assurance*
+_Last Updated: 2026-12-03_
+_Ready for Review and Quality Assurance_

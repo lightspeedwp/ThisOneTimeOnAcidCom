@@ -1,8 +1,8 @@
 # Specification 008: Clarification Questions
 
-**Spec:** CSS Migration & Page Design Alignment (Phase 2)  
-**Created:** 2026-12-09  
-**Status:** 🔵 Awaiting Stakeholder Clarification  
+**Spec:** CSS Migration & Page Design Alignment (Phase 2)
+**Created:** 2026-12-09
+**Status:** 🔵 Awaiting Stakeholder Clarification
 **Owner:** Ash (product/design decision) + Team (technical feasibility)
 
 ---

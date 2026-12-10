@@ -24,17 +24,17 @@ expected results.
 Run these commands in Bash and keep the same shell open through Cleanup. Review
 the initial status and note any existing edits before running scenarios.
 
-   ```bash
+```bash
    git status --short
-   validation*created*branch=''
-   validation*return*branch=$(git symbolic-ref --quiet --short HEAD) &&
+   validation_created_branch=''
+   validation_return_branch=$(git symbolic-ref --quiet --short HEAD) &&
 validation_branch="feat/test-governance-validation-$(date -u +%Y%m%d%H%M%S)-$$"
 &&
    git fetch origin develop &&
    git checkout -b "$validation_branch" origin/develop &&
-   validation*created*branch="$validation_branch"
+   validation_created_branch="$validation_branch"
 
-```text
+```
 Continue only if branch creation succeeds. `-b` refuses to overwrite an existing
 branch.
 
@@ -42,25 +42,25 @@ branch.
 
 1. **npm dependencies installed**:
 
-   ```bash
+```bash
    npm ci
 
-```text
+```
 
 1. **Test suites available**:
 
-   ```bash
+```bash
    npm run test:unit   # Jest ESM tests
    npm run test:build  # Bats build tests
 
-```text
+```
 
 1. **Branch naming script available**:
 
-   ```bash
+```bash
    npm run validate:branch-name
 
-```text
+```
 
 ---
 
@@ -70,7 +70,7 @@ branch.
 
 **Goal**: Verify branch naming convention is enforced and validated.
 
-**Setup**: You're on the unique branch recorded in `$validation*created*branch`.
+*_Setup__: You're on the unique branch recorded in `$validation_created*branch`.
 
 **Test Commands**:
 
@@ -88,11 +88,11 @@ npm run validate:branch-name
 
 # Test 1.2: Check branch type extraction
 
-npm run validate:branch-name -- --branch fix/invalid*branch*with_underscores
+npm run validate:branch-name -- --branch fix/invalid_branch_with_underscores
 
 # Expected output (1)
 
-# Branch 'fix/invalid*branch*with_underscores' does NOT match the repository branching strategy
+# Branch 'fix/invalid_branch_with_underscores' does NOT match the repository branching strategy
 
 # Reason: Title portion uses underscores; use hyphens instead
 
@@ -110,7 +110,7 @@ npm run validate:branch-name -- --branch claude/test-feature
 
 # Exit code: 1 ❌ (1)
 
-```text
+```
 
 **Validation Pass Criteria**:
 
@@ -137,12 +137,12 @@ structured.
 
 test -d .github/workflows && echo "✅ workflows/ exists" || echo "❌ Missing
 workflows/"
-test -d .github/ISSUE*TEMPLATE && echo "✅ ISSUE*TEMPLATE/ exists" || echo "❌
+test -d .github/ISSUE_TEMPLATE && echo "✅ ISSUE_TEMPLATE/ exists" || echo "❌
 Missing ISSUE_TEMPLATE/"
-test -d .github/PULL*REQUEST*TEMPLATE && echo "✅ PULL*REQUEST*TEMPLATE/ exists"
+test -d .github/PULL_REQUEST_TEMPLATE && echo "✅ PULL_REQUEST_TEMPLATE/ exists"
 
-|| echo "❌ Missing PULL*REQUEST*TEMPLATE/"
-test -d .github/DISCUSSION*TEMPLATE && echo "✅ DISCUSSION*TEMPLATE/ exists" ||
+|| echo "❌ Missing PULL_REQUEST_TEMPLATE/"
+test -d .github/DISCUSSION_TEMPLATE && echo "✅ DISCUSSION_TEMPLATE/ exists" ||
 echo "❌ Missing DISCUSSION_TEMPLATE/"
 test -f .github/labels.yml && echo "✅ labels.yml exists" || echo "❌ Missing
 labels.yml"
@@ -189,7 +189,7 @@ agents/"
 test -d .claude/skills && echo "✅ .claude/skills/ exists" || echo "❌ Missing
 skills/"
 
-```text
+```
 
 **Validation Pass Criteria**:
 
@@ -257,7 +257,7 @@ node --test tests/speckit.test.mjs
 
 # 1 known limitation: template-resolution-edge-case (approved)
 
-```text
+```
 
 **Validation Pass Criteria**:
 
@@ -288,7 +288,7 @@ version in .nvmrc"
 
 # Test 4.2: Check package.json engines field
 
-grep -q '"engines".*"node".*"24' package.json && \
+grep -q '"engines"._"node"._"24' package.json && \
   echo "✅ Node 24 pinned in package.json engines" || \
   echo "❌ engines field missing or wrong version"
 
@@ -304,7 +304,7 @@ npm --version | grep -q "^11" && \
   echo "✅ npm v11.x installed (correct for Node 24)" || \
   echo "⚠️  npm version may differ (expected v11.x)"
 
-```text
+```
 
 **Validation Pass Criteria**:
 
@@ -353,7 +353,7 @@ grep -q "pnpm" package.json && echo "⚠️ pnpm references found in package.jso
 || \
   echo "✅ No pnpm references in package.json"
 
-```text
+```
 
 **Validation Pass Criteria**:
 
@@ -389,10 +389,10 @@ test ! -f tailwind.config.js && test ! -f tailwind.config.mjs && \
 
 # Test 6.3: Verify BEM naming in components (sample check)
 
-find src/components -name "*.tsx" -o -name "*.css" | head -5 | while read file;
+find src/components -name "_.tsx" -o -name "_.css" | head -5 | while read file;
 do
 grep -Eq
-"(className=[\"'][^\"']*|\\.)[a-z][a-z0-9-]*(__[a-z][a-z0-9-]*|--[a-z][a-z0-9-]*)"
+"(className=[\"'][^\"']_|\\.)[a-z][a-z0-9-]_(__[a-z][a-z0-9-]_|--[a-z][a-z0-9-]_)"
 "$file" && \
     echo "✅ BEM patterns found in $file" || echo "⚠️  Check BEM usage in $file"
 done
@@ -407,7 +407,7 @@ else
   echo "❌ JavaScript lint failed (exit status $lint_status)"
 fi
 
-```text
+```
 
 **Validation Pass Criteria**:
 
@@ -462,7 +462,7 @@ echo "❌ Bare labels found (should be type:bug, type:feature, priority:critical
 label_count=$(grep -c "^  - name:" .github/labels.yml)
 echo "Total labels defined: $label_count (expected ~150+)"
 
-```text
+```
 
 **Validation Pass Criteria**:
 
@@ -498,7 +498,7 @@ echo "Implementation workflows present: $impl_count / 9"
 
 # The js-yaml CLI is installed by npm ci from the committed lockfile
 
-for workflow in .github/workflows/*.yml .github/workflows/*.yaml; do
+for workflow in .github/workflows/_.yml .github/workflows/_.yaml; do
   [ -f "$workflow" ] || continue
   if ./node_modules/.bin/js-yaml "$workflow" > /dev/null; then
     echo "✅ Valid structure: $(basename "$workflow")"
@@ -520,7 +520,7 @@ grep -q "CHANGELOG.md\|AGENTS.md\|guidelines/"
 .github/workflows/locked-files-guard.yml && \
   echo "✅ Protected files configured" || echo "⚠️  Verify protected file list"
 
-```text
+```
 
 **Validation Pass Criteria**:
 
@@ -579,11 +579,11 @@ fi
 
 # Test 9.4: Check PR template files mention CODEOWNERS
 
-grep -r "CODEOWNERS" .github/PULL*REQUEST*TEMPLATE/ > /dev/null && \
+grep -r "CODEOWNERS" .github/PULL_REQUEST_TEMPLATE/ > /dev/null && \
   echo "✅ PR templates reference CODEOWNERS" || \
   echo "⚠️  PR templates should mention CODEOWNERS process"
 
-```text
+```
 
 **Validation Pass Criteria**:
 
@@ -612,7 +612,7 @@ test -d .specify && echo "✅ .specify/ directory exists" || echo "❌ Missing
 test -f .specify/memory/constitution.md && echo "✅ Constitution template exists"
 
 || echo "❌ Missing constitution"
-```text
+```
 
 **Test Commands**:
 
@@ -647,10 +647,10 @@ present" || echo "⚠️ Missing requirements checklist"
 
 # Test 10.4: Check specification document count
 
-doc*count=$(ls -1 "$spec*dir"/*.md 2>/dev/null | wc -l)
+doc_count=$(ls -1 "$spec_dir"/*.md 2>/dev/null | wc -l)
 echo "Specification documents: $doc_count files (expected 7+)"
 
-```text
+```
 
 **Validation Pass Criteria**:
 
@@ -680,23 +680,23 @@ git diff --cached
 
 # Add only tracked paths changed by validation scenarios to this array
 
-validation*changed*files=()
-if [ "${#validation*changed*files[@]}" -gt 0 ]; then
+validation_changed_files=()
+if [ "${#validation_changed_files[@]}" -gt 0 ]; then
   # Select only scenario hunks; keep unrelated edits in the same files.
-  git restore --patch -- "${validation*changed*files[@]}"
+  git restore --patch -- "${validation_changed_files[@]}"
 fi
 
 # Return to the starting branch, then delete only the branch created above
 
-if [ -n "${validation*created*branch:-}" ] &&
-   [ "$(git branch --show-current)" = "$validation*created*branch" ]; then
-  git checkout "$validation*return*branch" &&
-  git branch -d "$validation*created*branch"
+if [ -n "${validation_created_branch:-}" ] &&
+   [ "$(git branch --show-current)" = "$validation_created_branch" ]; then
+  git checkout "$validation_return_branch" &&
+  git branch -d "$validation_created_branch"
 else
   echo "⚠️  No matching validation branch recorded; skipping branch cleanup"
 fi
 
-```text
+```
 
 Keep unrelated edits. Review staged and untracked files individually; do not
 delete them automatically. If `git branch -d` refuses because validation commits

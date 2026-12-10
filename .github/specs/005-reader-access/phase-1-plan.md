@@ -38,7 +38,7 @@ Phase 1 establishes the foundational infrastructure for reader-access feature:
 - [ ] `netlify/functions/reader-chapter.ts` (placeholder)
 - [ ] `netlify/functions/reader-session.ts` (placeholder)
 - [ ] `netlify/functions/reader-retention.ts` (placeholder)
-- [ ] `netlify.toml` updated: Confirm function routes under `/api/reader/*` are served BEFORE the `/*` → `/index.html` SPA fallback
+- [ ] `netlify.toml` updated: Confirm function routes under `/api/reader/_` are served BEFORE the `/_` → `/index.html` SPA fallback
 
 ### Implementation Notes
 
@@ -49,7 +49,7 @@ Phase 1 establishes the foundational infrastructure for reader-access feature:
   from = "/*"
   to = "/index.html"
   status = 200
-```txt
+```
 
 **Reference:** R-01 (Server-side authorisation location)
 
@@ -78,13 +78,13 @@ Phase 1 establishes the foundational infrastructure for reader-access feature:
     "@netlify/blobs": "^6.x.x"
   }
 }
-```txt
+```
 
 **Verification:**
 ```bash
 npm ci
 npm ls @mailgun/mailgun.js @netlify/blobs
-```txt
+```
 
 ---
 
@@ -138,7 +138,7 @@ export const readerAccessCopy = {
     prompt: "Check your email within 10 minutes of requesting it",
   },
 };
-```txt
+```
 
 ### Next Step: Copy Review
 
@@ -176,7 +176,7 @@ Phase 1 (can run in parallel after Phase 0 complete)
 │   └── RA-T020 (dependencies) → Depends on RA-T019; unblocked by decision 1 ✅
 │       └── RA-T021 (mock data) → Depends on copy approval ⏳
 └── RA-T017 (regression baseline) — Needs approval to run
-```txt
+```
 
 ---
 

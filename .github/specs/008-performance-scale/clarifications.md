@@ -1,7 +1,7 @@
 # Spec 008: Performance & Scale — Clarifications Needed
 
-**Date**: 2026-12-03  
-**Status**: Awaiting owner decisions  
+**Date**: 2026-12-03
+**Status**: Awaiting owner decisions
 **Cascades from**: Specs 005–007 locked decisions
 
 ---
@@ -169,8 +169,8 @@
 
 ## Validation & Consensus
 
-**Clarifications consolidated by**: Claude Haiku 4.5  
-**Date prepared**: 2026-12-03  
+**Clarifications consolidated by**: Claude Haiku 4.5
+**Date prepared**: 2026-12-03
 **Awaiting decisions from**: Ash Shaw (owner)
 
 ---
@@ -185,4 +185,4 @@
 
 ---
 
-*Clarifications prepared for owner decision authorization*
+_Clarifications prepared for owner decision authorization_

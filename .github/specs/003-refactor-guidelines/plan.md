@@ -102,7 +102,7 @@ D7 retains the recorded branch/reuse decision. D1–D6 and D8 remain pending.
 ├── plan.md                     # Sequencing and verification (this file)
 ├── checklists/requirements.md  # Evidence and sign-off tracking
 └── tasks.md                    # Task breakdown for Phase 2 implementation
-```txt
+```
 
 ### Repository paths in scope
 
@@ -111,7 +111,7 @@ guidelines/                    # 116 existing G-documents
 .claude/skills/                 # Skill inventory and six existing skill records
 AGENTS.md                      # Supporting agent guidance
 CONTRIBUTING.md                 # Supporting contributor guidance
-```txt
+```
 
 **Structure Decision:** Preserve existing source paths or approved pointers.
 New destinations depend on D4; historical copies depend on D5. Application source

@@ -44,7 +44,7 @@ Consolidate and refactor 116 existing guideline documents plus 29 approved new d
 
 **D0 Resolution:** Decision gate RESOLVED. The existing protected-file approval policy (requiring `locked-files-guard` approval for `.github/` and protected paths) remains in force. This is a policy decision (no simplification).
 
-**Procedural Requirement for Phase 2:** S-documents (AGENTS.md, CONTRIBUTING.md, `.claude/skills/*`) are protected files and require formal approval before PR merge. This is a *workflow gate*, not a *decision gate*. See tasks.md T001.4 for pre-implementation approval readiness check.
+**Procedural Requirement for Phase 2:** S-documents (AGENTS.md, CONTRIBUTING.md, `.claude/skills/*`) are protected files and require formal approval before PR merge. This is a _workflow gate_, not a _decision gate_. See tasks.md T001.4 for pre-implementation approval readiness check.
 
 See [constitution amendment process](../../../.specify/memory/constitution.md#amendment-process) for policy change procedures.
 
@@ -177,7 +177,7 @@ for complete decision statements, evidence, and Phase 2 implementation guidance.
   - **Integration:** Clarified that convergence gaps trigger immediate Phase 3 task creation (T070+) to be handled sequentially before PR completion, not deferred to "later".
 
 - Q: How are S-document approvals (per D0's "locked-files-guard" requirement) tracked and verified at PR merge time? → A: GitHub CODEOWNERS file with standard code-owner review requirement (automatic tracking, merge-time verification).
-  - **Integration:** D0 approval mechanism clarified: S-documents (.claude/skills/*, AGENTS.md, CONTRIBUTING.md) require GitHub code-owner review via CODEOWNERS, automatically enforced at merge.
+  - *_Integration:__ D0 approval mechanism clarified: S-documents (.claude/skills/_, AGENTS.md, CONTRIBUTING.md) require GitHub code-owner review via CODEOWNERS, automatically enforced at merge.
 
 - Q: T069 Final Sign-Off gate—manual review, automated CI, or both for "READY FOR MERGE"? → A: Both—manual sign-off confirms quality intent, automated CI verifies no regressions.
   - **Integration:** T069 completion gate clarified: manual human verification + CI green required before marking READY FOR MERGE.

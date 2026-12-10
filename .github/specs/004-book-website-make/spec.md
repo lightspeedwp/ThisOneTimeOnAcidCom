@@ -80,7 +80,7 @@ All critical design baseline requirements have been verified and documented:
 
 ---
 
-## User Scenarios & Testing *(mandatory)*
+## User Scenarios & Testing _(mandatory)_
 
 ### User Story 1 - Design Specification Hand-off (Priority: P1)
 
@@ -183,7 +183,7 @@ Spec 004 no longer executes reader-access work. Stage IDs 3A–3C remain documen
 
 ---
 
-## Requirements *(mandatory)*
+## Requirements _(mandatory)_
 
 ### Functional Requirements
 
@@ -209,13 +209,13 @@ Spec 004 no longer executes reader-access work. Stage IDs 3A–3C remain documen
 
 ---
 
-## Success Criteria *(mandatory)*
+## Success Criteria _(mandatory)_
 
 ### Measurable Outcomes
 
 - **SC-001**: All six source files are retrieved and analyzed; version reconciliation is documented with zero silent merges (100% reconciliation coverage)
 - **SC-002**: Exact Prompt 1 preview includes all four elements: before/after navigation structure, numbered list of implementation steps (file/component changes), acceptance criteria, and 2–3 bullet points describing non-changes
-- **SC-003** *(revised 2026-11-19, see [SC-003 scope change](./exports/SC-003_SCOPE_CHANGE_PROPOSAL.md))*: Exact Prompts 1, 2A and 2B are each 95%+ complete specifications. Prompt 3A moved to [Spec 005](../005-reader-access/spec.md). *Originally: Prompts 2A, 2B, 3A* (missing only user decisions on blocked prerequisites, not missing core content); Prompt 2A exports both CSS variables (`.css` with custom properties) and JSON design tokens for full design-system coverage
+- **SC-003*_ _(revised 2026-11-19, see [SC-003 scope change](./exports/SC-003_SCOPE_CHANGE_PROPOSAL.md))_: Exact Prompts 1, 2A and 2B are each 95%+ complete specifications. Prompt 3A moved to [Spec 005](../005-reader-access/spec.md). _Originally: Prompts 2A, 2B, 3A* (missing only user decisions on blocked prerequisites, not missing core content); Prompt 2A exports both CSS variables (`.css` with custom properties) and JSON design tokens for full design-system coverage
 - **SC-004**: All blocking decisions are identified and presented with specific options (3+ options per decision with impact assessment) before user approval
 - **SC-005**: Zero implementation code generated; zero commits created; zero deployments executed; 100% documentation-only until explicit user approval for implementation phase
 - **SC-006**: Complete documentation package includes blocking decision matrix, source inventory, version reconciliation, and decision-routing plan
@@ -233,12 +233,12 @@ Spec 004 no longer executes reader-access work. Stage IDs 3A–3C remain documen
   - Recovery-first race: **Option A** (Recovery takes precedence)
   - Recovery lifetime: **Option A** (session refresh with absolute 30-day expiry)
   - Code expiry start: **Option A** (From code generation)
-  - Email provider: **Hybrid** (Brevo newsletter + transactional SMTP). *Superseded 2026-11-19 in Spec 005: Mailgun for transactional SMTP (see `exports/GATE_3_FINAL_SIGN_OFF.md`)*
+  - Email provider: *_Hybrid__ (Brevo newsletter + transactional SMTP). _Superseded 2026-11-19 in Spec 005: Mailgun for transactional SMTP (see `exports/GATE_3_FINAL_SIGN_OFF.md`)*
   - Manuscript readiness: **Early release** (Build screens now; chapters as approved)
   - Newsletter destination: **Brevo** (External signup link)
   - Route enforcement: **Option A** (Noindex meta tags + sitemap exclusion)
 - **Implementation Timing**: This spec prepares documentation only; no actual implementation, Figma Make execution, or deployment occurs until separate approval
-- **Execution Environment** *(SC-004, approved 2026-11-20)*: Claude carries out Prompts 1, 2A and 2B directly. Figma Make is deprecated and no Make environment is needed. See [SC-004](./exports/SC-004_EXECUTION_MODEL_PIVOT.md)
+- *_Execution Environment__ _(SC-004, approved 2026-11-20)*: Claude carries out Prompts 1, 2A and 2B directly. Figma Make is deprecated and no Make environment is needed. See [SC-004](./exports/SC-004_EXECUTION_MODEL_PIVOT.md)
 - **Scope (SC-003, approved 2026-11-19)**: Spec 004 covers Prompts 1, 2A and 2B only. Prompts 3A–3C and reader-access decisions belong to [Spec 005](../005-reader-access/spec.md) (see [handover](./exports/SPEC_004_TO_005_HANDOVER.md)). The SC-003 completeness threshold (≥95% per prompt) applies to Prompts 1, 2A and 2B
 - **Newsletter Integration**: Newsletter service (Brevo or alternative) will be selected separately; copy and mechanics are placeholders in this spec
 - **Reader Access Provider**: Email service and manuscript-delivery mechanism will be confirmed separately; specifications reference generic "email service" and "verified access" without provider detail
@@ -288,7 +288,7 @@ Once approved, Phase A will include:
 | 1 | Recovery-first race condition | Option A: Recovery takes precedence | Decision resolved for Prompt 3B — Spec 005 owns execution |
 | 2 | Recovery lifetime eligibility | Option A: session refresh on recovery; absolute expiry 30 days after initial verification | Decision resolved for Prompt 3B — Spec 005 owns execution |
 | 3 | Code expiry start time | Option A: From code generation | Decision resolved for Prompts 3A, 3C — Spec 005 owns execution |
-| 4 | Email service provider | Hybrid: Mailgun (transactional) + Brevo (newsletter). *Superseded 2026-11-19 in Spec 005: Mailgun replaced SendGrid for transactional email (see `exports/GATE_3_FINAL_SIGN_OFF.md`)* | Decision resolved for Prompt 3A; Spec 005 owns execution |
+| 4 | Email service provider | Hybrid: Mailgun (transactional) + Brevo (newsletter). _Superseded 2026-11-19 in Spec 005: Mailgun replaced SendGrid for transactional email (see `exports/GATE_3_FINAL_SIGN_OFF.md`)_ | Decision resolved for Prompt 3A; Spec 005 owns execution |
 | 5 | Manuscript publication readiness | ✅ Revised 2026-11-13: early release — build reader screens now; chapters and addendums published individually once Ash approves each | No longer gates the reader screens; per-chapter approval gates publication |
 | 6 | Newsletter destination | Brevo (external signup link) | Decision resolved for Prompt 3A — Spec 005 owns execution |
 | 7 | Route enforcement verification | Option A: noindex meta tags + sitemap exclusion; no robots.txt Disallow | Decision resolved for Prompt 1 |

@@ -1,9 +1,9 @@
 # Phase 2c: Media Library Asset Management Foundation (T023–T028)
 
-**Status:** Foundation specification — Ready for implementation  
-**Date:** 2026-12-02  
-**Phase:** 2c (Asset Management Layer)  
-**Branch:** `feat/media-library-phase2c-asset-mgmt`  
+**Status:** Foundation specification — Ready for implementation
+**Date:** 2026-12-02
+**Phase:** 2c (Asset Management Layer)
+**Branch:** `feat/media-library-phase2c-asset-mgmt`
 **Base:** Phase 2a + 2b merged to `main` (commit ead4d46+)
 
 ---
@@ -14,7 +14,7 @@
 
 **Completion Status:**
 - ✅ Phase 2a (Admin UI Foundation): Merged to main
-- ✅ Phase 2b (Upload System): Merged to main  
+- ✅ Phase 2b (Upload System): Merged to main
 - 🔄 Phase 2c (Asset Management): In progress (T023–T026 ✅, T027–T028 pending)
 
 **What Phase 2c Delivers:**
@@ -282,7 +282,7 @@ interface AssetStorage {
   metadata: JSON;      // /assets/v1/{assetId}/metadata.json
   index: SearchIndex;  // /search-index/v1/assets.json (lazy-built)
 }
-```text
+```
 
 ### Metadata Schema (T024)
 
@@ -301,13 +301,13 @@ interface AssetMetadata {
   caption: string;         // Editorial label
   credits: string;         // Creator attribution
   rights_notes: string;    // Licensing info
-  
+
   // Lifecycle
   status: 'active' | 'retired';
   updated_at: ISO8601;
   retired_at?: ISO8601;
 }
-```text
+```
 
 ### CRUD Endpoints
 
@@ -334,6 +334,6 @@ interface AssetMetadata {
 
 ---
 
-*Phase 2c specification created 2026-12-02 by Claude Haiku 4.5*  
-*Branch: feat/media-library-phase2c-asset-mgmt*  
-*Base: main (Phase 2a + 2b merged)*
+_Phase 2c specification created 2026-12-02 by Claude Haiku 4.5_
+_Branch: feat/media-library-phase2c-asset-mgmt_
+_Base: main (Phase 2a + 2b merged)_

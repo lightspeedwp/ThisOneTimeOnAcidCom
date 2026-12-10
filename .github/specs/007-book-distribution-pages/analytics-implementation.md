@@ -29,7 +29,7 @@ Data:
   - first_name (optional, hashed)
   - timestamp
   - session_token (if exists)
-```text
+```
 
 **Implementation Location:** `src/pages/NewsletterPage.tsx` - handleSubscribe()
 
@@ -48,7 +48,7 @@ export default function NewsletterPage() {
     // ... rest of signup logic
   }
 }
-```text
+```
 
 ### 2. Newsletter Verification (US1 + US5)
 ```text
@@ -58,7 +58,7 @@ Data:
   - timestamp
   - verification_method (email|link)
   - session_token
-```text
+```
 
 **Implementation Location:** `src/pages/NewsletterPage.tsx` - handleVerification()
 
@@ -71,7 +71,7 @@ async function handleVerification(token: string) {
   });
   navigate('/newsletter/thank-you');
 }
-```text
+```
 
 ### 3. Read the Draft Signup (US2)
 ```text
@@ -82,7 +82,7 @@ Data:
   - has_first_name
   - referral_source (from ?ref= param)
   - timestamp
-```text
+```
 
 **Implementation Location:** `src/pages/ReadTheDraftPage.tsx` - handleSubscribe()
 
@@ -98,7 +98,7 @@ async function handleSubscribe(email: string, firstName: string) {
   });
   navigate('/read-the-draft/thank-you');
 }
-```text
+```
 
 ### 4. Email Verification (US2 + US5)
 ```text
@@ -108,7 +108,7 @@ Data:
   - verification_source (read-the-draft|newsletter)
   - is_expired (true if token was expired)
   - timestamp
-```text
+```
 
 **Implementation Location:** `src/pages/ReadTheDraftPage.tsx` - handleVerification()
 
@@ -122,7 +122,7 @@ async function handleVerification(token: string) {
   localStorage.setItem('toa_session_token', data.session_token);
   navigate('/ebook');
 }
-```text
+```
 
 ### 5. Ebook Access (US2)
 ```text
@@ -131,7 +131,7 @@ When: User successfully verified and session created
 Data:
   - session_duration_days (30)
   - timestamp
-```text
+```
 
 **Implementation Location:** `src/pages/EbookPage.tsx` - useEffect() on mount
 
@@ -144,7 +144,7 @@ useEffect(() => {
     });
   }
 }, [isAuthenticated, sessionToken]);
-```text
+```
 
 ### 6. Chapter View (US2 + US3)
 ```text
@@ -155,7 +155,7 @@ Data:
   - chapter_number
   - chapter_title
   - timestamp
-```text
+```
 
 **Implementation Location:** `src/pages/EbookPage.tsx` - handleChapterSelect()
 
@@ -172,7 +172,7 @@ function handleChapterSelect(chapterId: string) {
     setCurrentChapterId(chapterId);
   }
 }
-```text
+```
 
 ### 7. Bookmark Added (US3)
 ```text
@@ -183,7 +183,7 @@ Data:
   - chapter_number
   - chapter_title
   - timestamp
-```text
+```
 
 **Implementation Location:** `src/hooks/useBookmarks.ts` - toggleBookmark()
 
@@ -202,7 +202,7 @@ function handleBookmarkClick() {
   }
   // ... rest of logic
 }
-```text
+```
 
 ### 8. Bookmark Removed (US3)
 ```text
@@ -213,7 +213,7 @@ Data:
   - chapter_number
   - chapter_title
   - timestamp
-```text
+```
 
 **Implementation Location:** `src/components/Chapter.tsx` - same as bookmark_added but check if removed
 
@@ -229,7 +229,7 @@ function handleBookmarkClick() {
     });
   }
 }
-```text
+```
 
 ### 9. Theme Changed (US3)
 ```text
@@ -238,7 +238,7 @@ When: User toggles theme preference
 Data:
   - theme (light|dark|system)
   - timestamp
-```text
+```
 
 **Implementation Location:** `src/hooks/useTheme.ts` - toggleTheme()
 
@@ -252,7 +252,7 @@ export function useTheme() {
     trackThemeChanged(newTheme);
   }
 }
-```text
+```
 
 ### 10. Chapter Shared (US4)
 ```text
@@ -264,7 +264,7 @@ Data:
   - chapter_title
   - share_method (email|copy_link|twitter|facebook)
   - timestamp
-```text
+```
 
 **Implementation Location:** `src/components/ShareButton.tsx` - Already implemented!
 
@@ -293,7 +293,7 @@ interface AnalyticsEvent {
   timestamp: number;            // Unix milliseconds (auto-added)
   session_token?: string;       // User's session token (auto-added)
 }
-```text
+```
 
 ### Privacy Considerations
 ✅ **Email Privacy:**
@@ -350,7 +350,7 @@ interface AnalyticsEvent {
   "timestamp": 1701523200000,
   "session_token": "abc123..."
 }
-```text
+```
 
 ### Response
 ```json
@@ -359,7 +359,7 @@ interface AnalyticsEvent {
   "event_id": "evt_...",
   "queued": false
 }
-```text
+```
 
 ### Batch Processing
 Events queue in localStorage. When ready:
@@ -372,7 +372,7 @@ await fetch('/api/analytics/batch', {
   body: JSON.stringify({ events }),
 });
 localStorage.removeItem('toa_analytics_queue');
-```text
+```
 
 ---
 
@@ -382,7 +382,7 @@ localStorage.removeItem('toa_analytics_queue');
 ```javascript
 // In browser console
 JSON.parse(localStorage.getItem('toa_analytics_queue') || '[]')
-```text
+```
 
 ### Expected Queue After Scenarios
 ```javascript
@@ -397,7 +397,7 @@ JSON.parse(localStorage.getItem('toa_analytics_queue') || '[]')
   { event_name: 'theme_changed', theme: 'dark', ... },
   { event_name: 'chapter_shared', chapter_id: 'ch2', share_method: 'copy_link', ... },
 ]
-```text
+```
 
 ---
 

@@ -1,10 +1,10 @@
 # Specification 008: CSS Migration & Page Design Alignment (Phase 2)
 
-**Specification ID:** 008  
-**Title:** CSS Migration & Page Design Alignment — Phase 2  
-**Branch:** `feat/spec-008-css-migration-phase2`  
-**Status:** 📋 Specification Phase  
-**Created:** 2026-12-09  
+**Specification ID:** 008
+**Title:** CSS Migration & Page Design Alignment — Phase 2
+**Branch:** `feat/spec-008-css-migration-phase2`
+**Status:** 📋 Specification Phase
+**Created:** 2026-12-09
 **Version:** 1.0.0-draft
 
 ---
@@ -338,7 +338,7 @@ Phase 2 completes the design system migration by updating all legacy pages to us
 
 ---
 
-**Specification Status:** 🟡 Ready for Clarification  
-**Last Updated:** 2026-12-09  
-**Owner:** Claude Haiku 4.5 + Team  
+**Specification Status:** 🟡 Ready for Clarification
+**Last Updated:** 2026-12-09
+**Owner:** Claude Haiku 4.5 + Team
 **Approval Required:** Ash (product/design), Team (implementation feasibility)

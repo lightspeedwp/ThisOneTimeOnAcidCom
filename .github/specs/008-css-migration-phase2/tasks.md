@@ -51,15 +51,15 @@ Analyze all existing CSS across the codebase and create a mapping of old CSS pat
 **Dependencies:** None (independent work)
 
 **Files:**
-- `src/styles/**/*.css`
-- `src/styles/**/*.scss`
-- `src/pages/**/*.css`
+- `src/styles/*_/_.css`
+- `src/styles/*_/_.scss`
+- `src/pages/*_/_.css`
 - 📄 Create: `docs/CSS-AUDIT-REPORT.md`
 
 **Labels:** `phase-1`, `m2.1`, `team-a`, `audit`
 
 **Acceptance Notes:**
-- Run `find src -name "*.css" -o -name "*.scss" | wc -l` to count files
+- Run `find src -name "_.css" -o -name "_.scss" | wc -l` to count files
 - Sample 5–10 files for detailed analysis
 - Document 3+ "gotchas" (e.g., MUI theme overrides, Emotion.js usage)
 
@@ -148,7 +148,7 @@ Update all global CSS files to use design system tokens instead of hardcoded val
 npm run lint:css:check  # Must pass
 npm test                # 1169 tests passing
 npm run build           # Build succeeds
-```text
+```
 
 ---
 
@@ -226,7 +226,7 @@ npm test                     # All tests
 npm run lint:css:check       # Linting
 npm run build                # Build
 npm run audit:tokens         # Token audit (if exists)
-```text
+```
 
 **Labels:** `phase-1`, `m2.1`, `team-a`, `qa`, `validation`
 
@@ -315,13 +315,13 @@ npm run lint:css:check
 npm test  # Related tests passing
 # Manual: Toggle theme, test on 4 breakpoints
 # Manual: Run axe DevTools browser extension
-```text
+```
 
 ---
 
 ### Task 2.3: Migrate Legal/* Pages
 
-**Title:** `[M2.2] Implementation: Migrate legal/* pages (3 pages)`
+*_Title:__ `[M2.2] Implementation: Migrate legal/_ pages (3 pages)`
 
 **Description:**
 Migrate the 3 pages in `src/app/components/pages/legal/` to use design system tokens:
@@ -843,7 +843,7 @@ npm run build
 ## Labels
 
 `phase-X`, `m2.Y`, `team-a` / `team-b`, `tier-1` / `tier-2`, `page`, `qa`, etc.
-```text
+```
 
 ---
 
@@ -886,7 +886,7 @@ gh issue create --title "[M2.1] CSS Audit: Map existing CSS to design tokens" \
   --body "..." \
   --labels "phase-1,m2.1,team-a,audit" \
   --assignee @team-a-lead
-```text
+```
 
 **All 41 tasks:** Ready to assign to Team A lead + Team B lead
 

@@ -367,7 +367,7 @@ npm run dev
 # In another terminal, mock Mailgun emails:
 # Check .env.local for MAILGUN_API_KEY
 # Or use https://www.mailinator.com for test inbox
-```text
+```
 
 ### Test Email Addresses
 - Newsletter: `test+newsletter@example.com`

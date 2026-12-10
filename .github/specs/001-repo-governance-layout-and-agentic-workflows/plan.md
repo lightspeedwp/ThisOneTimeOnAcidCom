@@ -59,7 +59,7 @@ Anthropic platforms, 3 repos)
 
 ## Constitution Check
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+_GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 
 **Status**: Constitution template unfilled (`.specify/memory/constitution.md` is
 blank template). Using repository's documented governance practices (AGENTS.md,
@@ -92,7 +92,7 @@ protected-file contracts or testing baselines.
 └── tasks.md # Phase 2 output (/speckit.tasks command - NOT created by
 /speckit.plan)
 
-```text
+```
 
 ### Governance Artefacts & Configuration (repository + .github control plane)
 
@@ -110,7 +110,7 @@ protected-file contracts or testing baselines.
 └── checklists/
     └── requirements.md     # QA checklist (20 issues, 28 requirements)
 
-```text
+```
 
 **Implementation Targets** (existing paths to configure/migrate):
 
@@ -121,7 +121,7 @@ protected-file contracts or testing baselines.
 ├── labels.yml              # Canonical label definitions (existing, validate)
 ├── issue-types.yml         # Issue type taxonomy (existing, validate)
 ├── ISSUE_TEMPLATE/         # Issue templates (existing, validate inheritance)
-├── PULL*REQUEST*TEMPLATE/  # PR templates (existing, validate routing)
+├── PULL_REQUEST_TEMPLATE/  # PR templates (existing, validate routing)
 ├── DISCUSSION_TEMPLATE/    # Discussion templates (CREATE)
 ├── instructions/           # Portable instruction files (existing, validate)
 └── specs/                  # Spec Kit output (established, verify routing)
@@ -143,7 +143,7 @@ scripts/                     # Build/validation scripts (existing, keep at root)
 tests/                       # Test files (colocate with modules or dedicated)
 src/, content/, public/, etc. (application source, preserved unchanged)
 
-```text
+```
 
 **Structure Decision**: Repository-local configuration (`.github/`, `.specify/`,
 `.claude/`) plus root scripts remain as-is. Five workstreams will update

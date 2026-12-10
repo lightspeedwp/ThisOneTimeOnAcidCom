@@ -88,7 +88,7 @@ T073 (status claims — revert T043 to [ ])         [P]
 T001–T004 (pre-implementation verification)
   ↓
 Phase 2 implementation resumes
-```txt
+```
 
 ## Methodology
 
@@ -102,4 +102,4 @@ Assessment performed using:
 
 ---
 
-*Generated: 2026-11-18 | Spec: [spec.md](./spec.md) | Tasks: [tasks.md](./tasks.md) | Checklist: [checklists/requirements.md](./checklists/requirements.md)*
+_Generated: 2026-11-18 | Spec: [spec.md](./spec.md) | Tasks: [tasks.md](./tasks.md) | Checklist: [checklists/requirements.md](./checklists/requirements.md)_

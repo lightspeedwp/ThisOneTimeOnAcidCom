@@ -93,7 +93,7 @@ NewsletterPage:
 Newsletter thank you:
   h1 "Check Your Email"
   h2 "What Happens Next"
-```text
+```
 
 **Status:** ✅ Proper h1-h2 hierarchy, no skipped levels
 
@@ -108,7 +108,7 @@ Newsletter thank you:
 
 <label htmlFor="firstName">First Name (Optional)</label>
 <input id="firstName" type="text" />
-```text
+```
 ✅ Explicit labels with matching id/for
 ✅ aria-required on required fields
 ✅ Error messages associated with aria-describedby
@@ -117,7 +117,7 @@ Newsletter thank you:
 ```tsx
 <label htmlFor="newsletter-email">Email</label>
 <input id="newsletter-email" type="email" required />
-```text
+```
 ✅ Same structure, fully labeled
 
 **Status:** ✅ All form inputs properly labeled
@@ -156,7 +156,7 @@ Newsletter thank you:
 <nav>    - TableOfContents
 <main>   - Chapter content
 <aside>  - Desktop TOC sidebar
-```text
+```
 ✅ All landmarks properly marked
 
 ### Image Alt Text
@@ -197,15 +197,15 @@ Newsletter thank you:
 
 ### Animation Implementation
 ```css
-/* Toast notification slide-in */
+/_ Toast notification slide-in _/
 animation: slideIn 0.3s ease;
 
-/* Empty state float */
+/_ Empty state float _/
 animation: float 3s ease-in-out infinite;
 
-/* Button hover scale */
+/_ Button hover scale _/
 transform: scale(1.1);
-```text
+```
 
 ✅ Animations are:
 - Brief (0.3-3 seconds)
@@ -220,7 +220,7 @@ transform: scale(1.1);
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
-```text
+```
 
 **Status:** ⚠️ Animations acceptable; recommend reduced-motion support
 
@@ -256,7 +256,7 @@ axe https://example.com --standards=wcag2aa
 
 # WebAIM contrast checker
 # https://webaim.org/resources/contrastchecker/
-```text
+```
 
 **Currently Manual:** These should be automated in CI/CD pipeline.
 

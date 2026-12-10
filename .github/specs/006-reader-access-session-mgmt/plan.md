@@ -45,7 +45,7 @@ Implement user session lifecycle (creation, renewal, expiration, termination) wi
 
 ## Constitution Check
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+_GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 
 [Gates determined based on constitution file]
 
@@ -63,7 +63,7 @@ Implement user session lifecycle (creation, renewal, expiration, termination) wi
 └── tasks.md # Phase 2 output (/speckit.tasks command - NOT created by
 /speckit.plan)
 
-```text
+```
 
 ### Source Code (repository root)
 
@@ -113,7 +113,7 @@ api/
 ios/ or android/
 └── [platform-specific structure: feature modules, UI flows, platform tests]
 
-```text
+```
 
 **Structure Decision**: [Document the selected structure and reference the real
 directories captured above]

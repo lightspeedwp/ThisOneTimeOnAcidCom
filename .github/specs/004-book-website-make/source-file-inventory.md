@@ -285,7 +285,7 @@ File 05 (Decision Register) ← AUTHORITATIVE CURRENT SOURCE
   ├─ Builds on File 04 (Design Brief)
   ├─ Incorporates File 03 (Author Decisions)
   └─ Supersedes File 06 (Provisional Draft)
-```txt
+```
 
 ---
 

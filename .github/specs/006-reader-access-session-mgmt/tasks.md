@@ -329,12 +329,12 @@
   - Lookup session by token (need reverse mapping or use email from context)
   - Call: terminateSession(email, deviceId)
   - Return 200 OK with response:
-    ```json
+```json
     {
       "status": "logged_out",
       "message": "Session terminated. You have been signed out."
     }
-```text
+```
   - Response includes Set-Cookie: sessionToken=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0
 - [x] T060 [US5] Add logout logging in `reader-session-logout.ts`:
   - Log: "Session logout: email, terminatedAt, ipAddress"
@@ -482,7 +482,7 @@ Day 3-5:   US1 (Dev A)
            US5 (Dev E)
 Day 5-6:   Polish & Testing [2 devs]
 Day 6-7:   Final validation & deployment prep
-```txt
+```
 
 With 2 developers: Sequential phases, ~3-4 weeks total
 With 5 developers: Parallel phases, ~2-3 weeks total
@@ -663,10 +663,10 @@ After each phase, run quickstart.md validation scenarios:
 
 ---
 
-*Convergence Assessment completed 2026-11-20*
-*Feature*: Reader Access Session Management (Phase 3)
-*Branch*: `feat/phase-3-reader-access`
-*All 5 user stories + foundation verified; gaps identified and scoped for closure*
+_Convergence Assessment completed 2026-11-20_
+_Feature_: Reader Access Session Management (Phase 3)
+_Branch_: `feat/phase-3-reader-access`
+_All 5 user stories + foundation verified; gaps identified and scoped for closure_
 
 ---
 
@@ -686,7 +686,7 @@ After each phase, run quickstart.md validation scenarios:
 
 ---
 
-*Phase 10 Convergence Assessment completed 2026-12-01*  
-*Feature*: Reader Access Session Management (Spec 006)  
-*Branch*: `feat/reader-access-spec-006-completion`  
-*Three gap-closure tasks appended; ready for /speckit-implement*
+_Phase 10 Convergence Assessment completed 2026-12-01_
+_Feature_: Reader Access Session Management (Spec 006)
+_Branch_: `feat/reader-access-spec-006-completion`
+_Three gap-closure tasks appended; ready for /speckit-implement_

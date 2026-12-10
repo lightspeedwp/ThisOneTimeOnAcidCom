@@ -179,7 +179,7 @@
 
 ---
 
-## User Scenarios & Testing *(cascade-focused)*
+## User Scenarios & Testing _(cascade-focused)_
 
 ### Scenario 1 - 100 Concurrent Readers at Launch
 
@@ -228,7 +228,7 @@
 
 ---
 
-## Requirements *(cascade-derived)*
+## Requirements _(cascade-derived)_
 
 ### Functional Requirements
 
@@ -256,7 +256,7 @@
 
 ---
 
-## Success Criteria *(cascade-focused)*
+## Success Criteria _(cascade-focused)_
 
 - ✅ Specs 005–007 locked decisions clearly traced to Spec 008 performance requirements
 - ✅ Netlify Blobs storage strategy documents concurrency, TTL, and cleanup
@@ -313,11 +313,11 @@
 
 ---
 
-*Specification cascade documented 2026-12-03*
+_Specification cascade documented 2026-12-03_
 <<<<<<< HEAD
-*Owner decisions confirmed 2026-12-04*
-*Status: Ready for Implementation*
-*Next: Proceed to plan.md review, then task breakdown and implementation Phase 1*
+_Owner decisions confirmed 2026-12-04_
+_Status: Ready for Implementation_
+_Next: Proceed to plan.md review, then task breakdown and implementation Phase 1_
 =======
-*Status: Draft - awaiting clarification and decision authorization*
+_Status: Draft - awaiting clarification and decision authorization_
 >>>>>>> origin/main

@@ -1,7 +1,7 @@
 # Phase 2a: Admin UI Foundation
 
-**Branch**: `feat/media-library-phase2a-setup`  
-**Status**: ✅ Complete  
+**Branch**: `feat/media-library-phase2a-setup`
+**Status**: ✅ Complete
 **Date**: 2026-12-02
 
 ## Overview
@@ -114,7 +114,7 @@ src/app/admin/
 │   ├── AdminLayout.test.tsx      # T010 tests (Phase 2b)
 │   └── ...
 └── index.ts                      # Barrel export
-```text
+```
 
 ## Testing
 
@@ -205,8 +205,8 @@ Before merging Phase 2a to main:
 
 ## Sign-Off
 
-**Completed by**: Claude Haiku 4.5  
-**Session**: https://claude.ai/code/session_01CADHZfmeRSnoKFhvsaL5vx  
+**Completed by**: Claude Haiku 4.5
+**Session**: https://claude.ai/code/session_01CADHZfmeRSnoKFhvsaL5vx
 **Date**: 2026-12-02
 
 ---

@@ -23,7 +23,7 @@
 ```text
 M2.1 (CSS Audit) → M2.3A & M2.3B (Parallel) → M2.4 (Integration) → Merge
        Week 1           Weeks 2-4                    Week 5
-```text
+```
 
 **Key Insight:** M2.1 blocks both M2.3A and M2.3B, but once complete (Dec 15), teams work independently until M2.4 integration.
 
@@ -43,10 +43,10 @@ Establish CSS migration patterns, tokens, and baseline. Both teams depend on Pha
 
 | Task | Description | Files | Hours | Deadline |
 |------|-------------|-------|-------|----------|
-| **1.1** | Audit existing CSS | `src/**/*.css`, `src/**/*.scss` | 4–5h | Dec 11 |
+| **1.1** | Audit existing CSS | `src/*_/_.css`, `src/*_/_.scss` | 4–5h | Dec 11 |
 | **1.2** | Map old CSS → design tokens | Create migration matrix | 3–4h | Dec 12 |
 | **1.3** | Update global styles | `src/styles/global.css`, `src/styles/index.scss` | 4–5h | Dec 13 |
-| **1.4** | Update component base styles | `src/styles/_*.scss` files | 5–6h | Dec 14 |
+| *_1.4__ | Update component base styles | `src/styles/__.scss` files | 5–6h | Dec 14 |
 | **1.5** | Create migration guide | `MIGRATION.md` (patterns, anti-patterns, gotchas) | 2–3h | Dec 15 |
 | **1.6** | Test & validate | Run `npm run lint:css` + visual regression | 1–2h | Dec 15 |
 
@@ -78,10 +78,10 @@ Establish CSS migration patterns, tokens, and baseline. Both teams depend on Pha
 
 | Task | Description | Files | Hours | Deadline |
 |------|-------------|-------|-------|----------|
-| **2.1** | Audit legal pages CSS | `src/app/components/pages/book-site/Privacy*.tsx` + others | 2–3h | Dec 11 |
+| *_2.1__ | Audit legal pages CSS | `src/app/components/pages/book-site/Privacy_.tsx` + others | 2–3h | Dec 11 |
 | **2.2** | Migrate PrivacyPage (book-site) | `src/app/components/pages/book-site/PrivacyPage.tsx` | 2–3h | Dec 12 |
 | **2.3** | Migrate TermsPage (book-site) | `src/app/components/pages/book-site/TermsPage.tsx` | 2–3h | Dec 13 |
-| **2.4** | Migrate legal/* pages | `src/app/components/pages/legal/*.tsx` (3 pages) | 4–5h | Dec 14 |
+| *_2.4__ | Migrate legal/_ pages | `src/app/components/pages/legal/*.tsx` (3 pages) | 4–5h | Dec 14 |
 | **2.5** | Test & validate | Responsive on 4 breakpoints + WCAG audit | 1–2h | Dec 15 |
 
 **Deliverables:**
@@ -453,7 +453,7 @@ M2.4 (Integration & QA)
   ├─ Depends on: M2.3A + M2.3B complete
   ├─ Joint effort (both teams)
   └─ Outputs: Merged main, v2.0.0 tag
-```text
+```
 
 **Critical Path:** M2.1 → M2.3A & M2.3B (parallel) → M2.4 → Merge
 
@@ -615,7 +615,7 @@ M2.4 (Integration & QA)
 **M2.3A (Tier 1 Pages):**
 - 15 pages in `src/app/components/pages/` (book-site, home, about, legal)
 - 0 CSS files (pages use inline styles or CSS modules)
-- Related test files (`*.test.ts`, `*.spec.ts`)
+- Related test files (`_.test.ts`, `_.spec.ts`)
 
 **M2.3B (Tier 2 Pages):**
 - 25–30 pages in `src/app/components/pages/` (blog, portfolio, podcasts, videos, etc.)

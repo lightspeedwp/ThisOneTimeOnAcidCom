@@ -7,10 +7,10 @@ owner: "@ashley"
 
 # Specification 001 — Archival & Closure
 
-**Feature**: TOA-241 – Repository Governance Layout & Agentic Workflows  
-**Status**: ✅ **ARCHIVED — All 9 phases delivered; full governance infrastructure in place**  
-**Delivery Date**: 2026-10-25 (Phase 9 completion)  
-**Formal Closure Date**: 2026-12-02  
+**Feature**: TOA-241 – Repository Governance Layout & Agentic Workflows
+**Status**: ✅ **ARCHIVED — All 9 phases delivered; full governance infrastructure in place**
+**Delivery Date**: 2026-10-25 (Phase 9 completion)
+**Formal Closure Date**: 2026-12-02
 **Owner Sign-Off**: @ashley (2026-10-25)
 
 ---
@@ -212,14 +212,14 @@ All critical path work is complete. Remaining 4 unchecked tasks are GitHub UI ma
 
 ## Sign-Off
 
-**Specification Owner**: @ashley  
-**Delivery Lead**: Claude Haiku 4.5  
-**Delivery Date**: 2026-10-25  
+**Specification Owner**: @ashley
+**Delivery Lead**: Claude Haiku 4.5
+**Delivery Date**: 2026-10-25
 **Formal Archival**: 2026-12-02
 
 **Status**: ✅ **FULLY DELIVERED — Ready for archive**
 
 ---
 
-*Specification 001 successfully closed off. All governance infrastructure is production-live. Next spec can proceed with confidence.*
+_Specification 001 successfully closed off. All governance infrastructure is production-live. Next spec can proceed with confidence._
 

@@ -1,9 +1,9 @@
 # Spec 009 Task: Update Design Guidelines for Token Enforcement
 
-**Spec:** SASS/CSS Token Enforcement & Compliance  
-**Task:** Document and update design guidelines aligned with token naming strategy  
-**Timeline:** Phase 2a (Weeks 5–10, parallel to Phase 1 completion)  
-**Branch Strategy:** `docs/spec-009-design-guidelines-tokens`  
+**Spec:** SASS/CSS Token Enforcement & Compliance
+**Task:** Document and update design guidelines aligned with token naming strategy
+**Timeline:** Phase 2a (Weeks 5–10, parallel to Phase 1 completion)
+**Branch Strategy:** `docs/spec-009-design-guidelines-tokens`
 **Output:** `src/styles/GUIDELINES.md` + updates to `src/styles/NAMING.md`
 
 ---
@@ -75,11 +75,11 @@ Document font families, sizes, weights, line-heights:
 - `$typography-size-xs` through `$typography-size-6xl`
 - Rendered examples at each size
 - Responsive scaling per breakpoint:
-  ```text
+```text
   Desktop:  48px H1
   Tablet:   36px H1
   Mobile:   28px H1
-  ```
+```
 
 **Font Weights (4)**
 - 400 (normal), 500 (medium), 600 (semibold), 700 (bold)
@@ -100,11 +100,11 @@ Document drop shadows and accent glows:
 - `$shadow-sm` → Small subtle shadow (cards)
   - Value: `0 1px 2px rgba(0, 0, 0, 0.05)`
   - Usage: Minimal elevation
-  
+
 - `$shadow-focus` → Focus outline shadow
   - Value & visual showing focus state
   - Accessibility: high contrast for visibility
-  
+
 - `$shadow-accent-primary` → Magenta glow
   - Used for focus indicators on dark backgrounds
   - Value: `0 0 20px rgba(255, 20, 147, 0.4)`
@@ -151,7 +151,7 @@ Layering Stack (documentation):
   $z-index-modal: 2000         (Modal dialog)
   $z-index-popover: 3000       (Popovers)
   $z-index-tooltip: 4000       (Tooltips)
-```text
+```
 
 ---
 
@@ -164,9 +164,9 @@ Each token section should include:
 ```markdown
 #### $color-accent-primary
 
-**Purpose:** Primary action color used for buttons, links, and focus states  
-**Value:** #FF1493  
-**Category:** Color → Semantic → Accent  
+**Purpose:** Primary action color used for buttons, links, and focus states
+**Value:** #FF1493
+**Category:** Color → Semantic → Accent
 
 **Visual Swatch**
 [Color box showing #FF1493]
@@ -189,11 +189,11 @@ Each token section should include:
 .button-primary {
   background-color: $color-accent-primary;
   color: $color-text-primary;
-  
+
   &:hover {
     background-color: $color-accent-primary-hover;
   }
-  
+
   &:focus {
     outline: 2px solid $color-accent-primary-focus;
   }
@@ -204,7 +204,7 @@ Each token section should include:
 - $color-accent-primary-hover
 - $color-accent-primary-active
 - $color-accent-primary-focus
-```text
+```
 
 ---
 
@@ -228,11 +228,11 @@ Tokens scale with breakpoints:
 \`\`\`scss
 .section {
   padding: $spacing-16; // Mobile first
-  
+
   @media (min-width: 768px) {
     padding: $spacing-24; // Tablet
   }
-  
+
   @media (min-width: 1024px) {
     padding: $spacing-40; // Desktop
   }
@@ -243,11 +243,11 @@ Tokens scale with breakpoints:
 \`\`\`scss
 :root {
   --section-padding: #{$spacing-16};
-  
+
   @media (min-width: 768px) {
     --section-padding: #{$spacing-24};
   }
-  
+
   @media (min-width: 1024px) {
     --section-padding: #{$spacing-40};
   }
@@ -257,7 +257,7 @@ Tokens scale with breakpoints:
   padding: var(--section-padding);
 }
 \`\`\`
-```text
+```
 
 ---
 
@@ -276,7 +276,7 @@ Document how to migrate from hardcoded values:
   font-weight: 700;
   transition: background-color 200ms ease-in-out;
 }
-```text
+```
 
 ### **After (New Tokens)**
 ```scss
@@ -289,7 +289,7 @@ Document how to migrate from hardcoded values:
   font-weight: $typography-weight-bold;
   transition: background-color $transition-duration-normal $transition-easing-in-out;
 }
-```text
+```
 
 **Migration steps for each file:**
 1. Identify hardcoded values (colors, spacing, typography)
@@ -366,7 +366,7 @@ $color-accent-primary: #FF1493; ✅ Pass
 npm run lint:styles    # Check all SCSS files
 npm run lint:styles:fix # Auto-fix violations
 \`\`\`
-```text
+```
 
 ### **IDE Autocomplete**
 ```markdown
@@ -380,7 +380,7 @@ VS Code automatically suggests tokens in SCSS files:
 4. Click to insert token
 
 **Configuration:** `src/styles/_tokens.scss` exports all tokens for IDE discovery.
-```text
+```
 
 ---
 
@@ -405,13 +405,13 @@ src/styles/
 ├── GUIDELINES-DOCUMENTATION-PROMPT.md  ← This prompt
 └── checklists/
     └── quality-validation.md
-```text
+```
 
 ---
 
 ## 🚀 Branch & PR Strategy
 
-**Branch Name:** `docs/spec-009-design-guidelines-tokens`  
+**Branch Name:** `docs/spec-009-design-guidelines-tokens`
 **Validation:** `npm run validate:branch-name -- --branch docs/spec-009-design-guidelines-tokens`
 
 **PR Title:** "docs: Add design guidelines for 116 design tokens (Spec 009 Phase 2a)"
@@ -448,7 +448,7 @@ Spec 008 defines the token naming convention. Spec 009 Phase 2a needs comprehens
 - [ ] No broken links in documentation
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
-```text
+```
 
 ---
 
@@ -489,8 +489,8 @@ Spec 008 defines the token naming convention. Spec 009 Phase 2a needs comprehens
 
 ---
 
-**Task Owner:** @ashley  
-**Start:** Phase 2a (Week 5+)  
-**Deadline:** Phase 2a end (Week 10)  
+**Task Owner:** @ashley
+**Start:** Phase 2a (Week 5+)
+**Deadline:** Phase 2a end (Week 10)
 **Status:** 📋 Specification Ready
 

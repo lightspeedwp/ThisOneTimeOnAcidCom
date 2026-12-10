@@ -1,9 +1,9 @@
 # Specification 008: SASS Design System Migration
 
-**Status:** Draft  
-**Owner:** @ashley  
-**Created:** 2026-12-02  
-**Branch:** `feat/sass-design-system-migration`  
+**Status:** Draft
+**Owner:** @ashley
+**Created:** 2026-12-02
+**Branch:** `feat/sass-design-system-migration`
 **Spec ID:** 008-sass-design-system-migration
 
 ---
@@ -16,7 +16,7 @@ Migrate ThisOneTimeOnAcidCom's CSS to SASS/SCSS with strict design system govern
 
 ## Vision & Goals
 
-**Vision:**  
+**Vision:**
 Align the GitHub codebase design with the live production site while establishing a single source of truth for design tokens (colors, spacing, typography, shadows) where the design system is **enforced at build time**, not maintained by hand.
 
 **Goals:**
@@ -202,25 +202,25 @@ Align the GitHub codebase design with the live production site while establishin
 
 ### Assumptions
 
-1. ✅ **Build Tool: Vite 8.3.4**  
+1. ✅ **Build Tool: Vite 8.3.4**
    Project uses Vite with native SCSS support via `sass` package (zero config needed).
 
-2. ✅ **CSS Framework: Tailwind CSS 4.1.12**  
+2. ✅ **CSS Framework: Tailwind CSS 4.1.12**
    Project uses Tailwind utilities; custom CSS in `default-shadcn-theme.css` overrides/extends Tailwind.
 
-3. ✅ **shadcn/ui theme is canonical:**  
+3. ✅ **shadcn/ui theme is canonical:**
    We'll extract all color values from current `default-shadcn-theme.css` as-is; no redesign.
 
-4. **No breaking changes to component API:**  
+4. **No breaking changes to component API:**
    CSS changes are internal; component props, classes, and HTML remain unchanged.
 
-5. **stylelint available:**  
+5. **stylelint available:**
    Project can use stylelint for governance rules (token usage enforcement).
 
-6. ✅ **React 19.3.1 + Radix UI components:**  
+6. ✅ **React 19.3.1 + Radix UI components:**
    Project uses modern component libraries; CSS is applied via Tailwind + custom CSS variables.
 
-7. **Figma not currently in sync:**  
+7. **Figma not currently in sync:**
    Per CLAUDE.md, Figma Make was withdrawn (spec T011); this spec focuses on codebase governance only.
 
 ### Dependencies
@@ -258,7 +258,7 @@ src/styles/
 ├── components/            ← Component-specific styles (future)
 ├── default-shadcn-theme.scss  ← Compiled from tokens
 └── README.md              ← Token documentation
-```text
+```
 
 ### Token File Example Structure
 
@@ -287,7 +287,7 @@ $font-size-base: 1rem;
 $shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
 $shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
 // ...
-```text
+```
 
 ### Implementation Phases
 
@@ -363,24 +363,24 @@ $shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
 
 ## Decisions (Clarified)
 
-1. ✅ **SASS Compiler:** Use `sass` (Dart implementation)  
+1. ✅ **SASS Compiler:** Use `sass` (Dart implementation)
    - Vite natively supports SCSS via `sass` package
    - `node-sass` is deprecated; `sass` is official and actively maintained
    - No additional Vite configuration needed
    - See `clarifications.md` for full analysis
 
-2. ✅ **Token Format for JavaScript:** Yes, Phase 2 feature  
+2. ✅ **Token Format for JavaScript:** Yes, Phase 2 feature
    - **MVP (Phase 1):** SCSS variables only; CSS custom properties at runtime
    - **Phase 2+:** Export tokens as TypeScript constants for Figma Make, React, docs
    - Improves developer experience; not critical for initial launch
    - See `clarifications.md` for implementation approach
 
-3. ✅ **Component-Level Styles:** Global SCSS in Phase 1; modularize in Phase 2+  
+3. ✅ **Component-Level Styles:** Global SCSS in Phase 1; modularize in Phase 2+
    - **MVP (Phase 1):** Migrate existing CSS → global `_tokens.scss` and helpers
    - **Phase 2+:** Introduce component-scoped SCSS modules for better organization
    - Simpler initial migration; cleaner architecture follows after stabilization
 
-4. ✅ **Deprecation Process:** Comment-based with migration guide  
+4. ✅ **Deprecation Process:** Comment-based with migration guide
    - Mark deprecated tokens with `@deprecated` comment + reason + removal date
    - Provide replacement token name in every deprecation
    - Create `DEPRECATIONS.md` with migration guide for developers
@@ -413,8 +413,8 @@ $shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
 
 ### A. Current CSS File Audit
 
-**Location:** `src/styles/default-shadcn-theme.css`  
-**Responsibility:** Extract color, spacing, typography values to `_tokens.scss`  
+**Location:** `src/styles/default-shadcn-theme.css`
+**Responsibility:** Extract color, spacing, typography values to `_tokens.scss`
 **Output:** Token inventory with all current values
 
 ### B. SASS Compiler Compatibility
@@ -435,6 +435,6 @@ $shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
 
 ---
 
-**Specification Version:** 1.0  
-**Last Updated:** 2026-12-02  
+**Specification Version:** 1.0
+**Last Updated:** 2026-12-02
 **Next Review:** After `/speckit-clarify` completion

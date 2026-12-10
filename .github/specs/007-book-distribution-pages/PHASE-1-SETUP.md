@@ -1,8 +1,8 @@
 # Phase 1: Infrastructure Setup — Book Distribution Pages (Spec 007)
 
-**Branch**: `task/book-distribution-setup`  
-**Tasks**: T001–T004 (Setup & Configuration)  
-**Status**: In Progress  
+**Branch**: `task/book-distribution-setup`
+**Tasks**: T001–T004 (Setup & Configuration)
+**Status**: In Progress
 **Date Started**: 2026-12-01
 
 ## Overview
@@ -77,7 +77,7 @@ src/
 │
 └── hooks/
     └── useSessionAuth.ts             # (T010) Session validation hook
-```text
+```
 
 ## Environment Setup (T002)
 
@@ -87,7 +87,7 @@ Add to `.env`:
 # Mailgun configuration
 MAILGUN_API_KEY=your_mailgun_api_key
 MAILGUN_DOMAIN=your_mailgun_domain  # e.g., mg.thisonetimeonacid.com
-```text
+```
 
 **Sources**:
 - API Key: Mailgun dashboard → API Keys
@@ -118,6 +118,6 @@ MAILGUN_DOMAIN=your_mailgun_domain  # e.g., mg.thisonetimeonacid.com
 
 ---
 
-**Branch**: `task/book-distribution-setup`  
-**Last Updated**: 2026-12-01  
+**Branch**: `task/book-distribution-setup`
+**Last Updated**: 2026-12-01
 **Status**: Phase 1 In Progress

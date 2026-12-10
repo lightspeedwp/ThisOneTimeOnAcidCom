@@ -1,7 +1,7 @@
 # Migration Path — Specification 010
 
-**Status:** 📋 Phase 2 — Ready for Phases 3–5 Execution  
-**Created:** 2026-12-09  
+**Status:** 📋 Phase 2 — Ready for Phases 3–5 Execution
+**Created:** 2026-12-09
 **Last Updated:** 2026-12-09
 
 ---
@@ -34,7 +34,7 @@ This document outlines the step-by-step migration path from WordPress-prefixed C
 ### Phase 2: Create Alias Layer & Migration Path 🔄
 **Status:** IN PROGRESS
 
-**Timeline:** Week 2 (Dec 16–22, 2026)  
+**Timeline:** Week 2 (Dec 16–22, 2026)
 **Effort:** 4 hours
 
 #### Task 2.1: Create Backward-Compatible Alias Layer
@@ -54,33 +54,33 @@ Build alias layer that maps:
    ═══════════════════════════════════════════════ */
 
 :root {
-  /* COLOR ALIASES */
+  /_ COLOR ALIASES _/
   --color-neon-pink: var(--wp--preset--color--neon-pink);
   --color-neon-yellow: var(--wp--preset--color--neon-yellow);
   --color-neon-magenta: var(--wp--preset--color--neon-magenta);
   --color-uv-violet: var(--wp--preset--color--uv-violet);
   --color-dark-purple: var(--wp--preset--color--dark-purple);
   --color-dark-charcoal: var(--wp--preset--color--dark-charcoal);
-  /* ... rest of colors ... */
+  /_ ... rest of colors ... _/
 
-  /* SPACING ALIASES */
-  --spacing-xs: var(--wp--preset--spacing--10);     /* 0.5rem (8px) */
-  --spacing-sm: var(--wp--preset--spacing--20);     /* 1rem (16px) */
-  --spacing-md: var(--wp--preset--spacing--30);     /* 1.5rem (24px) */
-  --spacing-lg: var(--wp--preset--spacing--40);     /* 2rem (32px) */
-  --spacing-xl: var(--wp--preset--spacing--50);     /* 2.5rem (40px) */
-  /* ... rest of spacing ... */
+  /_ SPACING ALIASES _/
+  --spacing-xs: var(--wp--preset--spacing--10);     /_ 0.5rem (8px) _/
+  --spacing-sm: var(--wp--preset--spacing--20);     /_ 1rem (16px) _/
+  --spacing-md: var(--wp--preset--spacing--30);     /_ 1.5rem (24px) _/
+  --spacing-lg: var(--wp--preset--spacing--40);     /_ 2rem (32px) _/
+  --spacing-xl: var(--wp--preset--spacing--50);     /_ 2.5rem (40px) _/
+  /_ ... rest of spacing ... _/
 
-  /* TYPOGRAPHY ALIASES */
-  --font-size-xs: var(--wp--preset--font-size--100);   /* 12px */
-  --font-size-sm: var(--wp--preset--font-size--200);   /* 14px */
-  --font-size-base: var(--wp--preset--font-size--300); /* 16px */
-  --font-size-lg: var(--wp--preset--font-size--400);   /* 18px */
-  /* ... rest of typography ... */
-  
-  /* ... other categories: shadows, radius, z-index, gradients ... */
+  /_ TYPOGRAPHY ALIASES _/
+  --font-size-xs: var(--wp--preset--font-size--100);   /_ 12px _/
+  --font-size-sm: var(--wp--preset--font-size--200);   /_ 14px _/
+  --font-size-base: var(--wp--preset--font-size--300); /_ 16px _/
+  --font-size-lg: var(--wp--preset--font-size--400);   /_ 18px _/
+  /_ ... rest of typography ... _/
+
+  /_ ... other categories: shadows, radius, z-index, gradients ... _/
 }
-```text
+```
 
 **Success Criteria:**
 - ✅ All 1,255+ CSS variables mapped to semantic names
@@ -173,7 +173,7 @@ git checkout HEAD -- src/styles/blocks/
 git checkout HEAD -- src/styles/components/
 git checkout HEAD -- src/styles/themes/
 # (Keep _globals.scss with alias layer intact)
-```text
+```
 
 **Alias Layer Survival:**
 - Alias layer in `_globals.scss` remains UNCHANGED during rollback
@@ -260,16 +260,16 @@ git checkout HEAD -- src/styles/themes/
 
 ## Questions & Answers
 
-**Q: What if a component uses both old and new variable names?**  
+**Q: What if a component uses both old and new variable names?**
 A: Both work! The alias layer ensures old names still reference the new values. Update at your own pace during Phase 3–5.
 
-**Q: Can I migrate individual files before Phase 3 officially starts?**  
+**Q: Can I migrate individual files before Phase 3 officially starts?**
 A: Yes, once Phase 2 is complete and alias layer is live. The alias layer provides the safety net.
 
-**Q: What happens to the alias layer in v2.0.0?**  
+**Q: What happens to the alias layer in v2.0.0?**
 A: Optional. Can be removed in v2.0.0 (breaking change) or kept for backward compatibility. Decision to be made in Phase 5.
 
-**Q: How long does visual regression testing take?**  
+**Q: How long does visual regression testing take?**
 A: Approximately 2–3 hours for 8 core pages. Part of Phase 5.
 
 ---
@@ -294,8 +294,8 @@ A: Approximately 2–3 hours for 8 core pages. Part of Phase 5.
 
 ---
 
-**Prepared by:** Ash Shaw  
-**Specification:** Spec 010 — Remove WordPress CSS Prefixes & Modernize Token System  
+**Prepared by:** Ash Shaw
+**Specification:** Spec 010 — Remove WordPress CSS Prefixes & Modernize Token System
 **Status:** Phase 2 — In Progress
 
 ---

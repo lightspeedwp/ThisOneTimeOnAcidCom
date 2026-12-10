@@ -1,7 +1,7 @@
 # Spec 006: Reader Experience & Engagement — Decision Capture
 
-> **Status:** Awaiting scope confirmation + Spec 005 decision cascade  
-> **Due:** Week 3 Q1 2027 (after Spec 005 locked)  
+> **Status:** Awaiting scope confirmation + Spec 005 decision cascade
+> **Due:** Week 3 Q1 2027 (after Spec 005 locked)
 > **Dependencies:** Spec 005 decisions
 
 ---
@@ -78,4 +78,4 @@ Once scope is confirmed, decisions will include:
 
 **Status:** 🔴 Awaiting Spec 005 decisions before proceeding.
 
-*Created: 2026-12-03 | Last updated: 2026-12-03*
+_Created: 2026-12-03 | Last updated: 2026-12-03_

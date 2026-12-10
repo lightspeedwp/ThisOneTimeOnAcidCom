@@ -1,7 +1,7 @@
 # Spec 005: Reader Access — Decision Capture
 
-> **Status:** Awaiting Ash's approval  
-> **Due:** Week 2 Q1 2027  
+> **Status:** Awaiting Ash's approval
+> **Due:** Week 2 Q1 2027
 > **Reviewer:** Ashley Shaw (ashley@lightspeedwp.agency)
 
 ---
@@ -21,8 +21,8 @@ This document captures 5 core decisions required to finalize Spec 005: Reader Ac
 
 ## **Decision 5.1: Authentication Model**
 
-**Category:** Security & UX  
-**Impact:** Highest (gates all reader features)  
+**Category:** Security & UX
+**Impact:** Highest (gates all reader features)
 **Complexity:** Low–High depending on option
 
 ### Options
@@ -43,20 +43,20 @@ This document captures 5 core decisions required to finalize Spec 005: Reader Ac
 - [ ] Enterprise SSO
 - [ ] Other: ________________
 
-**Approval Date:** ___________  
+**Approval Date:** ___________
 **Ash Signature:** ___________
 
 **Rationale for choice:**
 ```text
 [Ash: explain your decision and any constraints]
-```text
+```
 
 ---
 
 ## **Decision 5.2: Role-Based Access Control (RBAC) Model**
 
-**Category:** Architecture & Governance  
-**Impact:** High (shapes permission system for all specs)  
+**Category:** Architecture & Governance
+**Impact:** High (shapes permission system for all specs)
 **Complexity:** Low–High depending on option
 
 ### Options
@@ -93,7 +93,7 @@ This document captures 5 core decisions required to finalize Spec 005: Reader Ac
   - Manage users, roles, settings
   - View analytics dashboard
   - Configure DRM, pricing, policies
-```text
+```
 
 ### Decision Framework
 
@@ -103,13 +103,13 @@ This document captures 5 core decisions required to finalize Spec 005: Reader Ac
 - [ ] Fine-grained (8+ roles)
 - [ ] Custom (describe): ________________
 
-**Approval Date:** ___________  
+**Approval Date:** ___________
 **Ash Signature:** ___________
 
 **Rationale for choice:**
 ```text
 [Ash: explain your decision]
-```text
+```
 
 **Note on Spec 006–007:** This role model may expand in Spec 006 (add "Editor" for collaborative drafting) or Spec 007 (add "TeamAdmin" for workspace management).
 
@@ -117,8 +117,8 @@ This document captures 5 core decisions required to finalize Spec 005: Reader Ac
 
 ## **Decision 5.3: Content Protection & DRM**
 
-**Category:** IP Protection & Compliance  
-**Impact:** Medium (affects download/sharing policies & legal risk)  
+**Category:** IP Protection & Compliance
+**Impact:** Medium (affects download/sharing policies & legal risk)
 **Complexity:** Minimal–High depending on option
 
 ### Options
@@ -163,25 +163,25 @@ This document captures 5 core decisions required to finalize Spec 005: Reader Ac
 - [ ] API Tokens + Session Tracking
 - [ ] Other: ________________
 
-**Approval Date:** ___________  
+**Approval Date:** ___________
 **Ash Signature:** ___________
 
 **Rationale for choice:**
 ```text
 [Ash: explain your decision & any IP/legal constraints]
-```text
+```
 
 **IP/Legal Concerns?**
 ```text
 [Ash: note any specific content protection concerns]
-```text
+```
 
 ---
 
 ## **Decision 5.4: Subscription & Monetization Model**
 
-**Category:** Business & Revenue  
-**Impact:** Critical (revenue driver, shapes reader funnel)  
+**Category:** Business & Revenue
+**Impact:** Critical (revenue driver, shapes reader funnel)
 **Complexity:** Minimal (MVP)–Very High (later phases)
 
 ### Options for Spec 005
@@ -214,13 +214,13 @@ If you choose "Free → Freemium," which paywall model?
 - [ ] Free trial → Subscription (lock model in Spec 006)
 - [ ] Other: ________________
 
-**Approval Date:** ___________  
+**Approval Date:** ___________
 **Ash Signature:** ___________
 
 **Rationale for choice:**
 ```text
 [Ash: explain your decision & revenue expectations]
-```text
+```
 
 **If choosing Freemium/Subscription:**
 
@@ -234,14 +234,14 @@ Preferred paywall model for Spec 006:
 **Revenue target?**
 ```text
 [Ash: monthly revenue expectations? user targets?]
-```text
+```
 
 ---
 
 ## **Decision 5.5: Comment System Architecture**
 
-**Category:** Features & Moderation  
-**Impact:** Medium (engagement driver, moderation overhead)  
+**Category:** Features & Moderation
+**Impact:** Medium (engagement driver, moderation overhead)
 **Complexity:** Low–High depending on option
 
 ### Options
@@ -279,18 +279,18 @@ Preferred paywall model for Spec 006:
 - [ ] Auto-filter + flagging
 - [ ] Other: ________________
 
-**Approval Date:** ___________  
+**Approval Date:** ___________
 **Ash Signature:** ___________
 
 **Rationale for choice:**
 ```text
 [Ash: explain your decision & moderation capacity]
-```text
+```
 
 **Moderation Capacity?**
 ```text
 [Ash: how much moderation can you handle? Is Spec 006 adding moderators?]
-```text
+```
 
 ---
 
@@ -317,7 +317,7 @@ Spec 005 (Reader Access)
   ├─ Monetization → Spec 006 (freemium pricing model)
   ├─ Comments → Spec 007 (collaborative annotations)
   └─ All → Spec 008 (analytics & moderation dashboard)
-```text
+```
 
 ---
 
@@ -338,5 +338,5 @@ Spec 005 (Reader Access)
 
 ---
 
-*Last updated: 2026-12-03*  
-*Created by: Claude Haiku 4.5*
+_Last updated: 2026-12-03_
+_Created by: Claude Haiku 4.5_

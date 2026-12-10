@@ -65,7 +65,7 @@ REACTIVATION (new verification after expiry)
   → Action: Create new session with new sessionId
   → State: active (previous session not reused)
   → Rationale: Security; avoids token-reuse attacks
-```txt
+```
 
 ### Relationships
 
@@ -133,7 +133,7 @@ Sessions are stored in Netlify Blobs using consistent strong-write mode.
 
 ```txt
 key = "session:${email}:${deviceId}"
-```txt
+```
 
 Composite key ensures one active session per device per reader.
 
@@ -151,7 +151,7 @@ Composite key ensures one active session per device per reader.
   "status": "active",
   "chapterId": "01-part-1"
 }
-```txt
+```
 
 ### Consistency Guarantees
 
@@ -252,7 +252,7 @@ Initial schema with:
       ↓
    [Reader Logs Out Immediately]
    → 401 response on next request
-```txt
+```
 
 ---
 

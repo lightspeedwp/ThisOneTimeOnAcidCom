@@ -291,7 +291,7 @@ Spec 005 (Reader Access)        Spec 006 (Session Management)
    Phase 2 UX Refinement (5–6 weeks) ← Personalization Layer (Spec 006.2)
       ↓
    Phase 3 Premium (Q2–Q3 2027) ← Freemium Paywall (Future Spec X)
-```text
+```
 
 ---
 
@@ -381,7 +381,7 @@ Week 11–15: Phase 2.1–2.4 (UX & Discovery) [optional for MVP ship]
 PHASE 2 COMPLETE: End of Week 15
 
 Future:     Phase 3 (Premium, deferred)
-```text
+```
 
 **MVP Ship Target**: End of Week 10 (10 weeks from Phase 1 start)
 
@@ -408,6 +408,6 @@ Future:     Phase 3 (Premium, deferred)
 
 ---
 
-*Implementation plan prepared by Claude Haiku 4.5*  
-*Created: 2026-12-04*  
-*Status: Ready for owner approval and task decomposition*
+_Implementation plan prepared by Claude Haiku 4.5_
+_Created: 2026-12-04_
+_Status: Ready for owner approval and task decomposition_

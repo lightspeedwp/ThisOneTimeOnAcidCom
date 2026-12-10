@@ -1,8 +1,8 @@
 # Spec 006: Reader Session Management
 
-**Status:** 📋 Draft  
-**Linked Spec:** [Spec 005: Reader Recovery](../005-reader-recovery/spec.md)  
-**Locked Decision Reference:** [Q5: Recovery Start Event](../005-reader-recovery/decisions.md#q5-recovery-start-event-for-30-day-timer)  
+**Status:** 📋 Draft
+**Linked Spec:** [Spec 005: Reader Recovery](../005-reader-recovery/spec.md)
+**Locked Decision Reference:** [Q5: Recovery Start Event](../005-reader-recovery/decisions.md#q5-recovery-start-event-for-30-day-timer)
 **Target Timeline:** Q1 2027 (Phase 1 & 2)
 
 ---
@@ -129,7 +129,7 @@ Implement **time-bound session management** for reader access. Sessions expire 3
   last_accessed: ISO8601;       // for analytics only, not for expiry
   status: 'active' | 'expired' | 'revoked';
 }
-```text
+```
 
 ### Session Lifecycle
 ```text
@@ -138,7 +138,7 @@ Recovery → Session Created (recovery_timestamp)
          → Session Expired (time >= expiry)
          → Redirect to Recovery Flow
          → New Session Created (new recovery_timestamp)
-```text
+```
 
 ### Expiry Check Logic
 ```python
@@ -149,7 +149,7 @@ access_session(session_id):
     redirect to recovery flow
   else:
     allow access (no timestamp update)
-```text
+```
 
 ---
 
@@ -181,4 +181,4 @@ access_session(session_id):
 
 ---
 
-*Draft specification for Spec 006. Awaiting Ash's approval of Spec 005 decisions before detailed planning.*
+_Draft specification for Spec 006. Awaiting Ash's approval of Spec 005 decisions before detailed planning._

@@ -19,7 +19,7 @@ This guide contains runnable validation scenarios that prove each P1/P2 feature 
 npm install
 npm run dev
 # Server runs on http://localhost:5173
-```text
+```
 
 ---
 
@@ -87,7 +87,7 @@ npm run dev
 # Check Mailgun event logs
 curl -s --user "api:$MAILGUN_API_KEY" \
   "https://api.mailgun.net/v3/[DOMAIN]/events?event=accepted" | jq '.items[0]'
-```text
+```
 
 ---
 
@@ -106,11 +106,11 @@ curl -s --user "api:$MAILGUN_API_KEY" \
 1. Click verification link in email (or extract and manually navigate)
 2. **Expected Result 1:** Page loads `/ebook` (or intermediate verification page)
 3. **Expected Result 2:** localStorage shows `toa_session_token` populated:
-   ```javascript
+```javascript
    // In DevTools console:
    localStorage.getItem('toa_session_token')
    // Should output: "a1b2c3d4e5f6..." (32+ char hex string)
-   ```
+```
 4. **Expected Result 3:** Subscriber status changed to `active` in database
 5. **Expected Result 4:** Reader Session created with 30-day expiry
 
@@ -127,7 +127,7 @@ curl -s --user "api:$MAILGUN_API_KEY" \
 # Verify subscriber status in database
 curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@example.com \
   -H "Authorization: Bearer $ADMIN_TOKEN" | jq '.[] | {email, status, verified_at}'
-```text
+```
 
 ---
 
@@ -280,10 +280,10 @@ curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@ex
 1. Click "Bookmark" button (or star icon)
 2. **Expected Result 1:** Visual feedback (button color changes, icon fills)
 3. **Expected Result 2:** Bookmark stored in localStorage:
-   ```javascript
+```javascript
    JSON.parse(localStorage.getItem('toa_bookmarks'))
    // Expected: [{chapter_id: 3, title: "...", created_at: "..."}]
-   ```
+```
 4. Navigate to Chapter 5, click Bookmark
 5. **Expected Result 3:** localStorage now contains 2 bookmarks
 6. Navigate to different chapter, click Bookmark
@@ -333,10 +333,10 @@ curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@ex
    - All UI elements (buttons, links) adapt to dark theme
    - No flickering or FOUC (Flash of Unstyled Content)
 4. **Expected Result 2:** Preference stored in localStorage:
-   ```javascript
+```javascript
    localStorage.getItem('toa_theme')
    // Expected: "dark"
-   ```
+```
 5. Refresh page
 6. **Expected Result 3:** Dark theme persists (no flash of light mode)
 7. Toggle back to light mode
@@ -367,17 +367,17 @@ curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@ex
 
 **Steps:**
 1. Reading progress initialized:
-   ```javascript
+```javascript
    JSON.parse(localStorage.getItem('toa_reading_progress'))
    // Expected: {current_chapter_id: 1, last_visit_at: "2026-12-01T...Z"}
-   ```
+```
 2. Navigate to Chapter 3
 3. Scroll down to middle of chapter
 4. **Expected Result 1:** Reading progress updated:
-   ```javascript
+```javascript
    JSON.parse(localStorage.getItem('toa_reading_progress'))
    // Expected: {current_chapter_id: 3, last_visit_at: "2026-12-01T...Z", scroll_position: ...}
-   ```
+```
 5. Close browser tab (or navigate away)
 6. Return to `/ebook` after 5 minutes
 7. **Expected Result 2:** Automatically load Chapter 3
@@ -564,7 +564,7 @@ curl -s http://localhost:5173/api/admin/subscribers?email=test-newsletter-001@ex
 - **Failed:** [Y]
 - **Blockers:** [List any blockers]
 - **Sign-Off:** [Approval or issues to fix]
-```text
+```
 
 ---
 

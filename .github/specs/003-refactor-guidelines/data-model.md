@@ -35,7 +35,7 @@ BASELINE (verified at creation)
   → CONSOLIDATED (changes applied; old path mapped if moved)
   → VERIFIED (verification checksum matches expected)
   → COMPLETE
-```txt
+```
 
 **Validation Rules:**
 - Each G-entity must preserve all unique safeguards and historical notes
@@ -69,7 +69,7 @@ S006: .agents/skills/branch-validation/SKILL.md (protected; canonical tracked so
 S007: .agents/skills/labeling/SKILL.md (protected; canonical tracked source)
 S008: AGENTS.md (protected)
 S009: CONTRIBUTING.md (protected)
-```txt
+```
 
 **State Transitions (S-Document):**
 ```text
@@ -80,7 +80,7 @@ BASELINE
   → UPDATED (changes applied)
   → VERIFIED (checksum validated)
   → COMPLETE
-```txt
+```
 
 **Validation Rules:**
 - All protected S-entities require approval before merge
@@ -117,7 +117,7 @@ OR
 
   → REJECTED (not approved in D4)
   → ARCHIVED (decision recorded, path reserved)
-```txt
+```
 
 **Validation Rules:**
 - Creation only if approved as part of D4 gate decision
@@ -156,7 +156,7 @@ G-Entity → [CONSOLIDATED TO] → N-Entity
 
 G-Entity → [REFERENCED BY] → N-Entity
 (if N complements or extends G)
-```txt
+```
 
 **Example:**
 - G042: "CSS Architecture Rules" → moves to N014: "Styling Discipline & BEM Guidelines"
@@ -166,7 +166,7 @@ G-Entity → [REFERENCED BY] → N-Entity
 ```text
 G-Entity → [REDIRECTED VIA] → P-Entity → [POINTS TO] → G-or-N-Entity
 (if G is moved but old path must remain discoverable)
-```txt
+```
 
 **Example:**
 - Old location: `guidelines/old-rules.md` (G-entity at baseline)
@@ -177,7 +177,7 @@ G-Entity → [REDIRECTED VIA] → P-Entity → [POINTS TO] → G-or-N-Entity
 ```text
 S-Entity → [REFERENCES] → G-Entity or N-Entity
 (S-documents like AGENTS.md reference guideline locations)
-```txt
+```
 
 **Example:**
 - S008 (AGENTS.md) references G012 (path convention table)
@@ -199,7 +199,7 @@ EXPECTED COMPLETE STATE:
   S-count: 9 ✓ (updated references, no new S-documents unless approved)
   N-count: 0–33 (depends on D4 approval subset)
   P-count: Variable (depends on D5 preservation strategy)
-```txt
+```
 
 G-count tracks coverage of all 116 baseline G-entities, not the number of active guideline files. D4 currently approves 29 N-documents, so 145 (116 G + 29 N) is the planning total before consolidation. The Phase 2A consolidation manifest must reconcile the final active, archive and pointer counts separately: archived G-documents remain preserved in `guidelines/_archive/` per D5 and require valid Type 3 destinations. Any explicitly approved per-document exception to this preservation baseline must be recorded in that manifest before implementation.
 
@@ -212,7 +212,7 @@ Expected post-refactor checksum:
   All 116 unique safeguards preserved ✓
   All 9 S-files dependencies updated ✓
   All references/pointers validated ✓
-```txt
+```
 
 ---
 
@@ -250,4 +250,4 @@ Proceed to contracts/ and quickstart.md once owner decisions (D1–D8) are recor
 
 ---
 
-*Data model complete 2026-10-24 | Awaiting gate decisions for Phase 2*
+_Data model complete 2026-10-24 | Awaiting gate decisions for Phase 2_

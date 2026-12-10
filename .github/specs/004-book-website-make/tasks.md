@@ -305,7 +305,7 @@ With multiple people:
 ## Success Criteria per User Story
 
 - **US1 (Design Hand-off)**: All 3 Phase A prompts executable and validated ✅
-- **US2 (Reader Access)**: Decisions 3–6 resolved 2026-11-13; Prompt 3A handed over to Spec 005 ➡️ *(historical: awaiting 4 decisions)*
+- *_US2 (Reader Access)__: Decisions 3–6 resolved 2026-11-13; Prompt 3A handed over to Spec 005 ➡️ _(historical: awaiting 4 decisions)*
 - **US3 (Implementation Readiness)**: All 7 decisions clarified and documented (resolved 2026-11-13; record in `research.md`) ✅
 - **US4 (Documentation Completion)**: Complete package submitted for user approval ✅
 
@@ -419,7 +419,7 @@ With multiple people:
 
 > **Handed over to Spec 005 (2026-11-13)**: Prompts 3B and 3C belong to [Spec 005](../005-reader-access/spec.md). T131–T133 are closed because the decisions were made. T134–T138 stay open here as a record only.
 
-**Goal**: Document recovery flow specification and error states (2 blocked prompts: 3B partial, 3C). *Historical: BLOCKED pending Decisions 1, 2, 3 — resolved 2026-11-13.*
+*_Goal__: Document recovery flow specification and error states (2 blocked prompts: 3B partial, 3C). _Historical: BLOCKED pending Decisions 1, 2, 3 — resolved 2026-11-13.*
 
 **Blocking Dependencies**:
 - Decision 1: Recovery-first race condition → required for Prompt 3B execution
@@ -551,12 +551,12 @@ Phase 1 (Setup) ──┐
                   │                                  │
                   └──> Phase 5 (Recovery/Errors) ────┘
                        (historical: BLOCKED on Decisions 1–3; resolved 2026-11-13)
-```txt
+```
 
 ### Critical Path (Blocking Dependencies)
 
-1. **T101–T114** (Phase 1–2): Setup and extract blocking decisions — *historical: T101–T113 not in this file; T114 superseded*
-2. **T131–T133** (Phase 5): ✅ Approval Gate 1 resolved 2026-11-13 — *historical: was BLOCKED awaiting user selections*
+1. *_T101–T114__ (Phase 1–2): Setup and extract blocking decisions — _historical: T101–T113 not in this file; T114 superseded*
+2. *_T131–T133__ (Phase 5): ✅ Approval Gate 1 resolved 2026-11-13 — _historical: was BLOCKED awaiting user selections*
 3. Gate 1 approved 2026-11-13:
    - **T115–T121** (Phase 3): Execute in parallel
    - **T122–T130** (Phase 4): Execute in parallel
@@ -567,7 +567,7 @@ Phase 1 (Setup) ──┐
 ### Parallel Execution Opportunities
 
 **Phase 1–2 (Sequential, blocking)**:
-- T105–T111: Extract all 7 blocking decisions — *historical: not in this file; decisions resolved 2026-11-13*
+- T105–T111: Extract all 7 blocking decisions — _historical: not in this file; decisions resolved 2026-11-13_
 
 **Phase 3 (Fully Parallel, no dependencies)**:
 - T115–T118: Read and validate design specifications (4 contract files in parallel)
@@ -595,7 +595,7 @@ Phase 1 (Setup) ──┐
 5. T139–T151 (phases 6–7)
 
 **Parallel (multiple contributors)**:
-1. Contributor A: T115–T121 (design baseline) — *historical: originally after T101–T114, which are not in this file*
+1. Contributor A: T115–T121 (design baseline) — _historical: originally after T101–T114, which are not in this file_
 2. Contributor B: T125–T126 (navigation); T122–T124 and T127–T130 moved to Spec 005
 3. Approval Gate 1 approved 2026-11-13
 4. ~~Contributor C: T134–T138 (recovery flows / error states)~~ — moved to Spec 005
@@ -607,7 +607,7 @@ Phase 1 (Setup) ──┐
 
 ✅ **Checklist Format**: All tasks follow `- [ ] [TaskID] [P?] [Story?] Description with file path`
 
-✅ **Task IDs**: T101–T151, sequential in execution order (*T101–T113 historical, not in this file*)
+✅ *_Task IDs__: T101–T151, sequential in execution order (_T101–T113 historical, not in this file*)
 
 ✅ **Parallelizable Markers**: [P] on tasks with independent concerns (T105–T111, T115–T118, T122–T126, T139–T140)
 
@@ -643,13 +643,13 @@ Phase 1 (Setup) ──┐
 
 ## Phase 8: Blocking Decisions & Gate Approval (Historical)
 
-*See research.md for decision resolution (all 7 approved 2026-11-13).*
+_See research.md for decision resolution (all 7 approved 2026-11-13)._
 
 ---
 
 ## Phase 9: Specification Delivery & Prompt Execution (SC-004)
 
-*See PHASE_2_EXECUTION_LOG.md for prompt delivery status (Prompts 1, 2A, 2B delivered as specs 2026-11-20).*
+_See PHASE_2_EXECUTION_LOG.md for prompt delivery status (Prompts 1, 2A, 2B delivered as specs 2026-11-20)._
 
 ---
 
@@ -796,7 +796,7 @@ Phase 1 (Setup) ──┐
 
 **Parallelizable**: 11 tasks [P] across phases (T105–T111: decisions; T115–T118: design; T122–T126: reader access; T139–T140: gates)
 
-**Blocked**: none — T131–T133 resolved 2026-11-13 (Approval Gate 1). *Historical: 3 tasks awaited user selection*
+*_Blocked__: none — T131–T133 resolved 2026-11-13 (Approval Gate 1). _Historical: 3 tasks awaited user selection*
 
 ---
 

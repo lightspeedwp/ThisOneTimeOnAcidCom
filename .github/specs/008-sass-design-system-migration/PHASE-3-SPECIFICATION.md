@@ -1,10 +1,10 @@
 # Spec 008 Phase 3: Documentation & Developer Guidelines
 
-**Phase:** 3 — Documentation & Developer Guidelines (M3.1–M3.4)  
-**Status:** Planning  
-**Base Branch:** `main` (after Phase 2 merges)  
-**Target Branch:** `feat/spec-008-phase3-documentation`  
-**Start Date:** 2026-12-03  
+**Phase:** 3 — Documentation & Developer Guidelines (M3.1–M3.4)
+**Status:** Planning
+**Base Branch:** `main` (after Phase 2 merges)
+**Target Branch:** `feat/spec-008-phase3-documentation`
+**Start Date:** 2026-12-03
 **Estimated Duration:** 4–6 weeks (M3.1–M3.4)
 
 ---
@@ -117,12 +117,12 @@ Phase 3 establishes the developer experience for the SCSS design system. It brid
     - Number of CSS files with hardcoded values
     - Categorize violations by type (colors, spacing, font-sizes)
     - Priority ranking (high-impact files first)
-  
+
   - **Migration Strategy**
     - Phase-based approach (MVP → Phase 2 → Phase 3)
     - Effort estimates per file category
     - Risk assessment and mitigation
-  
+
   - **Migration Steps**
     - Identify file for migration
     - Map hardcoded values to tokens
@@ -130,12 +130,12 @@ Phase 3 establishes the developer experience for the SCSS design system. It brid
     - Verify with linter
     - Test visual output
     - Commit and document
-  
+
   - **Automated Migration Tools**
     - Shell script to find and replace patterns
     - Linter configuration for pre/post-migration checks
     - Validation checklist
-  
+
   - **Timeline & Roadmap**
     - Suggested migration schedule
     - Owner assignments (optional)
@@ -217,6 +217,6 @@ After Phase 3, developers will be able to:
 
 ---
 
-*Last Updated: 2026-12-03*  
-*Status: Specification Draft*  
-*Ready for: Implementation Planning*
+_Last Updated: 2026-12-03_
+_Status: Specification Draft_
+_Ready for: Implementation Planning_

@@ -46,7 +46,7 @@ beforeEach(() => {
   // Reset environment before each test
   process.env = { ...originalEnv };
 });
-```txt
+```
 
 **Vitest equivalent:**
 ```javascript
@@ -57,7 +57,7 @@ beforeEach(() => {
   });
   Object.assign(process.env, originalEnv);
 });
-```txt
+```
 
 OR (cleaner, using Vitest API):
 ```javascript
@@ -73,7 +73,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllEnvs();
 });
-```txt
+```
 
 ---
 
@@ -104,7 +104,7 @@ No other test files exist yet. When new tests are added, watch for:
 ```javascript
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
 import { execSync } from 'child_process';
-```txt
+```
 
 **Step 2 — Update `beforeEach` to use `vi.stubEnv`:**
 
@@ -114,7 +114,7 @@ beforeEach(() => {
   // Reset environment before each test
   process.env = { ...originalEnv };
 });
-```txt
+```
 
 With:
 ```javascript
@@ -131,7 +131,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllEnvs();
 });
-```txt
+```
 
 **Step 3 — No other changes needed**
 
@@ -151,20 +151,20 @@ export default defineConfig({
     globals: true,  // ✅ Enables describe/test/expect without imports
     environment: 'node',
     include: [
-      '**/scripts/**/*.test.{ts,js}',  // ✅ Covers scripts/__tests__/*.test.js
-      '**/tests/**/*.test.{ts,js}',
-      '**/*.test.{ts,js}',
+      '*_/scripts/__/_.test.{ts,js}',  // ✅ Covers scripts/__tests__/*.test.js
+      '*_/tests/__/_.test.{ts,js}',
+      '*_/_.test.{ts,js}',
     ],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],
-      include: ['scripts/**/*.{ts,js}'],
-      exclude: ['node_modules/', '**/*.test.{ts,js}'],
+      include: ['scripts/*_/_.{ts,js}'],
+      exclude: ['node_modules/', '*_/_.test.{ts,js}'],
     },
     testTimeout: 10000,
   },
 });
-```txt
+```
 
 **Verdict:** ✅ Configuration is correct; no changes needed.
 
@@ -176,7 +176,7 @@ export default defineConfig({
 
 | Metric | Jest Current | Vitest (Expected) | Status |
 | -------- | -------------- | ------------------- | -------- |
-| **Scope** | `scripts/**/*.js` | `scripts/**/*.{ts,js}` | ✅ Expanded (TS support) |
+| **Scope** | `scripts/*_/_.js` | `scripts/*_/_.{ts,js}` | ✅ Expanded (TS support) |
 | **Files covered** | `test-figma-access.test.js` | Same | ✅ Same |
 | **Reporters** | JSON (default Jest) | text/json/html | ✅ More output options |
 | **Format** | Jest JSON schema | V8 JSON schema | ⚠️ Different (see CI strategy) |
@@ -190,7 +190,7 @@ export default defineConfig({
 **Vitest equivalent command:**
 ```bash
 npx vitest run --config vitest.config.ts --reporter=json --outputFile=jest-report.json
-```txt
+```
 
 **JSON format difference:**
 
@@ -201,7 +201,7 @@ Jest output (current):
   "numFailedTests": 0,
   "testResults": [...]
 }
-```txt
+```
 
 Vitest output (native JSON reporter):
 ```json
@@ -221,7 +221,7 @@ Vitest output (native JSON reporter):
     }
   ]
 }
-```txt
+```
 
 **Solution:** Two options available (see assessment Part 3 & parallel-work-ci-reporter-strategy.md)
 

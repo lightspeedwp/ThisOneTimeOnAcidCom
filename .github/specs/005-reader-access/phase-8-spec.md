@@ -1,9 +1,9 @@
 # Specification 005 — Phase 8: Remediation & Delivery Completion
 
-**Version:** 1.0.0  
-**Status:** Draft  
-**Date:** 2026-12-03  
-**Author:** Claude Haiku 4.5  
+**Version:** 1.0.0
+**Status:** Draft
+**Date:** 2026-12-03
+**Author:** Claude Haiku 4.5
 **Branch:** `feat/spec-005-phase-8-remediation`
 
 ## Executive Summary
@@ -139,8 +139,8 @@ Restore reader access to production-ready state by:
 ## User Stories
 
 ### US-1: Reader Returns After Browser Close
-**As a** reader with an active session  
-**I want to** close my browser and return later without re-verifying  
+**As a** reader with an active session
+**I want to** close my browser and return later without re-verifying
 **So that** I can resume reading uninterrupted within the 4-hour recovery window
 
 **Acceptance Criteria:**
@@ -150,8 +150,8 @@ Restore reader access to production-ready state by:
 - E2E journey recorded and passing
 
 ### US-2: Reader Accesses Protected Chapter via API
-**As a** reader with valid session  
-**I want to** request a chapter via `/api/reader/chapters/{chapterId}`  
+**As a** reader with valid session
+**I want to** request a chapter via `/api/reader/chapters/{chapterId}`
 **So that** I can read protected content only if my session is valid
 
 **Acceptance Criteria:**
@@ -161,8 +161,8 @@ Restore reader access to production-ready state by:
 - E2E journey (verify → access chapter) recorded and passing
 
 ### US-3: Repository Maintains Constitution Compliance
-**As a** maintainer  
-**I want to** Constitution IV to reflect actual code structure  
+**As a** maintainer
+**I want to** Constitution IV to reflect actual code structure
 **So that** governance remains verifiable and enforceable
 
 **Acceptance Criteria:**
@@ -286,6 +286,6 @@ Restore reader access to production-ready state by:
 
 ---
 
-**Status:** Ready for clarification and planning  
-**Approval Needed:** Team consensus on Phase 8 scope and risk mitigation  
+**Status:** Ready for clarification and planning
+**Approval Needed:** Team consensus on Phase 8 scope and risk mitigation
 **Next Skill:** `/speckit-clarify` (if ambiguities arise) or `/speckit-plan` (to detail implementation)

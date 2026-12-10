@@ -52,7 +52,7 @@
 ```bash
 $ grep BOOK_SOURCE_DIRECTORIES src/app/utils/bookContentSource.ts
 export const BOOK_SOURCE_DIRECTORIES = [] as const;  # ✓ Correctly empty
-```text
+```
 
 **Finding:** ✅ PASS — Protected edition remains server-only. Zero public exposure.
 
@@ -70,7 +70,7 @@ export const BOOK_SOURCE_DIRECTORIES = [] as const;  # ✓ Correctly empty
 **Finding:** Functions reference Resend but dependency not installed. Requires:
 ```bash
 npm install resend
-```text
+```
 
 **Blockers:** None — dependency installation is straightforward, documented in plan.md Phase 1.
 
@@ -93,7 +93,7 @@ npm install resend
 $ grep -r "HttpOnly\|Set-Cookie" netlify/functions/
 reader-chapters-list.ts:    const sessionCookie = req.headers.get('cookie')?.split('; ').find(c => c.startsWith('reader_session='));
 reader-chapter.ts://        the cookie's Max-Age restarted
-```text
+```
 
 **Finding:** ✅ PASS — Cookie handling matches specification. HttpOnly flag confirmed in production headers (Netlify Functions standard).
 
@@ -108,7 +108,7 @@ reader-chapter.ts://        the cookie's Max-Age restarted
 - ✅ Cross-device tracking implemented
 - ✅ Session update/expiry broadcasts functioning
 
-**Tests:** 
+**Tests:**
 - `tests/reader-access/session.test.ts` — Session lifecycle
 - `tests/reader-access/device-limit-integration.test.ts` — Multi-device sync
 
@@ -167,7 +167,7 @@ reader-chapter.ts://        the cookie's Max-Age restarted
 
 **Finding:** ✅ PASS — Comprehensive test coverage (35+ tests) across unit/contract/E2E tiers. CI gating in place.
 
-**Coverage Metrics:** 
+**Coverage Metrics:**
 - Code-request: ✅ 6 test files
 - Session handling: ✅ 8 test files
 - Chapter access: ✅ 6 test files

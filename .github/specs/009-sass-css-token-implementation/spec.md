@@ -1,9 +1,9 @@
 # Specification 009: SASS/CSS Token Implementation
 
-**Status:** Draft  
-**Owner:** @ashley  
-**Created:** 2026-12-04  
-**Branch:** `feat/spec-009-sass-token-implementation`  
+**Status:** Draft
+**Owner:** @ashley
+**Created:** 2026-12-04
+**Branch:** `feat/spec-009-sass-token-implementation`
 **Spec ID:** 009-sass-css-token-implementation
 
 ---
@@ -12,15 +12,15 @@
 
 Implement programmatic enforcement of CSS/SCSS tokens across the ThisOneTimeOnAcidCom codebase to ensure all stylesheets comply with Design System v2.0.0. Transform 897 current token violations into a systematized token usage pattern where all styling references design tokens (colors, spacing, typography) through SCSS variables and linting rules that fail the build if violated.
 
-**Current Violation Count:** 897 token enforcement violations in CSS/SCSS files  
-**Tokens Defined:** 116 CSS variables in Design System v2.0.0  
+**Current Violation Count:** 897 token enforcement violations in CSS/SCSS files
+**Tokens Defined:** 116 CSS variables in Design System v2.0.0
 **Scope:** All stylesheets (`src/styles/`, component-scoped CSS, Tailwind overrides)
 
 ---
 
 ## Vision & Goals
 
-**Vision:**  
+**Vision:**
 A single source of truth for design tokens where compliance is **enforced at build time**, making it impossible for developers to introduce tokens outside the approved system without CI/CD failure.
 
 **Goals:**
@@ -168,25 +168,25 @@ A single source of truth for design tokens where compliance is **enforced at bui
 
 ### Assumptions
 
-1. ✅ **Design System v2.0.0 is canonical**  
+1. ✅ **Design System v2.0.0 is canonical**
    116 tokens defined in Spec 004; token values are locked and correct.
 
-2. ✅ **Build Tool: Vite**  
+2. ✅ **Build Tool: Vite**
    Project uses Vite with native SCSS support; no additional compiler needed.
 
-3. ✅ **stylelint available**  
+3. ✅ **stylelint available**
    Project can use stylelint for CSS linting governance.
 
-4. **No breaking changes to component API**  
+4. **No breaking changes to component API**
    Token refactoring is CSS-only; component props, classes, HTML remain unchanged.
 
-5. ✅ **Tailwind CSS 4.1.12**  
+5. ✅ **Tailwind CSS 4.1.12**
    Project uses Tailwind utilities; custom CSS overrides to be mapped to tokens.
 
-6. **Token violations are categorizable**  
+6. **Token violations are categorizable**
    897 violations can be triaged and grouped by type (hardcoded colors, spacing, etc.).
 
-7. **Developers have access to token documentation**  
+7. **Developers have access to token documentation**
    IDE autocomplete + reference guide sufficient for adoption.
 
 ### Dependencies
@@ -227,7 +227,7 @@ Linting:
 ├── .stylelintrc.json         ← stylelint config + design system rules
 ├── .stylelintignore          ← Files exempt from linting
 └── scripts/token-audit.js    ← Violation audit tool
-```text
+```
 
 ### Token Categories (116 total)
 
@@ -289,28 +289,28 @@ Linting:
 ## Acceptance Scenarios
 
 ### Scenario 1: Token Reference Works in CSS
-**Given** a stylesheet needs a color value  
-**When** developer uses `color: var(--color-primary);`  
+**Given** a stylesheet needs a color value
+**When** developer uses `color: var(--color-primary);`
 **Then** color renders correctly and linter passes
 
 ### Scenario 2: Hardcoded Values Fail Linting
-**Given** a stylesheet contains `color: #ff0000;` (hardcoded)  
-**When** running `npm run lint:styles`  
+**Given** a stylesheet contains `color: #ff0000;` (hardcoded)
+**When** running `npm run lint:styles`
 **Then** linter fails with error "Use token --color-primary instead of hardcoded #ff0000"
 
 ### Scenario 3: Pre-commit Hook Prevents Violation
-**Given** developer tries to commit CSS with hardcoded spacing  
-**When** running `git commit`  
+**Given** developer tries to commit CSS with hardcoded spacing
+**When** running `git commit`
 **Then** pre-commit hook blocks commit with linting error
 
 ### Scenario 4: Token Documentation Discoverable
-**Given** developer needs to know available colors  
-**When** opening `src/styles/TOKENS.md`  
+**Given** developer needs to know available colors
+**When** opening `src/styles/TOKENS.md`
 **Then** all 40 color tokens listed with examples and usage
 
 ### Scenario 5: IDE Autocomplete Suggests Tokens
-**Given** developer typing SCSS variable reference  
-**When** typing `$color-` in VSCode  
+**Given** developer typing SCSS variable reference
+**When** typing `$color-` in VSCode
 **Then** autocomplete suggests all 40 color tokens with documentation
 
 ---
@@ -361,6 +361,6 @@ Linting:
 
 ---
 
-*Specification created: 2026-12-04*  
-*Branch: `feat/spec-009-sass-token-implementation`*  
-*Next: Run `/speckit-clarify` to resolve ambiguities*
+_Specification created: 2026-12-04_
+_Branch: `feat/spec-009-sass-token-implementation`_
+_Next: Run `/speckit-clarify` to resolve ambiguities_

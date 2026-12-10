@@ -1,7 +1,7 @@
 # Reader access data model
 
 Phase 1 output for [plan.md](plan.md). Entities are logical; the storage
-technology is open (research R-02). Fields marked *open* depend on unresolved
+technology is open (research R-02). Fields marked _open_ depend on unresolved
 decisions. Nothing here is implemented.
 
 ## VerificationCode
@@ -15,13 +15,13 @@ One emailed single-use code (RA-002, RA-003).
 | `code_hash` | Salted hash; the plain code is never stored |
 | `created_at` | Server time when the function creates the code — the authoritative validity start |
 | `expires_at` | `created_at` + 10 minutes |
-| `attempt_count` | Wrong submissions; the limit is *open* (R-05) |
+| `attempt_count` | Wrong submissions; the limit is _open_ (R-05) |
 | `consumed_at` | Set once on successful verification |
 | `status` | `issued` → `consumed` \| `expired` \| `invalidated` |
 
 **Rules**: consume at most once, atomically; a consumed or expired code is never
 reactivated; issuing a resend invalidates the previous `issued` code for the same
-email (*open*: confirm under R-05).
+email (_open_: confirm under R-05).
 
 ## ReaderAccessRecord
 
@@ -48,7 +48,7 @@ Returning access for one browser profile (RA-004, RA-005).
 | `session_id` | Opaque random value stored in the cookie; contains no email |
 | `reader_id` | Links to ReaderAccessRecord, server-side only |
 | `created_at` | Session start |
-| `expires_at` | ≤ 30 days after the latest fresh-code verification or renewal; exact duration *open* |
+| `expires_at` | ≤ 30 days after the latest fresh-code verification or renewal; exact duration _open_ |
 | `renewed_at` | Latest renewal time; renewals repeat with no overall ceiling |
 | `ended_at` / `end_reason` | `signed_out` \| `revoked` \| `expired` |
 
@@ -65,10 +65,10 @@ Recovery after confirmed redemption but incomplete session establishment (RA-009
 | `recovery_id` | Opaque random identifier |
 | `reader_id` | Links to ReaderAccessRecord; set when recovery is initiated |
 | `initiated_at` | Timestamp when recovery attempt is created; starts the recovery window |
-| `expires_at` | `initiated_at` + recovery duration; *open* decision 4 (duration and triggering event) |
+| `expires_at` | `initiated_at` + recovery duration; _open_ decision 4 (duration and triggering event) |
 | `state` | `initiated` → `succeeded` (session established) \| `abandoned` (new fresh code consumed) \| `expired` |
 | `created_session_id` | Session ID if recovery succeeds; null until success |
-| `race_outcome` | `recovery_first` \| `code_first` \| `concurrent` (for logging; *open* decision 6 details) |
+| `race_outcome` | `recovery_first` \| `code_first` \| `concurrent` (for logging; _open_ decision 6 details) |
 
 **State transitions** (recovery-first race settled by Q4):
 1. Recovery initiated when verification code is consumed
@@ -103,5 +103,5 @@ in an approved manifest.
 
 `request-pending`, `request-received` (neutral acknowledgement, no delivery
 claim), `delivery-uncertain`, `verified`, `code-invalid`, `code-expired`,
-`code-used`, `limited` (*open*: definition under R-05), `provider-failure`,
+`code-used`, `limited` (_open_: definition under R-05), `provider-failure`,
 `content-unavailable`. Newsletter states are outside this model.

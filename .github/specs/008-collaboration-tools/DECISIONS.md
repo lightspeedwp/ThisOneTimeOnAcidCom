@@ -221,5 +221,5 @@ Before `/speckit-clarify` can resolve ambiguities, the following must be decided
 
 ---
 
-*Document prepared by Claude Haiku 4.5*  
-*Created: 2026-12-03*
+_Document prepared by Claude Haiku 4.5_
+_Created: 2026-12-03_

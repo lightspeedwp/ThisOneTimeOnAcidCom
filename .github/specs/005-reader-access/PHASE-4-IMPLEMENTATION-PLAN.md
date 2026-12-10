@@ -1,7 +1,7 @@
 # Phase 4 Implementation Plan — Session Management
 
-**Phase**: 4 | **User Story**: 2 (Return, Renew & Sign Out)  
-**Tasks**: RA-T039–RA-T043 | **Date**: 2026-12-03  
+**Phase**: 4 | **User Story**: 2 (Return, Renew & Sign Out)
+**Tasks**: RA-T039–RA-T043 | **Date**: 2026-12-03
 **Status**: Ready for implementation
 
 ---
@@ -43,7 +43,7 @@ Phase 4 implements session management for returning readers: checking session st
 // - DELETE /api/reader/session → 204 (success)
 // - DELETE /api/reader/session (already ended) → 204 (idempotent)
 // - Renewal: code verify on active session renews expiresAt forward 30 days
-```text
+```
 
 **Success Criteria**: 5/5 tests passing
 
@@ -71,7 +71,7 @@ Phase 4 implements session management for returning readers: checking session st
 **Lines Added**: ~20
 
 After successful code verification:
-- If session already exists (from cookie): 
+- If session already exists (from cookie):
   - Renew `expiresAt` to `now + 30 days`
   - Keep `sessionId` unchanged
   - Return 200 with renewed session
@@ -80,7 +80,7 @@ After successful code verification:
 
 **Key**: Renewal repeats indefinitely (no overall ceiling)
 
-**Success Criteria**: 
+**Success Criteria**:
 - Code verify on new device → creates session ✓
 - Code verify with active session → renews expiresAt ✓
 - Renewed session valid for new 30 days ✓
@@ -88,7 +88,7 @@ After successful code verification:
 ---
 
 ### Layer 3: UI Components (RA-T042)
-**Files**: 
+**Files**:
 - `src/app/components/pages/book-site/EbookReaderNav.tsx` (+40 lines)
 - `src/styles/blocks/reader-session-status.css` (new, ~70 lines)
 - `src/app/data/mock/reader-access.ts` (add session strings if missing)
@@ -185,7 +185,7 @@ After successful code verification:
 3. `feat(reader): add session UI controls to reader nav` (RA-T042)
 4. `test(e2e): add session lifecycle e2e tests` (RA-T043)
 
-**PR Description**: 
+**PR Description**:
 - Links to spec 005
 - Summarizes 5 contract tests + 6 E2E scenarios
 - Notes: No breaking changes; backward-compatible with Phase 3

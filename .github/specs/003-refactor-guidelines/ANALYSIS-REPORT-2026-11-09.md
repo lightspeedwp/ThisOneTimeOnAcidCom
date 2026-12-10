@@ -171,4 +171,4 @@ Indicate "Yes, remediate top 5" or "No, I'll handle separately" and provide next
 
 ---
 
-*Analysis complete. Report ready for user review.*
+_Analysis complete. Report ready for user review._

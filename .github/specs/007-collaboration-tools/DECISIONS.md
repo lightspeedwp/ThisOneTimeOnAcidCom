@@ -1,7 +1,7 @@
 # Spec 007: Collaboration & Creator Tools — Decision Capture
 
-> **Status:** Awaiting scope confirmation + cascade from Specs 005–006  
-> **Due:** Week 4 Q1 2027  
+> **Status:** Awaiting scope confirmation + cascade from Specs 005–006
+> **Due:** Week 4 Q1 2027
 > **Dependencies:** Specs 005, 006
 
 ---
@@ -72,4 +72,4 @@ This document will be updated after:
 
 **Status:** 🔴 Awaiting earlier specs before proceeding.
 
-*Created: 2026-12-03 | Last updated: 2026-12-03*
+_Created: 2026-12-03 | Last updated: 2026-12-03_

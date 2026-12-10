@@ -1,8 +1,8 @@
 # Specification: TOA Media Library Phase 2 — Admin UI & Content Owner Workflows
 
-**Status:** Phase 2 Specification — Ready for Implementation  
-**Date:** 2026-12-02  
-**Spec Version:** 2.0-phase2  
+**Status:** Phase 2 Specification — Ready for Implementation
+**Date:** 2026-12-02
+**Spec Version:** 2.0-phase2
 **Branch:** `feat/media-library-phase2-admin`
 
 ---
@@ -122,7 +122,7 @@ src/admin/
 │   └── MediaAdmin.tsx             (Entry point)
 └── services/
     └── mediaApiClient.ts          (T012 API client)
-```text
+```
 
 ### Data Flow
 
@@ -181,9 +181,9 @@ const AssetUploadSchema = z.object({
   original_or_derivative: z.enum(["original", "derivative", "variant"]),
   provenance: z.enum(["toa-original", "inherited-ashshaw", "unknown"]),
   print_suitable: z.boolean(),
-  file: z.instanceof(File).refine(f => f.size <= 50 * 1024 * 1024, "Max 50 MiB"),
+  file: z.instanceof(File).refine(f => f.size <= 50 _ 1024 _ 1024, "Max 50 MiB"),
 });
-```text
+```
 
 ### Server-Side Validation (Phase 1 & 2)
 

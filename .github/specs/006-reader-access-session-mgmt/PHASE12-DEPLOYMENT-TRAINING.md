@@ -1,8 +1,8 @@
 # Phase 12 Deployment Team Training — Spec 006 Reader Access Session Management
 
-**Status:** 🔄 Ready for team briefing  
-**Date:** 2026-12-03  
-**Duration:** 2 hours total (3 sessions of 40 min each)  
+**Status:** 🔄 Ready for team briefing
+**Date:** 2026-12-03
+**Duration:** 2 hours total (3 sessions of 40 min each)
 
 ---
 
@@ -10,8 +10,8 @@
 
 ### Session 1: Deployment Architecture & Blue-Green Strategy (40 min)
 
-**Audience:** All deployment team members  
-**Prerequisites:** Understand Netlify Functions basics  
+**Audience:** All deployment team members
+**Prerequisites:** Understand Netlify Functions basics
 
 #### Learning Objectives
 
@@ -44,7 +44,7 @@ After Successful Deployment (Green Stack):
 ├─ All traffic here (100%)
 ├─ Blue Stack retained 48h for rollback
 └─ Monitoring continues 24/7
-```text
+```
 
 **Benefits of Blue-Green:**
 - ✅ Zero-downtime deployment
@@ -132,7 +132,7 @@ D+1-7: Monitoring & Validation
 ├─ Daily trend analysis
 ├─ Debrief meetings
 └─ Retrospective (D+7)
-```text
+```
 
 ---
 
@@ -158,7 +158,7 @@ DECISION 3 (T+2h after 100% migration):
 ├─ If YES → Keep Green, decommission Blue
 ├─ If NO → ROLLBACK immediately
 └─ Owner: SRE Lead + Deployment Lead
-```text
+```
 
 ---
 
@@ -170,8 +170,8 @@ DECISION 3 (T+2h after 100% migration):
 
 ### Session 2: Monitoring, Alerting & Incident Response (40 min)
 
-**Audience:** SREs, on-call engineers  
-**Prerequisites:** Understand monitoring dashboards  
+**Audience:** SREs, on-call engineers
+**Prerequisites:** Understand monitoring dashboards
 
 #### Learning Objectives
 
@@ -208,7 +208,7 @@ Error Rate: 🟡 0.8% (Target: <1%)
 └─ Trending: ↑ Increasing (investigate if continues)
 └─ Top errors: Session validation timeout (45%), DB connection (30%)
 └─ Action: Check database connection pool, increase if needed
-```text
+```
 
 ---
 
@@ -251,7 +251,7 @@ DECISION (at 10 min):
 ├─ If resolved: Document incident, continue monitoring
 ├─ If not resolved: Escalate to Deployment Lead
 └─ If error rate >5%: Initiate ROLLBACK immediately
-```text
+```
 
 ---
 
@@ -290,7 +290,7 @@ RESPONSE:
 ├─ Function issue → Review function optimization
 ├─ Cache issue → Restart cache layer
 └─ Network issue → Check CDN configuration
-```text
+```
 
 ---
 
@@ -335,7 +335,7 @@ DECISION (at 2 min):
 ├─ If database recovered: Resume normal operations
 ├─ If database not recovered: Activate rollback procedure
 └─ If data loss suspected: Stop traffic immediately
-```text
+```
 
 ---
 
@@ -359,7 +359,7 @@ Automatic Rollback Flow:
 6. Alert sent: "Automatic rollback triggered"
 
 Your role: Monitor, verify data integrity, engage engineering
-```text
+```
 
 ---
 
@@ -395,7 +395,7 @@ Step 5: Post-Mortem (ongoing)
 
 Total Rollback Time: ~10 minutes
 Target: <15 minutes to full stability
-```text
+```
 
 ---
 
@@ -426,7 +426,7 @@ If Rollback Occurs:
 └─ Channel: #status, #incidents
 └─ Message: "Issue detected, rolling back to previous version"
 └─ Action: Notify customer support
-```text
+```
 
 **What to include in updates:**
 - Current traffic % on Green
@@ -441,8 +441,8 @@ If Rollback Occurs:
 
 ### Session 3: Hands-On Runbook Walkthrough (40 min)
 
-**Audience:** Entire deployment team (all roles)  
-**Prerequisites:** Completed Sessions 1 & 2  
+**Audience:** Entire deployment team (all roles)
+**Prerequisites:** Completed Sessions 1 & 2
 
 #### Learning Objectives
 
@@ -480,7 +480,7 @@ Decision Points:
 ├─ T+15m: Approve 10% → 50% transition
 ├─ T+45m: Approve 50% → 100% transition
 └─ T+2h: Approve keeping Green stack
-```text
+```
 
 **SRE Lead**
 ```text
@@ -509,7 +509,7 @@ Alert Responsibilities:
 ├─ Latency > 500ms p95
 ├─ Database issues
 └─ Cache/Blob store issues
-```text
+```
 
 **Engineering Lead (On-Call)**
 ```text
@@ -537,7 +537,7 @@ Alert Responsibilities:
 ├─ Application logic issues
 ├─ Performance optimizations needed
 └─ Post-deployment validation
-```text
+```
 
 **Operations/Infrastructure**
 ```text
@@ -565,7 +565,7 @@ Tasks:
 ├─ Monitor infrastructure health
 ├─ Manage traffic routing
 └─ Provision backup resources
-```text
+```
 
 **Security Lead**
 ```text
@@ -593,7 +593,7 @@ Alert Responsibilities:
 ├─ Suspicious API patterns
 ├─ Security misconfigurations
 └─ Data protection violations
-```text
+```
 
 ---
 
@@ -625,7 +625,7 @@ Questions to answer:
 ├─ "Who do we contact if [issue Y]?"
 ├─ "How long should [task Z] take?"
 └─ "What if [person] is unavailable?"
-```text
+```
 
 ---
 
@@ -672,7 +672,7 @@ Questions during simulation:
 ├─ "What if error rate spiked to 2% at T+30m?"
 ├─ "What if latency jumped to 800ms at T+1h?"
 ├─ "What if someone reports an issue after T+2h?"
-```text
+```
 
 ---
 
@@ -689,7 +689,7 @@ Scenario Setup:
 Team Response (each person answers):
 
 SRE Lead:
-└─ "I'm checking the database metrics... replication lag is 500ms, 
+└─ "I'm checking the database metrics... replication lag is 500ms,
    that's over our 100ms threshold. Likely cause: database under load."
 
 Ops:
@@ -718,7 +718,7 @@ Facilitator:
 └─ Questions: "What if connection pool increase didn't help?"
            "What if error rate continued rising?"
            "When would we decide to rollback?"
-```text
+```
 
 ---
 
@@ -734,7 +734,7 @@ Open forum for questions:
 
 Document answers and create FAQ:
 └─ Share with team before deployment day
-```text
+```
 
 ---
 
@@ -742,8 +742,8 @@ Document answers and create FAQ:
 
 ## Pre-Deployment Briefing Agenda
 
-**Duration:** 1 hour (D-1)  
-**Attendees:** All deployment team members  
+**Duration:** 1 hour (D-1)
+**Attendees:** All deployment team members
 
 ```text
 5 min:  Welcome & Agenda
@@ -755,7 +755,7 @@ Document answers and create FAQ:
 
 Minimum confidence: 7/10 for all team members
 If lower: Address concerns before deployment day
-```text
+```
 
 ---
 
@@ -826,7 +826,7 @@ Security:
 ├─ Verify security monitoring
 ├─ Document security sign-off
 └─ Prepare incident response plan
-```text
+```
 
 ---
 
@@ -871,6 +871,6 @@ Deployment is considered successful when:
 
 ---
 
-**Last Updated:** 2026-12-03  
-**Next Review:** 2026-12-10  
+**Last Updated:** 2026-12-03
+**Next Review:** 2026-12-10
 **Status:** Ready for Delivery

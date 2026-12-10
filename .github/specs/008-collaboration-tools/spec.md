@@ -73,11 +73,11 @@ The following are upstream-scoped by Specs 005–006. Decisions below require ow
   - Invitee gets time-limited invite token (24-48 hours)
   - Accepted invite creates co-author session within reader's 30-day session window
   - Revoke co-author access by revoking session (Spec 006 termination)
-  
+
 - **Option B**: Team workspaces
   - Requires new "Team" session tier (beyond individual reader sessions)
   - Would complicate Spec 006 session model; deferred to Phase 2
-  
+
 - **Option C**: Single-author only
   - Collaboration deferred to Phase 2
   - Only reader comments allowed (Spec 005.5)
@@ -98,11 +98,11 @@ The following are upstream-scoped by Specs 005–006. Decisions below require ow
 - **Option A** (Recommended for MVP): Collaboration is free
   - All verified readers can be invited as co-authors
   - No paywall gate in Phase 1
-  
+
 - **Option B**: Collaboration is premium
   - Invite/co-author access gated by subscription tier
   - Requires freemium paywall from Phase 2 spec
-  
+
 - **Option C**: Hybrid (1 co-author free, unlimited premium)
   - Single co-author included in free tier
   - Unlimited invites require premium subscription
@@ -125,12 +125,12 @@ The following are upstream-scoped by Specs 005–006. Decisions below require ow
   - Co-authors with Editor role can edit content directly
   - Comments used for reviewer feedback (asynchronous)
   - Conflict detection: last-write-wins (MVP) or merge (Phase 2)
-  
+
 - **Option B**: Comment-only collaboration
   - Editors make edits, co-authors comment/suggest
   - Owner/Admin reviews and applies changes
   - Leverages Spec 005.5 moderation queue
-  
+
 - **Option C**: Hybrid (direct edit + comment workflow)
   - Direct edits for co-author invitees (Editor role)
   - Comments for public reviewers (Commenter role)
@@ -154,12 +154,12 @@ The following are upstream-scoped by Specs 005–006. Decisions below require ow
   - Review (Awaiting feedback/approval)
   - Scheduled (Approved, queued for publication)
   - Published (Live, read-only for collaborators)
-  
+
 - **Option B**: 3-state workflow
   - Draft (all collaborative edits)
   - Review (owner/admin review)
   - Published (locked)
-  
+
 - **Option C**: 5-state workflow
   - Draft (Collaborated)
   - Peer Review (awaiting reviewer feedback)
@@ -185,12 +185,12 @@ The following are upstream-scoped by Specs 005–006. Decisions below require ow
   - Owner searches by email and sends invite
   - Invite token valid for 24–48 hours
   - No automated discovery (deferred to Phase 2)
-  
+
 - **Option B**: Personalization-based discovery
   - Recommend co-authors based on reading/editing history
   - User opt-out for discovery visibility
   - Requires Spec 006 personalization layer
-  
+
 - **Option C**: Hybrid (manual + opt-in discovery)
   - Manual invites always available
   - Optional discovery for users who opt in
@@ -242,7 +242,7 @@ See `.github/specs/007-collaboration-tools/DECISIONS.md` for detailed cascade im
 
 ### Decision 1: Multi-Author Model → **CO-AUTHOR INVITE (MVP)**
 
-**Selected Option**: Co-author invite model  
+**Selected Option**: Co-author invite model
 **Rationale**:
 - Aligns with Spec 005 4-role RBAC (Owner invites Editor-role users)
 - Respects Spec 006 device limits (each co-author maintains separate session)
@@ -258,7 +258,7 @@ See `.github/specs/007-collaboration-tools/DECISIONS.md` for detailed cascade im
 
 ### Decision 2: Collaboration Paywall Tier → **FREE (MVP)**
 
-**Selected Option**: Collaboration is free tier feature  
+**Selected Option**: Collaboration is free tier feature
 **Rationale**:
 - MVP must ship without paywall complexity (Spec 005 also free in Phase 1)
 - Paywall gating deferred to Phase 2 monetization spec
@@ -274,7 +274,7 @@ See `.github/specs/007-collaboration-tools/DECISIONS.md` for detailed cascade im
 
 ### Decision 3: Edit Model → **FULL COLLABORATIVE EDITING (MVP)**
 
-**Selected Option**: Co-authors with Editor role can edit content directly  
+**Selected Option**: Co-authors with Editor role can edit content directly
 **Rationale**:
 - Moderation queue (Spec 005.5) established and ready for feedback
 - Full editing provides immediate collaborative value
@@ -292,7 +292,7 @@ See `.github/specs/007-collaboration-tools/DECISIONS.md` for detailed cascade im
 
 ### Decision 4: Workflow States → **4-STATE WORKFLOW (MVP)**
 
-**Selected Option**: Draft → Review → Scheduled → Published  
+**Selected Option**: Draft → Review → Scheduled → Published
 **Rationale**:
 - Aligns with Spec 005.4 base states (Draft/Review/Published)
 - Adds Scheduled state (content approved, queued for publication)
@@ -315,7 +315,7 @@ See `.github/specs/007-collaboration-tools/DECISIONS.md` for detailed cascade im
 
 ### Decision 5: Collaborator Discovery → **MANUAL INVITATION ONLY (MVP)**
 
-**Selected Option**: Manual email-based invitation  
+**Selected Option**: Manual email-based invitation
 **Rationale**:
 - Personalization layer (Spec 006.2) may not be ready for MVP
 - Manual invites are simpler and privacy-respecting
@@ -333,7 +333,7 @@ See `.github/specs/007-collaboration-tools/DECISIONS.md` for detailed cascade im
 
 ### Decision 6: Session Inheritance → **PER-DEVICE SESSIONS (MVP)**
 
-**Selected Option**: Each co-author maintains per-device session (not shared workspace session)  
+**Selected Option**: Each co-author maintains per-device session (not shared workspace session)
 **Rationale**:
 - Respects Spec 006 concurrent device limit (applies to each collaborator individually)
 - Simplifies session model (reuse Spec 006 infrastructure)
@@ -350,7 +350,7 @@ See `.github/specs/007-collaboration-tools/DECISIONS.md` for detailed cascade im
 
 ### Decision 7: Conflict Resolution → **LAST-WRITE-WINS (MVP)**
 
-**Selected Option**: Simultaneous edits resolved via last-write-wins  
+**Selected Option**: Simultaneous edits resolved via last-write-wins
 **Rationale**:
 - Simplest MVP implementation (no merge logic or conflict detection)
 - Acceptable for draft workflow (async collaboration, not real-time co-editing)
@@ -375,6 +375,6 @@ See `.github/specs/007-collaboration-tools/DECISIONS.md` for detailed cascade im
 
 ---
 
-*Specification prepared by Claude Haiku 4.5*  
-*Pre-specification phase — awaiting owner clarifications and approvals*  
-*Created: 2026-12-03*
+_Specification prepared by Claude Haiku 4.5_
+_Pre-specification phase — awaiting owner clarifications and approvals_
+_Created: 2026-12-03_

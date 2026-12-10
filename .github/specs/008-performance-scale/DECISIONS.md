@@ -1,7 +1,7 @@
 # Spec 008: Performance & Scale — Decision Capture
 
-> **Status:** Awaiting cascade from Specs 005–007  
-> **Due:** Week 4 Q1 2027  
+> **Status:** Awaiting cascade from Specs 005–007
+> **Due:** Week 4 Q1 2027
 > **Dependencies:** All earlier specs
 
 ---
@@ -79,4 +79,4 @@ This document will be updated after:
 
 **Status:** 🔴 Awaiting earlier specs before proceeding.
 
-*Created: 2026-12-03 | Last updated: 2026-12-03*
+_Created: 2026-12-03 | Last updated: 2026-12-03_

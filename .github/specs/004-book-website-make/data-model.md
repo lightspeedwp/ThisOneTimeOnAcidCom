@@ -201,7 +201,7 @@ FigmaMakePrompt
 
 PreflightAnalysis
   └── synthesizes → all other entities (source state + approval boundaries)
-```text
+```
 
 ---
 
@@ -213,7 +213,7 @@ PreflightAnalysis
 PENDING
   └─ on decision made → RESOLVED (once decision field populated)
        └─ on implementation → CLOSED (after Prompt execution)
-```text
+```
 
 ### FigmaMakePrompt State Machine
 
@@ -224,7 +224,7 @@ UNBLOCKED (if no blocking decisions)
 BLOCKED (if any blocking decision PENDING)
   └─ on all blocking decisions RESOLVED → UNBLOCKED
        └─ on execution approved → EXECUTING → COMPLETED
-```text
+```
 
 ### PreflightAnalysis State Machine
 
@@ -233,7 +233,7 @@ DRAFT (analysis in progress)
   └─ on all items documented → READY_FOR_REVIEW
        └─ on user approval → APPROVED
             └─ on implementation phase start → IN_EXECUTION
-```text
+```
 
 ---
 
@@ -243,13 +243,13 @@ DRAFT (analysis in progress)
 ```text
 SELECT * FROM FigmaMakePrompt WHERE status = 'unblocked'
 Expected: 4 results (Prompts 1, 2A, 2B, 3A)
-```text
+```
 
 **All blocking decisions resolved?**
 ```text
 SELECT * FROM BlockingDecision WHERE decision = 'PENDING'
 Expected: 0 results (none resolved until user input)
-```text
+```
 
 **Design baseline complete?**
 ```text
@@ -257,10 +257,10 @@ SELECT * FROM DesignBaseline WHERE colors_light_theme.size == 9
   AND colors_dark_theme.size == 9
   AND typography_headings IS NOT NULL
 Expected: 1 result (single baseline entity)
-```text
+```
 
 **Unapproved candidates preserved?**
 ```text
 SELECT * FROM DesignCandidate WHERE approval_status = 'unapproved'
 Expected: 4 results (R3, T1, RT2, C1)
-```text
+```

@@ -1,8 +1,8 @@
 # Specification 009: Clarifications & Owner Decisions
 
-**Status:** Ready for Owner Decision  
-**Reviewed:** 2026-12-04  
-**Owner:** @ashley  
+**Status:** Ready for Owner Decision
+**Reviewed:** 2026-12-04
+**Owner:** @ashley
 
 ---
 
@@ -10,7 +10,7 @@
 
 ### 1. Deprecated Token Handling ⏳ OWNER DECISION NEEDED
 
-**Ambiguity:**  
+**Ambiguity:**
 When a token is deprecated (e.g., old color name replaced by new one), should it remain in `_tokens.scss` with a deprecation marker, or be completely removed?
 
 **Options:**
@@ -21,7 +21,7 @@ When a token is deprecated (e.g., old color name replaced by new one), should it
 | **B: Remove** | Delete deprecated tokens after migration period | Clean codebase; forces adoption | Breaking change; migration required |
 | **C: Separate File** | Move deprecated tokens to `_tokens-deprecated.scss` | Clear separation; can remove later | Requires import management |
 
-**Recommendation:** **Option A (Keep + Mark)**  
+**Recommendation:** **Option A (Keep + Mark)**
 Rationale: Preserves backward compatibility during transition phase; allows graceful deprecation with migration guides; easier for developers to find old tokens and update.
 
 **Proposed Implementation:**
@@ -29,7 +29,7 @@ Rationale: Preserves backward compatibility during transition phase; allows grac
 // _tokens.scss
 // DEPRECATED: Use $color-primary-dark instead (removed in v3.0.0)
 $color-primary-old: #2d1b69;
-```text
+```
 
 **Decision:** ⏳ Awaiting Ashley's approval (Q1 2027 planning phase)
 
@@ -37,7 +37,7 @@ $color-primary-old: #2d1b69;
 
 ### 2. Pre-commit Hook Severity 🔴 OWNER DECISION NEEDED
 
-**Ambiguity:**  
+**Ambiguity:**
 Should pre-commit hook violations block commits (hard error) or allow commits with warnings (soft warning)?
 
 **Options:**
@@ -48,7 +48,7 @@ Should pre-commit hook violations block commits (hard error) or allow commits wi
 | **B: Warn** | `pre-commit lint` warns → commit allowed | Lightweight; developers can decide | Violations still enter; CI re-runs needed |
 | **C: Tiered** | Errors block, warnings allow | Flexible enforcement | Complex configuration |
 
-**Recommendation:** **Option A (Block)**  
+**Recommendation:** **Option A (Block)**
 Rationale: 897 violations must not propagate; CI catch is too late (re-run credits wasted); pre-commit enforcement is gold standard; `--no-verify` is intentional bypass and logged.
 
 **Proposed Implementation:**
@@ -56,7 +56,7 @@ Rationale: 897 violations must not propagate; CI catch is too late (re-run credi
 # .git/hooks/pre-commit
 npm run lint:styles:strict
 # Exit 1 if failures found
-```text
+```
 
 **Decision:** ⏳ Awaiting Ashley's approval (Q1 2027 planning phase)
 
@@ -64,7 +64,7 @@ npm run lint:styles:strict
 
 ### 3. Third-Party CSS Violation Scope 🔵 OWNER DECISION NEEDED
 
-**Ambiguity:**  
+**Ambiguity:**
 Should violation audits include third-party CSS (node_modules, vendor prefixes, external stylesheets)?
 
 **Options:**
@@ -75,7 +75,7 @@ Should violation audits include third-party CSS (node_modules, vendor prefixes, 
 | **B: Include Vendor** | Add third-party CSS violations | 1500+ violations (est.) | Hard; we don't control vendor code |
 | **C: Exclude Vendor** | Explicitly ignore `node_modules/`, `dist/`, external | 897 violations + clear scope | Clearest; best practice |
 
-**Recommendation:** **Option C (Exclude Vendor)**  
+**Recommendation:** **Option C (Exclude Vendor)**
 Rationale: 897 violations are in codebase we own; vendor code is not our responsibility; linting config must exclude node_modules to avoid noise; CI check focuses on codebase compliance.
 
 **Proposed Implementation:**
@@ -84,7 +84,7 @@ Rationale: 897 violations are in codebase we own; vendor code is not our respons
 {
   "ignoreFiles": ["node_modules/**", "dist/**", "public/**"]
 }
-```text
+```
 
 **Decision:** ⏳ Awaiting Ashley's approval (Q1 2027 planning phase)
 
@@ -92,7 +92,7 @@ Rationale: 897 violations are in codebase we own; vendor code is not our respons
 
 ### 4. Spec 008 → Spec 009 Timeline ⏰ OWNER DECISION NEEDED
 
-**Ambiguity:**  
+**Ambiguity:**
 Should Spec 008 (SASS Architecture) be completed before Spec 009 (Token Enforcement), or can they run in parallel?
 
 **Options:**
@@ -103,7 +103,7 @@ Should Spec 008 (SASS Architecture) be completed before Spec 009 (Token Enforcem
 | **B: Parallel** | Spec 008 & Spec 009 overlap (weeks 2–6) | Shared token definitions; must sync | 6–8 weeks total; coordination needed |
 | **C: Spec 009 After** | Spec 009 starts after Spec 008 merges | Spec 008 is prerequisite; Spec 009 is layer on top | 8–10 weeks; sequential but efficient |
 
-**Recommendation:** **Option B (Parallel with Sync Points)**  
+**Recommendation:** **Option B (Parallel with Sync Points)**
 Rationale:
 - Spec 008 creates `_tokens.scss` structure (Weeks 1–2)
 - Spec 009 begins Week 2 (once structure exists)
@@ -125,44 +125,44 @@ Rationale:
 
 ### ✅ Design System v2.0.0 is Canonical
 
-**Question:** Are the 116 tokens from Spec 004 final and correct?  
-**Resolution:** ✅ **YES**  
-**Evidence:** Spec 004 is locked (PR #699 merged); Design System v2.0.0 is production-ready.  
+**Question:** Are the 116 tokens from Spec 004 final and correct?
+**Resolution:** ✅ **YES**
+**Evidence:** Spec 004 is locked (PR #699 merged); Design System v2.0.0 is production-ready.
 **Action:** No changes to token values; Spec 009 enforces them as-is.
 
 ---
 
 ### ✅ Violation Count: 897
 
-**Question:** How did we arrive at 897 violations?  
-**Resolution:** Preliminary audit in Phase 2 (Spec 004 implementation) identified this number.  
-**Evidence:** Based on `grep` patterns for hardcoded colors, spacing values, undeclared variables.  
+**Question:** How did we arrive at 897 violations?
+**Resolution:** Preliminary audit in Phase 2 (Spec 004 implementation) identified this number.
+**Evidence:** Based on `grep` patterns for hardcoded colors, spacing values, undeclared variables.
 **Action:** Formal audit in Phase 2 (Spec 009) will confirm and categorize.
 
 ---
 
 ### ✅ Scope: All Stylesheets
 
-**Question:** Which stylesheets need refactoring?  
-**Resolution:** All CSS/SCSS files in `src/styles/`, component scopes, and Tailwind overrides.  
-**Evidence:** Spec 009 scope includes all three categories.  
+**Question:** Which stylesheets need refactoring?
+**Resolution:** All CSS/SCSS files in `src/styles/`, component scopes, and Tailwind overrides.
+**Evidence:** Spec 009 scope includes all three categories.
 **Action:** Audit will produce file-by-file violation report.
 
 ---
 
 ### ✅ Success Criteria: <5 Violations
 
-**Question:** Why <5 instead of zero?  
-**Resolution:** Pragmatic allowance for edge cases or build-time-generated rules.  
-**Evidence:** Industry standard permits minimal legacy violations during migration.  
+**Question:** Why <5 instead of zero?
+**Resolution:** Pragmatic allowance for edge cases or build-time-generated rules.
+**Evidence:** Industry standard permits minimal legacy violations during migration.
 **Action:** Any remaining violations will be documented and tracked for future cleanup.
 
 ---
 
 ### ✅ Timeline: 6 Weeks
 
-**Question:** Is 6 weeks realistic for 897 violations?  
-**Resolution:** ✅ **YES** (with parallel Spec 008 work and automation).  
+**Question:** Is 6 weeks realistic for 897 violations?
+**Resolution:** ✅ **YES** (with parallel Spec 008 work and automation).
 **Breakdown:**
 - Phase 1 (Setup): 1 week (token file + linting config)
 - Phase 2 (Audit): 1 week (automated violation detection)
@@ -223,7 +223,7 @@ fi
 
 echo "✅ CSS tokens compliant. Proceeding with commit."
 exit 0
-```text
+```
 
 ### Linting Config Example (Option C)
 
@@ -241,7 +241,7 @@ exit 0
     "scss/dollar-variable-pattern": "^[a-z]([a-z0-9-]*)?$"
   }
 }
-```text
+```
 
 ### Deprecation Pattern Example (Option A)
 
@@ -258,7 +258,7 @@ $color-primary-old: #2d1b69; // Same value; migration period for existing code
 
 // Migration guide in TOKENS.md:
 // - $color-primary-old → $color-primary (before 2027-06-30)
-```text
+```
 
 ---
 
@@ -271,6 +271,6 @@ $color-primary-old: #2d1b69; // Same value; migration period for existing code
 
 ---
 
-*Clarifications complete: 2026-12-04*  
-*Next: Owner decision on D1–D4 (2–3 days)*  
-*Then: `/speckit-plan` → `/speckit-tasks`*
+_Clarifications complete: 2026-12-04_
+_Next: Owner decision on D1–D4 (2–3 days)_
+_Then: `/speckit-plan` → `/speckit-tasks`_

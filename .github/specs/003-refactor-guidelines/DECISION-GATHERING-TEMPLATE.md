@@ -34,12 +34,12 @@ Record a Decision Statement, Rationale, and Evidence / Source for each pending g
 Example: "Site adopts conversational but authoritative voice; guidelines on
 brand voice should emphasize accessibility and inclusivity; N-document
 'Voice & Tone Guidelines' is approved."
-```txt
+```
 
 **Rationale:**
 ```text
 [OWNER RECORDS HERE - explain why this approach aligns with site goals]
-```txt
+```
 
 **Evidence / Source:**
 ```text
@@ -49,7 +49,7 @@ Example:
 - Design brief: https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/issues/NNN
 - Brand guidelines: [link to existing brand doc]
 - Decision record: [Linear issue or GitHub discussion]
-```txt
+```
 
 **Dependent Tasks:** T022 (G-document copy alignment), N-documents on identity
 
@@ -72,12 +72,12 @@ Example:
 Example: "Site and manuscript are separate; guidelines must NOT reference
 unpublished content; N-document 'Publishing Workflow & Boundaries' approved
 for author reference only (not published)."
-```txt
+```
 
 **Rationale:**
 ```text
 [OWNER RECORDS HERE]
-```txt
+```
 
 **Evidence / Source:**
 ```text
@@ -86,7 +86,7 @@ for author reference only (not published)."
 Example:
 - Publication plan: [link to project spec or Linear issue]
 - Manuscript status: [link to manuscript repo or doc]
-```txt
+```
 
 **Dependent Tasks:** T022 (G-document updates), potential N-documents on publication
 
@@ -110,12 +110,12 @@ Example: "Design system approved by [Designer Name/Role]; accessibility
 target is WCAG 2.2 AA; color palette v2.1 is canonical; N-document
 'Design Token Reference' approved with authority link; N-document
 'Accessibility Checklist' approved for all components."
-```txt
+```
 
 **Rationale:**
 ```text
 [OWNER RECORDS HERE]
-```txt
+```
 
 **Evidence / Source:**
 ```text
@@ -125,7 +125,7 @@ Example:
 - Design system Figma: [Figma Make project link]
 - Authority approval: [GitHub review, Linear decision, etc.]
 - Accessibility audit: [link to audit report or standard reference]
-```txt
+```
 
 **Dependent Tasks:** T023 (G-document design corrections), T038–T040 (design verification)
 
@@ -169,12 +169,12 @@ Optional new skill decisions:
 - REJECTED: S010 (codeowners-management) — deferred to Phase 3
 - [APPROVE or REJECT each optional skill; record separate scope-change authorisation and evidence]
 "
-```txt
+```
 
 **Rationale:**
 ```text
 [OWNER RECORDS HERE - explain prioritization and consolidation strategy]
-```txt
+```
 
 **Evidence / Source:**
 ```text
@@ -183,7 +183,7 @@ Optional new skill decisions:
 Example:
 - N-document prioritization: [Linear epic or GitHub project]
 - G→N mapping decision: [design doc or decision thread]
-```txt
+```
 
 **Dependent Tasks:** T028–T032 (all N-document creation), T022–T026 (G-document edits)
 
@@ -209,12 +209,12 @@ Example: "Use Type 1 (relocation) and Type 2 (consolidation) pointers per
 contract; Type 3 (archival) pointers to preserved archive locations in
 `guidelines/_archive/`; all pointers maximum 1 hop; reverse links
 recommended but not required."
-```txt
+```
 
 **Rationale:**
 ```text
 [OWNER RECORDS HERE]
-```txt
+```
 
 **Evidence / Source:**
 ```text
@@ -223,7 +223,7 @@ recommended but not required."
 Example:
 - Pointer contract: .github/specs/003-refactor-guidelines/contracts/pointer-redirect-contract.md
 - Archive strategy: [GitHub issue or design doc]
-```txt
+```
 
 **Dependent Tasks:** T033–T034 (pointer creation & validation)
 
@@ -246,12 +246,12 @@ Example:
 Example: "Backend uses Vercel Functions (serverless) + Supabase (postgres);
 N-document 'Backend Integration Guide' approved; existing guidelines on
 routing and environment variables updated per D1 voice."
-```txt
+```
 
 **Rationale:**
 ```text
 [OWNER RECORDS HERE]
-```txt
+```
 
 **Evidence / Source:**
 ```text
@@ -261,7 +261,7 @@ Example:
 - Tech stack decision: [AGENTS.md or CONTRIBUTING.md reference]
 - Provider architecture: [system design doc or GitHub issue]
 - Backend repo: [link to backend codebase]
-```txt
+```
 
 **Dependent Tasks:** T022 (G-document updates), N-documents on backend integration
 
@@ -285,12 +285,12 @@ Example: "WordPress is NOT used; site is React/Next.js only; portfolio
 guidance kept in main guidelines under 'Featured Work'; D8-dependent
 N-documents (N031–N033) are DEFERRED to Phase 3; all WordPress references
 in existing guidelines marked as archived."
-```txt
+```
 
 **Rationale:**
 ```text
 [OWNER RECORDS HERE]
-```txt
+```
 
 **Evidence / Source:**
 ```text
@@ -299,7 +299,7 @@ in existing guidelines marked as archived."
 Example:
 - Tech stack confirmation: [AGENTS.md § 156–176]
 - Portfolio approach: [design doc or GitHub issue]
-```txt
+```
 
 **Dependent Tasks:** T022 (G-document updates), N-documents on WordPress/portfolio (conditional)
 
@@ -371,4 +371,4 @@ Refer to:
 
 ---
 
-*Template generated 2026-10-25 | Ready for owner input*
+_Template generated 2026-10-25 | Ready for owner input_
