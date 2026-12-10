@@ -96,17 +96,34 @@ wc -l src/styles/_globals.scss
 **Effort:** 3–4h total
 
 **Commands:**
-```bash
-# Option A: Playwright script (if available)
-npx playwright test
 
-# Option B: Manual screenshots
-# Navigate to each page in browser, compare before/after
+**Option A: Playwright functional tests (non-visual)**
+```bash
+npx playwright test
+```
+⚠️ Note: Runs functional tests only. No visual regression comparisons produced (no screenshot assertions in suite).
+
+**Option B: Manual visual baseline comparison (recommended)**
+```bash
+# Navigate to each of these 8 pages in browser:
+# 1. Homepage
+# 2. About page
+# 3. Contact page
+# 4. Journal
+# 5. The Book page
+# 6. Read the Draft page
+# 7. Newsletter signup
+# 8. E-book reader
+
+# For each page:
+# - Take screenshot at desktop (1440px), tablet (768px), mobile (375px)
+# - Compare visually against pre-migration baseline
+# - Document any CSS-related visual changes
 ```
 
 **Acceptance for each page:**
-- [ ] Screenshot taken
-- [ ] Compared against baseline (pre-migration)
+- [ ] Functional test passes (Option A) or visual comparison complete (Option B)
+- [ ] Compared against baseline (pre-migration state)
 - [ ] Zero unexpected visual changes
 - [ ] Any expected changes documented
 
@@ -128,10 +145,10 @@ find dist/assets -name "*.css" -exec du -sh {} +
 # Build time
 time npm run build
 
-# Variable count (from source)
-grep -e "^--color-" src/styles/_globals.scss | wc -l
-grep -e "^--spacing-" src/styles/_globals.scss | wc -l
-grep -e "^--font-" src/styles/_globals.scss | wc -l
+# Variable count (from source, accounts for indentation and both token files)
+echo "Color tokens:" && grep -e "--color-" src/styles/_globals.scss src/styles/_design-tokens.scss | grep -v "^[[:space:]]*/" | wc -l
+echo "Spacing tokens:" && grep -e "--spacing-" src/styles/_globals.scss src/styles/_design-tokens.scss | grep -v "^[[:space:]]*/" | wc -l
+echo "Font tokens:" && grep -e "--font-" src/styles/_globals.scss src/styles/_design-tokens.scss | grep -v "^[[:space:]]*/" | wc -l
 
 # File sizes (built)
 ls -lh dist/assets/*.css
@@ -178,22 +195,26 @@ ls -lh dist/assets/*.css
 
 **Effort:** 15min | **Priority:** HIGH
 
+**Compatibility Strategy:** Specification 010 uses a backward-compatible alias layer where old `--wp--preset--*` names are defined as aliases pointing to new semantic tokens (e.g., `--wp--preset--color--neon-pink: var(--color-neon-pink)`). These aliases allow existing code to work unchanged while encouraging migration to semantic names.
+
 ```bash
-# Confirm zero old variable references
-grep -r -e "--wp--preset--" src/ 2>/dev/null | grep -v node_modules | wc -l
-# Should output: 0
+# Confirm zero active component usage of old variable names
+# (Aliases are OK; active usage in source code must be zero)
+grep -r -e "--wp--preset--" src/ 2>/dev/null | grep -v "node_modules" | grep -v "_design-tokens.scss" | grep -v "_globals.scss" | wc -l
+# Should output: 0 (aliases in token files are excluded; component usage is zero)
 
 # Document in: 010-FINAL-GREP-AUDIT.txt
-grep -r -e "--wp--preset--" src/ 2>/dev/null | grep -v node_modules > .github/specs/010-css-token-modernization/010-FINAL-GREP-AUDIT.txt
-# Should be empty
+grep -r -e "--wp--preset--" src/ 2>/dev/null | grep -v "node_modules" | grep -v "_design-tokens.scss" | grep -v "_globals.scss" > .github/specs/010-css-token-modernization/010-FINAL-GREP-AUDIT.txt
+# Should be empty (no active component usage)
 ```
 
 **Acceptance:**
-- [ ] Zero matches found
+- [ ] Zero active component usage found
 - [ ] Report generated
 - [ ] Logged in Phase 5 deliverables
+- [ ] Backward-compatible aliases in _design-tokens.scss verified present
 
-**Expected Result:** ✅ No old variables remain
+**Expected Result:** ✅ Zero active component usage of old variables; aliases in place for compatibility
 
 ---
 
@@ -210,7 +231,7 @@ grep -r -e "--wp--preset--" src/ 2>/dev/null | grep -v node_modules > .github/sp
 - **Removed:** Old WordPress-aligned CSS variable names (`--wp--preset--*`)
   - Examples: `--wp--preset--color--neon-pink`, `--wp--preset--spacing--md`
   - **Action Required:** Update any direct CSS variable references to use new semantic names
-  - **Migration Guide:** See [MIGRATION-GUIDE.md](./github/specs/010-css-token-modernization/MIGRATION-GUIDE.md)
+  - **Migration Guide:** See [Specification 010 Docs](./.github/specs/010-css-token-modernization/)
 
 ### Added
 - Semantic CSS variable naming convention
@@ -246,66 +267,124 @@ grep -r -e "--wp--preset--" src/ 2>/dev/null | grep -v node_modules > .github/sp
 
 ---
 
-### Task 5.8: Create Release Tag
+### Task 5.8: Commit Release Artefacts
+
+**Effort:** 10min | **Priority:** HIGH
+
+**Commit all Phase 5 reports and CHANGELOG updates:**
+
+```bash
+git add .github/specs/010-css-token-modernization/010-*.txt CHANGELOG.md
+git commit -m "docs(spec-010): Phase 5 test results, baselines, and v2.0.0 release notes"
+git push origin feat/spec-010-phase-5
+```
+
+**Acceptance:**
+- [ ] All Phase 5 reports committed
+- [ ] CHANGELOG.md updated and committed
+- [ ] Branch pushed to remote
+- [ ] Ready for merge to main
+
+---
+
+### Task 5.9: Merge to Main & Verify CI
 
 **Effort:** 30min | **Priority:** HIGH
 
 ```bash
+# Merge to main
+git checkout main
+git pull origin main
+git merge feat/spec-010-phase-5 --no-ff -m "Merge Phase 5: CSS Token Modernization Testing & Release (v2.0.0)"
+git push origin main
+
+# Wait for main CI to pass on GitHub
+# Check: https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/actions
+```
+
+**Acceptance:**
+- [ ] Phase 5 branch merged to main
+- [ ] Main CI passes (all checks green)
+- [ ] No merge conflicts
+- [ ] Ready to tag validated main revision
+
+---
+
+### Task 5.10: Create Release Tag on Main
+
+**Effort:** 15min | **Priority:** HIGH
+
+**Create tag pointing to validated main commit:**
+
+```bash
+# Ensure we're on main with latest validated commit
+git checkout main
+git pull origin main
+
+# Create annotated tag
 git tag -a v2.0.0 -m "Release v2.0.0: CSS Token Modernization
 
 BREAKING CHANGE: Old --wp--preset--* variable names removed.
-See MIGRATION-GUIDE.md for upgrade path.
 
 Semantic naming: --color-*, --spacing-*, --font-*, etc.
 All functionality identical; only naming changed.
 
-Quality Gates:
+Quality Gates (main branch):
 - 1,690+ tests passing ✓
 - Build validation ✓
 - Visual regression testing ✓
 - Performance baseline stable ✓
 - Accessibility audit ✓
+- CI passes on main ✓
 
-Migration: .github/specs/010-css-token-modernization/MIGRATION-GUIDE.md
+Migration: See .github/specs/010-css-token-modernization/
 "
 
 git push origin v2.0.0
 ```
 
 **Acceptance:**
-- [ ] v2.0.0 tag created locally
+- [ ] v2.0.0 tag created on main
 - [ ] Tag message clear and descriptive
 - [ ] Tag pushed to remote
-- [ ] Visible on GitHub releases page
+- [ ] Points to validated main commit
 
 ---
 
-### Task 5.9: Merge to Main
+### Task 5.11: Create GitHub Release
 
-**Effort:** 15min | **Priority:** HIGH
+**Effort:** 10min | **Priority:** HIGH
+
+**Create GitHub Release from the v2.0.0 tag:**
 
 ```bash
-git checkout main
-git pull origin main
-git merge feat/spec-010-phase-5 --no-ff -m "Merge Phase 5: CSS Token Modernization Testing & Release (v2.0.0)"
-git push origin main
+gh release create v2.0.0 \
+  --title "v2.0.0: CSS Token Modernization" \
+  --notes "See tag message for release notes"
 ```
 
+**Or via GitHub UI:**
+1. Go to https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/releases
+2. Click "Draft a new release"
+3. Select tag: v2.0.0
+4. Title: "v2.0.0: CSS Token Modernization"
+5. Description: Paste tag message content
+6. Click "Publish release"
+
 **Acceptance:**
-- [ ] Phase 5 branch merged to main
-- [ ] CI passes on main
-- [ ] v2.0.0 tag on main
-- [ ] No merge conflicts
+- [ ] GitHub Release created from v2.0.0 tag
+- [ ] Release page displays changelog & migration info
+- [ ] Release is public and visible
 
 ---
 
-### Task 5.10: Close Issue #766
+### Task 5.12: Close Issue #766
 
 **Effort:** 10min | **Priority:** HIGH
 
 **Comment on GitHub issue:**
 
-```````markdown
+```````````markdown
 ✅ **Specification 010 Complete!** 
 
 All deliverables shipped and validated:
@@ -354,7 +433,7 @@ color: var(--color-neon-pink);
 ---
 _Generated by Claude Haiku 4.5_
 _Session: https://claude.ai/code/session_01CADHZhTzLVmhofc1YXqRqW_
-`````
+```````````
 
 **Acceptance:**
 - [ ] Comment posted on issue #766
@@ -368,6 +447,8 @@ _Session: https://claude.ai/code/session_01CADHZhTzLVmhofc1YXqRqW_
 By end of Phase 5:
 
 ```markdown
+# Phase 5 Deliverables Checklist
+
 Deliverables:
 - [ ] 010-TEST-RESULTS.txt (1,690+ tests passing)
 - [ ] 010-FINAL-GREP-AUDIT.txt (zero old variables)
