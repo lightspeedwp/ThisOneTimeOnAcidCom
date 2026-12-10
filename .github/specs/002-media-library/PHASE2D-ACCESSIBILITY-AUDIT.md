@@ -32,6 +32,7 @@ Comprehensive accessibility audit of Phase 2c Media Library Foundation (T023–T
 **Function:** Netlify Blobs adapter with exponential backoff retry logic
 
 **Accessibility Considerations:**
+
 | Criterion | Status | Finding | Recommendation |
 |-----------|--------|---------|-----------------|
 | **Perceivable** | ✅ N/A | Service layer (no UI) | Implement accessible error reporting in API responses |
@@ -48,6 +49,7 @@ Comprehensive accessibility audit of Phase 2c Media Library Foundation (T023–T
 **Function:** Zod-validated metadata schemas with immutable/mutable field separation, audit logging
 
 **Accessibility Considerations:**
+
 | Criterion | Status | Finding | Recommendation |
 |-----------|--------|---------|-----------------|
 | **Perceivable** | ✅ N/A | Service layer (no UI) | Audit log format should include accessibility context |

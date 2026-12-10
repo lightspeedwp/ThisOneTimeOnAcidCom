@@ -48,7 +48,7 @@
 - ✅ Protected chapters delivered via `/api/reader/chapters/{id}` only
 - ✅ Server-authorised access required before serving chapter text
 
-**Verification:** 
+**Verification:**
 ```bash
 $ grep BOOK_SOURCE_DIRECTORIES src/app/utils/bookContentSource.ts
 export const BOOK_SOURCE_DIRECTORIES = [] as const;  # ✓ Correctly empty
