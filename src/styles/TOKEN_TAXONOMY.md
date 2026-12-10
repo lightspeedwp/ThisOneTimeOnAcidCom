@@ -1,11 +1,31 @@
-# Token Taxonomy — Design System v2.0.0
+# Design Token Inventory
 
-Comprehensive reference guide for 180+ design tokens across 8+ categories. All tokens follow semantic naming conventions with clear use cases, accessibility notes, and implementation examples.
+**⚠️ This file is deprecated. See the master reference below.**
 
-**Last Updated:** 2026-12-04  
-**Design System:** v2.0.0 (Spec 004)  
-**Token Count:** 180+ tokens  
-**Categories:** Colors (50+), Spacing (20+), Typography (15+), Shadows (8+), Borders (5+), Z-Index (10+), Transitions (5+), Easing (4+)
+---
+
+## Master Reference
+
+For complete token inventory, see:
+
+🔖 **[DESIGN-TOKEN-INVENTORY.md](../../.github/specs/DESIGN-TOKEN-INVENTORY.md)**
+
+This document lists all 180+ design tokens with:
+- Name, value, RGB, usage context
+- WCAG compliance notes
+- Quick reference links by category
+
+For guidance on using these tokens, see:
+
+📖 **[DESIGN-SYSTEM-GUIDELINES.md](../../.github/specs/DESIGN-SYSTEM-GUIDELINES.md)**
+
+---
+
+## Quick Stats
+
+- **Token Count:** 180+ tokens
+- **Categories:** Colors (50+), Spacing (20+), Typography (15+), Shadows (8+), Borders (5+), Z-Index (10+), Transitions (5+), Easing (4+)
+- **Design System Version:** v2.0.0 (Spec 004)
 
 ---
 

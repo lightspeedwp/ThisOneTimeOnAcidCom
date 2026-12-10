@@ -2,6 +2,90 @@
 
 This guide walks you through the developer workflow for using design tokens and CSS variables in ThisOneTimeOnAcidCom. It covers token discovery, IDE snippet usage, best practices, common mistakes, and troubleshooting.
 
+---
+
+## 📖 Master Reference
+
+For comprehensive guidance across all file types, see:
+
+**[DESIGN-SYSTEM-GUIDELINES.md](../../.github/specs/DESIGN-SYSTEM-GUIDELINES.md)**
+
+This master document provides unified token usage patterns across:
+- **SCSS** (`$color-primary`, `$spacing-md`)
+- **CSS** (`var(--color-primary)`, `var(--spacing-md)`)
+- **JavaScript/TypeScript** (import-based token modules)
+- **JSON** (structured token configuration)
+- **Markdown** (documentation references)
+
+---
+
+## Cross-File-Type Token Usage
+
+### SCSS Example
+```scss
+$primary-color: var(--color-primary);
+$spacing-unit: var(--spacing-md);
+
+.button {
+  background-color: $primary-color;
+  padding: $spacing-unit;
+  &:hover {
+    opacity: 0.9;
+  }
+}
+```
+
+### CSS Example
+```css
+.button {
+  background-color: var(--color-primary);
+  padding: var(--spacing-md);
+  transition: opacity 200ms ease;
+}
+
+.button:hover {
+  opacity: 0.9;
+}
+```
+
+### JavaScript/TypeScript Example
+```typescript
+import { tokens } from '@/design-system/tokens';
+
+const buttonStyle = {
+  backgroundColor: tokens.colors.primary,
+  padding: tokens.spacing.md,
+  transition: `opacity 200ms ease`,
+};
+
+export const Button = () => (
+  <button style={buttonStyle}>Click me</button>
+);
+```
+
+### JSON Configuration Example
+```json
+{
+  "components": {
+    "button": {
+      "backgroundColor": "var(--color-primary)",
+      "padding": "var(--spacing-md)",
+      "transition": "opacity 200ms ease"
+    }
+  }
+}
+```
+
+### Markdown Documentation Example
+```markdown
+## Button Component
+
+The button uses `--color-primary` for background and `--spacing-md` for padding.
+See [token inventory](../../.github/specs/DESIGN-TOKEN-INVENTORY.md) for all options.
+```
+
+---
+
 ## Token Discovery Workflow
 
 ### Step 1: Identify Your Need

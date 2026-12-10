@@ -1,13 +1,24 @@
-# SCSS Token Naming Convention
+# Token Naming Convention
 
-**Version:** 1.0  
-**Status:** Approved for Phase 1 Implementation  
-**Date:** 2026-12-02  
-**Spec:** Specification 008 — SASS Design System Migration
+**⚠️ This file is deprecated. See the master reference below.**
 
 ---
 
-## Overview
+## Master Reference
+
+For complete naming convention guidance, see:
+
+📖 **[DESIGN-SYSTEM-GUIDELINES.md](../../.github/specs/DESIGN-SYSTEM-GUIDELINES.md#unified-naming-convention)**
+
+This master document covers:
+- Unified naming convention across SCSS, CSS, JS/TS, JSON, Markdown
+- Category, semantic, theme, variant, and scale components
+- Complete examples and usage patterns
+- Enforcement rules and validation
+
+---
+
+## Quick Summary
 
 All design tokens follow a **semantic-first, category-based naming scheme** that describes purpose and meaning, not visual appearance. This ensures tokens remain stable as designs evolve, and makes the design system self-documenting.
 
