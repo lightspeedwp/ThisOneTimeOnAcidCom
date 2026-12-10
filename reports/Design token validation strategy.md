@@ -1065,7 +1065,6 @@ Every quarter, review all active exceptions:
 - Identify tokenization opportunities
 - Remove exceptions for values now tokenized
 - Approve new exceptions for planned designs
-```
 
 **Implementation timeline:** Spec 009, Phase 2 (1 week, mostly documentation)
 
