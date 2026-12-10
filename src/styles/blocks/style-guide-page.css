@@ -473,7 +473,7 @@ body.dark .style-guide-page__subtitle {
 
 .dark .style-guide-page__nav-list button,
 body.dark .style-guide-page__nav-list button {
-  background: rgb(15 15 15 / 60%);
+  background: var(--rgb-atomic-black-60);
   border-color: rgb(255 16 240 / 20%);
   color: var(--color--text-light);
 }
@@ -515,7 +515,7 @@ body.dark .style-guide-page__component-group,
 body.dark .style-guide-page__tag-group,
 body.dark .style-guide-page__icon-item,
 body.dark .style-guide-page__pattern-group {
-  background: rgb(15 15 15 / 60%);
+  background: var(--rgb-atomic-black-60);
   border-color: rgb(255 16 240 / 20%);
 }
 

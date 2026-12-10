@@ -106,7 +106,7 @@
   position: absolute;
   top: 12px;
   right: 12px;
-  background-color: rgb(15 15 15 / 70%);
+  background-color: var(--rgb-atomic-black-70);
   backdrop-filter: blur(var(--spacing-xs));
   color: var(--color-warm-cream);
   padding: var(--spacing-xs) 12px;

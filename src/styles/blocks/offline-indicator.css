@@ -39,7 +39,7 @@
 
 /* Element: Content */
 .offline-indicator__content {
-  background: rgb(15 15 15 / 95%);
+  background: var(--rgb-atomic-black-95);
   border: 2px solid var(--color-neon-green);
   border-radius: var(--border-radius--300);
   padding: 1rem 1.5rem;

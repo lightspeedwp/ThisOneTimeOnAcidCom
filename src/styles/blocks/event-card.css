@@ -108,7 +108,7 @@
   letter-spacing: 0.05em;
   padding: 0.25rem 0.75rem;
   border-radius: var(--radius-full);
-  background: rgb(15 15 15 / 70%);
+  background: var(--rgb-atomic-black-70);
   color: var(--color-neon-green);
   backdrop-filter: blur(var(--spacing-sm));
 }

@@ -19,7 +19,7 @@
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgb(15 15 15 / 85%);
+  background: var(--rgb-atomic-black-85);
   backdrop-filter: blur(var(--spacing-sm));
   animation: fadeIn 200ms ease-out;
 }

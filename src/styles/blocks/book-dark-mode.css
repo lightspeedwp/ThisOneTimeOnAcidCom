@@ -10,7 +10,7 @@
 .dark .header,
 body.dark .header,
 html.dark .header {
-  background-color: rgb(15 15 15 / 95%) !important;
+  background-color: var(--rgb-atomic-black-95) !important;
   border-bottom: 1px solid rgb(255 16 240 / 20%) !important;
   backdrop-filter: blur(12px);
 }
@@ -93,7 +93,7 @@ body.dark .header__burger-button {
 /* Header at top (transparent overlay) */
 .dark .header--at-top,
 body.dark .header--at-top {
-  background-color: rgb(15 15 15 / 30%) !important;
+  background-color: var(--rgb-atomic-black-30) !important;
   border-bottom: 1px solid transparent !important;
 }
 
@@ -169,7 +169,7 @@ body.dark .hero .eyebrow {
 .dark .hero .card,
 body.dark .section .card,
 body.dark .hero .card {
-  background-color: rgb(15 15 15 / 80%);
+  background-color: var(--rgb-atomic-black-80);
   border: 2px solid rgb(255 16 240 / 30%);
   box-shadow: 0 var(--spacing-xs) var(--spacing-md) rgb(11 11 16 / 50%);
   color: white;
@@ -179,7 +179,7 @@ body.dark .hero .card {
 .dark .hero .card:hover,
 body.dark .section .card:hover,
 body.dark .hero .card:hover {
-  background-color: rgb(15 15 15 / 95%);
+  background-color: var(--rgb-atomic-black-95);
   border-color: #FF10F0;
   box-shadow: 
     0 var(--spacing-sm) var(--spacing-lg) rgb(11 11 16 / 60%),
@@ -208,7 +208,7 @@ body.dark .section .card .text-body {
 
 .dark .section .tag,
 body.dark .section .tag {
-  background-color: rgb(15 15 15 / 60%);
+  background-color: var(--rgb-atomic-black-60);
   border: 1px solid rgb(255 16 240 / 30%);
   color: var(--color-warm-cream);
 }
@@ -236,7 +236,7 @@ body.dark .tag-list {
 
 .dark .locked-content,
 body.dark .locked-content {
-  background: linear-gradient(180deg, rgb(15 15 15 / 90%) 0%, rgb(18 18 26 / 50%) 100%);
+  background: linear-gradient(180deg, var(--rgb-atomic-black-90) 0%, rgb(18 18 26 / 50%) 100%);
   border: 2px solid rgb(255 16 240 / 30%);
   padding: var(--spacing-2xl) var(--spacing-xl);
   border-radius: var(--spacing-sm);
@@ -244,7 +244,7 @@ body.dark .locked-content {
 
 .dark .locked-content .card,
 body.dark .locked-content .card {
-  background-color: rgb(15 15 15 / 80%);
+  background-color: var(--rgb-atomic-black-80);
   border: 2px solid rgb(255 16 240 / 30%);
 }
 
@@ -345,7 +345,7 @@ body.dark .form__label {
 .dark .form__textarea,
 body.dark .form__input,
 body.dark .form__textarea {
-  background-color: rgb(15 15 15 / 60%) !important;
+  background-color: var(--rgb-atomic-black-60) !important;
   border: 1px solid rgb(255 16 240 / 20%) !important;
   color: var(--color-warm-cream) !important;
 }
@@ -365,7 +365,7 @@ body.dark .form__textarea:focus {
   outline: none !important;
   border-color: #FF10F0 !important;
   box-shadow: 0 0 20px rgb(255 16 240 / 40%) !important;
-  background-color: rgb(15 15 15 / 80%) !important;
+  background-color: var(--rgb-atomic-black-80) !important;
 }
 
 .dark .form__input:hover,
@@ -381,7 +381,7 @@ body.dark .form__textarea:hover {
 
 .dark .card,
 body.dark .card {
-  background-color: rgb(15 15 15 / 80%) !important;
+  background-color: var(--rgb-atomic-black-80) !important;
   border: 1px solid rgb(255 16 240 / 20%) !important;
   box-shadow: 0 2px var(--spacing-sm) rgb(11 11 16 / 30%);
 }
@@ -773,14 +773,14 @@ body.dark ::-webkit-scrollbar {
 
 .dark ::-webkit-scrollbar-track,
 body.dark ::-webkit-scrollbar-track {
-  background: rgb(15 15 15 / 50%);
+  background: var(--rgb-atomic-black-50);
 }
 
 .dark ::-webkit-scrollbar-thumb,
 body.dark ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #FF10F0 0%, #BE00FE 100%);
   border-radius: 5px;
-  border: 2px solid rgb(15 15 15 / 50%);
+  border: 2px solid var(--rgb-atomic-black-50);
 }
 
 .dark ::-webkit-scrollbar-thumb:hover,

@@ -31,7 +31,7 @@
 
 /* ── Dark Mode Styling ── */
 .dark .theme-toggle {
-  background-color: rgb(15 15 15 / 80%);
+  background-color: var(--rgb-atomic-black-80);
   border-color: rgb(255 16 240 / 40%);  /* Neon pink border */
   color: var(--color-neon-pink);
   box-shadow: 0 0 12px rgb(255 16 240 / 20%);
@@ -46,7 +46,7 @@
 
 .dark .theme-toggle:hover {
   border-color: var(--color-neon-yellow);
-  background-color: rgb(15 15 15 / 95%);
+  background-color: var(--rgb-atomic-black-95);
   box-shadow: 
     0 0 20px rgb(255 16 240 / 40%),
     0 0 10px var(--rgb-accent-yellow-30);
@@ -81,7 +81,7 @@
 /* Sun Icon (Light Mode) */
 .theme-toggle__icon--sun {
   color: #0F0F0F;  /* Atomic black for maximum contrast on white */
-  filter: drop-shadow(0 0 2px rgb(15 15 15 / 30%));
+  filter: drop-shadow(0 0 2px var(--rgb-atomic-black-30));
 }
 
 .theme-toggle:hover .theme-toggle__icon--sun {

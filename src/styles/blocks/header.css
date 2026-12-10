@@ -17,7 +17,7 @@
 
 .dark .header {
   /* Atomic black transparency */
-  background-color: rgb(15 15 15 / 70%); 
+  background-color: var(--rgb-atomic-black-70); 
 
   /* Fallback if variable works with rgba, but it's hex so hardcoding rgba relative to #0F0F0F is safer for transparency */
 
@@ -45,7 +45,7 @@
 }
 
 .dark .header--scrolled {
-  background-color: rgb(15 15 15 / 88%);
+  background-color: var(--rgb-atomic-black-88);
   box-shadow: 0 2px 20px rgb(11 11 16 / 40%);
 }
 

@@ -249,7 +249,7 @@
 }
 
 .dark .sitemap-book-card {
-  background-color: rgb(15 15 15 / 80%);
+  background-color: var(--rgb-atomic-black-80);
   border-color: rgb(255 16 240 / 30%);
   box-shadow: 0 2px var(--spacing-sm) rgb(11 11 16 / 50%);
 }
@@ -260,7 +260,7 @@
 }
 
 .dark .sitemap-book-card:hover {
-  background-color: rgb(15 15 15 / 95%);
+  background-color: var(--rgb-atomic-black-95);
   border-color: var(--color-neon-pink);
   box-shadow: 0 12px var(--spacing-xl) rgb(11 11 16 / 60%),
               0 0 40px rgb(255 16 240 / 40%),
