@@ -42,6 +42,8 @@
     "validate:tokens:phase2:file": "tsx scripts/validate-tokens-phase2.ts --file",
     "validate:suppression-syntax": "tsx scripts/validate-suppression-syntax.ts --staged",
     "validate:suppression-syntax:file": "tsx scripts/validate-suppression-syntax.ts --file",
+    "validate:tokens": "tsx scripts/validate-tokens-comprehensive.ts",
+    "validate:tokens:report": "tsx scripts/validate-tokens-comprehensive.ts --report",
     "postinstall": "git rev-parse --git-dir >/dev/null 2>&1 || exit 0; lefthook install"
   },
   "dependencies": {
