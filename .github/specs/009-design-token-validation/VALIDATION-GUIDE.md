@@ -2,8 +2,8 @@
 
 **Spec 009: Design Token Validation & CSS Token Implementation Strategy**
 
-**Date:** 2026-12-10  
-**Status:** ✅ COMPLETE — Phase 0 Foundation  
+**Date:** 2026-12-10
+**Status:** ✅ COMPLETE — Phase 0 Foundation
 **Version:** 1.0.0
 
 ---
@@ -37,10 +37,10 @@ This validation framework ensures all CSS/SCSS/JavaScript/TypeScript values come
 
 ### Tier 1: Pre-Commit Validation
 
-**When:** Before `git commit` command succeeds  
-**Where:** Developer's local machine  
-**Tools:** Lefthook, Stylelint, ESLint  
-**Performance:** <10 seconds total  
+**When:** Before `git commit` command succeeds
+**Where:** Developer's local machine
+**Tools:** Lefthook, Stylelint, ESLint
+**Performance:** <10 seconds total
 **Blocking:** Yes (commits fail until issues fixed)
 
 **What it checks:**
@@ -53,10 +53,10 @@ This validation framework ensures all CSS/SCSS/JavaScript/TypeScript values come
 
 ### Tier 2: CI/CD Validation
 
-**When:** Pull request created or updated  
-**Where:** GitHub Actions (server)  
-**Tools:** Stylelint, ESLint, JSON Schema validator  
-**Performance:** <60 seconds  
+**When:** Pull request created or updated
+**Where:** GitHub Actions (server)
+**Tools:** Stylelint, ESLint, JSON Schema validator
+**Performance:** <60 seconds
 **Blocking:** No (CI warnings don't block merge, but should be addressed)
 
 **What it checks:**
@@ -69,10 +69,10 @@ This validation framework ensures all CSS/SCSS/JavaScript/TypeScript values come
 
 ### Tier 3: Manual Review
 
-**When:** Code review stage  
-**Where:** GitHub PR review  
-**Tools:** Human eyes, design knowledge  
-**Performance:** N/A  
+**When:** Code review stage
+**Where:** GitHub PR review
+**Tools:** Human eyes, design knowledge
+**Performance:** N/A
 **Blocking:** Yes (requires approval from code owner)
 
 **What to check:**
@@ -287,7 +287,7 @@ const textColor = tokens.colors.primary;
 
 #### 1. "Color value must reference a $color-* token"
 
-**Cause:** Hardcoded color in CSS/SCSS  
+**Cause:** Hardcoded color in CSS/SCSS
 **Fix:** Replace with token variable
 
 ```scss
@@ -306,7 +306,7 @@ const textColor = tokens.colors.primary;
 
 #### 2. "Hardcoded hex color values are not allowed"
 
-**Cause:** Hardcoded color in JavaScript/TypeScript  
+**Cause:** Hardcoded color in JavaScript/TypeScript
 **Fix:** Use token function
 
 ```typescript
@@ -333,8 +333,8 @@ npx lefthook run pre-commit --hook eslint-tokens
 
 #### 4. "Build verification failed"
 
-**Cause:** `npm run build` failed  
-**Fix:** 
+**Cause:** `npm run build` failed
+**Fix:**
 ```bash
 # Test locally
 npm run build
@@ -454,7 +454,7 @@ Pre-commit validation will check the new token automatically.
 
 ### Q: What if pre-commit hook is too slow?
 
-**A:** 
+**A:**
 1. Check which hook is slow: `npx lefthook run pre-commit`
 2. Clear node_modules cache: `rm -rf node_modules/.cache`
 3. Try `npm ci --prefer-offline` to speed up dependency install
@@ -472,14 +472,14 @@ Commits will still fail CI/CD validation on PR. Better to fix issues locally.
 
 ### Q: How do I document an exception?
 
-**A:** 
+**A:**
 1. Add inline comment in CSS/SCSS
 2. Add entry to `EXCEPTIONS.md` with rationale
 3. Include approved-by and approval date
 
 ### Q: What WCAG level do tokens need?
 
-**A:** 
+**A:**
 - **UI colors (text, backgrounds):** WCAG AA minimum (4.5:1 contrast)
 - **Decorative colors:** No requirement
 - **Large text (18pt+, bold 14pt+):** WCAG AA large text (3:1 contrast)
@@ -498,11 +498,11 @@ Commits will still fail CI/CD validation on PR. Better to fix issues locally.
 
 ---
 
-**Documentation Status:** ✅ COMPLETE — Phase 0 Ready  
-**Next Phase:** Phase 1 Hex Remediation (Jan 1–15, 2027)  
+**Documentation Status:** ✅ COMPLETE — Phase 0 Ready
+**Next Phase:** Phase 1 Hex Remediation (Jan 1–15, 2027)
 **Last Updated:** 2026-12-10
 
 ---
 
-*Maintained by Claude Haiku 4.5*  
+*Maintained by Claude Haiku 4.5*
 *Spec 009: Design Token Validation & CSS Token Implementation Strategy*
