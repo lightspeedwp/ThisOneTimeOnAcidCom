@@ -34,7 +34,7 @@
 .ebook-page--cover .ebook-page__subtitle {
   font-family: var(--font-family--brand-body);
   font-size: var(--ebook-cover-subtitle-size);
-  color: rgb(255 255 255 / 85%);
+  color: rgb(246 242 235 / 85%);
   letter-spacing: 0.05em;
 }
 
@@ -55,8 +55,8 @@
   letter-spacing: 0.08em;
   padding: 0.2rem 0.6rem;
   border-radius: var(--radius-full);
-  background: rgb(0 0 0 / 25%);
-  color: rgb(255 255 255 / 90%);
+  background: rgb(11 11 16 / 25%);
+  color: rgb(246 242 235 / 90%);
 }
 
 /* ── Back Cover ── */
@@ -76,7 +76,7 @@
 .ebook-page--back-cover .ebook-page__blurb {
   font-family: var(--font-family--brand-body);
   font-size: var(--ebook-blurb-size);
-  color: rgb(255 255 255 / 90%);
+  color: rgb(246 242 235 / 90%);
   line-height: 1.6;
   font-style: italic;
 }
@@ -413,7 +413,7 @@
 .ebook-page--appendix-title .ebook-page__subtitle {
   font-family: var(--font-family--brand-body);
   font-size: var(--ebook-part-subtitle-size);
-  color: rgb(255 255 255 / 70%);
+  color: rgb(246 242 235 / 70%);
   font-style: italic;
 }
 

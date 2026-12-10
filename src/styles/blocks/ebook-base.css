@@ -243,11 +243,11 @@ body.ebook-fullscreen .ebook-reader__hero {
   height: 100%;
   max-width: 1440px;
   perspective: 2500px;
-  filter: drop-shadow(0 var(--spacing-sm) 40px rgb(0 0 0 / 15%));
+  filter: drop-shadow(0 var(--spacing-sm) 40px rgb(11 11 16 / 15%));
 }
 
 .dark .ebook-reader__book {
-  filter: drop-shadow(0 var(--spacing-sm) 40px rgb(0 0 0 / 50%));
+  filter: drop-shadow(0 var(--spacing-sm) 40px rgb(11 11 16 / 50%));
 }
 
 /* ── Spine visual ── */
@@ -260,9 +260,9 @@ body.ebook-fullscreen .ebook-reader__hero {
   height: 100%;
   background: linear-gradient(
     180deg,
-    rgb(0 0 0 / 8%) 0%,
-    rgb(0 0 0 / 15%) 50%,
-    rgb(0 0 0 / 8%) 100%
+    rgb(11 11 16 / 8%) 0%,
+    rgb(11 11 16 / 15%) 50%,
+    rgb(11 11 16 / 8%) 100%
   );
   z-index: 20;
   pointer-events: none;
@@ -272,9 +272,9 @@ body.ebook-fullscreen .ebook-reader__hero {
 .dark .ebook-reader__spine {
   background: linear-gradient(
     180deg,
-    rgb(255 255 255 / 4%) 0%,
-    rgb(255 255 255 / 8%) 50%,
-    rgb(255 255 255 / 4%) 100%
+    rgb(246 242 235 / 4%) 0%,
+    rgb(246 242 235 / 8%) 50%,
+    rgb(246 242 235 / 4%) 100%
   );
 }
 
@@ -325,19 +325,19 @@ body.ebook-fullscreen .ebook-reader__hero {
 /* Inner shadow on the spine edge (spread mode only) */
 @media (width >= 1024px) {
   .ebook-reader__page--left .ebook-reader__page-inner {
-    box-shadow: inset -var(--spacing-sm) 0 var(--spacing-md) -var(--spacing-sm) rgb(0 0 0 / 6%);
+    box-shadow: inset -var(--spacing-sm) 0 var(--spacing-md) -var(--spacing-sm) rgb(11 11 16 / 6%);
   }
 
   .ebook-reader__page--right .ebook-reader__page-inner {
-    box-shadow: inset var(--spacing-sm) 0 var(--spacing-md) -var(--spacing-sm) rgb(0 0 0 / 6%);
+    box-shadow: inset var(--spacing-sm) 0 var(--spacing-md) -var(--spacing-sm) rgb(11 11 16 / 6%);
   }
 
   .dark .ebook-reader__page--left .ebook-reader__page-inner {
-    box-shadow: inset -var(--spacing-sm) 0 var(--spacing-md) -var(--spacing-sm) rgb(255 255 255 / 3%);
+    box-shadow: inset -var(--spacing-sm) 0 var(--spacing-md) -var(--spacing-sm) rgb(246 242 235 / 3%);
   }
 
   .dark .ebook-reader__page--right .ebook-reader__page-inner {
-    box-shadow: inset var(--spacing-sm) 0 var(--spacing-md) -var(--spacing-sm) rgb(255 255 255 / 3%);
+    box-shadow: inset var(--spacing-sm) 0 var(--spacing-md) -var(--spacing-sm) rgb(246 242 235 / 3%);
   }
 }
 
@@ -401,7 +401,7 @@ body.ebook-fullscreen .ebook-reader__hero {
 .ebook-page--cover .ebook-reader__page-number,
 .ebook-page--back-cover .ebook-reader__page-number {
   background: var(--color-neon-pink);
-  color: rgb(255 255 255 / 50%);
+  color: rgb(246 242 235 / 50%);
 }
 
 .ebook-page--part-title .ebook-reader__page-number,

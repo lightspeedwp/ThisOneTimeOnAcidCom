@@ -73,7 +73,7 @@
 }
 
 .dark .feedback-page__search-input {
-  background: rgb(255 255 255 / 4%);
+  background: rgb(246 242 235 / 4%);
   border-color: var(--color-gray-700);
   color: var(--color-gray-100);
 }
@@ -146,14 +146,14 @@
 .feedback-page__chip--active {
   background: var(--color-neon-pink);
   border-color: var(--color-neon-pink);
-  color: #fff;
+  color: var(--color-warm-cream);
   box-shadow: 0 0 12px rgb(255 16 240 / 30%);
 }
 
 .feedback-page__chip--active:hover {
   background: #d00cd0;
   border-color: #d00cd0;
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .dark .feedback-page__chip {
@@ -169,7 +169,7 @@
 .dark .feedback-page__chip--active {
   background: var(--color-neon-pink);
   border-color: var(--color-neon-pink);
-  color: #fff;
+  color: var(--color-warm-cream);
   box-shadow: 0 0 var(--spacing-md) rgb(255 16 240 / 50%);
 }
 
@@ -242,7 +242,7 @@
 }
 
 .dark .feedback-card {
-  background: rgb(255 255 255 / 2%);
+  background: rgb(246 242 235 / 2%);
   border-color: var(--color-gray-800);
   box-shadow: 0 0 10px rgb(255 16 240 / 4%);
 }

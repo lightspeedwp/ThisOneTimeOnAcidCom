@@ -302,16 +302,16 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 50%;
-  background: rgb(0 0 0 / 50%);
+  background: rgb(11 11 16 / 50%);
   color: white;
-  border: 1px solid rgb(255 255 255 / 20%);
+  border: 1px solid rgb(246 242 235 / 20%);
   cursor: pointer;
   backdrop-filter: blur(var(--spacing-xs));
   transition: all 0.2s ease;
 }
 
 .ebook-reader__fullscreen-close:hover {
-  background: rgb(0 0 0 / 70%);
+  background: rgb(11 11 16 / 70%);
   transform: scale(1.1);
 }
 
@@ -337,7 +337,7 @@
   border-radius: 50%;
   background: var(--color-neon-pink);
   color: white;
-  border: 2px solid rgb(255 255 255 / 30%);
+  border: 2px solid rgb(246 242 235 / 30%);
   box-shadow: 
     0 var(--spacing-xs) var(--spacing-md) rgb(255 16 240 / 40%),
     0 0 0 0 rgb(255 16 240 / 40%);
