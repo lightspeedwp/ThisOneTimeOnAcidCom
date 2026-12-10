@@ -32,13 +32,13 @@
 - [ ] Animation timing (smooth/snappy)
 
 **Tests to Run:**
-```
+```text
 1. Click hamburger on mobile
 2. Verify drawer width constraint
 3. Try Tab key - focus should not escape drawer
 4. Click overlay → drawer closes
 5. Press Escape → drawer closes
-```
+```text
 
 ---
 
@@ -66,7 +66,7 @@
 - [ ] Inline error messages
 
 **Style attributes to extract:**
-```
+```text
 - background-color
 - color (text)
 - border-radius
@@ -78,7 +78,7 @@
 - min-width / min-height (touchable 44×44px)
 - font-weight
 - font-size
-```
+```text
 
 ---
 
@@ -104,13 +104,13 @@
 - `/newsletter` → Email input
 
 **Tests to run:**
-```
+```text
 1. Click input → focus state appears
 2. Type text → see real-time feedback
 3. Clear text → undo color changes
 4. Tab through form → focus order correct
 5. Submit empty → error message appears
-```
+```text
 
 ---
 
@@ -180,13 +180,13 @@
 - [ ] 375px (mobile)
 
 **Changes to document:**
-```
+```text
 Breakpoint | Navigation | Layout | Spacing | Typography
 -----------|------------|--------|---------|-------------
 1440px     | Inline     | 2–3 col| Large   | 48px+ H1
 768px      | Drawer     | 2 col  | Medium  | 36px+ H1
 375px      | Drawer     | 1 col  | Compact | 28px+ H1
-```
+```text
 
 ---
 
@@ -224,7 +224,7 @@ Breakpoint | Navigation | Layout | Spacing | Typography
 ## 📊 Extracted Patterns (from screenshots)
 
 ### Colors Observed
-```
+```text
 Primary Accent (Buttons):  #FF1493 (magenta) or #E91E8C (hot pink)
 Secondary Accent:          #CCFF00 or #DFFF00 (lime-yellow)
 Dark Background:           #0a0a0a or #000000 (nearly black)
@@ -233,34 +233,34 @@ Text (Primary):            #FFFFFF (white)
 Text (Secondary):          #CCCCCC or #999999 (light gray)
 Input Border:              #CCCCCC or matching secondary
 Focus Border:              #FF1493 (magenta, same as accent)
-```
+```text
 
 ### Typography Observed
-```
+```text
 Display (H1):              Space Grotesk, bold, 48px+, uppercase/mixed-case
 Heading (H2):              Space Grotesk, bold, 32px+
 Heading (H3):              Space Grotesk, bold, 24px
 Body:                      Inter, regular, 16-18px, line-height 1.6
 Small:                     Inter, regular, 14px
 Monospace (labels):        Courier/monospace, 12px (for menu numbers)
-```
+```text
 
 ### Spacing Observed
-```
+```text
 Section padding:           40px+ (desktop), 24px (mobile)
 Card margin:               24px (desktop), 16px (mobile)
 Button padding:            12px 24px (height ~44px)
 Input padding:             12px 16px
 Gap between items:         24px (desktop), 16px (mobile)
 Grid columns:              1 (mobile), 2 (tablet), 2-3 (desktop)
-```
+```text
 
 ### Border Radius Observed
-```
+```text
 Buttons:                   32px (full pill shape)
 Cards:                     8px or 12px (subtle)
 Inputs:                    4px or 8px
-```
+```text
 
 ---
 

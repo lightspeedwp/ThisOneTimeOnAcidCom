@@ -326,7 +326,7 @@ $color-primary-500: #0070f3;  // New standard
 - Active: Darken more + no shadow
 - Disabled: 50% opacity
 - Transition: 150ms ease-in-out
-```
+```text
 
 **Rationale:**
 - Animations are design system component (not just colors/spacing)

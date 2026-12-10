@@ -141,7 +141,7 @@ Document animation timings and easing:
 ### 7. **Z-Index Tokens (8 total)**
 Document stacking context:
 
-```
+```text
 Layering Stack (documentation):
   $z-index-sticky: 100         (Sticky headers)
   $z-index-fixed-nav: 1050     (Fixed navigation)
@@ -151,7 +151,7 @@ Layering Stack (documentation):
   $z-index-modal: 2000         (Modal dialog)
   $z-index-popover: 3000       (Popovers)
   $z-index-tooltip: 4000       (Tooltips)
-```
+```text
 
 ---
 
@@ -204,7 +204,7 @@ Each token section should include:
 - $color-accent-primary-hover
 - $color-accent-primary-active
 - $color-accent-primary-focus
-```
+```text
 
 ---
 
@@ -257,7 +257,7 @@ Tokens scale with breakpoints:
   padding: var(--section-padding);
 }
 \`\`\`
-```
+```text
 
 ---
 
@@ -276,7 +276,7 @@ Document how to migrate from hardcoded values:
   font-weight: 700;
   transition: background-color 200ms ease-in-out;
 }
-```
+```text
 
 ### **After (New Tokens)**
 ```scss
@@ -289,7 +289,7 @@ Document how to migrate from hardcoded values:
   font-weight: $typography-weight-bold;
   transition: background-color $transition-duration-normal $transition-easing-in-out;
 }
-```
+```text
 
 **Migration steps for each file:**
 1. Identify hardcoded values (colors, spacing, typography)
@@ -366,7 +366,7 @@ $color-accent-primary: #FF1493; ✅ Pass
 npm run lint:styles    # Check all SCSS files
 npm run lint:styles:fix # Auto-fix violations
 \`\`\`
-```
+```text
 
 ### **IDE Autocomplete**
 ```markdown
@@ -380,7 +380,7 @@ VS Code automatically suggests tokens in SCSS files:
 4. Click to insert token
 
 **Configuration:** `src/styles/_tokens.scss` exports all tokens for IDE discovery.
-```
+```text
 
 ---
 
@@ -388,7 +388,7 @@ VS Code automatically suggests tokens in SCSS files:
 
 This documentation will live in:
 
-```
+```text
 src/styles/
 ├── NAMING.md              ← Token naming convention (Phase 1B-1)
 ├── GUIDELINES.md          ← This documentation (Phase 2a)
@@ -405,7 +405,7 @@ src/styles/
 ├── GUIDELINES-DOCUMENTATION-PROMPT.md  ← This prompt
 └── checklists/
     └── quality-validation.md
-```
+```text
 
 ---
 
@@ -448,7 +448,7 @@ Spec 008 defines the token naming convention. Spec 009 Phase 2a needs comprehens
 - [ ] No broken links in documentation
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
-```
+```text
 
 ---
 

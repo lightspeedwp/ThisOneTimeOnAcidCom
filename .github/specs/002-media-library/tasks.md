@@ -428,7 +428,7 @@ Phase 2b (T013–T028) ← Server endpoints must be ready
 Phase 2b Tests (T019–T022)
     ↓
 [US1 validated]
-```
+```text
 
 ### Full Implementation (All Phases)
 
@@ -441,7 +441,7 @@ Phase 2b (T013–T028) ← Parallel client + server
 Phase 2c (T023–T033) ← Can start after Phase 2a
     ↓
 Phase 2d (T034–T047) ← Can overlap with Phase 2c
-```
+```text
 
 ### Parallel Opportunities Within Phases
 

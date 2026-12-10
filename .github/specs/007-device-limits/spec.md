@@ -154,7 +154,7 @@ Enforce **maximum 5 concurrent devices per reader** to balance personal use (pho
   last_accessed: ISO8601;
   status: 'active' | 'revoked';
 }
-```
+```text
 
 ### Session Schema Extension
 ```typescript
@@ -163,7 +163,7 @@ Enforce **maximum 5 concurrent devices per reader** to balance personal use (pho
   device_id: string;              // links to device record
   device_name: string;            // cached for display
 }
-```
+```text
 
 ### Device Limit Check Logic
 ```python
@@ -189,7 +189,7 @@ recovery_flow(reader_id, device_fingerprint):
   // Create new session for 6th device (or current device)
   session = create_session(reader_id, device_id)
   return session
-```
+```text
 
 ### Device Management UI
 ```text
@@ -216,7 +216,7 @@ My Devices
   [Rename] [Sign out]
 
 [Sign out of all other devices]
-```
+```text
 
 ---
 

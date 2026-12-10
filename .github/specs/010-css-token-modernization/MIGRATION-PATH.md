@@ -80,7 +80,7 @@ Build alias layer that maps:
   
   /* ... other categories: shadows, radius, z-index, gradients ... */
 }
-```
+```text
 
 **Success Criteria:**
 - ✅ All 1,255+ CSS variables mapped to semantic names
@@ -173,7 +173,7 @@ git checkout HEAD -- src/styles/blocks/
 git checkout HEAD -- src/styles/components/
 git checkout HEAD -- src/styles/themes/
 # (Keep _globals.scss with alias layer intact)
-```
+```text
 
 **Alias Layer Survival:**
 - Alias layer in `_globals.scss` remains UNCHANGED during rollback

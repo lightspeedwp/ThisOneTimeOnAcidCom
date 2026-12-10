@@ -203,12 +203,12 @@ export const BOOK_SOURCE_DIRECTORIES = [
   'part-2',
   // ... other chapter parts
 ] as const;
-```
+```text
 
 Then add CI verification:
 ```bash
 npm run verify:chapter-bundling  # New script to ensure only public chapters are bundled
-```
+```text
 
 ---
 
