@@ -59,7 +59,7 @@ grep -l "#fff\|#FFF\|#FFFFFF\|#f6f2eb\|#F6F2EB\|#cfc7bb\|#CFC7BB" src/styles/blo
 
 ## Migration Workflow Per File
 
-```
+```bash
 1. Open CSS file in editor
 2. Run grep to count instances in file:
    grep -o "#fff\|#FFF\|#FFFFFF\|#f6f2eb\|#F6F2EB\|#cfc7bb\|#CFC7BB" file.css | wc -l

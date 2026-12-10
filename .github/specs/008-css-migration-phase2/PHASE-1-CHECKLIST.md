@@ -167,7 +167,7 @@
 
 **Target:** Complete Tier 1 (5 high-impact files, 375 instances)
 
-```
+```text
 Morning (Baseline Setup):
   ✅ Task 1.1.1: Verify 1,690 tests passing
   ⏳ Task 1.1.2: Capture visual baseline (32 screenshots)
@@ -193,7 +193,7 @@ End of Day:
 
 **Target:** Complete Tier 2 & 3 (100 remaining files, 937 instances)
 
-```
+```text
 Morning (Tier 2 Batches):
   ⏳ Task 1.3.1: Migrate Batch 2.1 (5 files)
   ⏳ Task 1.3.2: Migrate Batch 2.2 (5 files)
@@ -232,7 +232,7 @@ End of Day (Validation):
 
 **After each file migrated, update this template:**
 
-```
+```text
 📄 {filename}
 ├─ Instances: {count} ✅
 ├─ Tokens: var(--color-warm-cream), var(--color-warm-tan)

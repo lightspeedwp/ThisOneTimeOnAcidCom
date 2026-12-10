@@ -20,7 +20,7 @@
 
 ## Design System Reference (9-Color Palette)
 
-```
+```scss
 deepest-dark:  rgb(11 11 16)       / #0b0b10
 dark-purple:   rgb(18 18 26)       / #12121a
 lighter-dark:  rgb(23 23 34)       / #171722
@@ -68,7 +68,7 @@ accent-purple: rgb(138 99 255)     / #8a63ff
 - Action: Use token with appropriate opacity
 
 **warm-brown (#9c9488):**
-- Found: `#9C9488 !important;` 
+- Found: `#9C9488 !important;`
 - Action: Use token
 
 ---
@@ -99,7 +99,7 @@ accent-purple: rgb(138 99 255)     / #8a63ff
 **Purpose:** Category tags, gradient highlights, theme-specific effects
 
 **Unique Neon Colors Found:**
-```
+```scss
 #39FF14  → Neon lime green (Blog category)
 #00F7FF  → Neon cyan (Podcast/effect)
 #00D4FF  → Neon cyan variant
@@ -126,7 +126,7 @@ accent-purple: rgb(138 99 255)     / #8a63ff
 **Purpose:** Third-party brand integrations
 
 **Found:**
-```
+```scss
 #1877F2       → Facebook
 #1ED760       → Spotify
 #25D366       → WhatsApp

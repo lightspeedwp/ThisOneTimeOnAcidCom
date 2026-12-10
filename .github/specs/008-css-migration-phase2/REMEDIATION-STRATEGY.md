@@ -66,7 +66,7 @@ color: var(--color-warm-cream);
 - `#1a1a1a` (not in palette)
 - `#000` (pure black)
 
-**Decision:** 
+**Decision:**
 - `#0F0F0F` → May be intentional (15,15,15 is NOT exactly deepest-dark 11,11,16)
 - Keep as-is for now; mark for review
 - `#000` and similar → Replace with `var(--color-deepest-dark)` if safe
@@ -107,7 +107,7 @@ background: var(--rgb-warm-cream-96);
 - `rgb(15 15 15 / 90%)` → ⚠️ Same issue
 - `rgb(15 15 15 / 80%)` → ⚠️ Same issue
 
-**Decision:** 
+**Decision:**
 - If `rgb(0 0 0 / X%)` or `rgb(11 11 16 / X%)` → Use new RGB tokens ✅
 - If `rgb(15 15 15 / X%)` → Keep as-is or investigate if intentional
 

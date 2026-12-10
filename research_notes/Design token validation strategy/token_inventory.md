@@ -377,7 +377,7 @@ rgb(190 0 254 / 5%)     → --rgb-neon-purple-5
 
 **Unique Neon Colors Found:** [Source](../../../.github/specs/008-css-migration-phase2/HARDCODED-COLOR-AUDIT.md#category-5-neon-decorative-colors-out-of-system)
 
-```
+```scss
 #39FF14  → Neon lime green (Blog category)
 #00F7FF  → Neon cyan (Podcast/effect)
 #00D4FF  → Neon cyan variant
@@ -402,7 +402,7 @@ rgb(190 0 254 / 5%)     → --rgb-neon-purple-5
 
 **Found:**
 
-```
+```scss
 #1877F2       → Facebook
 #1ED760       → Spotify
 #25D366       → WhatsApp

@@ -117,6 +117,7 @@ Audit of 1,312 hardcoded color instances across 105 CSS files is complete. **All
 **Audit remaining hardcoded colors and lock decisions**
 
 #### Category A: Custom Black Colors (Requires Review)
+
 | Value | Location | Decision | Instances |
 |-------|----------|----------|-----------|
 | `rgb(15 15 15 / X%)` | Dark mode backgrounds, gradients | ⚠️ REVIEW (not in palette) | ~30 |
@@ -127,6 +128,7 @@ Audit of 1,312 hardcoded color instances across 105 CSS files is complete. **All
 - **Risk:** MEDIUM (may affect dark mode appearance if changed)
 
 #### Category B: Decorative Neon Colors (Keep As-Is) ✅
+
 | Color | Hex | Usage | Decision |
 |-------|-----|-------|----------|
 | Neon pink | `#FF10F0` | Hover effects, borders, glows | ✅ KEEP (intentional design) |
@@ -139,6 +141,7 @@ Audit of 1,312 hardcoded color instances across 105 CSS files is complete. **All
 - **Risk:** NONE (staying hardcoded preserves design intent)
 
 #### Category C: Social/Brand Colors (Keep As-Is) ✅
+
 | Brand | Hex | Usage | Decision |
 |-------|-----|-------|----------|
 | Facebook | `#1877F2` | Social links | ✅ KEEP (official brand) |
@@ -151,6 +154,7 @@ Audit of 1,312 hardcoded color instances across 105 CSS files is complete. **All
 - **Risk:** NONE (brand compliance maintained)
 
 #### Category D: Gradient & Shadow Colors (Keep As-Is) ✅
+
 | Pattern | Decision | Instances |
 |---------|----------|-----------|
 | `linear-gradient(...)` with neon colors | ✅ KEEP (design-critical) | ~15 |

@@ -402,7 +402,7 @@ ThisOneTimeOnAcidCom has implemented a mature design token validation infrastruc
 - Validation rule: component tokens must reference approved role or primitive
 
 **Example Flow:**
-```
+```text
 Primitive: color-deepest-dark (#0a0e27)
   ↓ derived from
 Role: color-text-primary-dark (uses deepest-dark)
@@ -496,7 +496,7 @@ Each variant inherits parent metadata; build-time generation can expand variants
 - Transparent (special case for opacity)
 
 **Error Message Format:**
-```
+```text
 Color value must reference a $color-* token (hardcoded hex color|rgb/rgba|hsl/hsla|named color).
 Got: #fff
 ```
@@ -525,7 +525,7 @@ Got: #fff
 - Literal `0` (zero is universal constant, no token needed)
 
 **Error Message Format:**
-```
+```text
 Spacing value must reference a $spacing-* token (hardcoded px|em|rem|%|unit value).
 Got: 16px
 ```
@@ -750,7 +750,7 @@ box-shadow: 0 0 20px rgba(255, 16, 240, 0.4);
 
 Format: Specific, actionable, identifies violation type and actual value.
 
-```
+```text
 src/styles/component.scss:42:3: 
 Color value must reference a $color-* token (hardcoded hex color). Got: #fff
 ```
@@ -1013,7 +1013,7 @@ No documented process for requesting or approving exceptions to token enforcemen
 
 **Documented Exception Policy (Add to CONTRIBUTING.md):**
 
-```markdown
+```text
 # Design Token Exceptions
 
 ## When to Request an Exception
