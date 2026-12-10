@@ -6,7 +6,7 @@
 }
 
 .accessibility-page__content {
-    background: rgb(0 0 0 / 40%);
+    background: rgb(11 11 16 / 40%);
     backdrop-filter: blur(10px);
     border: 1px solid var(--color-gray-800);
     border-radius: var(--radius-xl);

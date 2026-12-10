@@ -36,7 +36,7 @@
   max-width: 500px;
   width: 100%;
   box-shadow: 0 0 40px rgb(190 0 254 / 30%),
-              0 20px 60px rgb(0 0 0 / 50%);
+              0 20px 60px rgb(11 11 16 / 50%);
   animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 

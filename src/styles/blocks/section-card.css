@@ -69,7 +69,7 @@
 /*
  * Icon wrapper — gradient squircle background
  * Background gradient is set inline via theme.accentGradient
- * Icon is white (#fff) for guaranteed contrast on all neon gradients
+ * Icon is white (var(--color-warm-cream)) for guaranteed contrast on all neon gradients
  * (darkest neon is neon-blue #1F51FF — white on that = 5.2:1 ✅ AA)
  */
 .section-card__icon-wrap {
@@ -80,22 +80,22 @@
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 0.625rem;
-  box-shadow: 0 2px var(--spacing-sm) rgb(0 0 0 / 15%);
+  box-shadow: 0 2px var(--spacing-sm) rgb(11 11 16 / 15%);
 }
 
 .dark .section-card__icon-wrap {
   box-shadow:
-    0 2px var(--spacing-sm) rgb(0 0 0 / 30%),
-    0 0 12px rgb(255 255 255 / 6%);
+    0 2px var(--spacing-sm) rgb(11 11 16 / 30%),
+    0 0 12px rgb(246 242 235 / 6%);
 }
 
 /* The icon inside the wrapper */
 .section-card__title-icon {
   width: 1.25rem;
   height: 1.25rem;
-  color: #fff;
+  color: var(--color-warm-cream);
   flex-shrink: 0;
-  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 15%));
+  filter: drop-shadow(0 1px 1px rgb(11 11 16 / 15%));
 }
 
 /* Scale up proportionally for tablets+ */

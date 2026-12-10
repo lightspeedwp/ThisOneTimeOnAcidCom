@@ -1,11 +1,11 @@
 .theme-switcher {
   display: flex;
   align-items: center;
-  background-color: var(--color-surface-elevated, rgb(255 255 255 / 5%));
+  background-color: var(--color-surface-elevated, rgb(246 242 235 / 5%));
   border-radius: 9999px;
   padding: var(--spacing-xs);
   gap: 2px;
-  border: 1px solid var(--color-border, rgb(255 255 255 / 10%));
+  border: 1px solid var(--color-border, rgb(246 242 235 / 10%));
 }
 
 .theme-switcher__option {
@@ -23,8 +23,8 @@
 }
 
 .theme-switcher__option:hover {
-  color: var(--color-text-primary, #fff);
-  background-color: var(--color-surface-hover, rgb(255 255 255 / 10%));
+  color: var(--color-text-primary, var(--color-warm-cream));
+  background-color: var(--color-surface-hover, rgb(246 242 235 / 10%));
 }
 
 .theme-switcher__option--active {
@@ -35,6 +35,6 @@
 
 [data-theme="light"] .theme-switcher__option--active {
   background-color: var(--color-atomic-black, #000);
-  color: #fff;
+  color: var(--color-warm-cream);
   box-shadow: none;
 }

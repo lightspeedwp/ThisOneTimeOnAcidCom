@@ -33,7 +33,7 @@
 
 @media (prefers-color-scheme: dark) {
   .reader-access-form {
-    --color-text: var(--color-text-primary-dark, #fff);
+    --color-text: var(--color-text-primary-dark, var(--color-warm-cream));
     --color-text-secondary: var(--color-text-secondary-dark, #aaa);
     --color-border: var(--color-border-dark, #444);
     --color-background: var(--color-background-dark, #1a1a1a);
@@ -147,7 +147,7 @@
   padding: var(--space-sm) var(--space-lg);
   font-size: 1rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--color-warm-cream);
   background-color: var(--color-focus);
   border: none;
   border-radius: var(--spacing-xs);

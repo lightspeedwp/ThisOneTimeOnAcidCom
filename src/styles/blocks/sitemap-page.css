@@ -245,24 +245,24 @@
   transition: all 0.3s ease;
   cursor: pointer;
   min-height: 200px;
-  box-shadow: 0 2px var(--spacing-sm) rgb(0 0 0 / 8%);
+  box-shadow: 0 2px var(--spacing-sm) rgb(11 11 16 / 8%);
 }
 
 .dark .sitemap-book-card {
   background-color: rgb(15 15 15 / 80%);
   border-color: rgb(255 16 240 / 30%);
-  box-shadow: 0 2px var(--spacing-sm) rgb(0 0 0 / 50%);
+  box-shadow: 0 2px var(--spacing-sm) rgb(11 11 16 / 50%);
 }
 
 .sitemap-book-card:hover {
   transform: translateY(-var(--spacing-sm));
-  box-shadow: 0 12px var(--spacing-xl) rgb(0 0 0 / 15%);
+  box-shadow: 0 12px var(--spacing-xl) rgb(11 11 16 / 15%);
 }
 
 .dark .sitemap-book-card:hover {
   background-color: rgb(15 15 15 / 95%);
   border-color: var(--color-neon-pink);
-  box-shadow: 0 12px var(--spacing-xl) rgb(0 0 0 / 60%),
+  box-shadow: 0 12px var(--spacing-xl) rgb(11 11 16 / 60%),
               0 0 40px rgb(255 16 240 / 40%),
               0 0 20px rgb(244 255 60 / 20%);
 }
@@ -274,7 +274,7 @@
 }
 
 .dark .sitemap-book-card:focus-visible {
-  box-shadow: 0 12px var(--spacing-xl) rgb(0 0 0 / 60%),
+  box-shadow: 0 12px var(--spacing-xl) rgb(11 11 16 / 60%),
               0 0 40px rgb(255 16 240 / 60%);
 }
 

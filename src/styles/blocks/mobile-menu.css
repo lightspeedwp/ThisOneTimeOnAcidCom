@@ -352,7 +352,7 @@
   letter-spacing: 0.1em;
   box-shadow: 
     0 0 30px rgb(255 16 240 / 50%),
-    0 var(--spacing-xs) 20px rgb(0 0 0 / 40%) !important;
+    0 var(--spacing-xs) 20px rgb(11 11 16 / 40%) !important;
 }
 
 @keyframes mobile-menu-cta-fade-in {

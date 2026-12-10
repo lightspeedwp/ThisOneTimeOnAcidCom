@@ -73,7 +73,7 @@
 }
 
 .dark .faq-aggregate__search-input {
-  background: rgb(255 255 255 / 4%);
+  background: rgb(246 242 235 / 4%);
   border-color: var(--color-gray-700);
   color: var(--color-gray-100);
 }
@@ -119,14 +119,14 @@
 .faq-aggregate__chip--active {
   background: var(--color-cyberpunk-purple);
   border-color: var(--color-cyberpunk-purple);
-  color: #fff;
+  color: var(--color-warm-cream);
   box-shadow: 0 0 12px rgb(190 0 254 / 30%);
 }
 
 .faq-aggregate__chip--active:hover {
   background: #a800de;
   border-color: #a800de;
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .dark .faq-aggregate__chip {
@@ -142,7 +142,7 @@
 .dark .faq-aggregate__chip--active {
   background: var(--color-cyberpunk-purple);
   border-color: var(--color-cyberpunk-purple);
-  color: #fff;
+  color: var(--color-warm-cream);
   box-shadow: 0 0 var(--spacing-md) rgb(190 0 254 / 50%);
 }
 
@@ -212,7 +212,7 @@
 }
 
 .dark .faq-aggregate__list {
-  background: rgb(255 255 255 / 2%);
+  background: rgb(246 242 235 / 2%);
   border-color: var(--color-gray-800);
   box-shadow: 0 0 10px rgb(190 0 254 / 4%);
 }
