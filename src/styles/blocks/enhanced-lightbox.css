@@ -40,8 +40,8 @@
 }
 
 .lightbox-btn {
-  background: rgb(246 242 235 / 10%);
-  border: 1px solid rgb(246 242 235 / 20%);
+  background: var(--rgb-warm-cream-10);
+  border: 1px solid var(--rgb-warm-cream-20);
   border-radius: 50%;
   width: 2.5rem;
   height: 2.5rem;
@@ -71,8 +71,8 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgb(246 242 235 / 10%);
-  border: 1px solid rgb(246 242 235 / 20%);
+  background: var(--rgb-warm-cream-10);
+  border: 1px solid var(--rgb-warm-cream-20);
   border-radius: var(--radius-full);
   padding: 0.5rem 1rem;
   color: var(--color-warm-cream);
@@ -115,9 +115,9 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgb(11 11 16 / 30%);
+  background: var(--rgb-deepest-dark-30);
   border: none;
-  color: rgb(246 242 235 / 70%);
+  color: var(--rgb-warm-cream-70);
   width: 4rem;
   height: 8rem;
   display: flex;
@@ -129,7 +129,7 @@
 }
 
 .lightbox-nav-arrow:hover {
-  background: rgb(11 11 16 / 60%);
+  background: var(--rgb-deepest-dark-60);
   color: var(--color-neon-cyan);
 }
 
@@ -161,7 +161,7 @@
   max-height: 80vh;
   object-fit: contain;
   transition: transform 0.3s cubic-bezier(0.2, 0, 0.2, 1);
-  box-shadow: 0 20px 50px rgb(11 11 16 / 50%);
+  box-shadow: 0 20px 50px var(--rgb-deepest-dark-50);
   cursor: zoom-in;
 }
 
@@ -222,11 +222,11 @@
 }
 
 .lightbox-dot--inactive {
-  background-color: rgb(246 242 235 / 30%);
+  background-color: var(--rgb-warm-cream-30);
 }
 
 .lightbox-dot:hover:not(.lightbox-dot--active) {
-  background-color: rgb(246 242 235 / 60%);
+  background-color: var(--rgb-warm-cream-60);
 }
 
 /* Caption */
@@ -236,7 +236,7 @@
   left: 0;
   right: 0;
   padding: 2rem;
-  background: linear-gradient(to top, rgb(11 11 16 / 90%), transparent);
+  background: linear-gradient(to top, var(--rgb-deepest-dark-90), transparent);
   text-align: center;
   color: var(--color-warm-cream);
   z-index: 10;
@@ -274,7 +274,7 @@
 }
 
 .lightbox-text-hint {
-  color: rgb(246 242 235 / 50%);
+  color: var(--rgb-warm-cream-50);
   font-size: 0.75rem;
   margin-top: 1rem;
 }
@@ -289,9 +289,9 @@
 
 /* Thumbnails */
 .lightbox-thumbnails-container {
-  background-color: rgb(11 11 16 / 80%);
+  background-color: var(--rgb-deepest-dark-80);
   padding: 1rem;
-  border-top: 1px solid rgb(246 242 235 / 10%);
+  border-top: 1px solid var(--rgb-warm-cream-10);
   overflow-x: auto;
 }
 
@@ -364,12 +364,12 @@
 .lightbox-footer {
   padding: 1rem;
   text-align: center;
-  border-top: 1px solid rgb(246 242 235 / 10%);
-  background: rgb(11 11 16 / 40%);
+  border-top: 1px solid var(--rgb-warm-cream-10);
+  background: var(--rgb-deepest-dark-40);
 }
 
 .lightbox-footer-content {
-  color: rgb(246 242 235 / 60%);
+  color: var(--rgb-warm-cream-60);
   font-size: 0.75rem;
   display: flex;
   flex-wrap: wrap;
@@ -401,11 +401,11 @@
 .enhanced-lightbox__swipe-icon {
   width: 1rem;
   height: 1rem;
-  color: rgb(246 242 235 / 80%);
+  color: var(--rgb-warm-cream-80);
 }
 
 .enhanced-lightbox__swipe-text {
-  color: rgb(246 242 235 / 80%);
+  color: var(--rgb-warm-cream-80);
   font-size: 0.875rem;
   font-family: var(--font-family--brand-body);
   font-weight: 500;
@@ -413,7 +413,7 @@
 
 /* --- LIGHTBOX SEPARATOR --- */
 .lightbox-separator {
-  color: rgb(246 242 235 / 50%);
+  color: var(--rgb-warm-cream-50);
 }
 
 /* Video Support */
@@ -450,7 +450,7 @@
 .lightbox-thumbnail-video svg {
   position: absolute;
   z-index: 2;
-  filter: drop-shadow(0 2px var(--spacing-xs) rgb(11 11 16 / 50%));
+  filter: drop-shadow(0 2px var(--spacing-xs) var(--rgb-deepest-dark-50));
 }
 
 .lightbox-thumbnail-play-icon {

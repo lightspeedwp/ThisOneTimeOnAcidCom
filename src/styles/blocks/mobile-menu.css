@@ -224,7 +224,7 @@
   font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
-  color: #F6F2EB; /* Light text */
+  color: var(--color-warm-cream); /* Light text */
   padding: 1.5rem 5rem; /* Space for bracket prefix */
   border-radius: 0;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);

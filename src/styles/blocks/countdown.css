@@ -61,8 +61,8 @@
 }
 
 .dark .festival-timer-card {
-  background-color: rgb(246 242 235 / 5%);
-  border-color: rgb(246 242 235 / 10%);
+  background-color: var(--rgb-warm-cream-5);
+  border-color: var(--rgb-warm-cream-10);
   backdrop-filter: blur(10px);
 }
 
@@ -111,8 +111,8 @@
 }
 
 .dark .festival-card {
-  background-color: rgb(246 242 235 / 3%);
-  border-color: rgb(246 242 235 / 10%);
+  background-color: var(--rgb-warm-cream-3);
+  border-color: var(--rgb-warm-cream-10);
 }
 
 .festival-card:hover {
@@ -235,8 +235,8 @@
 }
 
 .dark .festival-card__timer-box {
-  background-color: rgb(11 11 16 / 30%);
-  border-color: rgb(246 242 235 / 10%);
+  background-color: var(--rgb-deepest-dark-30);
+  border-color: var(--rgb-warm-cream-10);
 }
 
 .festival-card__timer-number {
