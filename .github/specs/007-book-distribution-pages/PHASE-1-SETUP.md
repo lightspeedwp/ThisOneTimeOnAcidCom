@@ -77,7 +77,7 @@ src/
 │
 └── hooks/
     └── useSessionAuth.ts             # (T010) Session validation hook
-```
+```text
 
 ## Environment Setup (T002)
 
@@ -87,7 +87,7 @@ Add to `.env`:
 # Mailgun configuration
 MAILGUN_API_KEY=your_mailgun_api_key
 MAILGUN_DOMAIN=your_mailgun_domain  # e.g., mg.thisonetimeonacid.com
-```
+```text
 
 **Sources**:
 - API Key: Mailgun dashboard → API Keys

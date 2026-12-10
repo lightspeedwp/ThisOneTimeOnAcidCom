@@ -25,7 +25,7 @@ By the end of this session, participants will:
 
 **1. Blue-Green Deployment Model (10 min)**
 
-```
+```text
 Before Deployment (Blue Stack):
 ├─ Netlify Functions (prod-v1)
 ├─ Netlify Blobs (session-store-v1)
@@ -44,7 +44,7 @@ After Successful Deployment (Green Stack):
 ├─ All traffic here (100%)
 ├─ Blue Stack retained 48h for rollback
 └─ Monitoring continues 24/7
-```
+```text
 
 **Benefits of Blue-Green:**
 - ✅ Zero-downtime deployment
@@ -95,7 +95,7 @@ After Successful Deployment (Green Stack):
 
 **3. Deployment Timeline (10 min)**
 
-```
+```text
 D-7: Code Freeze
 ├─ No new commits
 ├─ Hotfixes only (documented)
@@ -132,13 +132,13 @@ D+1-7: Monitoring & Validation
 ├─ Daily trend analysis
 ├─ Debrief meetings
 └─ Retrospective (D+7)
-```
+```text
 
 ---
 
 **4. Decision Points (5 min)**
 
-```
+```text
 Key Deployment Decisions:
 
 DECISION 1 (T+15m after 10% migration):
@@ -158,7 +158,7 @@ DECISION 3 (T+2h after 100% migration):
 ├─ If YES → Keep Green, decommission Blue
 ├─ If NO → ROLLBACK immediately
 └─ Owner: SRE Lead + Deployment Lead
-```
+```text
 
 ---
 
@@ -203,12 +203,12 @@ Metrics displayed:
 - 🔴 Red: Critical threshold exceeded (action required)
 
 **Example:**
-```
+```text
 Error Rate: 🟡 0.8% (Target: <1%)
 └─ Trending: ↑ Increasing (investigate if continues)
 └─ Top errors: Session validation timeout (45%), DB connection (30%)
 └─ Action: Check database connection pool, increase if needed
-```
+```text
 
 ---
 
@@ -216,7 +216,7 @@ Error Rate: 🟡 0.8% (Target: <1%)
 
 **Alert: Error Rate >1% (5 min consecutive)**
 
-```
+```text
 TRIGGER:
 ├─ Metric: errors.rate > 1%
 ├─ Duration: 5 consecutive minutes
@@ -251,13 +251,13 @@ DECISION (at 10 min):
 ├─ If resolved: Document incident, continue monitoring
 ├─ If not resolved: Escalate to Deployment Lead
 └─ If error rate >5%: Initiate ROLLBACK immediately
-```
+```text
 
 ---
 
 **Alert: Latency >500ms p95 (5 min consecutive)**
 
-```
+```text
 TRIGGER:
 ├─ Metric: session.validation.p95 > 500ms
 ├─ Duration: 5 consecutive minutes
@@ -290,13 +290,13 @@ RESPONSE:
 ├─ Function issue → Review function optimization
 ├─ Cache issue → Restart cache layer
 └─ Network issue → Check CDN configuration
-```
+```text
 
 ---
 
 **Alert: Database Connection Lost**
 
-```
+```text
 TRIGGER:
 ├─ Metric: db.connections.available = 0
 ├─ Duration: Immediate
@@ -335,7 +335,7 @@ DECISION (at 2 min):
 ├─ If database recovered: Resume normal operations
 ├─ If database not recovered: Activate rollback procedure
 └─ If data loss suspected: Stop traffic immediately
-```
+```text
 
 ---
 
@@ -343,7 +343,7 @@ DECISION (at 2 min):
 
 **Automatic Rollback (should trigger automatically)**
 
-```
+```text
 When Automatic Rollback Triggers:
 ├─ Error rate > 5% for 2 minutes
 ├─ Latency > 1000ms p95 for 2 minutes
@@ -359,13 +359,13 @@ Automatic Rollback Flow:
 6. Alert sent: "Automatic rollback triggered"
 
 Your role: Monitor, verify data integrity, engage engineering
-```
+```text
 
 ---
 
 **Manual Rollback Steps**
 
-```
+```text
 Step 1: Assess (1 min)
 ├─ Confirm problem in Green stack
 ├─ Verify Blue stack is healthy
@@ -395,7 +395,7 @@ Step 5: Post-Mortem (ongoing)
 
 Total Rollback Time: ~10 minutes
 Target: <15 minutes to full stability
-```
+```text
 
 ---
 
@@ -403,7 +403,7 @@ Target: <15 minutes to full stability
 
 **During Deployment**
 
-```
+```text
 Timeline of Communications:
 
 T+0: "Deployment started"
@@ -426,7 +426,7 @@ If Rollback Occurs:
 └─ Channel: #status, #incidents
 └─ Message: "Issue detected, rolling back to previous version"
 └─ Action: Notify customer support
-```
+```text
 
 **What to include in updates:**
 - Current traffic % on Green
@@ -456,7 +456,7 @@ If Rollback Occurs:
 **1. Role Definitions (10 min)**
 
 **Deployment Lead**
-```
+```text
 Responsibilities:
 ├─ Overall coordination of deployment
 ├─ Makes traffic migration decisions
@@ -480,10 +480,10 @@ Decision Points:
 ├─ T+15m: Approve 10% → 50% transition
 ├─ T+45m: Approve 50% → 100% transition
 └─ T+2h: Approve keeping Green stack
-```
+```text
 
 **SRE Lead**
-```
+```text
 Responsibilities:
 ├─ Monitoring dashboard oversight
 ├─ Alert triage and response
@@ -509,10 +509,10 @@ Alert Responsibilities:
 ├─ Latency > 500ms p95
 ├─ Database issues
 └─ Cache/Blob store issues
-```
+```text
 
 **Engineering Lead (On-Call)**
-```
+```text
 Responsibilities:
 ├─ Code issue diagnosis
 ├─ Quick fixes for minor issues
@@ -537,10 +537,10 @@ Alert Responsibilities:
 ├─ Application logic issues
 ├─ Performance optimizations needed
 └─ Post-deployment validation
-```
+```text
 
 **Operations/Infrastructure**
-```
+```text
 Responsibilities:
 ├─ Green stack provisioning
 ├─ Database failover management
@@ -565,10 +565,10 @@ Tasks:
 ├─ Monitor infrastructure health
 ├─ Manage traffic routing
 └─ Provision backup resources
-```
+```text
 
 **Security Lead**
-```
+```text
 Responsibilities:
 ├─ Security alert monitoring
 ├─ Incident response (security)
@@ -593,7 +593,7 @@ Alert Responsibilities:
 ├─ Suspicious API patterns
 ├─ Security misconfigurations
 └─ Data protection violations
-```
+```text
 
 ---
 
@@ -601,7 +601,7 @@ Alert Responsibilities:
 
 **Team Exercise: Review the Checklist**
 
-```
+```text
 Deployment Lead:
 ├─ Walk through D-7 through D-1 checklist items
 ├─ Explain why each check is important
@@ -625,7 +625,7 @@ Questions to answer:
 ├─ "Who do we contact if [issue Y]?"
 ├─ "How long should [task Z] take?"
 └─ "What if [person] is unavailable?"
-```
+```text
 
 ---
 
@@ -633,7 +633,7 @@ Questions to answer:
 
 **Team Exercise: Simulate Deployment**
 
-```
+```text
 Facilitator: Deployment Lead
 Props: Dashboard screenshots, alert samples
 
@@ -672,7 +672,7 @@ Questions during simulation:
 ├─ "What if error rate spiked to 2% at T+30m?"
 ├─ "What if latency jumped to 800ms at T+1h?"
 ├─ "What if someone reports an issue after T+2h?"
-```
+```text
 
 ---
 
@@ -680,7 +680,7 @@ Questions during simulation:
 
 **Scenario: Error Rate Spike**
 
-```
+```text
 Scenario Setup:
 ├─ Time: T+30 minutes into deployment (10% traffic on Green)
 ├─ Alert: "Error rate spike: 2.1% (target: <1%)"
@@ -718,13 +718,13 @@ Facilitator:
 └─ Questions: "What if connection pool increase didn't help?"
            "What if error rate continued rising?"
            "When would we decide to rollback?"
-```
+```text
 
 ---
 
 **Q&A Session (5 min)**
 
-```
+```text
 Open forum for questions:
 ├─ Unclear procedures?
 ├─ Role confusion?
@@ -734,7 +734,7 @@ Open forum for questions:
 
 Document answers and create FAQ:
 └─ Share with team before deployment day
-```
+```text
 
 ---
 
@@ -745,7 +745,7 @@ Document answers and create FAQ:
 **Duration:** 1 hour (D-1)  
 **Attendees:** All deployment team members  
 
-```
+```text
 5 min:  Welcome & Agenda
 10 min: Deployment Goals & Success Criteria
 15 min: Overview of Blue-Green Strategy
@@ -755,7 +755,7 @@ Document answers and create FAQ:
 
 Minimum confidence: 7/10 for all team members
 If lower: Address concerns before deployment day
-```
+```text
 
 ---
 
@@ -797,7 +797,7 @@ By the end of training, each team member should be able to:
 ### Pre-Deployment Week Tasks
 
 **D-7 (Code Freeze Day)**
-```
+```text
 Deployment Lead:
 ├─ Confirm team availability for D+0
 ├─ Schedule final briefing (D-1)
@@ -826,7 +826,7 @@ Security:
 ├─ Verify security monitoring
 ├─ Document security sign-off
 └─ Prepare incident response plan
-```
+```text
 
 ---
 
