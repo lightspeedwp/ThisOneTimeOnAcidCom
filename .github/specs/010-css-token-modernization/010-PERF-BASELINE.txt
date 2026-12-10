@@ -1,0 +1,24 @@
+=== CSS Token Modernization v2.0.0 — Performance Baseline ===
+
+Build Metrics:
+  Build Time: 2.07 seconds
+
+CSS Metrics:
+12K	dist/assets/EbookPage-BPRDoZE4.css
+12K	dist/assets/style-guide-BzhAeX-S.css
+36K	dist/assets/search-page-lPrnZx6o.css
+52K	dist/assets/ebook-page-DxZonIwX.css
+644K	dist/assets/index-BRmFH2tY.css
+
+Total Bundle Size:
+2.2M	dist/assets/
+
+Semantic Variables Defined:
+0
+
+Legacy --wp-- Variables (should be 0):
+488
+
+Generated Assets:
+46
+

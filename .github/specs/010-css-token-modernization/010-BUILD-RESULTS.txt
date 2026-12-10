@@ -1,0 +1,296 @@
+
+> @figma/my-make-file@1.0.0 build
+> vite build
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:33:39). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.3.4 building client environment for production...
+[sentry-vite-plugin] Info: Sending telemetry data on issues and performance to Sentry. To disable telemetry, set `options.telemetry` to `false`.
+transforming...
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+17 │ @import './tokens';    // Colors, spacing, typography, shadows, dimensions (5 partials)
+   │         ^^^^^^^^^^
+   ╵
+    ../../../../src/styles/index.scss 17:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+18 │ @import './mixins';    // 40+ reusable SCSS patterns (typography, layout, effects)
+   │         ^^^^^^^^^^
+   ╵
+    ../../../../src/styles/index.scss 18:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+19 │ @import './base';      // Global foundation styles and resets
+   │         ^^^^^^^^
+   ╵
+    ../../../../src/styles/index.scss 19:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+23 │ @import './default-shadcn-theme';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    ../../../../src/styles/index.scss 23:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+24 │ @import './animations';
+   │         ^^^^^^^^^^^^^^
+   ╵
+    ../../../../src/styles/index.scss 24:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+  ╷
+8 │ @import '../styles/spacing';
+  │         ^^^^^^^^^^^^^^^^^^^
+  ╵
+    ../../../../src/components/ErrorBoundary.scss 8:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+  ╷
+9 │ @import '../styles/typography';
+  │         ^^^^^^^^^^^^^^^^^^^^^^
+  ╵
+    ../../../../src/components/ErrorBoundary.scss 9:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+10 │ @import '../styles/colors';
+   │         ^^^^^^^^^^^^^^^^^^
+   ╵
+    ../../../../src/components/ErrorBoundary.scss 10:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │ @import '../styles/dimensions';
+   │         ^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    ../../../../src/components/ErrorBoundary.scss 11:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+12 │ @import '../styles/shadows';
+   │         ^^^^^^^^^^^^^^^^^^^
+   ╵
+    ../../../../src/components/ErrorBoundary.scss 12:9  root stylesheet
+
+[figma-asset-resolver] Missing src/assets/06d4edfbf4b3d5e14311a5a52ea6756b57d2c956.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/dfc0e7ceee6b7f81fd3e6ccf4d7036097bc79477.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/bb2d15f1b5450668f0a032ad3765e13d8db4fdd2.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/d99e9e671329d5df41ad0f55042fb3f135e30fdf.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/e46fceb6809b8f1b7ef5c578d40578eadf301207.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/2678f2e48d60b8ccd6855469149ffc2cd8877e1c.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/74b708f3be9c02b929444ed900d4217477ac45ad.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/bb2d15f1b5450668f0a032ad3765e13d8db4fdd2.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/04aa88bd7a81e3f14ceb68f980492bf374b041db.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/d99e9e671329d5df41ad0f55042fb3f135e30fdf.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/f4a28f747d49fc9d37311b17f513b62e2b95a73e.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/378acbf4a7518ca6c40b44540bd7a121a91375fe.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/e82a7d901c5a28bf9313c7535228e647eaf06b75.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/280168cf45339af581c4065d1f6728ea2de6ff02.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/d35493e2be08017199b3d1523d516a996ec97a5d.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/33024fb05609d4a4545be47508d2ad3595f143c4.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/80d0d3af448e4969dc796d00e91c30d3648cd9c4.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/e43f2a86f8b38d1777428264c8c9126d07a9ef75.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/71597fc19386bc69fb2144851d752977dfd3693e.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/e7ee10c85c112ab4acfc9e54087974a5faae5966.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/2d37a7cd55fe518f7eb8124fa25a2382be67f948.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/1cd08d3825ac7cc423a4672f8ed279139fc99d0a.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/3eb83eb2d4eb493b80283c1b75770d8893b2fc6a.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/7afa71c7ec4457a1c1983db257703a6c92a9cce7.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/3c496f3b8a5671dd00830f80a9a061ddf687e849.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/7c570c5291977a816c8152a098cd6693cff22dbd.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/1ec0ba217cad06e2cff662a25a050b0401d1092a.png, using placeholder image
+[figma-asset-resolver] Missing src/assets/deb2b4ab4cb25c5e47b960708fce6ea552ee6039.png, using placeholder image
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($duration == "slow"): $transition-slow; else: $transition-base)
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+307 │   $dur: if($duration == 'fast', $transition-fast, if($duration == 'slow', $transition-slow, $transition-base));
+    │                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    ../../../../src/styles/_mixins.scss 307:51  @import
+    ../../../../src/styles/index.scss 18:9      root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($duration == "fast"): $transition-fast; else: if($duration == "slow", $transition-slow, $transition-base))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+307 │   $dur: if($duration == 'fast', $transition-fast, if($duration == 'slow', $transition-slow, $transition-base));
+    │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    ../../../../src/styles/_mixins.scss 307:9  @import
+    ../../../../src/styles/index.scss 18:9     root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($easing == "ease-in-out"): ease-in-out; else: ease)
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+308 │   $ease: if($easing == 'linear', linear, if($easing == 'ease-in', ease-in, if($easing == 'ease-out', ease-out, if($easing == 'ease-in-out', ease-in-out, ease))));
+    │                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    ../../../../src/styles/_mixins.scss 308:112  @import
+    ../../../../src/styles/index.scss 18:9       root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($easing == "ease-out"): ease-out; else: if($easing == "ease-in-out", ease-in-out, ease))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+308 │   $ease: if($easing == 'linear', linear, if($easing == 'ease-in', ease-in, if($easing == 'ease-out', ease-out, if($easing == 'ease-in-out', ease-in-out, ease))));
+    │                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    ../../../../src/styles/_mixins.scss 308:76  @import
+    ../../../../src/styles/index.scss 18:9      root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($easing == "ease-in"): ease-in; else: if($easing == "ease-out", ease-out, if($easing == "ease-in-out", ease-in-out, ease)))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+308 │   $ease: if($easing == 'linear', linear, if($easing == 'ease-in', ease-in, if($easing == 'ease-out', ease-out, if($easing == 'ease-in-out', ease-in-out, ease))));
+    │                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    ../../../../src/styles/_mixins.scss 308:42  @import
+    ../../../../src/styles/index.scss 18:9      root stylesheet
+
+WARNING: 23 repetitive deprecation warnings omitted.
+Run in verbose mode to see all warnings.
+
+✓ 5082 modules transformed.
+[lightningcss minify] Unknown at rule: @theme
+36637 |    }
+36638 |  }
+36639 |  @theme {
+      |        ^
+36640 |    --font-sans: 'DM Sans', system-ui, sans-serif;
+36641 |    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+[lightningcss minify] Unknown at rule: @custom-variant
+39461 |  }
+39462 |  
+39463 |  @custom-variant dark (&:is(.dark *));
+      |                 ^
+39464 |  :root {
+39465 |    --font-size: 16px;
+[lightningcss minify] Unknown at rule: @theme
+39541 |  }
+39542 |  
+39543 |  @theme inline {
+      |        ^
+39544 |    --color-background: var(--background);
+39545 |    --color-foreground: var(--foreground);
+[lightningcss minify] Unknown at rule: @apply
+39583 |  @layer base {
+39584 |    * {
+39585 |      @apply border-border outline-ring/50;
+      |            ^
+39586 |    }
+39587 |    body {
+[lightningcss minify] Unknown at rule: @apply
+39586 |    }
+39587 |    body {
+39588 |      @apply bg-background text-foreground;
+      |            ^
+39589 |    }
+39590 |    /**
+rendering chunks...
+[sentry-vite-plugin] Warning: No auth token provided. Will not create release. Please set the `authToken` option. You can find information on how to generate a Sentry auth token here: https://docs.sentry.io/api/auth/
+[sentry-vite-plugin] Warning: No auth token provided. Will not upload source maps. Please set the `authToken` option. You can find information on how to generate a Sentry auth token here: https://docs.sentry.io/api/auth/
+computing gzip size...
+dist/index.html                                      1.43 kB │ gzip:   0.58 kB
+dist/_headers                                        4.11 kB
+dist/assets/TheBookPage-DUtZZJ_s.css                 0.80 kB │ gzip:   0.28 kB
+dist/assets/WaitlistPage-C3BurPut.css                1.08 kB │ gzip:   0.48 kB
+dist/assets/ReadDraftPage-D-J7ZVBo.css               1.09 kB │ gzip:   0.49 kB
+dist/assets/NotFoundPage-DruKURHn.css                2.45 kB │ gzip:   0.75 kB
+dist/assets/WaitlistThankYouPage-Bn3Ai0c2.css        2.96 kB │ gzip:   0.84 kB
+dist/assets/NewsletterThankYouPage-1-ExE7JU.css      3.42 kB │ gzip:   0.82 kB
+dist/assets/ReadTheDraftThankYouPage-O65glsn8.css    3.50 kB │ gzip:   0.82 kB
+dist/assets/NewsletterPage-KSCAj6Vd.css              4.96 kB │ gzip:   1.29 kB
+dist/assets/ReadTheDraftPage-ycCYMcfp.css            6.46 kB │ gzip:   1.56 kB
+dist/assets/SitemapPage-C9nfZsXf.css                 6.99 kB │ gzip:   1.61 kB
+dist/assets/EbookPage-BPRDoZE4.css                  10.20 kB │ gzip:   2.22 kB
+dist/assets/style-guide-BzhAeX-S.css                10.75 kB │ gzip:   1.93 kB
+dist/assets/search-page-lPrnZx6o.css                34.26 kB │ gzip:   4.65 kB
+dist/assets/ebook-page-DxZonIwX.css                 53.00 kB │ gzip:   8.30 kB
+dist/assets/index-BRmFH2tY.css                     659.16 kB │ gzip:  98.25 kB
+dist/assets/rolldown-runtime-IDk8FWpW.js             1.14 kB │ gzip:   0.65 kB
+dist/assets/MediaPressPage-bWjkPyVB.js               1.44 kB │ gzip:   0.72 kB │ map:     2.51 kB
+dist/assets/WaitlistThankYouPage-3cgC91z1.js         1.65 kB │ gzip:   0.69 kB │ map:     3.01 kB
+dist/assets/ReadTheDraftThankYouPage-DGyWXzZl.js     1.65 kB │ gzip:   0.68 kB │ map:     2.98 kB
+dist/assets/NewsletterThankYouPage-QoL8Ljv-.js       1.68 kB │ gzip:   0.71 kB │ map:     3.08 kB
+dist/assets/NotFoundPage-1NRyzhXl.js                 1.78 kB │ gzip:   0.85 kB │ map:    10.40 kB
+dist/assets/useAnalytics-C8M56Ks5.js                 1.99 kB │ gzip:   0.78 kB │ map:     7.46 kB
+dist/assets/ThankYouPage-BPA6XgbX.js                 2.32 kB │ gzip:   0.98 kB │ map:     4.37 kB
+dist/assets/JournalPage-BVc1Ajw3.js                  3.19 kB │ gzip:   1.18 kB │ map:     7.46 kB
+dist/assets/journal-posts-DlFN_vQO.js                3.26 kB │ gzip:   1.33 kB │ map:     4.51 kB
+dist/assets/EventsPage-C7IR9xxR.js                   3.30 kB │ gzip:   1.17 kB │ map:     6.83 kB
+dist/assets/ReadDraftPage-DEw4A3u5.js                3.60 kB │ gzip:   1.41 kB │ map:     8.78 kB
+dist/assets/WaitlistPage-DmgwnGE0.js                 3.87 kB │ gzip:   1.62 kB │ map:    10.92 kB
+dist/assets/SpeakingWorkshopsPage-sieapVmp.js        4.18 kB │ gzip:   1.42 kB │ map:     8.42 kB
+dist/assets/ContactPage-DaCC4NOS.js                  4.28 kB │ gzip:   1.22 kB │ map:     9.61 kB
+dist/assets/JournalSinglePage-nbWsY3Ba.js            4.29 kB │ gzip:   1.52 kB │ map:     9.86 kB
+dist/assets/NewsletterPage-DO1t-tZ-.js               4.62 kB │ gzip:   1.69 kB │ map:    17.94 kB
+dist/assets/AboutAshPage-DUrFCmkF.js                 5.72 kB │ gzip:   1.98 kB │ map:    11.24 kB
+dist/assets/EbookPage-BYruUHl4.js                    6.00 kB │ gzip:   2.13 kB │ map:    21.50 kB
+dist/assets/ReaderAccessForm-DghsNMyV.js             6.15 kB │ gzip:   2.22 kB │ map:    16.02 kB
+dist/assets/PrivacyPage-CX6fReH1.js                  6.22 kB │ gzip:   1.97 kB │ map:    11.07 kB
+dist/assets/SitemapPage-DONEsb6F.js                  6.62 kB │ gzip:   2.37 kB │ map:    13.45 kB
+dist/assets/TermsPage-oKe99EY4.js                    6.82 kB │ gzip:   2.01 kB │ map:    12.47 kB
+dist/assets/TheBookPage-CSJzCutH.js                  7.13 kB │ gzip:   2.33 kB │ map:    15.22 kB
+dist/assets/ReadTheDraftPage-B1Hp53X-.js             9.03 kB │ gzip:   3.58 kB │ map:    29.13 kB
+dist/assets/BookHomePage-BZ0Phspm.js                11.45 kB │ gzip:   3.01 kB │ map:    22.66 kB
+dist/assets/style-guide-DZGhC4iY.js                124.96 kB │ gzip:  29.82 kB │ map:   214.93 kB
+dist/assets/ebook-page-D_Lbq3Ot.js                 202.01 kB │ gzip:  60.10 kB │ map:   847.00 kB
+dist/assets/react-vendor-CfASwAyd.js               210.96 kB │ gzip:  65.91 kB │ map: 1,011.80 kB
+dist/assets/search-page-DYfBram1.js                313.26 kB │ gzip: 102.21 kB │ map:   474.73 kB
+dist/assets/index-6-0C-fUt.js                      347.45 kB │ gzip: 114.86 kB │ map: 1,965.48 kB
+
+✓ built in 2.07s
