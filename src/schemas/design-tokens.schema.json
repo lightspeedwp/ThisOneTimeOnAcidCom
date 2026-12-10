@@ -814,26 +814,42 @@
     },
     "exception": {
       "type": "object",
-      "description": "Token exception with approval audit trail",
+      "description": "Base token exception with approval audit trail (Phase A2.2)",
       "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^exc-phase[1-3]-[0-9]{8}-[0-9]{3}$",
+          "description": "Exception ID: exc-phase{N}-YYYYMMDD-{count}"
+        },
         "phase": {
           "type": "integer",
-          "enum": [1, 2, 3]
+          "enum": [1, 2, 3],
+          "description": "Phase: 1=strict (no exceptions), 2=approval-based (opacity), 3=logged (decorative)"
         },
-        "tokens_affected": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "List of token slugs this exception applies to"
+        "category": {
+          "type": "string",
+          "enum": ["opacity-variant", "decorative-color", "legacy-color", "third-party"],
+          "description": "Exception category"
+        },
+        "token_name": {
+          "type": "string",
+          "description": "Name of token or color being excepted"
+        },
+        "value": {
+          "type": "string",
+          "description": "The actual value (hex, rgb, etc.)"
         },
         "reason": {
           "type": "string",
           "description": "Why this exception exists"
         },
+        "purpose": {
+          "type": ["string", "null"],
+          "description": "For Phase 3: specific use case (Easter egg, brand legacy, etc.)"
+        },
         "approved_by": {
           "type": "string",
-          "description": "Name/email of approver"
+          "description": "Who approved (typically 'Ash Shaw')"
         },
         "approved_at": {
           "type": "string",
@@ -845,18 +861,85 @@
           "format": "date-time",
           "description": "Expiration date (ISO-8601) or null for indefinite"
         },
+        "files_affected": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Files where this exception is used"
+        },
+        "tracking": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": ["approved", "pending", "expired", "retired"],
+              "description": "Exception status"
+            },
+            "deprecation_scheduled": {
+              "type": "boolean",
+              "description": "Is this scheduled for deprecation?"
+            }
+          }
+        },
         "file": {
           "type": "string",
           "description": "File where exception is used"
         },
         "line_numbers": {
           "type": "array",
-          "items": {
-            "type": "integer"
-          }
+          "items": { "type": "integer" }
         }
       },
-      "required": ["phase", "tokens_affected", "reason", "approved_by", "approved_at"]
+      "required": ["id", "phase", "category", "token_name", "value", "reason", "approved_by", "approved_at"]
+    },
+    "exceptionPhase2": {
+      "type": "object",
+      "description": "Phase 2 exception schema (opacity variants with approval)",
+      "allOf": [
+        { "$ref": "#/definitions/exception" },
+        {
+          "properties": {
+            "phase": { "const": 2 },
+            "category": { "const": "opacity-variant" },
+            "base_token": {
+              "type": "string",
+              "description": "Base design token this opacity variant is derived from"
+            },
+            "opacity_level": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 99,
+              "description": "Opacity percentage (1-99%)"
+            },
+            "use_case": {
+              "type": "string",
+              "description": "Specific use case (e.g., 'modal overlay fade')"
+            }
+          },
+          "required": ["base_token", "opacity_level", "use_case"]
+        }
+      ]
+    },
+    "exceptionPhase3": {
+      "type": "object",
+      "description": "Phase 3 exception schema (decorative colors with audit trail)",
+      "allOf": [
+        { "$ref": "#/definitions/exception" },
+        {
+          "properties": {
+            "phase": { "const": 3 },
+            "category": { "enum": ["decorative-color", "legacy-color", "third-party"] },
+            "purpose": {
+              "type": "string",
+              "description": "Specific purpose (Easter egg, brand legacy, third-party embed, etc.)"
+            },
+            "deprecation_plan": {
+              "type": ["string", "null"],
+              "description": "Plan for removal/deprecation when valid_until expires"
+            }
+          },
+          "required": ["purpose"]
+        }
+      ]
     }
   }
 }
