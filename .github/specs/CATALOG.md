@@ -40,7 +40,7 @@ structure:
 ├── data-model.md         ← (Optional) Entity definitions and relationships
 └── quickstart.md         ← (Optional) Integration scenarios and setup guide
 
-```text
+```
 
 **Numbering:** Specifications are numbered sequentially (001, 002, 003…) in the
 order they are created. The next new specification will be 009.
@@ -64,7 +64,7 @@ Run the Spec Kit workflow in Claude Code:
 ```text
 /speckit-specify
 
-```text
+```
 
 This will:
 
@@ -93,5 +93,5 @@ catalog, moving the row to an "Archived Specifications" section below.
 
 ---
 
-*Last updated: 2026-12-09*
-*Next specification number: 011*
+_Last updated: 2026-12-09_
+_Next specification number: 011_

@@ -103,7 +103,7 @@ The previous menu design (mobile nav + flyout popover) was destroyed by Figma Ma
 Branch name: feat/spec-004-phase-2-implementation
 Pattern: {type}/{scope}-{title}
 Validation: npm run validate:branch-name -- --branch <branch-name>
-```txt
+```
 
 **Guidelines for Next Session:**
 - All feature branches must follow `{type}/{scope}-{title}` pattern

@@ -76,7 +76,7 @@ verifies template application to PR bodies, and documents this hybrid model.
 - `.github/labels.yml` (158 canonical labels)
 - `.github/issue-types.yml` (24 issue types)
 - `.github/ISSUE_TEMPLATE/` (26 templates)
-- `.github/PULL*REQUEST*TEMPLATE/` (19 templates)
+- `.github/PULL_REQUEST_TEMPLATE/` (19 templates)
 - `.github/branch-labels.yml` (branch routing)
 
 **Consumer**: `lightspeedwp/ThisOneTimeOnAcidCom/`
@@ -88,7 +88,7 @@ verifies template application to PR bodies, and documents this hybrid model.
 - Routing source: `scripts/pr-template-router.js` (local branch mapping),
   invoked by `.github/workflows/pr-template-routing.yml`
 
-- Template source: local `.github/PULL*REQUEST*TEMPLATE/{template}.md`; `feat/`
+- Template source: local `.github/PULL_REQUEST_TEMPLATE/{template}.md`; `feat/`
   → `feat.md`, `fix/` → `fix.md`, `docs/` → `docs.md`
 
 - Preserve or restore every template selected by the router, including `fix.md`;
@@ -115,7 +115,7 @@ consolidation
 
 - [ ] T401 Clone both repositories locally and configure git remotes for `lightspeedwp/.github` and `lightspeedwp/ThisOneTimeOnAcidCom`
 - [ ] T402 Create audit working directory in `.github/.tmp/phase2-audit/` for documentation of findings
-- [ ] T403 Document current state: List all governance files present in ThisOneTimeOnAcidCom/.github/ (labels.yml, issue-types.yml, PULL*REQUEST*TEMPLATE/*.md, ISSUE_TEMPLATE/*.md)
+- [ ] T403 Document current state: List all governance files present in ThisOneTimeOnAcidCom/.github/ (labels.yml, issue-types.yml, PULL_REQUEST_TEMPLATE/_.md, ISSUE_TEMPLATE/_.md)
 
 ---
 
@@ -129,7 +129,7 @@ stories
 - [ ] T404 Audit ThisOneTimeOnAcidCom/.github/labels.yml: Compare against canonical lightspeedwp/.github/labels.yml to identify duplicative vs. repo-specific labels (save results to `.github/.tmp/phase2-audit/labels-audit.md`)
 - [ ] T405 [P] Audit ThisOneTimeOnAcidCom/.github/issue-types.yml: Identify which issue types are duplicates of canonical, which are repo-specific (save results to `.github/.tmp/phase2-audit/issue-types-audit.md`)
 - [ ] T406 [P] Audit ThisOneTimeOnAcidCom/.github/ISSUE_TEMPLATE/: Verify all files are duplicates of canonical templates (count, checksum validation) (save results to `.github/.tmp/phase2-audit/issue-templates-audit.md`)
-- [ ] T407 [P] Audit ThisOneTimeOnAcidCom/.github/PULL*REQUEST*TEMPLATE/: Verify all files are duplicates of canonical templates (count, checksum validation) (save results to `.github/.tmp/phase2-audit/pr-templates-audit.md`)
+- [ ] T407 [P] Audit ThisOneTimeOnAcidCom/.github/PULL_REQUEST_TEMPLATE/: Verify all files are duplicates of canonical templates (count, checksum validation) (save results to `.github/.tmp/phase2-audit/pr-templates-audit.md`)
 - [ ] T408 [P] Audit ThisOneTimeOnAcidCom/.github/workflows/: Inventory all custom workflows to identify which are repo-specific and should be preserved (save results to `.github/.tmp/phase2-audit/workflows-inventory.md`)
 - [ ] T409 Consolidate audit findings: Create summary in `.github/.tmp/phase2-audit/AUDIT-SUMMARY.md` documenting:
 - Duplicate governance files to delete (with file counts and total size)
@@ -162,7 +162,7 @@ files exist in ThisOneTimeOnAcidCom after consolidation
 - Reports any drift found
 - Runs in CI/CD pipeline
 - [ ] T412 Create governance file inventory in `.github/docs/GOVERNANCE-INVENTORY.md` documenting:
-- Canonical locations: labels.yml (158 labels), issue-types.yml (24 types), ISSUE*TEMPLATE/ (26 templates), PULL*REQUEST_TEMPLATE/ (19 templates)
+- Canonical locations: labels.yml (158 labels), issue-types.yml (24 types), ISSUE_TEMPLATE/ (26 templates), PULL_REQUEST_TEMPLATE/ (19 templates)
 - Source of truth authority: lightspeedwp/.github is canonical, ThisOneTimeOnAcidCom references only
 - Expected state after Phase 2: zero duplicate governance files in
     ThisOneTimeOnAcidCom; document required local routing templates as
@@ -171,7 +171,7 @@ files exist in ThisOneTimeOnAcidCom after consolidation
 - [ ] T413 Run initial validation: Execute validation script to establish baseline and confirm current drift (results saved to CI logs and `.github/.tmp/phase2-audit/baseline-validation.txt`)
 - [ ] T414 [P] Delete duplicate labels.yml from ThisOneTimeOnAcidCom: `git rm ThisOneTimeOnAcidCom/.github/labels.yml` with commit message referencing Spec 021
 - [ ] T415 [P] Delete duplicate issue-types.yml from ThisOneTimeOnAcidCom: `git rm ThisOneTimeOnAcidCom/.github/issue-types.yml` with commit message referencing Spec 021
-- [ ] T416 [P] Delete duplicate ISSUE*TEMPLATE/ directory from ThisOneTimeOnAcidCom: `git rm -r ThisOneTimeOnAcidCom/.github/ISSUE*TEMPLATE/` with commit message referencing Spec 021
+- [ ] T416 [P] Delete duplicate ISSUE_TEMPLATE/ directory from ThisOneTimeOnAcidCom: `git rm -r ThisOneTimeOnAcidCom/.github/ISSUE_TEMPLATE/` with commit message referencing Spec 021
 - [ ] T417 [P] Delete only duplicate PR templates not selected by
   `scripts/pr-template-router.js`; preserve required local templates,
   including `feat.md`, `fix.md`, and `docs.md`, with commit message
@@ -218,7 +218,7 @@ verify it's blocked. Create PR adding custom workflow, verify it's allowed.
     - `.github/issue-types.yml`
     - `.github/branch-labels.yml`
     - `.github/ISSUE_TEMPLATE/**`
-    - `.github/PULL*REQUEST*TEMPLATE/**`
+    - `.github/PULL_REQUEST_TEMPLATE/**`
 - Allows `.github/workflows/**` and the documented local PR templates selected
     by `scripts/pr-template-router.js`
 
@@ -231,7 +231,7 @@ verify it's blocked. Create PR adding custom workflow, verify it's allowed.
 - Triggered on: `pull_request: [opened, reopened]`
 - Extracts branch prefix from PR branch name (feat/, fix/, etc.)
 - Uses the existing mapping in `scripts/pr-template-router.js`; ensure every
-    selected local `.github/PULL*REQUEST*TEMPLATE/{template}.md` file exists,
+    selected local `.github/PULL_REQUEST_TEMPLATE/{template}.md` file exists,
     restoring missing templates before enabling routing
 
 - Loads and applies the selected template content to the PR body, preserving
@@ -265,7 +265,7 @@ verify it's blocked. Create PR adding custom workflow, verify it's allowed.
 - Feature case: Create `feat/routing-test`, make a trivial commit, push, and
     open its own PR to `develop`
 
-    - Verify: Workflow loads local `.github/PULL*REQUEST*TEMPLATE/feat.md`,
+    - Verify: Workflow loads local `.github/PULL_REQUEST_TEMPLATE/feat.md`,
       applies its content to the PR body, and the resulting body contains its
       sections
 
@@ -275,7 +275,7 @@ verify it's blocked. Create PR adding custom workflow, verify it's allowed.
 - Fix case: Separately create `fix/routing-test`, make a trivial commit,
     push, and open its own PR to `develop`
 
-    - Verify: Workflow loads local `.github/PULL*REQUEST*TEMPLATE/fix.md`,
+    - Verify: Workflow loads local `.github/PULL_REQUEST_TEMPLATE/fix.md`,
       applies its content to the PR body, and the resulting body contains its
       sections
 
@@ -321,7 +321,7 @@ reference canonical labels via API (not duplicates)
 - Check for duplicate template file copies, excluding documented local
     templates required by the router
 
-- Grep for violations: `grep -r "labels\.yml\|issue-types\.yml\|PULL*REQUEST*TEMPLATE\|ISSUE_TEMPLATE\|createLabel" ThisOneTimeOnAcidCom/.github/workflows/`
+- Grep for violations: `grep -r "labels\.yml\|issue-types\.yml\|PULL_REQUEST_TEMPLATE\|ISSUE_TEMPLATE\|createLabel" ThisOneTimeOnAcidCom/.github/workflows/`
 - Save results to `.github/.tmp/phase2-audit/workflow-audit.txt`
 - [ ] T431 [P] For each custom workflow found in T408 audit, verify it:
 - References canonical labels via GitHub API (if it uses labels)

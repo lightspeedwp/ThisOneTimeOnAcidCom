@@ -65,13 +65,13 @@
 
 ```markdown
 - **[01-book-website-specification.md](content/book/01-book-website-specification.md)** — Master execution contract (v1.0.0)
-```txt
+```
 
 **After**:
 
 ```markdown
 - **[01-book-website-specification.md](references/01-book-website-specification.md)** — Master execution contract (v1.0.0)
-```txt
+```
 
 ---
 
@@ -79,7 +79,7 @@
 
 ✅ **Verification method**: Manual search for `content/book/` across Spec 004 files
 
-✅ **Result** (updated 2026-11-26): no working Spec 004 file still points at `content/book/` as a source path. *Historical (2026-11-20): the first check found the references below pending; all were updated in the Phase 9 reconciliation (T076).*
+✅ *_Result__ (updated 2026-11-26): no working Spec 004 file still points at `content/book/` as a source path. _Historical (2026-11-20): the first check found the references below pending; all were updated in the Phase 9 reconciliation (T076).*
 
 - data-model.md (lines 11, 15) — ✅ updated to `references/`
 - version-reconciliation.md (line 11) — ✅ updated to `references/`

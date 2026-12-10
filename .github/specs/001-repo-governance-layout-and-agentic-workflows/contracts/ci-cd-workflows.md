@@ -73,7 +73,7 @@ gates that downstream workflows depend on.
 - **Enforces**: R1.2 (branch naming: `{type}/{scope}-{title}`)
 - **Failure Mode**: Comments on PR with validation failure; lists valid type values
 - **Dependencies**: None (first-phase gate)
-- **Exemptions**: `dependabot/*`, `renovate/*`, `release/*` bypass validation
+- **Exemptions*_: `dependabot/_`, `renovate/_`, `release/_` bypass validation
 
 ### changelog-unified.yml
 
@@ -93,7 +93,7 @@ gates that downstream workflows depend on.
 - **Inputs**: PR branch name; file changes; PR description
 - **Outputs**: Applied labels from canonical set (labels.yml)
 - **Blocking**: YES (must pass before PR merge; labeling failures block merges)
-- **Enforces**: R5.1 (label families: type:*, status:*, area:*, priority:*, meta:*)
+- **Enforces**: R5.1 (label families: type:*, status:_, area:_, priority:_, meta:_)
 - **Failure Mode**: Posts comment if label assignment cannot be automated
 - **Dependencies**: Reads `.github/labels.yml` (protected file)
 
@@ -106,7 +106,7 @@ gates that downstream workflows depend on.
 - **Blocking**: YES (PR must use correct template)
 - **Enforces**: R5.2 (workflow-specific PR templates), GH-002 (local template routing)
 - **Failure Mode**: Comments suggesting template update; lists available templates
-- **Dependencies**: Reads `.github/PULL*REQUEST*TEMPLATE/` templates
+- *_Dependencies__: Reads `.github/PULL_REQUEST*TEMPLATE/` templates
 
 ### locked-files-guard.yml (Moved to Implementation per Q2 Clarification)
 
@@ -118,7 +118,7 @@ gates that downstream workflows depend on.
 - **Enforces**: R1.3 (protected files), GH-003 (CODEOWNERS authority)
 - **Protected Paths**: `.github/workflows/`, `CHANGELOG.md`, `AGENTS.md`, `guidelines/`, `.github/labels.yml`
 - **Failure Mode**: Blocks merge; comments with list of protected files modified
-- **Dependencies**: On `pull*request`, runs after `branch-name-validation.yml` (knows branch is valid). On `push`, has no branch-name-validation dependency because `branch-name-validation.yml` runs only on `pull*request`.
+- *_Dependencies__: On `pull_request`, runs after `branch-name-validation.yml` (knows branch is valid). On `push`, has no branch-name-validation dependency because `branch-name-validation.yml` runs only on `pull*request`.
 - **Override Process**: Requires CODEOWNERS approval (@ashley) via GitHub review
 
 ---
@@ -256,7 +256,7 @@ Phase 3: PR Routing & Metadata (Sequential, parallel safe, ~1 min)
   ├─ labeling-unified.yml
   └─ pr-template-routing.yml
 
-```text
+```
 
 Total expected CI time: 5–6 minutes for all implementation workflows on a
 typical PR.

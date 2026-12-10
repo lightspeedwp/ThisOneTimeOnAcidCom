@@ -52,13 +52,13 @@
 **Export Formats**:
 
 ```css
-/* tokens.css */
+/_ tokens.css _/
 :root {
-  /* Typography */
+  /_ Typography _/
   --font-heading: "Space Grotesk", sans-serif;
   --font-body: "Inter", sans-serif;
 
-  /* Colors - Light Theme */
+  /_ Colors - Light Theme _/
   --color-dark-primary: #0b0b10;
   --color-dark-secondary: #12121a;
   --color-dark-tertiary: #171722;
@@ -66,7 +66,7 @@
   --color-light-secondary: #cfc7bb;
   --color-light-tertiary: #9c9488;
 
-  /* Accents */
+  /_ Accents _/
   --color-accent-pink: #ff3aae;
   --color-accent-yellow: #f4ff3c;
   --color-accent-purple: #8a63ff;
@@ -76,10 +76,10 @@
   :root {
     --color-bg-primary: #0b0b10;
     --color-text-primary: #f6f2eb;
-    /* ... etc ... */
+    /_ ... etc ... _/
   }
 }
-```txt
+```
 
 **Result**: ✅ **PASS** — CSS variables and JSON tokens ready for export (Prompt 2A).
 

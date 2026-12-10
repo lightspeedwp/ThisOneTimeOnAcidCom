@@ -40,7 +40,7 @@ ACCEPTANCE
 spec.md User Story 5 (3–5). Checks V-POD-04–05; real playback evidence is
 reported separately from static inspection. If it cannot be verified, end
 Blocked — do not commit yet.
-```txt
+```
 
 ```text
 PROTOCOL (applies to this stage; self-contained)
@@ -76,4 +76,4 @@ change dependencies, provision providers, upload media, change credentials,
 edit governance/workflows/skills/guidelines, change Linear records.
 Make's current source is the editing target, not the product or design
 authority. Use UK English. Do not invent biography, media, rights or credits.
-```txt
+```

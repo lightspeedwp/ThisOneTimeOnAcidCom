@@ -111,7 +111,7 @@ For an asset to move from `draft` to `published`, it MUST pass all checks below.
 **Purpose**: Verify MIME type, dimensions, and file integrity (FR-004, FR-006).
 
 **Method**:
-1. **MIME Type Check**: Does `format` match a standard MIME type (image/*, application/pdf, etc.)?
+1. *_MIME Type Check__: Does `format` match a standard MIME type (image/_, application/pdf, etc.)?
 2. **Dimension Check**: If dimensions is an object, are `width`, `height`, and `unit` all present and numeric (width > 0, height > 0)?
 3. **File Integrity Check**: Does the stored file (in `storage_ref`) exist and have matching `content_hash`? (Verify during Blobs upload)
 
@@ -234,7 +234,7 @@ Pass│      │Fail
 │ lifecycle_status →   │                or Keep as Draft
 │ "published"          │
 └──────────────────────┘
-```txt
+```
 
 ---
 
@@ -253,7 +253,7 @@ Each check creates a `ValidationResult` record (see data-model.md § ValidationR
   "timestamp": "ISO-8601",
   "run_id": "batch-identifier (optional)"
 }
-```txt
+```
 
 **Stored In**: Git-tracked JSON file (e.g., `.github/assets/validation-reports.json` or per-asset reports)
 
@@ -279,7 +279,7 @@ Each check creates a `ValidationResult` record (see data-model.md § ValidationR
    - Compute or note content hash (will be computed at upload)
 
 2. **Gather Metadata** (Fill in template)
-   ```text
+```text
    - Provenance: [TOA source or commissioned from X]
    - Format: [MIME type, e.g., image/png]
    - Dimensions: { width: N, height: M, unit: "px" }
@@ -289,23 +289,23 @@ Each check creates a `ValidationResult` record (see data-model.md § ValidationR
    - Credits: [creator name or "unknown"]
    - Rights Notes: [license or "unknown"]
    - Usages: [optional contexts, e.g., website.hero]
-   ```
+```
 
 3. **Upload Asset to Netlify Blobs** (Phase 1: CLI)
-   ```bash
+```bash
    netlify blobs:set toamedia:ASSET_FILENAME asset_file_path
    # Returns: storage_ref (note it)
-   ```
+```
 
 4. **Generate Asset ID**
-   ```bash
+```bash
    asset_id=$(uuidgen)  # Generates UUID v4
    content_hash=$(sha256sum asset_file_path | cut -d' ' -f1)
-   ```
+```
 
 5. **Create Catalogue Entry**
    - Add record to `.github/assets/catalogue.json`:
-   ```json
+```json
    {
      "asset_id": "UUID",
      "content_hash": "SHA-256",
@@ -324,15 +324,15 @@ Each check creates a `ValidationResult` record (see data-model.md § ValidationR
      "created_at": "ISO-8601 now",
      "updated_at": "ISO-8601 now"
    }
-   ```
+```
 
 6. **Commit and Open PR**
-   ```bash
+```bash
    git add .github/assets/catalogue.json
    git commit -m "Add asset: [caption or asset_id]"
    git push origin feature/add-asset-{date}
    # Open PR for review
-   ```
+```
 
 7. **Review & Approve** (maintainer)
    - Verify provenance is TOA source
@@ -363,12 +363,12 @@ Each check creates a `ValidationResult` record (see data-model.md § ValidationR
    - Verify `updated_at` timestamp is current
 
 3. **Commit and PR**
-   ```bash
+```bash
    git add .github/assets/catalogue.json
    git commit -m "Publish asset: [asset_id or caption]"
    git push origin feature/publish-asset-{date}
    # Open PR; request approval from maintainer
-   ```
+```
 
 4. **Approval & Merge**
    - Maintainer confirms validation results in PR
@@ -420,12 +420,12 @@ Each check creates a `ValidationResult` record (see data-model.md § ValidationR
    - Verify no broken references remain
 
 5. **Commit and PR**
-   ```bash
+```bash
    git add .github/assets/catalogue.json src/...
    git commit -m "Retire asset [asset_id]; migrate to [replacement or note]"
    git push origin feature/retire-asset-{date}
    # Open PR with migration plan
-   ```
+```
 
 6. **Review & Merge**
    - Maintainer confirms all references migrated
@@ -460,12 +460,12 @@ Each check creates a `ValidationResult` record (see data-model.md § ValidationR
    - Verify `updated_at` timestamp is current
 
 3. **Commit and PR**
-   ```bash
+```bash
    git add .github/assets/catalogue.json
    git commit -m "Restore asset [asset_id]: [reason]"
    git push origin feature/restore-asset-{date}
    # Open PR; justify restoration
-   ```
+```
 
 4. **Review & Merge**
    - Maintainer confirms restoration reasoning

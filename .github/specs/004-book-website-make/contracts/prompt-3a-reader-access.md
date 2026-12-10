@@ -21,7 +21,7 @@ Ash approved this wording on 2026-11-13 by choosing the edited draft. It replace
 
 ```text
 Your reading code
-```txt
+```
 
 **Email Body**:
 
@@ -38,14 +38,14 @@ It works once and expires 10 minutes after it was sent.
 Didn't ask for this? You can ignore this email.
 
 — Ash
-```txt
+```
 
 **Footer**:
 
 ```text
 You're getting this because you asked for reading access. Want updates?
 [Join the newsletter]
-```txt
+```
 
 `[CODE]` is the six-digit single-use code. `[Join the newsletter]` links to the Brevo sign-up page (Decision 6) and is optional; requesting a code never subscribes the reader.
 

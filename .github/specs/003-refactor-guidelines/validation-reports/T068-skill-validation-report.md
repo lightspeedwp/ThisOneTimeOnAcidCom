@@ -94,7 +94,7 @@ text
   - Guidelines refactoring Phase 6 implementation completion
   - T066 design verification report
   - T067 coverage manifest
-```text
+```
 - Status: ✅ **PASS** (structure verified)
 
 **Report Scenario — Validate Changelog Structure:**
@@ -163,7 +163,7 @@ text
 
 #### File Paths Verification
 - ✅ `package.json` — EXISTS (test scripts configured)
-- ✅ `src/_*tests*_/` — EXISTS (Jest unit tests)
+- ✅ `src/__tests__/` — EXISTS (Jest unit tests)
 - ✅ `tests/build.bats` — EXISTS (build validation)
 - ✅ `e2e/routing.spec.ts` — EXISTS (Playwright E2E tests)
 
@@ -188,7 +188,7 @@ text
 Error: sh: 1: vitest: not found
 (Skill correctly identifies missing prerequisite)
 Test runner status: Vitest 5.0.5 configured (not installed in environment)
-Test files present: ✅ src/_*tests*_/, e2e/, tests/build.bats
+Test files present: ✅ src/__tests__/, e2e/, tests/build.bats
 Configuration: package.json has npm run scripts configured ✅
 Accessibility: Tests validate WCAG 2.2 AAA compliance per D3 decision ✅
 text
@@ -390,7 +390,7 @@ text
 
 ---
 
-*T068 Skill Validation Report — Specification 003 Guidelines Refactor (TOA-358)*
-*Completed: 2026-11-20 by Claude Code*
-*Phase 6 task: Validate static skill exercises in draft/report/denied scenarios*
-*Result: ✅ COMPLETE — All 6 skills validated in draft/report/denied scenarios with captured evidence*
+_T068 Skill Validation Report — Specification 003 Guidelines Refactor (TOA-358)_
+_Completed: 2026-11-20 by Claude Code_
+_Phase 6 task: Validate static skill exercises in draft/report/denied scenarios_
+_Result: ✅ COMPLETE — All 6 skills validated in draft/report/denied scenarios with captured evidence_

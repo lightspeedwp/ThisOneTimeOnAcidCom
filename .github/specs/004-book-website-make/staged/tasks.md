@@ -48,7 +48,7 @@ The task IDs belong to this feature only and do not correspond to Linear issues.
 | ID | Task | Paths | Req | Depends on | Evidence | Status |
 | -- | -- | -- | -- | -- | -- | -- |
 | THEME-T001 [P] | Trace theme state: provider mounting, controls, storage key, DOM target, module initialisation | `main.tsx`, `App.tsx`, `RootLayout.tsx`, `ThemeProvider.tsx`, `ThemeToggleES5.tsx`, `ThemeSwitcher.tsx` | THEME-02 | BASE-T004 | Report | planned |
-| THEME-T002 [P] | Map primitive → semantic → component → state for dark and light | `styles/index.css`, `default_theme.css`, `globals.css`, `tokens/*`, `themes/*`, `blocks/book*.css` | THEME-01 | BASE-T004 | V-THEME-01 | planned |
+| THEME-T002 [P] | Map primitive → semantic → component → state for dark and light | `styles/index.css`, `default_theme.css`, `globals.css`, `tokens/_`, `themes/_`, `blocks/book*.css` | THEME-01 | BASE-T004 | V-THEME-01 | planned |
 | THEME-T003 | Calculate contrast for the approved pairings | — | THEME-01 | THEME-T002 | V-THEME-02 | planned |
 | THEME-T004 | Ash decides the default, system preference, storage fallback and third mode | — | THEME-02 | Q-06, Q-07, Q-08 | `decisions.md` | blocked (Q-06–Q-08) |
 | THEME-T005 [Gate] | Exact preview and approval | Mapped files | THEME-01, THEME-02 | THEME-T004 | Approval | planned |
@@ -72,7 +72,7 @@ The task IDs belong to this feature only and do not correspond to Linear issues.
 
 | ID | Task | Paths | Req | Depends on | Evidence | Status |
 | -- | -- | -- | -- | -- | -- | -- |
-| POD-T001 [P] | Trace podcast data and consumers, including search; re-inspect `index.ts` behaviour | `data/types/podcast.ts`, `data/mock/podcasts/*.ts`, `data/mock/ui/podcasts.ts`, `content/podcasts/*.md` | POD-01 | BASE-T004 | Report | planned |
+| POD-T001 [P] | Trace podcast data and consumers, including search; re-inspect `index.ts` behaviour | `data/types/podcast.ts`, `data/mock/podcasts/_.ts`, `data/mock/ui/podcasts.ts`, `content/podcasts/_.md` | POD-01 | BASE-T004 | Report | planned |
 | POD-T002 | Collect decisions Q-11 to Q-18 | — | POD-01, POD-02 | Ash | `decisions.md` | blocked (Q-11–Q-18) |
 | POD-T003 | Field-level contract and eligibility rule | Proposed only | POD-01, POD-02 | POD-T002 | V-POD-01 | planned |
 | POD-T004 [Gate] | Exact data-file preview and approval | Approved files | POD-02 | POD-T003 | Approval | planned |

@@ -35,7 +35,7 @@ external platform links.
 
 ACCEPTANCE
 POD-01 scenarios in spec.md User Story 5 (1–2). Check V-POD-02.
-```txt
+```
 
 ```text
 PROTOCOL (applies to this stage; self-contained)
@@ -71,4 +71,4 @@ change dependencies, provision providers, upload media, change credentials,
 edit governance/workflows/skills/guidelines, change Linear records.
 Make's current source is the editing target, not the product or design
 authority. Use UK English. Do not invent biography, media, rights or credits.
-```txt
+```

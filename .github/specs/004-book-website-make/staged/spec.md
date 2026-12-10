@@ -70,7 +70,7 @@ Make's current source is the **editing target**. It is not automatically the app
 
 Superseded positions in `content/book/this-one-time-on-acid-brief.md` must not be restored. Those positions are: signup-unlocks-excerpts, automatic newsletter follow-up, pre-order promises, and Speaking/Events/Media navigation.
 
-## User Scenarios & Testing *(mandatory)*
+## User Scenarios & Testing _(mandatory)_
 
 ### User Story 1 — Verified source baseline (Priority: P1)
 
@@ -130,7 +130,7 @@ Visitors can discover the show, open one approved episode, play real audio and r
 - **Podcast data reaches search while routes are unregistered:** report the exposure in 03A; do not fix it outside the approved stage.
 - **Required verification cannot run:** end with `Blocked — do not commit yet`.
 
-## Requirements *(mandatory)*
+## Requirements _(mandatory)_
 
 ### Functional Requirements
 
@@ -157,7 +157,7 @@ Visitors can discover the show, open one approved episode, play real audio and r
 - **Source:** a repository file or Make report with its version, revision and inspection extent.
 - **Check:** a proposed verification with a classification (static, calculated, runtime or deployment) and a result (Not run, passed, failed or accepted exception).
 
-## Success Criteria *(mandatory)*
+## Success Criteria _(mandatory)_
 
 ### Measurable Outcomes
 

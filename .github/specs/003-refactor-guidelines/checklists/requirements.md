@@ -485,4 +485,4 @@ do not establish coverage completion.
 
 ---
 
-*Specification complete; final verification passed; Phase 5 merged 2026-11-19; Phase 6 in progress | Generated 2026-10-29; Updated 2026-11-20*
+_Specification complete; final verification passed; Phase 5 merged 2026-11-19; Phase 6 in progress | Generated 2026-10-29; Updated 2026-11-20_

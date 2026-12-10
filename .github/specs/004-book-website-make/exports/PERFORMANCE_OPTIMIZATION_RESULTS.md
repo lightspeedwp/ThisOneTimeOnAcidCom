@@ -1,8 +1,8 @@
 # Phase C2b: Performance Optimization — Results
 
 **Date**: 2026-12-02  
-**Duration**: ~2 hours  
-**Status**: ✅ Complete (44% JS reduction achieved)
+**Date**: 2026-12-02
+**Duration**: ~2 hours
 
 ---
 
@@ -23,8 +23,8 @@ Implemented aggressive code-splitting in `vite.config.ts` to separate large lazy
 | **Main Index** | 622 KB | 345 KB | **277 KB (44%)** |
 | **Main (gzip)** | 199 KB | 113 KB | **86 KB (43%)** |
 | **Total JS** | 622 KB | 1,206 KB* | — |
-
-*Total includes 4 new lazy-loaded chunks (search-page, ebook-page, style-guide, react-vendor).
+| **Total JS*_ | 622 KB | 1,206 KB_ | — |
+| *_Total JS__ | 622 KB | 1,206 KB_ | — |
 Users only download what they use.
 
 ### New Chunk Breakdown
@@ -75,8 +75,8 @@ rollupOptions: {
   }
 }
 ```text
-
----
+```
+```text
 
 ## Success Metrics ✅
 
@@ -112,6 +112,8 @@ rollupOptions: {
 
 **Page Load Times** (Playwright, localhost):
 | Route | Desktop | Mobile |
+
+
 |-------|---------|--------|
 | `/` | 2208ms | 1669ms |
 | `/the-book` | 1678ms | 1695ms |
@@ -173,5 +175,5 @@ rollupOptions: {
 - ✅ Lazy-loading patterns working as expected
 - ✅ Ready for staging deployment
 
-**Branch**: `feat/spec-004-phase-c-polish`  
+**Branch**: `feat/spec-004-phase-c-polish`
 **Commit**: 3a44322 (Phase C2b: Code-splitting optimization)

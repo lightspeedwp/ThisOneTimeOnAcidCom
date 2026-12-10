@@ -103,11 +103,11 @@ Implement Phase 3: Reader Access Session Management — Full user journey implem
 ### In Claude Code
 
 1. **Create new session from main**:
-   ```bash
+```bash
    git checkout main
    git pull origin main
    git checkout -b feat/phase-3-reader-access-impl
-   ```
+```
 
 2. **Run /speckit-tasks** to generate the implementation task breakdown:
    - Point to `.github/specs/006-reader-access-session-mgmt/`
@@ -125,7 +125,7 @@ Implement Phase 3: Reader Access Session Management — Full user journey implem
 1. **Generate implementation tasks**
 ```text
    /speckit-tasks
-   ```
+```
 
 2. **Start with Phase 3a (MVP)**
    - Implement US1: Seamless Chapter Access

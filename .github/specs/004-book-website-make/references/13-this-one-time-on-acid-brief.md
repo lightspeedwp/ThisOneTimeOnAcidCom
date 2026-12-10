@@ -1,6 +1,6 @@
 # Figma Make AI Brief + Content
 
-## Project: *This one time on acid...*
+## Project: _This one time on acid..._
 
 ## 1. Project summary
 
@@ -62,7 +62,7 @@ The design and copy must make these clear immediately:
 
 ### Positioning statement
 
-*This one time on acid...* is a hybrid memoir and creative-life guide by Ash
+_This one time on acid..._ is a hybrid memoir and creative-life guide by Ash
 Shaw — a raw, neon-lit book about dancefloors, difference, freedom, reinvention,
 and becoming fully yourself.
 
@@ -418,7 +418,7 @@ when pre-orders open.
 A memoir. A guide. A neon map back to yourself.
 
 **Body copy:**
-*This one time on acid...* is a hybrid memoir and creative-life guide built from
+_This one time on acid..._ is a hybrid memoir and creative-life guide built from
 a life lived across dancefloors, cities, bicycles, studios, festivals,
 businesses, and strange turning points. It brings together wild stories,
 subculture, identity, art, and lived lessons into one vivid body of work.
@@ -624,7 +624,7 @@ reinvention, and becoming fully yourself.
 
 ### Long synopsis
 
-*This one time on acid...* is a hybrid memoir and creative-life guide that
+_This one time on acid..._ is a hybrid memoir and creative-life guide that
 traces Ash Shaw’s journey across childhood difference, dancefloors, festivals,
 entrepreneurship, movement, travel, Berlin nights, UV paint, and the slow
 cumulative effect of a life lived in full colour.
@@ -732,7 +732,7 @@ State B = after signup
 Unlock the rough draft.
 
 **Subheading:**
-Enter your email to read early excerpts from *This one time on acid...* and
+Enter your email to read early excerpts from _This one time on acid..._ and
 follow the book as it evolves.
 
 **Form label:** Email address

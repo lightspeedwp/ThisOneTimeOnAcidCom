@@ -48,7 +48,7 @@ NAV-02: all seven approved omissions/withholdings applied; reading entry
 retained.
 Proposed checks: V-NAV-01–05 (open/close, Escape, focus return,
 containment, scrolling). Report pre-existing failures separately.
-```txt
+```
 
 ```text
 PROTOCOL (applies to this stage; self-contained)
@@ -84,4 +84,4 @@ change dependencies, provision providers, upload media, change credentials,
 edit governance/workflows/skills/guidelines, change Linear records.
 Make's current source is the editing target, not the product or design
 authority. Use UK English. Do not invent biography, media, rights or credits.
-```txt
+```

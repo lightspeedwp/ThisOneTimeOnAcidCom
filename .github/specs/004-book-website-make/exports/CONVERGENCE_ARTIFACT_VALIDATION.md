@@ -91,7 +91,7 @@
     ├── 04-design-brief.md                      v1.1.2
     ├── 05-design-reader-decision-register.md   v1.9.0
     └── 06-website-reading-prd.md               v1.1.1
-```txt
+```
 
 ---
 

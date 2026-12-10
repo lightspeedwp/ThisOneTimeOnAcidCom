@@ -34,7 +34,7 @@ Design exact email verification copy, form wording, error messages, and newslett
 
 ```text
 Your reading code
-```txt
+```
 
 #### Email Body
 
@@ -51,14 +51,14 @@ It works once and expires 10 minutes after it was sent.
 Didn't ask for this? You can ignore this email.
 
 — Ash
-```txt
+```
 
 #### Email Footer
 
 ```text
 You're getting this because you asked for reading access. Want updates?
 [Join the newsletter]
-```txt
+```
 
 **Key Details**:
 

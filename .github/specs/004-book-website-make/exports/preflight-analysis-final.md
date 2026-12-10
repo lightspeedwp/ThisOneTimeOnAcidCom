@@ -76,7 +76,7 @@ Spec 004 (Book Website Figma Make Prompt Pack) is **documentation-complete, deci
 | Prompt                     | Completeness | Status     | Timeline  | Execution Gate               |
 | -------------------------- | ------------ | ---------- | --------- | ---------------------------- |
 | **1** (Navigation)         | 100%         | ✅ Ready   | 5–10 min  | Phase A gate                 |
-| **2A** (Design baseline)   | ~89%→95%     | ✅ Ready\* | 10–15 min | Phase A gate + T063 approval |
+| *_2A__ (Design baseline)   | ~89%→95%     | ✅ Ready\_ | 10–15 min | Phase A gate + T063 approval |
 | **2B** (Navigation design) | 100%         | ✅ Ready   | 10–15 min | Phase A gate                 |
 
 \*After T063 (Prompt 2A completeness raise to 95%+)
@@ -145,7 +145,7 @@ Spec 004 (Book Website Figma Make Prompt Pack) is **documentation-complete, deci
 2026-11-19: Execute Prompts 1, 2A, 2B in Figma Make
             ↓
 2026-11-20: Phase A Complete ✅
-```text
+```
 
 **Critical Path Duration**: ~1 day (pending SC-003 approval + Phase A gate)
 
@@ -165,7 +165,7 @@ Spec 004 (Book Website Figma Make Prompt Pack) is **documentation-complete, deci
 2026-12-15: Execute Prompts 3A, 3B, 3C in Figma Make
             ↓
 2026-12-16: Phase B Complete ✅
-```text
+```
 
 **Critical Path Duration**: ~26 days (decision resolution + execution)
 

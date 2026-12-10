@@ -76,7 +76,7 @@ Expiry Clock Starts: When code is generated in backend
 Expiry Window: 10 minutes
 Expired Error Message: "Code expired. Generated [X minutes ago]. Request a new code."
 User Guidance: User sees clear timing reference; understands email delay isn't problem
-```text
+```
 
 ### Phase 2: Design Error State 1 — Invalid Code
 
@@ -89,7 +89,7 @@ Form displays:
   Input: [XXX-XXX] (with invalid entry attempt)
   Error message: "Invalid code. Please check and try again."
   Button: "Verify Access" (disabled)
-```text
+```
 
 **Design Specifications**:
 
@@ -130,21 +130,21 @@ Form displays:
 Error Message: "Code expired. Generated [X minutes ago]. Request a new code."
 Additional Info: Show generation timestamp if available
 User Guidance: Clear technical explanation; implies email delivery wasn't the problem
-```text
+```
 
 #### If Decision 3=B (From Receipt):
 ```text
 Error Message: "Code expired. Email received [X minutes ago]. Request a new code."
 Additional Info: Estimated receipt time
 User Guidance: Accounts for email delivery variability; user-focused
-```text
+```
 
 #### If Decision 3=C (From Page Load):
 ```text
 Error Message: "Code expired. Please request a new code and enter it within 10 minutes."
 Additional Info: Refresh/reload instruction
 User Guidance: No timing details; clear next steps
-```text
+```
 
 **Design Specifications**:
 
@@ -189,7 +189,7 @@ Form displays:
   Countdown timer: 15:00 ↓ 14:59 ↓ 14:58... (updates in real-time)
   Button: "Verify Access" (disabled)
   Secondary button: "Request New Code" (enabled)
-```text
+```
 
 **Design Specifications**:
 
@@ -245,7 +245,7 @@ Form displays:
   Error message: "We're having trouble verifying your code. Please try again in a moment."
   Button 1: "Try Again" (enabled, blue)
   Button 2: "Request New Code" (enabled, secondary style)
-```text
+```
 
 **Design Specifications**:
 
@@ -293,7 +293,7 @@ Form behavior: Email entry form closes; shows recovery message instead
 Message: "Access being restored from previous session. Please wait..."
 Form: Hidden/replaced with recovery UI
 User action: Wait for auto-redirect to content (no form interaction)
-```text
+```
 
 #### If Decision 1=D (User Chooses Explicitly):
 ```text
@@ -303,7 +303,7 @@ Buttons:
   - "Restore Previous Session"
   - "Request New Code"
 User action: Click preferred option
-```text
+```
 
 **Design Specifications** (Common to all Decision 1 options):
 

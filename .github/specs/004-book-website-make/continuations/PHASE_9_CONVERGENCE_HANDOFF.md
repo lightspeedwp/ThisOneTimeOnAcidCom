@@ -97,7 +97,7 @@ git checkout -b task/spec-004-phase9-execution origin/main
 
 # 3. Begin Phase 9 tasks (T060–T074)
 # Follow sequence and dependencies in tasks.md
-```text
+```
 
 **To review the merged changes:**
 
@@ -110,7 +110,7 @@ cat .github/specs/004-book-website-make/tasks.md | sed -n '/^## Phase 9/,/^## Ph
 
 # 3. Check linear sync handoff
 cat .github/specs/004-book-website-make/exports/LINEAR_SYNC_HANDOFF.md
-```text
+```
 
 ---
 

@@ -61,7 +61,7 @@ Navigation component specification for book website after route exposure (Prompt
 ┌─────────────────────────────────────────────────────┐
 │  [Logo]  Home  About  Book  Contact         [Icons] │
 └─────────────────────────────────────────────────────┘
-```text
+```
 
 **Layout**:
 
@@ -98,7 +98,7 @@ Navigation component specification for book website after route exposure (Prompt
 │  [Logo]  Home  About     [Menu▼] │
 │          Book  Contact           │
 └──────────────────────────────────┘
-```text
+```
 
 **Layout**:
 
@@ -125,7 +125,7 @@ Navigation component specification for book website after route exposure (Prompt
 │ Contact                        │
 │                                │
 └────────────────────────────────┘
-```text
+```
 
 **Layout**:
 
@@ -196,7 +196,7 @@ Navigation
         │   ├── Close Button
         │   └── MobileLinks
         └── [Links with touch-target sizing]
-```text
+```
 
 ---
 
@@ -220,7 +220,7 @@ Applied to: `/speaking`, `/events`, `/media`
 
 ```html
 <meta name="robots" content="noindex, nofollow" />
-```text
+```
 
 **Effect**: Search engines will not index these pages or follow their links.
 
@@ -252,7 +252,7 @@ Applied to: `/speaking`, `/events`, `/media`
 <url>
   <loc>https://example.com/contact</loc>
 </url>
-```text
+```
 
 **After (Updated Sitemap)**:
 
@@ -269,7 +269,7 @@ Applied to: `/speaking`, `/events`, `/media`
 <url>
   <loc>https://example.com/contact</loc>
 </url>
-```text
+```
 
 **Removed**: `/speaking`, `/events`, `/media`
 
@@ -284,7 +284,7 @@ User-agent: *
 Disallow: /speaking
 Disallow: /events
 Disallow: /media
-```text
+```
 
 **Note**: Noindex meta tags + sitemap exclusion are sufficient; robots.txt is optional fallback.
 

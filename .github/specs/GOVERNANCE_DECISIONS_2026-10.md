@@ -30,15 +30,15 @@ Should the repository commit to **npm-only** or **support both npm and pnpm**?
 - Remove `pnpm-workspace.yaml` and `pnpm.overrides` from `package.json`
 - Document npm as canonical
 - Simplify dependency management
-- *Impact:* Cleaner config, single lockfile source of truth
-- *Cost:* Breaking for pnpm users (unlikely to exist)
+- _Impact:_ Cleaner config, single lockfile source of truth
+- _Cost:_ Breaking for pnpm users (unlikely to exist)
 
 **B: Dual support**
 
 - Keep both lockfiles, document both managers
 - Validate both in CI
-- *Impact:* Flexibility for contributor choice
-- *Cost:* Maintenance burden, potential sync issues
+- _Impact:_ Flexibility for contributor choice
+- _Cost:_ Maintenance burden, potential sync issues
 
 ### Recommendation
 
@@ -75,29 +75,29 @@ Should Node.js version be pinned? If yes, to which version, where?
 - Add `.nvmrc` with `18`
 - Add `engines` field to `package.json`
 - Document in README
-- *Impact:* Reproducible local dev, matches intended Netlify runtime
-- *Cost:* Maintenance when EOL approaches (2025-04-30)
+- _Impact:_ Reproducible local dev, matches intended Netlify runtime
+- _Cost:_ Maintenance when EOL approaches (2025-04-30)
 
 **B: Pin to Node 24 (Current LTS)**
 
 - Add `.nvmrc` with `24`
 - Add `engines` field to `package.json`
-- *Impact:* Latest active LTS, modern tooling, longest support window
-- *Cost:* Verify dependency compatibility; may have breaking changes from 18 → 24
+- _Impact:_ Latest active LTS, modern tooling, longest support window
+- _Cost:_ Verify dependency compatibility; may have breaking changes from 18 → 24
 
 **C: No pin, use CI validation**
 
 - Keep open-ended
 - Validate build on CI with Node 20+ in test matrix
-- *Impact:* Flexibility, catches regressions
-- *Cost:* Dev environment divergence risk
+- _Impact:_ Flexibility, catches regressions
+- _Cost:_ Dev environment divergence risk
 
 **D: Pin via Netlify UI only**
 
 - Set version in Netlify site dashboard (not `.nvmrc`)
 - Document in deployment guide
-- *Impact:* Single source of truth on production platform
-- *Cost:* Local dev not enforced; mismatch possible
+- _Impact:_ Single source of truth on production platform
+- _Cost:_ Local dev not enforced; mismatch possible
 
 ### Recommendation (1)
 
@@ -137,28 +137,28 @@ How should Jest be configured to support ESM imports in test files?
 - Rename `.test.js` to `.test.cjs` (not `.test.mjs`)
 - Rewrite imports as `require()` (`.cjs` supports CommonJS)
 - Update Jest config if needed
-- *Impact:* Tests run immediately
-- *Cost:* Inconsistent with codebase style (TypeScript/ESM everywhere else)
+- _Impact:_ Tests run immediately
+- _Cost:_ Inconsistent with codebase style (TypeScript/ESM everywhere else)
 
 **B: Enable Jest ESM mode**
 
 - Set `"type": "module"` in `package.json` or Jest config
 - Configure `--experimental-loader` or use `@swc/core`
-- *Impact:* Aligns with codebase
-- *Cost:* Experimental, requires Node 18+ (already in use)
+- _Impact:_ Aligns with codebase
+- _Cost:_ Experimental, requires Node 18+ (already in use)
 
 **C: Migrate to Vitest**
 
 - Replace Jest with Vitest (ESM-native, Vite-aware)
 - Update CI/test scripts
-- *Impact:* Native ESM, zero config, faster
-- *Cost:* Dependency change, CI update
+- _Impact:_ Native ESM, zero config, faster
+- _Cost:_ Dependency change, CI update
 
 **D: Skip unit tests (not recommended)**
 
 - Keep Jest broken, rely on build + e2e tests
-- *Impact:* Faster to implement (no work)
-- *Cost:* No unit test coverage, reduced confidence
+- _Impact:_ Faster to implement (no work)
+- _Cost:_ No unit test coverage, reduced confidence
 
 ### Recommendation (2)
 
@@ -201,21 +201,21 @@ or fix the single failure?
 
 - Mark as passing in AGENTS.md
 - Document known limitation in test comments
-- *Impact:* Unblocks work, acknowledges minor edge case
-- *Cost:* One unresolved test, future refactoring may expose it
+- _Impact:_ Unblocks work, acknowledges minor edge case
+- _Cost:_ One unresolved test, future refactoring may expose it
 
 **B: Fix the failure**
 
 - Investigate template resolution order
 - Update test or fix implementation
-- *Impact:* Perfect validation baseline
-- *Cost:* Time to debug (1–3 hours estimate)
+- _Impact:_ Perfect validation baseline
+- _Cost:_ Time to debug (1–3 hours estimate)
 
 **C: Defer (not recommended)**
 
 - Leave as-is, resolve in future sprint
-- *Impact:* Keeps status unclear
-- *Cost:* Blocks confidence in speckit setup
+- _Impact:_ Keeps status unclear
+- _Cost:_ Blocks confidence in speckit setup
 
 ### Recommendation (3)
 
@@ -254,15 +254,15 @@ Should Spec Kit specifications be stored in repository root `specs/` or in
 - Specifications remain in organization control plane
 - Aligns with `.github/` as "governance, templates, workflows"
 - Easier to version-lock org-wide specs
-- *Impact:* Governance specs stay separate from source code
-- *Cost:* Slightly deeper file nesting
+- _Impact:_ Governance specs stay separate from source code
+- _Cost:_ Slightly deeper file nesting
 
 **B: Move to repository root `specs/`**
 
 - Specifications at project level for visibility
 - Easier for contributors to find
-- *Impact:* Prominent, discoverable
-- *Cost:* Mixes governance with source, creates ambiguity about what belongs where
+- _Impact:_ Prominent, discoverable
+- _Cost:_ Mixes governance with source, creates ambiguity about what belongs where
 
 ### Recommendation (4)
 
@@ -304,24 +304,24 @@ tooling** available?
 - Remove `@tailwindcss/vite` from Vite config
 - Audit components for Tailwind utilities, migrate to BEM
 - Update guidelines to lock this in
-- *Impact:* Single source of truth, cleaner architecture
-- *Cost:* ~2–4 hours audit/migration, breaks any Tailwind-dependent tooling
+- _Impact:_ Single source of truth, cleaner architecture
+- _Cost:_ ~2–4 hours audit/migration, breaks any Tailwind-dependent tooling
 
 **B: Keep Tailwind, document dual support**
 
 - Keep tooling, document that both are available
 - Guidelines acknowledge Tailwind as alternative
 - Establish clear rules for when to use which
-- *Impact:* Flexibility, no migration effort
-- *Cost:* Confusion, inconsistent styling, larger CSS bundle
+- _Impact:_ Flexibility, no migration effort
+- _Cost:_ Confusion, inconsistent styling, larger CSS bundle
 
 **C: Keep Tailwind, mark as deprecated**
 
 - Leave dependencies, mark Tailwind as "legacy, do not use"
 - Enforce BEM for new components via review
 - Migrate old components incrementally
-- *Impact:* Pragmatic, allows gradual transition
-- *Cost:* Mixed codebase for a while
+- _Impact:_ Pragmatic, allows gradual transition
+- _Cost:_ Mixed codebase for a while
 
 ### Recommendation (5)
 
@@ -360,21 +360,21 @@ Should GitHub Discussions be enabled with templates?
 - Create `.github/DISCUSSION_TEMPLATE/` templates
 - Enable Discussions in repo settings
 - Types: Feature requests, Q&A, Show & Tell, Ideas
-- *Impact:* Community engagement, reduces issue clutter
-- *Cost:* Moderation effort, CI workflow updates
+- _Impact:_ Community engagement, reduces issue clutter
+- _Cost:_ Moderation effort, CI workflow updates
 
 **B: Defer (not recommended)**
 
 - Leave disabled for now
-- *Impact:* Simpler, fewer channels to monitor
-- *Cost:* Feature requests and questions land in Issues, hard to filter
+- _Impact:_ Simpler, fewer channels to monitor
+- _Cost:_ Feature requests and questions land in Issues, hard to filter
 
 **C: Disable (not recommended)**
 
 - Explicitly disable in settings
 - Direct all discussion to Issues
-- *Impact:* Single source of truth
-- *Cost:* Bad UX for non-bug conversations
+- _Impact:_ Single source of truth
+- _Cost:_ Bad UX for non-bug conversations
 
 ### Recommendation (6)
 
@@ -413,22 +413,22 @@ Should PR templates be stored locally or inherited from organisation defaults?
 
 - Repository-specific templates per branch type
 - Customised for This One Time On Acid workflow
-- *Impact:* Full control, tailored UX
-- *Cost:* Maintenance burden, must sync if org standards change
+- _Impact:_ Full control, tailored UX
+- _Cost:_ Maintenance burden, must sync if org standards change
 
 **B: Inherit from organisation**
 
 - Move or delete local templates
 - Use `.github/` org-wide templates
 - Branch routing happens at organisation level
-- *Impact:* Single source of truth, less duplication
-- *Cost:* Less customisation, all repos follow same flow
+- _Impact:_ Single source of truth, less duplication
+- _Cost:_ Less customisation, all repos follow same flow
 
 **C: Hybrid (not recommended)**
 
 - Keep locals that differ from org, delete duplicates
-- *Impact:* Best of both
-- *Cost:* Fragile, hard to maintain
+- _Impact:_ Best of both
+- _Cost:_ Fragile, hard to maintain
 
 ### Recommendation (7)
 
@@ -468,21 +468,21 @@ Should CODEOWNERS file be created and branch protection rules enforced?
 - Create `.github/CODEOWNERS` mapping code areas to owners
 - Protect `main` (require PR, status checks, owner review)
 - Protect `develop` (require PR, status checks)
-- *Impact:* Governance, prevents accidental merges, enforces review
-- *Cost:* Stricter workflow, blocks rapid prototyping
+- _Impact:_ Governance, prevents accidental merges, enforces review
+- _Cost:_ Stricter workflow, blocks rapid prototyping
 
 **B: CODEOWNERS only, no protection**
 
 - Create `.github/CODEOWNERS` for attribution
 - Suggest (but don't enforce) review by code owners
-- *Impact:* Visibility, optional enforcement
-- *Cost:* No hard guarantees
+- _Impact:_ Visibility, optional enforcement
+- _Cost:_ No hard guarantees
 
 **C: No CODEOWNERS, no protection (not recommended)**
 
 - Leave as-is
-- *Impact:* Fastest, most flexible
-- *Cost:* Risk of merges without review, unaccountable changes
+- _Impact:_ Fastest, most flexible
+- _Cost:_ Risk of merges without review, unaccountable changes
 
 ### Recommendation (8)
 

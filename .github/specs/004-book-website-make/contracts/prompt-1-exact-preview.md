@@ -23,7 +23,7 @@ Public Sitemap & Navigation Menu
 Meta: <meta name="robots" content="index, follow">
 Robots.txt: Disallow: (none for these routes)
 Sitemap: All routes included
-```txt
+```
 
 ### AFTER
 ```text
@@ -42,7 +42,7 @@ Enforcement Strategy (Blocking Decision 7 — approved Option A):
 Meta: <meta name="robots" content="noindex, nofollow"> on each hidden route
 Sitemap: /speaking, /events, /media excluded
 Robots.txt: no Disallow rule for these routes (crawlers must read noindex)
-```txt
+```
 
 ---
 
@@ -175,7 +175,7 @@ Reference:
 - Author Decision: 03-author-decisions-launch-scope.md v1.3.0
 - Design Baseline: 04-design-brief.md v1.1.2
 - Blocking Decision 7 Selection: Option A (approved 2026-11-11)
-```txt
+```
 
 ---
 

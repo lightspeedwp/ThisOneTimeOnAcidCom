@@ -89,7 +89,7 @@ Recovery Strategy: Recovery takes precedence over fresh verification
 Session Lifetime: Session refresh with absolute 30-day expiry (refresh cannot extend beyond 30 days from initial verification)
 Race Condition Resolution: Cancel fresh verification request, restore from previous session
 Error Messaging: "Access restored from previous session" (no email sent)
-```text
+```
 
 ### Phase 2: Design Recovery Success Path
 
@@ -129,7 +129,7 @@ Your previous access has expired (30 days).
 Please verify your email to continue reading.
 
 [Request New Code] button
-```text
+```
 
 **Design**:
 - Display expired message with clear explanation
@@ -150,7 +150,7 @@ We couldn't restore your previous session.
 Please verify your email to continue reading.
 
 [Request New Code] button
-```text
+```
 
 **Design**:
 - Warning/error styling (border + icon)
@@ -168,7 +168,7 @@ Please verify your email to continue reading.
 Restoring Access...
 
 Using your previous session instead of requesting a new code.
-```text
+```
 
 **Design**:
 - Show loading spinner
@@ -187,7 +187,7 @@ We found your previous access. You can:
 [Restore from Previous Session] — Use your existing access
 [Request New Code]             — Get a new verification code
 
-```text
+```
 
 **Design**:
 - Two clearly-labeled buttons
@@ -198,7 +198,7 @@ We found your previous access. You can:
 ### Phase 4: Design Recovery Flow Diagram
 
 1. Create flowchart showing decision tree:
-   ```text
+```text
    User visits content page
        ↓
    System checks device storage
@@ -226,7 +226,7 @@ We found your previous access. You can:
             │                   │    └→ Concurrent recovery + fresh verification
             │                   │         ├→ [Decision 1 strategy]
             │                   │         └→ Proceed with chosen path
-   ```
+```
 
 2. Label each decision point with decision number
 3. Indicate what (if anything) user sees at each state

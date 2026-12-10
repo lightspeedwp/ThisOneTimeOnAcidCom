@@ -42,7 +42,7 @@ id="main-content" with RootLayout.
 ACCEPTANCE
 GUIDE-01: route and nine anchors preserved, no duplicate surface, no Nova
 News. Consistent with approved 02A mappings. Checks V-GUIDE-01–02.
-```txt
+```
 
 ```text
 PROTOCOL (applies to this stage; self-contained)
@@ -78,4 +78,4 @@ change dependencies, provision providers, upload media, change credentials,
 edit governance/workflows/skills/guidelines, change Linear records.
 Make's current source is the editing target, not the product or design
 authority. Use UK English. Do not invent biography, media, rights or credits.
-```txt
+```

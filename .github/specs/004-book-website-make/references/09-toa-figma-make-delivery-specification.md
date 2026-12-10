@@ -551,7 +551,7 @@ both the displayed changes and resumption; do not request it twice.
 
 Keep all publication, deployment, provider, privacy, rights and
 editorial approval boundaries intact.
-```txt
+```
 
 ## Changelog
 

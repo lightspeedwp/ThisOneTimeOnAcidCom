@@ -16,12 +16,12 @@ Navigation: src/app/data/mock/book-site.ts,
             src/app/components/pages/SitemapPage.tsx
 Themes:     ThemeProvider.tsx, ThemeToggleES5.tsx, ThemeSwitcher.tsx
             (src/app/components/common/), src/styles/index.css,
-            default_theme.css, globals.css, tokens/*, themes/*,
+            default_theme.css, globals.css, tokens/_, themes/_,
             blocks/book-dark-mode.css, blocks/book.css
 Guide:      src/app/components/pages/StyleGuidePage.tsx,
             src/styles/blocks/style-guide-page.css
 Podcasts:   src/app/data/types/podcast.ts, src/app/data/mock/podcasts/*.ts,
-            src/app/components/pages/podcasts/*.tsx, content/podcasts/*.md
+            src/app/components/pages/podcasts/_.tsx, content/podcasts/_.md
 Instructions: Make AGENTS.md and guidelines/ (report conflicts, e.g. a
             guideline banning Tailwind while index.css imports it).
 
@@ -50,7 +50,7 @@ BASE-02: no file changed; next stage proposed, not started.
 STOP after the report. Do not output "Commit to GitHub".
 For this read-only stage, protocol steps 6–10 and the step 12 checkpoint
 lines do not apply; this override takes precedence.
-```txt
+```
 
 ```text
 PROTOCOL (applies to this stage; self-contained)
@@ -86,4 +86,4 @@ change dependencies, provision providers, upload media, change credentials,
 edit governance/workflows/skills/guidelines, change Linear records.
 Make's current source is the editing target, not the product or design
 authority. Use UK English. Do not invent biography, media, rights or credits.
-```txt
+```

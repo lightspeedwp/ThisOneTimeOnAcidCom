@@ -205,7 +205,7 @@ clamp(1.25rem, 3vw, 2rem)
 Minimum: 20px
 Preferred: 3% of viewport width
 Maximum: 32px
-```text
+```
 ✅ Verification: Scales proportionally with title
 
 **Spacing Ratios:**
@@ -272,6 +272,6 @@ This verification enables:
 
 ---
 
-*T066 Verification Report — Specification 003 Guidelines Refactor (TOA-358)*
-*Completed: 2026-11-20 by Claude Code*
-*Authority: D3 (Ash Shaw Design Authority, WCAG 2.2 AAA)*
+_T066 Verification Report — Specification 003 Guidelines Refactor (TOA-358)_
+_Completed: 2026-11-20 by Claude Code_
+_Authority: D3 (Ash Shaw Design Authority, WCAG 2.2 AAA)_

@@ -55,13 +55,13 @@ This final reconciliation validation spans all Phase 8 convergence outputs (T052
 
 | Decision | Options | Status | Prompts Blocked | Evidence |
 | ---------- | --------- | -------- | ----------------- | ---------- |
-| **1. Recovery-first race** | 4 (A/B/C/D) | ✅ RESOLVED 2026-11-13 *(was PENDING)* | Prompt 3B → Spec 005 | blocking-decisions-validation.md Decision 1 |
-| **2. Recovery lifetime** | 4 (A/B/C/D) | ✅ RESOLVED 2026-11-13 *(was PENDING)* | Prompt 3B → Spec 005 | blocking-decisions-validation.md Decision 2 |
-| **3. Code expiry start** | 3 (A/B/C) | ✅ RESOLVED 2026-11-13 *(was PENDING)* | Prompts 3A/3C → Spec 005 | blocking-decisions-validation.md Decision 3 |
-| **4. Email provider** | 4 (A/B/C/D) | ✅ RESOLVED 2026-11-13; Mailgun superseded SendGrid 2026-11-19 *(was PENDING)* | Prompt 3A → Spec 005 | blocking-decisions-validation.md Decision 4 |
-| **5. Manuscript ready** | 3 (A/B/C) | ✅ RESOLVED 2026-11-13: early release; per-chapter approval *(was PENDING)* | No longer gates reader screens | blocking-decisions-validation.md Decision 5 |
-| **6. Newsletter link** | 4 (A/B/C/D) | ✅ RESOLVED 2026-11-13 *(was PENDING)* | Prompt 3A → Spec 005 | blocking-decisions-validation.md Decision 6 |
-| **7. Route enforcement** | 4 (A/B/C/D) | ✅ RESOLVED 2026-11-13 *(was PENDING)* | Prompt 1 | blocking-decisions-validation.md Decision 7 |
+| *_1. Recovery-first race__ | 4 (A/B/C/D) | ✅ RESOLVED 2026-11-13 _(was PENDING)* | Prompt 3B → Spec 005 | blocking-decisions-validation.md Decision 1 |
+| *_2. Recovery lifetime__ | 4 (A/B/C/D) | ✅ RESOLVED 2026-11-13 _(was PENDING)* | Prompt 3B → Spec 005 | blocking-decisions-validation.md Decision 2 |
+| *_3. Code expiry start__ | 3 (A/B/C) | ✅ RESOLVED 2026-11-13 _(was PENDING)* | Prompts 3A/3C → Spec 005 | blocking-decisions-validation.md Decision 3 |
+| *_4. Email provider__ | 4 (A/B/C/D) | ✅ RESOLVED 2026-11-13; Mailgun superseded SendGrid 2026-11-19 _(was PENDING)* | Prompt 3A → Spec 005 | blocking-decisions-validation.md Decision 4 |
+| *_5. Manuscript ready__ | 3 (A/B/C) | ✅ RESOLVED 2026-11-13: early release; per-chapter approval _(was PENDING)* | No longer gates reader screens | blocking-decisions-validation.md Decision 5 |
+| *_6. Newsletter link__ | 4 (A/B/C/D) | ✅ RESOLVED 2026-11-13 _(was PENDING)* | Prompt 3A → Spec 005 | blocking-decisions-validation.md Decision 6 |
+| *_7. Route enforcement__ | 4 (A/B/C/D) | ✅ RESOLVED 2026-11-13 _(was PENDING)* | Prompt 1 | blocking-decisions-validation.md Decision 7 |
 
 **Verdict**: ✅ **PASS** — All 7 decisions documented; 23 total options across decisions; all user-editable decisions identified. Status updated 2026-11-26: all 7 resolved on 2026-11-13 (see `research.md`); the original 2026-11-11 status was PENDING for each.
 
@@ -83,13 +83,13 @@ This final reconciliation validation spans all Phase 8 convergence outputs (T052
 | Prompt | Completeness | Status | Blockers | Approval Boundary |
 | -------- | ------------- | -------- | ---------- | ------------------ |
 | **Prompt 1** (Navigation) | 100% | ✅ READY | Decision 7 (placeholder) | ✓ APPROVED (with placeholder) |
-| **Prompt 2A** (Design Baseline) | 95% *(was 89% on 2026-11-11)* | ✅ READY | None | ✓ APPROVED |
+| *_Prompt 2A__ (Design Baseline) | 95% _(was 89% on 2026-11-11)* | ✅ READY | None | ✓ APPROVED |
 | **Prompt 2B** (Navigation Design) | 100% | ✅ READY | None (soft: Prompt 1 first) | ✓ APPROVED |
 | **Prompt 3A** (Reader Access) | ~91% | ➡️ Handed over to Spec 005 | Decisions 3/4/5/6 resolved 2026-11-13 | Spec 005 owns |
 | **Prompt 3B** (Recovery Flows) | Template | ➡️ Handed over to Spec 005 | Decisions 1, 2 resolved 2026-11-13 | Spec 005 owns |
 | **Prompt 3C** (Error States) | Template | ➡️ Handed over to Spec 005 | Decision 3 resolved 2026-11-13 | Spec 005 owns |
 
-**Verdict** (revised 2026-11-20): ✅ **PASS** under the revised SC-003 scope — Prompts 1, 2A and 2B each reach ≥95% (100%, 95%, 100%). Prompts 3A–3C belong to Spec 005. *Historical: the 2026-11-11 verdict passed four prompts on their 95% average while Prompt 2A was at 89%; a per-prompt threshold does not allow that.*
+**Verdict** (revised 2026-11-20): ✅ *_PASS__ under the revised SC-003 scope — Prompts 1, 2A and 2B each reach ≥95% (100%, 95%, 100%). Prompts 3A–3C belong to Spec 005. _Historical: the 2026-11-11 verdict passed four prompts on their 95% average while Prompt 2A was at 89%; a per-prompt threshold does not allow that.*
 
 ---
 

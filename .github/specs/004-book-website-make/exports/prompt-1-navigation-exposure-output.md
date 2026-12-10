@@ -146,9 +146,9 @@ Two delivery layers are specified, because this is a client-rendered single-page
     X-Robots-Tag = "noindex, nofollow"
 
 # Repeat the pair for /events, /media and /ebook (each with its /* pattern).
-```txt
+```
 
-The `/*` wildcard pairs cover nested routes such as `/events/:slug`. The site-wide `for = "/*"` security block is unaffected, because Netlify merges header blocks.
+The `/_` wildcard pairs cover nested routes such as `/events/:slug`. The site-wide `for = "/_"` security block is unaffected, because Netlify merges header blocks.
 
 **Layer B: meta tag via `setSEO` (in-page).** Extend the existing utility in `src/app/utils/seo.ts`:
 
@@ -158,10 +158,10 @@ export interface SEOData {
   description: string;
   canonical?: string;
   ogType?: string;
-  /** Robots directive. Omit for indexable pages. */
+  /*_ Robots directive. Omit for indexable pages. _/
   robots?: "noindex, nofollow" | "noindex, follow";
 }
-```txt
+```
 
 Required behaviour for `setSEO(data)`:
 

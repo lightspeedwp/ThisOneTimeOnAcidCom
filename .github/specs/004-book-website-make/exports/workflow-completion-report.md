@@ -243,7 +243,7 @@ Spec 004 (Book Website Figma Make Prompt Pack) documentation-only workflow is **
 ✅ Status: Documentation artifacts created
 ✅ Ready for commit: Yes
 ✅ Ready for PR: Yes (create draft PR to main)
-```txt
+```
 
 ---
 

@@ -151,7 +151,7 @@ Placeholder readiness means the prompt can be reviewed with placeholder copy; it
 | **Prompt 3B** | prompt-3b-recovery-flows.md | ❌ BLOCKED | Decision 1, Decision 2 |
 | **Prompt 3C** | prompt-3c-error-states.md | ❌ BLOCKED | Decision 3 (partial) |
 
-*Prompts 3B and 3C are designed to be completed post-decision-resolution in a later convergence cycle.*
+_Prompts 3B and 3C are designed to be completed post-decision-resolution in a later convergence cycle._
 
 ---
 

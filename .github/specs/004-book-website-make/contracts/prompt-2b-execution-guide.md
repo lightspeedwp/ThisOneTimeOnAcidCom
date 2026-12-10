@@ -69,15 +69,15 @@ Design the complete navigation component with all interactive states (default, h
 **Layout**:
 - Same as desktop but with potential wrapping
 - If space is constrained, links may wrap to second line
-- Similar styling and spacing
-
+```
+```
 **States**:
 - Same as desktop (default, hover, active)
 
 **Typography**:
 - Font: Inter
 - Weight: 400 (default), 600 (active)
-- Size: 16px (or slightly smaller if space needed)
+```text
 
 **Notes**:
 - No hamburger menu needed at tablet width
@@ -122,7 +122,7 @@ CLOSED:                    OPEN:
 │                     │   │                         │
 │                     │   │ Home                    │
 │                     │   │ About                   │
-│                     │   │ Book                    │
+```
 │                     │   │ Contact                 │
 │                     │   │                         │
 └─────────────────────┘   └─────────────────────────┘
@@ -135,13 +135,14 @@ CLOSED:                    OPEN:
 
 ### Color Palette (Approved)
 
-| Property | Light Theme | Dark Theme |
+```
 | ---------- | ------------- | ----------- |
 | Primary Text | #0B0B10 | #F6F2EB |
 | Accent (hover/active) | #FF3AAE | #FF3AAE |
 | Backdrop Overlay | rgba(0,0,0,0.5) | rgba(0,0,0,0.7) |
 
 ### Responsive Breakpoints
+
 
 | Breakpoint | Width Range | Layout | Behavior |
 | ----------- | ------------- | -------- | ---------- |
@@ -256,15 +257,15 @@ Claude produces:
    - Items: 4 horizontal items in one row
    - Spacing: gap: 2rem
    - Item styling: 16px Inter, medium weight
-   - States: Hover (pink accent + underline), active (pink accent + bold), focus (outline)
+```
 
-   ### Tablet Navigation (768–1023px)
+```
    - Layout: Flexbox with wrapping
    - Items: 4 items, may wrap to 2 rows
    - Spacing: gap: 1.5rem
    - Item styling: Same as desktop
 
-   ### Mobile Navigation (<768px)
+```text
    - Hamburger button: 24×24px, top-right
    - Drawer: Overlay from left, 80–90% width
    - Animation: Slide-in 0.3s ease
@@ -276,16 +277,30 @@ Claude produces:
    ```markdown
    | Component | State | Appearance | Transition |
    |-----------|-------|-----------|-----------|
-   | Navigation Item | Default | Text: dark/cream, no background | — |
+```
    | Navigation Item | Hover | Text: pink (#FF3AAE), underline | 0.2s ease |
-   | Navigation Item | Active | Text: pink + bold (600) | Instant |
-   | Navigation Item | Focus | Outline: 2px pink | Instant |
-   | Mobile Drawer | Closed | Hidden, off-screen | — |
-   | Mobile Drawer | Open | Visible, left-aligned | 0.3s slide-in |
-   ```
+```markdown
+```
+
+
+
+
+```
+
+```text
+
+
+
+
+
+
+
+
+
+```
 
 3. **Design Token Mappings**
-   ```markdown
+```text
    ### Color Mappings
    - Text: --color-primary-text-dark or --color-primary-text-light
    - Accent (hover/active): --color-accent-pink (#FF3AAE)
@@ -301,10 +316,10 @@ Claude produces:
    - Tablet gap: 1.5rem
    - Mobile item padding: 1rem 1.5rem
    - Drawer padding: 1.5rem
-   ```
+```
 
 4. **Component Interface / Props**
-   ```typescript
+```text
    interface NavigationProps {
      items: NavigationItem[];
      currentRoute: string;
@@ -318,10 +333,10 @@ Claude produces:
      route: string;        // "/", "/about", "/book", "/contact"
      external?: boolean;   // false (all internal routes)
    }
-   ```
+```
 
 5. **Accessibility Specification**
-   ```markdown
+```text
    ### Keyboard Navigation
    - Tab moves focus through navigation items
    - Shift+Tab moves focus backward
@@ -348,7 +363,7 @@ Claude produces:
    - Hover state: Pink text + underline (not color alone)
    - Focus state: 2px outline (visible in greyscale)
    - Active state: Pink text + bold weight (600)
-   ```
+```
 
 ### Validation Criteria
 

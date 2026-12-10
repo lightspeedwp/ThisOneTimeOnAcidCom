@@ -82,7 +82,7 @@
 - [ ] **CHK147** Design authority is tied to D3 gate decision (specified in contract acceptance criteria)
 - [ ] **CHK148** Contract includes examples of verifiable design claims (e.g., "primary color is #ABC123" vs. vague "brand color")
 - [ ] **CHK149** Contract distinguishes Markdown-only claims (verifiable) from runtime claims (require code inspection or test)
-- [ ] **CHK150** Formula/input/threshold verification is defined per contract (e.g., "spacing value = base * 8px")
+- [ ] *_CHK150__ Formula/input/threshold verification is defined per contract (e.g., "spacing value = base _ 8px")
 
 ---
 
@@ -176,4 +176,4 @@
 
 ---
 
-*Checklist template: Contract Validation | Part of TOA-358 Requirements-Quality Validation*
+_Checklist template: Contract Validation | Part of TOA-358 Requirements-Quality Validation_

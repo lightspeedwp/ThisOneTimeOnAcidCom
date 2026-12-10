@@ -54,7 +54,7 @@ This document previously provided guidance on [topic]. That guidance has been:
 - ✅ Maintained for backward compatibility via this pointer
 
 If you bookmarked this old URL, please update your reference to the new location above.
-```txt
+```
 
 **Validation:**
 - [ ] Old path exists (verified at baseline)
@@ -101,7 +101,7 @@ If you bookmarked this old URL, please update your reference to the new location
 
 This document is now read-only and serves as a redirect.
 For the current, maintained version, see the link above.
-```txt
+```
 
 **Validation:**
 - [ ] All old paths that are being consolidated exist (verified)
@@ -154,7 +154,7 @@ It was archived because [reason].
 For questions about this historical content, see:
 - Related issue: [#NNN or TOA-NNN]
 - Decision record: [Link if applicable]
-```txt
+```
 
 **Validation:**
 - [ ] Original content is preserved in full
@@ -210,7 +210,7 @@ Run validation to confirm all pointers work:
 # 2. Test each link: does old path → new path work?
 # 3. Verify new document is accessible
 # 4. Check reverse reference if applicable
-```txt
+```
 
 **Checklist per pointer:**
 - [ ] Old path exists and is accessible
@@ -261,4 +261,4 @@ This pointer contract is satisfied when:
 
 ---
 
-*Contract complete 2026-10-24 | D5 (Preservation Strategy) decision recorded 2026-10-25*
+_Contract complete 2026-10-24 | D5 (Preservation Strategy) decision recorded 2026-10-25_

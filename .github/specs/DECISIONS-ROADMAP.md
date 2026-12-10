@@ -1,7 +1,7 @@
 # 📋 Specs 005–008 Decision Roadmap
 
-**Status:** ✅ All decision-capture files created and committed  
-**Branch:** `claude/intelligent-einstein-gvg6rm`  
+**Status:** ✅ All decision-capture files created and committed
+**Branch:** `claude/intelligent-einstein-gvg6rm`
 **Timeline:** Week 2–4 Q1 2027
 
 ---
@@ -131,7 +131,7 @@ Week 4: Spec 008 (6 decisions, cascade-dependent)
 Week 5: Consolidated PR (all specs regenerated)
          ↓
 Week 5: Merge to main
-```text
+```
 
 **Key principle:** No decision cascades until upstream decisions are locked. This prevents rework and ensures consistency.
 
@@ -223,7 +223,7 @@ Files created:
   ✅ .github/specs/008-performance-scale/DECISIONS.md (77 lines)
 
 Next step: Ash reviews Spec 005 decisions
-```text
+```
 
 ---
 
@@ -231,5 +231,5 @@ Next step: Ash reviews Spec 005 decisions
 
 ---
 
-*Last updated: 2026-12-03*  
-*Created by: Claude Haiku 4.5*
+_Last updated: 2026-12-03_
+_Created by: Claude Haiku 4.5_

@@ -88,7 +88,7 @@ npm run validate:branch-name  # Should pass ✅
 
 # Then invoke:
 /speckit-implement
-```txt
+```
 
 **Expected Flow**:
 1. `/speckit-implement` will load tasks.md from Spec 004
@@ -145,7 +145,7 @@ After completing all Phase 9 tasks:
 
 # Expected result: ✅ Converged - all spec/plan/tasks aligned
 # Then: Ready for PR review and merge to main
-```txt
+```
 
 ## Post-Execution Steps
 

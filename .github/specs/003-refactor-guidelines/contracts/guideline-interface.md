@@ -20,13 +20,13 @@ Every guideline document MUST include:
 
 1. **Title & Metadata Block** (frontmatter or markdown h1)
    - Start with an exact `---` frontmatter delimiter on the first line or a Markdown H1 (`# `) within the first ten lines.
-   ```markdown
+```markdown
    # [Title]
    **Status:** [Active/Draft/Archived]
    **Last Updated:** [Date]
    **Author(s):** [Name(s)]
    **Related:** [Links to related guidelines or decisions]
-   ```
+```
 
 2. **Purpose & Scope**
    - Clear statement of why this guideline exists
@@ -73,7 +73,7 @@ Format:
 - Rationale: Why this rule exists (bundler constraint, safety, consistency)
 - Examples: ✅ Correct & ❌ Wrong patterns side-by-side
 - Exception Process: "To request exception, [process]"
-```txt
+```
 
 **Examples:**
 - "Bundler Compatibility Rules" (Guidelines.md § 2)
@@ -91,7 +91,7 @@ Format:
 - Description of each row/column
 - Usage notes: How to apply the reference
 - Version: When last verified
-```txt
+```
 
 **Examples:**
 - "Path convention" (AGENTS.md § 124–137)
@@ -109,7 +109,7 @@ Format:
 - Code/markup example
 - Expected result
 - Related guidelines: Links to rules this pattern follows
-```txt
+```
 
 **Examples:**
 - "Semantic BEM CSS" (CONTRIBUTING.md § 256–277)
@@ -128,7 +128,7 @@ Format:
 - Decision: What was chosen
 - Impact: What changes as a result
 - Status: Active/Superseded
-```txt
+```
 
 **Examples:**
 - "npm-only package manager" (AGENTS.md § 156–176)
@@ -194,7 +194,7 @@ npm run guidelines:check-links
 # Use npm run guidelines:check-links to verify all cross-references in guidelines/ resolve
 
 # 3. Manual review: verify cross-references and refactored pointers
-```txt
+```
 
 ---
 
@@ -247,4 +247,4 @@ This contract is satisfied when:
 
 ---
 
-*Contract complete 2026-10-24 | Awaiting gate decisions D1–D8*
+_Contract complete 2026-10-24 | Awaiting gate decisions D1–D8_

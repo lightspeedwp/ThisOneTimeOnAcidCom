@@ -1,6 +1,6 @@
 # Session Management Checklist: Reader Access Session Management (Phase 3)
 
-**Purpose**: Requirements-quality review for Phase 3 session lifecycle, security, and API contracts. Tests clarity, completeness, consistency, and measurability of *written requirements*, not implementation.
+*_Purpose__: Requirements-quality review for Phase 3 session lifecycle, security, and API contracts. Tests clarity, completeness, consistency, and measurability of _written requirements*, not implementation.
 
 **Created**: 2026-11-19
 

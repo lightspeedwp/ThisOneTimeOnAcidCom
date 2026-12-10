@@ -1119,7 +1119,7 @@ Preserve the existing book title and unrelated introductory copy.
 
 **Supporting copy**
 
-> A complete, self-contained shorter edition of *This one time on acid...*, free to read online. This is the website edition—not a sample chapter or the complete future long-form book.
+> A complete, self-contained shorter edition of _This one time on acid..._, free to read online. This is the website edition—not a sample chapter or the complete future long-form book.
 
 ### Navigation-only reading links
 
@@ -1165,7 +1165,7 @@ Repeated homepage entry points must use the wording appropriate to their action:
 
 **Introduction**
 
-> Read the complete, self-contained shorter website edition of *This one time on acid...* free online. Verify your email address to begin.
+> Read the complete, self-contained shorter website edition of _This one time on acid..._ free online. Verify your email address to begin.
 
 ### Email form
 

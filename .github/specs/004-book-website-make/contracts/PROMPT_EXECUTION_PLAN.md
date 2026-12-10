@@ -287,7 +287,7 @@ Decision 5 (Manuscript publication readiness)
 Decision 6 (Newsletter destination)
 ├── Blocks: Prompt 3A execution
 └── Affects: Signup link integration
-```text
+```
 
 ---
 
@@ -311,7 +311,7 @@ Step 3: Execute Prompt 2B
         → Output: Navigation component design with states
         → Input: Prompt 1 output (visible items list)
         → Dependency: Can run in parallel with 2A; ideally after 1
-```text
+```
 
 **Timeline for Phase A**: ~20–30 minutes (3 unblocked prompts executed in sequence/parallel)
 
@@ -351,7 +351,7 @@ Step 6: Execute Prompt 3C
         → Error States
         → Dependencies: Decision 3 resolved (for code-expiry)
         → Input: Patterns from Prompts 3A & 3B
-```text
+```
 
 **Timeline for Phase B**: TBD (depends on decision resolution timeline)
 
@@ -398,7 +398,7 @@ Step 6: Execute Prompt 3C
 ### Handover to Spec 005
 
 **Decisions 1–6** are handed over to Spec 005 (Book Website Reader Access) for implementation decision-making:
-- Each decision has 3+ options documented in `research.md` and `contracts/prompt-3*-*.md`
+- Each decision has 3+ options documented in `research.md` and `contracts/prompt-3_-_.md`
 - Decision 1–2: Required for Prompt 3B recovery flow design
 - Decision 3: Required for Prompt 3A/3C code-expiry messaging
 - Decision 4–6: Required for Prompt 3A email copy and integration
@@ -432,7 +432,7 @@ Step 6: Execute Prompt 3C
 
 ## Files Referenced
 
-- **Contracts**: `.github/specs/004-book-website-make/contracts/prompt-*.md`
+- *_Contracts__: `.github/specs/004-book-website-make/contracts/prompt-_.md`
 - **Gate 2 Readiness Report**: `.github/specs/004-book-website-make/exports/GATE_2_READINESS_REPORT.md`
 - **Blocking Decisions Audit**: `.github/specs/004-book-website-make/contracts/blocking-decisions-audit.md`
 - **Research**: `.github/specs/004-book-website-make/research.md` (Decision options & analysis)

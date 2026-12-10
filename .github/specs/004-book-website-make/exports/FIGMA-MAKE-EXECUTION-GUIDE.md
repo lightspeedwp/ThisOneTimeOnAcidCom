@@ -46,7 +46,7 @@ It works once and expires 10 minutes after it was sent.
 Didn't ask for this? You can ignore this email.
 
 — Ash
-```text
+```
 
 **Email Form Label**: "Enter your email address"
 **Email Form Placeholder**: "you@example.com"
@@ -253,4 +253,4 @@ Didn't ask for this? You can ignore this email.
 
 **Version**: 1.0.0 | **Status**: Ready for Manual Design Work | **Date**: 2026-11-19
 
-````
+```text`

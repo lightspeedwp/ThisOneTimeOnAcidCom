@@ -6,7 +6,7 @@
 **Status**: Corrected 2026-11-20 (updated 2026-11-26). The first audit flagged `data-model.md` as pending but missed the non-baseline colours in the Prompt 3A/3C execution guides.
 
 
-> **Correction (Phase 9 reconciliation, 2026-11-20; updated 2026-11-26)**: An earlier version of this audit said no non-baseline colours were found. That was wrong: it checked the 3A/3C *contracts* but not their *execution guides*. The tables below show the current status, and items marked *historical* record what the first audit found.
+> **Correction (Phase 9 reconciliation, 2026-11-20; updated 2026-11-26)**: An earlier version of this audit said no non-baseline colours were found. That was wrong: it checked the 3A/3C *contracts_ but not their _execution guides_. The tables below show the current status, and items marked _historical* record what the first audit found.
 > - `contracts/prompt-3a-execution-guide.md`: `#1a1a1a`, `#ffffff`, `#e8d4b8`, `#d4a574`, `#8b0000`, `#ff6b6b` and other greys/status colours. **Marked superseded** with a notice pointing to `design-tokens.json` (Spec 005 owns this guide)
 > - `contracts/prompt-3c-execution-guide.md`: error colours `#8b0000` / `#ff6b6b`. **Marked superseded** in the same way
 > - `data-model.md`: example value `#1a1a1a`. **Replaced** with baseline `#F6F2EB`
@@ -46,7 +46,7 @@
 - `contracts/prompt-*.md` — Design baseline colors only, except `prompt-3a-execution-guide.md` and `prompt-3c-execution-guide.md`, which keep early-draft colours under a superseded notice (Spec 005 owns them; see the results table)
 - `exports/design-tokens.json` — All 9 baseline colors + theme mappings
 - `exports/design-tokens.css` — All 9 baseline colors + theme mappings (light theme adjusted for WCAG AAA)
-- `data-model.md` — ✅ Resolved 2026-11-26 (T077): examples now use baseline `#F6F2EB`. *Historical: contained `#1a1a1a` and `#ffffff`*
+- `data-model.md` — ✅ Resolved 2026-11-26 (T077): examples now use baseline `#F6F2EB`. _Historical: contained `#1a1a1a` and `#ffffff`_
 - `tasks.md` — ✅ Resolved: mentions the colours only in task descriptions (T077); no colour values to apply
 - `exports/GATE_2_READINESS_REPORT.md` — Included in scope
 - Prompt 3A/3C execution guides — Included in scope (moved to Spec 005)
@@ -102,7 +102,7 @@
 ✅ PASS — All approved 9-color baseline; no non-baseline colors in the Prompt 1, 2A and 2B design specifications or the token exports.
 
 **Extended scope (data-model.md, tasks.md, Prompt 3A/3C guides)**:
-✅ data-model.md now uses baseline values. ⏸️ The Prompt 3A/3C execution guides still contain early-draft colours, marked superseded; Spec 005 must confirm any success, warning or error colour that has no baseline token. *Historical: the first audit flagged data-model.md and tasks.md as pending under T071.*
+✅ data-model.md now uses baseline values. ⏸️ The Prompt 3A/3C execution guides still contain early-draft colours, marked superseded; Spec 005 must confirm any success, warning or error colour that has no baseline token. _Historical: the first audit flagged data-model.md and tasks.md as pending under T071._
 
 **Action**: No remaining Spec 004 action (T077 closed). Spec 005 owns the 3A/3C guide colours. Unapproved candidates (R3, T1, RT2, C1) are confirmed absent from all audited files.
 

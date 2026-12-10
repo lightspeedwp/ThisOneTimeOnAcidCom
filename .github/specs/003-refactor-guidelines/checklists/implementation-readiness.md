@@ -170,4 +170,4 @@
 
 ---
 
-*Checklist template: Implementation Readiness | Part of TOA-358 Requirements-Quality Validation*
+_Checklist template: Implementation Readiness | Part of TOA-358 Requirements-Quality Validation_

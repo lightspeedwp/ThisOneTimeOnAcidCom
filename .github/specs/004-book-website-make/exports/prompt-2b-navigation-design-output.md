@@ -64,7 +64,7 @@ function resolveActiveHref(
   pathname: string,
   items?: readonly NavItem[],
 ): string | null;
-```txt
+```
 
 The contract's `isActive` and `isHidden` fields on `NavItem` were dropped on purpose:
 
@@ -148,7 +148,7 @@ Uses the unsuffixed aliases from `design-tokens.css`, so theme switching needs n
   text-decoration-color: var(--nav-underline-active);
 }
 
-/* Tablet: row below the logo bar, may wrap */
+/_ Tablet: row below the logo bar, may wrap _/
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .nav__list {
     flex-wrap: wrap;
@@ -156,7 +156,7 @@ Uses the unsuffixed aliases from `design-tokens.css`, so theme switching needs n
   }
 }
 
-/* Inline nav from tablet up; drawer pieces hidden */
+/_ Inline nav from tablet up; drawer pieces hidden _/
 @media (min-width: 768px) {
   .nav__toggle,
   .nav__backdrop {
@@ -164,15 +164,15 @@ Uses the unsuffixed aliases from `design-tokens.css`, so theme switching needs n
   }
 }
 
-/* Mobile: drawer */
+/_ Mobile: drawer _/
 @media (max-width: 767.98px) {
   .nav__drawer {
     position: fixed;
     inset: 0 0 0 auto;
     width: min(80vw, 320px);
-    max-height: 100dvh; /* stays within short viewports, e.g. landscape phones */
-    overflow-y: auto; /* every link stays reachable when the list is taller than the screen */
-    padding-block: 8px; /* room for focus outlines at the scroll edges */
+    max-height: 100dvh; /_ stays within short viewports, e.g. landscape phones _/
+    overflow-y: auto; /_ every link stays reachable when the list is taller than the screen _/
+    padding-block: 8px; /_ room for focus outlines at the scroll edges _/
     background: var(--nav-surface);
     transform: translateX(100%);
     transition: transform 250ms ease;
@@ -182,7 +182,7 @@ Uses the unsuffixed aliases from `design-tokens.css`, so theme switching needs n
   }
   .nav__drawer[data-state="closed"] {
     visibility: hidden;
-  } /* removes links from tab order */
+  } /_ removes links from tab order _/
   .nav__backdrop {
     position: fixed;
     inset: 0;
@@ -206,7 +206,7 @@ Uses the unsuffixed aliases from `design-tokens.css`, so theme switching needs n
     transition: none;
   }
 }
-```txt
+```
 
 `visibility: hidden` on the **closed drawer** is correct: it removes the links from the accessibility tree and tab order. Hidden _routes_ are different: they are never rendered at all.
 

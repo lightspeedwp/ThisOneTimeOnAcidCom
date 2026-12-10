@@ -50,7 +50,7 @@
 | ID | Path | Operation | Destination | Status |
 | -- | ---- | --------- | ----------- | ------ |
 | G011–G045 | guidelines/components/*.md (35 files) | PRESERVED | Active in guidelines/components/ | ✅ COMPLETE |
-| *Examples:* | Accordion, BlogCard, Breadcrumbs, Button, Card, Carousel, Checkbox, ChapterNav, ColorfulIcons, ContentSection, EbookPage, Footer, Header, HeroSection, ImageGallery, Lightbox, LoadingSpinner, Logo, Modal, Pagination, PortfolioCard, PullQuote, RadioButton, ReadMoreButton, ScrollDownArrow, ScrollToTop, SearchBar, SectionCard, ShareComponent, SliderCard, SocialLinks, SplitContent, StatCard, Tag, TestimonialCard, Timeline, Tooltip, TypeformEmbed | PRESERVED | Active in components/ | ✅ COMPLETE |
+| _Examples:_ | Accordion, BlogCard, Breadcrumbs, Button, Card, Carousel, Checkbox, ChapterNav, ColorfulIcons, ContentSection, EbookPage, Footer, Header, HeroSection, ImageGallery, Lightbox, LoadingSpinner, Logo, Modal, Pagination, PortfolioCard, PullQuote, RadioButton, ReadMoreButton, ScrollDownArrow, ScrollToTop, SearchBar, SectionCard, ShareComponent, SliderCard, SocialLinks, SplitContent, StatCard, Tag, TestimonialCard, Timeline, Tooltip, TypeformEmbed | PRESERVED | Active in components/ | ✅ COMPLETE |
 
 ### Design Tokens (8)
 
@@ -70,23 +70,23 @@
 | ID | Path | Operation | Destination | Status |
 | -- | ---- | --------- | ----------- | ------ |
 | G054–G068 | guidelines/sections/*.md (15 files) | PRESERVED | Active in guidelines/sections/ | ✅ COMPLETE |
-| *Examples:* | AccordionSection, AcknowledgmentsSection, BioSection, BlogGridSection, ChapterNavSection, etc. | PRESERVED | Active in sections/ | ✅ COMPLETE |
+| _Examples:_ | AccordionSection, AcknowledgmentsSection, BioSection, BlogGridSection, ChapterNavSection, etc. | PRESERVED | Active in sections/ | ✅ COMPLETE |
 
 ### Mobile/Responsive Guidelines (8)
 
 | ID | Path | Operation | Destination | Status |
 | -- | ---- | --------- | ----------- | ------ |
 | G069–G076 | guidelines/mobile/*.md (8 files) | PRESERVED | Active in guidelines/mobile/ | ✅ COMPLETE |
-| *Examples:* | forms.md, images.md, navigation.md, tap-targets.md, typography.md, etc. | PRESERVED | Active in mobile/ | ✅ COMPLETE |
+| _Examples:_ | forms.md, images.md, navigation.md, tap-targets.md, typography.md, etc. | PRESERVED | Active in mobile/ | ✅ COMPLETE |
 
 ### Archive & Miscellaneous (20)
 
 | ID | Path | Operation | Destination | Status |
 | -- | ---- | --------- | ----------- | ------ |
 | G077–G090 | guidelines/*.md (14 files) | PRESERVED/POINTER | Active in guidelines/ or pointers | ✅ COMPLETE |
-| *Examples:* | accessibility-standards.md, brand-identity.md, error-handling.md, etc. | MIXED | Preserved or consolidated | ✅ COMPLETE |
+| _Examples:_ | accessibility-standards.md, brand-identity.md, error-handling.md, etc. | MIXED | Preserved or consolidated | ✅ COMPLETE |
 | G091–G116 | guidelines/_archive/*.md (26 files) | ARCHIVED | _archive/ directory | ✅ COMPLETE |
-| *Status:* | Deprecated content | ARCHIVED | Reverse-link pointers in place | ✅ COMPLETE |
+| _Status:_ | Deprecated content | ARCHIVED | Reverse-link pointers in place | ✅ COMPLETE |
 
 **G-Documents Summary:**
 - **Active (preserved/edited):** 90 files
@@ -283,7 +283,7 @@
 
 ---
 
-*T067 Coverage Manifest — Specification 003 Guidelines Refactor (TOA-358)*
-*Final reconciliation of all G, S, and N documents*
-*Completed: 2026-11-20 by Claude Code*
-*Total Coverage: 158 rows | Verification: 100% complete*
+_T067 Coverage Manifest — Specification 003 Guidelines Refactor (TOA-358)_
+_Final reconciliation of all G, S, and N documents_
+_Completed: 2026-11-20 by Claude Code_
+_Total Coverage: 158 rows | Verification: 100% complete_

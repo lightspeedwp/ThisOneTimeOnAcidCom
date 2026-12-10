@@ -34,7 +34,7 @@ Export the approved design system baseline into a machine-readable format (CSS v
 
 **Export as CSS Variables**:
 ```css
-/* Typography */
+/_ Typography _/
 --font-heading: 'Space Grotesk';
 --font-body: 'Inter';
 --font-ui: 'Inter';
@@ -46,7 +46,7 @@ Export the approved design system baseline into a machine-readable format (CSS v
 --font-heading-sizes: 24px, 32px, 40px, 48px;
 --font-body-sizes: 14px, 16px, 18px;
 --font-ui-sizes: 12px, 14px, 16px;
-```txt
+```
 
 ### 2. Extract Colors (Light Theme — Existing Light Support, Mapping Pending Approval)
 
@@ -66,7 +66,7 @@ The palette values are approved; the light-theme role mapping below preserves ex
 
 **Export as CSS Variables** (light mapping pending approval):
 ```css
-/* Light Theme */
+/_ Light Theme _/
 --color-primary-text-light: #0B0B10;
 --color-primary-bg-light: #F6F2EB;
 --color-secondary-text-light: #9C9488;
@@ -76,7 +76,7 @@ The palette values are approved; the light-theme role mapping below preserves ex
 --color-accent-purple: #8A63FF;
 --color-dark-support-1: #12121A;
 --color-dark-support-2: #171722;
-```txt
+```
 
 ### 3. Extract Colors (Dark Theme — Approved Baseline)
 
@@ -94,7 +94,7 @@ The palette values are approved; the light-theme role mapping below preserves ex
 
 **Export as CSS Variables** (Approved Baseline):
 ```css
-/* Dark Theme */
+/_ Dark Theme _/
 --color-primary-text-dark: #F6F2EB;
 --color-primary-bg-dark: #0B0B10;
 --color-secondary-text-dark: #CFC7BB;
@@ -104,23 +104,23 @@ The palette values are approved; the light-theme role mapping below preserves ex
 --color-accent-purple: #8A63FF;
 --color-light-support-1: #9C9488;
 --color-light-support-2: #171722;
-```txt
+```
 
 ### 4. Extract Component Styles
 
 **Button Component** (Approved Baseline):
 ```css
-/* Light Theme */
+/_ Light Theme _/
 --button-bg-primary-light: var(--color-accent-pink);
---button-text-primary-light: #ffffff; /* existing light support; pending approval */
+--button-text-primary-light: #ffffff; /_ existing light support; pending approval _/
 --button-bg-secondary-light: var(--color-secondary-bg-light);
 --button-text-secondary-light: var(--color-primary-text-light);
 --button-border-radius: 8px;
 --button-padding: 12px 24px;
 
-/* Dark Theme */
+/_ Dark Theme _/
 --button-bg-primary-dark: var(--color-accent-pink);
---button-text-primary-dark: #0B0B10; /* approved label on #FF3AAE */
+--button-text-primary-dark: #0B0B10; /_ approved label on #FF3AAE _/
 --button-bg-primary-hover-dark: #FF67C0;
 --button-bg-primary-pressed-dark: #E82D98;
 --button-border-secondary-dark: 1px solid #9C9488;
@@ -132,45 +132,45 @@ The palette values are approved; the light-theme role mapping below preserves ex
 --button-text-secondary-dark: var(--color-primary-text-dark);
 --button-bg-disabled-dark: #171722;
 --button-text-disabled-dark: #9C9488;
---button-border-disabled-dark: 1px solid #3A3545; /* no blanket opacity reduction */
-/* Light disabled values: unresolved — do not invent */
-```txt
+--button-border-disabled-dark: 1px solid #3A3545; /_ no blanket opacity reduction _/
+/_ Light disabled values: unresolved — do not invent _/
+```
 
 **Card Component** (Approved Baseline):
 ```css
-/* Light Theme */
+/_ Light Theme _/
 --card-bg-light: var(--color-primary-bg-light);
 --card-border-light: 1px solid var(--color-secondary-bg-light);
 --card-border-radius: 8px;
 --card-padding: 16px;
 --card-shadow: 0 2px 8px rgba(11, 11, 16, 0.1);
 
-/* Dark Theme */
+/_ Dark Theme _/
 --card-bg-dark: var(--color-secondary-bg-dark);
 --card-border-dark: 1px solid var(--color-light-support-2);
 --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 --card-hover-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-```txt
+```
 
 **Navigation Component** (Approved Baseline):
 ```css
-/* Light Theme */
+/_ Light Theme _/
 --nav-link-color-light: var(--color-primary-text-light);
 --nav-link-color-hover-light: var(--color-accent-pink);
 --nav-link-color-active-light: var(--color-accent-pink);
 --nav-link-font: var(--font-ui);
 --nav-link-font-weight: 500;
 
-/* Dark Theme */
+/_ Dark Theme _/
 --nav-link-color-dark: var(--color-primary-text-dark);
 --nav-link-color-hover-dark: var(--color-accent-pink);
 --nav-link-color-active-dark: var(--color-accent-pink);
 --nav-underline-active: 2px solid var(--color-accent-pink);
-```txt
+```
 
 **Form Input Component** (Approved Baseline):
 ```css
-/* Light Theme */
+/_ Light Theme _/
 --form-input-bg-light: var(--color-primary-bg-light);
 --form-input-border-light: 1px solid var(--color-secondary-bg-light);
 --form-input-border-focused-light: 2px solid var(--color-accent-pink);
@@ -178,23 +178,23 @@ The palette values are approved; the light-theme role mapping below preserves ex
 --form-input-padding: 12px;
 --form-input-border-radius: 6px;
 
-/* Dark Theme (CR-2A.5 approved dark interaction choices, subject to the stated checks) */
+/_ Dark Theme (CR-2A.5 approved dark interaction choices, subject to the stated checks) _/
 --form-input-bg-dark: var(--color-primary-bg-dark);
---form-input-border-dark: 1px solid #9C9488; /* registered control border */
+--form-input-border-dark: 1px solid #9C9488; /_ registered control border _/
 --form-input-text-dark: var(--color-primary-text-dark);
 --form-input-placeholder-dark: #9C9488;
-/* Focus: yellow outline; width/offset are candidates subject to checks */
+/_ Focus: yellow outline; width/offset are candidates subject to checks _/
 --form-input-focus-outline-colour-dark: #F4FF3C;
---form-input-focus-outline-width-dark: 3px;  /* candidate — subject to checks */
---form-input-focus-outline-offset-dark: 3px; /* candidate — subject to checks */
-/* Dark separator "where needed": value unresolved — subject to checks */
+--form-input-focus-outline-width-dark: 3px;  /_ candidate — subject to checks _/
+--form-input-focus-outline-offset-dark: 3px; /_ candidate — subject to checks _/
+/_ Dark separator "where needed": value unresolved — subject to checks _/
 --form-input-disabled-text-dark: #9C9488;
 --form-input-disabled-bg-dark: #171722;
---form-input-disabled-border-dark: 1px solid #3A3545; /* no blanket opacity reduction */
---form-input-error-dark: #FF8FA3;   /* text/icon/outline on secondary surface or panel */
---form-input-warning-dark: #F4FF3C; /* on dark surfaces */
---form-input-success-dark: #8DE0B2; /* confirmed outcomes only */
-```txt
+--form-input-disabled-border-dark: 1px solid #3A3545; /_ no blanket opacity reduction _/
+--form-input-error-dark: #FF8FA3;   /_ text/icon/outline on secondary surface or panel _/
+--form-input-warning-dark: #F4FF3C; /_ on dark surfaces _/
+--form-input-success-dark: #8DE0B2; /_ confirmed outcomes only _/
+```
 
 **Non-colour cue (required)**: error, warning, success, disabled and focus states must each carry a non-colour cue (for example an icon, text label or outline change). Colour must not be the only state cue (design register, Dark interaction choices).
 
@@ -264,7 +264,7 @@ Claude receives the design baseline specification and exports to both CSS and JS
 - Approved typography (Space Grotesk: weights 600, 700; Inter: weights 400, 500, 600)
 - Approved color palette (9 colors × 2 themes = 18 color variables)
 - Component style requirements (Button, Card, Navigation, Form states)
-- Existing CSS variable naming conventions (--color-*, --font-*, etc.)
+- Existing CSS variable naming conventions (--color-_, --font-_, etc.)
 
 **Example Input Prompt**:
 ```markdown
@@ -291,7 +291,7 @@ Output specifications with:
 - All typography variables
 - Validation count (expected: 18 colors + 12+ typography)
 - Status flag: Light-theme PENDING_APPROVAL
-```txt
+```
 
 ### Output Format
 
@@ -312,7 +312,7 @@ Claude produces:
    - Status: Mark light-theme as "PENDING_APPROVAL"
 
 3. **Validation Summary**
-   ```markdown
+```markdown
    ### Design Token Export Validation
 
    **Dark Theme - Complete ✅**:
@@ -340,7 +340,7 @@ Claude produces:
    - [ ] Component tokens include all required styles
    - [ ] Variable naming consistent (--category-name-theme)
    - [ ] No duplicate variables
-   ```
+```
 
 ### Validation Criteria
 
@@ -425,13 +425,13 @@ Claude output is VALID when:
  * Approved palette: #0B0B10, #12121A, #171722, #F6F2EB, #CFC7BB, #9C9488, #FF3AAE, #F4FF3C, #8A63FF
  */
 
-/* Shared/Universal Typography */
+/_ Shared/Universal Typography _/
 :root {
   --font-heading: 'Space Grotesk';
   --font-body: 'Inter';
   --font-ui: 'Inter';
 
-  /* Typography Sizes (px) */
+  /_ Typography Sizes (px) _/
   --font-size-sm: 14px;
   --font-size-base: 16px;
   --font-size-lg: 18px;
@@ -440,24 +440,24 @@ Claude output is VALID when:
   --font-size-h1: 40px;
   --font-size-hero: 48px;
 
-  /* Typography Weights */
+  /_ Typography Weights _/
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
-  /* Accents (same in both themes) */
+  /_ Accents (same in both themes) _/
   --color-accent-pink: #FF3AAE;
   --color-accent-yellow: #F4FF3C;
   --color-accent-purple: #8A63FF;
 
-  /* Component States (dark interaction choices; no blanket opacity reduction) */
+  /_ Component States (dark interaction choices; no blanket opacity reduction) _/
   --state-focus-colour: #F4FF3C;
-  --state-focus-outline-width: 3px;  /* candidate — subject to checks */
-  --state-focus-outline-offset: 3px; /* candidate — subject to checks */
+  --state-focus-outline-width: 3px;  /_ candidate — subject to checks _/
+  --state-focus-outline-offset: 3px; /_ candidate — subject to checks _/
 }
 
-/* Light Theme */
+/_ Light Theme _/
 @media (prefers-color-scheme: light) {
   :root {
     --color-primary-text: #0B0B10;
@@ -469,7 +469,7 @@ Claude output is VALID when:
   }
 }
 
-/* Dark Theme */
+/_ Dark Theme _/
 @media (prefers-color-scheme: dark) {
   :root {
     --color-primary-text: #F6F2EB;
@@ -480,7 +480,7 @@ Claude output is VALID when:
     --color-light-support-2: #171722;
   }
 }
-```txt
+```
 
 **Option B: JSON Design Tokens (.json)** (Approved Baseline)
 ```json
@@ -577,7 +577,7 @@ Claude output is VALID when:
     }
   }
 }
-```txt
+```
 
 ### Phase 4: Validation
 

@@ -115,7 +115,7 @@ Claude produces **two files**:
  */
 
 :root {
-  /* Typography */
+  /_ Typography _/
   --font-heading: 'Space Grotesk';
   --font-heading-weight-600: 600;
   --font-heading-weight-700: 700;
@@ -131,7 +131,7 @@ Claude produces **two files**:
   --font-body-size-16: 16px;
   --font-body-size-18: 18px;
 
-  /* Shared Palette Primitives */
+  /_ Shared Palette Primitives _/
   --color-deepest-dark: #0B0B10;
   --color-dark-purple: #12121A;
   --color-lighter-dark: #171722;
@@ -142,7 +142,7 @@ Claude produces **two files**:
   --color-accent-yellow: #F4FF3C;
   --color-accent-purple: #8A63FF;
 
-  /* Dark Theme Variables (Approved) */
+  /_ Dark Theme Variables (Approved) _/
   --color-primary-text-dark: var(--color-warm-cream);
   --color-primary-bg-dark: var(--color-deepest-dark);
   --color-secondary-text-dark: var(--color-warm-tan);
@@ -151,8 +151,8 @@ Claude produces **two files**:
   --color-accent-yellow-dark: var(--color-accent-yellow);
   --color-accent-purple-dark: var(--color-accent-purple);
 
-  /* Light Theme Variables (Pending Approval) */
-  /* ⚠️ Light theme role mapping not approved; existing light support preserved */
+  /_ Light Theme Variables (Pending Approval) _/
+  /_ ⚠️ Light theme role mapping not approved; existing light support preserved _/
   --color-primary-text-light: var(--color-deepest-dark);
   --color-primary-bg-light: var(--color-warm-cream);
   --color-secondary-text-light: var(--color-dark-purple);
@@ -161,7 +161,7 @@ Claude produces **two files**:
   --color-accent-yellow-light: var(--color-accent-yellow);
   --color-accent-purple-light: var(--color-accent-purple);
 
-  /* Component Variables */
+  /_ Component Variables _/
   --button-bg-primary: var(--color-accent-pink);
   --button-text-primary: var(--color-primary-bg-dark);
   --button-bg-secondary: var(--color-secondary-bg-dark);
@@ -186,7 +186,7 @@ Claude produces **two files**:
   --form-input-error-text: #FF6B6B;
   --form-input-placeholder: var(--color-warm-brown);
 }
-```txt
+```
 
 #### 2. `design-tokens.json` (Design Token Format)
 
@@ -251,7 +251,7 @@ Claude produces **two files**:
     "form": { "bg": "#171722", "border": "#171722", "focused_border": "#FF3AAE" }
   }
 }
-```txt
+```
 
 ### Validation Criteria
 
