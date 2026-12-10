@@ -10,7 +10,7 @@
 
 .dark .contact-page-container {
   background-color: var(--color--atomic-black);
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 /* Legacy noise div — no longer needed, kept for backward compat */
@@ -124,7 +124,7 @@
 }
 
 .dark .text-contact-heading {
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .contact-page-logo-container {
@@ -208,11 +208,11 @@
 .contact-page-separator-line {
   width: 100%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(0 0 0 / 10%), transparent);
+  background: linear-gradient(90deg, transparent, rgb(11 11 16 / 10%), transparent);
 }
 
 .dark .contact-page-separator-line {
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 20%), transparent);
+  background: linear-gradient(90deg, transparent, rgb(246 242 235 / 20%), transparent);
 }
 
 /* Bottom Footer Section */
@@ -273,7 +273,7 @@
 }
 
 .dark .contact-page-footer-link:hover {
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .contact-page-footer-logo {

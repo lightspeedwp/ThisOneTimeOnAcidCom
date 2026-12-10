@@ -52,7 +52,7 @@
 }
 
 .dark .not-found-title {
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .not-found-description {

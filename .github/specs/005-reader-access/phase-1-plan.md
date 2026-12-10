@@ -38,7 +38,7 @@ Phase 1 establishes the foundational infrastructure for reader-access feature:
 - [ ] `netlify/functions/reader-chapter.ts` (placeholder)
 - [ ] `netlify/functions/reader-session.ts` (placeholder)
 - [ ] `netlify/functions/reader-retention.ts` (placeholder)
-- [ ] `netlify.toml` updated: Confirm function routes under `/api/reader/*` are served BEFORE the `/*` → `/index.html` SPA fallback
+- [ ] `netlify.toml` updated: Confirm function routes under `/api/reader/_` are served BEFORE the `/_` → `/index.html` SPA fallback
 
 ### Implementation Notes
 
@@ -49,8 +49,7 @@ Phase 1 establishes the foundational infrastructure for reader-access feature:
   from = "/*"
   to = "/index.html"
   status = 200
-```txt
-
+```text
 **Reference:** R-01 (Server-side authorisation location)
 
 ---
@@ -74,18 +73,20 @@ Phase 1 establishes the foundational infrastructure for reader-access feature:
 ```json
 {
   "dependencies": {
-    "@mailgun/mailgun.js": "^9.x.x",
-    "@netlify/blobs": "^6.x.x"
+```text
+"@mailgun/mailgun.js": "^9.x.x",
+```text
+```text
+"@netlify/blobs": "^6.x.x"
+```text
   }
 }
-```txt
-
+```text
 **Verification:**
 ```bash
 npm ci
 npm ls @mailgun/mailgun.js @netlify/blobs
-```txt
-
+```text
 ---
 
 ## RA-T021: Create Mock Data Layer with Reader-Visible Copy
@@ -122,24 +123,37 @@ The object structure should be:
 ```typescript
 export const readerAccessCopy = {
   states: {
-    requestPending: {
+```text
+requestPending: {
+```text
       title: string,
       message: string,
       action?: string,
-    },
-    requestReceived: {
+```text
+},
+```text
+```text
+requestReceived: {
+```text
       title: string,
       message: string,
-    },
-    // ... 8 more states
+```text
+},
+```text
+```text
+// ... 8 more states
+```text
   },
   codeValidity: {
-    duration: "10 minutes",
-    prompt: "Check your email within 10 minutes of requesting it",
+```text
+duration: "10 minutes",
+```text
+```text
+prompt: "Check your email within 10 minutes of requesting it",
+```text
   },
 };
-```txt
-
+```text
 ### Next Step: Copy Review
 
 **Before implementation, please review and approve:**
@@ -147,16 +161,22 @@ export const readerAccessCopy = {
 **Proposed Copy (Draft for Review):**
 
 | State | Title | Message |
+
 |-------|-------|---------|
 | `request-pending` | Sending code… | We're preparing your verification code. This may take a moment. |
+
 | `request-received` | Check your email | A code has been sent to your email address. Check within 10 minutes of requesting it. |
 | `delivery-uncertain` | Email may be delayed | We've prepared your code, but delivery is uncertain. If it doesn't arrive, request a new one. |
+
 | `verified` | Access granted | You can now read this chapter. Your access is active on this device for up to 30 days. |
 | `code-invalid` | Code not recognised | That code is invalid. Check it matches exactly, or request a new one. |
+
 | `code-expired` | Code expired | Your code is no longer valid. Codes expire 10 minutes after request. Request a new one. |
 | `code-used` | Code already used | That code has already been used. Request a new one to try again. |
+
 | `limited` | Too many attempts | You've tried too many times. Wait a moment and request a new code. |
 | `provider-failure` | Email service error | We couldn't send your code right now. Try again in a moment. |
+
 | `content-unavailable` | Chapter not available | This chapter is not yet available. Check back later. |
 
 ---
@@ -176,15 +196,16 @@ Phase 1 (can run in parallel after Phase 0 complete)
 │   └── RA-T020 (dependencies) → Depends on RA-T019; unblocked by decision 1 ✅
 │       └── RA-T021 (mock data) → Depends on copy approval ⏳
 └── RA-T017 (regression baseline) — Needs approval to run
-```txt
-
+```text
 ---
 
 ## Blockers & Decision Status
 
 | Task | Blocker | Status | Action |
+
 |------|---------|--------|--------|
 | RA-T019 | Phase 0 completion | Planned | Confirm RA-T001–RA-T004 start date |
+
 | RA-T020 | Decision 1 (email provider) | ✅ **Resolved** | Mailgun approved |
 | RA-T021 | Copy approval | ⏳ **Pending** | Review proposed copy above |
 

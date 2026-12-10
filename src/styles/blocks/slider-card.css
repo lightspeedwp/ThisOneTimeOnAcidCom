@@ -22,7 +22,7 @@
 
 .dark .slider-card {
   background-color: rgb(20 20 20 / 60%);
-  border-color: rgb(255 255 255 / 10%);
+  border-color: var(--rgb-warm-cream-10);
   backdrop-filter: blur(10px);
 }
 
@@ -61,40 +61,40 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: rgb(0 0 0 / 20%);
+  background-color: var(--rgb-deepest-dark-20);
   transition: background-color 0.3s ease;
   z-index: 5;
 }
 
 .slider-card:hover .slider-card__video-overlay {
-  background-color: rgb(0 0 0 / 40%);
+  background-color: var(--rgb-deepest-dark-40);
 }
 
 .slider-card__play-button {
   width: 3.5rem;
   height: 3.5rem;
   border-radius: 50%;
-  background-color: rgb(255 255 255 / 20%);
+  background-color: var(--rgb-warm-cream-20);
   backdrop-filter: blur(var(--spacing-xs));
-  border: 2px solid rgb(255 255 255 / 80%);
+  border: 2px solid var(--rgb-warm-cream-80);
   display: flex;
   align-items: center;
   justify-content: center;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 var(--spacing-xs) 12px rgb(0 0 0 / 20%);
+  box-shadow: 0 var(--spacing-xs) 12px var(--rgb-deepest-dark-20);
 }
 
 .slider-card:hover .slider-card__play-button {
   transform: scale(1.1);
-  background-color: rgb(255 255 255 / 30%);
-  border-color: #fff;
+  background-color: var(--rgb-warm-cream-30);
+  border-color: var(--color-warm-cream);
   box-shadow: var(--shadow--neon-purple);
 }
 
 .slider-card__play-icon {
   width: 1.5rem;
   height: 1.5rem;
-  color: #fff;
+  color: var(--color-warm-cream);
   fill: currentcolor;
   margin-left: 0.25rem;
 }
@@ -106,9 +106,9 @@
   position: absolute;
   top: 12px;
   right: 12px;
-  background-color: rgb(15 15 15 / 70%);
+  background-color: var(--rgb-atomic-black-70);
   backdrop-filter: blur(var(--spacing-xs));
-  color: #fff;
+  color: var(--color-warm-cream);
   padding: var(--spacing-xs) 12px;
   border-radius: var(--radius-full);
   font-size: 0.6875rem;
@@ -122,7 +122,7 @@
   cursor: pointer;
   transition: all 0.2s ease;
   text-decoration: none;
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .slider-card__category.clickable:hover {
@@ -148,8 +148,8 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background-color: rgb(0 0 0 / 40%);
-  color: #fff;
+  background-color: var(--rgb-deepest-dark-40);
+  color: var(--color-warm-cream);
   border: none;
   border-radius: 50%;
   width: 2.5rem;
@@ -176,7 +176,7 @@
 .slider-card__nav-icon {
   width: 1.25rem;
   height: 1.25rem;
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .slider-card__nav-btn--prev { left: 0.5rem; }
@@ -188,10 +188,10 @@
   bottom: 1rem;
   left: 50%;
   transform: translateX(-50%);
-  background-color: rgb(0 0 0 / 60%);
+  background-color: var(--rgb-deepest-dark-60);
   padding: 0.25rem 0.75rem;
   border-radius: var(--radius-full);
-  color: #fff;
+  color: var(--color-warm-cream);
   font-size: 0.75rem;
   font-weight: 500;
   z-index: 20;
@@ -213,7 +213,7 @@
 .slider-card__swipe-icon {
   width: 0.75rem;
   height: 0.75rem;
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 /* Pagination Dots */
@@ -244,7 +244,7 @@
 }
 
 .slider-card__dot--inactive {
-  background-color: rgb(255 255 255 / 40%);
+  background-color: var(--rgb-warm-cream-40);
 }
 
 /* Image Counter (desktop hover) */
@@ -252,8 +252,8 @@
   position: absolute;
   top: 1rem;
   left: 1rem;
-  background-color: rgb(0 0 0 / 60%);
-  color: #fff;
+  background-color: var(--rgb-deepest-dark-60);
+  color: var(--color-warm-cream);
   padding: 0.25rem 0.5rem;
   border-radius: var(--radius-md);
   font-size: 0.75rem;
@@ -291,7 +291,7 @@
 }
 
 .dark .slider-card__title {
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 /* Subtitle / tagline — uppercase accent */
@@ -321,7 +321,7 @@
 }
 
 .dark .slider-card__footer {
-  border-color: rgb(255 255 255 / 10%);
+  border-color: rgb(246 242 235 / 10%);
 }
 
 .slider-card__footer-content {
@@ -385,7 +385,7 @@
 .slider-card__action-btn:hover {
   filter: none;
   background-color: var(--color-cyberpunk-purple);
-  color: #fff;
+  color: var(--color-warm-cream);
   border-color: var(--color-cyberpunk-purple);
   transform: translateY(-2px);
   box-shadow: var(--shadow--action-btn-hover);

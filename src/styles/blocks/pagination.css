@@ -44,7 +44,7 @@
 }
 
 .dark .pagination__link {
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .pagination__link:hover:not(:disabled) {
@@ -103,7 +103,7 @@
 }
 
 .dark .pagination__ellipsis {
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .pagination__ellipsis-icon {

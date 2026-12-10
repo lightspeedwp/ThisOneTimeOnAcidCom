@@ -75,7 +75,7 @@
   background: linear-gradient(
     180deg,
     rgb(255 16 240 / 20%) 0%,
-    rgb(244 255 60 / 10%) 50%,
+    var(--rgb-accent-yellow-10) 50%,
     transparent 100%
   );
 }
@@ -245,26 +245,26 @@
   transition: all 0.3s ease;
   cursor: pointer;
   min-height: 200px;
-  box-shadow: 0 2px var(--spacing-sm) rgb(0 0 0 / 8%);
+  box-shadow: 0 2px var(--spacing-sm) rgb(11 11 16 / 8%);
 }
 
 .dark .sitemap-book-card {
-  background-color: rgb(15 15 15 / 80%);
+  background-color: var(--rgb-atomic-black-80);
   border-color: rgb(255 16 240 / 30%);
-  box-shadow: 0 2px var(--spacing-sm) rgb(0 0 0 / 50%);
+  box-shadow: 0 2px var(--spacing-sm) rgb(11 11 16 / 50%);
 }
 
 .sitemap-book-card:hover {
   transform: translateY(-var(--spacing-sm));
-  box-shadow: 0 12px var(--spacing-xl) rgb(0 0 0 / 15%);
+  box-shadow: 0 12px var(--spacing-xl) rgb(11 11 16 / 15%);
 }
 
 .dark .sitemap-book-card:hover {
-  background-color: rgb(15 15 15 / 95%);
+  background-color: var(--rgb-atomic-black-95);
   border-color: var(--color-neon-pink);
-  box-shadow: 0 12px var(--spacing-xl) rgb(0 0 0 / 60%),
+  box-shadow: 0 12px var(--spacing-xl) rgb(11 11 16 / 60%),
               0 0 40px rgb(255 16 240 / 40%),
-              0 0 20px rgb(244 255 60 / 20%);
+              0 0 20px var(--rgb-accent-yellow-20);
 }
 
 .sitemap-book-card:focus-visible {
@@ -274,7 +274,7 @@
 }
 
 .dark .sitemap-book-card:focus-visible {
-  box-shadow: 0 12px var(--spacing-xl) rgb(0 0 0 / 60%),
+  box-shadow: 0 12px var(--spacing-xl) rgb(11 11 16 / 60%),
               0 0 40px rgb(255 16 240 / 60%);
 }
 
@@ -295,7 +295,7 @@
   background: linear-gradient(
     135deg,
     rgb(255 16 240 / 10%) 0%,
-    rgb(244 255 60 / 5%) 100%
+    var(--rgb-accent-yellow-5) 100%
   );
 }
 
@@ -309,10 +309,10 @@
   background: linear-gradient(
     135deg,
     rgb(255 16 240 / 20%) 0%,
-    rgb(244 255 60 / 20%) 100%
+    var(--rgb-accent-yellow-20) 100%
   );
   box-shadow: 0 0 30px rgb(255 16 240 / 60%),
-              0 0 20px rgb(244 255 60 / 40%);
+              0 0 20px var(--rgb-accent-yellow-40);
 }
 
 .sitemap-book-card__icon {

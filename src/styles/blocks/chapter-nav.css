@@ -65,7 +65,7 @@
 
 /* Active chapter */
 .chapter-nav__item--active .chapter-nav__link {
-  color: #fff;
+  color: var(--color-warm-cream);
   background-color: var(--color-cyberpunk-purple);
   border-color: var(--color-cyberpunk-purple);
 }

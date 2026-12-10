@@ -1,6 +1,6 @@
 # Implementation Plan: Reader access
 
-**Branch**: `docs/reader-access-plan` | **Date**: 2026-11-12 | **Spec**: [spec.md](spec.md)
+| **Branch**: `docs/reader-access-plan` | **Date**: 2026-11-12 | **Spec**: [spec.md](spec.md) |
 **Input**: Feature specification from `.github/specs/005-reader-access/spec.md`
 **Inspected revision**: `3b37b82bf09ffb83bc238f163ef257f81afc48d4` (main) plus clarification commits on this branch
 
@@ -48,15 +48,19 @@ newsletter, purpose-limited records and no launch offline manuscript access.
 
 ## Constitution Check
 
-*GATE: evaluated before Phase 0 and re-checked after Phase 1 (constitution v1.0.0).*
+_GATE: evaluated before Phase 0 and re-checked after Phase 1 (constitution v1.0.0)._
 
 | Principle | Assessment | Status |
+
 | --- | --- | --- |
 | I Specification-first | spec, plan, research, data-model, contracts and quickstart exist; tasks.md exists (hand-authored). Spec Kit regression baseline for feature 005 not run | Pass for design artefacts; regression Not run |
+
 | II Governance | Documentation only; no workflow, protected-file, catalogue or `.specify/feature.json` change | Pass |
 | III Figma Make bundler | Client changes (forms, states, reader) must avoid `?.`, `??`, `import.meta.env`, nested ternaries and `for...of`. Function code runs server-side, outside the Make bundle, but should follow the same rules to stay reviewable | Applies at implementation; Not run |
+
 | IV Content and data | UI strings belong in `src/app/data/mock/`; Supabase excluded. The constitution names `content/` for editorial content, but Ash moved it to `src/content/` (PR #608); the constitution text has not been amended. Adding server functions changes the "static mock data" description — owner direction recorded (Clarifications Q1); see Complexity Tracking. `bookContentLoader.ts` eagerly bundles the six chapter directories matched by `BOOK_SOURCE_GLOBS` into the client — incompatible with protected delivery for the edition | Conditional pass — risks R-03, R-04; constitution wording mismatch |
 | V BEM-only CSS | Reader-access forms and states styled in `src/styles/blocks/` | Applies at implementation; Not run |
+
 | VI Package/runtime | npm only, Node 24. Any function or email-provider dependency needs separate npm/lockfile review | Pass for design; dependencies NEEDS CLARIFICATION |
 | VII Testing | Function unit tests (Vitest/Jest), Playwright access journeys and CI gating required before merge of any implementation stage | Planned; Not run |
 
@@ -100,8 +104,7 @@ Space Grotesk headings and Inter body/UI apply.
 ├── sources.md
 ├── crosswalk.md
 └── verification.md
-```txt
-
+```text
 ### Source Code (repository root) — proposed, not created
 
 ```text
@@ -109,10 +112,18 @@ netlify/
 ├── edge-functions/
 │   └── deny-source-maps.js          # existing; unchanged
 └── functions/                        # proposed (Q1 direction)
-    ├── reader-code-request.ts
-    ├── reader-verify.ts
-    ├── reader-session.ts
-    └── reader-chapter.ts
+```text
+├── reader-code-request.ts
+```text
+```text
+├── reader-verify.ts
+```text
+```text
+├── reader-session.ts
+```text
+```text
+└── reader-chapter.ts
+```text
 src/app/
 ├── data/mock/                        # reader-access UI strings
 ├── components/pages/book-site/       # existing BookHomePage, WaitlistPage, ThankYouPage consumers
@@ -121,8 +132,7 @@ src/app/
 src/styles/blocks/                    # BEM blocks for forms and states
 src/content/book/                     # current manuscript location (moved from content/ in PR #608); protected edition location — Owner decision (R-03)
 tests/ and colocated tests            # Vitest/Jest units; Playwright journeys
-```txt
-
+```text
 **Structure Decision**: keep the single application and add server functions
 under `netlify/functions/`. Exact file names are proposals for later task
 previews; no source files are created by this plan.
@@ -145,34 +155,45 @@ markers. ✅ Extensive test coverage in place (Vitest, Jest, Playwright).
 ### Owner Decisions: All Resolved ✅
 
 | Item | Decision | Status | Rationale |
+
 |------|----------|--------|-----------|
 | Email Provider | Resend | ✅ LOCKED | Native Netlify; proven; modern docs; delivery confirmation |
+
 | Protected Edition Storage | `src/server/book/` | ✅ LOCKED | Server-only; Git-tracked; cannot be bundled |
 | Recovery Mechanics | 30d rolling, Broadcast Channel | ✅ LOCKED | Consistency; inactivity timeout; native sync |
+
 | Session Lifetime | Rolling 30d from last activity | ✅ LOCKED | Active users never expire; inactive users time out |
 | Resend Cooldown & Rate Limits | 5m email + 10/hr IP | ✅ LOCKED | Defense in depth; legitimate access preserved |
+
 | Cross-Tab Session Identity | HttpOnly cookie + Broadcast API | ✅ LOCKED | XSS-safe; CSRF-protected; native sync |
 | Production Host | Netlify + auto on `main` | ✅ LOCKED | Already configured; standard for iteration |
 
 ### Proposals: Both Validated (Unit/Mock Tests) ✅
 
 | Proposal | Technology | Status | Evidence |
+
 |----------|-----------|--------|----------|
 | R-02 Storage | Netlify Blobs | ✅ VALIDATED | RA-T022: Atomic consume-once via `onlyIfNew` in unit tests; concurrent mock tests pass |
+
 | R-07 Credential | HttpOnly Secure Cookie | ✅ VALIDATED | RA-T024: Netlify Functions support confirmed in unit tests; session rotation mock-tested |
 | **Note** | | | Unit/mock tests confirm Netlify platform support. Production validation pending during Phase 2 implementation. |
 
 ### Implementation Status by Phase
 
 | Phase | Focus | Status | Key Tasks |
+
 |-------|-------|--------|-----------|
 | **Phase 0** | Decisions & Research | ✅ COMPLETE | RA-T001–RA-T009 (decisions); RA-T017–RA-T018 (pending regression) |
+
 | **Phase 1** | Setup & Infrastructure | ✅ COMPLETE | RA-T019–RA-T021: Functions directory, SDKs, mock copy |
 | **Phase 2** | Foundation | ✅ MOSTLY COMPLETE | RA-T022–RA-T027: Store, codes, cookies, responses, mailer, edition reader (placeholder chapters) |
+
 | **Phase 3** | User Story 1 (MVP) | ✅ MOSTLY COMPLETE | RA-T033–RA-T038: Code request, verify, chapter read, forms, E2E journeys |
 | **Phase 4** | User Story 2 | ✅ MOSTLY COMPLETE | RA-T039–RA-T043: Session status, sign-out, renewal |
+
 | **Phase 5** | User Story 3 | ✅ MOSTLY COMPLETE | RA-T044–RA-T046: Truthful feedback, newsletter separation |
 | **Phase 6** | User Story 4 | ⚠️ REGRESSED | RA-T047–RA-T048: Recovery lost in PR #653; needs restoration |
+
 | **Phase 7** | Polish | ✅ PARTIAL | RA-T049–RA-T052: A11y audit pending; retention ✅; deployment ✅ |
 | **Phase 8** | Convergence | ✅ COMPLETE | RA-T053–RA-T058: Constitution amended ✅; storage decided ✅; forms wired ✅; E2E suite ✅ |
 
@@ -200,6 +221,8 @@ markers. ✅ Extensive test coverage in place (Vitest, Jest, Playwright).
 ## Complexity Tracking
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
+
 | --- | --- | --- |
 | Server functions added to an application described as static mock data (principle IV purpose) | RA-001/SC-004 require server-authorised access; protected text cannot be shipped to every visitor | Client-only gating exposes the edition in the public bundle |
+
 | Replacing eager client loading of book content for the protected edition | `import.meta.glob(..., { eager: true })` places every matched file in the client bundle | Keeping it would publish the edition without verification |

@@ -47,7 +47,7 @@ ls -la
 #   drwxr-xr-x checklists/
 
 # 3. Verify all design artifacts reference spec correctly
-grep -l "Specification 003" *.md contracts/*.md
+grep -l "Specification 003" _.md contracts/_.md
 # Expected: All *.md files in this directory
 
 # 4. Verify gate decisions are documented in research.md
@@ -60,14 +60,13 @@ else
   exit 1
 fi
 # Verify no unresolved TODO/FIXME markers remain
-if grep -i "TODO\|FIXME\|XXX" research.md >/dev/null 2>&1; then
+| if grep -i "TODO\|FIXME\|XXX" research.md >/dev/null 2>&1; then |
   echo "✗ Found unresolved markers"
   exit 1
 else
   echo "✓ No unresolved markers"
 fi
-```txt
-
+```text
 **Expected Outcome:**
 - ✅ All Phase 1 artifacts present
 - ✅ All artifacts reference spec
@@ -85,7 +84,7 @@ fi
 ```bash
 # 1. Count guideline files in repository
 cd "$(git rev-parse --show-toplevel)"
-find guidelines -type f -name "*.md" | wc -l
+| find guidelines -type f -name "*.md" | wc -l |
 # Expected: 116
 
 # 2. Compare against data-model.md claim
@@ -97,11 +96,10 @@ ls -la .agents/skills/*/SKILL.md AGENTS.md CONTRIBUTING.md .claude/skills/INVENT
 # Expected: All 9 files exist (S002–S009 at canonical .agents/skills/ paths)
 
 # 4. Verify data model sections reference all three entity types
-grep -E "^### [0-9]+\. (Guideline|Supporting|New Guidance|Pointer)" \
+| grep -E "^### [0-9]+\. (Guideline|Supporting|New Guidance|Pointer)" \ |
   .github/specs/003-refactor-guidelines/data-model.md
 # Expected: 4 sections (G, S, N, P entities)
-```txt
-
+```text
 **Expected Outcome:**
 - ✅ Guideline file count matches spec (116)
 - ✅ All 9 supporting documents exist
@@ -128,12 +126,11 @@ echo "Gate status: $RESOLVED resolved, $PENDING pending"
 # Expected: 2 resolved (D0, D7); 7 pending (D1–D6, D8)
 
 # 3. Verify each pending gate has clarification questions
-grep -A 5 "^### D[1-6]:\|^### D8:" \
-  .github/specs/003-refactor-guidelines/checklists/requirements.md | \
+| grep -A 5 "^### D[1-6]:\|^### D8:" \ |
+| .github/specs/003-refactor-guidelines/checklists/requirements.md | \ |
   grep "Owner Input Needed"
 # Expected: 7 matches (one per pending gate)
-```txt
-
+```text
 **Expected Outcome:**
 - ✅ All 8 gates documented
 - ✅ D0, D7 marked RESOLVED with evidence
@@ -157,7 +154,7 @@ ls -la contracts/
 #   -rw-r--r-- pointer-redirect-contract.md
 
 # 2. Verify each contract references data model
-grep -l "data-model.md\|data model\|Data Model" contracts/*.md
+| grep -l "data-model.md\|data model\|Data Model" contracts/*.md |
 # Expected: All three contracts
 
 # 3. Check for acceptance criteria in each contract
@@ -165,10 +162,9 @@ grep -l "Acceptance Criteria" contracts/*.md
 # Expected: All three contracts
 
 # 4. Verify no acceptance criteria are marked "NOT IMPLEMENTED"
-grep -i "not implemented\|todo" contracts/*.md
+| grep -i "not implemented\|todo" contracts/*.md |
 # Expected: No results (all criteria are scoped)
-```txt
-
+```text
 **Expected Outcome:**
 - ✅ Three contracts present and complete
 - ✅ All contracts reference data model
@@ -187,17 +183,16 @@ grep -i "not implemented\|todo" contracts/*.md
 # 1. Find all internal links in Phase 1 documents
 cd .github/specs/003-refactor-guidelines
 grep -h "\[.*\](\./" spec.md plan.md research.md data-model.md \
-  checklists/requirements.md contracts/*.md quickstart.md | sort -u
+| checklists/requirements.md contracts/*.md quickstart.md | sort -u |
 
 # 2. For each link, verify file exists
 # Example: [research.md](./research.md) → file should exist
 
 # 3. Verify no broken anchors
-grep "\[.*#" spec.md plan.md research.md data-model.md | \
-  grep -v "Constitution § \|AGENTS.md § \|CONTRIBUTING.md § "
+| grep "\[.*#" spec.md plan.md research.md data-model.md | \ |
+| grep -v "Constitution § \|AGENTS.md § \|CONTRIBUTING.md § " |
 # Expected: No results (external anchors OK; internal anchors should use explicit links)
-```txt
-
+```text
 **Expected Outcome:**
 - ✅ All internal links point to existing files
 - ✅ All files referenced in links exist
@@ -213,17 +208,16 @@ grep "\[.*#" spec.md plan.md research.md data-model.md | \
 
 ```bash
 # 1. Read constitution principles
-grep -A 5 "^### [IVI]\." ../../../.specify/memory/constitution.md | head -50
+| grep -A 5 "^### [IVI]\." ../../../.specify/memory/constitution.md | head -50 |
 
 # 2. For each principle, verify research.md documents alignment
-grep -E "Principle (I|II|III|IV|V|VI|VII)" research.md
+| grep -E "Principle (I|II|III|IV|V|VI|VII)" research.md |
 # Expected: 7 matches (one per principle)
 
 # 3. Verify status is COMPLIANT
-grep "COMPLIANT\|Constitutional alignment" research.md
+| grep "COMPLIANT\|Constitutional alignment" research.md |
 # Expected: Found
-```txt
-
+```text
 **Expected Outcome:**
 - ✅ All 7 constitutional principles documented
 - ✅ Alignment status marked as "COMPLIANT"
@@ -242,8 +236,7 @@ cd .github/specs/003-refactor-guidelines
 # Make executable and run
 chmod +x validate-phase1.sh
 ./validate-phase1.sh
-```txt
-
+```text
 The script:
 - Derives the repository root dynamically (works in any clone location)
 - Verifies all Phase 1 design artifacts are present
@@ -295,8 +288,7 @@ Use this checklist to confirm Phase 1 is complete and identify what blocks Phase
 ```bash
 cd /home/user/ThisOneTimeOnAcidCom
 SPECIFY_FEATURE_DIRECTORY=.github/specs/003-refactor-guidelines /speckit-plan
-```txt
-
+```text
 ### If a gate is marked RESOLVED but should be PENDING:
 
 **Likely cause:** Manual edit or merge conflict.
@@ -304,18 +296,16 @@ SPECIFY_FEATURE_DIRECTORY=.github/specs/003-refactor-guidelines /speckit-plan
 **Fix:** Check requirements.md for the gate definition:
 ```bash
 grep -A 10 "^### D[X]:" .github/specs/003-refactor-guidelines/checklists/requirements.md
-```txt
-
+```text
 ### If data model count doesn't match repository:
 
 **Likely cause:** Files added/removed since baseline.
 
 **Fix:**
 ```bash
-find guidelines -name "*.md" | wc -l  # Get current count
+| find guidelines -name "*.md" | wc -l  # Get current count |
 git log --oneline -1 b7c3c44  # Verify baseline commit
-```txt
-
+```text
 ---
 
 ## Resources
@@ -328,4 +318,4 @@ git log --oneline -1 b7c3c44  # Verify baseline commit
 
 ---
 
-*Quickstart complete 2026-10-24 | Phase 1 design artifacts generated | Ready for gate resolutions*
+| _Quickstart complete 2026-10-24 | Phase 1 design artifacts generated | Ready for gate resolutions_ |

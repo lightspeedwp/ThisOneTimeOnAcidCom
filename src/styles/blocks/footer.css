@@ -15,7 +15,7 @@
 
 .dark .footer {
   background-color: var(--color--atomic-black);
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 /* ── Inner Container — consistent fluid padding ── */

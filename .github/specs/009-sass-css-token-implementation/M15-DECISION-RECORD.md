@@ -1,8 +1,8 @@
 # Specification 009 — M1.5 Decision Record
 
-**Date:** 2026-12-04  
-**Decision Maker:** Ashley Shaw (lightspeedwp)  
-**Context:** Phase 2 findings review before M1.5 hardening  
+**Date:** 2026-12-04
+**Decision Maker:** Ashley Shaw (lightspeedwp)
+**Context:** Phase 2 findings review before M1.5 hardening
 **Status:** ✅ **LOCKED** (approved for M1.5 implementation)
 
 ---
@@ -98,16 +98,15 @@
 ```javascript
 // Skip vendor-prefixed properties
 function isVendorPrefixed(prop) {
-  return prop.startsWith('-webkit-') || 
-         prop.startsWith('-moz-') || 
-         prop.startsWith('-ms-') ||
+| return prop.startsWith('-webkit-') ||
+| prop.startsWith('-moz-') ||
+| prop.startsWith('-ms-') ||
          prop.startsWith('-o-');
 }
 
 // In rules, skip vendor prefixes
 if (isVendorPrefixed(decl.prop)) return; // Don't check
-```
-
+```text
 #### CSS Modules & Dynamic Styles
 ```javascript
 // Skip CSS modules (they have different scoping rules)
@@ -120,8 +119,7 @@ if (fileIsCSSModule(source)) {
 if (valueContainsInterpolation(value)) {
   // Allow ${var}, calc(), etc.
 }
-```
-
+```text
 #### Test Coverage
 - Unit tests for vendor prefix skipping
 - Integration tests on real component CSS files
@@ -134,14 +132,17 @@ if (valueContainsInterpolation(value)) {
 ## Decision Summary Table
 
 | Decision | Option Chosen | Complexity | Impact | Risk Level |
+
 |----------|---------------|-----------|--------|-----------|
 | Rule Strictness | All errors | Low | High (strict enforcement) | Low |
+
 | CSS Inclusion | Include (audit only) | Medium | High (realistic scope) | Low |
 | Phase 3 Volume | Comfortable | Low | None (expected scope) | Low |
+
 | False Positives | Guards upfront | Medium | High (better UX) | Low |
 
-**Overall Complexity:** Medium  
-**Overall Risk:** Low  
+**Overall Complexity:** Medium
+**Overall Risk:** Low
 **Timeline Impact:** +2-3 hours development
 
 ---
@@ -201,9 +202,9 @@ if (valueContainsInterpolation(value)) {
 
 ## Sign-Off
 
-**Approved by:** Ashley Shaw  
-**Date:** 2026-12-04  
-**Authority:** Specification Owner  
+**Approved by:** Ashley Shaw
+**Date:** 2026-12-04
+**Authority:** Specification Owner
 
 **Decision Status:** ✅ **LOCKED** (no changes without escalation)
 

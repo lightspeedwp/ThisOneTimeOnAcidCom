@@ -1,7 +1,7 @@
 # Deployment Checklist & Implementation Notes
 
 **Spec 007: Book Distribution Pages**
-**T053: Documentation | T054: Mailgun Verification**
+| **T053: Documentation | T054: Mailgun Verification** |
 
 ---
 
@@ -55,13 +55,12 @@
 MAILGUN_API_KEY: <your-sandbox-key>
 MAILGUN_DOMAIN: sandbox<uuid>.mailgun.org
 ```text
-
 **Test Steps:**
 1. [ ] Create sandbox account on Mailgun
 2. [ ] Generate API key
 3. [ ] Add to `.env.local`
 4. [ ] Test email sending:
-   ```bash
+```bash
    # In Node REPL
    const mailgun = require('mailgun.js');
    const client = mailgun.client({username: 'api', key: 'YOUR_KEY'});
@@ -71,8 +70,7 @@ MAILGUN_DOMAIN: sandbox<uuid>.mailgun.org
      subject: 'Test',
      text: 'Hello'
    });
-   ```
-
+```text
 **Verify:**
 - [ ] Email received within 2 seconds
 - [ ] Email headers correct (From, Subject, etc.)
@@ -86,7 +84,6 @@ MAILGUN_DOMAIN: sandbox<uuid>.mailgun.org
 MAILGUN_API_KEY: <your-production-key>
 MAILGUN_DOMAIN: example.com (or mail.example.com)
 ```text
-
 **Setup Steps:**
 1. [ ] Purchase domain or add subdomain
 2. [ ] Configure DNS records (MX, CNAME, TXT)
@@ -103,7 +100,6 @@ MX      mail              10 mxb.mailgun.org
 CNAME   email.example.com mg.example.com
 TXT     mg.example.com    <mailgun-verification>
 ```text
-
 **Verify:**
 - [ ] Domain verified in Mailgun dashboard
 - [ ] Test email sends from `noreply@example.com`
@@ -133,7 +129,6 @@ POST /mailgun.org/lists
   Address: read-draft@example.com
   Description: Read the Draft subscribers
 ```text
-
 **Verify:**
 - [ ] All 3 lists created
 - [ ] Lists accessible via API
@@ -163,8 +158,10 @@ POST /mailgun.org/lists
 **Configure Webhooks in Mailgun:**
 
 | Event | Webhook URL | Actions |
+
 |-------|------------|---------|
 | Bounce | `/webhook/mailgun/bounce` | Mark subscriber inactive |
+
 | Complaint | `/webhook/mailgun/complaint` | Unsubscribe user |
 | Unsubscribe | `/webhook/mailgun/unsubscribe` | Update list status |
 
@@ -192,7 +189,6 @@ POST /mailgun.org/lists
 curl -s --user 'api:YOUR_KEY' \
   https://api.mailgun.net/v3/example.com/stats?event=sent
 ```text
-
 ---
 
 ## Implementation Notes
@@ -203,7 +199,6 @@ curl -s --user 'api:YOUR_KEY' \
 const expiry = new Date();
 expiry.setDate(expiry.getDate() + 30); // Exactly 30 days
 ```text
-
 **Verification:**
 - [ ] Sessions created with expires_at exactly 30 days out
 - [ ] Expired sessions redirect to `/read-the-draft`
@@ -215,7 +210,6 @@ expiry.setDate(expiry.getDate() + 30); // Exactly 30 days
 const expiry = new Date();
 expiry.setHours(expiry.getHours() + 24); // Exactly 24 hours
 ```text
-
 **Verification:**
 - [ ] Tokens created with expires_at exactly 24 hours out
 - [ ] Expired tokens show friendly error message
@@ -228,7 +222,6 @@ expiry.setHours(expiry.getHours() + 24); // Exactly 24 hours
 await blobsStore.delete(`verification-token:${token}`);
 // Delete immediately after verification, before creating session
 ```text
-
 **Verification:**
 - [ ] Token deleted immediately on verification
 - [ ] Re-clicking same link gives "token not found" error
@@ -245,7 +238,6 @@ const progress = {
 };
 localStorage.setItem('toa_reading_progress', JSON.stringify(progress));
 ```text
-
 **Verification:**
 - [ ] Progress saved on chapter change
 - [ ] Progress restored on page load
@@ -255,11 +247,10 @@ localStorage.setItem('toa_reading_progress', JSON.stringify(progress));
 ### Analytics Queueing
 ```typescript
 // In useAnalytics hook
-const events = JSON.parse(localStorage.getItem('toa_analytics_queue') || '[]');
+| const events = JSON.parse(localStorage.getItem('toa_analytics_queue') || '[]'); |
 events.push(event);
 localStorage.setItem('toa_analytics_queue', JSON.stringify(events));
 ```text
-
 **Verification:**
 - [ ] Events queue in localStorage
 - [ ] Queue persists across page loads
@@ -375,18 +366,18 @@ If critical issues found:
 ## Sign-Off
 
 **Development Ready:**
-- [ ] Developer: _______________
-- [ ] Date: _______________
+- [ ] Developer: _____________**
+- [ ] Date: **___________**
 
 **QA Ready:**
-- [ ] QA Lead: _______________
-- [ ] Date: _______________
+- [ ] QA Lead: **___________**
+- [ ] Date: **___________**
 
 **Deployment Approved:**
-- [ ] Product Manager: _______________
-- [ ] Date: _______________
+- [ ] Product Manager: **___________**
+- [ ] Date: **___________**
 
-**Launch Date:** _______________
+**Launch Date:** **_____________
 
 ---
 

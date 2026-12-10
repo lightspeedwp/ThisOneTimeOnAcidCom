@@ -736,7 +736,7 @@
 
 .search-result-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 var(--spacing-xs) var(--spacing-md) rgb(0 0 0 / 8%);
+  box-shadow: 0 var(--spacing-xs) var(--spacing-md) rgb(11 11 16 / 8%);
 }
 
 .dark .search-result-card {
@@ -745,7 +745,7 @@
 }
 
 .dark .search-result-card:hover {
-  box-shadow: 0 var(--spacing-xs) 20px rgb(0 0 0 / 30%);
+  box-shadow: 0 var(--spacing-xs) 20px rgb(11 11 16 / 30%);
 }
 
 /* Per-type hover border colours (light) */
@@ -787,7 +787,7 @@
 }
 
 .dark .search-result-card__placeholder {
-  background: rgb(255 255 255 / 5%);
+  background: rgb(246 242 235 / 5%);
 }
 
 .search-result-card__placeholder-icon {
@@ -1015,12 +1015,12 @@
 .search-sub-filters__chip--active {
   border-color: var(--color-neon-cyan-text);
   background: var(--color-neon-cyan-text);
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .search-sub-filters__chip--active:hover {
   filter: brightness(1.15);
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .dark .search-sub-filters__chip {
@@ -1036,12 +1036,12 @@
 .dark .search-sub-filters__chip--active {
   border-color: var(--color-neon-cyan);
   background: var(--color-neon-cyan);
-  color: #000;
+  color: var(--color-deepest-dark);
   box-shadow: 0 0 12px rgb(0 243 255 / 25%);
 }
 
 .dark .search-sub-filters__chip--active:hover {
-  color: #000;
+  color: var(--color-deepest-dark);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1096,7 +1096,7 @@
 }
 
 .dark .search-suggestions__chip {
-  border-color: rgb(255 255 255 / 10%);
+  border-color: rgb(246 242 235 / 10%);
   color: var(--color-gray-200);
 }
 

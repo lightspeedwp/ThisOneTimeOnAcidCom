@@ -39,10 +39,13 @@ those requirements into sequencing; it does not grant protected-file approval.
 ### Risk Mitigation
 
 | Risk | Mitigation |
+
 | --- | --- |
 | Scope creep (new features, fixes) | Strict gate check at each phase boundary |
+
 | Missing decisions (D1–D6 and D8) | Blocked handoff if evidence incomplete |
 | Link/pointer breakage | Static validation before operations; old paths preserved |
+
 | Protected-file conflicts | Existing approval policy retained; protected edits require approval evidence |
 | Unrelated changes slip in | Explicit allowlist; git status review before commit |
 
@@ -102,8 +105,7 @@ D7 retains the recorded branch/reuse decision. D1–D6 and D8 remain pending.
 ├── plan.md                     # Sequencing and verification (this file)
 ├── checklists/requirements.md  # Evidence and sign-off tracking
 └── tasks.md                    # Task breakdown for Phase 2 implementation
-```txt
-
+```text
 ### Repository paths in scope
 
 ```text
@@ -111,8 +113,7 @@ guidelines/                    # 116 existing G-documents
 .claude/skills/                 # Skill inventory and six existing skill records
 AGENTS.md                      # Supporting agent guidance
 CONTRIBUTING.md                 # Supporting contributor guidance
-```txt
-
+```text
 **Structure Decision:** Preserve existing source paths or approved pointers.
 New destinations depend on D4; historical copies depend on D5. Application source
 is outside this documentation refactor.
@@ -140,10 +141,13 @@ is outside this documentation refactor.
 #### Change Categories
 
 | Operation | Count | Verification Method |
+
 | --- | --- | --- |
 | Edit existing guideline | 116 | Source read → tailored change → preserve safeguards |
+
 | Edit supporting document | 9 | Scope row → bounded change → preserve unique content |
 | Create new document | 33 (conditional) | Dependency check → create only approved → validate pointers |
+
 | Create pointer | Variable | Old-path mapping → validation → status notes |
 | **Planned existing edits** | 125 (plus up to 33 conditional creates) | Static review + pointer validation |
 
@@ -212,10 +216,13 @@ If unresolved issues appear during implementation:
 ### Timeline Estimate
 
 | Phase | Checkpoint | Effort |
+
 | --- | --- | --- |
 | Phase 1: Decisions + Planning | Gate resolution | 2–4 hours (owner time) |
+
 | Phase 2: Implementation | Checkpoint after S-docs | 6–8 hours per 30 guidelines (23–31 hours for 116 guidelines) |
 | Phase 3: Verification | Manifest + final report | 4–6 hours |
+
 | **Total** | **Ready to merge** | ~29–41 hours |
 
 **Note:** Estimates assume no runtime checks required; verification method substitutions may extend timeline.

@@ -32,7 +32,7 @@ From `.github/specs/004-book-website-make/references/03-author-decisions-launch-
   - ✅ **Selected: Option A (Recommended)**: Noindex meta tags (primary) + Sitemap.xml exclusion (primary) + Robots.txt (optional)
   - (Alternative options available if different enforcement method chosen)
 
-  *(Blocking Decision 7: Route Enforcement Verification — Option A Selected — Noindex meta tags and sitemap exclusion are primary mechanisms; robots.txt is optional)*
+  _(Blocking Decision 7: Route Enforcement Verification — Option A Selected — Noindex meta tags and sitemap exclusion are primary mechanisms; robots.txt is optional)_
 
 **No Changes To**:
 - Functionality (routes remain accessible, not deleted)

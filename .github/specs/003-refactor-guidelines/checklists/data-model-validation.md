@@ -4,7 +4,7 @@
 
 **Validation Method:** Unit tests for data model completeness and consistency
 
-**Created:** 2026-10-25 | **Reviewer:** [Owner/Team]
+| **Created:** 2026-10-25 | **Reviewer:** [Owner/Team] |
 
 ---
 
@@ -22,7 +22,7 @@
 
 - [ ] **CHK181** Each of 9 S-entities has all required fields: id (S001–S009), path, status, protected_file_approval_required, current_content_hash, dependencies, edits_required
 - [ ] **CHK182** Status values are consistent: protected, locked, inventory, reference
-- [ ] **CHK183** S001–S009 mapping is accurate (confirmed against current repository structure: .claude/skills/*, AGENTS.md, CONTRIBUTING.md)
+- [ ] *_CHK183__ S001–S009 mapping is accurate (confirmed against current repository structure: .claude/skills/_, AGENTS.md, CONTRIBUTING.md)
 - [ ] **CHK184** Protected file approval requirement flag (boolean) is correctly set for each S-entity (S002–S009 require approval; S001 status unclear, noted in contract)
 - [ ] **CHK185** Symlink targets are documented for S002–S007 (linked to .agents/skills/ sources)
 
@@ -201,11 +201,11 @@
 **Checklist Status:**
 - **Completeness:** 0 of 85 items verified — pending
 - **Blocking Issues:** Unresolved — see blockers above; further assessment pending
-- **Non-Blocking Recommendations:** ___ (logged for future reference)
+- **Non-Blocking Recommendations:** _** (logged for future reference)
 - **Approved for Phase 2:** No — pending validation, scope reconciliation, and owner decisions
 
-**Reviewer:** ________________________  **Date:** __________
+**Reviewer:** **____________________**  **Date:** **________
 
 ---
 
-*Checklist template: Data Model Validation | Part of TOA-358 Requirements-Quality Validation*
+| _Checklist template: Data Model Validation | Part of TOA-358 Requirements-Quality Validation_ |

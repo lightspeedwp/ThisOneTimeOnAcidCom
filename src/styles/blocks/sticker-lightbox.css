@@ -11,7 +11,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgb(0 0 0 / 88%);
+  background: rgb(11 11 16 / 88%);
   animation: sticker-lightbox-fadein 250ms ease forwards;
 }
 
@@ -32,9 +32,9 @@
 
 /* ── Lightbox Polaroid ── */
 .sticker-lightbox__polaroid {
-  background: #fff;
+  background: var(--color-warm-cream);
   border-radius: var(--spacing-xs);
-  box-shadow: 0 20px 60px rgb(0 0 0 / 50%);
+  box-shadow: 0 20px 60px rgb(11 11 16 / 50%);
   display: flex;
   flex-direction: column;
   max-width: 520px;
@@ -80,19 +80,19 @@
   width: 44px;
   height: 44px;
   border-radius: var(--radius-full);
-  background: rgb(255 255 255 / 12%);
-  color: #fff;
+  background: rgb(246 242 235 / 12%);
+  color: var(--color-warm-cream);
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgb(255 255 255 / 15%);
+  border: 1px solid rgb(246 242 235 / 15%);
   transition: background 200ms ease, border-color 200ms ease;
   flex-shrink: 0;
 }
 
 .sticker-lightbox__nav:hover {
-  background: rgb(255 255 255 / 22%);
-  border-color: rgb(255 255 255 / 30%);
+  background: rgb(246 242 235 / 22%);
+  border-color: rgb(246 242 235 / 30%);
 }
 
 .sticker-lightbox__nav:focus-visible {
@@ -154,17 +154,17 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius-full);
-  background: rgb(255 255 255 / 10%);
-  color: #fff;
+  background: rgb(246 242 235 / 10%);
+  color: var(--color-warm-cream);
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgb(255 255 255 / 15%);
+  border: 1px solid rgb(246 242 235 / 15%);
   transition: background 200ms ease;
 }
 
 .sticker-lightbox__close:hover {
-  background: rgb(255 255 255 / 22%);
+  background: rgb(246 242 235 / 22%);
 }
 
 .sticker-lightbox__close:focus-visible {
@@ -176,7 +176,7 @@
 .sticker-lightbox__counter {
   font-family: var(--font-family--brand-body);
   font-size: var(--font-size-xs);
-  color: rgb(255 255 255 / 50%);
+  color: rgb(246 242 235 / 50%);
 }
 
 /* ── Reduced motion ── */

@@ -13,7 +13,7 @@
   transform: translateX(-50%);
   width: min(72rem, calc(100vw - 2rem));
   padding: 0;
-  background: rgb(255 255 255 / 97%);
+  background: rgb(246 242 235 / 97%);
   backdrop-filter: blur(20px);
   border: 1px solid var(--color-gray-200);
   border-radius: var(--radius-lg);
@@ -26,10 +26,10 @@
 }
 
 .dark .mega-menu {
-  background: rgb(15 15 15 / 96%);
-  border-color: rgb(255 255 255 / 8%);
-  box-shadow: 0 12px var(--spacing-2xl) rgb(0 0 0 / 60%),
-              0 0 1px rgb(255 255 255 / 6%);
+  background: var(--rgb-atomic-black-96);
+  border-color: rgb(246 242 235 / 8%);
+  box-shadow: 0 12px var(--spacing-2xl) rgb(11 11 16 / 60%),
+              0 0 1px rgb(246 242 235 / 6%);
 }
 
 /* ── Portfolio variant ── */
@@ -161,7 +161,7 @@
 }
 
 .dark .mega-menu__col + .mega-menu__col {
-  border-left-color: rgb(255 255 255 / 6%);
+  border-left-color: rgb(246 242 235 / 6%);
 }
 
 /* Column heading */
@@ -199,7 +199,7 @@
 }
 
 .dark .mega-menu__featured-btn {
-  border-color: rgb(255 255 255 / 8%);
+  border-color: rgb(246 242 235 / 8%);
 }
 
 /* Portfolio hover: green-cyan neon glow */
@@ -462,7 +462,7 @@
 }
 
 .dark .mega-menu__recent-thumb {
-  border-color: rgb(255 255 255 / 6%);
+  border-color: rgb(246 242 235 / 6%);
 }
 
 .mega-menu__recent-link:hover .mega-menu__recent-thumb {
@@ -627,11 +627,11 @@
 }
 
 .mega-menu__cat-link:hover {
-  background: rgb(255 255 255 / 6%);
+  background: rgb(246 242 235 / 6%);
 }
 
 .dark .mega-menu__cat-link:hover {
-  background: rgb(255 255 255 / 4%);
+  background: rgb(246 242 235 / 4%);
 }
 
 .mega-menu__cat-link:focus-visible {
@@ -689,7 +689,7 @@
 }
 
 .dark .mega-menu__cat-count {
-  background: rgb(255 255 255 / 6%);
+  background: rgb(246 242 235 / 6%);
   color: var(--color-gray-500);
 }
 

@@ -1,9 +1,9 @@
 # Phase C Polish: Final Refinements
 
-**Specification**: 004 - Book Website Navigation Routing & SEO Enforcement  
-**Phase**: C (Optional Polish)  
-**Branch**: `feat/spec-004-phase-c-polish`  
-**Base**: `main` (ead4d46 — Phase 2a Admin UI Foundation)  
+**Specification**: 004 - Book Website Navigation Routing & SEO Enforcement
+**Phase**: C (Optional Polish)
+**Branch**: `feat/spec-004-phase-c-polish`
+**Base**: `main` (ead4d46 — Phase 2a Admin UI Foundation)
 **Status**: 🚀 Ready to Start
 
 ---
@@ -23,12 +23,16 @@ Final refinements before production deployment across three domains:
 ### Target Breakpoints
 
 | Breakpoint | Device | Width | Focus |
+
 |------------|--------|-------|-------|
 | **XS** | Mobile (old) | 320px | Text readability, touch targets |
+
 | **SM** | Mobile (modern) | 375px | iOS viewport, single column |
 | **MD** | Tablet portrait | 768px | Two-column layouts (HeaderV2 breakpoint) |
+
 | **LG** | Tablet landscape | 1024px | Three-column potential |
 | **XL** | Desktop | 1280px | Full-width layouts |
+
 | **2XL** | Large desktop | 1920px+ | Whitespace management |
 
 ### Key Components to Validate
@@ -60,18 +64,23 @@ Final refinements before production deployment across three domains:
 ### Core Web Vitals (CWV) Targets
 
 | Metric | Target | Current | Status |
+
 |--------|--------|---------|--------|
 | **LCP** (Largest Contentful Paint) | ≤ 2.5s | TBD | 🔵 To measure |
+
 | **CLS** (Cumulative Layout Shift) | ≤ 0.1 | TBD | 🔵 To measure |
 | **INP** (Interaction to Next Paint) | ≤ 200ms | TBD | 🔵 To measure |
 
 ### Build Metrics
 
 | Metric | Baseline | Target | Current |
+
 |--------|----------|--------|---------|
 | Build time | — | < 5s | **3.04s** ✅ |
+
 | Bundle size (index.js) | — | < 500kb | **622.37 kB** ⚠️ |
 | Gzip size (index.js) | — | < 200kb | **199.47 kB** ✅ |
+
 | Test suite | — | < 20s | **~13.35s** ✅ |
 
 ### Performance Validation Checklist
@@ -106,12 +115,16 @@ Level AAA (highest conformance) across:
 ### Key Components to Audit
 
 | Component | Priority | Status | Notes |
+
 |-----------|----------|--------|-------|
 | HeaderV2 (navigation) | 🔴 P1 | TBD | 8-item menu, focus indicators |
+
 | ReaderAccessForm | 🔴 P1 | TBD | Form labels, error messages |
 | EbookPage (content) | 🔴 P1 | TBD | Chapter headings, link contrast |
+
 | Design tokens (colors) | 🔴 P1 | TBD | Palette contrast (9-color baseline) |
 | NewsletterPage | 🟡 P2 | TBD | Form similar to reader access |
+
 | BookSite cards | 🟡 P2 | TBD | Card grid, touch interaction |
 | StyleGuidePage | 🟡 P2 | TBD | Design system documentation |
 
@@ -130,8 +143,8 @@ Level AAA (highest conformance) across:
 
 ### A11y Testing Strategy
 
-**Automated**: axe-core (Playwright integration) — fast, broad coverage  
-**Manual**: Keyboard + screen reader testing — edge cases, semantic accuracy  
+**Automated**: axe-core (Playwright integration) — fast, broad coverage
+**Manual**: Keyboard + screen reader testing — edge cases, semantic accuracy
 **Contract**: WCAG 2.2 AAA reference (`wcag-2.2-aaa-checklist.md`)
 
 ### Evidence Location
@@ -193,8 +206,10 @@ Level AAA (highest conformance) across:
 ## Success Criteria
 
 | Domain | Criterion | Metric |
+
 |--------|-----------|--------|
 | **Responsive** | All breakpoints render without horizontal scroll | 6/6 breakpoints ✅ |
+
 | **Performance** | Lighthouse score (mobile) ≥ 85 | Score ≥ 85 |
 | **A11y** | WCAG 2.2 AAA compliance | 0 critical, ≤ 3 minor findings |
 
@@ -202,8 +217,8 @@ Level AAA (highest conformance) across:
 
 ## Git Strategy
 
-**Branch**: `feat/spec-004-phase-c-polish` (created)  
-**Commits**: One per domain (C1 Responsive, C2 Performance, C3 A11y)  
+**Branch**: `feat/spec-004-phase-c-polish` (created)
+**Commits**: One per domain (C1 Responsive, C2 Performance, C3 A11y)
 **PR**: Draft PR when ready, mark ready for review upon completion
 
 **Commit Format**:
@@ -216,8 +231,7 @@ git commit -m "Phase C: Domain 1 - Responsive Design Validation
 
 Tests: tests/e2e/responsive-design.spec.ts
 Evidence: exports/responsive-design-report.md"
-```
-
+```text
 ---
 
 ## Next Steps
@@ -232,7 +246,7 @@ Evidence: exports/responsive-design-report.md"
 
 **Work Summary** (2.5 hours invested):
 - ✅ Created comprehensive Playwright test suite (6 breakpoints, 6 test domains)
-- ✅ Fixed `body::before` using `width: 100vw` → `inset: 0` 
+- ✅ Fixed `body::before` using `width: 100vw` → `inset: 0`
 - ✅ Fixed hero decorative elements (50vw/60vw/40vw → %)
 - ✅ Fixed sitemap gradient line (100vw → inset positioning)
 - ✅ Added global `box-sizing: border-box` for padding containment
@@ -292,8 +306,8 @@ Evidence: exports/responsive-design-report.md"
 
 ## Phase C2b: Performance Optimization — COMPLETE ✅
 
-**Scope**: Code-splitting for large pages  
-**Effort**: 2 hours  
+**Scope**: Code-splitting for large pages
+**Effort**: 2 hours
 **Result**: Main bundle 622 KB → 345 KB (44% reduction, 277 KB saved)
 
 **Implementation**:
@@ -313,5 +327,5 @@ Evidence: exports/responsive-design-report.md"
 - Image optimization (lazy-load, WebP)
 - Tree-shaking verification
 
-**Last Updated**: 2026-12-02 17:45 UTC  
+**Last Updated**: 2026-12-02 17:45 UTC
 **Status**: Phase C2b Complete → Phase C3 Ready to Start

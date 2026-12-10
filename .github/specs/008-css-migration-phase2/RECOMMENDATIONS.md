@@ -1,8 +1,8 @@
 # Specification 008: Recommendations Summary
 
-**Date:** 2026-12-09  
-**Prepared by:** Claude Haiku 4.5  
-**For:** Ash Shaw (product/design decision)  
+**Date:** 2026-12-09
+**Prepared by:** Claude Haiku 4.5
+**For:** Ash Shaw (product/design decision)
 **Status:** 🟡 Awaiting Approval on Scope
 
 ---
@@ -37,8 +37,8 @@ Spec 008 (CSS Migration & Page Design Alignment - Phase 2) requires a **signific
 
 **Scope:** 15 primary pages (home, about, contact, 5 legal, journal, events, etc.)
 
-**Effort:** 110–125 hours  
-**Timeline:** 4–5 weeks (Dec 10, 2026 – Jan 15, 2027)  
+**Effort:** 110–125 hours
+**Timeline:** 4–5 weeks (Dec 10, 2026 – Jan 15, 2027)
 **Cost:** Fits within Q1 2027 roadmap
 
 **Workstreams:**
@@ -47,8 +47,8 @@ Spec 008 (CSS Migration & Page Design Alignment - Phase 2) requires a **signific
 - M2.3: Tier 1 Page Updates (40–50h) → 15 primary pages with new CSS
 - M2.4: Integration & QA (8–10h) → Cross-page consistency, theme testing, performance audit
 
-**Risk:** Low (focused scope, proven architecture)  
-**Parallelization:** Yes (M2.1 & M2.2 in parallel; M2.3 by page group)  
+**Risk:** Low (focused scope, proven architecture)
+**Parallelization:** Yes (M2.1 & M2.2 in parallel; M2.3 by page group)
 **Release Readiness:** Complete for Feb 1, 2027 (Spec 005 Reader Access launch)
 
 **Recommendation:** ✅ **START HERE** — This is a confident, achievable scope that modernizes the entire primary user journey without overcommitting.
@@ -59,8 +59,8 @@ Spec 008 (CSS Migration & Page Design Alignment - Phase 2) requires a **signific
 
 **Scope:** 40+ pages (Tier 1 + all blog, portfolio, podcast, video, event archive pages)
 
-**Effort:** 135–155 hours  
-**Timeline:** 6–7 weeks (Dec 10, 2026 – Feb 1, 2027)  
+**Effort:** 135–155 hours
+**Timeline:** 6–7 weeks (Dec 10, 2026 – Feb 1, 2027)
 **Cost:** Extends Q1; competes with Spec 005 (Reader Access)
 
 **Workstreams:**
@@ -69,8 +69,8 @@ Spec 008 (CSS Migration & Page Design Alignment - Phase 2) requires a **signific
 - M2.3: Full Site Updates (60–80h) → Tier 1 + Tier 2 pages (longer, parallelized by content type)
 - M2.4: Integration & QA (10–15h) → Comprehensive cross-site validation
 
-**Risk:** Medium (scope compression, timeline pressure)  
-**Parallelization:** Yes (but heavier coordination needed)  
+**Risk:** Medium (scope compression, timeline pressure)
+**Parallelization:** Yes (but heavier coordination needed)
 **Release Readiness:** Complete CSS migration across entire site by Feb 1
 
 **When to Choose:** Only if brand consistency across ALL pages is a business requirement before Feb launch.
@@ -79,14 +79,14 @@ Spec 008 (CSS Migration & Page Design Alignment - Phase 2) requires a **signific
 
 ### Option C: Phased Approach (Staged)
 
-**Phase 2a (Dec 10 – Jan 15):** Tier 1 only (Option A)  
+**Phase 2a (Dec 10 – Jan 15):** Tier 1 only (Option A)
 **Phase 2b (Jan 16 – Feb 15):** Tier 2 secondary pages (parallel with Spec 005 Reader Access)
 
-**Effort:** 110–125h (Phase 2a) + 25–30h (Phase 2b)  
-**Timeline:** 7–8 weeks total (split across two phases)  
+**Effort:** 110–125h (Phase 2a) + 25–30h (Phase 2b)
+**Timeline:** 7–8 weeks total (split across two phases)
 **Cost:** Spreads effort; allows prioritization
 
-**Benefit:** De-risks Phase 2a; allows Tier 2 decision based on Phase 2a success  
+**Benefit:** De-risks Phase 2a; allows Tier 2 decision based on Phase 2a success
 **When to Choose:** If you want to validate token migration patterns on Tier 1 before committing to Tier 2.
 
 ---
@@ -96,28 +96,36 @@ Spec 008 (CSS Migration & Page Design Alignment - Phase 2) requires a **signific
 ### Critical Questions (Resolved)
 
 | # | Question | Resolution | Status |
+
 |---|----------|-----------|--------|
 | **Q1** | Legal content source & timeline? | Pages already exist; M2.2 = UPDATE not CREATE | ✅ |
+
 | **Q2** | CSS tooling (PostCSS/Tailwind/Emotion)? | SCSS + CSS variables (confirmed in codebase) | ✅ |
 | **Q3** | "5 pages" scope accurate? | No; 80+ pages exist; Tier 1 = 15 primary pages | ✅ |
 
 ### High-Priority Questions (Resolved)
 
 | # | Question | Resolution | Status |
+
 |---|----------|-----------|--------|
 | **Q4** | WCAG AA vs AAA? | AA mandatory; AAA aspirational | ✅ |
+
 | **Q6** | Theme support mandatory? | Yes; already implemented (data-theme attribute) | ✅ |
 | **Q7** | Component library scope? | MUI overrides in scope (~4–5h of M2.1) | ✅ |
 
 ### Low-Priority Questions (Resolved)
 
 | # | Question | Resolution | Status |
+
 |---|----------|-----------|--------|
 | **Q5** | Performance baseline? | Current metrics baseline; <10% regression acceptable | ✅ |
+
 | **Q8** | Responsive breakpoints? | 320px, 768px, 1024px, 1366px (+ print styles) | ✅ |
 | **Q9** | Merge strategy? | Single PR per workstream (M2.1 → M2.2 → M2.3 → M2.4) | ✅ |
+
 | **Q10** | Figma sync? | Out-of-scope Phase 2; Phase 3+ work | ✅ |
 | **Q11** | Testing coverage? | Existing 1169 tests + Lighthouse CI checks | ✅ |
+
 | **Q12** | Error pages? | Include 404/500 as part of Tier 1 | ✅ |
 
 ---
@@ -186,12 +194,16 @@ Spec 008 (CSS Migration & Page Design Alignment - Phase 2) requires a **signific
 ## Recommendation Summary
 
 | Aspect | Recommendation | Confidence |
+
 |--------|---|---|
 | **Proceed with Spec 008?** | ✅ Yes | 95% |
+
 | **Scope (A/B/C)?** | ✅ Option A (Tier 1) | 90% |
 | **Timeline (4–5 weeks)?** | ✅ Yes | 85% |
+
 | **CSS Architecture ready?** | ✅ Yes (SCSS + tokens confirmed) | 100% |
 | **Legal pages UPDATE vs. CREATE?** | ✅ UPDATE existing | 100% |
+
 | **Can start Dec 10?** | ✅ Yes (pending your scope approval) | 95% |
 
 ---
@@ -204,8 +216,8 @@ If you need clarification on any finding, decision, or recommendation, the detai
 
 ---
 
-**Prepared by:** Claude Haiku 4.5  
-**Branch:** `feat/spec-008-css-migration-phase2`  
+**Prepared by:** Claude Haiku 4.5
+**Branch:** `feat/spec-008-css-migration-phase2`
 **Status:** 🟡 Awaiting Your Scope Approval (D1–D3)
 
 **Ready to proceed?** Reply with:

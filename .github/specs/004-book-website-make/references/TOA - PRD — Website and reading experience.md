@@ -471,7 +471,7 @@ These historical findings are retained as evidence. References to manuscript com
 
 **Findings**
 
-* Source inspection counted 37 Markdown files under `content/book/`, while the loader eagerly targets `/src/content/book/**/*.md`, absent in the inspected source tree. File count does not establish complete, loadable or publication-approved manuscript coverage; this mismatch was not runtime-tested.
+_ Source inspection counted 37 Markdown files under `content/book/`, while the loader eagerly targets `/src/content/book/__/_.md`, absent in the inspected source tree. File count does not establish complete, loadable or publication-approved manuscript coverage; this mismatch was not runtime-tested.
 * An approved publication manifest, canonical source/order, page and asset inventory, rights clearance and editorial sign-off remain missing. Existing chapter records are not substitutes for publication approval.
 * WCAG 2.2 AAA is the repository target, not evidence of compliance. The Playwright configuration offers candidate desktop Chromium/Firefox/WebKit and Pixel 5/iPhone 12 emulation; it does not approve a support matrix or demonstrate real-device or assistive-technology coverage.
 * Visual/design acceptance, supported environments, validation ownership and publication/release approvals remain unconfirmed. No acceptance criteria are marked passed by this review.

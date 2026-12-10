@@ -36,14 +36,12 @@ Before you start coding, read through this quick overview:
 cd /home/user/ThisOneTimeOnAcidCom
 npm test                    # Run baseline tests
 # Should show: ✅ 1169 tests passing
-```
-
+```text
 **Terminal 2: Use this for work**
 ```bash
 cd /home/user/ThisOneTimeOnAcidCom
 # You'll do all work here
-```
-
+```text
 **Editor:** Open the repo in your editor
 - Focus files:
   - `src/styles/*.scss` (design tokens)
@@ -61,13 +59,11 @@ git branch
 git status
 # Should show: On branch feat/spec-008-css-migration-phase2
 #              working tree clean
-```
-
+```text
 If you're not on the branch:
 ```bash
 git checkout feat/spec-008-css-migration-phase2
-```
-
+```text
 ---
 
 ## Task 1.1: CSS Audit (4–5 hours)
@@ -88,9 +84,8 @@ You're doing a **read-only audit**. Don't change anything yet. Just observe and 
 
 **Run this command:**
 ```bash
-find src -name "*.css" -o -name "*.scss" | sort
-```
-
+| find src -name "_.css" -o -name "_.scss" | sort |
+```text
 **Copy the output.** You'll analyze these files.
 
 **Expected output (~15–25 files):**
@@ -105,8 +100,7 @@ src/styles/global.css
 src/pages/EbookPage.css
 src/pages/NewsletterPage.css
 ... (etc)
-```
-
+```text
 ---
 
 ### Step 2: Categorize CSS Files (1 hour)
@@ -114,10 +108,13 @@ src/pages/NewsletterPage.css
 Create a simple table in your notes (or in `.github/reports/CSS-AUDIT-REPORT.md`):
 
 | File | Type | Purpose | Has Tokens? | Notes |
+
 |------|------|---------|------------|-------|
 | `src/styles/global.css` | Global | Base styles | Partial | Mix of tokens + hex |
+
 | `src/styles/_design-tokens.scss` | Tokens | CSS variables | Yes | 116 variables |
 | `src/pages/EbookPage.css` | Page | Page-specific | No | All hardcoded |
+
 | (etc) | | | | |
 
 **Types:**
@@ -158,8 +155,7 @@ Example 3: .button { padding: 16px 24px; }
   → Should be: var(--spacing-4) var(--spacing-6)
 
 (etc)
-```
-
+```text
 ---
 
 ### Step 4: Identify Edge Cases & Gotchas (1 hour)
@@ -180,8 +176,7 @@ GOTCHA: MUI theme customization
 File: src/styles/mui-theme.js (or wherever)
 Issue: MUI uses JS object, not CSS variables
 Solution: Extract color values → map to tokens → update theme object
-```
-
+```text
 ---
 
 ### Step 5: Create Audit Report (30 min)
@@ -217,8 +212,7 @@ Create file: `.github/reports/CSS-AUDIT-REPORT.md`
 - Create migration guide (Task 1.2)
 - Update global styles (Task 1.3)
 - Migrate component styles (Task 1.4)
-```
-
+```text
 ---
 
 ## Task 2.1: Legal Pages Audit (Parallel, 2–3 hours)
@@ -232,8 +226,7 @@ src/app/components/pages/book-site/TermsPage.tsx
 src/app/components/pages/legal/PrivacyPolicy.tsx
 src/app/components/pages/legal/TermsAndConditions.tsx
 src/app/components/pages/legal/AccessibilityStatementPage.tsx
-```
-
+```text
 **Quick checklist:**
 - [ ] All 5 pages load without errors
 - [ ] Current styling approach documented (inline styles? CSS modules? theme?)
@@ -252,8 +245,7 @@ src/app/components/pages/legal/AccessibilityStatementPage.tsx
 ```bash
 npm test
 # Should still show: ✅ 1169 tests passing
-```
-
+```text
 **Step 2: Commit Your Audit Documents**
 ```bash
 git add .github/reports/CSS-AUDIT-REPORT.md
@@ -269,8 +261,7 @@ Task 1.1 + 2.1 complete:
 
 Co-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01CADHZeKo8qB43aGYRYzhrY"
-```
-
+```text
 **Step 3: Weekly Checkpoint Note**
 ```bash
 Week 1 (Dec 10-16): Phase 1 Foundation
@@ -285,8 +276,7 @@ Next (Dec 11-15):
   - Update global styles
   - Migrate component styles
   - Validate everything
-```
-
+```text
 ---
 
 ## Tomorrow (Dec 11)
@@ -328,7 +318,7 @@ Next (Dec 11-15):
 - Revert: `git checkout -- .` (if you need to start fresh)
 
 **Can't find CSS files?**
-- Run: `find src -name "*.css" -o -name "*.scss" | head -20`
+| - Run: `find src -name "_.css" -o -name "_.scss" | head -20` |
 - Or: Search in editor (Ctrl+Shift+F) for `color:` or `background:`
 
 **Confused about a pattern?**
