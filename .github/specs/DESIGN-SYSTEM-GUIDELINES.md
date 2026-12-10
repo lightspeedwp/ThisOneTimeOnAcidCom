@@ -67,7 +67,7 @@ Semantic names describe **purpose** (accent, background, text) not **appearance*
 
 #### Category (Required)
 
-**Describes what type of token:**
+**Describes what type of design token this is:**
 
 | Category | Use Cases | Examples |
 |----------|-----------|----------|
