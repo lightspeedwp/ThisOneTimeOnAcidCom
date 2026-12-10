@@ -11,7 +11,7 @@
   top: 3.5rem;
   right: 1rem;
   width: min(22rem, calc(100vw - 2rem));
-  background: rgb(255 255 255 / 97%);
+  background: rgb(246 242 235 / 97%);
   backdrop-filter: blur(20px);
   border: 1px solid var(--color-gray-200);
   border-radius: var(--radius-lg);
@@ -25,9 +25,9 @@
 
 .dark .contact-mini {
   background: rgb(15 15 15 / 96%);
-  border-color: rgb(255 255 255 / 8%);
-  box-shadow: 0 12px var(--spacing-2xl) rgb(0 0 0 / 60%),
-              0 0 1px rgb(255 255 255 / 6%);
+  border-color: rgb(246 242 235 / 8%);
+  box-shadow: 0 12px var(--spacing-2xl) rgb(11 11 16 / 60%),
+              0 0 1px rgb(246 242 235 / 6%);
 }
 
 /* ══════════════════════════════════════
@@ -75,9 +75,9 @@
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
-    border-color: rgb(255 255 255 / 8%);
-    box-shadow: 0 12px var(--spacing-2xl) rgb(0 0 0 / 60%),
-                0 0 1px rgb(255 255 255 / 6%);
+    border-color: rgb(246 242 235 / 8%);
+    box-shadow: 0 12px var(--spacing-2xl) rgb(11 11 16 / 60%),
+                0 0 1px rgb(246 242 235 / 6%);
   }
 }
 
@@ -221,7 +221,7 @@
 }
 
 .dark .contact-mini__divider {
-  background: rgb(255 255 255 / 6%);
+  background: rgb(246 242 235 / 6%);
 }
 
 /* ══════════════════════════════════════

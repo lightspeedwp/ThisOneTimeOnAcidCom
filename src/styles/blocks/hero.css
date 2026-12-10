@@ -493,11 +493,11 @@
   box-shadow: var(--shadow-2xl);
   transition: all 0.3s ease;
   cursor: pointer;
-  border: var(--spacing-xs) solid #fff;
+  border: var(--spacing-xs) solid var(--color-warm-cream);
 }
 
 .dark .hero__mosaic-image {
-  border-color: rgb(255 255 255 / 10%);
+  border-color: rgb(246 242 235 / 10%);
 }
 
 .hero__mosaic-image:hover {

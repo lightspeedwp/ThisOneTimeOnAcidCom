@@ -60,7 +60,7 @@ Check what stylelint is already doing:
 
 ```bash
 npm run lint:css:check
-```
+```text
 
 Expected: Passes (since Spec 008 set it up). This is the baseline.
 
@@ -76,7 +76,7 @@ css-tokens:
   skip: merge
   description: 'Enforce CSS/SCSS token compliance'
   stage_fixed: true
-```
+```text
 
 **To enable it:** No changes needed—Lefthook is already integrated via `npm run postinstall`. The hook will:
 - Run stylelint on staged CSS/SCSS files only (prevents blocking docs-only commits)
@@ -88,7 +88,7 @@ Verify Lefthook is active:
 ```bash
 npx lefthook install
 npx lefthook list
-```
+```text
 
 #### **Step 3: Verify Token Enforcement** (15 min)
 
@@ -110,7 +110,7 @@ rm src/styles/test-violation.scss
 
 # Verify Lefthook configuration
 npx lefthook list
-```
+```text
 
 #### **Step 4: Document the Bypass Policy** (10 min)
 
@@ -125,7 +125,7 @@ Pre-commit hooks block commits with CSS token violations. In emergencies only, y
 
 ```bash
 git commit --no-verify
-```
+```text
 
 **Use cases (rare):**
 - Production hotfix that must ship without refactoring
@@ -142,7 +142,7 @@ git commit --no-verify
 Commits with `--no-verify` are visible in `git log`:
 ```bash
 git log --oneline --grep="no-verify"
-```
+```text
 
 This creates an audit trail. Excessive bypasses trigger team review.
 
@@ -167,7 +167,7 @@ Pre-commit hooks block commits with CSS token violations via Lefthook. In emerge
 
 ```bash
 git commit --no-verify
-```
+```text
 
 **Use cases (rare):**
 - Production hotfix that must ship without refactoring
@@ -184,7 +184,7 @@ git commit --no-verify
 Commits with `--no-verify` can be found in git history:
 ```bash
 git log --all --oneline | grep -i "no-verify"
-```
+```text
 
 Excessive bypasses should trigger team review.
 
@@ -261,7 +261,7 @@ npm --version           # v9+
 
 # Verify stylelint installed
 npm run lint:css:check  # Should pass
-```
+```text
 
 ---
 

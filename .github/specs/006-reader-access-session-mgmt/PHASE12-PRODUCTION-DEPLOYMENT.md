@@ -84,7 +84,7 @@ Phase 12 is the final production deployment phase for Spec 006 Reader Access Ses
 
 **Blue-Green Deployment Strategy**
 
-```
+```text
 Current State (Blue):
 ├── Netlify Functions (prod-v1)
 ├── Netlify Blobs (session-store-v1)
@@ -99,7 +99,7 @@ Traffic Switch:
 ├── 10% → Green (5 min)
 ├── 50% → Green (15 min)
 └── 100% → Green (30 min)
-```
+```text
 
 **Deployment Timeline (8-hour window, 2-5 PM UTC)**
 
@@ -220,7 +220,7 @@ Traffic Switch:
 
 ### Automatic Rollback Triggers
 
-```
+```text
 IF any of these conditions occur:
   - Error rate > 1% for 5 minutes
   - Latency p95 > 500ms for 5 minutes
@@ -228,7 +228,7 @@ IF any of these conditions occur:
   - Security alert triggered
   - Customer complaints spike
 THEN immediately rollback to Blue
-```
+```text
 
 ### Manual Rollback Steps
 
@@ -261,31 +261,31 @@ THEN immediately rollback to Blue
 ### Critical Metrics
 
 **Session Operations**
-```
+```text
 - Session creation latency (p50, p95, p99)
 - Session validation latency (p50, p95, p99)
 - Session renewal latency (p50, p95, p99)
 - Error rates by endpoint
 - Database connection pool usage
-```
+```text
 
 **Infrastructure Health**
-```
+```text
 - Netlify Functions CPU/memory
 - Netlify Blobs request latency
 - Network connectivity
 - Database replication lag
 - Backup status
-```
+```text
 
 **Security Metrics**
-```
+```text
 - Failed authentication attempts
 - Suspicious API patterns
 - Rate limit violations
 - SSL certificate expiry
 - Audit log entries
-```
+```text
 
 ### Alert Configuration
 

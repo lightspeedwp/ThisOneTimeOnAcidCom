@@ -49,7 +49,7 @@ Frontend Layer:
     ├── useTheme.ts                  (Theme preference)
     ├── useReadingProgress.ts        (Last-read chapter tracking)
     └── useAnalytics.ts              (Event tracking)
-```
+```text
 
 ### Backend Layer
 
@@ -69,7 +69,7 @@ Backend (Netlify Functions):
     ├── mailgun-client.ts            (Email service client)
     ├── email-templates.ts           (Email HTML generators)
     └── response-handler.ts          (Standardized API responses)
-```
+```text
 
 ### Data Storage
 
@@ -85,7 +85,7 @@ localStorage (Client):
 ├── toa_reading_progress            (Last-read chapter)
 ├── toa_theme                       (Light/dark preference)
 └── toa_analytics_queue             (Queued analytics events)
-```
+```text
 
 ---
 
@@ -109,7 +109,7 @@ localStorage (Client):
 
 const sessionToken = crypto.randomBytes(32).toString('hex');
 const expiresAt = Date.now() + (30 * 24 * 60 * 60 * 1000); // 30 days
-```
+```text
 
 ### Email Verification Flow
 
@@ -143,7 +143,7 @@ const expiresAt = Date.now() + (30 * 24 * 60 * 60 * 1000); // 30 days
 useBookmarks()     // Add/remove chapters, check bookmarked status
 useTheme()         // Toggle light/dark, persist preference
 useReadingProgress() // Track last-read chapter per session
-```
+```text
 
 ---
 
@@ -162,7 +162,7 @@ trackThemeChanged()        // Dark/light mode toggled
 trackNewsletterSignup()    // Newsletter form submitted
 trackReadTheDraftSignup()  // Ebook access form submitted
 trackEbookAccess()         // Reader verified + gained access
-```
+```text
 
 ### Production Analytics Setup
 
@@ -177,7 +177,7 @@ await fetch('/api/analytics', {
 
 // Option 2: Third-party service (Segment, Mixpanel, etc)
 // Option 3: Google Analytics 4 via gtag
-```
+```text
 
 ---
 
@@ -216,7 +216,7 @@ await fetch('/api/analytics', {
 2. Open in incognito window
 3. Verify redirect to /read-the-draft?ref=chapter-3
 4. Sign up and verify → Redirect to /ebook (all chapters, not just 3)
-```
+```text
 
 ### Production Deployment
 
@@ -268,7 +268,7 @@ export default function MyPage() {
 
   return <div>{/* ... */}</div>;
 }
-```
+```text
 
 ### Extending Reader State
 
@@ -292,7 +292,7 @@ export function useNotes() {
   }
   return { addNote, getNotes: storage.getNotes };
 }
-```
+```text
 
 ---
 
@@ -350,7 +350,7 @@ npm test -- useReadingProgress.test.ts
 npx playwright test tests/e2e/newsletter-flow.spec.ts
 npx playwright test tests/e2e/ebook-flow.spec.ts
 npx playwright test tests/e2e/sharing.spec.ts
-```
+```text
 
 ### Responsive Design Testing (T052)
 
@@ -385,7 +385,7 @@ Theme Toggle:       <100ms (instant appearance)
 Verification Email: <60 seconds from submit to inbox
 Mobile FCP:         <2 seconds
 Mobile LCP:         <3 seconds
-```
+```text
 
 ### Optimization Techniques
 

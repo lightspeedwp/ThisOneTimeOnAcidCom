@@ -83,14 +83,14 @@
 .archive-filters__chip--active {
   background: var(--color-cyberpunk-purple);
   border-color: var(--color-cyberpunk-purple);
-  color: #fff;
+  color: var(--color-warm-cream);
   box-shadow: 0 0 12px rgb(190 0 254 / 30%);
 }
 
 .archive-filters__chip--active:hover {
   background: #a800de;
   border-color: #a800de;
-  color: #fff;
+  color: var(--color-warm-cream);
   box-shadow: 0 0 var(--spacing-md) rgb(190 0 254 / 40%);
 }
 
@@ -114,7 +114,7 @@
 .dark .archive-filters__chip--active {
   background: var(--color-cyberpunk-purple);
   border-color: var(--color-cyberpunk-purple);
-  color: #fff;
+  color: var(--color-warm-cream);
   box-shadow: 0 0 var(--spacing-md) rgb(190 0 254 / 50%);
 }
 
@@ -211,7 +211,7 @@
 
 .archive-filters__clear-btn:hover {
   background: var(--color-neon-pink);
-  color: #fff;
+  color: var(--color-warm-cream);
   box-shadow: 0 0 12px rgb(255 16 240 / 30%);
 }
 
@@ -221,7 +221,7 @@
 
 .dark .archive-filters__clear-btn:hover {
   background: var(--color-neon-pink);
-  color: #fff;
+  color: var(--color-warm-cream);
   box-shadow: 0 0 var(--spacing-md) rgb(255 16 240 / 50%);
 }
 
@@ -365,7 +365,7 @@
 
 .archive-filters__mobile-trigger:hover {
   background: var(--color-cyberpunk-purple);
-  color: #fff;
+  color: var(--color-warm-cream);
   box-shadow: var(--shadow--neon-purple);
 }
 
@@ -470,7 +470,7 @@
 .archive-filters__overlay-chip--active {
   background: var(--color-cyberpunk-purple);
   border-color: var(--color-cyberpunk-purple);
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .dark .archive-filters__overlay-chip {
@@ -481,7 +481,7 @@
 .dark .archive-filters__overlay-chip--active {
   background: var(--color-cyberpunk-purple);
   border-color: var(--color-cyberpunk-purple);
-  color: #fff;
+  color: var(--color-warm-cream);
   box-shadow: 0 0 12px rgb(190 0 254 / 40%);
 }
 
@@ -504,7 +504,7 @@
   border: none;
   border-radius: var(--radius-full);
   background: var(--gradient--cyberpunk);
-  color: #fff;
+  color: var(--color-warm-cream);
   font-family: var(--font-family--brand-body);
   font-size: var(--font-size-sm);
   cursor: pointer;

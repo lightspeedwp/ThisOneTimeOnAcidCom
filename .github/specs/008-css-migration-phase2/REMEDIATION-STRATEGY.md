@@ -27,7 +27,7 @@ color: #FFF !important;
 
 /* AFTER */
 color: var(--color-warm-cream);
-```
+```text
 
 ---
 
@@ -45,7 +45,7 @@ color: #F6F2EB;
 
 /* AFTER */
 color: var(--color-warm-cream);
-```
+```text
 
 ---
 
@@ -66,7 +66,7 @@ color: var(--color-warm-cream);
 - `#1a1a1a` (not in palette)
 - `#000` (pure black)
 
-**Decision:** 
+**Decision:**
 - `#0F0F0F` → May be intentional (15,15,15 is NOT exactly deepest-dark 11,11,16)
 - Keep as-is for now; mark for review
 - `#000` and similar → Replace with `var(--color-deepest-dark)` if safe
@@ -94,7 +94,7 @@ background: rgb(255 255 255 / 96%);
 
 /* AFTER */
 background: var(--rgb-warm-cream-96);
-```
+```text
 
 ---
 
@@ -107,7 +107,7 @@ background: var(--rgb-warm-cream-96);
 - `rgb(15 15 15 / 90%)` → ⚠️ Same issue
 - `rgb(15 15 15 / 80%)` → ⚠️ Same issue
 
-**Decision:** 
+**Decision:**
 - If `rgb(0 0 0 / X%)` or `rgb(11 11 16 / X%)` → Use new RGB tokens ✅
 - If `rgb(15 15 15 / X%)` → Keep as-is or investigate if intentional
 
@@ -201,7 +201,7 @@ border-color: var(--color-deepest-dark);
 background: var(--rgb-warm-cream-96);
 color: var(--rgb-deepest-dark-50);
 text-shadow: 0 0 10px var(--rgb-accent-yellow-80);
-```
+```text
 
 ### SCSS/CSS Integration
 
@@ -215,7 +215,7 @@ background: rgb(255 255 255 / 90%);
 /* New way (tokens) */
 color: var(--color-warm-cream);
 background: var(--rgb-warm-cream-90);
-```
+```text
 
 ---
 

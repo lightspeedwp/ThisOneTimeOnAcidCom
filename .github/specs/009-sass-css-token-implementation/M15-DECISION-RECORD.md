@@ -106,7 +106,7 @@ function isVendorPrefixed(prop) {
 
 // In rules, skip vendor prefixes
 if (isVendorPrefixed(decl.prop)) return; // Don't check
-```
+```text
 
 #### CSS Modules & Dynamic Styles
 ```javascript
@@ -120,7 +120,7 @@ if (fileIsCSSModule(source)) {
 if (valueContainsInterpolation(value)) {
   // Allow ${var}, calc(), etc.
 }
-```
+```text
 
 #### Test Coverage
 - Unit tests for vendor prefix skipping

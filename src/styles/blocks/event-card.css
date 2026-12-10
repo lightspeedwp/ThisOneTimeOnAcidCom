@@ -17,8 +17,8 @@
 }
 
 .dark .event-card {
-  background: rgb(255 255 255 / 3%);
-  border-color: rgb(255 255 255 / 8%);
+  background: rgb(246 242 235 / 3%);
+  border-color: rgb(246 242 235 / 8%);
 }
 
 .event-card:hover {

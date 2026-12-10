@@ -43,16 +43,16 @@
 }
 
 .dark .blog-preview__nav-button {
-  background-color: rgb(255 255 255 / 10%);
-  border-color: rgb(255 255 255 / 20%);
-  color: #fff;
+  background-color: rgb(246 242 235 / 10%);
+  border-color: rgb(246 242 235 / 20%);
+  color: var(--color-warm-cream);
   box-shadow: none;
 }
 
 .blog-preview__nav-button:hover:not(:disabled) {
   background-color: var(--color-cyberpunk-purple);
   border-color: var(--color-cyberpunk-purple);
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .dark .blog-preview__nav-button:hover:not(:disabled) {
@@ -219,7 +219,7 @@
   inset: 12px 12px auto auto;
   z-index: 2;
   background: rgb(15 15 15 / 70%);
-  color: #fff;
+  color: var(--color-warm-cream);
   backdrop-filter: blur(var(--spacing-xs));
   margin-bottom: 0;
 }
@@ -287,7 +287,7 @@
 
 .dark .blog-preview__dot {
   border: none;
-  background-color: rgb(255 255 255 / 20%);
+  background-color: rgb(246 242 235 / 20%);
 }
 
 .blog-preview__dot--active {
@@ -305,7 +305,7 @@
 }
 
 .dark .blog-preview__dot--inactive:hover {
-  background-color: rgb(255 255 255 / 40%);
+  background-color: rgb(246 242 235 / 40%);
 }
 
 /* CTA Button Container */
