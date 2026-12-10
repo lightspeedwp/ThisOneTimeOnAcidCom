@@ -147,7 +147,7 @@ checkpoint and explicitly selects the next stage.
 
 On resumption, verify the current Make source again. A commit/push statement
 does not itself establish that Make and GitHub are synchronised.
-```txt
+```
 
 ## 3. Requirements and acceptance model
 
@@ -264,7 +264,7 @@ F. Proposed first bounded implementation stage.
 
 Stop without editing, executing tests, publishing or deploying.
 Do not issue the implementation-complete commit checkpoint.
-```txt
+```
 
 ## 5. Prompt 1 — navigation implementation proposal
 
@@ -364,7 +364,7 @@ and scrolling; report existing failures separately.
 
 After exact approval and bounded resumption authority, implement only this
 stage. Perform only authorised checks. Follow the manual GitHub checkpoint.
-```txt
+```
 
 ## 6. Prompt 2A — shared-theme reconciliation
 
@@ -446,7 +446,7 @@ be reported separately. Preserve the AAA target without claiming compliance.
 
 Implement only after exact mappings, affected files and scope are approved,
 with separate resumption authority. Stop at its own GitHub checkpoint.
-```txt
+```
 
 ## 7. Prompt 2B — existing style-guide refinement
 
@@ -513,7 +513,7 @@ Do not silently perform shared-theme repairs here.
 
 After exact stage approval, implement only approved sections.
 Report checks accurately and stop at the manual GitHub checkpoint.
-```txt
+```
 
 ## 8. Prompt 3A — podcast decisions and data contract
 
@@ -575,7 +575,7 @@ Return exact data-file changes only after source decisions are resolved.
 Implement approved data-contract work only within its own bounded stage.
 Do not simultaneously register routes or implement playback.
 Stop at the manual GitHub checkpoint.
-```txt
+```
 
 ## 9. Prompt 3B — podcast routing and archive/detail experience
 
@@ -630,7 +630,7 @@ Do not implement playback, add global navigation exposure, RSS, analytics,
 offline support or external platform links without separate approval.
 
 After exact approval, implement only this stage and stop at its checkpoint.
-```txt
+```
 
 ## 10. Prompt 3C — genuine accessible playback
 
@@ -688,7 +688,7 @@ directory submissions, analytics, providers or publication.
 Report real playback evidence separately from static inspection.
 If required playback verification is unavailable, report the blocker rather
 than claiming a successful player. Follow the manual GitHub checkpoint.
-```txt
+```
 
 ## 11. Sequencing, unresolved inputs and completion
 

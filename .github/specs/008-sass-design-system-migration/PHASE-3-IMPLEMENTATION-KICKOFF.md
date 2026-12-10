@@ -1,7 +1,7 @@
 # Spec 008 Phase 3: Implementation Kickoff
 
-**Branch:** `feat/spec-008-phase3-implementation`  
-**Start Date:** 2026-12-03  
+**Branch:** `feat/spec-008-phase3-implementation`
+**Start Date:** 2026-12-03
 **Status:** 🚀 In Progress
 
 ---
@@ -108,16 +108,22 @@ Phase 3 builds comprehensive developer experience around the token infrastructur
 ## 📊 Progress Tracking
 
 | Milestone | Task | Status | Notes |
+
 |-----------|------|--------|-------|
 | M3.1 | 1. Extract & Organize | 🔄 | Starting now |
+
 | M3.1 | 2. Color Catalog | ⏳ | After Task 1 |
 | M3.1 | 3. Spacing Catalog | ⏳ | After Task 2 |
+
 | M3.1 | 4. Typography Catalog | ⏳ | After Task 3 |
 | M3.1 | 5. Supporting Tokens | ⏳ | Week 2 |
+
 | M3.1 | 6. Naming Guide | ⏳ | Week 2 |
 | M3.1 | 7. Assemble Taxonomy | ⏳ | Week 2 |
+
 | M3.1 | 8. QA & Review | ⏳ | Week 2 |
 | M3.2 | IDE Integration | ⏳ | After M3.1 |
+
 | M3.3 | Developer Workflow | ⏳ | After M3.2 |
 | M3.4 | Migration Guide | ⏳ | After M3.3 |
 
@@ -151,5 +157,5 @@ Phase 3 builds comprehensive developer experience around the token infrastructur
 
 ---
 
-*Implementation started: 2026-12-03*  
-*Last Updated: 2026-12-03*
+_Implementation started: 2026-12-03_
+_Last Updated: 2026-12-03_

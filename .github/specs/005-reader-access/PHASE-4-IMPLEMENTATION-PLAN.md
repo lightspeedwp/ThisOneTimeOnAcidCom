@@ -1,7 +1,7 @@
 # Phase 4 Implementation Plan — Session Management
 
-**Phase**: 4 | **User Story**: 2 (Return, Renew & Sign Out)  
-**Tasks**: RA-T039–RA-T043 | **Date**: 2026-12-03  
+| **Phase**: 4 | **User Story**: 2 (Return, Renew & Sign Out) |
+| **Tasks**: RA-T039–RA-T043 | **Date**: 2026-12-03 |
 **Status**: Ready for implementation
 
 ---
@@ -22,10 +22,13 @@ Phase 4 implements session management for returning readers: checking session st
 ## Security Decisions
 
 | Decision | Rationale | Implementation |
+
 |----------|-----------|-----------------|
 | **Session Storage** | Netlify Blobs (locked in Phase 1) | Sessions stored as `reader_session:${sessionId}` JSON docs |
+
 | **Credential Format** | HttpOnly Secure cookie (RA-005) | Cookie name: `reader_session`, no email in payload |
 | **Renewal Ceiling** | No overall limit (RA-004, confirmed 2026-11-12) | Each fresh-code verification extends 30 days from now |
+
 | **Idempotent Delete** | Sign-out must be safe to retry | DELETE always returns 204, even if session already gone |
 | **Device Binding** | Session tied to device via fingerprint | Maintained from Phase 2; renewal preserves device ID |
 
@@ -34,7 +37,7 @@ Phase 4 implements session management for returning readers: checking session st
 ## Implementation Layers
 
 ### Layer 1: Contract Tests (RA-T039)
-**File**: `netlify/__tests__/reader-session.contract.test.ts` (60-80 lines)
+**File**: `netlify/**tests**/reader-session.contract.test.ts` (60-80 lines)
 
 ```typescript
 // Test scenarios:
@@ -44,7 +47,6 @@ Phase 4 implements session management for returning readers: checking session st
 // - DELETE /api/reader/session (already ended) → 204 (idempotent)
 // - Renewal: code verify on active session renews expiresAt forward 30 days
 ```text
-
 **Success Criteria**: 5/5 tests passing
 
 ---
@@ -71,7 +73,7 @@ Phase 4 implements session management for returning readers: checking session st
 **Lines Added**: ~20
 
 After successful code verification:
-- If session already exists (from cookie): 
+- If session already exists (from cookie):
   - Renew `expiresAt` to `now + 30 days`
   - Keep `sessionId` unchanged
   - Return 200 with renewed session
@@ -80,7 +82,7 @@ After successful code verification:
 
 **Key**: Renewal repeats indefinitely (no overall ceiling)
 
-**Success Criteria**: 
+**Success Criteria**:
 - Code verify on new device → creates session ✓
 - Code verify with active session → renews expiresAt ✓
 - Renewed session valid for new 30 days ✓
@@ -88,7 +90,7 @@ After successful code verification:
 ---
 
 ### Layer 3: UI Components (RA-T042)
-**Files**: 
+**Files**:
 - `src/app/components/pages/book-site/EbookReaderNav.tsx` (+40 lines)
 - `src/styles/blocks/reader-session-status.css` (new, ~70 lines)
 - `src/app/data/mock/reader-access.ts` (add session strings if missing)
@@ -138,12 +140,16 @@ After successful code verification:
 **6 Test Scenarios:**
 
 | Scenario | Purpose | Assertions |
+
 |----------|---------|-----------|
 | **Q-20** | Session created after code verify | Cookie set; GET session returns expiry |
+
 | **Q-21** | Session expiry displayed in UI | "Session expires in 28 days" shows |
 | **Q-22** | Renew session on fresh code (while active) | expiresAt extends 30 days forward |
+
 | **Q-23** | Sign-out redirects to form | DELETE succeeds; redirect to home |
 | **Q-24** | Sign-out clears cookie | After delete, GET session returns 401 |
+
 | **Q-25** | Mobile responsiveness | Session status readable at 375px; buttons ≥44px |
 
 **Setup**:
@@ -185,7 +191,7 @@ After successful code verification:
 3. `feat(reader): add session UI controls to reader nav` (RA-T042)
 4. `test(e2e): add session lifecycle e2e tests` (RA-T043)
 
-**PR Description**: 
+**PR Description**:
 - Links to spec 005
 - Summarizes 5 contract tests + 6 E2E scenarios
 - Notes: No breaking changes; backward-compatible with Phase 3

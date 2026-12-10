@@ -1,7 +1,7 @@
 # Tasks: TOA Media Library Phase 2 — Admin UI & Content Owner Workflows
 
-**Specification**: [spec-phase2.md](spec-phase2.md)  
-**Implementation Plan**: [plan-phase2.md](plan-phase2.md)  
+**Specification**: [spec-phase2.md](spec-phase2.md)
+**Implementation Plan**: [plan-phase2.md](plan-phase2.md)
 **Data Model**: [data-model.md](data-model.md)
 
 ---
@@ -15,7 +15,7 @@ Phase 2 delivers an authenticated admin dashboard for content owners (Ash Shaw) 
 - **Phase 2c (US2)**: Asset management, editing, retirement + server CRUD
 - **Phase 2d (Polish)**: Accessibility, error handling, performance, documentation
 
-**MVP Scope**: Complete Phase 2a + Phase 2b (US1) for a working upload interface  
+**MVP Scope**: Complete Phase 2a + Phase 2b (US1) for a working upload interface
 **Timeline**: 10–14 days (1–2 developers)
 
 ---
@@ -171,19 +171,19 @@ Phase 2 delivers an authenticated admin dashboard for content owners (Ash Shaw) 
 
 #### Tests
 
-- [ ] T019 Unit test AssetUploadForm in `src/admin/components/__tests__/AssetUploadForm.test.tsx`:
+- [ ] T019 Unit test AssetUploadForm in `src/admin/components/**tests**/AssetUploadForm.test.tsx`:
   - Test render with all required fields
   - Test file selection triggers validation
   - Test alt_text length validation (min 3, max 125 chars)
   - Test form submission calls useAssetUpload hook
   - Test error display on validation failure
 
-- [ ] T020 Unit test MetadataPreview in `src/admin/components/__tests__/MetadataPreview.test.tsx`:
+- [ ] T020 Unit test MetadataPreview in `src/admin/components/**tests**/MetadataPreview.test.tsx`:
   - Test rendering of all metadata fields
   - Test Edit/Publish/Cancel button behavior
   - Test read-only state (no field editing)
 
-- [ ] T021 Integration test upload workflow in `src/admin/__tests__/uploadFlow.test.tsx`:
+- [ ] T021 Integration test upload workflow in `src/admin/**tests**/uploadFlow.test.tsx`:
   - Fill form → click Preview → click Publish → verify POST to /api/media/upload
   - Test success path: asset created, redirect to detail view
   - Test duplicate path: HTTP 409 → DuplicateDialog shown → reuse option
@@ -271,26 +271,26 @@ Phase 2 delivers an authenticated admin dashboard for content owners (Ash Shaw) 
 
 #### Tests
 
-- [ ] T029 Unit test AssetBrowser in `src/admin/components/__tests__/AssetBrowser.test.tsx`:
+- [ ] T029 Unit test AssetBrowser in `src/admin/components/**tests**/AssetBrowser.test.tsx`:
   - Test render with asset list
   - Test pagination controls (previous/next, page size)
   - Test search filter
   - Test retired asset filter toggle
   - Test click row triggers selectAsset()
 
-- [ ] T030 Unit test AssetEditForm in `src/admin/components/__tests__/AssetEditForm.test.tsx`:
+- [ ] T030 Unit test AssetEditForm in `src/admin/components/**tests**/AssetEditForm.test.tsx`:
   - Test render with read-only immutable fields
   - Test editable mutable fields (usages, caption, credits, rights_notes)
   - Test validation on field change
   - Test Save button calls useAssetUpdate
   - Test Retire button shows RetirementConfirmation
 
-- [ ] T031 Integration test edit workflow in `src/admin/__tests__/editFlow.test.tsx`:
+- [ ] T031 Integration test edit workflow in `src/admin/**tests**/editFlow.test.tsx`:
   - Load asset list → click asset → edit caption and credits → click Save
   - Verify PATCH /api/media/{assetId} called with mutable fields
   - Verify list refreshes with updated metadata
 
-- [ ] T032 Integration test retirement workflow in `src/admin/__tests__/retireFlow.test.tsx`:
+- [ ] T032 Integration test retirement workflow in `src/admin/**tests**/retireFlow.test.tsx`:
   - Load asset list → click asset → click Retire
   - Verify RetirementConfirmation shown
   - Click Retire → verify DELETE /api/media/{assetId} called
@@ -418,31 +418,45 @@ Phase 2 delivers an authenticated admin dashboard for content owners (Ash Shaw) 
 
 ```text
 Phase 2a (T001–T012)
-    ↓
+```text
+↓
+```text
 [Foundation ready]
-    ↓
+```text
+↓
+```text
 Phase 2b (T013–T028) ← Server endpoints must be ready
-    ↓
+```text
+↓
+```text
 [US1 upload working]
-    ↓
+```text
+↓
+```text
 Phase 2b Tests (T019–T022)
-    ↓
+```text
+↓
+```text
 [US1 validated]
 ```text
-
 ### Full Implementation (All Phases)
 
 ```text
 Phase 2a (T001–T012)
-    ↓
+```text
+↓
+```text
 [Foundation ready]
-    ↓
+```text
+↓
+```text
 Phase 2b (T013–T028) ← Parallel client + server
 Phase 2c (T023–T033) ← Can start after Phase 2a
-    ↓
+```text
+↓
+```text
 Phase 2d (T034–T047) ← Can overlap with Phase 2c
 ```text
-
 ### Parallel Opportunities Within Phases
 
 **Phase 2a Setup** — All [P] marked tasks can run parallel:
@@ -511,18 +525,18 @@ Each user story (US1, US2) is independently testable after Phase 2a completes. O
 
 ## Task Format Validation Checklist
 
-✅ **Format**: All tasks follow `- [ ] [ID] [P?] [Story?] Description with file path`  
-✅ **IDs**: Sequential T001–T047, no gaps  
-✅ **Parallelizable**: [P] marked only for tasks with different files and no dependencies  
-✅ **Story Labels**: [US1] or [US2] for user story tasks; no label for setup/foundational/polish  
-✅ **File Paths**: Every task includes exact file path (src/admin/components/..., tests/e2e/..., etc.)  
-✅ **Checklist Boxes**: All tasks start with `- [ ]`  
-✅ **Independently Testable**: Each user story can be verified on its own after Phase 2a  
-✅ **MVP Scope**: Phase 2a + Phase 2b = working upload interface (minimum viable product)  
+✅ **Format**: All tasks follow `- [ ] [ID] [P?] [Story?] Description with file path`
+✅ **IDs**: Sequential T001–T047, no gaps
+✅ **Parallelizable**: [P] marked only for tasks with different files and no dependencies
+✅ **Story Labels**: [US1] or [US2] for user story tasks; no label for setup/foundational/polish
+✅ **File Paths**: Every task includes exact file path (src/admin/components/..., tests/e2e/..., etc.)
+✅ **Checklist Boxes**: All tasks start with `- [ ]`
+✅ **Independently Testable**: Each user story can be verified on its own after Phase 2a
+✅ **MVP Scope**: Phase 2a + Phase 2b = working upload interface (minimum viable product)
 
 ---
 
-**Version**: 2.0-phase2 | **Generated**: 2026-12-02 | **Status**: Ready for Implementation ✓
+| **Version**: 2.0-phase2 | **Generated**: 2026-12-02 | **Status**: Ready for Implementation ✓ |
 
 ---
 
@@ -554,13 +568,13 @@ Each user story (US1, US2) is independently testable after Phase 2a completes. O
 
 - [ ] T054-Server Implement DELETE `/api/media/{assetId}` endpoint in `netlify/functions/media`: Mark asset as retired (lifecycle_status = "retired", do NOT delete file); requires Bearer token (401 if missing/invalid); returns { success: true, asset_id: uuid } or error; contract test covers retirement, auth per T028-Server (missing)
 
-- [ ] T055 Implement integration test upload workflow in `src/admin/__tests__/uploadFlow.test.tsx`: Fill form → click Preview → click Publish → verify POST to /api/media/upload; test success path (asset created, redirect to detail view); test duplicate path (HTTP 409 → DuplicateDialog shown → reuse option) per T021 (missing)
+- [ ] T055 Implement integration test upload workflow in `src/admin/**tests**/uploadFlow.test.tsx`: Fill form → click Preview → click Publish → verify POST to /api/media/upload; test success path (asset created, redirect to detail view); test duplicate path (HTTP 409 → DuplicateDialog shown → reuse option) per T021 (missing)
 
 - [ ] T056 [P] Implement AssetBrowser component in `src/admin/components/AssetBrowser.tsx`: Displays asset list with pagination controls; columns (thumbnail, name, format, created_at, status); pagination (previous/next, page size selector 10/20/50); search input (filters by name or alt_text); filter toggle (show/hide retired); calls useAssets hook for GET /api/media with page/pageSize; click row → selectAsset() → route to detail per T023 (missing)
 
 - [ ] T057 [P] Implement useAssetUpdate and useAssetRetire hooks in `src/admin/hooks/useAssetUpdate.ts` and `src/admin/hooks/useAssetRetire.ts`: useAssetUpdate: state (loading, error, success, updatedAsset), methods update(assetId, fields), reset(); validates mutable fields via Zod AssetEditSchema; rejects immutable changes; on success updates useAssets context; useAssetRetire: state (loading, error, success), methods retire(assetId), reset(); calls mediaApiClient.retireAsset() → DELETE endpoint; on success updates context per T027/T028 (missing)
 
-- [ ] T058 Implement test suites for asset management workflows in `src/admin/__tests__/editFlow.test.tsx`, `src/admin/__tests__/retireFlow.test.tsx`, and `tests/e2e/manage.spec.ts`: editFlow: load asset list → click asset → edit caption/credits → click Save → verify PATCH called → list refreshes; retireFlow: load asset list → click asset → click Retire → RetirementConfirmation shown → click Retire → verify DELETE called → asset marked retired; E2E: full workflow via Playwright per T031/T032/T033 (missing)
+- [ ] T058 Implement test suites for asset management workflows in `src/admin/**tests**/editFlow.test.tsx`, `src/admin/**tests**/retireFlow.test.tsx`, and `tests/e2e/manage.spec.ts`: editFlow: load asset list → click asset → edit caption/credits → click Save → verify PATCH called → list refreshes; retireFlow: load asset list → click asset → click Retire → RetirementConfirmation shown → click Retire → verify DELETE called → asset marked retired; E2E: full workflow via Playwright per T031/T032/T033 (missing)
 
 **Checkpoint**: Phase 3 Convergence complete — Phase 2b implementation ready; Phase 2c can proceed independently
 
@@ -569,16 +583,23 @@ Each user story (US1, US2) is independently testable after Phase 2a completes. O
 ## Summary Stats
 
 | Metric | Count |
+
 |--------|-------|
 | **Total Tasks** | 58 (T001–T058) |
+
 | **Phase 2a Setup** | 12 tasks (T001–T012) ✅ COMPLETE |
 | **Phase 2b US1 Upload** | 12 tasks (T013–T028, incl. server T026–T028) |
+
 | **Phase 2c US2 Management** | 11 tasks (T023–T033) |
 | **Phase 2d Polish** | 14 tasks (T034–T047) |
+
 | **Phase 3 Convergence** | 11 tasks (T048–T058) |
 | **Parallelizable Tasks [P]** | 20 tasks |
+
 | **Independent Test Criteria** | 2 user stories + setup gate |
 | **MVP Scope** | Phase 2a + Phase 2b (24 tasks, 5–6 days) |
+
 | **Full Scope with Convergence** | All phases (58 tasks, 12–16 days) |
 | **Suggested Team Size** | 1–2 developers |
+
 | **Blocking Dependencies** | Phase 2a → US1/US2 (no cross-story dependencies) |

@@ -32,8 +32,7 @@ Ash has not yet explicitly approved appending Phase 8 to `tasks.md`. The last us
 
 - [ ] RA-T053 CRITICAL: Resolve the Constitution IV content location — editorial content now lives in src/content/ (PR #608) while constitution v1.0.0 names content/; amend .specify/memory/constitution.md through its amendment process or record an approved exception per Constitution IV (contradicts)
 - [ ] RA-T054 Limit the book sources bundled by src/app/utils/bookContentLoader.ts to the chapters Ash has approved for early release (restrict BOOK_SOURCE_DIRECTORIES in src/app/utils/bookContentSource.ts or the files under src/content/book/) until RA-T035/RA-T037 serve chapters through the chapter function per RA-001, SC-004 (contradicts)
-```txt
-
+```text
 **Action:** Explicitly ask Ash: "Do you approve appending Phase 8 (RA-T053, RA-T054) to tasks.md?" If yes, proceed per "If Approved" below.
 
 ---
@@ -115,11 +114,10 @@ Before appending Phase 8, run `/speckit-converge` again to obtain fresh snapshot
 - **Ash's decisions are binding.** Do not infer approval from earlier messages; ask for explicit "yes/no."
 - **Snapshots matter.** Before appending Phase 8 to tasks.md, re-read the snapshots and compare hashes to detect intervening changes.
 - **Attribution required.** Any commit must end with:
-  ```text
+```text
   Co-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>
   Claude-Session: https://claude.ai/code/session_01CADHZfK8UtRaefpnLuSnoW
-  ```
-
+```text
 ---
 
 ## Files to Review Before Starting
@@ -138,7 +136,7 @@ Before appending Phase 8, run `/speckit-converge` again to obtain fresh snapshot
    - Explicit approval for Phase 8 append? (or recommend Path A: fix CodeRabbit findings first)
    - If Path A: approve the four CodeRabbit fixes? (esp. clarify decision 11 vs. Constitution IV)
 3. **Execute chosen path** (A or B above).
-4. **Lint:** `npm run validate:branch-name && npx markdownlint-cli2 ".github/specs/005-reader-access/**/*.md" --fix`.
+4. *_Lint:** `npm run validate:branch-name && npx markdownlint-cli2 ".github/specs/005-reader-access/**/_.md" --fix`.
 5. **Commit & push:** Use required attribution; `git push -u origin docs/reader-access-alignment`.
 6. **Watch PR #611:** CodeRabbit review should update; CI may resolve or remain red on configs.
 

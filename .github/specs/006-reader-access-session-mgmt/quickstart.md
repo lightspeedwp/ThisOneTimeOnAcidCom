@@ -30,26 +30,26 @@ Before running these scenarios, verify:
 ### Steps
 
 1. **Request verification code** (Phase 2):
-   ```bash
+```bash
    curl -X POST http://localhost:8888/api/reader/code-request \
      -H "Content-Type: application/json" \
      -d '{"email":"test-reader@example.com"}'
-   ```
+```text
    **Expected**: 202 Accepted; email sent with code
 
 2. **Verify email** (Phase 2):
-   ```bash
+```bash
    curl -X POST http://localhost:8888/api/reader/verify \
      -H "Content-Type: application/json" \
      -d '{"email":"test-reader@example.com","code":"123456"}'
-   ```
+```text
    **Expected**: 200 OK; response includes sessionToken cookie
 
 3. **Verify session created** (Phase 3):
-   ```bash
+```bash
    # Check cookie is set (HttpOnly, Secure, SameSite=Lax)
    curl -v http://localhost:8888/api/reader/chapter/01-part-1
-   ```
+```text
    **Expected**:
    - Response includes `Set-Cookie: sessionToken=...` (first request after verify)
    - Cookie has `HttpOnly`, `Secure`, `SameSite=Lax` flags
@@ -109,25 +109,25 @@ Before running these scenarios, verify:
 ### Steps
 
 1. **Record current expiry**:
-   ```bash
+```bash
    # Check session details (requires admin/debug endpoint)
    curl -H "Cookie: sessionToken=..." \
      http://localhost:8888/api/reader/session/info
-   ```
+```text
    **Response**: `expiresAt: 2026-11-24T14:00:00Z` (or current expiry)
 
 2. **Access chapter**:
-   ```bash
+```bash
    curl -H "Cookie: sessionToken=..." \
      http://localhost:8888/api/reader/chapter/01-part-1
-   ```
+```text
    **Expected**: 200 OK; chapter content
 
 3. **Check updated expiry**:
-   ```bash
+```bash
    curl -H "Cookie: sessionToken=..." \
      http://localhost:8888/api/reader/session/info
-   ```
+```text
    **Response**: `expiresAt: 2026-12-19T14:00:00Z` (now + 30 days)
 
    **Verify**: `expiresAt` is now approximately 30 days from current time
@@ -158,29 +158,28 @@ Before running these scenarios, verify:
 ### Steps
 
 1. **Attempt to access chapter with expired session**:
-   ```bash
+```bash
    curl -H "Cookie: sessionToken=expired-token" \
      http://localhost:8888/api/reader/chapter/01-part-1
-   ```
+```text
    **Expected**: 401 Unauthorized
-   ```json
+```json
    {
      "error": "expired_session",
      "action": "reverify_email"
    }
-   ```
-
+```text
 2. **Verify session not reusable**:
    - Browser attempts to use expired sessionToken again
    - **Expected**: Still 401 (no grace period; expired = access denied)
 
 3. **Reader re-verifies email**:
-   ```bash
+```bash
    # Request new verification code (Phase 2)
    curl -X POST http://localhost:8888/api/reader/code-request \
      -H "Content-Type: application/json" \
      -d '{"email":"test-reader@example.com"}'
-   ```
+```text
    **Expected**: New session created with fresh 30-day window
 
 ### Success Criteria
@@ -204,33 +203,32 @@ Before running these scenarios, verify:
 ### Steps
 
 1. **Logout request**:
-   ```bash
+```bash
    curl -X POST http://localhost:8888/api/reader/session/logout \
      -H "Cookie: sessionToken=..." \
      -H "Content-Type: application/json"
-   ```
+```text
    **Expected**: 200 OK
-   ```json
+```json
    {
      "status": "logged_out",
      "message": "Session terminated. You have been signed out."
    }
-   ```
+```text
    Response includes `Set-Cookie: sessionToken=; Max-Age=0` (clear cookie)
 
 2. **Attempt chapter access after logout**:
-   ```bash
+```bash
    curl -H "Cookie: sessionToken=..." \
      http://localhost:8888/api/reader/chapter/01-part-1
-   ```
+```text
    **Expected**: 401 Unauthorized
-   ```json
+```json
    {
      "error": "terminated_session",
      "action": "reverify_email"
    }
-   ```
-
+```text
 3. **Verify same sessionId cannot be reused**:
    - Even if browser retains old cookie, access is denied
    - **Expected**: 401 (token is marked terminated in storage)
@@ -258,56 +256,53 @@ Before running these scenarios, verify:
 ### Steps
 
 1. **Create session on Device A** (phone):
-   ```bash
+```bash
    # Verify email on phone
    curl -X POST http://localhost:8888/api/reader/verify \
      -H "Content-Type: application/json" \
      -d '{"email":"test-reader@example.com","code":"123456"}'
    # Result: sessionToken cookie set for Device A
-   ```
-
+```text
 2. **Create session on Device B** (tablet):
-   ```bash
+```bash
    # Verify email on tablet
    curl -X POST http://localhost:8888/api/reader/verify \
      -H "Content-Type: application/json" \
      -d '{"email":"test-reader@example.com","code":"123456"}'
    # Result: sessionToken cookie set for Device B
-   ```
-
+```text
 3. **Attempt session on Device C** (desktop):
-   ```bash
+```bash
    # Try to verify on desktop (3rd device)
    curl -X POST http://localhost:8888/api/reader/verify \
      -H "Content-Type: application/json" \
      -d '{"email":"test-reader@example.com","code":"123456"}'
-   ```
+```text
    **Expected**: 409 Conflict
-   ```json
+```json
    {
      "error": "device_limit_exceeded",
      "activeDevices": 2,
      "limit": 2,
      "action": "select_device_to_terminate_or_reverify"
    }
-   ```
-
+```text
 4. **Reader terminates Device A session**:
-   ```bash
+```bash
    # On desktop, request to logout Device A
    curl -X POST http://localhost:8888/api/reader/device/device-a-id/logout \
      -H "Content-Type: application/json" \
      -d '{"email":"test-reader@example.com"}'
-   ```
+```text
    **Expected**: 200 OK; Device A session terminated
 
 5. **Create session on Device C (now allowed)**:
-   ```bash
+```bash
    # Try again on desktop
    curl -X POST http://localhost:8888/api/reader/verify \
      -H "Content-Type: application/json" \
      -d '{"email":"test-reader@example.com","code":"123456"}'
-   ```
+```text
    **Expected**: 201 Created; sessionToken set
 
 ### Success Criteria
@@ -331,31 +326,31 @@ Before running these scenarios, verify:
 ### Steps
 
 1. **Create session and check createdAt**:
-   ```bash
+```bash
    curl -H "Cookie: sessionToken=..." \
      http://localhost:8888/api/reader/session/info
-   ```
+```text
    **Response**: `createdAt: 2026-11-19T14:00:00Z`, `renewedAt: 2026-11-19T14:00:00Z`
 
 2. **Access chapter and check renewedAt**:
-   ```bash
+```bash
    curl -H "Cookie: sessionToken=..." \
      http://localhost:8888/api/reader/chapter/01-part-1
 
    # Then check session info again
    curl -H "Cookie: sessionToken=..." \
      http://localhost:8888/api/reader/session/info
-   ```
+```text
    **Response**: `renewedAt: 2026-11-19T14:05:00Z` (timestamp updated)
 
 3. **Logout and check terminatedAt**:
-   ```bash
+```bash
    curl -X POST http://localhost:8888/api/reader/session/logout \
      -H "Cookie: sessionToken=..."
 
    # Check session details (admin endpoint)
    curl http://localhost:8888/api/reader/session/admin/info?email=test-reader@example.com
-   ```
+```text
    **Response**: `terminatedAt: 2026-11-19T14:10:00Z`
 
 ### Success Criteria
@@ -380,24 +375,24 @@ Before running these scenarios, verify:
 ### Steps
 
 1. **Request with valid token**:
-   ```bash
+```bash
    time curl -H "Cookie: sessionToken=valid-token" \
      http://localhost:8888/api/reader/chapter/01-part-1
-   ```
+```text
    **Record**: Response time (e.g., 95ms)
 
 2. **Request with invalid token (1 character wrong)**:
-   ```bash
+```bash
    time curl -H "Cookie: sessionToken=invalid-token-1" \
      http://localhost:8888/api/reader/chapter/01-part-1
-   ```
+```text
    **Record**: Response time (should be ~95ms, same as valid)
 
 3. **Request with invalid token (completely wrong)**:
-   ```bash
+```bash
    time curl -H "Cookie: sessionToken=xxxxxxxxxxxxxxx" \
      http://localhost:8888/api/reader/chapter/01-part-1
-   ```
+```text
    **Record**: Response time (should be ~95ms, same)
 
 ### Success Criteria
@@ -420,17 +415,15 @@ Before running these scenarios, verify:
 ### Steps
 
 1. **Create session**:
-   ```bash
+```bash
    curl -v -X POST http://localhost:8888/api/reader/verify \
      -H "Content-Type: application/json" \
      -d '{"email":"test-reader@example.com","code":"123456"}'
-   ```
-
+```text
 2. **Inspect Set-Cookie header**:
-   ```txt
+```txt
    Set-Cookie: sessionToken=<uuid>; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=2592000
-   ```
-
+```text
 3. **Verify cookie properties**:
    - [ ] `HttpOnly` present (JavaScript cannot access)
    - [ ] `Secure` present (HTTPS only)
@@ -485,8 +478,7 @@ time curl -X POST http://localhost:8888/api/reader/verify \
 time curl -H "Cookie: sessionToken=..." \
   http://localhost:8888/api/reader/chapter/01-part-1
 # Target: <100ms, Acceptable: <200ms
-```txt
-
+```text
 ---
 
 ## Troubleshooting

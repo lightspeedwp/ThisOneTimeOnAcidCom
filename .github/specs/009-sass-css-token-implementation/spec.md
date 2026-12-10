@@ -1,9 +1,9 @@
 # Specification 009: SASS/CSS Token Implementation
 
-**Status:** Draft  
-**Owner:** @ashley  
-**Created:** 2026-12-04  
-**Branch:** `feat/spec-009-sass-token-implementation`  
+**Status:** Draft
+**Owner:** @ashley
+**Created:** 2026-12-04
+**Branch:** `feat/spec-009-sass-token-implementation`
 **Spec ID:** 009-sass-css-token-implementation
 
 ---
@@ -12,15 +12,15 @@
 
 Implement programmatic enforcement of CSS/SCSS tokens across the ThisOneTimeOnAcidCom codebase to ensure all stylesheets comply with Design System v2.0.0. Transform 897 current token violations into a systematized token usage pattern where all styling references design tokens (colors, spacing, typography) through SCSS variables and linting rules that fail the build if violated.
 
-**Current Violation Count:** 897 token enforcement violations in CSS/SCSS files  
-**Tokens Defined:** 116 CSS variables in Design System v2.0.0  
+**Current Violation Count:** 897 token enforcement violations in CSS/SCSS files
+**Tokens Defined:** 116 CSS variables in Design System v2.0.0
 **Scope:** All stylesheets (`src/styles/`, component-scoped CSS, Tailwind overrides)
 
 ---
 
 ## Vision & Goals
 
-**Vision:**  
+**Vision:**
 A single source of truth for design tokens where compliance is **enforced at build time**, making it impossible for developers to introduce tokens outside the approved system without CI/CD failure.
 
 **Goals:**
@@ -134,32 +134,43 @@ A single source of truth for design tokens where compliance is **enforced at bui
 ### Functional Criteria
 
 | # | Criterion | Measurement | Pass/Fail |
+
 |---|-----------|-------------|-----------|
 | 1 | Token violations reduced | 897 → <5 (zero non-compliant tokens) | ✓ |
+
 | 2 | Naming convention established | All tokens follow `$prefix-category-name` pattern | ✓ |
 | 3 | SCSS variables centralized | 116 tokens defined in `_tokens.scss` | ✓ |
+
 | 4 | Linting enforced in CI | Build fails if CSS contains hardcoded values | ✓ |
 | 5 | Pre-commit hook working | Developers cannot commit non-compliant CSS | ✓ |
+
 | 6 | Theme mapping complete | Light/dark mode tokens mapped and documented | ✓ |
 | 7 | Fallback strategy documented | Deprecation and migration path clear | ✓ |
+
 | 8 | Zero visual regression | Pixel-perfect visual match post-refactor | ✓ |
 
 ### Non-Functional Criteria
 
 | # | Criterion | Target | Notes |
+
 |---|-----------|--------|-------|
 | 9 | Build time impact | ≤ 5% increase | SCSS compilation + linting overhead |
+
 | 10 | Bundle size | ≤ 2% change | Generated CSS should not bloat |
 | 11 | Linting performance | <500ms per file | Pre-commit linting time acceptable |
+
 | 12 | Accessibility preserved | WCAG 2.2 AA | No contrast or semantic changes |
 
 ### Developer Experience
 
 | # | Criterion | Implementation |
+
 |---|-----------|----------------|
 | 13 | Token discovery | Autocomplete + documentation visible in IDE |
+
 | 14 | Easy to use tokens | Using a token takes <30 seconds (variable name + reference) |
 | 15 | Clear guidelines | Docs explain when/how to use tokens vs. create new ones |
+
 | 16 | Linting errors helpful | Error messages guide developer to correct token |
 
 ---
@@ -168,36 +179,40 @@ A single source of truth for design tokens where compliance is **enforced at bui
 
 ### Assumptions
 
-1. ✅ **Design System v2.0.0 is canonical**  
+1. ✅ **Design System v2.0.0 is canonical**
    116 tokens defined in Spec 004; token values are locked and correct.
 
-2. ✅ **Build Tool: Vite**  
+2. ✅ **Build Tool: Vite**
    Project uses Vite with native SCSS support; no additional compiler needed.
 
-3. ✅ **stylelint available**  
+3. ✅ **stylelint available**
    Project can use stylelint for CSS linting governance.
 
-4. **No breaking changes to component API**  
+4. **No breaking changes to component API**
    Token refactoring is CSS-only; component props, classes, HTML remain unchanged.
 
-5. ✅ **Tailwind CSS 4.1.12**  
+5. ✅ **Tailwind CSS 4.1.12**
    Project uses Tailwind utilities; custom CSS overrides to be mapped to tokens.
 
-6. **Token violations are categorizable**  
+6. **Token violations are categorizable**
    897 violations can be triaged and grouped by type (hardcoded colors, spacing, etc.).
 
-7. **Developers have access to token documentation**  
+7. **Developers have access to token documentation**
    IDE autocomplete + reference guide sufficient for adoption.
 
 ### Dependencies
 
 | Dependency | Type | Status | Notes |
+
 |------------|------|--------|-------|
 | Design System v2.0.0 tokens | Data | ✓ | Spec 004 provides 116 token definitions |
+
 | stylelint | Build | ⚠️ Required | CSS linting validation |
 | SCSS compiler | Build | ✓ | Vite native support |
+
 | GitHub Actions CI | Infrastructure | ✓ | Needed for build validation |
 | VSCode/IDE config | Dev | ⚠️ Required | SCSS autocomplete setup |
+
 | Node.js / npm | Infrastructure | ✓ | Already in place |
 
 ---
@@ -228,7 +243,6 @@ Linting:
 ├── .stylelintignore          ← Files exempt from linting
 └── scripts/token-audit.js    ← Violation audit tool
 ```text
-
 ### Token Categories (116 total)
 
 **Colors (40 tokens):**
@@ -289,28 +303,28 @@ Linting:
 ## Acceptance Scenarios
 
 ### Scenario 1: Token Reference Works in CSS
-**Given** a stylesheet needs a color value  
-**When** developer uses `color: var(--color-primary);`  
+**Given** a stylesheet needs a color value
+**When** developer uses `color: var(--color-primary);`
 **Then** color renders correctly and linter passes
 
 ### Scenario 2: Hardcoded Values Fail Linting
-**Given** a stylesheet contains `color: #ff0000;` (hardcoded)  
-**When** running `npm run lint:styles`  
+**Given** a stylesheet contains `color: #ff0000;` (hardcoded)
+**When** running `npm run lint:styles`
 **Then** linter fails with error "Use token --color-primary instead of hardcoded #ff0000"
 
 ### Scenario 3: Pre-commit Hook Prevents Violation
-**Given** developer tries to commit CSS with hardcoded spacing  
-**When** running `git commit`  
+**Given** developer tries to commit CSS with hardcoded spacing
+**When** running `git commit`
 **Then** pre-commit hook blocks commit with linting error
 
 ### Scenario 4: Token Documentation Discoverable
-**Given** developer needs to know available colors  
-**When** opening `src/styles/TOKENS.md`  
+**Given** developer needs to know available colors
+**When** opening `src/styles/TOKENS.md`
 **Then** all 40 color tokens listed with examples and usage
 
 ### Scenario 5: IDE Autocomplete Suggests Tokens
-**Given** developer typing SCSS variable reference  
-**When** typing `$color-` in VSCode  
+**Given** developer typing SCSS variable reference
+**When** typing `$color-` in VSCode
 **Then** autocomplete suggests all 40 color tokens with documentation
 
 ---
@@ -318,12 +332,16 @@ Linting:
 ## Success Metrics
 
 | Metric | Target | Measurement |
+
 |--------|--------|-------------|
 | Violation reduction | 897 → <5 | Pre/post audit count |
+
 | Linting compliance | 100% | No hardcoded values in generated CSS |
 | Build pass rate | 100% | All CI/CD checks pass |
+
 | Developer adoption | >90% | Pre-commit hook usage in commits |
 | Token coverage | >98% | % of CSS values using tokens |
+
 | Documentation completeness | 100% | All 116 tokens documented with examples |
 | IDE support | Available | SCSS autocomplete working in team IDEs |
 
@@ -332,10 +350,13 @@ Linting:
 ## Related Specifications
 
 | Spec | Relationship |
+
 |------|--------------|
 | [Spec 004: Book Website Navigation](../004-book-website-make/) | Defines Design System v2.0.0 (116 tokens) — Spec 009 enforces these |
+
 | [Spec 008: SASS Design System Migration](../008-sass-design-system-migration/) | Architecture for SCSS setup — Spec 009 adds token enforcement layer |
 | [Spec 002: Media Library](../002-media-library/) | Separate (storage focus); no direct dependency |
+
 | [Spec 005: Reader Access](../005-reader-access/) | May reference design tokens; uses Spec 009 tokens for styling |
 
 ---
@@ -343,10 +364,13 @@ Linting:
 ## Open Questions & Decisions
 
 | # | Question | Status | Notes |
+
 |---|----------|--------|-------|
 | Q1 | Should deprecated tokens remain in `_tokens.scss` or be removed? | ⏳ Decide | Removal vs. deprecation pattern |
+
 | Q2 | What severity for pre-commit hook violations? | ⏳ Decide | Error (block) or warning (allow) |
 | Q3 | Should token violations in third-party CSS be ignored? | ⏳ Decide | Affects audit scope and linting config |
+
 | Q4 | Timeline for Spec 008 → Spec 009 integration? | ⏳ Decide | Sequential or parallel execution |
 
 ---
@@ -361,6 +385,6 @@ Linting:
 
 ---
 
-*Specification created: 2026-12-04*  
-*Branch: `feat/spec-009-sass-token-implementation`*  
-*Next: Run `/speckit-clarify` to resolve ambiguities*
+_Specification created: 2026-12-04_
+_Branch: `feat/spec-009-sass-token-implementation`_
+_Next: Run `/speckit-clarify` to resolve ambiguities_

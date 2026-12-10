@@ -1,8 +1,8 @@
 # Phase 12: Production Deployment — Spec 006 Reader Access Session Management
 
-**Status:** 🔄 Planning  
-**Date:** 2026-12-03  
-**Spec:** [Spec 006](spec.md)  
+**Status:** 🔄 Planning
+**Date:** 2026-12-03
+**Spec:** [Spec 006](spec.md)
 **Previous Phase:** [Phase 11 - Staging Validation](../006-reader-access-session-mgmt/spec.md)
 
 ---
@@ -20,12 +20,16 @@ Phase 12 is the final production deployment phase for Spec 006 Reader Access Ses
 ### Pre-requisites for Phase 12
 
 | Requirement | Status | Details |
+
 |---|---|---|
 | E2E Infrastructure | ✅ Complete | Vite API mock + Playwright framework ready |
+
 | Staging Deployment | ⏳ Pending | Awaiting deployment team |
 | E2E Test Validation | ⏳ Pending | Requires staging environment |
+
 | Performance Sign-off | ⏳ Pending | <100ms session ops requirement |
 | Security Audit | ⏳ Pending | OWASP + cookie security |
+
 | Team Approval | ⏳ Pending | Stakeholder signoff |
 
 ---
@@ -100,18 +104,22 @@ Traffic Switch:
 ├── 50% → Green (15 min)
 └── 100% → Green (30 min)
 ```text
-
 **Deployment Timeline (8-hour window, 2-5 PM UTC)**
 
 | Time | Action | Owner | Validation |
+
 |------|--------|-------|-----------|
 | T+0h | Start: Green stack deployment | Ops | Endpoints responding |
+
 | T+15m | Migrate 10% traffic | Ops | <1% error rate, <100ms latency |
 | T+20m | Monitor (10%) | SRE | No alerts, session continuity OK |
+
 | T+45m | Migrate 50% traffic | Ops | Error rates stable, performance OK |
 | T+1h | Monitor (50%) | SRE | No degradation |
+
 | T+1.5h | Migrate 100% traffic | Ops | Full traffic on Green |
 | T+2h | Monitor (100%) | SRE | Stability confirmed |
+
 | T+4h | Blue decommission | Ops | Keeping backup 48h |
 | T+8h | Close deployment window | Ops | All clear |
 
@@ -196,21 +204,28 @@ Traffic Switch:
 ### Immediate (T+0 to T+8h)
 
 | Metric | Target | Validation |
+
 |--------|--------|-----------|
 | Deployment success | 100% | No rollback needed |
+
 | Session creation time | <200ms | p95 latency |
 | Session validation time | <100ms | p95 latency |
+
 | Error rate | <0.1% | All endpoints |
 | Data loss | 0 | Audit trail complete |
+
 | Customer impact | 0 | No reported incidents |
 
 ### Short-term (D+1 to D+7)
 
 | Metric | Target | Validation |
+
 |--------|--------|-----------|
 | Stability | 99.9% uptime | No unexpected restarts |
+
 | Performance | <100ms p95 | Session operations SLA |
 | Error rate | <0.05% | Trending down |
+
 | Security | 0 incidents | No breaches detected |
 | Backlog | 0 critical | All issues resolved |
 
@@ -229,7 +244,6 @@ IF any of these conditions occur:
   - Customer complaints spike
 THEN immediately rollback to Blue
 ```text
-
 ### Manual Rollback Steps
 
 1. **Assess situation** (2 min)
@@ -268,7 +282,6 @@ THEN immediately rollback to Blue
 - Error rates by endpoint
 - Database connection pool usage
 ```text
-
 **Infrastructure Health**
 ```text
 - Netlify Functions CPU/memory
@@ -277,7 +290,6 @@ THEN immediately rollback to Blue
 - Database replication lag
 - Backup status
 ```text
-
 **Security Metrics**
 ```text
 - Failed authentication attempts
@@ -286,14 +298,16 @@ THEN immediately rollback to Blue
 - SSL certificate expiry
 - Audit log entries
 ```text
-
 ### Alert Configuration
 
 | Alert | Threshold | Action |
+
 |-------|-----------|--------|
 | Error rate spike | >1% for 5m | Page on-call |
+
 | Latency spike | >500ms p95 for 5m | Page on-call |
 | Database down | Connection lost | Page on-call + Ops |
+
 | Security alert | Any critical | Page security team |
 | Disk space low | <10% free | Notify ops |
 
@@ -390,6 +404,6 @@ Production deployment is considered successful when:
 
 ---
 
-**Owner:** Deployment Team  
-**Last Updated:** 2026-12-03  
+**Owner:** Deployment Team
+**Last Updated:** 2026-12-03
 **Status:** 🔄 Ready for Phase 11 Completion

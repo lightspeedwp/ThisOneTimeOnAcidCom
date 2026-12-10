@@ -1,8 +1,8 @@
 # Spec 008 P1: Netlify Blobs Storage Schema
 
-**Status**: Implemented for Spec 008 P1  
-**Version**: 1.0.0  
-**Last Updated**: 2026-12-04  
+**Status**: Implemented for Spec 008 P1
+**Version**: 1.0.0
+**Last Updated**: 2026-12-04
 **TTL Strategy**: Resource-specific with automatic cleanup
 
 ---
@@ -21,15 +21,14 @@
 
 ### 1. Verification Codes (10-minute TTL)
 
-**Purpose**: Email verification for first-time reader access  
-**TTL**: 10 minutes (expires at request time + 10m)  
+**Purpose**: Email verification for first-time reader access
+**TTL**: 10 minutes (expires at request time + 10m)
 **Key Format**: `codes/{email}_{timestamp}_{hash}`
 
 **Example**:
 ```text
 codes/alice@example.com_1701686400000_a3f9e2c1
 ```text
-
 **Fields**:
 ```typescript
 interface VerificationCode {
@@ -41,7 +40,6 @@ interface VerificationCode {
   consumedAt?: string;    // ISO 8601 UTC (when redeemed)
 }
 ```text
-
 **Operations**:
 - **Create**: Store new code with 10m TTL
 - **Consume (atomic)**: Read → verify not expired → verify not consumed → mark consumed (all in one operation to prevent race conditions)
@@ -55,15 +53,14 @@ interface VerificationCode {
 
 ### 2. Sessions (30-day rolling TTL)
 
-**Purpose**: Reader authentication & device tracking  
-**TTL**: 30 days from last activity (rolling window)  
+**Purpose**: Reader authentication & device tracking
+**TTL**: 30 days from last activity (rolling window)
 **Key Format**: `sessions/{email}_{deviceId}_{sessionId}`
 
 **Example**:
 ```text
 sessions/alice@example.com_device-abc-123_sess-def-456
 ```text
-
 **Fields**:
 ```typescript
 interface Session {
@@ -77,7 +74,6 @@ interface Session {
   ipAddress?: string;       // last known IP (for security context, not stored permanently)
 }
 ```text
-
 **Operations**:
 - **Create**: Generate sessionId, store with 30d TTL, set HttpOnly cookie
 - **Renew (atomic)**: Read → extend expiresAt to now + 30d → write (all atomic to prevent race conditions)
@@ -99,8 +95,8 @@ interface Session {
 
 ### 3. Activity Logs (12-month TTL, immutable append-only)
 
-**Purpose**: Audit trail for session events (creation, renewal, termination)  
-**TTL**: 12 months (privacy retention policy from Spec 005)  
+**Purpose**: Audit trail for session events (creation, renewal, termination)
+**TTL**: 12 months (privacy retention policy from Spec 005)
 **Key Format**: `activities/{sessionId}/{timestamp}_{eventType}_{eventId}`
 
 **Example**:
@@ -109,23 +105,27 @@ activities/sess-def-456/1701686400000_created_evt-001
 activities/sess-def-456/1701686500000_renewed_evt-002
 activities/sess-def-456/1701686600000_terminated_evt-003
 ```text
-
 **Fields**:
 ```typescript
 interface ActivityLog {
   eventId: string;         // UUID v4
   sessionId: string;       // which session this pertains to
   email: string;           // normalized lowercase (for query optimization)
-  eventType: 'created' | 'renewed' | 'terminated' | 'failed_verification';
+| eventType: 'created' | 'renewed' | 'terminated' | 'failed_verification'; |
   createdAt: string;       // ISO 8601 UTC
   details?: {
-    ipAddress?: string;
-    userAgent?: string;
-    reason?: string;       // e.g., "device_limit_exceeded" on termination
+```text
+ipAddress?: string;
+```text
+```text
+userAgent?: string;
+```text
+```text
+reason?: string;       // e.g., "device_limit_exceeded" on termination
+```text
   };
 }
 ```text
-
 **Operations**:
 - **Append**: Write immutable activity log entry (no updates)
 - **Query by session**: List all activities for a session (used for audit, debugging)
@@ -149,17 +149,16 @@ interface SessionPage {
   hasMore: boolean;
 }
 
-// Cursor format: base64(lastSessionId + '|' + sortTimestamp)
-// Example: base64('sess-abc-123|1701686400000')
+| // Cursor format: base64(lastSessionId + '|' + sortTimestamp) |
+| // Example: base64('sess-abc-123|1701686400000') |
 ```text
-
 **Query Logic**:
 1. List all sessions for email (prefix: `sessions/{email}_*`)
 2. Sort by createdAt descending
 3. Return 20 at a time + cursor for next page
 4. Client passes cursor on next request; server parses it, seeks to that position, returns next 20
 
-**Latency Target**: < 100ms p95 for 100+ concurrent readers  
+**Latency Target**: < 100ms p95 for 100+ concurrent readers
 **Optimization**: Use Blobs list() with prefix filtering, not full scan
 
 ---

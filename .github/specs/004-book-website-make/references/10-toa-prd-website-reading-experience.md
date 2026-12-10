@@ -1,16 +1,22 @@
 # TOA - PRD — Website and reading experience
 
 | Field | Value |
+
 | -- | -- |
 | Version | 1.1.1 |
+
 | Document status | provisional draft; needs substantial revision; not implementation- or launch-ready |
 | Last revised | 2026-11-04 (Asia/Bangkok) |
+
 | Product / feature | Website and reading experience |
 | Related project | [This One Time on Acid — book](<https://linear.app/lightspeedwp/project/this-one-time-on-acid-book-f9e95edbb528>) |
+
 | Repository | [lightspeedwp/ThisOneTimeOnAcidCom](<https://github.com/lightspeedwp/ThisOneTimeOnAcidCom>), `develop@eeb4b185ef0b4a96c99721adebba44cee1f2b037` |
 | Audience | product, editorial, design, engineering and QA reviewers |
+
 | Historical revision reference | 0.1 baseline — 26 October 2026; approved website-edition scope revision — 27 October 2026 |
 | Approved baseline and approval evidence | See the preserved baseline and 27 October access/privacy/offline reconciliation, the dated 4 November reconciliation and source-evidence section, and Review, approval and change history. Decision approval, register-save approval and approval to save this PRD revision are distinct. |
+
 | Review responsibility | Ash is project lead and holds design and final editorial/publication authority; specialist reviewers and release authority remain unconfirmed. |
 
 Document versions use SemVer-style increments for this PRD: patch for compatible corrections, minor for compatible additions and major for incompatible requirements or commitments. Unsaved previews and no-op reviews do not increment the saved version. Ash approved adopting this convention for this PRD with the exact revision 1.1.0 save proposal on 4 November 2026 at 21:27 Asia/Bangkok. No project-wide adoption is asserted.
@@ -71,10 +77,13 @@ Current sources also disagree about backend architecture and deployment readines
 These roles are inferred from existing scope, not validated audience research.
 
 | Role | Job | Principal journey |
+
 | -- | -- | -- |
 | Prospective reader | Understand the book and read a satisfying shorter edition free online on the website | Book information → email entry → verify emailed single-use code within 10 minutes → server-authorised complete website edition |
+
 | Returning reader | Continue with valid device access without losing their place | Reopen reader → establish valid authorisation within the maximum 30-day device lifecycle → recover logical location; reverify after expiry or on a new device |
 | Newsletter subscriber | Receive updates knowingly | Signup → confirmation → subscription → unsubscribe |
+
 | Author/editor | Preserve the fuller narrative while preparing an approved shorter website edition | Compare repository and Linear drafts → decide edition treatment → approve website publication manifest |
 
 Failure journeys include invalid submissions, delivery without verification, expired/used codes, resend/attempt controls, incomplete or failed verification, provider failure, unavailable content, lost browser storage and interrupted reading. Maximum 30-day device access ends earlier on sign-out, revocation or clearance of relevant storage; sign-out must invalidate server access, and expiry/new devices require verification again. No email belongs in the browser access credential. Returning access does not include cross-device reading-progress synchronisation. The earlier cross-session offline exception is explicitly superseded for launch: online verified reading only, with manuscript offline downloads deferred and no intentional chapter caching for offline access.
@@ -82,10 +91,13 @@ Failure journeys include invalid submissions, delivery without verification, exp
 ## Outcomes and success measures
 
 | Outcome | Measure | Baseline | Target / method | Responsibility |
+
 | -- | -- | -- | -- | -- |
 | Complete website-edition availability | Approved website-edition sections available and correctly ordered | Edition selection and full coverage unverified | Match approved website-edition publication manifest; inspect production build | Editorial and QA roles unassigned |
+
 | Reliable reading continuity | Location retained across supported layout changes | Recorded position changes | Pass approved continuity scenarios | Unassigned |
 | Trustworthy newsletter journey | Confirmed signup and unsubscribe behaviour | End-to-end verification outstanding | Verify provider records and user feedback | Newsletter operator unconfirmed |
+
 | Correct verified-email access | Fresh, returning and direct chapter journeys require valid server-authorised verified-email access | Fresh-session bypass recorded | Validate DEC-001’s approved code/device lifecycle and direct-content enforcement after provider/architecture and operational privacy resolution | Ash approved product policy; technical feasibility unverified and validation owner unassigned |
 
 No supported conversion, traffic, performance or commercial targets are available. Ash approved the business conversion definitions and counting rules on 28 October 2026: count successful reader verifications including reverification, not unique readers; count newsletter subscriptions only after Brevo confirms intended-list double opt-in, distinguishing new subscriptions and resubscriptions where reliable evidence permits; count distinct valid stored contact enquiries, excluding tests and duplicate retries. Acknowledgement-email outcomes are separate. Reading-engagement measures, instrumentation, consent-compatible collection, baselines, targets and operating responsibilities remain unresolved.
@@ -135,14 +147,19 @@ The earlier whole-book cross-session offline exception remains historical eviden
 Priorities have not been agreed.
 
 | ID | Requirement | Source | Dependencies | Acceptance | Approval state |
+
 | -- | -- | -- | -- | -- | -- |
 | REQ-001 | Publish only approved book information and content included in the website edition | S1, S2, S6 | Edition-specific publication manifest; editorial approval | AC-001 | Publication approval outstanding |
+
 | REQ-002 | Provide free reading of the complete approved, self-contained website edition at launch, approximately 100–150 reference-layout pages, with correct ordering and navigation; neither a sample chapter nor the complete full-length manuscript, and not PDF delivery | S6; earlier S1, S2 and DEC-001 baseline superseded for edition scope only | Canonical source comparison; approved edition selection, reference layout and publication manifest | AC-001–002 | Revised edition scope approved by Ash, 27 October 2026; word budget, selection, reference layout and publication approval outstanding |
 | REQ-003 | Restrict free website manuscript reading, including direct chapter access, to valid server-authorised verified-email access using passwordless emailed single-use codes with 10-minute expiry and a maximum 30-day device lifecycle | S1, S2, S7; DEC-001 | DEC-001–003; provider, enforcement architecture and operational privacy details | AC-003–004 | Access policy approved 26 October; code/device lifecycle and online-only manuscript launch scope approved by Ash, 27 October 2026; technical feasibility unverified |
+
 | REQ-004 | Keep manuscript access and optional newsletter consent separate; subscription is not required for reading | S2, S3; DEC-001, DEC-003 | Consent wording; provider configuration | AC-005 | Separation approved; operational detail pending |
 | REQ-005 | Support Brevo signup, double opt-in and unsubscribe with honest feedback | S2 | Account, list, sender and operator | AC-005–006 | Recorded direction; validation outstanding |
+
 | REQ-006 | Preserve logical reading location through supported presentation changes | S2 | Stable source anchors; fallback rules | AC-007 | Existing work; launch inclusion unconfirmed |
 | REQ-007 | Meet repository accessibility requirements across approved journeys | S4 | Device/browser matrix; review ownership | AC-008 | Repository target; conformance unverified |
+
 | REQ-008 | Apply approved data, privacy and integration boundaries, including purpose-limited minimal reader records, deletion after 12 months without authenticated use and separate optional newsletter processing | S2–S4, S7 | DEC-002–003; provider delivery/log/backup lifecycle, privacy notice/reviewer and deletion procedures | AC-004, AC-009 | Product privacy/lifecycle policy accepted within scope on 27 October 2026; architecture, operational privacy and provider lifecycle incomplete |
 | REQ-009 | Release only against an approved, traceable content and deployment baseline | S2 | Release authority; validation; rollback | AC-010 | Proposed acceptance gate |
 
@@ -209,18 +226,25 @@ Preserve both themes while reconciling dark mode first. Preserve existing light 
 **Confirmed typography and layout direction**
 
 | Role | Confirmed direction |
+
 | -- | -- |
 | Interface fonts | Space Grotesk headings; Inter body and UI |
+
 | Hero headings | 48–80px |
 | Section headings | 32–48px |
+
 | Card headings | 20–24px |
 | Website body | 16–20px; line height 1.6 |
+
 | Reader starting comparison | 18px; line height 1.7; reader adjustment |
 | Short supporting text | 14px; not sustained prose or essential instructions |
+
 | Preferred prose measure | 65 characters with responsive narrowing; not a guaranteed count per line |
 | Reading wrapper | Maximum 768px |
+
 | Forms | Maximum 640px |
 | Standard content | Maximum 1280px |
+
 | Wide media | Optional 1600px comparison, not universal |
 
 Separately approved cover/logo lettering may fall outside the two-family interface limit. Existing Righteous, Playfair or Vampiro One declarations do not establish individual artwork approvals.
@@ -228,14 +252,19 @@ Separately approved cover/logo lettering may fall outside the two-family interfa
 **Approved dark-palette direction**
 
 | Proposed semantic role | Approved value |
+
 | -- | -- |
 | Page background | `#0B0B10` |
+
 | Secondary surface | `#12121A` |
 | Panel | `#171722` |
+
 | Primary text | `#F6F2EB` |
 | Secondary text | `#CFC7BB` |
+
 | Tertiary text | `#9C9488` |
 | Pink accent | `#FF3AAE` |
+
 | Yellow accent | `#F4FF3C` |
 | Violet accent | `#8A63FF` |
 
@@ -300,8 +329,10 @@ Email verification remains required; submission or delivery alone does not estab
 #### Launch inventory
 
 | Direction | Pages and conditions |
+
 | -- | -- |
 | Launch | Home; The book; Read the draft; About Ash; Waitlist/newsletter; newsletter thank-you; Contact; contact thank-you; Privacy policy; Terms and conditions |
+
 | Conditional launch | Journal/blog with at least three approved entries and a clear purpose; Podcast with at least one approved podcast and a clear purpose |
 | Retained public, unlinked and noindex | Speaking/workshops; Events; Media/press. Offers, appearances, claims and assets still require their applicable approval. |
 
@@ -354,8 +385,10 @@ Before implementation, approve exact triggers, associated data, reporting period
 #### Additional requirements
 
 | ID | Requirement | Acceptance | Approval state |
+
 | -- | -- | -- | -- |
 | REQ-010 | Deliver the launch inventory and journal/podcast prerequisites above; retain speaking/workshops, events and media/press at public direct URLs without menu/footer links and with noindex directives; exclude unapproved claims | AC-011 | Author-confirmed planning and visibility direction; publication and effective-noindex evidence outstanding |
+
 | REQ-011 | Provide dedicated contact storage and confirmation emails, plus an About contact section | AC-012 | Required outcome; processing decisions unresolved |
 | REQ-012 | Provide newsletter/contact thank-you pages with truthful states and approved measurement | AC-013 | Required pages and business counting rules approved; instrumentation and collection unresolved |
 
@@ -364,8 +397,10 @@ These extend REQ-001’s publication-evidence scope and REQ-008’s privacy scop
 #### Additional acceptance criteria
 
 | ID | Observable pass condition | Prerequisites and validation |
+
 | -- | -- | -- |
 | AC-011 | Published pages match the approved inventory; journal has at least three approved entries and podcast at least one approved item; copy/assets have publication evidence; speaking/workshops, events and media/press pages remain publicly accessible at their retained direct URLs, without menu or footer links, and carry noindex directives; these pages are not deleted or made private; unsupported claims are absent | Approved manifest, editorial purpose, rights and build comparison; inspect retained-route responses, menu/footer coverage and effective noindex directives on the selected candidate. Record conflicting indexing configuration and unassessed coverage. Noindex is not access control or evidence that Google has removed existing results. Validation is planned, not passed. |
+
 | AC-012 | Valid contact submissions are stored and receive the agreed confirmation; invalid or failed operations do not claim completion; About includes the contact section | Approved processing policy; success, failure, duplicate, permissions and deletion checks |
 | AC-013 | Both thank-you pages show truthful states; measurement distinguishes approved conversion events; direct or repeated page visits alone do not create successful conversions | Approved business counting rules; separately approved technical event and privacy specifications before collection; success, pending, failure and direct-navigation checks |
 
@@ -378,16 +413,22 @@ All validation is planned, not passed.
 All validation below is planned, not passed.
 
 | ID | Requirement | Observable pass condition | Validation / prerequisites |
+
 | -- | -- | -- | -- |
 | AC-001 | 001–002 | Every section in the approved website-edition publication manifest appears once, in the approved order, without the website brief, unapproved passages or full-length-only material | Full edition-manifest comparison against selected build; explicit editorial selection and publication approval |
+
 | AC-002 | 002 | After verified-email access, the complete approved website edition is free to read with working chapter navigation and a self-contained narrative, not just a sample chapter; the approved reference layout evidences the approximate 100–150-page direction, without requiring identical responsive pagination. PDF delivery or payment is not required. Unavailable or empty sources produce recoverable feedback without crashing | Approved website-edition manifest, reference layout/word budget and author/editorial assessment of completeness; content and boundary-case tests; full-length commercial formats, PDF delivery and e-commerce/printed sales excluded from launch |
 | AC-003 | 003 | Fresh, returning and direct reader/chapter journeys require server-enforced valid verified-email authorisation; manuscript content is not exposed in public bundles. Returning access lasts no more than 30 days per device and ends earlier on sign-out, revocation or clearing relevant storage; expiry/new devices require reverification. Browser access credentials contain no email; sign-out invalidates server access. V1.0 offers online reading without manuscript offline downloads or intentional offline chapter caching; no passwords, payment or cross-device progress synchronisation | Approved provider/enforcement architecture and privacy procedures; isolated devices/sessions; direct-content and bundle inspection; expiry, sign-out/revocation, new-device and cleared/unavailable-storage scenarios; launch offline-exclusion checks. Planned, not passed |
+
 | AC-004 | 003, 008 | Access requires successful verification of an emailed single-use code expiring after 10 minutes; challenges invalidate on use or expiry. Resend/attempt controls apply. Invalid, pending, expired, used or failed verification never grants access or reports success; submission receipt or email delivery alone does not unlock reading | Selected provider/backend; controlled single-use, expiry, resend/attempt and failure tests; numeric attempt/rate limits still to be selected; provider privacy lifecycle and deletion procedures. No provider log-deletion TTL inferred from code expiry |
 | AC-005 | 004–005 | Email verification/access never subscribes a reader; newsletter consent is separate and optional with its own double opt-in, subscription is not required for access, and pending/confirmed states remain distinct. Newsletter unsubscribe/deletion remains separate from manuscript-access deletion | Provider/consent verification and independent access/newsletter lifecycle checks |
+
 | AC-006 | 005 | Confirmation, duplicate submissions, provider failure and unsubscribe produce accurate outcomes | End-to-end Brevo checks |
 | AC-007 | 006 | Supported typography, viewport and layout changes preserve logical location; missing anchors/storage failure use an approved fallback | Approved scenarios and fallback rules |
+
 | AC-008 | 007 | Keyboard, focus, screen-reader, contrast and responsive checks satisfy the approved repository checklist | Human review; supported device/browser matrix |
 | AC-009 | 008 | Data destinations, secrets, controls and telemetry match approved policy. The reader record contains only necessary email, verification status, internal ID and access-lifecycle timestamps, used to administer access, not marketing, and is deleted after 12 months without authenticated use. Access-record deletion revokes future website access. Ash-only internal manuscript-access operations and deletion handling/verification are distinguished from separately disclosed provider processing/support access. Newsletter double opt-in, unsubscribe and deletion remain separate. No unauthorised parallel capture or extension beyond the approved lifecycle | Configuration, field/data-flow and permissions review; approved privacy notice/reviewer and deletion procedures; verified provider-specific delivery/log/backup retention and deletion schedule, without instant-erasure claims; challenge invalidation on use/expiry verified separately from provider retention. Product policy accepted within scope; operational privacy incomplete, tests not passed |
+
 | AC-010 | 009 | Release evidence identifies deployed revision, approved content, test results, exceptions, approver and rollback procedure | Selected production environment |
 
 ## Dependencies, risks, and open decisions
@@ -403,21 +444,28 @@ All validation below is planned, not passed.
 ### Risks and assumptions
 
 | ID | Risk | Impact | Mitigation / responsibility |
+
 | -- | -- | -- | -- |
 | R-001 | Listed full-length chapters mistaken for the approved website edition, or a sample mistaken for a satisfying shorter book | Incorrect or premature publication and wrong edition scope | Edition-specific manifest, narrative review and sign-off; reviewer unassigned |
+
 | R-002 | Submission receipt mistaken for verified access, or verification mistaken for wider identity, secure manuscript protection or newsletter consent | Privacy and misleading-access risks | Enforce verified-email access; separate optional consent; Ash approved access policy, privacy review remains incomplete |
 | R-003 | Figma and Netlify treated as equivalent | Incorrect release evidence | Validate selected environment and deployed revision |
+
 | R-004 | Proposed architecture treated as accepted | Governance conflict and rework | Resolve DEC-002 before implementation |
 
 ### Open decisions
 
 | ID | Decision | Required role | Consequence |
+
 | -- | -- | -- | -- |
 | DEC-001 | Free passwordless online reading of the complete shorter website manuscript; emailed single-use code with 10-minute expiry and resend/attempt controls; valid server-authorised direct chapters without public manuscript bundles; maximum 30-day device access with earlier sign-out/revocation/storage-clearance termination, email-free browser credentials and server-invalidating sign-out; reverify on expiry/new devices | Product/privacy decision-maker | Product policy accepted by Ash, 27 October 2026, in the scoped ADR/PRD update; provider/enforcement feasibility and numeric controls unresolved. Earlier cross-session offline exception explicitly superseded for launch; no passwords/payment/cross-device progress sync. No implementation/validation or launch approved |
+
 | DEC-002 | Conditionally preferred Netlify server-functions/Supabase Auth/private-storage direction recorded in DEC-002 version 1.0.1; transactional email, provider suitability/configuration and repository-policy ratification remain unresolved | Architecture/governance authority | Preferred direction approved; implementation acceptance remains blocked pending the recorded conditions; no prohibited integration authorised |
 | DEC-003 | Administer manuscript access, not marketing, with necessary email, verification status, internal ID and access-lifecycle timestamps; delete after 12 months without authenticated use, revoking future website access. Ash is sole authorised internal operator/deletion handler/verifier; provider processing/support access separately disclosed. Optional newsletter double opt-in, unsubscribe and deletion remain separate | Privacy reviewer/operator | Product privacy/lifecycle policy accepted within scope by Ash, 27 October 2026, replacing session-only retention; no blanket acceptance. Privacy notice/reviewer, deletion procedures and provider-specific delivery/log/backup lifecycle remain incomplete, without instant-deletion claims |
+
 | DEC-004 | Shorter website edition of approximately 100–150 reference-layout pages approved on 27 October; exact chapter/passage selection, word budget, reference layout, launch pages, imagery and publication wording unresolved | Editorial/product reviewer | Edition direction accepted; detailed publication scope and acceptance blocked pending evidence and approval; linked ADR unchanged |
 | DEC-005 | Production environment, release authority and rollback owner | Release decision-maker | Launch blocked |
+
 | DEC-006 | Manuscript offline downloads deferred from v1.0; verified online website reading without intentional offline chapter caching. Historical download eligibility and work remain later candidates, no issues cancelled. Later entitlement/expiry/shared-device/revocation decisions open; supported browsers/devices, accessibility and visual acceptance unresolved | Product/design/QA reviewers | Offline launch deferral accepted by Ash, 27 October 2026; DEC-006 not fully accepted. Compatibility/accessibility/visual validation gates remain incomplete |
 
 ### PRD decision ADRs
@@ -425,12 +473,16 @@ All validation below is planned, not passed.
 The following records map one-to-one to DEC-001–006. The approved 27 October access/privacy/offline reconciliation updates only DEC-001, DEC-003, DEC-006 and this PRD: DEC-001 records the complete website-specific short manuscript, emailed-code/device lifecycle and server-enforced access; DEC-003 records accepted product privacy/lifecycle policy within scope, with operational privacy/provider lifecycle incomplete; DEC-006 records accepted manuscript offline launch deferral, not blanket compatibility/accessibility/visual acceptance. Earlier session-only retention and cross-session offline approvals remain historically preserved and are explicitly superseded for launch at policy level. Technical feasibility is unverified. Earlier whole-book wording must not override website-edition scope or extend eligibility to future full-length formats. DEC-004 and other linked ADRs remain unchanged: exact publication content, reference layout and other publication gates are not accepted by this reconciliation. No provider, architecture, repository-policy amendment, implementation, testing, publication or launch is approved. Existing platform ADRs remain separate related evidence.
 
 | PRD decision | Decision record |
+
 | -- | -- |
 | DEC-001 | [ADR — PRD DEC-001: Manuscript entry and returning-reader access](https://linear.app/lightspeedwp/document/adr-prd-dec-001-manuscript-entry-and-returning-reader-access-5d00ad544425) |
+
 | DEC-002 | [ADR — PRD DEC-002: Manuscript capture platform and policy authority](https://linear.app/lightspeedwp/document/adr-prd-dec-002-manuscript-capture-platform-and-policy-authority-6e6fd177c1e2) |
 | DEC-003 | [ADR — PRD DEC-003: Personal-data purpose, retention and consent](https://linear.app/lightspeedwp/document/adr-prd-dec-003-personal-data-purpose-retention-and-consent-132b620a39da) |
+
 | DEC-004 | [ADR — PRD DEC-004: Launch publication scope and editorial approval](https://linear.app/lightspeedwp/document/adr-prd-dec-004-launch-publication-scope-and-editorial-approval-adb6a648c238) |
 | DEC-005 | [ADR — PRD DEC-005: Production designation and release authority](https://linear.app/lightspeedwp/document/adr-prd-dec-005-production-designation-and-release-authority-38ac320dff7c) |
+
 | DEC-006 | [ADR — PRD DEC-006: Compatibility, visual acceptance and offline launch scope](https://linear.app/lightspeedwp/document/adr-prd-dec-006-compatibility-visual-acceptance-and-offline-launch-d43d7c54dee9) |
 
 ## Discovery packets — 27 October 2026
@@ -471,7 +523,7 @@ These historical findings are retained as evidence. References to manuscript com
 
 **Findings**
 
-* Source inspection counted 37 Markdown files under `content/book/`, while the loader eagerly targets `/src/content/book/**/*.md`, absent in the inspected source tree. File count does not establish complete, loadable or publication-approved manuscript coverage; this mismatch was not runtime-tested.
+_ Source inspection counted 37 Markdown files under `content/book/`, while the loader eagerly targets `/src/content/book/__/_.md`, absent in the inspected source tree. File count does not establish complete, loadable or publication-approved manuscript coverage; this mismatch was not runtime-tested.
 * An approved publication manifest, canonical source/order, page and asset inventory, rights clearance and editorial sign-off remain missing. Existing chapter records are not substitutes for publication approval.
 * WCAG 2.2 AAA is the repository target, not evidence of compliance. The Playwright configuration offers candidate desktop Chromium/Firefox/WebKit and Pixel 5/iPhone 12 emulation; it does not approve a support matrix or demonstrate real-device or assistive-technology coverage.
 * Visual/design acceptance, supported environments, validation ownership and publication/release approvals remain unconfirmed. No acceptance criteria are marked passed by this review.
@@ -496,10 +548,13 @@ The existing PRD preparation record is [TOA-384](https://linear.app/lightspeedwp
 ## Gap review and readiness
 
 | Gap | Finding | Severity | Resolution |
+
 | -- | -- | -- | -- |
 | GAP-001 | Code/device/reader-record lifecycle and manuscript offline launch policy are accepted within scope; server-enforcement architecture, provider lifecycle, numeric controls, privacy review/procedures and technical feasibility remain unresolved | Critical for access implementation | Resolve DEC-002 architecture/policy and DEC-003 operational privacy/provider schedules against the accepted product lifecycle; do not infer implementation approval or complete privacy acceptance |
+
 | GAP-002 | Shorter website-edition selection, reference layout/word budget and publication approval absent | Major; blocks launch | Approve edition-specific manifest and editorial baseline; preserve fuller source separately |
 | GAP-003 | Environment and release authority unresolved | Major; blocks launch | Resolve DEC-005 |
+
 | GAP-004 | Accessibility, compatibility and visual evidence incomplete | Major; blocks acceptance | Approve matrix and execute review |
 
 **Readiness:** Needs substantial revision; not implementation- or launch-ready. Access/device/retention and manuscript offline launch product policy are now reconciled within scope, while DISC-001–003 preserve historical findings and unresolved technical/privacy, architecture/policy, publication/acceptance and release evidence. DEC-003 operational privacy and DEC-006 compatibility/accessibility/visual gates remain incomplete. No tests or acceptance criteria are passed by this document update. This is a review conclusion, not a Linear status change.
@@ -515,12 +570,16 @@ Record a known-good deployment, rollback trigger and responsible operator. Confi
 Required review roles: product, editorial, design/accessibility, architecture/privacy, QA and release operations. Role assignments remain unresolved.
 
 | Revision | Change | Approval |
+
 | -- | -- | -- |
 | 0.1 | Initial evidence-led draft; REQ-001–009 and AC-001–010 | Pending |
+
 | 26 October 2026 scope revision | Free website reading after email verification, including direct chapters; separate optional newsletter; PDF delivery and e-commerce/printed sales outside launch; DEC-001 acceptance and DEC-003 partial direction reflected, with offline/retention conflicts flagged | Ash approved these scoped record changes on 26 October 2026; no provider, verification method, retention period, implementation or launch approved |
 | 27 October 2026 discovery revision | Added DISC-001–003 with findings, evidence limitations and open decisions; corrected source dependency declarations; recorded decision sequence and substantial-revision readiness | Ash approved this scoped PRD update on 27 October 2026, Asia/Bangkok (26 October 2026 at 23:37 UTC); approval records discovery only, not new requirements, policy ratification, provider selection, completed validation, implementation or launch |
+
 | 27 October 2026 website-edition revision | Replaced full-length complete-manuscript launch scope with a satisfying self-contained shorter website edition, approximately 100–150 reference-layout pages; preserved verified access and optional newsletter separation; recorded future full-length print/commercial e-book/audiobook plans without a final length; updated REQ-001–002, AC-001–002, edition planning and publication gaps without renumbering IDs | Ash approved the previewed recommendations and requested the PRD update on 27 October 2026 at 09:34 Bangkok. Approval covers this scoped document revision, not exact passage selection, a mandatory full-length word/page target, marketing reuse of entry emails, altered retention, related ADR edits, implementation, sales functionality or launch |
 | 27 October 2026 access/privacy/offline reconciliation | Aligned DEC-001/003/006 and this PRD: passwordless single-use emailed codes expiring after 10 minutes with resend/attempt controls; server-authorised direct chapters without public manuscript bundles; maximum 30-day device access ending earlier on sign-out/revocation/relevant-storage clearance, reverification on expiry/new devices, email-free browser credentials and server-invalidating sign-out; minimal access record deleted after 12 months without authenticated use; access-record deletion revokes future website access; separate optional newsletter double opt-in/unsubscribe/deletion; Ash-only internal operator/deletion handling with separate provider disclosure; manuscript offline downloads deferred from v1.0 and no intentional offline chapter caching. Historical session-only retention and cross-session offline approvals preserved but superseded/reconciled for launch; download eligibility/work retained as later candidates, no issues cancelled; REQ/AC IDs and publication gates preserved | Ash approved the displayed scoped proposal and recording on 27 October 2026 at 09:26 UTC / 16:26 Asia/Bangkok. Provider-specific delivery/log/backup retention/deletion schedules, privacy notice/reviewer, deletion procedures and technical feasibility remain unresolved. Numeric attempt/rate limits not selected; no instant provider-deletion claim. DEC-003 accepted only within product-policy scope; DEC-006 not fully accepted. No provider, repository-policy change, implementation, tests, content publication or launch authorised |
+
 | 1.1.0 — 4 November 2026 reconciliation | Recorded confirmed design direction, dark-first preservation of light support, retained public/unlinked/noindex visibility and approved business counting; linked the saved decision register; preserved candidate and validation boundaries | Existing decision approvals retain their individually recorded scope and dates. Register creation approval covers that register only. Ash approved the exact PRD patch, including its document-version convention, on 4 November 2026 at 21:27 Asia/Bangkok. It was saved at 14:28:04 UTC / 21:28:04 Asia/Bangkok and read back against the approved patch, with no substantive discrepancies reported. Approval covered this scoped document update, not adoption of R3, T1, RT2 or C1; no implementation, collection, testing, publication or launch was authorised. |
 
 The recorded scoped approval does not authorise implementation, resolve remaining open decisions, establish full privacy acceptance or approve launch. Other content and review requirements remain provisional.
@@ -530,19 +589,25 @@ The recorded scoped approval does not authorise implementation, resolve remainin
 ### Evidence register
 
 | Source | Reference | Inspected extent / date | Classification and authority |
+
 | -- | -- | -- | -- |
 | S1 | [Discovery Findings — This One Time on Acid — book](<https://linear.app/lightspeedwp/document/discovery-findings-this-one-time-on-acid-book-e81cdaee6ad9>) | Discovery baseline and recorded 25 October decisions | Recorded product approval; not publication approval |
+
 | S2 | Current project, PRD preparation and related editorial, reader, newsletter and release records | Read on 26 October; includes stored 25 October browser findings | Mixed scope, proposals and observations; not independently retested |
 | S3 | [Supabase integration plan — This One Time on Acid — book](<https://linear.app/lightspeedwp/document/supabase-integration-plan-this-one-time-on-acid-book-81729d6d79df>) | Integration planning and approval boundary | Approved planning document; architecture unapproved |
+
 | S4 | Repository `AGENTS.md`, `CONTRIBUTING.md`, README and relevant guidelines | Revision `eeb4b185…`, 26 October | Current repository constraints; no runtime validation |
 | S5 | [Repository source snapshot](<https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/tree/0423fb8b935235c61defe6324251e0205ca9372d>): package declarations, constitution/`AGENTS.md` and D6 assertions, entry forms/routes, manuscript loader and `content/book/`, Sentry/PWA source and Playwright configuration | Prior discovery on 26 October 2026 at `develop@0423fb8b935235c61defe6324251e0205ca9372d`; consolidated in DISC-001–003 on 27 October | Static source evidence only; not live validation, deployed-version verification, executed tests or approval |
+
 | S6 | Ash’s edition decision, previewed brief/PRD revision and explicit approval in the current conversation | 27 October 2026: decision at 09:31 Bangkok; approval at 09:34 Bangkok | Approved scope change to a complete shorter website edition, approximately 100–150 reference-layout pages; future full-length formats remain undefined in length. Product/marketing hypotheses are not validated results or permission for automatic subscription, entry-email reuse or longer retention. Current repository plus specific Linear drafts form the editorial baseline; makeup-portfolio sources are excluded; memoir voice remains provisional. No additional repository inspection or tests performed for this document edit |
 | S7 | Ash’s displayed access/privacy/offline proposal and explicit approval in the current conversation; recorded in DEC-001, DEC-003, DEC-006 and this PRD | 27 October 2026 at 09:26 UTC / 16:26 Asia/Bangkok | Approved product-policy reconciliation: 10-minute single-use emailed codes, maximum 30-day device access, minimal reader record deleted after 12 months without authenticated use, separate optional newsletter double opt-in, Ash-only internal operations with separate provider disclosure, and v1.0 manuscript offline deferral without intentional offline chapter caching. Historical policies/eligibility/work preserved; no issue cancellations. Provider delivery/log/backup lifecycle, privacy notice/reviewer, deletion procedures, numeric controls and technical feasibility unresolved. No provider, repository-policy change, implementation, tests, publication or launch approval |
 
 ## Changelog
 
 | Version | Date | Change |
+
 | -- | -- | -- |
 | 1.0.1 | 2026-11-03 (Asia/Bangkok) | Updated document-control version and revision date and added this bottom changelog. Preserved all requirements, acceptance IDs, discovery findings, decision records, historical approvals, evidence references and unresolved readiness limitations unchanged. No implementation, privacy acceptance, publication or launch approval is added. |
+
 | 1.1.0 | 2026-11-04 (Asia/Bangkok) | Proposed scoped reconciliation of confirmed design, theme-preservation, retained-page visibility and business-counting decisions; linked the saved decision register and added dated source/approval distinctions. Proposed explicit PRD version convention. Preserved historical approval dates, access policies and unapproved R3/T1/RT2/C1 candidates. Chat-proposed validation remains Not run; no new implementation, collection, testing, publication or launch is authorised. |
 | 1.1.1 | 2026-11-04 (Asia/Bangkok) | Corrected stale pending-save and proposed-convention wording to reflect the approved and completed v1.1.0 save. The v1.1.0 changelog wording is retained as historical evidence of that saved text. Requirements, approval boundaries, candidate states and validation results are unchanged. |

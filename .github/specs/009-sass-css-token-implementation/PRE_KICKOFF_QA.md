@@ -1,8 +1,8 @@
 # Pre-Kickoff Questions & Validation
 
-**Date:** 2026-12-04  
-**Spec 009 Kickoff:** Jan 13, 2027  
-**Owner:** Ashley  
+**Date:** 2026-12-04
+**Spec 009 Kickoff:** Jan 13, 2027
+**Owner:** Ashley
 **Status:** Questions for final review before execution
 
 ---

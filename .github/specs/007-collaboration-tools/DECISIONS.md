@@ -1,7 +1,7 @@
 # Spec 007: Collaboration & Creator Tools — Decision Capture
 
-> **Status:** Awaiting scope confirmation + cascade from Specs 005–006  
-> **Due:** Week 4 Q1 2027  
+> **Status:** Awaiting scope confirmation + cascade from Specs 005–006
+> **Due:** Week 4 Q1 2027
 > **Dependencies:** Specs 005, 006
 
 ---
@@ -20,8 +20,10 @@ This document will be updated after:
 ## **Pending Decisions (Cascade from earlier specs)**
 
 | Decision | Source | Impact |
+
 |----------|--------|--------|
 | **Multi-author support needed?** | Ash's requirements | Determines architecture (single vs. team) |
+
 | **RBAC roles** | Spec 005.2 | May need "Editor" role + team-level roles |
 | **Freemium model** | Spec 006.2 | May restrict collaboration to premium tier |
 
@@ -72,4 +74,4 @@ This document will be updated after:
 
 **Status:** 🔴 Awaiting earlier specs before proceeding.
 
-*Created: 2026-12-03 | Last updated: 2026-12-03*
+| _Created: 2026-12-03 | Last updated: 2026-12-03_ |

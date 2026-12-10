@@ -1,8 +1,8 @@
 # Specification 008: SASS Design System Migration — Task Breakdown
 
-**Status:** Ready for Implementation  
-**Owner:** @ashley  
-**Created:** 2026-12-09  
+**Status:** Ready for Implementation
+**Owner:** @ashley
+**Created:** 2026-12-09
 **Branch:** `feat/sass-design-system-migration`
 
 ---
@@ -15,21 +15,21 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Governance & validation (Phase 3)
 - Documentation & rollout (Phase 4)
 
-**Total Tasks:** 28  
+**Total Tasks:** 28
 **Total Estimated Effort:** ~153 person-hours over 6–8 weeks
 
 ---
 
 ## Phase 1: Token Extraction & SCSS Structure (Week 1–2)
 
-**Goal:** Set up SCSS tooling and extract all design tokens  
-**Effort:** 40 hours (~20 story points)  
+**Goal:** Set up SCSS tooling and extract all design tokens
+**Effort:** 40 hours (~20 story points)
 **Owner:** Lead Developer
 
 ### Milestone 1.1: SCSS Tooling Setup (5–8 hours, 3 SP)
 
 #### Task 1.1.1: Install SASS Package
-**Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Add `sass` package to `devDependencies` in `package.json`
 - Run `npm install` and verify installation
@@ -43,13 +43,13 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - [ ] No new Vite configuration needed
 - [ ] Build output includes compiled CSS
 
-**Blockers:** None  
+**Blockers:** None
 **Testing:** Manual build verification
 
 ---
 
 #### Task 1.1.2: Create SCSS Directory Structure
-**Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Create directory: `src/styles/`
 - Create partial files:
@@ -67,13 +67,13 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - [ ] `index.scss` imports all partials in correct order
 - [ ] Build succeeds with empty partials (produces valid CSS)
 
-**Blockers:** Task 1.1.1 (SASS install)  
+**Blockers:** Task 1.1.1 (SASS install)
 **Testing:** Build verification
 
 ---
 
 #### Task 1.1.3: Setup Build Scripts
-**Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Add script: `"build:css"` to run Vite CSS compilation
 - Add script: `"dev:css"` for watch mode (optional)
@@ -86,7 +86,7 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - [ ] `npm run build` includes CSS compilation
 - [ ] Scripts documented in README
 
-**Blockers:** Task 1.1.1 & 1.1.2  
+**Blockers:** Task 1.1.1 & 1.1.2
 **Testing:** Manual script verification
 
 ---
@@ -94,7 +94,7 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 ### Milestone 1.2: Token Extraction (10–12 hours, 5–6 SP)
 
 #### Task 1.2.1: Audit & Inventory Current CSS
-**Effort:** 3 hours | **SP:** 2 | **Assignee:** Dev + QA  
+| **Effort:** 3 hours | **SP:** 2 | **Assignee:** Dev + QA |
 **Description:**
 - Read through `default-shadcn-theme.css` completely
 - Create spreadsheet/table of all CSS values by category:
@@ -108,20 +108,20 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Document current CSS variable names (--color-primary, etc.)
 - Note which values are currently CSS custom properties vs. hardcoded
 
-**Deliverable:** `INVENTORY.md` or spreadsheet with 150+ entries  
+**Deliverable:** `INVENTORY.md` or spreadsheet with 150+ entries
 **Acceptance Criteria:**
 - [ ] All CSS values extracted to inventory
 - [ ] Grouped by token category
 - [ ] Current CSS variable names documented
 - [ ] Any computed values (calc(), gradients) noted
 
-**Blockers:** None  
+**Blockers:** None
 **Testing:** Peer review of inventory
 
 ---
 
 #### Task 1.2.2: Define Token Naming Convention
-**Effort:** 2 hours | **SP:** 1 | **Assignee:** Architect + Dev  
+| **Effort:** 2 hours | **SP:** 1 | **Assignee:** Architect + Dev |
 **Description:**
 - Review current CSS variable naming (--color-primary, etc.)
 - Define SCSS variable naming convention:
@@ -131,20 +131,20 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Create examples for each token category
 - Document in `src/styles/README.md` (draft)
 
-**Deliverable:** Naming convention documented  
+**Deliverable:** Naming convention documented
 **Acceptance Criteria:**
 - [ ] Convention defined and documented
 - [ ] Examples for all token categories
 - [ ] Team consensus on naming
 - [ ] README draft updated
 
-**Blockers:** Task 1.2.1  
+**Blockers:** Task 1.2.1
 **Testing:** Peer review; team sign-off
 
 ---
 
 #### Task 1.2.3: Extract & Organize Token Values
-**Effort:** 5 hours | **SP:** 2 | **Assignee:** Dev  
+| **Effort:** 5 hours | **SP:** 2 | **Assignee:** Dev |
 **Description:**
 - For each token category (colors, spacing, typography, etc.):
   - Convert CSS values → SCSS variables using naming convention
@@ -157,7 +157,7 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
   - Proper grouping (primary colors, then secondary, etc.)
 - Verify all 150+ values extracted
 
-**Deliverable:** Complete `_tokens.scss`  
+**Deliverable:** Complete `_tokens.scss`
 **Acceptance Criteria:**
 - [ ] All inventory values → SCSS variables
 - [ ] Proper naming convention applied
@@ -166,13 +166,13 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - [ ] File compiles without errors
 - [ ] Zero style values lost in translation
 
-**Blockers:** Task 1.2.1 & 1.2.2  
+**Blockers:** Task 1.2.1 & 1.2.2
 **Testing:** Code review; CSS generation verification
 
 ---
 
 #### Task 1.2.4: Create Mixin Library
-**Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Create `_mixins.scss` with commonly used patterns:
   - **Responsive breakpoints:** `@mixin respond-to($breakpoint)`
@@ -183,14 +183,14 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Document each mixin with usage examples
 - Keep library minimal; avoid over-engineering
 
-**Deliverable:** `_mixins.scss` with 10–15 reusable mixins  
+**Deliverable:** `_mixins.scss` with 10–15 reusable mixins
 **Acceptance Criteria:**
 - [ ] Common patterns captured as mixins
 - [ ] Each mixin documented with usage
 - [ ] Mixins map to token values where applicable
 - [ ] File compiles without errors
 
-**Blockers:** Task 1.1.3  
+**Blockers:** Task 1.1.3
 **Testing:** Code review; example usage verification
 
 ---
@@ -198,7 +198,7 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 ### Milestone 1.3: SCSS Structure Integration (8–10 hours, 4–5 SP)
 
 #### Task 1.3.1: Create Global Base Styles
-**Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Create `_base.scss` with:
   - CSS resets (using Tailwind/normalize baseline)
@@ -209,20 +209,20 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Avoid duplicating Tailwind's defaults
 - Reference token variables for consistency
 
-**Deliverable:** `_base.scss` with global styles  
+**Deliverable:** `_base.scss` with global styles
 **Acceptance Criteria:**
 - [ ] Base styles defined
 - [ ] All token references work
 - [ ] File compiles without errors
 - [ ] Consistent with Tailwind baseline
 
-**Blockers:** Task 1.2.3  
+**Blockers:** Task 1.2.3
 **Testing:** Visual inspection
 
 ---
 
 #### Task 1.3.2: Create Typography Styles
-**Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Create `_typography.scss` with:
   - Font-face declarations (if any custom fonts)
@@ -233,20 +233,20 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
   - All referencing `_tokens.scss` values
 - Keep utilities that don't conflict with Tailwind
 
-**Deliverable:** `_typography.scss` with font utilities  
+**Deliverable:** `_typography.scss` with font utilities
 **Acceptance Criteria:**
 - [ ] Typography tokens defined
 - [ ] Utility classes created
 - [ ] All reference token variables
 - [ ] File compiles without errors
 
-**Blockers:** Task 1.2.3  
+**Blockers:** Task 1.2.3
 **Testing:** Code review
 
 ---
 
 #### Task 1.3.3: Create Utilities (if needed)
-**Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Review if additional CSS utilities are needed beyond Tailwind
 - Create `_utilities.scss` with:
@@ -255,19 +255,19 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
   - Other cross-cutting concerns
 - Use sparingly; prefer Tailwind utilities where possible
 
-**Deliverable:** `_utilities.scss` (may be minimal)  
+**Deliverable:** `_utilities.scss` (may be minimal)
 **Acceptance Criteria:**
 - [ ] Utilities defined (or file marked as unused)
 - [ ] All reference token variables
 - [ ] No duplication with Tailwind
 
-**Blockers:** Task 1.2.3  
+**Blockers:** Task 1.2.3
 **Testing:** Code review
 
 ---
 
 #### Task 1.3.4: Compile & Verify Output
-**Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev + QA  
+| **Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev + QA |
 **Description:**
 - Run `npm run build`
 - Compare generated CSS with original `default-shadcn-theme.css`
@@ -279,14 +279,14 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Document any intentional differences
 - Fix any issues with token extraction or compilation
 
-**Deliverable:** Build verification report  
+**Deliverable:** Build verification report
 **Acceptance Criteria:**
 - [ ] Build succeeds without errors
 - [ ] Generated CSS matches original (functionally)
 - [ ] No CSS values lost
 - [ ] All tokens properly compiled
 
-**Blockers:** Task 1.3.1–1.3.3  
+**Blockers:** Task 1.3.1–1.3.3
 **Testing:** CSS comparison; build verification
 
 ---
@@ -294,7 +294,7 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 ### Milestone 1.4: Visual Regression Testing (5–8 hours, 3–4 SP)
 
 #### Task 1.4.1: Setup Visual Testing Baseline
-**Effort:** 2 hours | **SP:** 1 | **Assignee:** QA  
+| **Effort:** 2 hours | **SP:** 1 | **Assignee:** QA |
 **Description:**
 - Build current site with original CSS (baseline)
 - Run site locally on key pages:
@@ -306,39 +306,39 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Store baseline screenshots for comparison
 - Document environment (browser, OS, screen size)
 
-**Deliverable:** Baseline screenshots  
+**Deliverable:** Baseline screenshots
 **Acceptance Criteria:**
 - [ ] Baseline screenshots captured
 - [ ] All key pages covered
 - [ ] Multiple breakpoints tested
 - [ ] Environment documented
 
-**Blockers:** None (use original CSS)  
+**Blockers:** None (use original CSS)
 **Testing:** Manual
 
 ---
 
 #### Task 1.4.2: Run with SCSS-Generated CSS
-**Effort:** 1 hour | **SP:** 1 | **Assignee:** QA  
+| **Effort:** 1 hour | **SP:** 1 | **Assignee:** QA |
 **Description:**
 - Build site with new SCSS-generated CSS
 - Run site locally on same pages
 - Take screenshots at same breakpoints
 - Store SCSS screenshots for comparison
 
-**Deliverable:** SCSS screenshots  
+**Deliverable:** SCSS screenshots
 **Acceptance Criteria:**
 - [ ] Screenshots captured with SCSS CSS
 - [ ] Same pages and breakpoints as baseline
 - [ ] Screenshots ready for comparison
 
-**Blockers:** Task 1.3.4 & 1.4.1  
+**Blockers:** Task 1.3.4 & 1.4.1
 **Testing:** Manual
 
 ---
 
 #### Task 1.4.3: Compare & Report Regressions
-**Effort:** 2 hours | **SP:** 1 | **Assignee:** QA  
+| **Effort:** 2 hours | **SP:** 1 | **Assignee:** QA |
 **Description:**
 - Compare baseline vs. SCSS screenshots side-by-side
 - Use visual diff tools (Chromatic, Percy, manual pixel-peeping, etc.)
@@ -349,20 +349,20 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
   - **Question:** Unclear if regression (escalate)
 - Create bug report for any regressions found
 
-**Deliverable:** Visual regression report  
+**Deliverable:** Visual regression report
 **Acceptance Criteria:**
 - [ ] All pages compared
 - [ ] Differences documented
 - [ ] Categorized as expected/bug/question
 - [ ] Bugs reported with evidence
 
-**Blockers:** Task 1.4.2  
+**Blockers:** Task 1.4.2
 **Testing:** Manual visual inspection
 
 ---
 
 #### Task 1.4.4: Fix Any Regressions
-**Effort:** 2–3 hours | **SP:** 1–2 | **Assignee:** Dev  
+| **Effort:** 2–3 hours | **SP:** 1–2 | **Assignee:** Dev |
 **Description:**
 - For each regression found in Task 1.4.3:
   - Identify root cause (token value, mixin, etc.)
@@ -371,28 +371,28 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
   - Re-test with QA
 - Iterate until zero regressions
 
-**Deliverable:** Fixed SCSS code  
+**Deliverable:** Fixed SCSS code
 **Acceptance Criteria:**
 - [ ] All regressions addressed
 - [ ] Fixes verified by QA
 - [ ] Zero visual differences remaining
 - [ ] Build succeeds
 
-**Blockers:** Task 1.4.3  
+**Blockers:** Task 1.4.3
 **Testing:** Visual regression re-testing
 
 ---
 
 ## Phase 2: Build Configuration & Token Linting (Week 2–3)
 
-**Goal:** Add build-time validation to enforce token usage  
-**Effort:** 30 hours (~15 story points)  
+**Goal:** Add build-time validation to enforce token usage
+**Effort:** 30 hours (~15 story points)
 **Owner:** Lead Developer + DevOps
 
 ### Milestone 2.1: stylelint Setup (8–10 hours, 4–5 SP)
 
 #### Task 2.1.1: Install stylelint Packages
-**Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Add to devDependencies:
   - `stylelint`
@@ -401,20 +401,20 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Run `npm install`
 - Verify versions compatible with Vite
 
-**Deliverable:** Packages installed  
+**Deliverable:** Packages installed
 **Acceptance Criteria:**
 - [ ] stylelint v15+ installed
 - [ ] SCSS config installed
 - [ ] No dependency conflicts
 - [ ] Versions documented
 
-**Blockers:** None  
+**Blockers:** None
 **Testing:** `npm list stylelint`
 
 ---
 
 #### Task 2.1.2: Create stylelint Configuration
-**Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Create `.stylelintrc.json` with:
   - `extends: ["stylelint-config-standard-scss"]`
@@ -425,20 +425,20 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Document each rule with rationale
 - Test with existing CSS files
 
-**Deliverable:** `.stylelintrc.json`  
+**Deliverable:** `.stylelintrc.json`
 **Acceptance Criteria:**
 - [ ] Configuration file created
 - [ ] Standard rules enabled
 - [ ] Custom rule references added
 - [ ] Linting runs without errors on existing code
 
-**Blockers:** Task 2.1.1  
-**Testing:** `npx stylelint src/styles/**/*.scss`
+**Blockers:** Task 2.1.1
+*_Testing:** `npx stylelint src/styles/**/_.scss`
 
 ---
 
 #### Task 2.1.3: Add Lint Scripts to package.json
-**Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Add scripts:
   - `"lint:css"` — Run stylelint on all CSS/SCSS
@@ -447,19 +447,19 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Update README with lint command documentation
 - Test scripts locally
 
-**Deliverable:** Updated `package.json`  
+**Deliverable:** Updated `package.json`
 **Acceptance Criteria:**
 - [ ] Scripts added
 - [ ] Scripts execute correctly
 - [ ] Documented in README
 
-**Blockers:** Task 2.1.2  
+**Blockers:** Task 2.1.2
 **Testing:** `npm run lint:css`
 
 ---
 
 #### Task 2.1.4: Integrate with CI/CD
-**Effort:** 2 hours | **SP:** 1 | **Assignee:** DevOps  
+| **Effort:** 2 hours | **SP:** 1 | **Assignee:** DevOps |
 **Description:**
 - Update GitHub Actions workflow (`.github/workflows/*.yml`):
   - Add step: `npm run lint:css` after build step
@@ -468,20 +468,20 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Test workflow locally (act) or in test branch
 - Document in CONTRIBUTING.md
 
-**Deliverable:** Updated GitHub Actions workflow  
+**Deliverable:** Updated GitHub Actions workflow
 **Acceptance Criteria:**
 - [ ] Lint step added to CI
 - [ ] Workflow fails on lint errors
 - [ ] PR comments show lint errors
 - [ ] Workflow tested and working
 
-**Blockers:** Task 2.1.3  
+**Blockers:** Task 2.1.3
 **Testing:** Push test branch; verify CI/CD
 
 ---
 
 #### Task 2.1.5: Setup Lefthook Pre-commit Hook
-**Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Update Lefthook configuration (`.lefthook.yml` or `lefthook-local.yml`):
   - Add hook: `npm run lint:css` before commit
@@ -493,7 +493,7 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
   - Verify `--no-verify` bypasses (should require explicit override)
 - Document in CONTRIBUTING.md
 
-**Deliverable:** Updated Lefthook configuration  
+**Deliverable:** Updated Lefthook configuration
 **Acceptance Criteria:**
 - [ ] Pre-commit hook configured
 - [ ] Hook runs stylelint on staged files
@@ -501,7 +501,7 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - [ ] Developers can override with `--no-verify`
 - [ ] Tested locally
 
-**Blockers:** Task 2.1.3  
+**Blockers:** Task 2.1.3
 **Testing:** Local commit attempts
 
 ---
@@ -509,7 +509,7 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 ### Milestone 2.2: Custom Token Enforcement Rules (8–10 hours, 4–5 SP)
 
 #### Task 2.2.1: Create Custom stylelint Rule Plugin
-**Effort:** 3 hours | **SP:** 2 | **Assignee:** Dev  
+| **Effort:** 3 hours | **SP:** 2 | **Assignee:** Dev |
 **Description:**
 - Create file: `scripts/stylelint-custom-rules.js`
 - Implement custom rules:
@@ -524,20 +524,20 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
   - Have option to auto-fix (where possible)
 - Document rule implementation
 
-**Deliverable:** Custom rule plugin  
+**Deliverable:** Custom rule plugin
 **Acceptance Criteria:**
 - [ ] Rules implemented
 - [ ] Rules detect violations correctly
 - [ ] Error messages clear and helpful
 - [ ] Code documented
 
-**Blockers:** Task 2.1.1  
+**Blockers:** Task 2.1.1
 **Testing:** Unit tests for each rule
 
 ---
 
 #### Task 2.2.2: Test Custom Rules
-**Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - For each custom rule, test:
   - **Valid usage:** Token from `_tokens.scss` → no error
@@ -548,20 +548,20 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Verify lint messages are helpful
 - Document test cases
 
-**Deliverable:** Test cases & results  
+**Deliverable:** Test cases & results
 **Acceptance Criteria:**
 - [ ] All rules tested
 - [ ] Valid usage passes
 - [ ] Violations detected
 - [ ] Error messages clear
 
-**Blockers:** Task 2.2.1  
+**Blockers:** Task 2.2.1
 **Testing:** Manual testing with test CSS files
 
 ---
 
 #### Task 2.2.3: Update stylelint Configuration
-**Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Update `.stylelintrc.json`:
   - Reference custom rule plugin
@@ -571,20 +571,20 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Test with real project SCSS files
 - Fix any false positives
 
-**Deliverable:** Updated `.stylelintrc.json`  
+**Deliverable:** Updated `.stylelintrc.json`
 **Acceptance Criteria:**
 - [ ] Custom rules enabled
 - [ ] Configuration correct
 - [ ] No false positives on valid code
 - [ ] Linting runs without errors
 
-**Blockers:** Task 2.2.2  
-**Testing:** `npx stylelint src/styles/**/*.scss`
+**Blockers:** Task 2.2.2
+*_Testing:** `npx stylelint src/styles/**/_.scss`
 
 ---
 
 #### Task 2.2.4: Create Rule Documentation
-**Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Document each custom rule in `src/styles/README.md`:
   - Rule name and purpose
@@ -594,14 +594,14 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Create separate `src/styles/LINTING.md` if comprehensive
 - Provide clear guidance for developers
 
-**Deliverable:** Rule documentation  
+**Deliverable:** Rule documentation
 **Acceptance Criteria:**
 - [ ] Rules documented
 - [ ] Examples provided
 - [ ] Clear fix guidance
 - [ ] Developers can self-serve
 
-**Blockers:** Task 2.2.1–2.2.3  
+**Blockers:** Task 2.2.1–2.2.3
 **Testing:** Peer review; dev feedback
 
 ---
@@ -609,30 +609,30 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 ### Milestone 2.3: Validation Testing (8–10 hours, 4–5 SP)
 
 #### Task 2.3.1: Test Rules on Existing Code
-**Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Run stylelint on existing `src/styles/` SCSS code
 - Review all lint errors reported
 - For each error, determine if:
   - **Legitimate violation:** Fix the SCSS code
   - **False positive:** Adjust rule or add exception
-  - **Intentional:** Add inline `/* stylelint-disable-line */` comment
+  - **Intentional:** Add inline `/_ stylelint-disable-line _/` comment
 - Iterate until clean linting
 
-**Deliverable:** Clean lint report  
+**Deliverable:** Clean lint report
 **Acceptance Criteria:**
 - [ ] Linting runs on all SCSS files
 - [ ] All violations addressed or exempted
 - [ ] Clean build with 0 errors
 - [ ] No unintended disables
 
-**Blockers:** Task 2.2.4  
+**Blockers:** Task 2.2.4
 **Testing:** `npm run lint:css`
 
 ---
 
 #### Task 2.3.2: Test CI/CD Failure on Violation
-**Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Create test branch
 - Intentionally add hardcoded color to SCSS file
@@ -646,7 +646,7 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Verify build passes again
 - Document process
 
-**Deliverable:** Validation testing report  
+**Deliverable:** Validation testing report
 **Acceptance Criteria:**
 - [ ] Pre-commit hook works
 - [ ] CI/CD detects violations
@@ -654,13 +654,13 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - [ ] Build fails appropriately
 - [ ] Clean build succeeds
 
-**Blockers:** Task 2.3.1  
+**Blockers:** Task 2.3.1
 **Testing:** Test branch push
 
 ---
 
 #### Task 2.3.3: Test Auto-fix Capability
-**Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - For rules that support auto-fix:
   - Create test file with violations
@@ -670,19 +670,19 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Document which rules support auto-fix
 - Update developer guide
 
-**Deliverable:** Auto-fix testing report  
+**Deliverable:** Auto-fix testing report
 **Acceptance Criteria:**
 - [ ] Auto-fix capability tested
 - [ ] Fixes are correct
 - [ ] Developer guide updated
 
-**Blockers:** Task 2.3.1  
+**Blockers:** Task 2.3.1
 **Testing:** Manual auto-fix testing
 
 ---
 
 #### Task 2.3.4: Team Walkthrough & Feedback
-**Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev + Team  
+| **Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev + Team |
 **Description:**
 - Brief team on new linting rules
 - Demo:
@@ -694,28 +694,28 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Adjust rules if needed (based on consensus)
 - Document decisions
 
-**Deliverable:** Team feedback & decisions  
+**Deliverable:** Team feedback & decisions
 **Acceptance Criteria:**
 - [ ] Team understands rules
 - [ ] Feedback collected
 - [ ] Rules adjusted if needed
 - [ ] Team consensus on strictness
 
-**Blockers:** Task 2.3.1–2.3.3  
+**Blockers:** Task 2.3.1–2.3.3
 **Testing:** Team meeting notes
 
 ---
 
 ## Phase 3: Documentation & Developer Guidelines (Week 3–4)
 
-**Goal:** Document token system and establish clear patterns  
-**Effort:** 20 hours (~10 story points)  
+**Goal:** Document token system and establish clear patterns
+**Effort:** 20 hours (~10 story points)
 **Owner:** Technical Writer + Lead Developer
 
 ### Milestone 3.1: Token Taxonomy Documentation (5–6 hours, 2–3 SP)
 
 #### Task 3.1.1: Document Token Categories
-**Effort:** 2 hours | **SP:** 1 | **Assignee:** Tech Writer  
+| **Effort:** 2 hours | **SP:** 1 | **Assignee:** Tech Writer |
 **Description:**
 - Create comprehensive section in `src/styles/README.md`:
   - **Colors:** Explain semantic naming (primary, secondary, success, etc.)
@@ -728,20 +728,20 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Include visual examples of each category
 - Explain "why" naming conventions exist
 
-**Deliverable:** Token category documentation  
+**Deliverable:** Token category documentation
 **Acceptance Criteria:**
 - [ ] All categories documented
 - [ ] Naming conventions explained
 - [ ] Visual examples provided
 - [ ] Clear and accessible writing
 
-**Blockers:** None (can work in parallel)  
+**Blockers:** None (can work in parallel)
 **Testing:** Peer review
 
 ---
 
 #### Task 3.1.2: Create Token Inventory Document
-**Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Generate or manually create token inventory:
   - All token values organized by category
@@ -752,20 +752,20 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Link from README
 - Keep synchronized with `_tokens.scss`
 
-**Deliverable:** Token inventory  
+**Deliverable:** Token inventory
 **Acceptance Criteria:**
 - [ ] All tokens listed
 - [ ] Values documented
 - [ ] Semantic meaning clear
 - [ ] Easy to reference
 
-**Blockers:** None (use Phase 1 inventory)  
+**Blockers:** None (use Phase 1 inventory)
 **Testing:** Verification against `_tokens.scss`
 
 ---
 
 #### Task 3.1.3: Create Semantic Naming Guide
-**Effort:** 2 hours | **SP:** 1 | **Assignee:** Architect  
+| **Effort:** 2 hours | **SP:** 1 | **Assignee:** Architect |
 **Description:**
 - Document naming philosophy:
   - Why semantic names (primary) vs. hex values (#0070f3)
@@ -775,14 +775,14 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Provide decision tree for naming new tokens
 - Document in `src/styles/README.md`
 
-**Deliverable:** Semantic naming guide  
+**Deliverable:** Semantic naming guide
 **Acceptance Criteria:**
 - [ ] Philosophy documented
 - [ ] Decision tree provided
 - [ ] Examples clear
 - [ ] Team consensus
 
-**Blockers:** None  
+**Blockers:** None
 **Testing:** Team review
 
 ---
@@ -790,7 +790,7 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 ### Milestone 3.2: Usage Patterns & Examples (6–8 hours, 3–4 SP)
 
 #### Task 3.2.1: Create "Add a New Token" Guide
-**Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Step-by-step guide: "How to add a new color token"
 - Include:
@@ -804,20 +804,20 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Provide template code snippet
 - Link from README
 
-**Deliverable:** "Add a token" guide  
+**Deliverable:** "Add a token" guide
 **Acceptance Criteria:**
 - [ ] Guide clear and step-by-step
 - [ ] Template code provided
 - [ ] Testing instructions included
 - [ ] Linked from README
 
-**Blockers:** Task 3.1.1  
+**Blockers:** Task 3.1.1
 **Testing:** Follow guide yourself; verify clarity
 
 ---
 
 #### Task 3.2.2: Create Common Usage Examples
-**Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Document common patterns with examples:
   - **Using color tokens:** `.btn { color: $color-primary-500; }`
@@ -829,20 +829,20 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Provide before/after examples (old CSS vs. new SCSS)
 - Format as markdown with syntax highlighting
 
-**Deliverable:** Usage examples  
+**Deliverable:** Usage examples
 **Acceptance Criteria:**
 - [ ] Examples for all common patterns
 - [ ] Before/after shown
 - [ ] Code syntax highlighted
 - [ ] Clear and copy-paste ready
 
-**Blockers:** Task 3.1.1  
+**Blockers:** Task 3.1.1
 **Testing:** Code review
 
 ---
 
 #### Task 3.2.3: Create "Extend Design System" Guide
-**Effort:** 2 hours | **SP:** 1 | **Assignee:** Architect + Dev  
+| **Effort:** 2 hours | **SP:** 1 | **Assignee:** Architect + Dev |
 **Description:**
 - Guide for developers adding new styles:
   - When to add a new token vs. use existing
@@ -853,14 +853,14 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Provide checklist for design system PRs
 - Establish governance rules (who approves, etc.)
 
-**Deliverable:** "Extend design system" guide  
+**Deliverable:** "Extend design system" guide
 **Acceptance Criteria:**
 - [ ] Guidelines clear
 - [ ] Checklist provided
 - [ ] Governance defined
 - [ ] Linked from README
 
-**Blockers:** Task 3.1.1  
+**Blockers:** Task 3.1.1
 **Testing:** Team review
 
 ---
@@ -868,7 +868,7 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 ### Milestone 3.3: IDE & Tooling Support (4–5 hours, 2 SP)
 
 #### Task 3.3.1: Configure VS Code Snippets
-**Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Create `.vscode/scss.code-snippets` with snippets for:
   - Common token prefixes: `color-`, `spacing-`, `font-`, `shadow-`, etc.
@@ -881,27 +881,27 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Test in VS Code (snippet completion should work)
 - Document in README (how to enable snippets)
 
-**Deliverable:** VS Code snippets file  
+**Deliverable:** VS Code snippets file
 **Acceptance Criteria:**
 - [ ] Snippets created for common patterns
 - [ ] Autocomplete works
 - [ ] Placeholders helpful
 - [ ] Tested in VS Code
 
-**Blockers:** None  
+**Blockers:** None
 **Testing:** Manual VS Code testing
 
 ---
 
 #### Task 3.3.2: Add JSDoc Comments to Tokens
-**Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Add JSDoc-style comments to `_tokens.scss`:
   - Semantic meaning of each token
   - Usage recommendations
   - Related tokens (if applicable)
 - Example:
-  ```scss
+```scss
   /// Primary color for interactive elements (buttons, links, etc.)
   /// Use $color-primary-500 for standard state
   /// Use $color-primary-700 for hover/active state
@@ -910,20 +910,20 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Enable IDE tooltips to show comments on hover
 - Test in VS Code (hover should show comment)
 
-**Deliverable:** JSDoc comments in `_tokens.scss`  
+**Deliverable:** JSDoc comments in `_tokens.scss`
 **Acceptance Criteria:**
 - [ ] All major tokens documented
 - [ ] Comments show on hover in IDE
 - [ ] Comments guide developer usage
 - [ ] Tested in VS Code
 
-**Blockers:** None (can work in parallel)  
+**Blockers:** None (can work in parallel)
 **Testing:** Manual IDE testing
 
 ---
 
 #### Task 3.3.3: Create IDE Setup Guide
-**Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Document in README:
   - How to get SCSS syntax highlighting
@@ -934,14 +934,14 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Provide step-by-step setup instructions
 - Include screenshots if helpful
 
-**Deliverable:** IDE setup guide  
+**Deliverable:** IDE setup guide
 **Acceptance Criteria:**
 - [ ] Instructions clear
 - [ ] Step-by-step provided
 - [ ] Troubleshooting included
 - [ ] Linked from README
 
-**Blockers:** Task 3.3.1 & 3.3.2  
+**Blockers:** Task 3.3.1 & 3.3.2
 **Testing:** Follow guide yourself
 
 ---
@@ -949,7 +949,7 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 ### Milestone 3.4: Deprecation Process (2–3 hours, 1 SP)
 
 #### Task 3.4.1: Create Deprecation Guide & Template
-**Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Document deprecation process:
   1. Mark token with `@deprecated` comment in `_tokens.scss`
@@ -957,7 +957,7 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
   3. Update `src/styles/DEPRECATIONS.md` with entry
   4. Add stylelint rule to warn on deprecated token usage (implemented in Phase 2)
 - Provide template comment:
-  ```scss
+```scss
   /// @deprecated Use $color-primary-500 instead
   /// Removal target: 2027-12-02 (12 months from now)
   /// Reason: Explicit scale naming for consistency
@@ -965,20 +965,20 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 ```text
 - Create `src/styles/DEPRECATIONS.md` template
 
-**Deliverable:** Deprecation guide & template  
+**Deliverable:** Deprecation guide & template
 **Acceptance Criteria:**
 - [ ] Process documented
 - [ ] Template provided
 - [ ] `DEPRECATIONS.md` created
 - [ ] Team consensus on 12-month window
 
-**Blockers:** None  
+**Blockers:** None
 **Testing:** Peer review
 
 ---
 
 #### Task 3.4.2: Implement Deprecation Warnings
-**Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Add stylelint rule (Phase 2, Task 2.2.1) to detect deprecated token usage
 - Rule should:
@@ -989,28 +989,28 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Test with deprecated token
 - Document in linting guide
 
-**Deliverable:** Deprecation warning system  
+**Deliverable:** Deprecation warning system
 **Acceptance Criteria:**
 - [ ] Rule detects deprecated token usage
 - [ ] Warning message helpful
 - [ ] Replacement token suggested
 - [ ] Tested and working
 
-**Blockers:** Task 2.2.1  
+**Blockers:** Task 2.2.1
 **Testing:** Use deprecated token; verify warning
 
 ---
 
 ## Phase 4: Team Launch & Handoff (Week 4)
 
-**Goal:** Deploy, train team, monitor  
-**Effort:** 15 hours (~8 story points)  
+**Goal:** Deploy, train team, monitor
+**Effort:** 15 hours (~8 story points)
 **Owner:** QA Lead + Dev + Team Lead
 
 ### Milestone 4.1: Pre-Launch QA & Performance (5–6 hours, 2–3 SP)
 
 #### Task 4.1.1: Full Site QA Testing
-**Effort:** 3 hours | **SP:** 2 | **Assignee:** QA  
+| **Effort:** 3 hours | **SP:** 2 | **Assignee:** QA |
 **Description:**
 - Comprehensive testing:
   - All pages (homepage, about, contact, etc.)
@@ -1023,7 +1023,7 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Document any bugs found (create issues)
 - Verify zero visual regressions
 
-**Deliverable:** QA testing report  
+**Deliverable:** QA testing report
 **Acceptance Criteria:**
 - [ ] All pages tested
 - [ ] All components tested
@@ -1031,13 +1031,13 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - [ ] No regressions found
 - [ ] Bugs documented (if any)
 
-**Blockers:** Phase 1–3 complete  
+**Blockers:** Phase 1–3 complete
 **Testing:** Manual QA
 
 ---
 
 #### Task 4.1.2: Performance Benchmarking
-**Effort:** 1.5 hours | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 1.5 hours | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Compare performance before/after SCSS migration:
   - Build time (npm run build)
@@ -1048,20 +1048,20 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Document baseline vs. new performance
 - Create performance report
 
-**Deliverable:** Performance benchmark report  
+**Deliverable:** Performance benchmark report
 **Acceptance Criteria:**
 - [ ] Build time measured (should be ≤2% increase)
 - [ ] Bundle size measured (should be ≤2% change)
 - [ ] Runtime performance verified (no degradation)
 - [ ] Report documented
 
-**Blockers:** Phase 3 complete  
+**Blockers:** Phase 3 complete
 **Testing:** Benchmark tools (Lighthouse, etc.)
 
 ---
 
 #### Task 4.1.3: Accessibility Audit
-**Effort:** 1 hour | **SP:** 1 | **Assignee:** QA  
+| **Effort:** 1 hour | **SP:** 1 | **Assignee:** QA |
 **Description:**
 - Run accessibility audit (axe DevTools, WAVE, etc.)
 - Verify:
@@ -1072,14 +1072,14 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Compare with baseline audit (if available)
 - Document any changes (should be none)
 
-**Deliverable:** Accessibility audit report  
+**Deliverable:** Accessibility audit report
 **Acceptance Criteria:**
 - [ ] Audit run on key pages
 - [ ] No new issues introduced
 - [ ] Contrast verified (should be unchanged)
 - [ ] Report documented
 
-**Blockers:** Phase 3 complete  
+**Blockers:** Phase 3 complete
 **Testing:** Accessibility tools
 
 ---
@@ -1087,7 +1087,7 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 ### Milestone 4.2: PR Creation & Code Review (3–4 hours, 2 SP)
 
 #### Task 4.2.1: Create Draft PR
-**Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Create PR from `feat/sass-design-system-migration` → `main`
 - PR title: "feat: Migrate CSS to SASS with design system governance (Spec 008)"
@@ -1102,7 +1102,7 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Mark as DRAFT until ready for review
 - Request review from @ashley and architecture team
 
-**Deliverable:** Draft PR  
+**Deliverable:** Draft PR
 **Acceptance Criteria:**
 - [ ] PR created as draft
 - [ ] Title and description clear
@@ -1110,13 +1110,13 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - [ ] Testing evidence included
 - [ ] Review requested
 
-**Blockers:** Phase 1–3 complete  
+**Blockers:** Phase 1–3 complete
 **Testing:** N/A
 
 ---
 
 #### Task 4.2.2: Address Review Comments
-**Effort:** 1.5 hours | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 1.5 hours | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Monitor PR for review comments
 - For each comment:
@@ -1128,20 +1128,20 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Iterate until approved
 - Update PR description if scope changes
 
-**Deliverable:** Addressed review comments  
+**Deliverable:** Addressed review comments
 **Acceptance Criteria:**
 - [ ] All comments addressed
 - [ ] Changes made and committed
 - [ ] Replies explain resolution
 - [ ] PR approved by reviewers
 
-**Blockers:** Task 4.2.1  
+**Blockers:** Task 4.2.1
 **Testing:** Code review feedback
 
 ---
 
 #### Task 4.2.3: Verify CI/CD Passes
-**Effort:** 0.5 hours | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 0.5 hours | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Monitor CI/CD pipeline while PR is open
 - Verify all checks pass:
@@ -1155,13 +1155,13 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
   - Re-run CI/CD
 - Document any CI/CD issues encountered
 
-**Deliverable:** CI/CD verification  
+**Deliverable:** CI/CD verification
 **Acceptance Criteria:**
 - [ ] All CI checks pass
 - [ ] No unresolved issues
 - [ ] Build green
 
-**Blockers:** Task 4.2.1  
+**Blockers:** Task 4.2.1
 **Testing:** GitHub Actions dashboard
 
 ---
@@ -1169,7 +1169,7 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 ### Milestone 4.3: Team Training & Communication (3–4 hours, 2 SP)
 
 #### Task 4.3.1: Prepare Training Materials
-**Effort:** 1.5 hours | **SP:** 1 | **Assignee:** Tech Writer  
+| **Effort:** 1.5 hours | **SP:** 1 | **Assignee:** Tech Writer |
 **Description:**
 - Create training slides or document:
   - What changed (CSS → SCSS)
@@ -1182,20 +1182,20 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Include links to documentation
 - Send to team 24 hours before training session
 
-**Deliverable:** Training materials  
+**Deliverable:** Training materials
 **Acceptance Criteria:**
 - [ ] Materials clear and comprehensive
 - [ ] Demos prepared
 - [ ] Links to docs included
 - [ ] Shared with team in advance
 
-**Blockers:** Phase 3 complete  
+**Blockers:** Phase 3 complete
 **Testing:** Self-review; peer feedback
 
 ---
 
 #### Task 4.3.2: Conduct Team Training Session
-**Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev + Team Lead  
+| **Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev + Team Lead |
 **Description:**
 - 30–45 minute team meeting:
   - Recap of SASS migration goals
@@ -1208,7 +1208,7 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Record session (if possible) for async viewing
 - Document questions asked and answers
 
-**Deliverable:** Team training session  
+**Deliverable:** Team training session
 **Acceptance Criteria:**
 - [ ] Session conducted
 - [ ] All team members present (or recording available)
@@ -1216,13 +1216,13 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - [ ] Q&A addressed
 - [ ] Team feels confident
 
-**Blockers:** Task 4.3.1  
+**Blockers:** Task 4.3.1
 **Testing:** Team feedback
 
 ---
 
 #### Task 4.3.3: Create Post-Launch Runbook
-**Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 1 hour | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Document common questions and issues post-launch:
   - "How do I use a color token?"
@@ -1236,14 +1236,14 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Provide contact/channel for questions
 - Post in team wiki or Slack
 
-**Deliverable:** Post-launch runbook  
+**Deliverable:** Post-launch runbook
 **Acceptance Criteria:**
 - [ ] Common questions answered
 - [ ] Troubleshooting provided
 - [ ] Clear escalation path
 - [ ] Linked from README
 
-**Blockers:** Task 4.3.1 & 4.3.2  
+**Blockers:** Task 4.3.1 & 4.3.2
 **Testing:** Team review
 
 ---
@@ -1251,7 +1251,7 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 ### Milestone 4.4: Merge & Monitor (2–3 hours, 1–2 SP)
 
 #### Task 4.4.1: Mark PR Ready & Merge
-**Effort:** 0.5 hours | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 0.5 hours | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Change PR from DRAFT to READY FOR REVIEW
 - Wait for final team sign-off (if needed)
@@ -1260,20 +1260,20 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Delete feature branch (`feat/sass-design-system-migration`)
 - Create GitHub Release notes (optional)
 
-**Deliverable:** Merged PR  
+**Deliverable:** Merged PR
 **Acceptance Criteria:**
 - [ ] PR merged to main
 - [ ] CI/CD passes
 - [ ] Deploy successful
 - [ ] Feature branch deleted
 
-**Blockers:** Task 4.2.3 & 4.3.2  
+**Blockers:** Task 4.2.3 & 4.3.2
 **Testing:** Deployment verification
 
 ---
 
 #### Task 4.4.2: Monitor for Issues Post-Launch
-**Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev + QA  
+| **Effort:** 2 hours | **SP:** 1 | **Assignee:** Dev + QA |
 **Description:**
 - For 1 week post-launch, monitor:
   - CI/CD lint failures (any new CSS violations caught by linting?)
@@ -1286,7 +1286,7 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - Clarify documentation if confusion found
 - Document lessons learned
 
-**Deliverable:** Post-launch monitoring report  
+**Deliverable:** Post-launch monitoring report
 **Acceptance Criteria:**
 - [ ] Issues monitored daily
 - [ ] Developer questions answered
@@ -1294,13 +1294,13 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
 - [ ] Documentation clarified (if needed)
 - [ ] Lessons learned documented
 
-**Blockers:** Task 4.4.1  
+**Blockers:** Task 4.4.1
 **Testing:** Monitoring logs, Slack history, etc.
 
 ---
 
 #### Task 4.4.3: Close Spec 008
-**Effort:** 0.5 hours | **SP:** 1 | **Assignee:** Dev  
+| **Effort:** 0.5 hours | **SP:** 1 | **Assignee:** Dev |
 **Description:**
 - Update spec 008 status to "COMPLETE"
 - Archive specs/008-sass-design-system-migration/ (if template says to)
@@ -1311,14 +1311,14 @@ This document breaks down the extended 4-phase implementation plan into 28 actio
   - Future work (Phase 2 token export, etc.)
 - Link from spec.md to any follow-up specs
 
-**Deliverable:** Closed spec 008  
+**Deliverable:** Closed spec 008
 **Acceptance Criteria:**
 - [ ] Spec marked complete
 - [ ] CATALOG.md updated
 - [ ] Summary documented
 - [ ] Future work linked
 
-**Blockers:** Task 4.4.1 & 4.4.2  
+**Blockers:** Task 4.4.1 & 4.4.2
 **Testing:** Verification
 
 ---
@@ -1385,10 +1385,18 @@ Phase 1: Foundation
 │   └── Task 1.3.4 ✓
 │
 └── M1.4 (Regression Testing) [3–4 days] [Depends: M1.3]
-    ├── Task 1.4.1 ✓
-    ├── Task 1.4.2 ✓
-    ├── Task 1.4.3 ✓
-    └── Task 1.4.4 ✓
+```text
+├── Task 1.4.1 ✓
+```text
+```text
+├── Task 1.4.2 ✓
+```text
+```text
+├── Task 1.4.3 ✓
+```text
+```text
+└── Task 1.4.4 ✓
+```text
 
 Phase 2: Governance [Depends: Phase 1]
 ├── M2.1 (stylelint) [5–7 days]
@@ -1405,10 +1413,18 @@ Phase 2: Governance [Depends: Phase 1]
 │   └── Task 2.2.4 ✓
 │
 └── M2.3 (Validation) [3–4 days] [Depends: M2.1 & M2.2]
-    ├── Task 2.3.1 ✓
-    ├── Task 2.3.2 ✓
-    ├── Task 2.3.3 ✓
-    └── Task 2.3.4 ✓
+```text
+├── Task 2.3.1 ✓
+```text
+```text
+├── Task 2.3.2 ✓
+```text
+```text
+├── Task 2.3.3 ✓
+```text
+```text
+└── Task 2.3.4 ✓
+```text
 
 Phase 3: Documentation [Parallel with Phase 2 (mostly)]
 ├── M3.1 (Token Taxonomy) [2–3 days]
@@ -1427,8 +1443,12 @@ Phase 3: Documentation [Parallel with Phase 2 (mostly)]
 │   └── Task 3.3.3 ✓
 │
 └── M3.4 (Deprecation) [1–2 days] [Depends: Phase 2]
-    ├── Task 3.4.1 ✓
-    └── Task 3.4.2 ✓
+```text
+├── Task 3.4.1 ✓
+```text
+```text
+└── Task 3.4.2 ✓
+```text
 
 Phase 4: Launch [Depends: Phase 1–3]
 ├── M4.1 (QA & Performance) [2–3 days]
@@ -1447,16 +1467,21 @@ Phase 4: Launch [Depends: Phase 1–3]
 │   └── Task 4.3.3 ✓
 │
 └── M4.4 (Merge & Monitor) [1+ days] [Depends: M4.2 & M4.3]
-    ├── Task 4.4.1 ✓
-    ├── Task 4.4.2 ✓
-    └── Task 4.4.3 ✓
 ```text
-
+├── Task 4.4.1 ✓
+```text
+```text
+├── Task 4.4.2 ✓
+```text
+```text
+└── Task 4.4.3 ✓
+```text
+```text
 ---
 
 ## Effort & Resource Allocation
 
-**Total Effort:** 54 tasks, 120–140 hours, ~65 story points  
+**Total Effort:** 54 tasks, 120–140 hours, ~65 story points
 **Duration:** 4 weeks (can be compressed or extended based on team capacity)
 
 **Recommended Team:**
@@ -1511,6 +1536,6 @@ After task creation:
 
 ---
 
-**Tasks Version:** 1.0  
-**Last Updated:** 2026-12-02  
+**Tasks Version:** 1.0
+**Last Updated:** 2026-12-02
 **Author:** Claude Haiku 4.5

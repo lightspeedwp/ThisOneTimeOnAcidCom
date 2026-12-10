@@ -2,8 +2,8 @@
 
 **Consolidated timeline for Specs 008, 009, and 010 — CSS & token modernization.**
 
-**Version:** 1.0  
-**Status:** Specs 008 & 010 Active, Spec 009 Planned  
+**Version:** 1.0
+**Status:** Specs 008 & 010 Active, Spec 009 Planned
 **Last Updated:** 2026-12-10
 
 ---
@@ -13,8 +13,10 @@
 Three major design system initiatives work together to modernize CSS token usage:
 
 | Spec | Title | Status | Timeline | Impact |
+
 |------|-------|--------|----------|--------|
 | **010** | CSS Token Modernization | ✅ COMPLETE | Completed Dec 10 | 128 files, 4,096+ variables, semantic naming |
+
 | **008** | CSS Migration Phase 2 | ⏳ IN PROGRESS | Dec 11–14 | 105 files, 1,312 hardcoded colors → tokens |
 | **009** | SASS Design System Migration | 🔜 PLANNED | Q1 2027 | Extend SASS patterns, component integration |
 
@@ -22,8 +24,8 @@ Three major design system initiatives work together to modernize CSS token usage
 
 ## Spec 010: CSS Token Modernization ✅ COMPLETE
 
-**Branch:** `main` (merged Dec 10, 2026)  
-**PRs:** #784 (Phase 3), #788 (Phase 4), #789 (Phase 5)  
+**Branch:** `main` (merged Dec 10, 2026)
+**PRs:** #784 (Phase 3), #788 (Phase 4), #789 (Phase 5)
 **Spec Directory:** `.github/specs/010-css-token-modernization/`
 
 ### What Was Done
@@ -50,11 +52,11 @@ Three major design system initiatives work together to modernize CSS token usage
 
 ### Key Decisions Locked
 
-✅ **Semantic naming** – Purpose-first, not appearance (e.g., `--color-accent-pink` not `--pink-color`)  
-✅ **Theme-aware variables** – Dark/light support via theme switching  
-✅ **9-color palette** – deepest-dark, dark-purple, lighter-dark, warm-cream, warm-tan, warm-brown, accent-pink, accent-yellow, accent-purple  
-✅ **116+ tokens** – All mapped to semantic roles (text, background, accent, status, border)  
-✅ **Zero breaking changes** – Backward-compatible via aliases  
+✅ **Semantic naming** – Purpose-first, not appearance (e.g., `--color-accent-pink` not `--pink-color`)
+✅ **Theme-aware variables** – Dark/light support via theme switching
+✅ **9-color palette** – deepest-dark, dark-purple, lighter-dark, warm-cream, warm-tan, warm-brown, accent-pink, accent-yellow, accent-purple
+✅ **116+ tokens** – All mapped to semantic roles (text, background, accent, status, border)
+✅ **Zero breaking changes** – Backward-compatible via aliases
 
 ### Quality Gates Passed
 
@@ -69,9 +71,9 @@ Three major design system initiatives work together to modernize CSS token usage
 
 ## Spec 008: CSS Migration Phase 2 ⏳ IN PROGRESS
 
-**Branch:** `feat/spec-008-hard-coded-audit`  
-**PR:** #792 (draft, audit & tokens ready)  
-**Spec Directory:** `.github/specs/008-css-migration-phase2/`  
+**Branch:** `feat/spec-008-hard-coded-audit`
+**PR:** #792 (draft, audit & tokens ready)
+**Spec Directory:** `.github/specs/008-css-migration-phase2/`
 **Timeline:** Dec 11–14, 2026 (4 days, 11–17 hours total)
 
 ### What's Being Done
@@ -111,11 +113,11 @@ Categorize & document remaining colors:
 
 ### Key Decisions
 
-✅ **In-system colors only** – Map pure white/black to design tokens  
-✅ **Preserve decorative neons** – Keep out-of-system colors (design intent)  
-✅ **Maintain opacity values** – RGB token variants with opacity support  
-✅ **Zero hardcoded colors** – Target 100% token coverage (1,312/1,312)  
-✅ **1,690 tests must pass** – No regressions allowed  
+✅ **In-system colors only** – Map pure white/black to design tokens
+✅ **Preserve decorative neons** – Keep out-of-system colors (design intent)
+✅ **Maintain opacity values** – RGB token variants with opacity support
+✅ **Zero hardcoded colors** – Target 100% token coverage (1,312/1,312)
+✅ **1,690 tests must pass** – No regressions allowed
 
 ### Success Criteria
 
@@ -143,8 +145,8 @@ Categorize & document remaining colors:
 
 ## Spec 009: SASS Design System Migration 🔜 PLANNED
 
-**Status:** Q1 2027 (after Spec 008 completes)  
-**Estimated Timeline:** 2–3 weeks  
+**Status:** Q1 2027 (after Spec 008 completes)
+**Estimated Timeline:** 2–3 weeks
 **Spec Directory:** `.github/specs/009-sass-design-system-migration/`
 
 ### What Will Be Done
@@ -181,8 +183,7 @@ Dec 11-14:  Spec 008 ⏳ IN PROGRESS
 
 Dec 15:     Spec 008 Merge PR #792 to main
               └─ All 1,312 colors → tokens
-```
-
+```text
 ### January 2027
 
 ```text
@@ -191,8 +192,7 @@ Jan 1-27:   Spec 002 (Media Library) Evaluation
 
 Jan 25:     Spec 002 Decision Locked
               └─ Primary: Git LFS + CDN ($1-2K/year)
-```
-
+```text
 ### February–March 2027
 
 ```text
@@ -203,24 +203,30 @@ Mar 1+:     Spec 009 (SASS Migration) Implementation
               ├─ Phase 1: SASS variable migration
               ├─ Phase 2: Component patterns
               └─ Phase 3: Integration & testing
-```
-
+```text
 ---
 
 ## Dependency Graph
 
 ```text
 Spec 010 (Token Modernization) ✅
-    ↓
-    └→ Spec 008 (Color Remediation) ⏳
+```text
+↓
+```text
+```text
+└→ Spec 008 (Color Remediation) ⏳
+```text
          ├→ Spec 009 (SASS Migration) 🔜
          └→ All future feature work (must use tokens)
 
 Spec 004 (Navigation) ✅ ← Foundation for Specs 008/009/010
-    ↓
-    └→ Design System v2.0.0 (Specs 008/009/010 build on this)
-```
-
+```text
+↓
+```text
+```text
+└→ Design System v2.0.0 (Specs 008/009/010 build on this)
+```text
+```text
 ---
 
 ## Decision History
@@ -228,26 +234,34 @@ Spec 004 (Navigation) ✅ ← Foundation for Specs 008/009/010
 ### Spec 010 Decisions (Complete)
 
 | Decision | Status | Date | Rationale |
+
 |----------|--------|------|-----------|
 | Semantic naming convention | ✅ LOCKED | Dec 2 | Stability through design evolution |
+
 | 9-color palette | ✅ LOCKED | Dec 2 | Consistency, brand identity |
 | Theme-aware variables | ✅ LOCKED | Dec 3 | Dark/light mode support |
+
 | Backward-compatible aliases | ✅ LOCKED | Dec 5 | Zero breaking changes |
 
 ### Spec 008 Decisions (In Progress)
 
 | Decision | Status | Date | Rationale |
+
 |----------|--------|------|-----------|
 | In-system colors only | ✅ LOCKED | Dec 10 | Safe token mapping |
+
 | Preserve decorative neons | ✅ LOCKED | Dec 10 | Intentional design elements |
 | Phase 1–3 approach | ✅ LOCKED | Dec 10 | Risk mitigation, iterative validation |
+
 | Zero hardcoded colors target | ✅ LOCKED | Dec 11 | 100% token coverage |
 
 ### Spec 009 Decisions (Planned)
 
 | Decision | Status | Date | Rationale |
+
 |----------|--------|------|-----------|
 | SASS variable migration | 🔜 PENDING | Q1 2027 | Consistency with CSS custom properties |
+
 | Component token patterns | 🔜 PENDING | Q1 2027 | Reusable patterns, maintainability |
 
 ---
@@ -257,20 +271,26 @@ Spec 004 (Navigation) ✅ ← Foundation for Specs 008/009/010
 ### Spec 010 ✅ Achieved
 
 | Metric | Target | Actual | Status |
+
 |--------|--------|--------|--------|
 | Test Coverage | 1,690+ tests | 1,690+ | ✅ |
+
 | Semantic Token Coverage | 100% | 100% | ✅ |
 | Visual Regression | Zero | Zero | ✅ |
+
 | WCAG Compliance | AA minimum | AA/AAA | ✅ |
 | Build Time | <5s | 2–3s | ✅ |
 
 ### Spec 008 🎯 In Progress
 
 | Metric | Target | Current | Status |
+
 |--------|--------|---------|--------|
 | Color Instances Migrated | 1,312 | 227 (Phase 1) | ⏳ 17% |
+
 | Test Coverage | 1,690+ tests | 1,690+ | ✅ |
 | Visual Regression | Zero | Zero (so far) | ✅ |
+
 | WCAG Compliance | AA minimum | AA | ✅ |
 | File Coverage | 105 CSS files | 1 file (1%) | ⏳ 1% |
 
@@ -286,8 +306,8 @@ Spec 004 (Navigation) ✅ ← Foundation for Specs 008/009/010
 
 ---
 
-**Last Consolidated:** 2026-12-10  
-**Next Review:** Dec 15, 2026 (after Spec 008 completes)  
+**Last Consolidated:** 2026-12-10
+**Next Review:** Dec 15, 2026 (after Spec 008 completes)
 **Maintenance:** Update when specs change or new decisions locked
 
 🎯 **Unified roadmap for CSS & design system modernization. Single reference for all three initiatives.**

@@ -1,9 +1,9 @@
 # Spec 008 Phase 3: Implementation Plan
 
-**Phase:** 3 — Documentation & Developer Guidelines (M3.1–M3.4)  
-**Status:** Planning  
-**Base Branch:** `main` (after Phase 2 merges)  
-**Implementation Branch:** `feat/spec-008-phase3-documentation`  
+**Phase:** 3 — Documentation & Developer Guidelines (M3.1–M3.4)
+**Status:** Planning
+**Base Branch:** `main` (after Phase 2 merges)
+**Implementation Branch:** `feat/spec-008-phase3-documentation`
 **Last Updated:** 2026-12-03
 
 ---
@@ -189,20 +189,26 @@ Phase 3 builds comprehensive developer experience around the token infrastructur
 ### Testing Approach
 
 | Activity | When | Who | Validation |
+
 |----------|------|-----|-----------|
 | **Documentation Review** | M3.1–M3.4 | Design authority | Accuracy, clarity, completeness |
+
 | **IDE Snippet Testing** | M3.2 | Developer | Trigger, expansion, linting |
 | **Workflow Validation** | M3.3 | New developer | Clarity, completeness, discoverability |
+
 | **Migration Tool Testing** | M3.4 | QA | Correctness, safety, performance |
 | **Accessibility Review** | M3.1, M3.4 | Accessibility lead | WCAG AA compliance in examples |
 
 ### Success Metrics
 
 | Metric | Target | Validation |
+
 |--------|--------|-----------|
 | **Token Documentation** | 180+ tokens, 100+ examples | Grep for "undefined" references |
+
 | **IDE Snippets** | 20+ snippets, 90%+ accuracy | Manual trigger test + linting |
 | **Workflow Guide** | 2,000+ words, <5 min per pattern | Time a new developer, collect feedback |
+
 | **Migration Tool** | Zero errors on sample files | Pre/post linting validation |
 | **Developer Satisfaction** | 4.5+/5 on first read | Survey new team members |
 
@@ -230,10 +236,13 @@ Phase 3 builds comprehensive developer experience around the token infrastructur
 ## ⚠️ Risks & Mitigation
 
 | Risk | Probability | Impact | Mitigation |
+
 |------|------------|--------|-----------|
 | **Documentation becomes outdated** | Medium | High | Automate token extraction, link from code |
+
 | **Snippets conflict with existing extensions** | Low | Medium | Test with common extensions, document conflicts |
 | **Migration tool introduces errors** | Medium | High | Extensive testing, pre/post linting validation |
+
 | **Developer friction with workflow** | Low | High | Involve developers early, iterate based on feedback |
 
 ---
@@ -242,12 +251,12 @@ Phase 3 builds comprehensive developer experience around the token infrastructur
 
 Phase 3 is complete when:
 
-✅ **M3.1:** All 180+ tokens documented with 100+ usage examples  
-✅ **M3.2:** 20+ VS Code snippets tested and working  
-✅ **M3.3:** Workflow guide with 10+ real component patterns  
-✅ **M3.4:** Migration tool tested on sample files, roadmap defined  
-✅ **Quality:** Zero undefined token references in all documentation  
-✅ **Approval:** Design authority review and sign-off  
+✅ **M3.1:** All 180+ tokens documented with 100+ usage examples
+✅ **M3.2:** 20+ VS Code snippets tested and working
+✅ **M3.3:** Workflow guide with 10+ real component patterns
+✅ **M3.4:** Migration tool tested on sample files, roadmap defined
+✅ **Quality:** Zero undefined token references in all documentation
+✅ **Approval:** Design authority review and sign-off
 ✅ **Usability:** New developer can complete their first component using tokens in <30 mins
 
 ---
@@ -264,13 +273,13 @@ Phase 3 is complete when:
 
 ## 🔗 Related Documentation
 
-- **Phase 1:** `.github/specs/008-sass-design-system-migration/PHASE-1-*.md`
-- **Phase 2:** `.github/specs/008-sass-design-system-migration/PHASE-2-*.md`
+- *_Phase 1:__ `.github/specs/008-sass-design-system-migration/PHASE-1-_.md`
+- *_Phase 2:__ `.github/specs/008-sass-design-system-migration/PHASE-2-_.md`
 - **Token Naming:** `src/styles/TOKEN_NAMING_CONVENTION.md`
 - **CI/CD Rules:** `.lefthook.yaml`, `.github/workflows/tests.yml`
 
 ---
 
-*Last Updated: 2026-12-03*  
-*Status: Implementation Plan*  
-*Ready for: Task Breakdown & Milestone Creation*
+_Last Updated: 2026-12-03_
+_Status: Implementation Plan_
+_Ready for: Task Breakdown & Milestone Creation_

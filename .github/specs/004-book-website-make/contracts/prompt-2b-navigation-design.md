@@ -67,37 +67,66 @@ Claude produces a **TypeScript component spec document** containing:
    ```typescript
    interface NavigationProps {
      currentPath: string;
-     isOpen?: boolean;
+```typescript
      onMenuToggle?: () => void;
      items?: NavItem[];
    }
-
-   interface NavItem {
-     label: string;
-     href: string;
+```typescript
+```typescript
+```typescript
+```text
      isActive?: boolean;
-     isHidden?: boolean;
+```text
    }
-   ```
-
+   ```text
+```text
 2. **State & Variant Matrix** (markdown table)
+   ```text
+| Breakpoint | State | Style | Notes |
 
-   | Breakpoint | State | Style | Notes |
-   | --- | --- | --- | --- |
-   | Desktop (≥1024px) | default | Horizontal menu, Inter font, text color #F6F2EB | Links stacked horizontally |
-   | Desktop (≥1024px) | hover | Accent pink (#FF3AAE) + underline (2px solid) | Underline emphasizes state |
-   | Desktop (≥1024px) | active | Accent pink (#FF3AAE) + bold font | Current page |
-   | Tablet (768–1023px) | default | Horizontal menu, may wrap | Responsive wrapping |
-   | Tablet (768–1023px) | hover/active | Same as desktop | Underline emphasis maintained |
-   | Mobile (<768px) | default | Hamburger icon visible, menu closed | Icon at top-right |
-   | Mobile (<768px) | open | Drawer overlay, links stacked vertically | Slide-in drawer from side |
-   | Mobile (<768px) | link hover | Accent pink (#FF3AAE) + underline | Underline in drawer too |
+| --- | --- | --- | --- |
+
+```text
+
+
+
+```text
+```text
+```text
+```text
+
+
+
+
+```text
+```text
+
+
+
+
+
+
+
+| Mobile (<768px) | link hover | Accent pink (#FF3AAE) + underline | Underline in drawer too |
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 3. **Responsive CSS Structure** (SCSS pseudo-code)
-   ```scss
-   /* Navigation Component */
+```text
+   /_ Navigation Component _/
    .nav {
-     font-family: var(--font-body); /* Inter */
+     font-family: var(--font-body); /_ Inter _/
      color: var(--nav-link-color);
 
      &__link {
@@ -105,30 +134,30 @@ Claude produces a **TypeScript component spec document** containing:
        transition: all 0.2s ease;
 
        &:hover {
-         color: var(--nav-link-color-hover); /* #FF3AAE */
+         color: var(--nav-link-color-hover); /_ #FF3AAE _/
          text-decoration: underline;
          text-decoration-thickness: 2px;
        }
 
        &:active, &.active {
-         color: var(--nav-link-color-active); /* #FF3AAE */
+         color: var(--nav-link-color-active); /_ #FF3AAE _/
          font-weight: bold;
          text-decoration: underline;
        }
      }
    }
 
-   /* Mobile Hamburger */
+   /_ Mobile Hamburger _/
    @media (max-width: 768px) {
      .nav {
-       /* Hamburger menu styles */
-       &__menu { display: none; }
-       &__toggle { display: block; }
+       /_ Hamburger menu styles _/
+       &**menu { display: none; }
+       &**toggle { display: block; }
 
        &.open __menu { display: flex; flex-direction: column; }
      }
    }
-   ```
+```text
 
 4. **Accessibility Checklist** (WCAG 2.2 AA)
    - [ ] Link text is descriptive (Home, About, Book, Contact)
