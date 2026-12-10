@@ -29,7 +29,7 @@
 ## Color Tokens (40 total)
 
 ### Primary Semantic Colors (12)
-```
+```scss
 $color-accent-primary        // Main action (magenta #FF1493)
 $color-accent-primary-hover  // Hover state
 $color-accent-primary-active // Pressed state
@@ -43,10 +43,10 @@ $color-accent-secondary-active
 $color-accent-secondary-light
 $color-accent-secondary-dark
 $color-accent-secondary-focus
-```
+```scss
 
 ### Background Colors (8)
-```
+```scss
 $color-bg-dark              // Main background (#0a0a0a)
 $color-bg-dark-secondary    // Secondary background
 $color-bg-dark-tertiary     // Tertiary background
@@ -55,10 +55,10 @@ $color-bg-input             // Form input background
 $color-bg-input-hover       // Input on hover
 $color-bg-input-focus       // Input on focus
 $color-bg-card              // Card background
-```
+```scss
 
 ### Text Colors (10)
-```
+```scss
 $color-text-primary         // Main text (white)
 $color-text-secondary       // Secondary text (light gray)
 $color-text-tertiary        // Tertiary text (darker gray)
@@ -69,10 +69,10 @@ $color-text-link-hover      // Link hover
 $color-text-error           // Error message text
 $color-text-success         // Success message text
 $color-text-warning         // Warning message text
-```
+```scss
 
 ### Border & Stroke Colors (10)
-```
+```scss
 $color-border-default       // Default borders
 $color-border-light         // Light borders
 $color-border-dark          // Dark borders
@@ -83,14 +83,14 @@ $color-border-input-error   // Input error border
 $color-border-disabled      // Disabled state border
 $color-border-divider       // Divider lines
 $color-border-card          // Card outline
-```
+```scss
 
 ---
 
 ## Spacing Tokens (20 total)
 
 ### Fixed Spacing Scale
-```
+```scss
 $spacing-0      // 0px
 $spacing-2      // 2px
 $spacing-4      // 4px
@@ -105,31 +105,31 @@ $spacing-40     // 40px
 $spacing-48     // 48px
 $spacing-56     // 56px
 $spacing-64     // 64px
-```
+```scss
 
 ### Component-Specific Spacing (6)
-```
+```scss
 $spacing-button-horizontal     // 12px (button padding)
 $spacing-button-vertical       // 12px (button padding)
 $spacing-input-padding         // 12px 16px
 $spacing-card-padding          // 24px
 $spacing-section-padding       // 40px (desktop)
 $spacing-section-gap           // 24px (between sections)
-```
+```scss
 
 ---
 
 ## Typography Tokens (25 total)
 
 ### Font Families (3)
-```
+```scss
 $typography-font-display       // Space Grotesk (headings)
 $typography-font-body          // Inter (body text)
 $typography-font-mono          // Courier (code)
-```
+```scss
 
 ### Font Sizes (10)
-```
+```scss
 $typography-size-xs            // 12px
 $typography-size-sm            // 14px
 $typography-size-base          // 16px
@@ -140,37 +140,37 @@ $typography-size-3xl           // 32px
 $typography-size-4xl           // 36px
 $typography-size-5xl           // 48px
 $typography-size-6xl           // 56px
-```
+```scss
 
 ### Font Weights (4)
-```
+```scss
 $typography-weight-normal      // 400
 $typography-weight-medium      // 500
 $typography-weight-semibold    // 600
 $typography-weight-bold        // 700
-```
+```scss
 
 ### Line Heights (5)
-```
+```scss
 $typography-line-height-tight   // 1.2
 $typography-line-height-normal  // 1.5
 $typography-line-height-relaxed // 1.6
 $typography-line-height-loose   // 1.8
 $typography-line-height-body    // 1.75
-```
+```scss
 
 ### Letter Spacing (3)
-```
+```scss
 $typography-letter-spacing-tight   // -0.02em
 $typography-letter-spacing-normal  // 0
 $typography-letter-spacing-loose   // 0.05em
-```
+```scss
 
 ---
 
 ## Shadow Tokens (8 total)
 
-```
+```scss
 $shadow-none               // No shadow
 $shadow-sm                 // Small shadow (cards)
 $shadow-md                 // Medium shadow
@@ -179,54 +179,54 @@ $shadow-focus              // Focus outline shadow
 $shadow-accent-primary     // Magenta glow (focus)
 $shadow-accent-secondary   // Purple glow
 $shadow-inset              // Inset shadow (pressed)
-```
+```scss
 
 ---
 
 ## Border Tokens (8 total)
 
 ### Border Radius
-```
+```scss
 $border-radius-none        // 0
 $border-radius-sm          // 4px
 $border-radius-md          // 8px
 $border-radius-lg          // 12px
 $border-radius-xl          // 16px
 $border-radius-full        // 9999px (pills)
-```
+```scss
 
 ### Border Width
-```
+```scss
 $border-width-thin         // 1px
 $border-width-thick        // 2px
-```
+```scss
 
 ---
 
 ## Transition/Animation Tokens (8 total)
 
 ### Durations
-```
+```scss
 $transition-duration-fast     // 150ms
 $transition-duration-normal   // 200ms
 $transition-duration-slow     // 300ms
 $transition-duration-slower   // 500ms
-```
+```scss
 
 ### Easing Functions
-```
+```scss
 $transition-easing-in       // ease-in
 $transition-easing-out      // ease-out
 $transition-easing-in-out   // ease-in-out
 $transition-easing-linear   // linear
-```
+```scss
 
 ---
 
 ## Z-Index Tokens (8 total)
 
 ### Layering Stack
-```
+```scss
 $z-index-dropdown           // 1000
 $z-index-modal              // 2000
 $z-index-modal-overlay      // 1999
@@ -235,14 +235,14 @@ $z-index-tooltip            // 4000
 $z-index-fixed-nav          // 1050
 $z-index-drawer             // 1040
 $z-index-sticky             // 100
-```
+```scss
 
 ---
 
 ## Responsive Variants
 
 **Mobile-first approach:**
-```
+```scss
 // No suffix = mobile (default)
 $spacing-24                 // 24px mobile
 
@@ -251,7 +251,7 @@ $spacing-24-tablet          // 32px at 768px+
 
 // Desktop and up
 $spacing-24-desktop         // 40px at 1024px+
-```
+```scss
 
 ---
 
@@ -292,7 +292,7 @@ $spacing-24-desktop         // 40px at 1024px+
     box-shadow: 0 0 0 2px $color-accent-primary-focus;
   }
 }
-```
+```scss
 
 ---
 

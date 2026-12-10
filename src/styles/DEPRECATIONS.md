@@ -28,7 +28,7 @@ color: $font-body;
 
 // NEW (recommended)
 color: $typography-font-body;
-```
+```scss
 
 **Alias reference:** See `src/styles/_tokens.scss` for all backward-compatibility aliases.
 
@@ -43,7 +43,7 @@ padding: $spacing-md;  // Use $spacing-16 instead
 
 // NEW (refactor to this)
 padding: $spacing-16;
-```
+```scss
 
 ### 🔴 Level 3: Removed
 
@@ -72,7 +72,7 @@ font-family: $font-heading;
 
 // After
 font-family: $typography-font-display;
-```
+```scss
 
 ### Font Sizes (Aliased ✅)
 
@@ -89,7 +89,7 @@ font-size: $font-body-size-16;
 
 // After
 font-size: $typography-size-base;
-```
+```scss
 
 ### Line Heights (Aliased ✅)
 
@@ -105,7 +105,7 @@ line-height: $line-height-normal;
 
 // After
 line-height: $typography-line-height-normal;
-```
+```scss
 
 ### Spacing Shortcuts (Aliased ✅)
 
@@ -126,7 +126,7 @@ margin: $spacing-md;
 // After
 padding: $spacing-24;
 margin: $spacing-16;
-```
+```scss
 
 ### Transitions (Aliased ✅)
 
@@ -144,7 +144,7 @@ transition: all $transition-base $easing-ease-out;
 
 // After
 transition: all $transition-duration-normal ease-out;
-```
+```scss
 
 ---
 
@@ -161,7 +161,7 @@ Old SCSS files use hardcoded colors and CSS variable references. These should be
   color: var(--wp--preset--color--warm-cream);
   font-size: var(--font-body-size-16);
 }
-```
+```scss
 
 **After (Recommended):**
 ```scss
@@ -170,7 +170,7 @@ Old SCSS files use hardcoded colors and CSS variable references. These should be
   color: $color-text-primary;
   font-size: $typography-size-base;
 }
-```
+```scss
 
 ### Hardcoded Color Values (Flagged for Removal ⚠️)
 
@@ -183,7 +183,7 @@ Any hardcoded hex colors, RGB, or HSL values should use tokens instead.
   color: #FFFFFF;
   border: 1px solid #333333;
 }
-```
+```scss
 
 **After (Recommended):**
 ```scss
@@ -192,7 +192,7 @@ Any hardcoded hex colors, RGB, or HSL values should use tokens instead.
   color: $color-text-primary;
   border: $border-width-thin solid $color-border-default;
 }
-```
+```scss
 
 ### Legacy Mixin Patterns (Flagged for Removal ⚠️)
 
@@ -202,7 +202,7 @@ Old mixins that duplicate token logic should be replaced with direct token usage
 ```scss
 @include heading(32, 700);
 @include body-text(16, 400);
-```
+```scss
 
 **After (Recommended):**
 ```scss
@@ -217,7 +217,7 @@ font-family: $typography-font-body;
 font-size: $typography-size-base;
 font-weight: $typography-weight-normal;
 line-height: $typography-line-height-normal;
-```
+```scss
 
 ---
 
@@ -266,7 +266,7 @@ line-height: $typography-line-height-normal;
   border-radius: $border-radius-lg;
   box-shadow: $shadow-md;
 }
-```
+```scss
 
 ### Phase 3: Cleanup & Removal (Feb 28, 2027)
 
@@ -309,14 +309,14 @@ Use this checklist when migrating a component or file:
 padding: $spacing-md $spacing-lg;
 margin-bottom: $spacing-sm;
 gap: $spacing-xl;
-```
+```scss
 
 **After:**
 ```scss
 padding: $spacing-16 $spacing-24;
 margin-bottom: $spacing-12;
 gap: $spacing-32;
-```
+```scss
 
 ### Pattern 2: Color Replacement
 
@@ -329,7 +329,7 @@ border-color: #333333;
 &:hover {
   background-color: #1a1a1a;
 }
-```
+```scss
 
 **After:**
 ```scss
@@ -340,7 +340,7 @@ border-color: $color-border-default;
 &:hover {
   background-color: $color-bg-input-hover;
 }
-```
+```scss
 
 ### Pattern 3: Typography Replacement
 
@@ -350,7 +350,7 @@ font-family: $font-heading;
 font-size: 32px;
 font-weight: 700;
 line-height: 1.2;
-```
+```scss
 
 **After:**
 ```scss
@@ -358,7 +358,7 @@ font-family: $typography-font-display;
 font-size: $typography-size-3xl;
 font-weight: $typography-weight-bold;
 line-height: $typography-line-height-tight;
-```
+```scss
 
 ### Pattern 4: Effects Replacement
 
@@ -367,14 +367,14 @@ line-height: $typography-line-height-tight;
 box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
 border-radius: 8px;
 transition: all 200ms ease-in-out;
-```
+```scss
 
 **After:**
 ```scss
 box-shadow: $shadow-md;
 border-radius: $border-radius-md;
 transition: all $transition-duration-normal $transition-easing-in-out;
-```
+```scss
 
 ---
 
@@ -391,13 +391,13 @@ transition: all $transition-duration-normal $transition-easing-in-out;
 4. Rebuild
 
 **Example:**
-```
+```scss
 Error: Undefined variable `$color-custom-purple`
 
 // Find in TOKENS: $color-accent-secondary or similar
 // Replace in code:
 color: $color-accent-secondary;
-```
+```scss
 
 ### Variable name unclear—what's the semantic match?
 
