@@ -1,8 +1,8 @@
 # Spec 008: Clarification of Audit Findings & Remediation Strategy
-**Date:** 2026-12-10
-**Status:** ✅ CLARIFIED & LOCKED
-**Branch:** `feat/spec-008-hard-coded-audit`
-**PR:** #792
+**Date:** 2026-12-10  
+**Status:** ✅ CLARIFIED & LOCKED  
+**Branch:** `feat/spec-008-hard-coded-audit`  
+**PR:** #792  
 
 ---
 
@@ -18,13 +18,10 @@ Audit of 1,312 hardcoded color instances across 105 CSS files is complete. **All
 **Replace pure white/cream/tan hex colors with design tokens**
 
 | Color | Hex Values | Replacement | Instance Count | Risk |
-
 |-------|-----------|-------------|----------------|------|
 | Pure white | `#fff`, `#FFF`, `#FFFFFF`, `#ffffff` | `var(--color-warm-cream)` | ~186 | LOW ✅ |
-
 | Warm cream | `#F6F2EB`, `#f6f2eb` | `var(--color-warm-cream)` | ~26 | LOW ✅ |
 | Warm tan | `#CFC7BB`, `#cfc7bb` | `var(--color-warm-tan)` | ~15 | LOW ✅ |
-
 | **Phase 1 Total** | — | — | **~227** | **LOW ✅** |
 
 ### Success Criteria (Phase 1)
@@ -67,30 +64,28 @@ Audit of 1,312 hardcoded color instances across 105 CSS files is complete. **All
 **Replace hardcoded RGB colors with existing palette + new opacity tokens**
 
 | Color Pattern | Replacement | Instance Count | Risk |
-
 |--------------|-------------|----------------|------|
 | `rgb(255 255 255 / X%)` | `var(--rgb-warm-cream-X%)` | ~50 | LOW ✅ |
-
 | `rgb(0 0 0 / X%)` | `var(--rgb-deepest-dark-X%)` | ~20 | LOW ✅ |
 | `rgb(244 255 60 / X%)` | `var(--rgb-accent-yellow-X%)` | ~10 | LOW ✅ |
-
 | `rgb(255 58 174 / X%)` | `var(--rgb-accent-pink-X%)` | ~8 | LOW ✅ |
 | **Phase 2 Total** | — | **~88** | **LOW ✅** |
 
 ### Available Tokens (All Created in Phase 0)
 ```scss
-/_ Warm cream opacity variants _/
---rgb-warm-cream-96, --rgb-warm-cream-90, --rgb-warm-cream-10,
+/* Warm cream opacity variants */
+--rgb-warm-cream-96, --rgb-warm-cream-90, --rgb-warm-cream-10, 
 --rgb-warm-cream-8, --rgb-warm-cream-5, --rgb-warm-cream-3
 
-/_ Deepest dark opacity variants _/
+/* Deepest dark opacity variants */
 --rgb-deepest-dark-95, --rgb-deepest-dark-94, --rgb-deepest-dark-90,
 --rgb-deepest-dark-50, --rgb-deepest-dark-30, --rgb-deepest-dark-20, --rgb-deepest-dark-10
 
-/_ Accent colors opacity variants _/
+/* Accent colors opacity variants */
 --rgb-accent-yellow-80, --rgb-accent-yellow-60, --rgb-accent-yellow-40
 --rgb-accent-pink-50, --rgb-accent-pink-20, --rgb-accent-pink-15
-```text
+```
+
 ### Success Criteria (Phase 2)
 - ✅ All `rgb(255 255 255 / X%)` → `--rgb-warm-cream-X%`
 - ✅ All `rgb(0 0 0 / X%)` → `--rgb-deepest-dark-X%`
@@ -124,10 +119,8 @@ Audit of 1,312 hardcoded color instances across 105 CSS files is complete. **All
 #### Category A: Custom Black Colors (Requires Review)
 
 | Value | Location | Decision | Instances |
-
 |-------|----------|----------|-----------|
 | `rgb(15 15 15 / X%)` | Dark mode backgrounds, gradients | ⚠️ REVIEW (not in palette) | ~30 |
-
 | `#0F0F0F` | Fallback dark color | ⚠️ REVIEW (not exact palette) | ~8 |
 
 **Decision:** These are NOT exactly `rgb(11 11 16)` (deepest-dark). They may be intentional design choices.
@@ -137,13 +130,10 @@ Audit of 1,312 hardcoded color instances across 105 CSS files is complete. **All
 #### Category B: Decorative Neon Colors (Keep As-Is) ✅
 
 | Color | Hex | Usage | Decision |
-
 |-------|-----|-------|----------|
 | Neon pink | `#FF10F0` | Hover effects, borders, glows | ✅ KEEP (intentional design) |
-
 | Neon lime | `#39FF14` | Animations, highlights | ✅ KEEP (intentional design) |
 | Neon cyan | `#00F7FF` | Effects, decorative accents | ✅ KEEP (intentional design) |
-
 | Neon orange | `#FF6B00` | Category tags | ✅ KEEP (intentional design) |
 
 **Rationale:** These are NOT part of the 9-color palette. They are intentional design accents that enhance visual hierarchy and brand personality. Changing them would degrade UX.
@@ -153,13 +143,10 @@ Audit of 1,312 hardcoded color instances across 105 CSS files is complete. **All
 #### Category C: Social/Brand Colors (Keep As-Is) ✅
 
 | Brand | Hex | Usage | Decision |
-
 |-------|-----|-------|----------|
 | Facebook | `#1877F2` | Social links | ✅ KEEP (official brand) |
-
 | Spotify | `#1ED760` | Integrations | ✅ KEEP (official brand) |
 | LinkedIn | `#0A66C2` | Contact links | ✅ KEEP (official brand) |
-
 | Instagram | `#E1306C` | Social media | ✅ KEEP (official brand) |
 
 **Rationale:** Third-party brand colors should NOT change with theme or design system updates. They must remain hardcoded to match official brand guidelines.
@@ -169,10 +156,8 @@ Audit of 1,312 hardcoded color instances across 105 CSS files is complete. **All
 #### Category D: Gradient & Shadow Colors (Keep As-Is) ✅
 
 | Pattern | Decision | Instances |
-
 |---------|----------|-----------|
 | `linear-gradient(...)` with neon colors | ✅ KEEP (design-critical) | ~15 |
-
 | `drop-shadow(0 0 10px rgb(...))` with decorative | ✅ KEEP (effect-critical) | ~8 |
 
 **Rationale:** Gradient stops and shadow colors are part of intentional design effects. Extracting them would over-tokenize and reduce maintainability.
@@ -237,13 +222,10 @@ Audit of 1,312 hardcoded color instances across 105 CSS files is complete. **All
 ## Identified Risks & Mitigations (LOCKED) ✅
 
 | Risk | Severity | Mitigation |
-
 |------|----------|-----------|
 | Opacity precision loss | LOW | Visual regression testing (8 key pages) |
-
 | Custom blacks affecting dark mode | MEDIUM | Test dark mode rendering after Phase 1 |
 | Gradient stops changing appearance | LOW | Keep gradient colors hardcoded (approved) |
-
 | Missing a hardcoded color | LOW | Document all categories post-Phase 3 |
 | Test suite false positives | LOW | Run full test suite after each file |
 
@@ -252,13 +234,10 @@ Audit of 1,312 hardcoded color instances across 105 CSS files is complete. **All
 ## Timeline (LOCKED) ✅
 
 | Phase | Effort | Days | Target Dates |
-
 |-------|--------|------|--------------|
 | Phase 1 | 4–6 hrs | 1–2 | Dec 11–12 |
-
 | Phase 2 | 4–6 hrs | 1–2 | Dec 12–13 |
 | Phase 3 | 3–5 hrs | 1 | Dec 13–14 |
-
 | Merge to main | — | — | Dec 14 |
 
 ---
@@ -284,6 +263,6 @@ Audit of 1,312 hardcoded color instances across 105 CSS files is complete. **All
 
 ---
 
-**Clarification Status:** ✅ COMPLETE
-**Decisions Locked:** Dec 10, 2026
+**Clarification Status:** ✅ COMPLETE  
+**Decisions Locked:** Dec 10, 2026  
 **Ready for:** Implementation via `/speckit-plan` and `/speckit-tasks`

@@ -1036,12 +1036,12 @@
 .dark .search-sub-filters__chip--active {
   border-color: var(--color-neon-cyan);
   background: var(--color-neon-cyan);
-  color: #000;
+  color: var(--color-deepest-dark);
   box-shadow: 0 0 12px rgb(0 243 255 / 25%);
 }
 
 .dark .search-sub-filters__chip--active:hover {
-  color: #000;
+  color: var(--color-deepest-dark);
 }
 
 @media (prefers-reduced-motion: reduce) {
