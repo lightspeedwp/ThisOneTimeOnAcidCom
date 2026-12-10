@@ -15,7 +15,7 @@ ThisOneTimeOnAcidCom repository governance and feature development.
 | 004 | book-website-make | Book Website Figma Make Prompt Pack | Draft | @ashley | 2026-11-09 | 2026-11-09 | [.github/specs/004-book-website-make/](./004-book-website-make/) |
 | 005 | reader-access | Reader Access: Email Verification, Session Management, Recovery | In Progress (see tasks.md "Remaining to finish") | @ashley | 2026-11-12 | 2026-11-26 | [.github/specs/005-reader-access/](./005-reader-access/) |
 | 007 | book-distribution | Book Distribution Pages (Newsletter, Read the Draft, Ebook) | Draft | @ashley | 2026-12-01 | 2026-12-01 | [.github/specs/007-book-distribution-pages/](./007-book-distribution-pages/) |
-| 008 | sass-design-system | SASS Design System Migration | Draft | @ashley | 2026-12-02 | 2026-12-04 | [.github/specs/008-sass-design-system-migration/](./008-sass-design-system-migration/) |
+| 008 | sass-design-system | SASS Design System Migration | Phase 1C Complete | @ashley | 2026-12-02 | 2026-12-10 | [.github/specs/008-sass-design-system-migration/](./008-sass-design-system-migration/) |
 | 009 | sass-token-enforcement | SASS/CSS Token Enforcement & Compliance | Draft | @ashley | 2026-12-04 | 2026-12-09 | [.github/specs/009-sass-css-token-implementation/](./009-sass-css-token-implementation/) |
 | 010 | performance-scale | Performance & Scale (cascade from Specs 005–007) | Draft | @ashley | 2026-12-03 | 2026-12-04 | [.github/specs/010-performance-scale/](./010-performance-scale/) |
 
