@@ -123,7 +123,7 @@ Audit of 1,312 hardcoded color instances across 105 CSS files is complete. **All
 | `rgb(15 15 15 / X%)` | Dark mode backgrounds, gradients | ⚠️ REVIEW (not in palette) | ~30 |
 | `#0F0F0F` | Fallback dark color | ⚠️ REVIEW (not exact palette) | ~8 |
 
-**Decision:** These are NOT exactly `rgb(11 11 16)` (deepest-dark). They may be intentional design choices. 
+**Decision:** These are NOT exactly `rgb(11 11 16)` (deepest-dark). They may be intentional design choices.
 - **Action:** Audit usages; if intentional for dark mode contrast, document as "approved custom black"; if unintentional, map to deepest-dark token.
 - **Risk:** MEDIUM (may affect dark mode appearance if changed)
 
