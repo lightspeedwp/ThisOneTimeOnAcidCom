@@ -29,6 +29,7 @@
 Replace pure white/cream/tan hex colors with design tokens. Highest impact (~220 instances), lowest risk (exact palette matches).
 
 ### Scope
+
 | Color | From | To | Instances |
 |-------|------|-----|-----------|
 | Pure white | `#fff`, `#FFF`, `#FFFFFF`, `#ffffff` | `var(--color-warm-cream)` | ~186 |
@@ -143,6 +144,7 @@ Replace pure white/cream/tan hex colors with design tokens. Highest impact (~220
 Replace hardcoded RGB colors with existing palette + new opacity tokens. Medium impact (~100 instances), low risk (tokens ready).
 
 ### Scope
+
 | Color Pattern | To | Instances |
 |---------------|-----|-----------|
 | `rgb(255 255 255 / X%)` | `var(--rgb-warm-cream-X%)` | ~50 |
@@ -164,7 +166,7 @@ Replace hardcoded RGB colors with existing palette + new opacity tokens. Medium 
 /* Accent colors opacity variants */
 --rgb-accent-yellow-80, --rgb-accent-yellow-60, --rgb-accent-yellow-40
 --rgb-accent-pink-50, --rgb-accent-pink-20, --rgb-accent-pink-15
-```
+```text
 
 ### Milestones
 
@@ -269,6 +271,7 @@ Replace hardcoded RGB colors with existing palette + new opacity tokens. Medium 
 Audit remaining hardcoded colors and lock decisions. Lowest risk (mostly documentation), ensures 100% categorization.
 
 ### Scope
+
 | Category | Instances | Decision |
 |----------|-----------|----------|
 | Custom blacks (rgb(15 15 15)) | ~30 | ⚠️ REVIEW |
@@ -408,7 +411,7 @@ After each phase:
 npm test:unit                 # 1,690 tests must pass
 npm run lint:css              # CSS linting clean
 npm run build                 # Build validation
-```
+```text
 
 ### Visual Regression Testing
 - **Phase 1:** Baseline capture + 8 key pages

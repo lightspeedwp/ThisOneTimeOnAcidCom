@@ -37,7 +37,7 @@
 
 **Task 1.1.2:** Capture visual regression baseline
 - **Goal:** Create screenshot reference for 8 key pages at 4 breakpoints
-- **Action:** 
+- **Action:**
   1. Open each page at 1024px breakpoint in browser
   2. Take screenshot and save to `/tmp/baseline-{page}-1024px.png`
   3. Repeat for 320px, 768px, 1366px breakpoints
@@ -54,7 +54,7 @@
 **Task 1.1.3:** Create Phase 1 remapping reference document
 - **Goal:** Document hex-to-token replacements for quick reference
 - **Action:**
-  ```
+  ```text
   Create PHASE-1-REMAPPING.md with:
   - #fff → var(--color-warm-cream)
   - #FFF → var(--color-warm-cream)
@@ -63,7 +63,7 @@
   - #F6F2EB → var(--color-warm-cream)
   - #cfc7bb → var(--color-warm-tan)
   - #CFC7BB → var(--color-warm-tan)
-  ```
+  ```text
 - **Expected Result:** Quick reference for all Phase 1 replacements
 - **Effort:** 10 mins
 - **Dependency:** Task 1.1.2
@@ -76,7 +76,7 @@
 **Task 1.1.4:** Create Phase 1 audit checklist
 - **Goal:** Checklist of 105 CSS files to process
 - **Action:**
-  ```
+  ```text
   Create PHASE-1-CHECKLIST.md with:
   - [ ] book-dark-mode.css (171 instances) — HIGH PRIORITY
   - [ ] ebook-enhanced-contrast.css (72 instances) — HIGH PRIORITY
@@ -84,7 +84,7 @@
   - [ ] stickers-page.css (43 instances) — HIGH PRIORITY
   - [ ] mobile-menu.css (34 instances) — HIGH PRIORITY
   - [ ] [60 remaining files with instance counts]
-  ```
+  ```text
 - **Expected Result:** Prioritized checklist for all 105 files
 - **Effort:** 10 mins
 - **Dependency:** Task 1.1.3
@@ -335,13 +335,13 @@
 **Task 2.1.2:** Create opacity-to-token mapping reference
 - **Goal:** Document all rgb patterns and their token equivalents
 - **Action:**
-  ```
+  ```text
   Create PHASE-2-OPACITY-MAPPING.md:
   - rgb(255 255 255 / 96%) → var(--rgb-warm-cream-96)
   - rgb(255 255 255 / 90%) → var(--rgb-warm-cream-90)
   - rgb(0 0 0 / 50%) → var(--rgb-deepest-dark-50)
   - [all remaining patterns]
-  ```
+  ```text
 - **Expected Result:** Complete opacity mapping reference
 - **Effort:** 15 mins
 - **Dependency:** Task 2.1.1
@@ -557,7 +557,7 @@
 **Task 3.1.2:** Create remaining colors audit report
 - **Goal:** Document all remaining hardcoded colors
 - **Action:**
-  ```
+  ```text
   Create PHASE-3-COLORS-AUDIT.md:
   
   Custom Blacks (30 instances):
@@ -571,7 +571,7 @@
   
   Gradient/Shadow Effects (15 instances):
   - gradient stops in {files}
-  ```
+  ```text
 - **Expected Result:** Complete audit report with file locations
 - **Effort:** 20 mins
 - **Dependency:** Task 3.1.1
@@ -716,7 +716,7 @@
 **Task 3.3.4:** Create final "Approved Out-of-System Colors" document
 - **Goal:** Create permanent reference for why some colors stay hardcoded
 - **Action:**
-  ```
+  ```text
   Create APPROVED-OUT-OF-SYSTEM-COLORS.md:
   
   ## Decorative Neon Colors (Keep Hardcoded)
@@ -734,7 +734,7 @@
   
   Rationale: These colors are intentional design choices not
   part of the core 9-color palette.
-  ```
+  ```text
 - **Expected Result:** Permanent documentation of approved colors
 - **Effort:** 10 mins
 - **Dependency:** Task 3.3.3

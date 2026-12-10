@@ -76,7 +76,7 @@ Each token includes:
   color: var(--color-text-primary-dark);
   border: 1px solid var(--color-border-primary);
 }
-```
+```text
 
 ### Using Spacing Tokens
 
@@ -94,7 +94,7 @@ Each token includes:
   margin-bottom: var(--spacing-md);
   gap: var(--spacing-sm);
 }
-```
+```text
 
 ### Using Typography Tokens
 
@@ -114,15 +114,15 @@ h1 {
   font-weight: var(--font-weight-bold);
   line-height: 1;
 }
-```
+```text
 
 ## Naming Conventions
 
 All tokens follow a **semantic three-tier naming pattern**:
 
-```
+```text
 --{category}-{semantic-type}-{variant}
-```
+```text
 
 ### Tier 1: Category
 - `color` – Color values
@@ -175,19 +175,19 @@ For full naming guidance, see [`TOKEN_TAXONOMY.md`](./TOKEN_TAXONOMY.md#naming-c
   --color-accent-green-hover: #1e8449;    /* 15% darker for feedback */
   --color-accent-green-disabled: #aed6a4; /* 50% opacity light */
 }
-```
+```text
 
 **Step 2:** Document in TOKEN_TAXONOMY.md
 
 ```markdown
 | `--color-accent-green` | `#27ae60` | rgb(39, 174, 96) | Success, positive CTA | 4.5:1 (white) | WCAG AA |
-```
+```text
 
 **Step 3:** Run linting
 
 ```bash
 npm run lint:css
-```
+```text
 
 **Step 4:** Update README.md reference (this file)
 
@@ -239,7 +239,7 @@ Example component structure:
   box-shadow: none;
   cursor: not-allowed;
 }
-```
+```text
 
 ## Linting & Validation
 
@@ -253,7 +253,7 @@ npm run lint:css
 
 # Fix auto-fixable issues
 npm run lint:css --fix
-```
+```text
 
 ### Token Validation Rules
 
@@ -286,7 +286,7 @@ button:focus-visible {
   outline: var(--border-width-thick) solid var(--color-border-focus);
   outline-offset: 2px;
 }
-```
+```text
 
 ## Developer Workflow & Onboarding
 

@@ -167,7 +167,7 @@
 
 **Target:** Complete Tier 1 (5 high-impact files, 375 instances)
 
-```
+```text
 Morning (Baseline Setup):
   ✅ Task 1.1.1: Verify 1,690 tests passing
   ⏳ Task 1.1.2: Capture visual baseline (32 screenshots)
@@ -183,7 +183,7 @@ Afternoon (High-Impact Files):
 
 End of Day:
   ⏳ Task 1.2.6: Visual spot-check high-impact files
-```
+```text
 
 **Expected Outcome:** 5/5 Tier 1 files complete, 375/1,312 colors replaced (28.6%)
 
@@ -193,7 +193,7 @@ End of Day:
 
 **Target:** Complete Tier 2 & 3 (100 remaining files, 937 instances)
 
-```
+```text
 Morning (Tier 2 Batches):
   ⏳ Task 1.3.1: Migrate Batch 2.1 (5 files)
   ⏳ Task 1.3.2: Migrate Batch 2.2 (5 files)
@@ -211,7 +211,7 @@ End of Day (Validation):
   ⏳ Task 1.4.5: WCAG 2.2 AA compliance check
   ⏳ Task 1.4.6: Review all Phase 1 commits
   ⏳ Task 1.4.7: Update PR #792 with Phase 1 results
-```
+```text
 
 **Expected Outcome:** 105/105 files complete, 1,312/1,312 colors replaced (100%)
 
@@ -232,7 +232,7 @@ End of Day (Validation):
 
 **After each file migrated, update this template:**
 
-```
+```text
 📄 {filename}
 ├─ Instances: {count} ✅
 ├─ Tokens: var(--color-warm-cream), var(--color-warm-tan)
@@ -240,7 +240,7 @@ End of Day (Validation):
 ├─ Lint: Clean ✅
 ├─ Commit: {commit-hash}
 └─ Time: {X minutes}
-```
+```text
 
 ---
 
@@ -261,7 +261,7 @@ npm run build
 
 # Commit
 git commit -m "refactor(colors): Replace colors → tokens in {file}"
-```
+```text
 
 ---
 

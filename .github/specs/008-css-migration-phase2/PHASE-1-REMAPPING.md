@@ -33,7 +33,7 @@ grep -r "#fff\|#FFF\|#FFFFFF\|#f6f2eb\|#F6F2EB\|#cfc7bb\|#CFC7BB" src/styles/blo
 
 # List all files with hex colors
 grep -l "#fff\|#FFF\|#FFFFFF\|#f6f2eb\|#F6F2EB\|#cfc7bb\|#CFC7BB" src/styles/blocks/*.css
-```
+```text
 
 ### VS Code Find & Replace
 
@@ -59,7 +59,7 @@ grep -l "#fff\|#FFF\|#FFFFFF\|#f6f2eb\|#F6F2EB\|#cfc7bb\|#CFC7BB" src/styles/blo
 
 ## Migration Workflow Per File
 
-```
+```text
 1. Open CSS file in editor
 2. Run grep to count instances in file:
    grep -o "#fff\|#FFF\|#FFFFFF\|#f6f2eb\|#F6F2EB\|#cfc7bb\|#CFC7BB" file.css | wc -l
@@ -69,7 +69,7 @@ grep -l "#fff\|#FFF\|#FFFFFF\|#f6f2eb\|#F6F2EB\|#cfc7bb\|#CFC7BB" src/styles/blo
 5. Run npm test:unit (should pass all 1,690)
 6. Run npm run lint:css (should be clean)
 7. Commit: git commit -m "refactor(colors): Replace colors → tokens in {file}"
-```
+```text
 
 ---
 
@@ -99,7 +99,7 @@ All tokens are defined in `src/styles/_design-tokens.scss`:
 /* Warm palette colors */
 --color-warm-cream: rgb(246 242 235);    /* #f6f2eb */
 --color-warm-tan: rgb(207 199 187);      /* #cfc7bb */
-```
+```text
 
 These replace all variations of:
 - Pure white (#fff, #FFF, #FFFFFF)

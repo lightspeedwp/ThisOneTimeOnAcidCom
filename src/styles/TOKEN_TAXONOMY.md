@@ -162,7 +162,7 @@ The color palette consists of 50+ tokens organized by semantic purpose: core bra
   color: var(--color-text-tertiary-dark);
   border: 2px solid var(--color-accent-pink-disabled);
 }
-```
+```text
 
 #### Example 2: Light Mode Card
 
@@ -180,7 +180,7 @@ The color palette consists of 50+ tokens organized by semantic purpose: core bra
   border: 1px solid var(--color-border-secondary);
   color: var(--color-text-primary-light);
 }
-```
+```text
 
 #### Example 3: Form with Status
 
@@ -204,7 +204,7 @@ The color palette consists of 50+ tokens organized by semantic purpose: core bra
 .input-error::placeholder {
   color: var(--color-status-error);
 }
-```
+```text
 
 ---
 
@@ -258,7 +258,7 @@ The color palette consists of 50+ tokens organized by semantic purpose: core bra
   padding-bottom: var(--spacing-md);
   border-bottom: 1px solid var(--color-border-secondary);
 }
-```
+```text
 
 #### Example 2: Flexbox Grid Spacing
 
@@ -276,7 +276,7 @@ The color palette consists of 50+ tokens organized by semantic purpose: core bra
   grid-gap: var(--spacing-lg);
   padding: var(--spacing-xl);
 }
-```
+```text
 
 #### Example 3: Button Padding Scale
 
@@ -312,7 +312,7 @@ The color palette consists of 50+ tokens organized by semantic purpose: core bra
   padding: var(--spacing-md) var(--spacing-xl);
   margin: var(--spacing-md);
 }
-```
+```text
 
 ---
 
@@ -420,7 +420,7 @@ h3 {
   line-height: 1.33;
   letter-spacing: var(--letter-spacing-normal);
 }
-```
+```text
 
 #### Example 2: Body Text with Emphasis
 
@@ -458,7 +458,7 @@ strong {
 em {
   font-style: italic;
 }
-```
+```text
 
 #### Example 3: Label Styling
 
@@ -480,7 +480,7 @@ label {
   letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
 }
-```
+```text
 
 ---
 
@@ -526,7 +526,7 @@ label {
 .card:hover {
   box-shadow: var(--shadow-lg);
 }
-```
+```text
 
 #### Example 2: Modal with Multiple Layers
 
@@ -550,7 +550,7 @@ label {
 .modal__header {
   box-shadow: var(--shadow-sm);
 }
-```
+```text
 
 #### Example 3: Floating Action Button
 
@@ -574,7 +574,7 @@ label {
 .fab:active {
   box-shadow: var(--shadow-xl);
 }
-```
+```text
 
 ---
 
@@ -633,7 +633,7 @@ input:focus {
   outline: var(--border-width-thick) solid rgba(233, 75, 142, 0.2);
   outline-offset: 2px;
 }
-```
+```text
 
 #### Example 2: Pill Button
 
@@ -651,7 +651,7 @@ input:focus {
   padding: var(--spacing-sm) var(--spacing-lg);
   border: var(--border-width-base) solid var(--color-accent-pink);
 }
-```
+```text
 
 ---
 
@@ -712,7 +712,7 @@ input:focus {
 .modal-close-button {
   z-index: calc(var(--z-index-modal) + 1);
 }
-```
+```text
 
 #### Example 2: Navigation Stack
 
@@ -740,7 +740,7 @@ input:focus {
   position: absolute;
   z-index: var(--z-index-dropdown);
 }
-```
+```text
 
 ---
 
@@ -782,7 +782,7 @@ input:focus {
 .btn:hover {
   background-color: var(--color-accent-pink-hover);
 }
-```
+```text
 
 #### Example 2: Modal Entry/Exit
 
@@ -804,7 +804,7 @@ input:focus {
 .modal.exit {
   animation: modalExit var(--transition-slow) var(--easing-in);
 }
-```
+```text
 
 ---
 
@@ -835,7 +835,7 @@ input:focus {
 .card {
   animation: slideIn var(--transition-base) var(--easing-inout);
 }
-```
+```text
 
 #### Example 2: Fade Out Exit
 
@@ -849,7 +849,7 @@ input:focus {
 .notification.exit {
   animation: fadeOut var(--transition-slow) var(--easing-out);
 }
-```
+```text
 
 ---
 
@@ -859,12 +859,12 @@ input:focus {
 
 All tokens follow a **three-tier semantic naming pattern**:
 
-```
+```text
 --{category}-{semantic-type}-{variant}
 --color-bg-primary-dark
 --spacing-lg
 --font-size-2xl
-```
+```text
 
 ### Tier 1: Category
 
@@ -949,7 +949,7 @@ All tokens follow a **three-tier semantic naming pattern**:
   /* 4.5:1 contrast ratio with white text (WCAG AA) */
   /* 3.1:1 contrast ratio with #f5f1e8 background (WCAG AA) */
 }
-```
+```text
 
 Then document in TOKEN_TAXONOMY.md:
 
@@ -957,7 +957,7 @@ Then document in TOKEN_TAXONOMY.md:
 | `--color-accent-green` | `#27ae60` | rgb(39, 174, 96) | Success, positive CTA | 4.5:1 (white) | WCAG AA compliant |
 | `--color-accent-green-hover` | `#1e8449` | rgb(30, 132, 73) | Green hover state | 5.5:1 (white) | 15% darker for feedback |
 | `--color-accent-green-disabled` | `#aed6a4` | rgb(174, 214, 164) | Green disabled state | 1.6:1 (dark text) | 50% opacity on light bg |
-```
+```text
 
 ---
 
@@ -974,7 +974,7 @@ When a token is no longer recommended but must maintain backward compatibility:
 :root {
   --color-brand-primary: var(--color-accent-pink); /* deprecated */
 }
-```
+```text
 
 ### Migration Guide for Deprecated Tokens
 

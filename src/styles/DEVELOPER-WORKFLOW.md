@@ -33,7 +33,7 @@ $spacing-unit: var(--spacing-md);
     opacity: 0.9;
   }
 }
-```
+```text
 
 ### CSS Example
 ```css
@@ -46,7 +46,7 @@ $spacing-unit: var(--spacing-md);
 .button:hover {
   opacity: 0.9;
 }
-```
+```text
 
 ### JavaScript/TypeScript Example
 ```typescript
@@ -61,7 +61,7 @@ const buttonStyle = {
 export const Button = () => (
   <button style={buttonStyle}>Click me</button>
 );
-```
+```text
 
 ### JSON Configuration Example
 ```json
@@ -74,7 +74,7 @@ export const Button = () => (
     }
   }
 }
-```
+```text
 
 ### Markdown Documentation Example
 ```markdown
@@ -82,7 +82,7 @@ export const Button = () => (
 
 The button uses `--color-primary` for background and `--spacing-md` for padding.
 See [token inventory](../../.github/specs/DESIGN-TOKEN-INVENTORY.md) for all options.
-```
+```text
 
 ---
 
@@ -96,9 +96,9 @@ Start by asking: **What aspect of design do I need?** (color, spacing, typograph
 
 Tokens are organized in three tiers following the semantic naming pattern:
 
-```
+```text
 category-semantic-variant
-```
+```text
 
 **Common categories:**
 - **Color tokens:** `color-*` (primary, secondary, neutral, success, warning, error)
@@ -115,7 +115,7 @@ Use `src/styles/TOKENS-REFERENCE.md` to find the exact token name and value:
 ```bash
 # Example: Finding a neutral background color
 grep -i "neutral" src/styles/TOKENS-REFERENCE.md
-```
+```text
 
 ### Step 4: Use the Token in Your Code
 
@@ -129,7 +129,7 @@ grep -i "neutral" src/styles/TOKENS-REFERENCE.md
   font-family: var(--font-family-primary);
   box-shadow: var(--shadow-md);
 }
-```
+```text
 
 #### In TypeScript/React (via CSS modules)
 
@@ -141,7 +141,7 @@ export const MyComponent = () => (
     Content
   </div>
 );
-```
+```text
 
 Then in `MyComponent.module.css`:
 
@@ -150,7 +150,7 @@ Then in `MyComponent.module.css`:
   background-color: var(--color-neutral-bg);
   padding: var(--space-md);
 }
-```
+```text
 
 ## IDE Snippet Usage Patterns
 
@@ -162,17 +162,17 @@ Phase 3 M3.2 provides 25+ VS Code snippets for rapid token insertion. Each snipp
 
 **Method 1: Type the prefix and autocomplete**
 
-```
+```text
 tok-color-bg    → ✅ Expands to color background suggestions
 tok-space       → ✅ Expands to space category tokens
 tok-shadow      → ✅ Expands to shadow tokens
-```
+```text
 
 **Method 2: Use the Command Palette**
 
-```
+```text
 Cmd/Ctrl + Shift + P → "Insert Snippet" → Type "tok-"
-```
+```text
 
 **Method 3: Keyboard shortcut (custom binding)**
 
@@ -184,7 +184,7 @@ Add to `keybindings.json`:
   "command": "editor.action.insertSnippet",
   "when": "editorTextFocus && editorLangId == css"
 }
-```
+```text
 
 #### Popular Snippets
 
@@ -209,7 +209,7 @@ The `.vscode/settings.json` includes autocomplete configuration:
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   }
 }
-```
+```text
 
 ## Best Practices for Token Selection
 
@@ -222,7 +222,7 @@ The `.vscode/settings.json` includes autocomplete configuration:
   padding: 12px;
   font-size: 16px;
 }
-```
+```text
 
 ✅ **Good:**
 ```css
@@ -231,7 +231,7 @@ The `.vscode/settings.json` includes autocomplete configuration:
   padding: var(--space-md);
   font-size: var(--font-size-base);
 }
-```
+```text
 
 ### 2. **Match Semantic Meaning, Not Visual Similarity**
 
@@ -242,14 +242,14 @@ Don't pick the token that *looks* right — pick the one that *means* right.
 .error-message {
   color: var(--color-secondary); /* Just happened to be red */
 }
-```
+```text
 
 ✅ **Good:**
 ```css
 .error-message {
   color: var(--color-error);
 }
-```
+```text
 
 ### 3. **Use Scale Variants Consistently**
 
@@ -261,7 +261,7 @@ Respect the spacing scale (xs, sm, md, lg, xl). Don't jump scales arbitrarily.
   padding: var(--space-xs);
   margin-bottom: var(--space-xl); /* Jarring jump */
 }
-```
+```text
 
 ✅ **Good:**
 ```css
@@ -269,7 +269,7 @@ Respect the spacing scale (xs, sm, md, lg, xl). Don't jump scales arbitrarily.
   padding: var(--space-md);
   margin-bottom: var(--space-lg);
 }
-```
+```text
 
 ### 4. **Leverage Tokens for Responsive Design**
 
@@ -287,7 +287,7 @@ Combine tokens with media queries for consistent breakpoint handling:
     padding: var(--space-lg);
   }
 }
-```
+```text
 
 ### 5. **Use CSS Custom Properties for Variants**
 
@@ -309,7 +309,7 @@ If a component has multiple states, combine tokens with CSS variables:
   background-color: var(--button-bg-disabled);
   color: var(--button-text-disabled);
 }
-```
+```text
 
 ## Common Mistakes and Fixes
 
@@ -320,14 +320,14 @@ If a component has multiple states, combine tokens with CSS variables:
 .component {
   color: var(--color-blue-500); /* This token doesn't exist */
 }
-```
+```text
 
 ✅ **Fix:**
 ```css
 .component {
   color: var(--color-primary); /* Use actual token */
 }
-```
+```text
 
 **How to avoid:** Always check `TOKENS-REFERENCE.md` before using a token name.
 
@@ -339,7 +339,7 @@ If a component has multiple states, combine tokens with CSS variables:
   padding: var(--space-md);
   margin: 20px; /* Hardcoded value breaks consistency */
 }
-```
+```text
 
 ✅ **Fix:**
 ```css
@@ -347,7 +347,7 @@ If a component has multiple states, combine tokens with CSS variables:
   padding: var(--space-md);
   margin: var(--space-lg);
 }
-```
+```text
 
 ### Mistake 3: Ignoring Semantic Naming
 
@@ -358,7 +358,7 @@ If a component has multiple states, combine tokens with CSS variables:
   background-color: var(--color-yellow);
   color: var(--color-black);
 }
-```
+```text
 
 ✅ **Fix:**
 ```css
@@ -367,7 +367,7 @@ If a component has multiple states, combine tokens with CSS variables:
   background-color: var(--color-warning-bg);
   color: var(--color-warning-text);
 }
-```
+```text
 
 ### Mistake 4: Assuming Token Availability
 
@@ -375,13 +375,13 @@ If a component has multiple states, combine tokens with CSS variables:
 ```css
 /* Assuming a token exists without verification */
 box-shadow: var(--shadow-extra-large);
-```
+```text
 
 ✅ **Fix:**
 ```css
 /* Verify token exists in TOKENS-REFERENCE.md */
 box-shadow: var(--shadow-lg);
-```
+```text
 
 ### Mistake 5: Over-customizing Component Styles
 
@@ -393,7 +393,7 @@ Don't create component-specific tokens unless necessary. Reuse category tokens:
   background-color: var(--my-special-button-bg);
   padding: var(--my-special-button-padding);
 }
-```
+```text
 
 ✅ **Good:**
 ```css
@@ -401,7 +401,7 @@ Don't create component-specific tokens unless necessary. Reuse category tokens:
   background-color: var(--color-secondary);
   padding: var(--space-lg) var(--space-xl);
 }
-```
+```text
 
 ## Troubleshooting Guide
 

@@ -84,7 +84,7 @@ Audit of 1,312 hardcoded color instances across 105 CSS files is complete. **All
 /* Accent colors opacity variants */
 --rgb-accent-yellow-80, --rgb-accent-yellow-60, --rgb-accent-yellow-40
 --rgb-accent-pink-50, --rgb-accent-pink-20, --rgb-accent-pink-15
-```
+```text
 
 ### Success Criteria (Phase 2)
 - ✅ All `rgb(255 255 255 / X%)` → `--rgb-warm-cream-X%`
@@ -117,16 +117,18 @@ Audit of 1,312 hardcoded color instances across 105 CSS files is complete. **All
 **Audit remaining hardcoded colors and lock decisions**
 
 #### Category A: Custom Black Colors (Requires Review)
+
 | Value | Location | Decision | Instances |
 |-------|----------|----------|-----------|
 | `rgb(15 15 15 / X%)` | Dark mode backgrounds, gradients | ⚠️ REVIEW (not in palette) | ~30 |
 | `#0F0F0F` | Fallback dark color | ⚠️ REVIEW (not exact palette) | ~8 |
 
-**Decision:** These are NOT exactly `rgb(11 11 16)` (deepest-dark). They may be intentional design choices. 
+**Decision:** These are NOT exactly `rgb(11 11 16)` (deepest-dark). They may be intentional design choices.
 - **Action:** Audit usages; if intentional for dark mode contrast, document as "approved custom black"; if unintentional, map to deepest-dark token.
 - **Risk:** MEDIUM (may affect dark mode appearance if changed)
 
 #### Category B: Decorative Neon Colors (Keep As-Is) ✅
+
 | Color | Hex | Usage | Decision |
 |-------|-----|-------|----------|
 | Neon pink | `#FF10F0` | Hover effects, borders, glows | ✅ KEEP (intentional design) |
@@ -139,6 +141,7 @@ Audit of 1,312 hardcoded color instances across 105 CSS files is complete. **All
 - **Risk:** NONE (staying hardcoded preserves design intent)
 
 #### Category C: Social/Brand Colors (Keep As-Is) ✅
+
 | Brand | Hex | Usage | Decision |
 |-------|-----|-------|----------|
 | Facebook | `#1877F2` | Social links | ✅ KEEP (official brand) |
@@ -151,6 +154,7 @@ Audit of 1,312 hardcoded color instances across 105 CSS files is complete. **All
 - **Risk:** NONE (brand compliance maintained)
 
 #### Category D: Gradient & Shadow Colors (Keep As-Is) ✅
+
 | Pattern | Decision | Instances |
 |---------|----------|-----------|
 | `linear-gradient(...)` with neon colors | ✅ KEEP (design-critical) | ~15 |

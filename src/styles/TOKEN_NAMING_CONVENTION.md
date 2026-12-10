@@ -26,9 +26,9 @@ All design tokens follow a **semantic-first, category-based naming scheme** that
 
 ## Base Pattern
 
-```
+```text
 $<category>-<semantic>[-<theme>][-<variant>][-<scale>]
-```
+```text
 
 ### Components:
 - **category** — What type of token (color, spacing, shadow, etc.)
@@ -56,7 +56,7 @@ $color-warm-brown          // #9c9488 — Dark warm
 $color-accent-pink         // #ff3aae — Primary accent
 $color-accent-yellow       // #f4ff3c — Secondary accent
 $color-accent-purple       // #8a63ff — Tertiary accent
-```
+```text
 
 #### Semantic Roles (theme-aware)
 ```scss
@@ -74,7 +74,7 @@ $color-panel-dark           // Elevated surface
 $color-accent-pink-dark
 $color-accent-yellow-dark
 $color-accent-purple-dark
-```
+```text
 
 #### Theme Variants
 Tokens **suffixed** with theme: `-dark` or `-light`
@@ -87,7 +87,7 @@ Tokens **suffixed** with theme: `-dark` or `-light`
 :root[data-theme="light"] {
   --color-text: var(--color-primary-text-light);
 }
-```
+```text
 
 #### Specific Components
 ```scss
@@ -102,7 +102,7 @@ $card-shadow-dark
 $form-input-bg-dark
 $form-input-border-dark
 $form-input-border-focused-dark
-```
+```text
 
 **Rule:** Never hardcode colors. Always derive from primitives or semantic roles.
 
@@ -122,7 +122,7 @@ $spacing-3    // 12px
 $spacing-4    // 16px
 $spacing-6    // 24px
 $spacing-8    // 32px
-```
+```text
 
 #### Extended Scale (WordPress presets)
 ```scss
@@ -136,14 +136,14 @@ $spacing-70   // 64px
 $spacing-80   // 80px
 $spacing-90   // 88px
 $spacing-100  // 96px
-```
+```text
 
 #### Semantic Aliases (component defaults)
 ```scss
 $spacing-md   // 16px — Medium padding
 $spacing-lg   // 24px — Large padding
 $spacing-xl   // 32px — Extra-large padding
-```
+```text
 
 #### Fluid/Responsive (clamp-based)
 ```scss
@@ -154,14 +154,14 @@ $spacing-fluid-lg
 $spacing-fluid-xl
 $spacing-fluid-2xl
 $spacing-fluid-3xl
-```
+```text
 
 #### Semantic Spacing
 ```scss
 $spacing-block-gap           // Space between blocks (2rem)
 $spacing-section-horizontal  // Horizontal padding
 $spacing-section-vertical    // Vertical padding
-```
+```text
 
 **Rule:** Use `$spacing-*` for padding, margin, gaps. Never hardcode pixel values.
 
@@ -175,7 +175,7 @@ $font-heading              // Space Grotesk
 $font-body                 // Inter
 $font-ui                   // Inter
 $font-mono                 // JetBrains Mono
-```
+```text
 
 #### Font Sizes (grouped by role)
 ```scss
@@ -197,14 +197,14 @@ $font-ui-size-14
 $font-ui-size-16
 $font-ui-weight-500
 $font-ui-weight-600
-```
+```text
 
 #### Line Heights
 ```scss
 $line-height-tight       // 1.2 — Headings
 $line-height-normal      // 1.5 — Body text
 $line-height-relaxed     // 1.75 — Spacious/accessible
-```
+```text
 
 **Rule:** No `font-size: 14px`. Use `font-size: var(--font-body-size-14)`.
 
@@ -221,7 +221,7 @@ $shadow-sm      // Light: 0 1px 3px rgba(0, 0, 0, 0.1)
 $shadow-md      // Medium: 0 4px 6px rgba(0, 0, 0, 0.1)
 $shadow-lg      // Strong: 0 10px 15px rgba(0, 0, 0, 0.1)
 $shadow-xl      // Very strong: 0 20px 25px rgba(0, 0, 0, 0.1)
-```
+```text
 
 #### Semantic (purpose-driven)
 ```scss
@@ -236,7 +236,7 @@ $shadow-action-btn-hover     // Action button hover
 $shadow-neon-pink            // Pink neon glow
 $shadow-neon-blue            // Blue neon glow
 $shadow-neon-purple          // Purple neon glow
-```
+```text
 
 **Rule:** No `box-shadow: 0 4px 12px rgba(...)`. Use `box-shadow: $shadow-md`.
 
@@ -255,7 +255,7 @@ $radius-xl       // 16px — Major regions
 $radius-2xl      // 24px — Full-width sections
 $radius-full     // 9999px — Pill-shaped, fully rounded
 $radius-circle   // 50% — Perfect circle
-```
+```text
 
 **Rule:** No `border-radius: 8px`. Use `border-radius: $radius-md`.
 
@@ -276,7 +276,7 @@ $z-index-header     // 200 — Header (sticky)
 $z-index-overlay    // 1000 — Modal backdrop
 $z-index-modal      // 9000 — Modal dialog
 $z-index-toast      // 9999 — Toast/notification
-```
+```text
 
 **Rule:** Use semantic names. Never hardcode `z-index: 999`. Stacking order is documented and predictable.
 
@@ -289,7 +289,7 @@ $z-index-toast      // 9999 — Toast/notification
 $transition-fast            // 150ms — Quick feedback
 $transition-base            // 250ms — Default animation
 $transition-slow            // 350ms — Relaxed, deliberate
-```
+```text
 
 #### Easing Functions
 ```scss
@@ -298,12 +298,12 @@ $easing-ease                // ease
 $easing-ease-in             // ease-in
 $easing-ease-out            // ease-out
 $easing-ease-in-out         // ease-in-out
-```
+```text
 
 **Usage:**
 ```scss
 transition: all $transition-base $easing-ease-out;
-```
+```text
 
 **Rule:** No hardcoded durations. Use transition tokens.
 
@@ -322,7 +322,7 @@ transition: all $transition-base $easing-ease-out;
 @keyframes fadeIn         // Opacity entrance
 @keyframes slideIn        // Slide + fade entrance
 @keyframes scaleIn        // Scale + fade entrance
-```
+```text
 
 #### Neon Effects
 ```scss
@@ -330,7 +330,7 @@ transition: all $transition-base $easing-ease-out;
 @keyframes neonPulse               // Glow intensity
 @keyframes neonPulsePurple         // Purple-specific glow
 @keyframes neonPulsePink           // Pink-specific glow
-```
+```text
 
 #### Component Animations
 ```scss
@@ -338,7 +338,7 @@ transition: all $transition-base $easing-ease-out;
 @keyframes accordionUp             // Collapse accordion
 @keyframes caret-blink             // Blinking cursor
 @keyframes skeleton-pulse          // Loading pulse
-```
+```text
 
 #### Terminal Boot Sequence
 ```scss
@@ -348,7 +348,7 @@ transition: all $transition-base $easing-ease-out;
 @keyframes neonPulseCTA            // CTA button glow
 @keyframes successPulse            // Form success
 @keyframes errorShake              // Form error
-```
+```text
 
 **Rule:** Descriptive names. No `anim1`, `movement`, etc.
 
@@ -390,7 +390,7 @@ transition: color $transition-base $easing-ease-out;
 
 // Animations
 animation: fadeInUp $transition-base $easing-ease-out;
-```
+```text
 
 ### ❌ Incorrect
 
@@ -402,7 +402,7 @@ box-shadow: 0 4px 20px rgba(...);  // ✗ Hardcoded shadow
 border-radius: 12px;               // ✗ Hardcoded radius
 z-index: 1000;                     // ✗ Hardcoded z-index
 transition: all 250ms ease-out;    // ✗ Hardcoded duration
-```
+```text
 
 ---
 
@@ -429,7 +429,7 @@ $spacing-sm-plus: 0.625rem;  // 10px — Between sm (8px) and md (16px)
 // Add comment:
 // Used for: Compact form inputs, small section gaps
 // Alternative to: $spacing-sm + $spacing-md clamp
-```
+```text
 
 ### Example: Adding a new semantic color
 
@@ -438,7 +438,7 @@ $spacing-sm-plus: 0.625rem;  // 10px — Between sm (8px) and md (16px)
 $color-disabled-text-dark: $color-warm-brown;  // Derives from primitive
 
 // Always link back to primitives. Never new hex values.
-```
+```text
 
 ---
 
@@ -453,7 +453,7 @@ $color-old-shade: $color-deepest-dark;
 
 // In stylelint config:
 // Add rule to warn on usage of deprecated token
-```
+```text
 
 ### Version Bumps
 
@@ -475,7 +475,7 @@ $color-old-shade: $color-deepest-dark;
   "no-unknown-animations": true,     // ✗ Only defined @keyframes
   "value-no-vendor-prefix": true,    // Normalize -webkit-, etc.
 }
-```
+```text
 
 ### Custom Linting (Future)
 
