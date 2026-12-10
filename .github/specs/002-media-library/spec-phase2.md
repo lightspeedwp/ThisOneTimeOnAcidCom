@@ -1,8 +1,8 @@
 # Specification: TOA Media Library Phase 2 — Admin UI & Content Owner Workflows
 
-**Status:** Phase 2 Specification — Ready for Implementation  
-**Date:** 2026-12-02  
-**Spec Version:** 2.0-phase2  
+**Status:** Phase 2 Specification — Ready for Implementation
+**Date:** 2026-12-02
+**Spec Version:** 2.0-phase2
 **Branch:** `feat/media-library-phase2-admin`
 
 ---
@@ -121,9 +121,10 @@ src/admin/
 ├── pages/
 │   └── MediaAdmin.tsx             (Entry point)
 └── services/
-    └── mediaApiClient.ts          (T012 API client)
 ```text
-
+└── mediaApiClient.ts          (T012 API client)
+```text
+```text
 ### Data Flow
 
 1. **Upload Flow:**
@@ -138,12 +139,16 @@ src/admin/
 ### Technology Stack (Phase 2)
 
 | Component | Technology | Rationale |
+
 |-----------|-----------|-----------|
 | Form state | react-hook-form or formik | Lightweight, integrates with Zod validation |
+
 | Validation | Zod | Type-safe, matches Phase 1 schema |
 | API client | axios or fetch | Simple, no extra dependencies |
+
 | State mgmt | Context API or Zustand | Minimal overhead for single-user workflow |
 | Testing | Jest + Playwright | Existing Phase 1 test infrastructure |
+
 | UI | shadcn/ui components | Existing design system (Phase 1 uses Vite + React) |
 | Accessibility | ARIA, keyboard nav | WCAG 2.2 AA requirement |
 
@@ -181,10 +186,9 @@ const AssetUploadSchema = z.object({
   original_or_derivative: z.enum(["original", "derivative", "variant"]),
   provenance: z.enum(["toa-original", "inherited-ashshaw", "unknown"]),
   print_suitable: z.boolean(),
-  file: z.instanceof(File).refine(f => f.size <= 50 * 1024 * 1024, "Max 50 MiB"),
+  file: z.instanceof(File).refine(f => f.size <= 50 _ 1024 _ 1024, "Max 50 MiB"),
 });
 ```text
-
 ### Server-Side Validation (Phase 1 & 2)
 
 **Phase 1 Endpoints (POST /api/media/upload, GET /api/media/{assetId}):**
@@ -203,10 +207,13 @@ const AssetUploadSchema = z.object({
 ### Error Messages
 
 | Status | Message | Action |
+
 |--------|---------|--------|
 | 400 | Validation Failed | Highlight field, show constraint |
+
 | 401 | Unauthorized | Prompt re-login |
 | 409 | Duplicate Asset | Offer variant dialog |
+
 | 500 | Server Error | Show generic message, retry |
 
 ---
@@ -247,10 +254,13 @@ const AssetUploadSchema = z.object({
 ## Downstream Dependencies
 
 | Issue | Phase | Tasks | Dependency |
+
 |-------|-------|-------|-----------|
 | TOA-287 | Phase 2a | T008–T012 | Infrastructure setup |
+
 | TOA-288 | Phase 2b | T013–T022 | US1 upload interface |
 | TOA-289 | Phase 2c | T023–T033 | US2 asset management |
+
 | TOA-290 | Phase 2d | T034–T044 | Polish & release |
 
 ---
@@ -291,4 +301,4 @@ const AssetUploadSchema = z.object({
 
 **Next Step:** Run `/speckit-tasks` to decompose Phase 2 into actionable implementation tasks (T008–T044).
 
-**Version:** 2.0-phase2 | **Created:** 2026-12-02 | **Status:** Ready for Implementation Planning
+| **Version:** 2.0-phase2 | **Created:** 2026-12-02 | **Status:** Ready for Implementation Planning |

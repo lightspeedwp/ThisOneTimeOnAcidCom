@@ -14,8 +14,8 @@
 - [ ] **stickers-page.css** (43 instances)
 - [ ] **mobile-menu.css** (34 instances)
 
-**Subtotal:** 375 instances  
-**Progress:** 0/5 files | 0/375 instances
+**Subtotal:** 375 instances
+| **Progress:** 0/5 files | 0/375 instances |
 
 ---
 
@@ -49,8 +49,8 @@
 - [ ] color-palette.css
 - [ ] comment-thread.css
 
-**Subtotal:** 20 files | ~200 instances  
-**Progress:** 0/20 files | 0/200 instances
+| **Subtotal:** 20 files | ~200 instances |
+| **Progress:** 0/20 files | 0/200 instances |
 
 ---
 
@@ -156,8 +156,8 @@
 - [ ] responsive-image.css
 - [ ] responsive-layout.css
 
-**Subtotal:** 60 files | ~740 instances  
-**Progress:** 0/60 files | 0/740 instances
+| **Subtotal:** 60 files | ~740 instances |
+| **Progress:** 0/60 files | 0/740 instances |
 
 ---
 
@@ -184,7 +184,6 @@ Afternoon (High-Impact Files):
 End of Day:
   ⏳ Task 1.2.6: Visual spot-check high-impact files
 ```text
-
 **Expected Outcome:** 5/5 Tier 1 files complete, 375/1,312 colors replaced (28.6%)
 
 ---
@@ -212,7 +211,6 @@ End of Day (Validation):
   ⏳ Task 1.4.6: Review all Phase 1 commits
   ⏳ Task 1.4.7: Update PR #792 with Phase 1 results
 ```text
-
 **Expected Outcome:** 105/105 files complete, 1,312/1,312 colors replaced (100%)
 
 ---
@@ -220,10 +218,13 @@ End of Day (Validation):
 ## Completion Status
 
 | Tier | Files | Instances | Progress | Status |
+
 |------|-------|-----------|----------|--------|
 | 1 | 5 | 375 | 0/5 | ⏳ Ready |
+
 | 2 | 20 | ~200 | 0/20 | ⏳ Queued |
 | 3 | 60 | ~740 | 0/60 | ⏳ Queued |
+
 | **TOTAL** | **105** | **~1,315** | **0/105** | **⏳ Starting** |
 
 ---
@@ -241,14 +242,13 @@ End of Day (Validation):
 ├─ Commit: {commit-hash}
 └─ Time: {X minutes}
 ```text
-
 ---
 
 ## Validation After Each File
 
 ```bash
 # Count remaining hardcoded colors
-grep "#fff\|#FFF\|#FFFFFF\|#f6f2eb\|#F6F2EB\|#cfc7bb\|#CFC7BB" src/styles/blocks/*.css | wc -l
+| grep "#fff\|#FFF\|#FFFFFF\|#f6f2eb\|#F6F2EB\|#cfc7bb\|#CFC7BB" src/styles/blocks/*.css | wc -l |
 
 # Run test suite
 npm run test:unit
@@ -262,7 +262,6 @@ npm run build
 # Commit
 git commit -m "refactor(colors): Replace colors → tokens in {file}"
 ```text
-
 ---
 
 ## Notes
@@ -274,8 +273,8 @@ git commit -m "refactor(colors): Replace colors → tokens in {file}"
 
 ---
 
-**Last Updated:** 2026-12-10  
-**Phase:** 1 (Safe Hex Replacements)  
-**Total Files:** 105  
-**Total Instances:** ~1,315  
+**Last Updated:** 2026-12-10
+**Phase:** 1 (Safe Hex Replacements)
+**Total Files:** 105
+**Total Instances:** ~1,315
 **Target Completion:** Dec 12 evening

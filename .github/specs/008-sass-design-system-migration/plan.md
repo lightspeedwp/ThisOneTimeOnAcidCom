@@ -1,8 +1,8 @@
 # Specification 008: SASS Design System Migration — Implementation Plan
 
-**Status:** Draft  
-**Owner:** @ashley  
-**Created:** 2026-12-02  
+**Status:** Draft
+**Owner:** @ashley
+**Created:** 2026-12-02
 **Branch:** `feat/sass-design-system-migration`
 
 ---
@@ -22,8 +22,8 @@ Migrate ThisOneTimeOnAcidCom's CSS to SASS/SCSS with strict design system govern
 ## Phased Approach
 
 ### Phase 1: Live Site Audit + Token Extraction & SCSS Structure (Week 1–2)
-**Goal:** Capture live site design as baseline; set up SCSS structure; extract all design tokens  
-**Effort:** ~50 hours  
+**Goal:** Capture live site design as baseline; set up SCSS structure; extract all design tokens
+**Effort:** ~50 hours
 **Risk:** Low (audit is read-only; SCSS setup has zero breaking changes)
 
 #### Deliverables
@@ -49,7 +49,6 @@ src/styles/
 ├── index.scss             ← Import orchestration
 └── README.md              ← Token documentation (draft)
 ```text
-
 #### Milestones
 1. **M1.1:** Live site design audit (NEW)
    - Capture responsive screenshots of live https://thisonetimeonacid.com (desktop, tablet, mobile)
@@ -87,8 +86,8 @@ src/styles/
 ---
 
 ### Phase 2: Gradual Migration + Page Design Alignment (Week 2–3)
-**Goal:** Migrate CSS to SCSS; create missing pages; update existing pages to match live site design  
-**Effort:** ~60 hours  
+**Goal:** Migrate CSS to SCSS; create missing pages; update existing pages to match live site design
+**Effort:** ~60 hours
 **Risk:** Medium (parallel page work requires coordination; visual regressions possible)
 
 #### Deliverables
@@ -110,7 +109,6 @@ src/pages/ReadTheDraftPage.tsx        ← Updated with live design
 src/pages/WaitlistPage.tsx            ← Updated with live design
 src/pages/NewsletterPage.tsx          ← Updated with live design
 ```text
-
 #### Milestones
 1. **M2.1:** Gradual CSS migration (Track A)
    - Create `default-shadcn-theme.scss` from `.css`
@@ -144,8 +142,8 @@ src/pages/NewsletterPage.tsx          ← Updated with live design
 ---
 
 ### Phase 3: Governance & Validation (Week 3–4)
-**Goal:** Enforce design system compliance; prevent style drift; set up pre-commit hooks  
-**Effort:** ~25 hours  
+**Goal:** Enforce design system compliance; prevent style drift; set up pre-commit hooks
+**Effort:** ~25 hours
 **Risk:** Medium (linting rules must be carefully balanced to avoid false positives)
 
 #### Deliverables
@@ -163,7 +161,6 @@ scripts/validate-css-tokens.ts    ← Custom token enforcement rules
 .lefthook.yml                     ← Pre-commit hook configuration
 .github/workflows/                ← CI/CD updated with validation step
 ```text
-
 #### Milestones
 1. **M3.1:** stylelint setup
    - Install `stylelint` + `stylelint-config-standard-scss`
@@ -194,8 +191,8 @@ scripts/validate-css-tokens.ts    ← Custom token enforcement rules
 ---
 
 ### Phase 4: Documentation & Rollout (Week 4)
-**Goal:** Create comprehensive documentation; merge to main; tag release  
-**Effort:** ~20 hours  
+**Goal:** Create comprehensive documentation; merge to main; tag release
+**Effort:** ~20 hours
 **Risk:** Low (documentation and final validation before merge)
 
 #### Deliverables
@@ -216,7 +213,6 @@ src/styles/TOKENS.md              ← Token catalog (colors, spacing, typography
 CHANGELOG.md                       ← Release notes for Spec 008
 CLAUDE.md                          ← Updated Active Initiatives
 ```text
-
 #### Milestones
 1. **M4.1:** Documentation finalization
    - Write comprehensive token documentation (catalog all tokens with usage examples)
@@ -252,15 +248,14 @@ CLAUDE.md                          ← Updated Active Initiatives
 ### SCSS File Structure & Imports
 
 ```scss
-/* src/styles/index.scss - Entry point */
+/_ src/styles/index.scss - Entry point _/
 @import 'tokens';        // All design token variables
 @import 'mixins';        // Utility functions and mixins
 @import 'base';          // Global resets and base styles
 @import 'typography';    // Font definitions and text utilities
 @import 'utilities';     // CSS utility classes (if used)
-/* Additional imports as needed */
+/_ Additional imports as needed _/
 ```text
-
 ### Token Naming Convention
 
 **Pattern:** `$<category>-<semantic>-<scale>`
@@ -295,20 +290,25 @@ $radius-sm:             0.375rem;   // 6px
 $radius-md:             0.5rem;     // 8px
 $radius-lg:             0.75rem;    // 12px
 ```text
-
 ### Mixin Library (`_mixins.scss`)
 
 ```scss
 // Responsive utilities
 @mixin respond-to($breakpoint) {
   @if $breakpoint == 'sm' {
-    @media (min-width: 640px) { @content; }
+```text
+@media (min-width: 640px) { @content; }
+```text
   }
   @else if $breakpoint == 'md' {
-    @media (min-width: 768px) { @content; }
+```text
+@media (min-width: 768px) { @content; }
+```text
   }
   @else if $breakpoint == 'lg' {
-    @media (min-width: 1024px) { @content; }
+```text
+@media (min-width: 1024px) { @content; }
+```text
   }
 }
 
@@ -331,7 +331,6 @@ $radius-lg:             0.75rem;    // 12px
   box-shadow: map-get($shadows, $level);
 }
 ```text
-
 ### Build Output
 
 ```bash
@@ -341,7 +340,6 @@ npm run build
 # dist/app.js     (React app)
 # dist/assets/    (static assets)
 ```text
-
 ---
 
 ## Dependencies & Prerequisites
@@ -497,8 +495,7 @@ npm run build
 │ [CRITICAL PATH]                         │
 └─────────────────────────────────────────┘
 ```text
-
-**Critical Path:** Phase 1 → Phase 2 → Phase 4  
+**Critical Path:** Phase 1 → Phase 2 → Phase 4
 **Parallel Track:** Phase 3 (docs) can start during Phase 2
 
 ---
@@ -565,11 +562,11 @@ After planning, these questions move to **tasks.md** for detailed task breakdown
 
 ## Next Steps
 
-✅ **Plan Complete** — All phases, milestones, and dependencies defined  
+✅ **Plan Complete** — All phases, milestones, and dependencies defined
 ⏭️ **Next:** Run `/speckit-tasks` to break plan into actionable tasks
 
 ---
 
 **Plan Version:** 2.0 (Extended with Live Site Design Alignment)
-**Last Updated:** 2026-12-09  
+**Last Updated:** 2026-12-09
 **Author:** Claude Haiku 4.5

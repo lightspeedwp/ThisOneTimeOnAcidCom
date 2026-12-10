@@ -1,9 +1,9 @@
 # Specification 005 — Phase 8: Remediation & Delivery Completion
 
-**Version:** 1.0.0  
-**Status:** Draft  
-**Date:** 2026-12-03  
-**Author:** Claude Haiku 4.5  
+**Version:** 1.0.0
+**Status:** Draft
+**Date:** 2026-12-03
+**Author:** Claude Haiku 4.5
 **Branch:** `feat/spec-005-phase-8-remediation`
 
 ## Executive Summary
@@ -93,16 +93,22 @@ Restore reader access to production-ready state by:
 ## Acceptance Criteria
 
 | Criterion | Evidence | Status |
+
 |-----------|----------|--------|
 | Constitution IV amended | `.specify/memory/constitution.md` updated with PR #608 ref | ⏳ |
+
 | Chapter bundling restricted | `BOOK_SOURCE_DIRECTORIES = []` in source; build passes | ⏳ |
 | Recovery contract tests enabled | Tests run (not skipped); 8/8 passing | ⏳ |
+
 | RecoveryAttempt persisted | Blobs storage verified in recovery test | ⏳ |
 | Chapter content served (not placeholder) | Real markdown delivered via `/api/reader/chapters/{id}` | ⏳ |
+
 | Full recovery E2E recorded | Playwright journey: close → refresh → recover → read | ⏳ |
 | Full delivery E2E recorded | Playwright journey: request → verify → access chapter | ⏳ |
+
 | All 1200+ tests passing | npm test passes, 0 skipped, 0 failed | ⏳ |
 | Drift detection ✅ | No governance drift | ⏳ |
+
 | CI checks ✅ | Build, branch validation, changelog validation | ⏳ |
 
 ---
@@ -139,8 +145,8 @@ Restore reader access to production-ready state by:
 ## User Stories
 
 ### US-1: Reader Returns After Browser Close
-**As a** reader with an active session  
-**I want to** close my browser and return later without re-verifying  
+**As a** reader with an active session
+**I want to** close my browser and return later without re-verifying
 **So that** I can resume reading uninterrupted within the 4-hour recovery window
 
 **Acceptance Criteria:**
@@ -150,8 +156,8 @@ Restore reader access to production-ready state by:
 - E2E journey recorded and passing
 
 ### US-2: Reader Accesses Protected Chapter via API
-**As a** reader with valid session  
-**I want to** request a chapter via `/api/reader/chapters/{chapterId}`  
+**As a** reader with valid session
+**I want to** request a chapter via `/api/reader/chapters/{chapterId}`
 **So that** I can read protected content only if my session is valid
 
 **Acceptance Criteria:**
@@ -161,8 +167,8 @@ Restore reader access to production-ready state by:
 - E2E journey (verify → access chapter) recorded and passing
 
 ### US-3: Repository Maintains Constitution Compliance
-**As a** maintainer  
-**I want to** Constitution IV to reflect actual code structure  
+**As a** maintainer
+**I want to** Constitution IV to reflect actual code structure
 **So that** governance remains verifiable and enforceable
 
 **Acceptance Criteria:**
@@ -223,10 +229,13 @@ Restore reader access to production-ready state by:
 ## Risks & Mitigations
 
 | Risk | Impact | Likelihood | Mitigation |
+
 |------|--------|------------|-----------|
 | Recovery integration incomplete | Sessions can't be recovered, users re-verify on each access | Medium | Contract tests cover all recovery scenarios; E2E journey validates end-to-end |
+
 | Chapter delivery regression | Real content not served; placeholder remains | Medium | Verify chapter file location and permissions; test with actual chapter data |
 | Constitution amendment not approved | Governance misalignment continues | Low | Use amendment procedure; cite PR #608 as evidence; document rationale |
+
 | Chapter bundling still happens | Public bundle exposes protected content | Low | Verify BOOK_SOURCE_DIRECTORIES is empty string/null; build confirms no chapter assets |
 | E2E test flakiness | Playwright tests fail intermittently | Medium | Use fixed timeouts, retry logic; run tests 3x to verify consistency |
 
@@ -286,6 +295,6 @@ Restore reader access to production-ready state by:
 
 ---
 
-**Status:** Ready for clarification and planning  
-**Approval Needed:** Team consensus on Phase 8 scope and risk mitigation  
+**Status:** Ready for clarification and planning
+**Approval Needed:** Team consensus on Phase 8 scope and risk mitigation
 **Next Skill:** `/speckit-clarify` (if ambiguities arise) or `/speckit-plan` (to detail implementation)

@@ -1,10 +1,13 @@
 # Implementation Plan: Book website — staged Figma Make package
 
 | Field | Value |
+
 | -- | -- |
 | Version | 1.0.0 |
+
 | Last revised | 2026-11-12 (Asia/Bangkok) |
 | Spec | `spec.md` |
+
 | Inspected revision | `55079087373e6bc2c85e689aecde2815130b146b` |
 
 ## Summary
@@ -23,12 +26,16 @@ This plan stages bounded changes to the existing book website through seven Make
 ## Constitution and governance check
 
 | Rule | Position |
+
 | -- | -- |
 | Specification-first (`CLAUDE.md`, `AGENTS.md`) | Followed: this package precedes any implementation. |
+
 | Feature root `.github/specs` (`.specify/init-options.json`) | Followed. No root `specs/` folder is created. |
 | Branch check (`AGENTS.md` lines 93–121) | Documentation is saved on `docs/book-website-make-spec`, under `staged/`, beside the existing 004 files, none of which is modified. Make's work on `main` is subject to the unapproved exception in `decisions.md` §3. |
+
 | Hooks (Lefthook) | Stay enabled. Nothing bypasses them. |
 | Spec 003 scope | Not expanded. |
+
 | `.specify/feature.json`, `CATALOG.md` | Not changed by this package. |
 
 ## Project Structure
@@ -44,16 +51,31 @@ This plan stages bounded changes to the existing book website through seven Make
 ├── decisions.md
 ├── verification.md
 └── prompts/
-    ├── README.md
-    ├── 00-preflight.md
-    ├── 01-navigation.md
-    ├── 02a-themes.md
-    ├── 02b-style-guide.md
-    ├── 03a-podcast-data.md
-    ├── 03b-podcast-routing.md
-    └── 03c-podcast-playback.md
-```txt
-
+```text
+├── README.md
+```text
+```text
+├── 00-preflight.md
+```text
+```text
+├── 01-navigation.md
+```text
+```text
+├── 02a-themes.md
+```text
+```text
+├── 02b-style-guide.md
+```text
+```text
+├── 03a-podcast-data.md
+```text
+```text
+├── 03b-podcast-routing.md
+```text
+```text
+└── 03c-podcast-playback.md
+```text
+```text
 The Spec Kit template sections `research.md`, `data-model.md`, `quickstart.md` and `contracts/` are not added. `sources.md` and `decisions.md` cover research. The podcast data contract is produced by Stage 03A, not invented here.
 
 ## Stage-by-stage file plan
@@ -69,12 +91,16 @@ All paths listed are **verified** at the inspected revision unless they are mark
 ### Stage 01: Navigation (NAV-01, NAV-02)
 
 | File | Proposed operation | Condition |
+
 | -- | -- | -- |
 | `src/app/data/mock/book-site.ts` | Remove `nav` items Events/Speaking/Media. Remove footer "Author & Press" items Speaking & Workshops, Events and Media & Press. | Approved preview |
+
 | `src/app/components/pages/SitemapPage.tsx` | Remove from `bookPages`: Events, Speaking & workshops, Media & press (D-12); Thank you, Style guide (omit) and Draft viewer, Ebook reader (withhold) (D-15). Keep Read the draft. | Approved preview |
 | `src/app/components/common/Header.tsx` | None expected | Only if there is a demonstrated empty-group or gap problem |
+
 | `src/app/components/common/Footer.tsx` | None expected | Same |
 | `src/app/routes.ts` | **No change** | Intentional non-change |
+
 | `src/styles/blocks/footer.css`, `mobile-menu.css`, `sitemap-page.css` | None expected | Conditional |
 
 Intentional non-changes in this stage:
@@ -151,10 +177,13 @@ Intentional non-changes in this stage:
 ## Shared-file dependencies and risks
 
 | Shared file | Stages | Risk | Response |
+
 | -- | -- | -- | -- |
 | `globals.css` | 02A, 02B, 03B | Cascade conflicts | Serialise; 02A first |
+
 | `Header.tsx` / `Footer.tsx` | 01, 02A | Navigation and theme-control edits collide | Finish and checkpoint 01 before 02A |
 | `routes.ts` | 01 (no change), 03B | Accidental route removal | 01 makes no change there; 03B adds only |
+
 | `PodcastDetailPage.tsx` | 03B, 03C | Presentation vs playback | 03B leaves the player untouched |
 | Podcast data | 03A, search | Preview content leaks through search | 03A defines the eligibility filter |
 
@@ -175,6 +204,8 @@ Other risks:
 ## Complexity Tracking
 
 | Item | Why needed | Simpler alternative rejected because |
+
 | -- | -- | -- |
 | Separate 02A/02B stages | Shared theme repairs would otherwise enlarge TOA-445 silently | A single stage hides shared-file impact |
+
 | Three podcast stages | Data authority, routes and playback each need different evidence | Combining them allows simulated playback to pass |

@@ -4,7 +4,7 @@
 
 **Validation Method:** Unit tests for contract consistency and completeness
 
-**Created:** 2026-10-25 | **Reviewer:** [Owner/Team]
+| **Created:** 2026-10-25 | **Reviewer:** [Owner/Team] |
 
 ---
 
@@ -82,7 +82,7 @@
 - [ ] **CHK147** Design authority is tied to D3 gate decision (specified in contract acceptance criteria)
 - [ ] **CHK148** Contract includes examples of verifiable design claims (e.g., "primary color is #ABC123" vs. vague "brand color")
 - [ ] **CHK149** Contract distinguishes Markdown-only claims (verifiable) from runtime claims (require code inspection or test)
-- [ ] **CHK150** Formula/input/threshold verification is defined per contract (e.g., "spacing value = base * 8px")
+- [ ] *_CHK150__ Formula/input/threshold verification is defined per contract (e.g., "spacing value = base _ 8px")
 
 ---
 
@@ -169,11 +169,11 @@
 **Checklist Status:**
 - **Consistency:** 0 of 65 items verified — pending
 - **Blocking Issues:** Unresolved — see blockers above; further assessment pending
-- **Non-Blocking Recommendations:** ___ (logged for future reference)
+- **Non-Blocking Recommendations:** _** (logged for future reference)
 - **Approved for Phase 2:** No — pending validation, scope reconciliation, and owner decisions
 
-**Reviewer:** ________________________  **Date:** __________
+**Reviewer:** **____________________**  **Date:** **________
 
 ---
 
-*Checklist template: Contract Validation | Part of TOA-358 Requirements-Quality Validation*
+| _Checklist template: Contract Validation | Part of TOA-358 Requirements-Quality Validation_ |

@@ -95,7 +95,6 @@
 ```text
 feat/spec-008-phase2-governance
 ```text
-
 **Pattern:** `{type}/{scope}-{title}`
 - Type: `feat` (new feature/phase)
 - Scope: `spec-008` (specification ID)
@@ -131,7 +130,6 @@ Implement CI/CD integration for token enforcement and comprehensive validation t
 EOF
 )" --draft
 ```text
-
 **Base branch:** `main` (Phase 1 merged)
 
 **Expected files changed:** 10–15 files
@@ -217,7 +215,6 @@ All commits will validate:
 4. M2.4-validation: Test token enforcement with hardcoded values
 5. M2.4-results: Document validation test results
 ```text
-
 **All commits will be squashed on PR merge to main.**
 
 ---
@@ -284,7 +281,6 @@ gh pr create --draft --title "Spec 008 Phase 2: CI/CD Integration & Validation"
 git commit -m "M2.4: Validation testing complete"
 git push
 ```text
-
 ---
 
 ## Questions Before Starting?
@@ -297,7 +293,7 @@ git push
 
 ---
 
-**Reference:** Spec 008 Phase 2 Continuation  
-**Spec:** 008 — SASS Design System Migration  
-**Status:** Ready to begin  
+**Reference:** Spec 008 Phase 2 Continuation
+**Spec:** 008 — SASS Design System Migration
+**Status:** Ready to begin
 **Last Updated:** 2026-12-03

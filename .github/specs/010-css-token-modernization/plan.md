@@ -1,8 +1,8 @@
 # Specification 010 — Implementation Plan
 
-**Timeline:** Dec 10, 2026 — Jan 31, 2027 (8 weeks, solo execution)  
-**Developer:** Ash Shaw (solo, flexible scheduling)  
-**Status:** 📋 Ready for execution  
+**Timeline:** Dec 10, 2026 — Jan 31, 2027 (8 weeks, solo execution)
+**Developer:** Ash Shaw (solo, flexible scheduling)
+**Status:** 📋 Ready for execution
 **Last Updated:** 2026-12-09
 
 ---
@@ -10,12 +10,16 @@
 ## Phased Approach Overview
 
 | Phase | Focus | Duration | Effort | Deadline | Status |
+
 |-------|-------|----------|--------|----------|--------|
 | **Phase 1** | Convention definition | Week 1 | 2h | Dec 15 | 📋 Planned |
+
 | **Phase 2** | Mapping & alias layer | Week 2 | 4h | Dec 22 | 📋 Planned |
 | **Phase 3** | CSS file migration | Weeks 3–6 | 20h | Jan 15 | 📋 Planned (TIER 1) |
+
 | **Phase 4** | React/TS updates | Weeks 6–7 | 4h | Jan 22 | 📋 Planned (TIER 2) |
 | **Phase 5** | Testing & validation | Weeks 7–8 | 8h | Jan 31 | 📋 Planned (TIER 2) |
+
 | **Merge & Release** | v2.0.0 to main | Week 8 | 1h | Feb 1 | 📋 Planned |
 
 **Total:** ~38 hours over 8 weeks
@@ -24,9 +28,9 @@
 
 ## Phase 1: Define New Token Naming Convention
 
-**Duration:** Week 1 (Dec 10–15)  
-**Effort:** 2 hours  
-**Owner:** Ash Shaw  
+**Duration:** Week 1 (Dec 10–15)
+**Effort:** 2 hours
+**Owner:** Ash Shaw
 **Deliverable:** `.github/specs/010-css-token-modernization/NAMING-CONVENTION.md`
 
 ### Objectives
@@ -87,9 +91,9 @@
 
 ## Phase 2: Create Mapping & Migration Path
 
-**Duration:** Week 2 (Dec 16–22)  
-**Effort:** 4 hours  
-**Owner:** Ash Shaw  
+**Duration:** Week 2 (Dec 16–22)
+**Effort:** 4 hours
+**Owner:** Ash Shaw
 **Deliverable:** Updated `_globals.scss` with alias layer + MIGRATION-PATH.md
 
 ### Objectives
@@ -108,13 +112,13 @@
 **Task 2.2: Create Alias Layer**
 - For each old `--wp--preset--*` variable, create alias to new semantic name
 - Example:
-  ```css
-  /* New semantic variable */
+```css
+  /_ New semantic variable _/
   --color-neon-pink: #FF1493;
-  
-  /* Alias for backward compatibility */
+
+  /_ Alias for backward compatibility _/
   --wp--preset--color--neon-pink: var(--color-neon-pink);
-  ```
+```text
 - Document alias layer purpose and deprecation timeline (v2.0.0)
 
 **Task 2.3: Validate Alias Coverage**
@@ -159,9 +163,9 @@
 
 ## Phase 3: Update CSS Files
 
-**Duration:** Weeks 3–6 (Dec 23 — Jan 15)  
-**Effort:** 20 hours  
-**Owner:** Ash Shaw  
+**Duration:** Weeks 3–6 (Dec 23 — Jan 15)
+**Effort:** 20 hours
+**Owner:** Ash Shaw
 **Deliverable:** All 126 CSS files migrated to new naming
 
 ### Objectives
@@ -262,9 +266,9 @@
 
 ## Phase 4: Update TypeScript/React Files
 
-**Duration:** Weeks 6–7 (Jan 16–22)  
-**Effort:** 4 hours  
-**Owner:** Ash Shaw  
+**Duration:** Weeks 6–7 (Jan 16–22)
+**Effort:** 4 hours
+**Owner:** Ash Shaw
 **Deliverable:** No hardcoded CSS variable references in React/TS code
 
 ### Objectives
@@ -318,9 +322,9 @@
 
 ## Phase 5: Testing & Validation
 
-**Duration:** Weeks 7–8 (Jan 23–31)  
-**Effort:** 8 hours  
-**Owner:** Ash Shaw  
+**Duration:** Weeks 7–8 (Jan 23–31)
+**Effort:** 8 hours
+**Owner:** Ash Shaw
 **Deliverable:** Full test suite pass + visual regression complete + performance validated
 
 ### Objectives
@@ -446,8 +450,7 @@ Phase 5 (Testing) ← depends on Phase 4
   ↓
 v2.0.0 Release
 ```text
-
-**Critical Path:** Phase 1 → Phase 2 → Phase 3 (Tier 1)  
+**Critical Path:** Phase 1 → Phase 2 → Phase 3 (Tier 1)
 **Optional Path:** Phase 4 → Phase 5 (Tier 2, if time permits)
 
 ---
@@ -455,10 +458,13 @@ v2.0.0 Release
 ## Resource Allocation
 
 | Resource | Allocation | Notes |
+
 |----------|-----------|-------|
 | **Developer** | Ash Shaw (solo) | Flexible scheduling |
+
 | **Tools** | Grep, Node.js, npm, git | All existing |
 | **CI/CD** | GitHub Actions (existing) | No new infrastructure needed |
+
 | **Testing** | Jest (1169+ tests) | Existing test suite |
 | **Documentation** | Markdown files in `.github/specs/010/` | No external tools needed |
 
@@ -467,10 +473,13 @@ v2.0.0 Release
 ## Risk Mitigation
 
 | Risk | Probability | Impact | Mitigation |
+
 |------|-------------|--------|-----------|
 | Phase 3 takes >20h | Medium | Pushes Phase 4–5 past Jan 31 | Pre-define batch sizes; commit after each batch |
+
 | Test failures discovered late | Low | Delay release | Run `npm test` after each batch, not at end |
 | Visual regressions on many pages | Low | Extends Phase 5 | Test 8 core pages only (minimum viable) |
+
 | Build performance degrades | Low | Needs optimization | Measure before/after; profile if regression detected |
 | External dependencies break | Very Low | Unexpected work | No external consumers; self-contained project |
 
@@ -486,7 +495,6 @@ Weeks 6–7 (Jan 16–22):     Phase 4 (4h)  ← TIER 2
 Weeks 7–8 (Jan 23–31):     Phase 5 (8h)  ← TIER 2
 Week 8+ (Feb 1+):     Release v2.0.0 + Post-release validation
 ```text
-
 **Milestones:**
 - ✅ Dec 15: Phase 1 complete
 - ✅ Dec 22: Phase 2 complete (alias layer ready)
@@ -498,13 +506,13 @@ Week 8+ (Feb 1+):     Release v2.0.0 + Post-release validation
 
 ## Next Steps
 
-✅ **Plan created and locked**  
-→ Ready for `/speckit-tasks` to generate detailed task list  
+✅ **Plan created and locked**
+→ Ready for `/speckit-tasks` to generate detailed task list
 → Ready to create feature branch: `feat/spec-010-css-token-modernization`
 
 ---
 
-**Plan Status:** ✅ Ready for Execution  
-**Last Updated:** 2026-12-09  
-Generated by Claude Haiku 4.5  
+**Plan Status:** ✅ Ready for Execution
+**Last Updated:** 2026-12-09
+Generated by Claude Haiku 4.5
 Session: https://claude.ai/code/session_01CADHZi8Fhx1YZMN9BVjeD6

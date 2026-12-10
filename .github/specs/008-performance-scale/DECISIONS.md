@@ -1,7 +1,7 @@
 # Spec 008: Performance & Scale — Decision Capture
 
-> **Status:** Awaiting cascade from Specs 005–007  
-> **Due:** Week 4 Q1 2027  
+> **Status:** Awaiting cascade from Specs 005–007
+> **Due:** Week 4 Q1 2027
 > **Dependencies:** All earlier specs
 
 ---
@@ -20,10 +20,13 @@ This document will be updated after:
 ## **Pending Decisions (Cascade from earlier specs)**
 
 | Decision | Source | Impact |
+
 |----------|--------|--------|
 | **Analytics events** | Spec 006.3 | Determines tracking events & dashboard design |
+
 | **Moderation needs** | Spec 005.5 + 006 | Moderation queue size, dashboard metrics |
 | **Personalization** | Spec 006.1 | Affects recommendation algorithm performance |
+
 | **Content distribution** | Specs 005–007 | Download volume, CDN bandwidth requirements |
 
 ---
@@ -79,4 +82,4 @@ This document will be updated after:
 
 **Status:** 🔴 Awaiting earlier specs before proceeding.
 
-*Created: 2026-12-03 | Last updated: 2026-12-03*
+| _Created: 2026-12-03 | Last updated: 2026-12-03_ |

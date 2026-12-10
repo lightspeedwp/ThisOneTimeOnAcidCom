@@ -36,8 +36,7 @@ Evidence:
   from = "/api/reader/*"
   to = "/.netlify/functions/reader-:splat"
   status = 200
-```txt
-
+```text
 ✅ **Verified:**
 - Routes `/api/reader/*` to Netlify Functions
 - Splat pattern captures remaining path (e.g., `/api/reader/code-requests` → `/api/reader/code-requests`)
@@ -61,8 +60,7 @@ Evidence:
   from = "/*"
   to = "/index.html"
   status = 200
-```txt
-
+```text
 ✅ **Verified:**
 - Fallback to index.html for all unmatched routes (React Router SPA)
 - Defined AFTER reader API routes, so APIs are not caught by this rule
@@ -94,10 +92,13 @@ Evidence:
 **Configuration:** Lines 18-24 in netlify.toml
 
 | Header | Value | Purpose |
+
 | --- | --- | --- |
 | X-Content-Type-Options | nosniff | Prevents MIME type sniffing |
+
 | Referrer-Policy | strict-origin-when-cross-origin | Privacy-aware referrer handling |
 | X-Frame-Options | DENY | Prevents clickjacking; disables embedding |
+
 | Permissions-Policy | camera=(), microphone=(), etc. | Disables unused device access APIs |
 
 ⚠️ **Note:** Content-Security-Policy deliberately NOT set (would block Typeform, YouTube, Vimeo embeds)
@@ -114,8 +115,7 @@ Evidence:
 [build.environment]
   NODE_VERSION = "24"
   NPM_VERSION = "10"
-```txt
-
+```text
 ✅ **Verified:**
 - Node 24 available in Netlify build environment
 - npm 10 available

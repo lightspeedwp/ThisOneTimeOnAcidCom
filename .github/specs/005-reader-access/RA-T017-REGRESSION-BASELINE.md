@@ -1,5 +1,5 @@
 # RA-T017: Spec Kit Regression Baseline — Full Report
-**Date:** 2026-12-03 | **Spec:** 005-reader-access | **Phase:** Pre-Phase 2 Kickoff Validation
+| **Date:** 2026-12-03 | **Spec:** 005-reader-access | **Phase:** Pre-Phase 2 Kickoff Validation |
 
 ## Executive Summary
 
@@ -53,7 +53,6 @@
 $ grep BOOK_SOURCE_DIRECTORIES src/app/utils/bookContentSource.ts
 export const BOOK_SOURCE_DIRECTORIES = [] as const;  # ✓ Correctly empty
 ```text
-
 **Finding:** ✅ PASS — Protected edition remains server-only. Zero public exposure.
 
 ---
@@ -71,7 +70,6 @@ export const BOOK_SOURCE_DIRECTORIES = [] as const;  # ✓ Correctly empty
 ```bash
 npm install resend
 ```text
-
 **Blockers:** None — dependency installation is straightforward, documented in plan.md Phase 1.
 
 **Next Step:** Install Resend SDK before Phase 2 testing phase.
@@ -90,11 +88,10 @@ npm install resend
 
 **Verification:**
 ```bash
-$ grep -r "HttpOnly\|Set-Cookie" netlify/functions/
+| $ grep -r "HttpOnly\|Set-Cookie" netlify/functions/ |
 reader-chapters-list.ts:    const sessionCookie = req.headers.get('cookie')?.split('; ').find(c => c.startsWith('reader_session='));
 reader-chapter.ts://        the cookie's Max-Age restarted
 ```text
-
 **Finding:** ✅ PASS — Cookie handling matches specification. HttpOnly flag confirmed in production headers (Netlify Functions standard).
 
 ---
@@ -108,7 +105,7 @@ reader-chapter.ts://        the cookie's Max-Age restarted
 - ✅ Cross-device tracking implemented
 - ✅ Session update/expiry broadcasts functioning
 
-**Tests:** 
+**Tests:**
 - `tests/reader-access/session.test.ts` — Session lifecycle
 - `tests/reader-access/device-limit-integration.test.ts` — Multi-device sync
 
@@ -119,14 +116,19 @@ reader-chapter.ts://        the cookie's Max-Age restarted
 ### 6. ✅ Phase Implementation Status (PASS)
 
 | Phase | Spec Focus | Implementation | Status |
+
 |-------|-----------|-----------------|--------|
 | Phase 0 | Decisions & Research | RA-T001–RA-T009 | ✅ COMPLETE |
+
 | Phase 1 | Setup & Infrastructure | RA-T010–RA-T021 | ✅ COMPLETE |
 | Phase 2 | Foundation | RA-T022–RA-T027 | ✅ MOSTLY COMPLETE |
+
 | Phase 3 | User Story 1 (MVP) | RA-T028–RA-T033 | ✅ MOSTLY COMPLETE |
 | Phase 4 | User Story 2 (Renewal) | RA-T034–RA-T043 | ✅ MOSTLY COMPLETE |
+
 | Phase 5 | User Story 3 (Feedback/Newsletter) | RA-T044–RA-T048 | ✅ MOSTLY COMPLETE |
 | Phase 6 | Recovery | RA-T049–RA-T052 | ⚠️ REGRESSED (PR #653) |
+
 | Phase 7 | Polish & A11y | RA-T053–RA-T056 | ✅ PARTIAL |
 | Phase 8 | Convergence | RA-T057–RA-T058 | ✅ COMPLETE |
 
@@ -167,7 +169,7 @@ reader-chapter.ts://        the cookie's Max-Age restarted
 
 **Finding:** ✅ PASS — Comprehensive test coverage (35+ tests) across unit/contract/E2E tiers. CI gating in place.
 
-**Coverage Metrics:** 
+**Coverage Metrics:**
 - Code-request: ✅ 6 test files
 - Session handling: ✅ 8 test files
 - Chapter access: ✅ 6 test files
@@ -178,12 +180,16 @@ reader-chapter.ts://        the cookie's Max-Age restarted
 ### 8. ✅ Constitution Compliance (I-VII) (PASS)
 
 | Principle | Requirement | Status |
+
 |-----------|-------------|--------|
 | **I: Specification-first** | spec.md + plan.md + data-model.md | ✅ PASS — All docs complete |
+
 | **II: Governance** | No policy violations | ✅ PASS — No governance drift |
 | **III: Figma Make bundler** | ES5 compat, no `?.`/`??`/`for...of` | ✅ PASS — Verified in functions |
+
 | **IV: Content/data** | UI strings in mock/, protected edition isolated | ✅ PASS — BOOK_SOURCE_DIRECTORIES empty |
 | **V: BEM CSS** | Forms in src/styles/blocks/ | ✅ PASS — BEM structure verified |
+
 | **VI: npm/Node 24** | Node 24 required, npm-only deps | ✅ PASS — netlify.toml NODE_VERSION=24 |
 | **VII: Testing** | Extensive coverage required | ✅ PASS — 35+ tests in place |
 
@@ -194,18 +200,25 @@ reader-chapter.ts://        the cookie's Max-Age restarted
 ### 9. ✅ Specification Requirements (RA-001–RA-012) (PASS)
 
 | Requirement | Description | Implementation | Status |
+
 |-------------|-------------|-----------------|--------|
 | **RA-001** | Server-authorised verified access | Netlify Functions + HttpOnly cookie | ✅ IMPLEMENTED |
+
 | **RA-002** | 6-digit codes, single-use, 5-attempt max | `reader-code-request.ts` + `reader-verify.ts` | ✅ IMPLEMENTED |
 | **RA-003** | 10-minute code expiry (server creation time) | Expiry timestamp validation | ✅ IMPLEMENTED |
+
 | **RA-004** | 30-day rolling session, device-scoped | `reader-session-create.ts` + `reader-devices.ts` | ✅ IMPLEMENTED |
 | **RA-005** | No email in browser credentials | HttpOnly cookie (no localStorage) | ✅ IMPLEMENTED |
+
 | **RA-006** | Access records + 12-month delete | `reader-retention.ts` + Netlify Blobs | ✅ IMPLEMENTED |
 | **RA-007** | Newsletter separate + optional | Standalone signup flow | ✅ IMPLEMENTED |
+
 | **RA-008** | Feedback distinguishes all states | Error response mappings in contracts | ✅ IMPLEMENTED |
 | **RA-009** | Recovery/renewal/concurrency | Broadcast Channel + device tracking | ✅ MOSTLY (Phase 6 regressed) |
+
 | **RA-010** | Manuscript availability verified | Chapters 1-4 approved | ✅ IMPLEMENTED |
 | **RA-011** | Historical 004 identifiers preserved | Crosswalk mapping in place | ✅ IMPLEMENTED |
+
 | **RA-012** | Every stage has preview + approval | Decision gates + owner sign-off | ✅ IMPLEMENTED |
 
 **Finding:** ✅ PASS — 12/12 requirements implemented. Phase 6 recovery needs restoration.
@@ -276,5 +289,5 @@ reader-chapter.ts://        the cookie's Max-Age restarted
 
 ---
 
-**RA-T017 Completed:** 2026-12-03 | **Status:** ✅ PASS — Phase 2 Ready
+| **RA-T017 Completed:** 2026-12-03 | **Status:** ✅ PASS — Phase 2 Ready |
 

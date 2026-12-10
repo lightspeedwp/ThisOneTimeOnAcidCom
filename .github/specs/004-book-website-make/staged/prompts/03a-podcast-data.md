@@ -30,8 +30,8 @@ Do not infer approval from publishedAt, filenames, example.com audio or mock
 data. Distinguish notes, scripts and recording-checked text.
 
 RETURN
-Contract table: field | source authority | current consumer | proposed
-transformation | validation | missing-input behaviour | eligibility.
+| Contract table: field | source authority | current consumer | proposed |
+| transformation | validation | missing-input behaviour | eligibility. |
 Unpublished-content exclusion before public bundling and from search/counts.
 Label any adapter or parser as a proposed new file; invent no path before
 the contract is accepted. No dependencies or providers.
@@ -40,8 +40,7 @@ ACCEPTANCE
 POD-01: one eligible episode; nothing ineligible reaches public data,
 search or counts. POD-02: approved media/text revisions, rights and credits
 identified. Check V-POD-01, V-POD-03.
-```txt
-
+```text
 ```text
 PROTOCOL (applies to this stage; self-contained)
 1. Goal and stage are named above. Do only this stage.
@@ -60,7 +59,9 @@ PROTOCOL (applies to this stage; self-contained)
 9. After approval, re-read affected files before writing.
 10. If source changed materially since the preview, stop for revised approval.
 11. Perform only checks Ash authorised; report results as passed / failed /
-    Not run. Separate static, calculated, runtime and deployment evidence.
+```text
+Not run. Separate static, calculated, runtime and deployment evidence.
+```text
 12. Report actual changed files and results, then stop at the checkpoint:
     - all required checks passed or exceptions explicitly accepted, no
       blocking findings → list changed files, checks, exceptions, target
@@ -76,4 +77,4 @@ change dependencies, provision providers, upload media, change credentials,
 edit governance/workflows/skills/guidelines, change Linear records.
 Make's current source is the editing target, not the product or design
 authority. Use UK English. Do not invent biography, media, rights or credits.
-```txt
+```text

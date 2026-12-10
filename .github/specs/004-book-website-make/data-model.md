@@ -1,6 +1,6 @@
 # Data Model: Book Website Figma Make Prompt Pack
 
-**Feature**: 004-book-website-make | **Date**: 2026-11-09
+| **Feature**: 004-book-website-make | **Date**: 2026-11-09 |
 
 ---
 
@@ -14,8 +14,8 @@
 - `id`: filename (01–06)
 - `path`: path to file (`.github/specs/004-book-website-make/references/NN-title.md`)
 - `version`: semantic version (e.g., v1.0.0)
-- `status`: "current" | "superseded" | "in-review"
-- `approval_status`: "approved" | "pending" | "rejected"
+| - `status`: "current" | "superseded" | "in-review" |
+| - `approval_status`: "approved" | "pending" | "rejected" |
 - `last_updated`: ISO 8601 timestamp
 - `dependencies`: array of Linear issue references (e.g., TOA-446, TOA-445)
 - `sections`: map of section titles → content hash (for change tracking)
@@ -67,7 +67,7 @@
 **Purpose**: Unapproved design proposal with full specification but no approval status
 
 **Fields**:
-- `id`: "R3" | "T1" | "RT2" | "C1" (candidate identifier)
+| - `id`: "R3" | "T1" | "RT2" | "C1" (candidate identifier) |
 - `name`: full name (e.g., "Responsive Typography", "Additional Typography", "Reader Typography Controls", "Reader Continuity/Progress Tracking")
 - `description`: detailed proposal
 - `specification`: full technical specification (same level of detail as approved baseline)
@@ -100,7 +100,7 @@
 - `question`: complete decision point as question
 - `blocking_prompts`: array of Prompt IDs affected (e.g., ["3B"], ["3A", "3C"])
 - `options`: map of option ID → { description, trade-offs, impact }
-- `decision`: "PENDING" | selected option ID
+| - `decision`: "PENDING" | selected option ID |
 - `decided_date`: ISO 8601 timestamp (null if PENDING)
 - `decided_by`: user name (null if PENDING)
 - `rationale`: why decision was made (null if PENDING)
@@ -124,16 +124,16 @@
 
 **Fields**:
 - `id`: "Prompt 1" through "Prompt 3C" (Prompt identifier)
-- `type`: "navigation-exposure" | "design-baseline" | "navigation-design" | "reader-access" | "recovery-flows" | "error-states"
+| - `type`: "navigation-exposure" | "design-baseline" | "navigation-design" | "reader-access" | "recovery-flows" | "error-states" |
 - `title`: full name (e.g., "Navigation Exposure", "Design System Baseline Export", ...)
-- `priority`: "P1" | "P2"
-- `status`: "unblocked" | "blocked"
+| - `priority`: "P1" | "P2" |
+| - `status`: "unblocked" | "blocked" |
 - `blocking_decisions`: array of BlockingDecision IDs that must be resolved
 - `dependencies`: array of Prompt IDs that must execute first
 - `exact_specification`: complete Figma Make prompt text (ready for execution)
 - `acceptance_criteria`: array of testable criteria verifiable against Figma output
 - `preview_generated`: ISO 8601 timestamp
-- `approval_gate`: "design-approval" | "implementation-approval" | "none"
+| - `approval_gate`: "design-approval" | "implementation-approval" | "none" |
 
 **Relationships**:
 - Derived from `SpecificationFile` (01-06) and `DesignBaseline`
@@ -202,7 +202,6 @@ FigmaMakePrompt
 PreflightAnalysis
   └── synthesizes → all other entities (source state + approval boundaries)
 ```text
-
 ---
 
 ## State Transitions
@@ -214,7 +213,6 @@ PENDING
   └─ on decision made → RESOLVED (once decision field populated)
        └─ on implementation → CLOSED (after Prompt execution)
 ```text
-
 ### FigmaMakePrompt State Machine
 
 ```text
@@ -225,7 +223,6 @@ BLOCKED (if any blocking decision PENDING)
   └─ on all blocking decisions RESOLVED → UNBLOCKED
        └─ on execution approved → EXECUTING → COMPLETED
 ```text
-
 ### PreflightAnalysis State Machine
 
 ```text
@@ -234,7 +231,6 @@ DRAFT (analysis in progress)
        └─ on user approval → APPROVED
             └─ on implementation phase start → IN_EXECUTION
 ```text
-
 ---
 
 ## Validation Queries
@@ -244,13 +240,11 @@ DRAFT (analysis in progress)
 SELECT * FROM FigmaMakePrompt WHERE status = 'unblocked'
 Expected: 4 results (Prompts 1, 2A, 2B, 3A)
 ```text
-
 **All blocking decisions resolved?**
 ```text
 SELECT * FROM BlockingDecision WHERE decision = 'PENDING'
 Expected: 0 results (none resolved until user input)
 ```text
-
 **Design baseline complete?**
 ```text
 SELECT * FROM DesignBaseline WHERE colors_light_theme.size == 9
@@ -258,7 +252,6 @@ SELECT * FROM DesignBaseline WHERE colors_light_theme.size == 9
   AND typography_headings IS NOT NULL
 Expected: 1 result (single baseline entity)
 ```text
-
 **Unapproved candidates preserved?**
 ```text
 SELECT * FROM DesignCandidate WHERE approval_status = 'unapproved'

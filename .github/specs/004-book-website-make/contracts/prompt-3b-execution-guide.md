@@ -32,10 +32,13 @@ Design recovery flow specification documenting how readers regain access via pre
 **Options Under Review**:
 
 | Option | Behavior | Trade-off |
+
 | -------- | ---------- | ----------- |
 | **A: Recovery Precedence** | Recovery takes priority; cancel fresh verification request | ✅ Better UX (fewer emails sent); ⚠️ Fresh code abandoned without warning |
+
 | **B: Verification Precedence** | Fresh verification takes priority; invalidate recovery attempt | ✅ Guarantees fresh code; ⚠️ May send unnecessary email |
 | **C: Last-Writer-Wins** | Whichever completes last (timestamp order) succeeds | ✅ Deterministic; ⚠️ User may see unexpected result |
+
 | **D: User Chooses Explicitly** | Show dialog: "Restore from previous session or use new code?" | ✅ Full user control; ⚠️ Extra interaction required |
 
 **Status**: ✅ APPROVED — Option A (recovery precedence; fresh verification cancelled when recovery succeeds). See `research.md`
@@ -48,10 +51,13 @@ Design recovery flow specification documenting how readers regain access via pre
 **Options Under Review**:
 
 | Option | Recovery Window | Rationale |
+
 | -------- | ----------------- | ----------- |
 | **A: Session refresh with absolute 30-day expiry** | Recovery refreshes the session, but access can never extend beyond 30 days from initial verification | Matches 30-day device lifecycle; refresh resets inactivity only |
+
 | **B: 30-day fixed window** | 30 days from initial verification, no refresh | Simpler; hard re-verification boundary |
 | **C: No expiry** | Recovery valid indefinitely | Maximum convenience; highest security risk |
+
 | **D: Configurable per reader** | Support override per reader | Flexible; adds operational and support complexity |
 
 > Options aligned with `research.md` Decision 2 (Phase 9 reconciliation, 2026-11-20). An earlier draft of this table listed different B–D options (7-day rolling, single session, admin TTL); they were never the options recorded in `research.md`.
@@ -90,7 +96,6 @@ Session Lifetime: Session refresh with absolute 30-day expiry (refresh cannot ex
 Race Condition Resolution: Cancel fresh verification request, restore from previous session
 Error Messaging: "Access restored from previous session" (no email sent)
 ```text
-
 ### Phase 2: Design Recovery Success Path
 
 1. Open ThisOneTimeOnAcidCom Figma file
@@ -130,7 +135,6 @@ Please verify your email to continue reading.
 
 [Request New Code] button
 ```text
-
 **Design**:
 - Display expired message with clear explanation
 - Color: Warning/error styling (border + icon)
@@ -151,7 +155,6 @@ Please verify your email to continue reading.
 
 [Request New Code] button
 ```text
-
 **Design**:
 - Warning/error styling (border + icon)
 - Same fallback action as expired session
@@ -169,7 +172,6 @@ Restoring Access...
 
 Using your previous session instead of requesting a new code.
 ```text
-
 **Design**:
 - Show loading spinner
 - Inform user what's happening
@@ -188,7 +190,6 @@ We found your previous access. You can:
 [Request New Code]             — Get a new verification code
 
 ```text
-
 **Design**:
 - Two clearly-labeled buttons
 - Equal visual weight (let user decide)
@@ -198,7 +199,7 @@ We found your previous access. You can:
 ### Phase 4: Design Recovery Flow Diagram
 
 1. Create flowchart showing decision tree:
-   ```text
+```text
    User visits content page
        ↓
    System checks device storage
@@ -226,8 +227,7 @@ We found your previous access. You can:
             │                   │    └→ Concurrent recovery + fresh verification
             │                   │         ├→ [Decision 1 strategy]
             │                   │         └→ Proceed with chosen path
-   ```
-
+```text
 2. Label each decision point with decision number
 3. Indicate what (if anything) user sees at each state
 4. Show fallback paths clearly
@@ -237,8 +237,10 @@ We found your previous access. You can:
 Create error message specification table:
 
 | Recovery Failure | Error Message | User Action | Fallback |
+
 | ------------------ | --------------- | ------------- | ---------- |
 | Session Expired | (Decision 2-based) | Click "Request New Code" | Email entry form |
+
 | Session Invalid | "Access Unavailable. Verify email to continue." | Click "Request New Code" | Email entry form |
 | Race Condition | (Decision 1-based) | (Decision 1-based) | (Decision 1-based) |
 

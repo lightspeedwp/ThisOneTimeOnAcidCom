@@ -75,7 +75,7 @@ Apply **both enforcement methods** for /speaking, /events, /media, and keep robo
 Add to page header:
 ```html
 <meta name="robots" content="noindex, nofollow">
-```txt
+```text
 This tells search engines: "Don't index this page and don't follow links from it."
 
 #### B. Robots.txt (no change for these routes)
@@ -298,14 +298,13 @@ Based on Spec 004 decision 7 (Option A) + approved menu strategy:
 - Updated navigation component (full-screen drawer, 8 items)
 - Before/after comparison screenshots
 - Component specification with all states
-```txt
-
+```text
 ### Output Format
 
 Claude produces a Markdown specification with:
 
 1. **Updated Navigation Structure** (Markdown/pseudo-code)
-   ```text
+```text
    Navigation Menu (8 items - Full-Screen Drawer):
    - Home (/) [link, active state, hover state]
    - About (/about) [link, active state, hover state]
@@ -323,10 +322,9 @@ Claude produces a Markdown specification with:
    - Speaking (/speaking) [internal access only, noindex applied]
    - Events (/events) [internal access only, noindex applied]
    - Media (/media) [internal access only, noindex applied]
-   ```
-
+```text
 2. **Menu Architecture Specification**
-   ```markdown
+```markdown
    ### Menu Type & Trigger
    - Type: Full-screen overlay drawer
    - Trigger: Hamburger button (mobile/tablet)
@@ -338,10 +336,9 @@ Claude produces a Markdown specification with:
    - Lists 8 items in vertical stack
    - Each item: tap to navigate, close menu after selection
    - Smooth animation: slide-in from edge (0.3s ease)
-   ```
-
+```text
 3. **Email List Configuration**
-   ```markdown
+```markdown
    ### Waitlist (/waitlist)
    - Signup form for early access to book
    - CTA text: "Get Early Access to the Book"
@@ -359,10 +356,9 @@ Claude produces a Markdown specification with:
    - Treat as separate lists in email platform
    - Users can sign up for Waitlist only, Newsletter only, or both
    - Do not auto-enroll Waitlist subscribers to Newsletter (user choice)
-   ```
-
+```text
 4. **Route Enforcement Specification**
-   ```markdown
+```markdown
    ### Meta Tag Implementation
    Add to each hidden route page header:
    <meta name="robots" content="noindex, nofollow">
@@ -385,10 +381,9 @@ Claude produces a Markdown specification with:
 
    Keep this entry:
    - <loc>https://thisonetimeonacid.com/read-the-draft</loc>
-   ```
-
+```text
 5. **Responsive States Specification**
-   ```markdown
+```markdown
    ### Desktop Navigation (≥1024px)
    - Display: Full-screen drawer (hamburger trigger or persistent sidebar)
    - Drawer: Overlay or sidebar panel (designer choice)
@@ -410,10 +405,9 @@ Claude produces a Markdown specification with:
    - Close button: X icon, top-right of drawer
    - Animation: Slide-in from left or top (0.3s ease)
    - Tap outside drawer: Closes menu
-   ```
-
+```text
 6. **Before/After Comparison**
-   ```markdown
+```markdown
    ### Before (Current State)
    Navigation: 4-item popover or horizontal bar
    Items: Home, About, Book, Contact
@@ -436,10 +430,9 @@ Claude produces a Markdown specification with:
    - ✅ Email lists separated: Waitlist vs. Newsletter (user choice)
    - ✅ Responsive states preserved (mobile/tablet/desktop)
    - ✅ Applied route enforcement: noindex meta tags + sitemap.xml exclusion
-   ```
-
+```text
 7. **Component Definition** (Markdown format)
-   ```markdown
+```markdown
    ### Navigation Component Specification
 
    **Component Name**: NavigationDrawer (or Navigation)
@@ -474,8 +467,7 @@ Claude produces a Markdown specification with:
    - Keyboard navigation: Tab/Shift+Tab through items, Enter/Space to select
    - Focus management: Focus trapped in drawer when open
    - ARIA: role="navigation", aria-label="Main menu"
-   ```
-
+```text
 ### Validation Criteria
 
 Claude output is VALID when:
@@ -518,18 +510,27 @@ Claude output is VALID when:
 - Provide generic XML format example
 - Document: "Exact sitemap.xml implementation by development team"
 - Example format:
-  ```xml
+```xml
   <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <url>
+```text
+<url>
+```text
       <loc>https://thisonetimeonacid.com/</loc>
       <lastmod>2026-01-01</lastmod>
-    </url>
-    <!-- ... other URLs ... -->
-    <!-- EXCLUDE these: /speaking, /events, /media -->
-    <!-- INCLUDE this: /read-the-draft -->
+```text
+</url>
+```text
+```text
+<!-- ... other URLs ... -->
+```text
+```text
+<!-- EXCLUDE these: /speaking, /events, /media -->
+```text
+```text
+<!-- INCLUDE this: /read-the-draft -->
+```text
   </urlset>
-  ```
-
+```text
 ---
 
 ## Error Handling
@@ -578,10 +579,13 @@ Claude output is VALID when:
 ## Reference Documents
 
 | Document | Version | Purpose |
+
 | ---------- | --------- | --------- |
 | 03-author-decisions-launch-scope.md | v1.3.0 | Source for Speaking/Events/Media exclusion |
+
 | 04-design-brief.md | v1.1.2 | Design baseline & responsive breakpoints |
 | 06-website-reading-prd.md | v1.1.1 | Implementation guidance |
+
 | Blocking Decision 7 | Resolved → Option A | Route enforcement method (noindex meta + sitemap.xml exclusion; no robots.txt Disallow) |
 
 ---

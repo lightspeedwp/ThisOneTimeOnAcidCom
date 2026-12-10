@@ -2,8 +2,8 @@
 
 **Complete reference for Spec 008 SCSS Design System Migration**
 
-**Version:** 1.0.0  
-**Last Updated:** 2026-12-03  
+**Version:** 1.0.0
+**Last Updated:** 2026-12-03
 **Status:** Phase 3 Milestone 3.1 (Documentation)
 
 ---
@@ -36,11 +36,10 @@
 
 **I need to style text:**
 ```scss
-color: var(--color-primary-text-dark);        /* Main body text */
-color: var(--color-secondary-text-dark);      /* Secondary info */
-font-size: var(--font-body-size-16);          /* Standard text */
+color: var(--color-primary-text-dark);        /_ Main body text _/
+color: var(--color-secondary-text-dark);      /_ Secondary info _/
+font-size: var(--font-body-size-16);          /_ Standard text _/
 ```text
-
 **I need to style a button:**
 ```scss
 background-color: var(--button-bg-primary-dark);
@@ -48,26 +47,22 @@ color: var(--button-text-primary-dark);
 padding: var(--spacing-md) var(--spacing-lg);
 border-radius: var(--radius-md);
 ```text
-
 **I need spacing:**
 ```scss
-margin-bottom: var(--spacing-md);             /* 16px */
-padding: var(--spacing-lg);                   /* 24px */
-gap: var(--spacing-sm);                       /* 8px */
+margin-bottom: var(--spacing-md);             /_ 16px _/
+padding: var(--spacing-lg);                   /_ 24px _/
+gap: var(--spacing-sm);                       /_ 8px _/
 ```text
-
 **I need a shadow:**
 ```scss
-box-shadow: var(--shadow-sm);                 /* Cards */
-box-shadow: var(--shadow-lg);                 /* Modals */
+box-shadow: var(--shadow-sm);                 /_ Cards _/
+box-shadow: var(--shadow-lg);                 /_ Modals _/
 ```text
-
 **I need animation:**
 ```scss
 transition: all var(--transition-fast) var(--ease-out-cubic);
 animation: spin 1s var(--ease-linear) infinite;
 ```text
-
 ---
 
 ## 📊 Token Overview
@@ -118,7 +113,6 @@ All tokens are named by **semantic purpose**, not visual value:
 ❌ --font-24-bold                  (Technical values)
 ✅ --font-heading-size-24          (Semantic: heading size 24)
 ```text
-
 ---
 
 ## 🎨 Color Tokens
@@ -180,23 +174,23 @@ Semantic meaning tied to theme (dark/light):
 Specific component usage:
 
 **Button (10 tokens):**
-- `--button-bg-primary-dark/light` | `--button-text-primary-dark/light` | `--button-border-primary-dark/light`
-- `--button-bg-secondary-dark/light` | `--button-text-secondary-dark/light` | `--button-border-secondary-dark/light`
-- `--button-bg-disabled-dark/light` | `--button-text-disabled-dark/light`
+| - `--button-bg-primary-dark/light` | `--button-text-primary-dark/light` | `--button-border-primary-dark/light` |
+| - `--button-bg-secondary-dark/light` | `--button-text-secondary-dark/light` | `--button-border-secondary-dark/light` |
+| - `--button-bg-disabled-dark/light` | `--button-text-disabled-dark/light` |
 
 **Card (10 tokens):**
-- `--card-bg-dark/light` | `--card-border-dark/light` | `--card-border-hover-dark/light`
-- `--card-shadow-dark/light` | `--card-shadow-hover-dark/light`
+| - `--card-bg-dark/light` | `--card-border-dark/light` | `--card-border-hover-dark/light` |
+| - `--card-shadow-dark/light` | `--card-shadow-hover-dark/light` |
 
 **Navigation (14 tokens):**
-- `--nav-link-color-dark/light` | `--nav-link-color-hover-dark/light` | `--nav-link-color-active-dark/light`
-- `--nav-underline-active-dark/light` | `--nav-focus-ring-dark/light`
-- `--nav-surface-dark/light` | `--nav-overlay-bg-dark/light`
+| - `--nav-link-color-dark/light` | `--nav-link-color-hover-dark/light` | `--nav-link-color-active-dark/light` |
+| - `--nav-underline-active-dark/light` | `--nav-focus-ring-dark/light` |
+| - `--nav-surface-dark/light` | `--nav-overlay-bg-dark/light` |
 
 **Form Input (14 tokens):**
-- `--form-input-bg-dark/light` | `--form-input-border-dark/light` | `--form-input-text-dark/light`
-- `--form-input-placeholder-dark/light` | `--form-input-error-border-dark/light`
-- `--form-input-error-text-dark/light` | `--form-input-border-focused-dark/light`
+| - `--form-input-bg-dark/light` | `--form-input-border-dark/light` | `--form-input-text-dark/light` |
+| - `--form-input-placeholder-dark/light` | `--form-input-error-border-dark/light` |
+| - `--form-input-error-text-dark/light` | `--form-input-border-focused-dark/light` |
 
 ---
 
@@ -228,18 +222,21 @@ Spacing does not scale automatically. Use media queries to adapt:
 
 ```scss
 .container {
-  padding: var(--spacing-lg);         /* Desktop: 24px */
-  
+  padding: var(--spacing-lg);         /_ Desktop: 24px _/
+
   @media (max-width: 768px) {
-    padding: var(--spacing-md);       /* Tablet: 16px */
+```text
+padding: var(--spacing-md);       /_ Tablet: 16px _/
+```text
   }
-  
+
   @media (max-width: 480px) {
-    padding: var(--spacing-sm);       /* Mobile: 8px */
+```text
+padding: var(--spacing-sm);       /_ Mobile: 8px _/
+```text
   }
 }
 ```text
-
 ---
 
 ## 🔤 Typography Tokens
@@ -411,7 +408,6 @@ Elevation-based shadow scale:
 ```text
 --{type}-{category}-{modifier}
 ```text
-
 **Example:** `--color-primary-text-dark`
 - Type: `color` (what it is)
 - Category: `primary-text` (what it's for)
@@ -510,7 +506,6 @@ transition: all var(--transition-fast) var(--ease-out-cubic);
   box-shadow: var(--shadow-md);
 }
 ```text
-
 **Card:**
 ```scss
 background-color: var(--card-bg-dark);
@@ -524,7 +519,6 @@ box-shadow: var(--shadow-sm);
   border-color: var(--card-border-hover-dark);
 }
 ```text
-
 **Form Input:**
 ```scss
 background-color: var(--form-input-bg-dark);
@@ -544,7 +538,6 @@ font-size: var(--font-body-size-16);
   border-color: var(--form-input-error-border-dark);
 }
 ```text
-
 **Navigation Link:**
 ```scss
 color: var(--nav-link-color-dark);
@@ -566,7 +559,6 @@ font-weight: var(--font-ui-weight-500);
   outline: 2px solid var(--nav-focus-ring-dark);
 }
 ```text
-
 ---
 
 ## 🔄 Migration Guide
@@ -584,7 +576,6 @@ button {
   box-shadow: 0 2px 4px rgba(11, 11, 16, 0.12);
 }
 ```text
-
 **After:**
 ```scss
 button {
@@ -596,7 +587,6 @@ button {
   box-shadow: var(--shadow-sm);
 }
 ```text
-
 **Benefits:**
 - ✅ Consistent design across components
 - ✅ Single source of truth for values
@@ -630,5 +620,5 @@ button {
 
 **Next Step:** Task 8 — QA & Review (verification, accessibility validation, design authority approval)
 
-*Last Updated: 2026-12-03*  
-*Ready for Review and Quality Assurance*
+_Last Updated: 2026-12-03_
+_Ready for Review and Quality Assurance_

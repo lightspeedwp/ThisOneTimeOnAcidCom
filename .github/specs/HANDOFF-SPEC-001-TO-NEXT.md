@@ -92,7 +92,7 @@ When starting **Spec 002, 003, 004, 005**, etc.:
 - [ ] **Create new spec directory**: `.github/specs/{NNN-next-feature}/spec.md`
 - [ ] **Follow Spec Kit workflow**: `/speckit-specify` → `/speckit-clarify` → `/speckit-plan` → `/speckit-tasks`
 - [ ] **Reference Constitution**: Link to 7 Core Principles (Principle relevance varies by spec)
-- [ ] **Use branch pattern**: `feat/spec-NNN-*`, `docs/spec-NNN-*`, `fix/spec-NNN-*`, etc.
+- [ ] *_Use branch pattern__: `feat/spec-NNN-_`, `docs/spec-NNN-_`, `fix/spec-NNN-_`, etc.
 - [ ] **Document child issues**: Map to 5-workstreams pattern (or adapt as needed)
 - [ ] **Request owner approval**: Phase gates documented in AGENTS.md
 - [ ] **Validate CI/CD**: All 10 workflows should trigger on PR push
@@ -103,12 +103,16 @@ When starting **Spec 002, 003, 004, 005**, etc.:
 ## 📊 Transition Metrics
 
 | Metric | Spec 001 | Baseline | Improvement |
+
 |--------|----------|----------|------------|
 | **Spec Kit baseline** | 103/104 (approved) | — | 99% reliability |
+
 | **Workflow coverage** | 10/10 deployed | 0/10 | 100% → deterministic gates |
 | **Test infrastructure** | 3 runners integrated | 1 (Jest only) | 3x coverage |
+
 | **CI/CD time** | ~5 min validation | — | Consistent, predictable |
 | **Branch validation** | Automated | Manual | Zero human error |
+
 | **Governance overhead** | Minimal (automated) | — | Freed ~10 hrs/sprint |
 
 ---
@@ -176,4 +180,4 @@ This specification is **mature and stable**. The next maintainer should:
 
 ---
 
-Generated: 2026-12-02 | Owner: @ashley | Status: Ready for Archive
+| Generated: 2026-12-02 | Owner: @ashley | Status: Ready for Archive |

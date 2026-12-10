@@ -34,13 +34,11 @@ Record a Decision Statement, Rationale, and Evidence / Source for each pending g
 Example: "Site adopts conversational but authoritative voice; guidelines on
 brand voice should emphasize accessibility and inclusivity; N-document
 'Voice & Tone Guidelines' is approved."
-```txt
-
+```text
 **Rationale:**
 ```text
 [OWNER RECORDS HERE - explain why this approach aligns with site goals]
-```txt
-
+```text
 **Evidence / Source:**
 ```text
 [OWNER RECORDS HERE - link to brand guidelines, design docs, past decisions, etc.]
@@ -49,8 +47,7 @@ Example:
 - Design brief: https://github.com/lightspeedwp/ThisOneTimeOnAcidCom/issues/NNN
 - Brand guidelines: [link to existing brand doc]
 - Decision record: [Linear issue or GitHub discussion]
-```txt
-
+```text
 **Dependent Tasks:** T022 (G-document copy alignment), N-documents on identity
 
 ---
@@ -72,13 +69,11 @@ Example:
 Example: "Site and manuscript are separate; guidelines must NOT reference
 unpublished content; N-document 'Publishing Workflow & Boundaries' approved
 for author reference only (not published)."
-```txt
-
+```text
 **Rationale:**
 ```text
 [OWNER RECORDS HERE]
-```txt
-
+```text
 **Evidence / Source:**
 ```text
 [OWNER RECORDS HERE]
@@ -86,8 +81,7 @@ for author reference only (not published)."
 Example:
 - Publication plan: [link to project spec or Linear issue]
 - Manuscript status: [link to manuscript repo or doc]
-```txt
-
+```text
 **Dependent Tasks:** T022 (G-document updates), potential N-documents on publication
 
 ---
@@ -110,13 +104,11 @@ Example: "Design system approved by [Designer Name/Role]; accessibility
 target is WCAG 2.2 AA; color palette v2.1 is canonical; N-document
 'Design Token Reference' approved with authority link; N-document
 'Accessibility Checklist' approved for all components."
-```txt
-
+```text
 **Rationale:**
 ```text
 [OWNER RECORDS HERE]
-```txt
-
+```text
 **Evidence / Source:**
 ```text
 [OWNER RECORDS HERE]
@@ -125,8 +117,7 @@ Example:
 - Design system Figma: [Figma Make project link]
 - Authority approval: [GitHub review, Linear decision, etc.]
 - Accessibility audit: [link to audit report or standard reference]
-```txt
-
+```text
 **Dependent Tasks:** T023 (G-document design corrections), T038–T040 (design verification)
 
 ---
@@ -169,13 +160,11 @@ Optional new skill decisions:
 - REJECTED: S010 (codeowners-management) — deferred to Phase 3
 - [APPROVE or REJECT each optional skill; record separate scope-change authorisation and evidence]
 "
-```txt
-
+```text
 **Rationale:**
 ```text
 [OWNER RECORDS HERE - explain prioritization and consolidation strategy]
-```txt
-
+```text
 **Evidence / Source:**
 ```text
 [OWNER RECORDS HERE]
@@ -183,8 +172,7 @@ Optional new skill decisions:
 Example:
 - N-document prioritization: [Linear epic or GitHub project]
 - G→N mapping decision: [design doc or decision thread]
-```txt
-
+```text
 **Dependent Tasks:** T028–T032 (all N-document creation), T022–T026 (G-document edits)
 
 ⚠️ **BLOCKER:** Without D4, implementation cannot proceed. This gate controls the entire consolidation strategy.
@@ -209,13 +197,11 @@ Example: "Use Type 1 (relocation) and Type 2 (consolidation) pointers per
 contract; Type 3 (archival) pointers to preserved archive locations in
 `guidelines/_archive/`; all pointers maximum 1 hop; reverse links
 recommended but not required."
-```txt
-
+```text
 **Rationale:**
 ```text
 [OWNER RECORDS HERE]
-```txt
-
+```text
 **Evidence / Source:**
 ```text
 [OWNER RECORDS HERE]
@@ -223,8 +209,7 @@ recommended but not required."
 Example:
 - Pointer contract: .github/specs/003-refactor-guidelines/contracts/pointer-redirect-contract.md
 - Archive strategy: [GitHub issue or design doc]
-```txt
-
+```text
 **Dependent Tasks:** T033–T034 (pointer creation & validation)
 
 ---
@@ -246,13 +231,11 @@ Example:
 Example: "Backend uses Vercel Functions (serverless) + Supabase (postgres);
 N-document 'Backend Integration Guide' approved; existing guidelines on
 routing and environment variables updated per D1 voice."
-```txt
-
+```text
 **Rationale:**
 ```text
 [OWNER RECORDS HERE]
-```txt
-
+```text
 **Evidence / Source:**
 ```text
 [OWNER RECORDS HERE]
@@ -261,8 +244,7 @@ Example:
 - Tech stack decision: [AGENTS.md or CONTRIBUTING.md reference]
 - Provider architecture: [system design doc or GitHub issue]
 - Backend repo: [link to backend codebase]
-```txt
-
+```text
 **Dependent Tasks:** T022 (G-document updates), N-documents on backend integration
 
 ---
@@ -285,13 +267,11 @@ Example: "WordPress is NOT used; site is React/Next.js only; portfolio
 guidance kept in main guidelines under 'Featured Work'; D8-dependent
 N-documents (N031–N033) are DEFERRED to Phase 3; all WordPress references
 in existing guidelines marked as archived."
-```txt
-
+```text
 **Rationale:**
 ```text
 [OWNER RECORDS HERE]
-```txt
-
+```text
 **Evidence / Source:**
 ```text
 [OWNER RECORDS HERE]
@@ -299,8 +279,7 @@ in existing guidelines marked as archived."
 Example:
 - Tech stack confirmation: [AGENTS.md § 156–176]
 - Portfolio approach: [design doc or GitHub issue]
-```txt
-
+```text
 **Dependent Tasks:** T022 (G-document updates), N-documents on WordPress/portfolio (conditional)
 
 ---
@@ -308,14 +287,19 @@ Example:
 ## Summary Table
 
 | Gate | Status | Owner Input Required | Evidence Link |
+
 | ------ | ------------- | --------------------------------------- | ---------------------------------------------------------------- |
 | **D0** | ✅ RESOLVED | No | Protected-file policy retained |
+
 | **D1** | 🔄 PENDING | Voice & identity decisions | [Record above] |
 | **D2** | 🔄 PENDING | Publication boundaries | [Record above] |
+
 | **D3** | 🔄 PENDING | Design authority & accessibility | [Record above] |
 | **D4** | 🔄 PENDING | N-doc approvals, G→N mapping & skills | [Record above] — **CRITICAL** |
+
 | **D5** | 🔄 PENDING | Pointer strategy & archive approach | [Record above] |
 | **D6** | 🔄 PENDING | Backend tech stack & integration docs | [Record above] |
+
 | **D7** | ✅ RESOLVED | No | Branch: `docs/spec-003-phase2-implementation` |
 | **D8** | 🔄 PENDING | WordPress presence & portfolio guidance | [Record above] |
 
@@ -371,4 +355,4 @@ Refer to:
 
 ---
 
-*Template generated 2026-10-25 | Ready for owner input*
+| _Template generated 2026-10-25 | Ready for owner input_ |

@@ -1,10 +1,10 @@
 # Design System Guidelines — Master Reference
 
-**Version:** 2.0.0  
-**Status:** ✅ Consolidated & Approved (Dec 10, 2026)  
-**Last Updated:** 2026-12-10  
-**Audience:** All developers (frontend, backend, full-stack), designers, documentation writers  
-**Token Count:** 180+ design tokens  
+**Version:** 2.0.0
+**Status:** ✅ Consolidated & Approved (Dec 10, 2026)
+**Last Updated:** 2026-12-10
+**Audience:** All developers (frontend, backend, full-stack), designers, documentation writers
+**Token Count:** 180+ design tokens
 
 ---
 
@@ -28,28 +28,30 @@
 
 **Design tokens are semantic, theme-aware variables that describe design decisions, not visual appearance.** They enable:
 
-✅ **Consistency** – One token, one decision, applied everywhere  
-✅ **Maintainability** – Change one token, update everywhere  
-✅ **Scalability** – Scale to 100+ files without manual updates  
-✅ **Accessibility** – Every token includes WCAG compliance notes  
-✅ **Theme Support** – Dark/light/custom themes without code changes  
+✅ **Consistency** – One token, one decision, applied everywhere
+✅ **Maintainability** – Change one token, update everywhere
+✅ **Scalability** – Scale to 100+ files without manual updates
+✅ **Accessibility** – Every token includes WCAG compliance notes
+✅ **Theme Support** – Dark/light/custom themes without code changes
 
 ### Why Semantic Naming Matters
 
 ```text
 ❌ BAD:    --pink-color, --big-spacing, --dark-bg
 ✅ GOOD:   --color-accent-pink, --spacing-lg, --color-bg-primary-dark
-```
-
+```text
 Semantic names describe **purpose** (accent, background, text) not **appearance** (pink, big, dark). This keeps tokens stable as designs evolve.
 
 ### File Types & Token Representation
 
 | File Type | Token Format | Example |
+
 |-----------|--------------|---------|
 | **SCSS** | `$variable-name` | `$color-primary-text-dark` |
+
 | **CSS** | `var(--variable-name)` | `var(--color-primary-text-dark)` |
 | **JavaScript/TypeScript** | Import from module | `import { tokens } from '@/tokens'` |
+
 | **JSON** | Nested object structure | `{ "colors": { "primary": { "textDark": "#f5f1e8" } } }` |
 | **Markdown** | Code reference with backticks | `` Use `--color-primary-text-dark` `` |
 
@@ -61,8 +63,7 @@ Semantic names describe **purpose** (accent, background, text) not **appearance*
 
 ```text
 {category}-{semantic}[-{theme}][-{variant}][-{scale}]
-```
-
+```text
 ### Component Descriptions
 
 #### Category (Required)
@@ -70,14 +71,19 @@ Semantic names describe **purpose** (accent, background, text) not **appearance*
 **Describes what type of design token this is:**
 
 | Category | Use Cases | Examples |
+
 |----------|-----------|----------|
 | `color` | All color values | text, background, border, accent, status |
+
 | `spacing` | Padding, margin, gap, inset | xs, sm, md, lg, xl, 2xl |
 | `font` | Typography properties | family, size, weight, line-height, letter-spacing |
+
 | `shadow` | Box shadows, elevation | sm, md, lg, xl (0–5 levels) |
 | `border` | Radius, width | radius-sm, radius-lg, width-thin, width-thick |
+
 | `z-index` | Stacking layers | base, raised, floating, modal, tooltip |
 | `transition` | Animation durations | fast (200ms), base (300ms), slow (500ms) |
+
 | `easing` | Timing functions | linear, ease-in, ease-out, ease-in-out |
 
 #### Semantic (Required)
@@ -85,12 +91,16 @@ Semantic names describe **purpose** (accent, background, text) not **appearance*
 **Describes the purpose or use case:**
 
 | Semantic | Use | Examples |
+
 |----------|-----|----------|
 | `primary` | Main, most-used | primary text, primary background |
+
 | `secondary` | Supporting role | secondary text, secondary button |
 | `tertiary` | Minimal use, disabled states | tertiary text, hint text |
+
 | `accent` | Calls-to-action, highlights | accent-pink, accent-yellow, accent-purple |
 | `status` | States: success, error, warning, info | status-success, status-error |
+
 | `border` | Borders, dividers, focus rings | border-primary, border-focus |
 | `bg` / `text` | Background or text layers | bg-primary-dark, text-secondary-light |
 
@@ -99,19 +109,21 @@ Semantic names describe **purpose** (accent, background, text) not **appearance*
 **Specifies light/dark/custom theme variants:**
 
 ```css
---color-primary-text-dark    /* Dark theme variant */
---color-primary-text-light   /* Light theme variant */
-```
-
+--color-primary-text-dark    /_ Dark theme variant _/
+--color-primary-text-light   /_ Light theme variant _/
+```text
 #### Variant (Optional)
 
 **Specifies state or sub-role:**
 
 | Variant | Meaning | Example |
+
 |---------|---------|---------|
 | `hover` | Hovered state | `--color-accent-pink-hover` |
+
 | `active` | Active/pressed state | `--color-accent-pink-active` |
 | `disabled` | Disabled state | `--color-accent-pink-disabled` |
+
 | `focus` | Keyboard focus | `--color-border-focus` |
 
 #### Scale (Optional)
@@ -121,19 +133,23 @@ Semantic names describe **purpose** (accent, background, text) not **appearance*
 ```text
 xs, sm, md, lg, xl, 2xl, 3xl, ...
 0, 1, 2, 3, 4, 5  (shadows, z-index)
-```
-
+```text
 ### Complete Examples
 
 | Token | Category | Semantic | Theme | Variant | Scale | Purpose |
+
 |-------|----------|----------|-------|---------|-------|---------|
 | `--color-accent-pink` | color | accent | — | — | — | Primary CTA color |
+
 | `--color-accent-pink-hover` | color | accent | — | hover | — | Pink button on hover |
 | `--color-primary-text-dark` | color | text | dark | — | — | Main text on dark background |
+
 | `--spacing-md` | spacing | — | — | — | md | Medium padding/margin (12px) |
 | `--font-size-lg` | font | size | — | — | lg | Large heading (24px) |
+
 | `--shadow-md` | shadow | — | — | — | md | Medium elevation shadow |
 | `--border-radius-lg` | border | radius | — | — | lg | Large border radius (12px) |
+
 | `--z-index-modal` | z-index | modal | — | — | — | Modal stacking layer (1000+) |
 
 ---
@@ -146,7 +162,7 @@ xs, sm, md, lg, xl, 2xl, 3xl, ...
 
 ```scss
 $color-deepest-dark        #0a0e27   Primary dark
-$color-dark-purple         #2d1b4e   Secondary dark  
+$color-dark-purple         #2d1b4e   Secondary dark
 $color-lighter-dark        #4a3a6b   Tertiary dark
 $color-warm-cream          #f5f1e8   Primary light
 $color-warm-tan            #cfc7bb   Secondary light
@@ -154,21 +170,26 @@ $color-warm-brown          #9d8b7e   Tertiary light
 $color-accent-pink         #e94b8e   Primary accent
 $color-accent-yellow       #f4d03f   Secondary accent
 $color-accent-purple       #9b59b6   Tertiary accent
-```
-
+```text
 **Semantic Color Roles:**
 
 | Token | Value | RGB | Usage | WCAG AA |
+
 |-------|-------|-----|-------|---------|
 | `--color-bg-primary-dark` | `#0a0e27` | rgb(10, 14, 39) | Main dark background | 9.2:1 |
+
 | `--color-bg-secondary-dark` | `#2d1b4e` | rgb(45, 27, 78) | Card/panel backgrounds | 7.1:1 |
 | `--color-text-primary-dark` | `#f5f1e8` | rgb(245, 241, 232) | Main text on dark | 9.2:1 |
+
 | `--color-text-secondary-dark` | `#c9b8d4` | rgb(201, 184, 212) | Muted text on dark | 7.1:1 |
 | `--color-accent-pink` | `#e94b8e` | rgb(233, 75, 142) | CTAs, alerts | 5.2:1 |
+
 | `--color-accent-pink-hover` | `#d63a7a` | rgb(214, 58, 122) | Pink hover state | 6.1:1 |
 | `--color-status-success` | `#27ae60` | rgb(39, 174, 96) | Success states | 4.5:1 |
+
 | `--color-status-error` | `#e74c3c` | rgb(231, 76, 60) | Error states | 5.1:1 |
 | `--color-border-primary` | `#9d8b7e` | rgb(157, 139, 126) | Primary borders | 3.1:1 |
+
 | `--color-border-focus` | `#e94b8e` | rgb(233, 75, 142) | Focus rings | 5.2:1 |
 
 **[Complete color inventory in DESIGN-TOKEN-INVENTORY.md]**
@@ -186,21 +207,19 @@ $color-accent-purple       #9b59b6   Tertiary accent
 --spacing-2xl      32px     (extra large)
 --spacing-3xl      48px     (xxl spacing)
 --spacing-4xl      64px     (huge spacing)
-```
-
+```text
 **Usage Examples:**
 
 ```css
-/* Button padding */
+/_ Button padding _/
 .button { padding: var(--spacing-sm) var(--spacing-md); }
 
-/* Card margins */
+/_ Card margins _/
 .card { margin-bottom: var(--spacing-lg); }
 
-/* Grid gaps */
+/_ Grid gaps _/
 .grid { gap: var(--spacing-md); }
-```
-
+```text
 ### 3. Typography Tokens (15+ tokens)
 
 **Font Families:**
@@ -209,8 +228,7 @@ $color-accent-purple       #9b59b6   Tertiary accent
 --font-family-heading      "Space Grotesk", sans-serif
 --font-family-body         "Inter", sans-serif
 --font-family-mono         "JetBrains Mono", monospace
-```
-
+```text
 **Font Sizes:**
 
 ```scss
@@ -221,8 +239,7 @@ $color-accent-purple       #9b59b6   Tertiary accent
 --font-size-xl             24px     (subheadings)
 --font-size-2xl            32px     (headings)
 --font-size-3xl            48px     (large headings)
-```
-
+```text
 **Font Weights:**
 
 ```scss
@@ -231,8 +248,7 @@ $color-accent-purple       #9b59b6   Tertiary accent
 --font-weight-semibold     600
 --font-weight-bold         700
 --font-weight-black        900
-```
-
+```text
 ### 4. Shadow Tokens (8+ tokens)
 
 **Elevation Levels (0–5):**
@@ -243,8 +259,7 @@ $color-accent-purple       #9b59b6   Tertiary accent
 --shadow-lg                0 8px 16px rgba(0,0,0,0.2)
 --shadow-xl                0 12px 24px rgba(0,0,0,0.25)
 --shadow-2xl               0 16px 32px rgba(0,0,0,0.3)
-```
-
+```text
 ### 5. Border Tokens (5+ tokens)
 
 **Border Radius:**
@@ -255,16 +270,14 @@ $color-accent-purple       #9b59b6   Tertiary accent
 --border-radius-lg         12px
 --border-radius-xl         16px
 --border-radius-full       9999px
-```
-
+```text
 **Border Width:**
 
 ```scss
 --border-width-thin        1px
 --border-width-base        2px
 --border-width-thick       3px
-```
-
+```text
 ### 6. Z-Index Tokens (10+ tokens)
 
 **Stacking Layers:**
@@ -276,8 +289,7 @@ $color-accent-purple       #9b59b6   Tertiary accent
 --z-index-modal            1000    (modals, dialogs)
 --z-index-tooltip          1100    (tooltips)
 --z-index-notification     1200    (notifications)
-```
-
+```text
 ### 7. Transition Tokens (5+ tokens)
 
 **Animation Durations:**
@@ -287,8 +299,7 @@ $color-accent-purple       #9b59b6   Tertiary accent
 --transition-base          300ms
 --transition-slow          500ms
 --transition-slower        1000ms
-```
-
+```text
 ### 8. Easing Tokens (4+ tokens)
 
 **Timing Functions:**
@@ -298,8 +309,7 @@ $color-accent-purple       #9b59b6   Tertiary accent
 --easing-ease-in           cubic-bezier(0.42, 0, 1, 1)
 --easing-ease-out          cubic-bezier(0, 0, 0.58, 1)
 --easing-ease-in-out       cubic-bezier(0.42, 0, 0.58, 1)
-```
-
+```text
 ---
 
 ## Usage Across File Types
@@ -319,12 +329,11 @@ $color-accent-purple       #9b59b6   Tertiary accent
 .button:hover {
   background-color: $color-accent-pink-hover;
 }
-```
-
+```text
 ### CSS Files
 
 ```css
-/* Use CSS custom property syntax with var() */
+/_ Use CSS custom property syntax with var() _/
 .button {
   padding: var(--spacing-sm) var(--spacing-md);
   background-color: var(--color-accent-pink);
@@ -336,8 +345,7 @@ $color-accent-purple       #9b59b6   Tertiary accent
 .button:hover {
   background-color: var(--color-accent-pink-hover);
 }
-```
-
+```text
 ### JavaScript/TypeScript
 
 ```typescript
@@ -357,32 +365,46 @@ import styles from './Button.module.css';
 export const Button = () => (
   <button className={styles.button}>Click me</button>
 );
-```
-
+```text
 ### JSON Files (Config, Tokens Export)
 
 ```json
 {
   "colors": {
-    "accent": {
+```text
+"accent": {
+```text
       "pink": "#e94b8e",
       "pinkHover": "#d63a7a",
       "pinkDisabled": "#f0a5c8"
-    },
-    "text": {
+```text
+},
+```text
+```text
+"text": {
+```text
       "primaryDark": "#f5f1e8",
       "secondaryDark": "#c9b8d4"
-    }
+```text
+}
+```text
   },
   "spacing": {
-    "xs": "4px",
-    "sm": "8px",
-    "md": "12px",
-    "lg": "16px"
+```text
+"xs": "4px",
+```text
+```text
+"sm": "8px",
+```text
+```text
+"md": "12px",
+```text
+```text
+"lg": "16px"
+```text
   }
 }
-```
-
+```text
 ### Markdown Files
 
 ```markdown
@@ -397,13 +419,13 @@ Use the following tokens for consistent styling:
 
 **Example:**
 
-```css
+```text
 .card {
   padding: var(--spacing-lg);
   background-color: var(--color-bg-secondary-dark);
   color: var(--color-text-primary-dark);
 }
-```
+```text
 
 ---
 
@@ -449,46 +471,46 @@ Use the following tokens for consistent styling:
 
 **No hardcoded colors (must use tokens):**
 
-```scss
-/* ❌ FAIL: Hardcoded color */
+```text
+/_ ❌ FAIL: Hardcoded color _/
 .button { color: #e94b8e; }
 
-/* ✅ PASS: Token usage */
+/_ ✅ PASS: Token usage _/
 .button { color: var(--color-accent-pink); }
-```
+```text
 
 **No hardcoded spacing (must use tokens):**
 
-```scss
-/* ❌ FAIL: Hardcoded spacing */
+```text
+/_ ❌ FAIL: Hardcoded spacing _/
 .button { padding: 12px 16px; }
 
-/* ✅ PASS: Token usage */
+/_ ✅ PASS: Token usage _/
 .button { padding: var(--spacing-sm) var(--spacing-md); }
-```
+```text
 
 ### ESLint Rules (JavaScript/TypeScript)
 
 **Require token imports:**
 
-```typescript
-/* ❌ FAIL: Hardcoded value */
+```text
+/_ ❌ FAIL: Hardcoded value _/
 const style = { color: '#e94b8e' };
 
-/* ✅ PASS: Token usage */
+/_ ✅ PASS: Token usage _/
 import { tokens } from '@/tokens';
 const style = { color: tokens.colors.accentPink };
-```
+```text
 
 ### Pre-commit Hook Validation
 
 Runs before every commit:
 
-```bash
+```text
 npm run lint:css              # CSS/SCSS validation
 npm run lint:js               # JavaScript validation
 npm run lint:json             # JSON schema validation
-```
+```text
 
 Prevents commits with:
 - Hardcoded colors without token equivalent
@@ -502,9 +524,9 @@ Prevents commits with:
 
 ### Spec 010: CSS Token Modernization ✅ COMPLETE
 
-**Status:** Merged to main (Dec 10, 2026)  
-**Work:** Modernized token naming convention across 128 CSS files  
-**Result:** All tokens now semantic, theme-aware, and WCAG compliant  
+**Status:** Merged to main (Dec 10, 2026)
+**Work:** Modernized token naming convention across 128 CSS files
+**Result:** All tokens now semantic, theme-aware, and WCAG compliant
 **Impact:** 1,690+ tests passing, zero visual regressions
 
 **Key Decisions:**
@@ -515,18 +537,18 @@ Prevents commits with:
 
 ### Spec 008: CSS Migration Phase 2 ⏳ IN PROGRESS
 
-**Status:** Dec 11–14, 2026 (Phase 1–3 remediation)  
-**Work:** Migrate 1,312 hardcoded colors → design tokens  
+**Status:** Dec 11–14, 2026 (Phase 1–3 remediation)
+**Work:** Migrate 1,312 hardcoded colors → design tokens
   - Phase 1: Safe hex replacements (~220 instances, 227 actual)
   - Phase 2: RGB opacity variants (~100 instances)
   - Phase 3: Custom color review (~50 instances)
-**Timeline:** 4 days, 11–17 hours total  
+**Timeline:** 4 days, 11–17 hours total
 **Success:** All 105 CSS files using tokens, zero hardcoded colors
 
 ### Spec 009: SASS Design System Migration 🔜 PLANNED
 
-**Status:** Q1 2027 (after Spec 008 completes)  
-**Work:** Extend SASS implementation, component token usage patterns  
+**Status:** Q1 2027 (after Spec 008 completes)
+**Work:** Extend SASS implementation, component token usage patterns
 **Timeline:** 2–3 weeks
 
 ---
@@ -541,35 +563,35 @@ Prevents commits with:
 "I need a primary text color" → --color-text-primary-dark
 "I need medium padding" → --spacing-md
 "I need a large heading" → --font-size-lg
-```
+```text
 
 **2. Search the inventory:**
 
-```bash
+```text
 # Find all color tokens
 grep "color-" .github/specs/DESIGN-TOKEN-INVENTORY.md
 
 # Find token by keyword
 grep -i "accent" .github/specs/DESIGN-TOKEN-INVENTORY.md
-```
+```text
 
 **3. Use in your code:**
 
-```css
-/* CSS/SCSS */
+```text
+/_ CSS/SCSS _/
 .component { color: var(--color-text-primary-dark); }
-```
+```text
 
-```typescript
-/* JavaScript/TypeScript */
+```text
+/_ JavaScript/TypeScript _/
 import { tokens } from '@/tokens';
 const textColor = tokens.colors.textPrimaryDark;
-```
+```text
 
-```markdown
+```text
 <!-- Markdown -->
 Use `--color-text-primary-dark` for primary text.
-```
+```text
 
 ---
 
@@ -595,7 +617,7 @@ Use `--color-text-primary-dark` for primary text.
 
 **A:** Use theme-aware tokens:
 
-```css
+```text
 :root {
   --color-text: var(--color-text-primary-dark);
 }
@@ -605,17 +627,20 @@ Use `--color-text-primary-dark` for primary text.
 }
 
 .component {
-  color: var(--color-text);  /* Automatically switches themes */
+  color: var(--color-text);  /_ Automatically switches themes _/
 }
-```
+```text
 
 ### Q: What's the difference between SCSS variables and CSS custom properties?
 
 | Feature | SCSS `$var` | CSS `var()` |
+
 |---------|-----------|-----------|
 | Runtime changes | ❌ No | ✅ Yes |
+
 | Theme switching | ❌ No | ✅ Yes |
 | Performance | ✅ No overhead | 📊 Minimal |
+
 | IDE support | ✅ Excellent | 📊 Good |
 | Deprecation | ⚠️ Legacy | ✅ Future |
 
@@ -635,8 +660,8 @@ Use `--color-text-primary-dark` for primary text.
 
 ---
 
-**Last Consolidated:** 2026-12-10  
-**Next Review:** After Spec 008 completion (Dec 15, 2026)  
+**Last Consolidated:** 2026-12-10
+**Next Review:** After Spec 008 completion (Dec 15, 2026)
 **Maintenance:** Update when new tokens added or specs change
 
 ---

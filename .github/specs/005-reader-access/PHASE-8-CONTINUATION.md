@@ -90,16 +90,22 @@ Phase 8A remediation tasks have been successfully implemented:
 ## Unresolved Decisions (Blocking Other Phases)
 
 | Decision | Blocker | Waiting For |
+
 |----------|---------|-------------|
 | 1. Email provider | RA-T005 | Ash |
+
 | 2. Newsletter destination | RA-T008 | Ash |
 | 3. Protected edition storage location | R-03, RA-T006 | Ash |
+
 | 4. Existing client path bypass | R-04 | Architecture review |
 | 5. Recovery duration, start event, linked-tab ID | RA-T007, R-09 | Ash |
+
 | 6. Manuscript availability, rights, credits, publication approval | RA-T006, RA-010 | Ash |
 | 7. Resend/request cooldown/limits | RA-002, RA-003 | Ash |
+
 | 8. Exact within-30-days duration | RA-004 | Ash |
 | 9. Session storage (HttpOnly cookie vs. LocalStorage) | R-07 | Ash |
+
 | 10. Privacy notice, reviewer, deletion procedure | RA-T009 | Ash |
 | 11. Protected edition manifest and source location | R-03 | Ash |
 
@@ -204,12 +210,10 @@ export const BOOK_SOURCE_DIRECTORIES = [
   // ... other chapter parts
 ] as const;
 ```text
-
 Then add CI verification:
 ```bash
 npm run verify:chapter-bundling  # New script to ensure only public chapters are bundled
 ```text
-
 ---
 
 **Session Completed**: 2026-12-03 (Phase 8A)

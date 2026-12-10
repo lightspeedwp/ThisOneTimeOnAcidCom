@@ -1,9 +1,9 @@
 # Spec 008: Task Breakdown — 41 Actionable Tasks (Phases 1–3)
-**Date:** 2026-12-10  
-**Status:** ✅ TASKS LOCKED  
-**Timeline:** Dec 11–14, 2026 (4 days)  
-**Total Tasks:** 41  
-**Effort:** 11–17 hours  
+**Date:** 2026-12-10
+**Status:** ✅ TASKS LOCKED
+**Timeline:** Dec 11–14, 2026 (4 days)
+**Total Tasks:** 41
+**Effort:** 11–17 hours
 
 ---
 
@@ -54,7 +54,7 @@
 **Task 1.1.3:** Create Phase 1 remapping reference document
 - **Goal:** Document hex-to-token replacements for quick reference
 - **Action:**
-  ```text
+```text
   Create PHASE-1-REMAPPING.md with:
   - #fff → var(--color-warm-cream)
   - #FFF → var(--color-warm-cream)
@@ -63,7 +63,7 @@
   - #F6F2EB → var(--color-warm-cream)
   - #cfc7bb → var(--color-warm-tan)
   - #CFC7BB → var(--color-warm-tan)
-  ```text
+```text
 - **Expected Result:** Quick reference for all Phase 1 replacements
 - **Effort:** 10 mins
 - **Dependency:** Task 1.1.2
@@ -76,7 +76,7 @@
 **Task 1.1.4:** Create Phase 1 audit checklist
 - **Goal:** Checklist of 105 CSS files to process
 - **Action:**
-  ```text
+```text
   Create PHASE-1-CHECKLIST.md with:
   - [ ] book-dark-mode.css (171 instances) — HIGH PRIORITY
   - [ ] ebook-enhanced-contrast.css (72 instances) — HIGH PRIORITY
@@ -84,7 +84,7 @@
   - [ ] stickers-page.css (43 instances) — HIGH PRIORITY
   - [ ] mobile-menu.css (34 instances) — HIGH PRIORITY
   - [ ] [60 remaining files with instance counts]
-  ```text
+```text
 - **Expected Result:** Prioritized checklist for all 105 files
 - **Effort:** 10 mins
 - **Dependency:** Task 1.1.3
@@ -178,7 +178,7 @@
   1. Group files: about-page.css, about-dropdown.css, archive-filters.css, etc.
   2. Process each file (same as Task 1.2.1)
   3. Run tests after batch
-  4. Commit batch: `refactor(colors): Replace colors → tokens in about-* and archive-* files`
+  4. Commit batch: `refactor(colors): Replace colors → tokens in about-_ and archive-_ files`
 - **Expected Result:** All 10 files migrated, tests passing
 - **Effort:** 45 mins
 - **Dependency:** Task 1.2.6
@@ -335,13 +335,13 @@
 **Task 2.1.2:** Create opacity-to-token mapping reference
 - **Goal:** Document all rgb patterns and their token equivalents
 - **Action:**
-  ```text
+```text
   Create PHASE-2-OPACITY-MAPPING.md:
   - rgb(255 255 255 / 96%) → var(--rgb-warm-cream-96)
   - rgb(255 255 255 / 90%) → var(--rgb-warm-cream-90)
   - rgb(0 0 0 / 50%) → var(--rgb-deepest-dark-50)
   - [all remaining patterns]
-  ```text
+```text
 - **Expected Result:** Complete opacity mapping reference
 - **Effort:** 15 mins
 - **Dependency:** Task 2.1.1
@@ -545,7 +545,7 @@
 - **Action:**
   1. Use grep to find remaining colors
   2. Create inventory of unique colors
-  3. Categorize: custom-black | decorative | brand | gradient
+| 3. Categorize: custom-black | decorative | brand | gradient |
 - **Expected Result:** Complete list of ~71 remaining colors
 - **Effort:** 20 mins
 - **Dependency:** None (can start anytime after Phase 2 begins)
@@ -557,21 +557,21 @@
 **Task 3.1.2:** Create remaining colors audit report
 - **Goal:** Document all remaining hardcoded colors
 - **Action:**
-  ```text
+```text
   Create PHASE-3-COLORS-AUDIT.md:
-  
+
   Custom Blacks (30 instances):
   - rgb(15 15 15 / X%) in {files}
-  
+
   Decorative Neons (20 instances):
   - #FF10F0, #39FF14, #00F7FF in {files}
-  
+
   Brand Colors (6 instances):
   - Facebook, Spotify, LinkedIn, Instagram in {files}
-  
+
   Gradient/Shadow Effects (15 instances):
   - gradient stops in {files}
-  ```text
+```text
 - **Expected Result:** Complete audit report with file locations
 - **Effort:** 20 mins
 - **Dependency:** Task 3.1.1
@@ -661,11 +661,11 @@
 - **Action:**
   1. Find all decorative neon colors (#FF10F0, #39FF14, etc.)
   2. Add code comments:
-     ```css
+```css
      /* Decorative neon pink: intentional design accent,
         not part of core palette */
      color: #FF10F0;
-     ```
+```text
   3. Commit: `docs(colors): Add explanatory comments for decorative neon colors`
 - **Expected Result:** All decorative colors documented
 - **Effort:** 15 mins
@@ -680,11 +680,11 @@
 - **Action:**
   1. Find all brand colors (Facebook, Spotify, etc.)
   2. Add code comments:
-     ```css
+```css
      /* Facebook official brand color: third-party branding,
         cannot change per brand guidelines */
      color: #1877F2;
-     ```
+```text
   3. Commit: `docs(colors): Add explanatory comments for brand colors`
 - **Expected Result:** All brand colors documented
 - **Effort:** 10 mins
@@ -699,11 +699,11 @@
 - **Action:**
   1. Find gradient stops and shadow colors
   2. Add code comments:
-     ```css
+```css
      /* Gradient: intentional design effect, gradient stops
         are part of visual design theme */
      background: linear-gradient(...);
-     ```
+```text
   3. Commit: `docs(colors): Add explanatory comments for gradient effects`
 - **Expected Result:** All effects documented
 - **Effort:** 10 mins
@@ -716,25 +716,25 @@
 **Task 3.3.4:** Create final "Approved Out-of-System Colors" document
 - **Goal:** Create permanent reference for why some colors stay hardcoded
 - **Action:**
-  ```text
+```text
   Create APPROVED-OUT-OF-SYSTEM-COLORS.md:
-  
+
   ## Decorative Neon Colors (Keep Hardcoded)
   - #FF10F0 (neon pink): Design accent, not palette
   - #39FF14 (neon lime): Animation highlight, not palette
   - ... etc
-  
+
   ## Brand Colors (Keep Hardcoded)
   - #1877F2 (Facebook): Official brand color
   - ... etc
-  
+
   ## Gradient/Shadow Effects (Keep Hardcoded)
   - Gradient stops: Part of intentional design effects
   - ... etc
-  
+
   Rationale: These colors are intentional design choices not
   part of the core 9-color palette.
-  ```text
+```text
 - **Expected Result:** Permanent documentation of approved colors
 - **Effort:** 10 mins
 - **Dependency:** Task 3.3.3
@@ -843,10 +843,13 @@
 ## Daily Task Summary
 
 | Day | Date | Phase | Tasks | Hours | Milestones |
+
 |-----|------|-------|-------|-------|-----------|
 | 1 | Dec 11 | 1 | M1.1–M1.2 (10 tasks) | 3–4 | Prep + 5 high-impact files |
+
 | 2 | Dec 12 | 1 & 2 | M1.3–M2.1 (11 tasks) | 4–5 | Remaining files + opacity prep |
 | 3 | Dec 13 | 2 & 3 | M2.2–M3.2 (11 tasks) | 3–4 | Opacity + custom black decision |
+
 | 4 | Dec 14 | 3 | M3.3–M3.4 (9 tasks) | 2–3 | Documentation + final validation |
 | **TOTAL** | **Dec 11–14** | **1–3** | **41 tasks** | **11–17h** | **All phases complete** |
 
@@ -892,12 +895,12 @@
 
 ---
 
-**Task Breakdown Status:** ✅ LOCKED & READY  
-**Total Tasks:** 41  
-**Estimated Effort:** 11–17 hours over 4 days  
+**Task Breakdown Status:** ✅ LOCKED & READY
+**Total Tasks:** 41
+**Estimated Effort:** 11–17 hours over 4 days
 **Next Step:** Begin Day 1 tasks (Tasks 1.1.1 → 1.1.2 → 1.1.3 → 1.1.4)
 
 ---
 
-*Generated by `/speckit-tasks` on 2026-12-10*  
-*Ready to execute starting Dec 11, 2026*
+_Generated by `/speckit-tasks` on 2026-12-10_
+_Ready to execute starting Dec 11, 2026_

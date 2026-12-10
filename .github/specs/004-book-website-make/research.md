@@ -21,10 +21,13 @@ This document analyzes the seven blocking decisions that prevent Prompts 3B (rec
 **Options**:
 
 | Option | Description | Trade-offs |
+
 | -------- | ------------- | ----------- |
 | **A (Recommended)** | Recovery always takes precedence; cancel fresh verification if recovery succeeds | Prioritizes already-verified readers; minimal state complexity; matches user intent (reuse existing access) |
+
 | B | Fresh verification always takes precedence; invalidate recovery attempt | Ensures latest verification; higher security posture; confusing UX for users expecting recovery to work |
 | C | Last-writer-wins (request timestamp order) | Simple implementation; unpredictable UX; may lose user-initiated recovery |
+
 | D | Require explicit user choice before attempting either path | Clearest intent capture; adds friction to UX; delays access by 1+ clicks |
 
 **Decision**: ✅ APPROVED — Option A (Recovery takes precedence; cancel fresh verification if recovery succeeds)
@@ -42,10 +45,13 @@ This document analyzes the seven blocking decisions that prevent Prompts 3B (rec
 **Options**:
 
 | Option | Description | Trade-offs |
+
 | -------- | ------------- | ----------- |
 | **A (Recommended)** | Session refresh with absolute 30-day expiry: recovery extends current session, but no fresh access is granted beyond 30 days from initial verification | Matches device lifecycle (30 days); balances security with UX; the session refresh resets the inactivity clock but cannot extend access beyond the absolute 30-day boundary |
+
 | B | 30-day fixed window from initial verification (no rolling) | Simpler implementation; forces re-verification at hard boundary; less forgiving of inactive readers |
 | C | No expiry—recovery sessions valid indefinitely | Maximum UX convenience; highest security risk; may conflict with data retention policy |
+
 | D | Configurable per-reader basis (support override) | Flexibility for special cases; added complexity; support burden |
 
 **Decision**: ✅ APPROVED — Option A: session refresh with absolute 30-day expiry (rolling refresh cannot extend access beyond 30 days from initial verification)
@@ -63,8 +69,10 @@ This document analyzes the seven blocking decisions that prevent Prompts 3B (rec
 **Options**:
 
 | Option | Description | Trade-ties |
+
 | -------- | ------------- | ----------- |
 | **A (Recommended)** | From code generation (most strict) | Consistent server-side timing; predictable security window; readers see countdown as ~9 min after email receipt |
+
 | B | From email receipt (configurable by email provider) | Fairest to reader (delay not their fault); requires email provider cooperation; unpredictable for readers without receipt timestamp |
 | C | From verification page load (most lenient) | Maximizes UX; reader sees full 10 minutes; expiry can stretch to 10+ minutes with network delays; least secure |
 
@@ -85,13 +93,16 @@ This document analyzes the seven blocking decisions that prevent Prompts 3B (rec
 **Options**:
 
 | Option | Description | Trade-offs |
+
 | -------- | ------------- | ----------- |
 | A | Brevo (formerly Sendinblue) | Strong newsletter integration; good deliverability; familiar to team |
+
 | **B (Recommended)** | SendGrid (industry standard) | Excellent documentation; robust API; strong reputation; higher cost |
 | C | Mailgun | Powerful API; strong developers; less newsletter-focused |
+
 | D | Other (AWS SES, Postmark, etc.) | Varies; requires evaluation |
 
-**Decision**: ✅ APPROVED — Hybrid: Mailgun for transactional email + Brevo for newsletters. *Superseded 2026-11-19 in Spec 005: the original 2026-11-13 selection named SendGrid for transactional email; Mailgun replaced it (see `exports/GATE_3_FINAL_SIGN_OFF.md`).*
+**Decision**: ✅ APPROVED — Hybrid: Mailgun for transactional email + Brevo for newsletters. _Superseded 2026-11-19 in Spec 005: the original 2026-11-13 selection named SendGrid for transactional email; Mailgun replaced it (see `exports/GATE_3_FINAL_SIGN_OFF.md`)._
 
 **Impact on Prompt 3A**: Email template specification (subject line, body copy, footer branding) must match Mailgun's template syntax; Spec 005 owns this work. Newsletter link must direct to Brevo signup URL per Decision 6.
 
@@ -106,8 +117,10 @@ This document analyzes the seven blocking decisions that prevent Prompts 3B (rec
 **Options**:
 
 | Option | Description | Trade-offs |
+
 | -------- | ------------- | ----------- |
 | A | Manuscript approved and available; ready for integration | Unblocks access implementation; requires manuscript delivery mechanism in place |
+
 | B | Manuscript approved but not yet formatted for web delivery | Requires formatting/export pipeline before integration; delays access feature |
 | **C (Selected)** | Manuscript not yet approved | Access feature cannot launch; requires separate approval gate |
 
@@ -128,10 +141,13 @@ This document analyzes the seven blocking decisions that prevent Prompts 3B (rec
 **Options**:
 
 | Option | Description | Trade-offs |
+
 | -------- | ------------- | ----------- |
 | A | Inline consent form (on same page as reader access) | Seamless UX; captures consent server-side; requires newsletter integration |
+
 | **B (Recommended)** | Link to external newsletter provider signup page | Proven pattern; delegated consent handling; readers control subscription directly |
 | C | Separate signup form component (post-verification) | Higher friction; newsletter signup becomes second step; clearer intent capture |
+
 | D | No "Sign up" link—newsletter managed separately | Simplest implementation; loses reader opportunity; newsletter signup independent |
 
 **Decision**: ✅ APPROVED — Brevo (external signup page)
@@ -149,10 +165,13 @@ This document analyzes the seven blocking decisions that prevent Prompts 3B (rec
 **Options**:
 
 | Option | Description | Trade-ties |
+
 | -------- | ------------- | ----------- |
 | **A (Recommended)** | Noindex meta tags + Sitemap.xml exclusion; no robots.txt `Disallow` for these routes | Crawlers can fetch the pages and read noindex; sitemap stays clean; verifiable at deploy time |
+
 | B | Robots.txt only | Standard method; simpler to implement; less comprehensive (Meta tags still visible in HTML) |
 | C | Meta tags only (x-robots-tag in response headers) | Flexible; can vary per request; not visible in sitemap |
+
 | D | Sitemap.xml filtering only | Works for sitemaps; doesn't prevent indexing if URL is discovered elsewhere |
 
 **Decision**: ✅ APPROVED — Option A (Meta tags + Sitemap exclusion; avoid conflicting Robots.txt Disallow rules)
@@ -164,12 +183,16 @@ This document analyzes the seven blocking decisions that prevent Prompts 3B (rec
 ## Blocking Decision Summary
 
 | # | Decision | Status | Decision | Impact |
+
 | --- | ---------- | -------- | --- | --- |
 | 1 | Recovery-first race condition | ✅ APPROVED | Option A (Recovery precedence) | Prompt 3B (recovery flows) |
+
 | 2 | Recovery lifetime eligibility | ✅ APPROVED | Option A (session refresh on recovery; absolute expiry 30 days after initial verification) | Prompt 3B (session state) |
 | 3 | Code expiry start time | ✅ APPROVED | Option A (From code generation) | Prompts 3A (copy), 3C (errors) |
-| 4 | Email service provider | ✅ APPROVED | Hybrid: Mailgun (transactional) + Brevo (newsletter). *Superseded 2026-11-19 in Spec 005: Mailgun replaced SendGrid for transactional email (see `exports/GATE_3_FINAL_SIGN_OFF.md`)* | Prompt 3A (email integration; Spec 005 owns) |
+
+| 4 | Email service provider | ✅ APPROVED | Hybrid: Mailgun (transactional) + Brevo (newsletter). _Superseded 2026-11-19 in Spec 005: Mailgun replaced SendGrid for transactional email (see `exports/GATE_3_FINAL_SIGN_OFF.md`)_ | Prompt 3A (email integration; Spec 005 owns) |
 | 5 | Manuscript publication readiness | ✅ DECIDED | Option C (Not yet approved; approval date to be confirmed) | Prompts 3A–3C (deferred until approval) |
+
 | 6 | Newsletter destination | ✅ APPROVED | Brevo (external signup link) | Prompt 3A (signup link) |
 | 7 | Route enforcement verification | ✅ APPROVED | Option A (noindex meta + sitemap exclusion; no robots.txt Disallow) | Prompt 1 (navigation validation) |
 
@@ -189,7 +212,7 @@ This document analyzes the seven blocking decisions that prevent Prompts 3B (rec
 1. Recovery-first race: **Option A** (Recovery takes precedence)
 2. Recovery lifetime: **Option A** (session refresh on recovery; absolute expiry 30 days after initial verification — recovery cannot extend access beyond that limit)
 3. Code expiry start: **Option A** (From code generation)
-4. Email service provider: **SendGrid** (API key + SMTP). *Superseded 2026-11-19 in Spec 005: Mailgun replaced SendGrid for transactional email (see `exports/GATE_3_FINAL_SIGN_OFF.md`)*
+4. Email service provider: **SendGrid** (API key + SMTP). _Superseded 2026-11-19 in Spec 005: Mailgun replaced SendGrid for transactional email (see `exports/GATE_3_FINAL_SIGN_OFF.md`)_
 5. Manuscript status: **Not yet approved** (target: January 2027; exact approval date to be confirmed by Ash — using placeholder copy for now)
 6. Newsletter destination: **Brevo** (External signup link)
 7. Route enforcement: **Option A** (noindex meta tags + sitemap.xml exclusion; no robots.txt Disallow)

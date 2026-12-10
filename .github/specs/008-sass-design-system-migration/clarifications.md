@@ -1,7 +1,7 @@
 # Specification 008: SASS Design System Migration — Clarifications
 
-**Date:** 2026-12-02  
-**Status:** Clarification Phase  
+**Date:** 2026-12-02
+**Status:** Clarification Phase
 **Reviewed By:** Claude Haiku 4.5
 
 ---
@@ -26,7 +26,7 @@ The project uses **Tailwind CSS**, not raw CSS files. This means:
 
 ### ❓ Question 1: SASS Compiler Choice
 
-**Original Question:**  
+**Original Question:**
 > Should we use `sass` (Dart), `node-sass` (deprecated), or the project's existing compiler?
 
 **Investigation:**
@@ -50,12 +50,11 @@ The project uses **Tailwind CSS**, not raw CSS files. This means:
 ```bash
 npm install --save-dev sass@latest
 ```text
-
 ---
 
 ### ❓ Question 2: Token Format for JavaScript
 
-**Original Question:**  
+**Original Question:**
 > Should tokens also be exported as JavaScript constants (e.g., `export const colorPrimary = '#0070f3'`)?
 
 **Investigation:**
@@ -79,7 +78,6 @@ npm install --save-dev sass@latest
 // Parses _tokens.scss → generates src/tokens/index.ts
 // Output: export const colorPrimary = '#0070f3'; etc.
 ```text
-
 **For Now (Phase 1):**
 - Use SCSS variables in stylesheets
 - CSS custom properties available at runtime
@@ -89,7 +87,7 @@ npm install --save-dev sass@latest
 
 ### ❓ Question 3: Component-Level Styles
 
-**Original Question:**  
+**Original Question:**
 > Should component styles stay in global SCSS, or move to component-scoped SCSS modules?
 
 **Investigation:**
@@ -118,7 +116,6 @@ src/styles/
 ├── default-shadcn-theme.scss  ← Compiled from above
 └── README.md
 ```text
-
 **Future (Phase 2+):**
 ```text
 src/styles/
@@ -128,7 +125,6 @@ src/styles/
 │   └── ...
 └── ...
 ```text
-
 **Implementation:**
 - Keep all tokens in `_tokens.scss` (single source of truth)
 - Extend with component-specific variables as needed
@@ -138,7 +134,7 @@ src/styles/
 
 ### ❓ Question 4: Deprecation Process
 
-**Original Question:**  
+**Original Question:**
 > How do we handle old tokens when the design system evolves?
 
 **Investigation:**
@@ -160,7 +156,6 @@ $color-primary: #0070f3;
 
 $color-primary-500: #0070f3;  // New standard
 ```text
-
 **Process:**
 1. Mark deprecated tokens with `@deprecated` comment
 2. Document reason for deprecation
@@ -180,7 +175,6 @@ $color-primary-500: #0070f3;  // New standard
 | $color-primary | $color-primary-500 | Explicit scale naming | 2027-Q2 |
 
 ```text
-
 ---
 
 ## Summary of Decisions
@@ -222,7 +216,7 @@ $color-primary-500: #0070f3;  // New standard
 
 ### ❓ Question 5: Live Site Design Reference Capture
 
-**Original Question:**  
+**Original Question:**
 > Should we capture live site design as reference screenshots/specs first?
 
 **Decision:** ✅ **YES** — Capture live site design reference before SASS migration
@@ -246,7 +240,7 @@ $color-primary-500: #0070f3;  // New standard
 
 ### ❓ Question 6: Handling Design Drift (Live vs. Staging)
 
-**Original Question:**  
+**Original Question:**
 > How do we handle live site CSS that may differ from current GitHub?
 
 **Decision:** ✅ **Compare live production to staging/current display, align to live**
@@ -267,7 +261,7 @@ $color-primary-500: #0070f3;  // New standard
 
 ### ❓ Question 7: Page Creation Priority (Sequential vs. Parallel)
 
-**Original Question:**  
+**Original Question:**
 > Priority: Create new pages first, then update existing? Or parallel?
 
 **Decision:** ✅ **PARALLEL** — Create new pages and update existing simultaneously
@@ -293,7 +287,7 @@ $color-primary-500: #0070f3;  // New standard
 
 ### ❓ Question 8: Responsive Design & Animation Inspection
 
-**Original Question:**  
+**Original Question:**
 > Should design audit include responsive breakpoints and animation inspection?
 
 **Decision:** ✅ **YES** — Full responsive + animation inspection (Phase 1 Audit)
@@ -327,7 +321,6 @@ $color-primary-500: #0070f3;  // New standard
 - Disabled: 50% opacity
 - Transition: 150ms ease-in-out
 ```text
-
 **Rationale:**
 - Animations are design system component (not just colors/spacing)
 - Responsive breakpoints critical for Phase 2 success criteria
@@ -338,14 +331,19 @@ $color-primary-500: #0070f3;  // New standard
 ## Updated Decisions Summary
 
 | Question | Decision | Phase | Locked |
+
 |----------|----------|-------|--------|
 | **1. SASS Compiler** | Use `sass` (Dart) | MVP (1) | ✅ |
+
 | **2. JS Token Export** | Yes, Phase 2 | 2 | ✅ |
 | **3. Component Scoping** | Global SCSS (Phase 1) | 1 | ✅ |
+
 | **4. Deprecation** | Comments + migration guide | 1 | ✅ |
 | **5. Live Site Reference** | Yes, capture before migration | 1 | ✅ LOCKED (Dec 9) |
+
 | **6. Design Drift Handling** | Align GitHub to live production | 1–2 | ✅ LOCKED (Dec 9) |
 | **7. Page Creation** | Parallel (new + existing) | 2 | ✅ LOCKED (Dec 9) |
+
 | **8. Responsive + Animation** | Full inspection in Phase 1 audit | 1 | ✅ LOCKED (Dec 9) |
 
 ---
@@ -366,11 +364,11 @@ After clarification, these questions move to **plan.md** for detailed design:
 
 ## Next Steps
 
-✅ **Clarifications Complete** — All 8 questions resolved  
-✅ **Spec.md Updated** — Phases, goals, success criteria, scope expanded  
+✅ **Clarifications Complete** — All 8 questions resolved
+✅ **Spec.md Updated** — Phases, goals, success criteria, scope expanded
 ⏭️ **Next:** Run `/speckit-plan` to design detailed implementation strategy with timeline + task breakdown
 
 ---
 
-**Signed off:** Claude Haiku 4.5  
+**Signed off:** Claude Haiku 4.5
 **Date:** 2026-12-09

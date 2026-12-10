@@ -1,7 +1,7 @@
 # CSS Token Naming Convention — Specification 010
 
-**Effective Date:** v1.0.0 (Feb 2027)  
-**Maintained By:** Ash Shaw  
+**Effective Date:** v1.0.0 (Feb 2027)
+**Maintained By:** Ash Shaw
 **Last Updated:** 2026-12-09
 
 ---
@@ -28,7 +28,6 @@ This document defines semantic, framework-agnostic CSS custom property naming co
 --color-text             // Primary text color
 --color-text-secondary   // Secondary text color
 ```text
-
 ### Named Colors (Semantic)
 ```scss
 --color-neon-pink        // Bright accent
@@ -40,7 +39,6 @@ This document defines semantic, framework-agnostic CSS custom property naming co
 --color-success          // Success state
 --color-info             // Info state
 ```text
-
 ### Grayscale
 ```scss
 --color-gray-50          // Lightest
@@ -56,14 +54,16 @@ This document defines semantic, framework-agnostic CSS custom property naming co
 --color-black            // Pure black
 --color-white            // Pure white
 ```text
-
 ### Mapping (Old → New)
 
 | Old | New |
+
 |-----|-----|
 | `--wp--preset--color--neon-pink` | `--color-neon-pink` |
+
 | `--wp--preset--color--warm-cream` | `--color-warm-cream` |
 | `--wp--preset--color--dark-purple` | `--color-dark-purple` |
+
 | `--wp--preset--color--warm-brown` | `--color-warm-brown` |
 | `--wp--preset--color--warm-tan` | `--color-warm-tan` |
 
@@ -83,19 +83,19 @@ This document defines semantic, framework-agnostic CSS custom property naming co
 --spacing-3xl            // 4rem (64px)
 --spacing-4xl            // 6rem (96px)
 ```text
-
 ### Usage Examples
 ```scss
 padding: var(--spacing-md);
 margin: var(--spacing-lg) var(--spacing-sm);
 gap: var(--spacing-xs);
 ```text
-
 ### Mapping (Old → New)
 
 | Old | New |
+
 |-----|-----|
 | `--wp--preset--spacing--small` | `--spacing-sm` |
+
 | `--wp--preset--spacing--medium` | `--spacing-md` |
 | `--wp--preset--spacing--large` | `--spacing-lg` |
 
@@ -112,7 +112,6 @@ gap: var(--spacing-xs);
 --font-mono              // Monospace font (for code)
 --font-system            // System font stack
 ```text
-
 ### Font Sizes
 ```scss
 --font-size-xs           // 0.75rem (12px)
@@ -125,7 +124,6 @@ gap: var(--spacing-xs);
 --font-size-4xl          // 2.25rem (36px)
 --font-size-5xl          // 3rem (48px)
 ```text
-
 ### Font Weights
 ```scss
 --font-weight-light      // 300
@@ -135,7 +133,6 @@ gap: var(--spacing-xs);
 --font-weight-bold       // 700
 --font-weight-extrabold  // 800
 ```text
-
 ### Line Heights
 ```scss
 --line-height-tight      // 1.2
@@ -143,14 +140,12 @@ gap: var(--spacing-xs);
 --line-height-relaxed    // 1.75
 --line-height-loose      // 2
 ```text
-
 ### Letter Spacing
 ```scss
 --letter-spacing-tight   // -0.02em
 --letter-spacing-normal  // 0
 --letter-spacing-wide    // 0.05em
 ```text
-
 ### Usage Examples
 ```scss
 font-family: var(--font-heading);
@@ -159,12 +154,13 @@ font-weight: var(--font-weight-bold);
 line-height: var(--line-height-normal);
 letter-spacing: var(--letter-spacing-wide);
 ```text
-
 ### Mapping (Old → New)
 
 | Old | New |
+
 |-----|-----|
 | `--wp--preset--font-size--small` | `--font-size-sm` |
+
 | `--wp--preset--font-size--medium` | `--font-size-base` |
 | `--wp--preset--font-size--large` | `--font-size-lg` |
 
@@ -182,7 +178,6 @@ letter-spacing: var(--letter-spacing-wide);
 --shadow-xl              // Extra large shadow (16-24px)
 --shadow-2xl             // Maximum shadow (32px+)
 ```text
-
 ### Color-Specific Shadows
 ```scss
 --shadow-neon-pink       // Neon pink glow
@@ -192,14 +187,12 @@ letter-spacing: var(--letter-spacing-wide);
 --shadow-purple-md       // Purple glow
 --shadow-none            // No shadow
 ```text
-
 ### Usage Examples
 ```scss
 box-shadow: var(--shadow-lg);
 box-shadow: var(--shadow-neon-pink-md);
 filter: drop-shadow(var(--shadow-sm));
 ```text
-
 ### Note
 Existing `--shadow-*` variables already follow semantic naming. These will be consolidated and standardized.
 
@@ -219,13 +212,11 @@ Existing `--shadow-*` variables already follow semantic naming. These will be co
 --radius-2xl             // 1.5rem (24px)
 --radius-full            // 9999px (fully rounded)
 ```text
-
 ### Usage Examples
 ```scss
 border-radius: var(--radius-md);
 border-top-left-radius: var(--radius-lg);
 ```text
-
 ---
 
 ## 6. Z-INDEX TOKENS
@@ -242,13 +233,11 @@ border-top-left-radius: var(--radius-lg);
 --z-tooltip              // 70 (tooltips)
 --z-notification         // 80 (notifications/toasts)
 ```text
-
 ### Usage Examples
 ```scss
 z-index: var(--z-modal);
 z-index: var(--z-notification);
 ```text
-
 ### Note
 Existing `--z-*` variables already follow semantic naming. No changes needed; standard maintained.
 
@@ -266,13 +255,11 @@ Existing `--z-*` variables already follow semantic naming. No changes needed; st
 --gradient-monochrome    // Grayscale gradient
 --gradient-transparent   // Transparent to color fade
 ```text
-
 ### Usage Examples
 ```scss
 background: linear-gradient(135deg, var(--gradient-cyberpunk));
 background: radial-gradient(circle, var(--gradient-neon));
 ```text
-
 ### Note
 Existing `--gradient-*` variables already follow semantic naming. No changes needed; standard maintained.
 
@@ -283,7 +270,7 @@ Existing `--gradient-*` variables already follow semantic naming. No changes nee
 ### ✅ DO
 - Use lowercase with hyphens (`--my-variable`)
 - Use semantic names that describe purpose, not value
-- Group related tokens with prefixes (`--color-*`, `--spacing-*`)
+- Group related tokens with prefixes (`--color-_`, `--spacing-_`)
 - Use size scales (xs, sm, md, lg, xl) for consistency
 - Reference Tailwind/shadcn conventions where applicable
 
@@ -340,7 +327,6 @@ padding: var(--wp--preset--spacing--medium);
 color: var(--color-neon-pink);
 padding: var(--spacing-md);
 ```text
-
 ### Why This Change?
 1. **Cleaner code** — Shorter, more readable variable names
 2. **Better semantics** — Names reflect actual use, not framework conventions
@@ -365,7 +351,6 @@ border-color: var(--color-neon-pink);
 background: var(--color-gray-100);
 color: var(--color-gray-900);
 ```text
-
 #### Spacing
 ```scss
 // Padding
@@ -378,7 +363,6 @@ margin: var(--spacing-md) 0;
 // Gap (flexbox/grid)
 gap: var(--spacing-xs);
 ```text
-
 #### Typography
 ```scss
 font-family: var(--font-heading);
@@ -386,7 +370,6 @@ font-size: var(--font-size-lg);
 font-weight: var(--font-weight-bold);
 line-height: var(--line-height-normal);
 ```text
-
 ### Need Help?
 See the full specification at: `.github/specs/010-css-token-modernization/spec.md`
 
@@ -395,6 +378,7 @@ See the full specification at: `.github/specs/010-css-token-modernization/spec.m
 ## Version History
 
 | Version | Date | Changes |
+
 |---------|------|---------|
 | 1.0.0 | 2026-12-09 | Initial semantic naming convention |
 

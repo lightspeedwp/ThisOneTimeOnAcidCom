@@ -29,7 +29,7 @@ not advisory).
 - **Input**: User narrative, acceptance criteria, stakeholder context
 - **Output**: Specification document (spec.md) in `.github/specs/{NNN-feature}/`
 - **Tools**: Read, Write, Edit, Grep, Glob, Bash, Artifact, Agent (for sub-research)
-- **Permissions**: `file*write` (specs directory only), `git*read`
+- **Permissions**: `file_write` (specs directory only), `git_read`
 - **Budget**: 40k tokens/invocation (advisory → hard limit per Q3)
 - **Called From**: User manual invocation; skill registry
 - **Validation**: Output must be valid Markdown with required sections (overview, requirements, success criteria, assumptions)
@@ -42,7 +42,7 @@ not advisory).
 - **Input**: Feature spec (spec.md); optional user context
 - **Output**: Updated spec.md with clarifications section; resolved questions
 - **Tools**: Read, Write, Edit, Bash
-- **Permissions**: `file*write` (spec directory only), `file*read` (unrestricted)
+- **Permissions**: `file_write` (spec directory only), `file_read` (unrestricted)
 - **Budget**: 25k tokens/invocation (advisory → hard limit per Q3)
 - **Called From**: User manual invocation after `speckit-specify`
 - **Validation**: Q&A session must stay within 5 questions; answers recorded in spec; no contradictions introduced
@@ -55,7 +55,7 @@ not advisory).
 - **Input**: Clarified spec.md; optional technical context
 - **Output**: plan.md, research.md, data-model.md, contracts/, quickstart.md
 - **Tools**: Read, Write, Edit, Bash, Agent (for research delegation)
-- **Permissions**: `file*write` (spec directory), `file*read` (unrestricted), `agent_spawn` (research agents)
+- **Permissions**: `file_write` (spec directory), `file_read` (unrestricted), `agent_spawn` (research agents)
 - **Budget**: 60k tokens/invocation (advisory → hard limit per Q3)
 - **Called From**: User manual invocation after `speckit-clarify`
 - **Validation**: All research questions resolved; design phase gates pass; no specification violations
@@ -68,7 +68,7 @@ not advisory).
 - **Input**: plan.md, research.md, data-model.md from speckit-plan
 - **Output**: tasks.md with 50–100 granular tasks, dependency graph, phase organization
 - **Tools**: Read, Write, Edit, Bash, Artifact
-- **Permissions**: `file*write` (spec directory), `file*read` (unrestricted)
+- **Permissions**: `file_write` (spec directory), `file_read` (unrestricted)
 - **Budget**: 50k tokens/invocation (advisory → hard limit per Q3)
 - **Called From**: User manual invocation after `speckit-plan`
 - **Validation**: All requirements mapped to tasks; task graph acyclic; estimated effort reasonable
@@ -81,7 +81,7 @@ not advisory).
 - **Input**: tasks.md; project state (source code, configuration)
 - **Output**: Committed code changes; progress tracking; validation reports
 - **Tools**: All tools (Read, Write, Edit, Bash, Agent, Artifact, etc.)
-- **Permissions**: `file*write` (unrestricted), `file*read` (unrestricted), `git*write`, `github*api` (PR creation, comments)
+- **Permissions**: `file_write` (unrestricted), `file_read` (unrestricted), `git_write`, `github_api` (PR creation, comments)
 - **Protection Scope**: No host-side pre-write control is configured for these permissions. The planned `locked-files-guard.yml` and required CODEOWNERS review gate merges after writes and commits; they do not prevent local edits or commits. Protected-file changes must receive CODEOWNERS approval (@ashley) via PR review before merge.
 - **Budget**: 200k+ tokens/session (hard limit per Q3, variable by task complexity)
 - **Called From**: User manual invocation after `speckit-tasks`
@@ -112,12 +112,12 @@ not advisory).
 - **Input**: Issue/PR metadata; label taxonomy
 - **Output**: Label assignment commands
 - **Tools**: Read, Bash
-- **Permissions**: `file*read` (labels.yml), `github*api` (label write)
+- **Permissions**: `file_read` (labels.yml), `github_api` (label write)
 - **Budget**: 10k tokens/invocation (advisory → hard limit per Q3)
 - **Called From**: GitHub Actions (labeling-unified.yml); manual invocation
 - **Validation**: All assigned labels must be from canonical set (labels.yml families)
 - **Integration**: Works with `labeling-unified.yml` workflow
-- **Constraints**: Prefixed labels only (type:*, status:*, area:*, priority:*, meta:*)
+- *_Constraints__: Prefixed labels only (type:_, status:_, area:_, priority:_, meta:_)
 
 #### changelog-agent
 
@@ -125,7 +125,7 @@ not advisory).
 - **Input**: Commit messages, PR description, version bump
 - **Output**: Updated CHANGELOG.md with formatted entries
 - **Tools**: Read, Write, Edit, Bash
-- **Permissions**: `file*write` (CHANGELOG.md only), `git*read`
+- **Permissions**: `file_write` (CHANGELOG.md only), `git_read`
 - **Budget**: 15k tokens/invocation (advisory → hard limit per Q3)
 - **Called From**: GitHub Actions (changelog-unified.yml); manual invocation
 - **Validation**: Output must match Keep a Changelog 1.1.0 format; version increments correct
@@ -142,7 +142,7 @@ not advisory).
 - **Input**: Repository branch metadata; last-commit timestamps
 - **Output**: Cleanup report; branch recommendation list
 - **Tools**: Bash, Read, Artifact
-- **Permissions**: `file*read` (git branches), `git*read`
+- **Permissions**: `file_read` (git branches), `git_read`
 - **Budget**: 20k tokens/invocation (advisory → hard limit per Q3)
 - **Called From**: Manual invocation or scheduled workflow
 - **Validation**: Report must be read-only (no deletions); must preserve protected branches
@@ -155,7 +155,7 @@ not advisory).
 - **Input**: Issue metadata, labels, description
 - **Output**: Routing assignment; team notification
 - **Tools**: Read, Bash, Artifact
-- **Permissions**: `file*read` (issue-types.yml, CODEOWNERS), `github*api` (issue assignment)
+- **Permissions**: `file_read` (issue-types.yml, CODEOWNERS), `github_api` (issue assignment)
 - **Budget**: 12k tokens/invocation (advisory → hard limit per Q3)
 - **Called From**: GitHub Actions (automation workflow)
 - **Validation**: Must route only to CODEOWNERS entries; no invalid assignments
@@ -168,7 +168,7 @@ not advisory).
 - **Input**: Workflow run data; validation results over time
 - **Output**: Metrics dashboard; trend analysis; audit report
 - **Tools**: Read, Bash, Artifact, Agent (for data fetch)
-- **Permissions**: `file*read` (workflows, metrics), `github*api` (workflow runs read-only)
+- **Permissions**: `file_read` (workflows, metrics), `github_api` (workflow runs read-only)
 - **Budget**: 30k tokens/invocation (advisory → hard limit per Q3)
 - **Called From**: Scheduled workflow or manual invocation
 - **Validation**: Metrics must be aggregated correctly; no PII in reports
@@ -185,7 +185,7 @@ not advisory).
 - **Input**: User question or technical inquiry
 - **Output**: Guidance, code examples, documentation links
 - **Tools**: Read, WebFetch, WebSearch, Grep
-- **Permissions**: `file*read` (documentation), `web*read`
+- **Permissions**: `file_read` (documentation), `web_read`
 - **Budget**: 25k tokens/invocation (advisory → hard limit per Q3)
 - **Called From**: User manual invocation; help requests
 - **Validation**: Responses must be accurate per current documentation; link validity
@@ -198,7 +198,7 @@ not advisory).
 - **Input**: Research question; context about task
 - **Output**: Analysis report; recommendations; code examples
 - **Tools**: All tools (flexible for research needs)
-- **Permissions**: `file*read`, `file*write` (temporary artifacts), `web*read`, `agent*spawn`
+- **Permissions**: `file_read`, `file_write` (temporary artifacts), `web_read`, `agent_spawn`
 - **Budget**: 100k+ tokens/session (hard limit per Q3, task-dependent)
 - **Called From**: User delegation for research; complex analysis tasks
 - **Validation**: Results must be well-reasoned; sources cited where applicable
@@ -260,14 +260,19 @@ inputs, and outputs.
 ### API Layers Used
 
 | Agent | Claude API | Tool Runner | Managed Agents | Prompt Caching | Tool Use | MCP |
+
 | ------- | ----------- | ------------ | ---------------- | ---------------- | ---------- | ----- |
 | speckit-specify | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ |
+
 | speckit-clarify | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ |
 | speckit-plan | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ |
+
 | speckit-tasks | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ |
 | speckit-implement | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+
 | branch-validation | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | labeling-agent | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ |
+
 | changelog-agent | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ |
 | metrics-aggregator | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ |
 
@@ -276,10 +281,13 @@ inputs, and outputs.
 ### Token Budgets
 
 | Agent Class | Typical Budget | Hard Limit (Q3) | Context Window |
+
 | ------------- | ---------------- | ----------------- | ----------------- |
 | Spec Kit agents | 25–60k | 100k | 200k (claude-opus-5-5) |
+
 | GitHub agents | 5–20k | 50k | 100k (claude-sonnet-5-5) |
 | Agentic workflow | 12–30k | 75k | 100k (claude-sonnet-5-5) |
+
 | General-purpose | 50–100k+ | 200k | 200k (claude-opus-5-5) |
 
 All budgets subject to hard enforcement post-Q3 per R7.3.

@@ -1,7 +1,7 @@
 # Phase 2c Testing Patterns Guide
 
-**Media Library Asset Management — Test Strategies & Patterns**  
-**Date:** 2026-12-02  
+**Media Library Asset Management — Test Strategies & Patterns**
+**Date:** 2026-12-02
 **Version:** 1.0.0
 
 ---
@@ -29,19 +29,23 @@
        /─────\        (Full workflow, real infrastructure)
       /       \
      /Integration\   15-25% of tests
-    /───────────\   (Multiple components, mocked external)
+```text
+/───────────\   (Multiple components, mocked external)
+```text
    /             \
   /    Unit      \ 65-80% of tests
  /─────────────────\ (Single component, all deps mocked)
 ```text
-
 ### Phase 2c Test Coverage
 
 | Layer | Count | Target | Status |
+
 |-------|-------|--------|--------|
 | Unit Tests | 95 | 80+ | ✅ 118% |
+
 | Integration Tests | 20+ | 15+ | ✅ Met |
 | E2E Tests | Deferred | Phase 2d | — |
+
 | **Total** | **115+** | **100+** | ✅ **115%** |
 
 ---
@@ -59,18 +63,30 @@ describe('MediaGallery', () => {
   let mockStorage: Mock<typeof assetStorage>;
 
   beforeEach(() => {
-    // Setup: Create service with mocked dependencies
-    mockStorage = vi.mocked(assetStorage);
-    gallery = new MediaGallery(mockStorage);
+```text
+// Setup: Create service with mocked dependencies
+```text
+```text
+mockStorage = vi.mocked(assetStorage);
+```text
+```text
+gallery = new MediaGallery(mockStorage);
+```text
   });
 
   afterEach(() => {
-    // Cleanup: Clear mocks
-    vi.clearAllMocks();
+```text
+// Cleanup: Clear mocks
+```text
+```text
+vi.clearAllMocks();
+```text
   });
 
   describe('listAssets', () => {
-    it('filters by status', async () => {
+```text
+it('filters by status', async () => {
+```text
       // Arrange
       const mockAssets = [
         { status: 'published' },
@@ -86,9 +102,13 @@ describe('MediaGallery', () => {
       // Assert
       expect(result).toHaveLength(1);
       expect(result[0].status).toBe('published');
-    });
+```text
+});
+```text
 
-    it('handles empty results', async () => {
+```text
+it('handles empty results', async () => {
+```text
       // Arrange
       mockStorage.readAssets.mockResolvedValue([]);
 
@@ -97,11 +117,12 @@ describe('MediaGallery', () => {
 
       // Assert
       expect(result).toHaveLength(0);
-    });
+```text
+});
+```text
   });
 });
 ```text
-
 ### Pattern 2: Error Classification Testing
 
 **File:** `tests/admin/types/errors.test.ts`
@@ -110,32 +131,61 @@ describe('MediaGallery', () => {
 ```typescript
 describe('classifyError', () => {
   it('identifies transient network errors', () => {
-    // Arrange
-    const error = new TypeError('fetch failed');
+```text
+// Arrange
+```text
+```text
+const error = new TypeError('fetch failed');
+```text
 
-    // Act
-    const classified = classifyError(error, 'upload');
+```text
+// Act
+```text
+```text
+const classified = classifyError(error, 'upload');
+```text
 
-    // Assert
-    expect(classified.type).toBe(ErrorType.NETWORK_ERROR);
-    expect(classified.isTransient).toBe(true);
-    expect(classified.severity).toBe(ErrorSeverity.WARNING);
+```text
+// Assert
+```text
+```text
+expect(classified.type).toBe(ErrorType.NETWORK_ERROR);
+```text
+```text
+expect(classified.isTransient).toBe(true);
+```text
+```text
+expect(classified.severity).toBe(ErrorSeverity.WARNING);
+```text
   });
 
   it('provides user-friendly messages', () => {
-    // Arrange
-    const error = new Error('connection timeout');
+```text
+// Arrange
+```text
+```text
+const error = new Error('connection timeout');
+```text
 
-    // Act
-    const classified = classifyError(error, 'download');
+```text
+// Act
+```text
+```text
+const classified = classifyError(error, 'download');
+```text
 
-    // Assert
-    expect(classified.userMessage).toBeTruthy();
-    expect(classified.userMessage).not.toContain('Error');
+```text
+// Assert
+```text
+```text
+expect(classified.userMessage).toBeTruthy();
+```text
+```text
+expect(classified.userMessage).not.toContain('Error');
+```text
   });
 });
 ```text
-
 ### Pattern 3: State Machine Testing (Circuit Breaker)
 
 **File:** `tests/admin/services/retryHandler.test.ts`
@@ -146,40 +196,71 @@ describe('CircuitBreaker', () => {
   let breaker: CircuitBreaker;
 
   beforeEach(() => {
-    breaker = new CircuitBreaker({
+```text
+breaker = new CircuitBreaker({
+```text
       failureThreshold: 3,
       successThreshold: 2,
       timeout: 1000
-    });
+```text
+});
+```text
   });
 
   it('transitions from CLOSED to OPEN', () => {
-    // Act: Record 3 failures
-    for (let i = 0; i < 3; i++) {
+```text
+// Act: Record 3 failures
+```text
+```text
+for (let i = 0; i < 3; i++) {
+```text
       breaker.recordFailure();
-    }
+```text
+}
+```text
 
-    // Assert: State changed
-    expect(breaker.getState()).toBe(CircuitBreakerState.OPEN);
-    expect(breaker.isAllowed()).toBe(false);
+```text
+// Assert: State changed
+```text
+```text
+expect(breaker.getState()).toBe(CircuitBreakerState.OPEN);
+```text
+```text
+expect(breaker.isAllowed()).toBe(false);
+```text
   });
 
   it('allows recovery after timeout', async () => {
-    // Arrange: Open the breaker
-    for (let i = 0; i < 3; i++) {
+```text
+// Arrange: Open the breaker
+```text
+```text
+for (let i = 0; i < 3; i++) {
+```text
       breaker.recordFailure();
-    }
-    expect(breaker.getState()).toBe(CircuitBreakerState.OPEN);
+```text
+}
+```text
+```text
+expect(breaker.getState()).toBe(CircuitBreakerState.OPEN);
+```text
 
-    // Act: Wait for timeout
-    await new Promise(resolve => setTimeout(resolve, 1100));
+```text
+// Act: Wait for timeout
+```text
+```text
+await new Promise(resolve => setTimeout(resolve, 1100));
+```text
 
-    // Assert: Transitioned to HALF_OPEN
-    expect(breaker.getState()).toBe(CircuitBreakerState.HALF_OPEN);
+```text
+// Assert: Transitioned to HALF_OPEN
+```text
+```text
+expect(breaker.getState()).toBe(CircuitBreakerState.HALF_OPEN);
+```text
   });
 });
 ```text
-
 ### Pattern 4: Audit Log Testing
 
 **File:** `tests/admin/services/auditLog.test.ts`
@@ -188,45 +269,80 @@ describe('CircuitBreaker', () => {
 ```typescript
 describe('AuditLog', () => {
   it('captures before/after state', async () => {
-    // Arrange
-    const before = { caption: 'Old' };
-    const after = { caption: 'New' };
+```text
+// Arrange
+```text
+```text
+const before = { caption: 'Old' };
+```text
+```text
+const after = { caption: 'New' };
+```text
 
-    // Act
-    await auditLog.log({
+```text
+// Act
+```text
+```text
+await auditLog.log({
+```text
       assetId: 'test-id',
       operation: 'UPDATE',
       beforeState: before,
       afterState: after
-    });
-
-    // Assert: Changes captured
-    const entries = await auditLog.getByAssetId('test-id');
-    expect(entries[0].changes).toContain({
-      field: 'caption',
-      before: 'Old',
-      after: 'New'
-    });
-  });
-
-  it('records operation result', async () => {
-    // Arrange
-    const operation = 'CREATE';
-
-    // Act
-    await auditLog.log({
-      assetId: 'test-id',
-      operation,
-      result: 'success'
-    });
-
-    // Assert
-    const entry = (await auditLog.getByAssetId('test-id'))[0];
-    expect(entry.result).toBe('success');
-  });
+```text
 });
 ```text
 
+```text
+// Assert: Changes captured
+```text
+```text
+const entries = await auditLog.getByAssetId('test-id');
+```text
+```text
+expect(entries[0].changes).toContain({
+```text
+      field: 'caption',
+      before: 'Old',
+      after: 'New'
+```text
+});
+```text
+  });
+
+  it('records operation result', async () => {
+```text
+// Arrange
+```text
+```text
+const operation = 'CREATE';
+```text
+
+```text
+// Act
+```text
+```text
+await auditLog.log({
+```text
+      assetId: 'test-id',
+      operation,
+      result: 'success'
+```text
+});
+```text
+
+```text
+// Assert
+```text
+```text
+const entry = (await auditLog.getByAssetId('test-id'))[0];
+```text
+```text
+expect(entry.result).toBe('success');
+```text
+  });
+});
+```text
 ---
 
 ## Integration Testing Patterns
@@ -239,44 +355,83 @@ describe('AuditLog', () => {
 ```typescript
 describe('AssetMetadata Integration', () => {
   it('creates asset and records audit entry', async () => {
-    // Arrange
-    const metadata: AssetMetadata = {
+```text
+// Arrange
+```text
+```text
+const metadata: AssetMetadata = {
+```text
       assetId: 'test-123',
       filename: 'photo.jpg',
       caption: 'Test photo',
       // ... other fields
-    };
+```text
+};
+```text
 
-    // Act: Create asset
-    const created = await assetMetadata.create(metadata);
+```text
+// Act: Create asset
+```text
+```text
+const created = await assetMetadata.create(metadata);
+```text
 
-    // Assert: Both metadata AND audit log updated
-    expect(created.assetId).toBe('test-123');
-    
-    const auditEntries = await auditLog.getByAssetId('test-123');
-    expect(auditEntries).toHaveLength(1);
-    expect(auditEntries[0].operation).toBe('CREATE');
+```text
+// Assert: Both metadata AND audit log updated
+```text
+```text
+expect(created.assetId).toBe('test-123');
+```text
+
+```text
+const auditEntries = await auditLog.getByAssetId('test-123');
+```text
+```text
+expect(auditEntries).toHaveLength(1);
+```text
+```text
+expect(auditEntries[0].operation).toBe('CREATE');
+```text
   });
 
   it('updates metadata and invalidates search index', async () => {
-    // Arrange: Create and index asset
-    const asset = await assetMetadata.create({ ... });
-    await searchIndex.indexAsset(asset);
+```text
+// Arrange: Create and index asset
+```text
+```text
+const asset = await assetMetadata.create({ ... });
+```text
+```text
+await searchIndex.indexAsset(asset);
+```text
 
-    // Act: Update metadata
-    const updated = await assetMetadata.update(asset.assetId, {
+```text
+// Act: Update metadata
+```text
+```text
+const updated = await assetMetadata.update(asset.assetId, {
+```text
       caption: 'New caption'
-    });
-
-    // Assert: Search index reflects update
-    const searchResults = await searchIndex.search({ query: 'New caption' });
-    expect(searchResults.results).toContainEqual(
-      expect.objectContaining({ assetId: asset.assetId })
-    );
-  });
+```text
 });
 ```text
 
+```text
+// Assert: Search index reflects update
+```text
+```text
+const searchResults = await searchIndex.search({ query: 'New caption' });
+```text
+```text
+expect(searchResults.results).toContainEqual(
+```text
+      expect.objectContaining({ assetId: asset.assetId })
+```text
+);
+```text
+  });
+});
+```text
 ### Pattern 2: Retry Behavior Integration
 
 **File:** `tests/admin/services/resilientExecutor.integration.test.ts`
@@ -285,43 +440,82 @@ describe('AssetMetadata Integration', () => {
 ```typescript
 describe('ResilientExecutor Integration', () => {
   it('recovers from transient errors', async () => {
-    // Arrange
-    const operation = vi.fn()
+```text
+// Arrange
+```text
+```text
+const operation = vi.fn()
+```text
       .mockRejectedValueOnce(new Error('timeout'))
       .mockResolvedValueOnce('success');
 
-    // Act: Execute with retry
-    const result = await executor.execute(operation, 'test-op');
+```text
+// Act: Execute with retry
+```text
+```text
+const result = await executor.execute(operation, 'test-op');
+```text
 
-    // Assert: Succeeded after retry
-    expect(result.success).toBe(true);
-    expect(result.retryCount).toBe(1);
-    expect(operation).toHaveBeenCalledTimes(2);
+```text
+// Assert: Succeeded after retry
+```text
+```text
+expect(result.success).toBe(true);
+```text
+```text
+expect(result.retryCount).toBe(1);
+```text
+```text
+expect(operation).toHaveBeenCalledTimes(2);
+```text
   });
 
   it('opens circuit after failure threshold', async () => {
-    // Arrange: Setup repeated failures
-    const operation = vi.fn()
+```text
+// Arrange: Setup repeated failures
+```text
+```text
+const operation = vi.fn()
+```text
       .mockRejectedValue(new Error('service down'));
 
-    // Act: Execute multiple times
-    for (let i = 0; i < 2; i++) {
+```text
+// Act: Execute multiple times
+```text
+```text
+for (let i = 0; i < 2; i++) {
+```text
       await executor.execute(operation, 'test-op');
-    }
+```text
+}
+```text
 
-    // Assert: Circuit is now OPEN
-    expect(executor.getCircuitBreakerState()).toBe(CircuitBreakerState.OPEN);
+```text
+// Assert: Circuit is now OPEN
+```text
+```text
+expect(executor.getCircuitBreakerState()).toBe(CircuitBreakerState.OPEN);
+```text
 
-    // Act: Try to execute when circuit is open
-    const blocked = await executor.execute(operation, 'test-op');
+```text
+// Act: Try to execute when circuit is open
+```text
+```text
+const blocked = await executor.execute(operation, 'test-op');
+```text
 
-    // Assert: Blocked without calling operation
-    expect(blocked.success).toBe(false);
-    expect(blocked.circuitOpen).toBe(true);
+```text
+// Assert: Blocked without calling operation
+```text
+```text
+expect(blocked.success).toBe(false);
+```text
+```text
+expect(blocked.circuitOpen).toBe(true);
+```text
   });
 });
 ```text
-
 ---
 
 ## API Contract Testing
@@ -334,36 +528,71 @@ describe('ResilientExecutor Integration', () => {
 ```typescript
 describe('GET /api/media', () => {
   it('returns valid list response', async () => {
-    // Arrange
-    const query = { offset: 0, limit: 20 };
+```text
+// Arrange
+```text
+```text
+const query = { offset: 0, limit: 20 };
+```text
 
-    // Act
-    const result = await handleListAssets(query);
+```text
+// Act
+```text
+```text
+const result = await handleListAssets(query);
+```text
 
-    // Assert: Status and schema
-    expect(result.status).toBe(200);
-    expect(() => ListAssetsResponseSchema.parse(result.body)).not.toThrow();
-    
-    // Assert: Response shape
-    expect(result.body).toHaveProperty('assets');
-    expect(result.body).toHaveProperty('total');
-    expect(result.body).toHaveProperty('hasMore');
+```text
+// Assert: Status and schema
+```text
+```text
+expect(result.status).toBe(200);
+```text
+```text
+expect(() => ListAssetsResponseSchema.parse(result.body)).not.toThrow();
+```text
+
+```text
+// Assert: Response shape
+```text
+```text
+expect(result.body).toHaveProperty('assets');
+```text
+```text
+expect(result.body).toHaveProperty('total');
+```text
+```text
+expect(result.body).toHaveProperty('hasMore');
+```text
   });
 
   it('validates query parameters', async () => {
-    // Arrange: Invalid limit
-    const query = { limit: 200 }; // Over max of 100
+```text
+// Arrange: Invalid limit
+```text
+```text
+const query = { limit: 200 }; // Over max of 100
+```text
 
-    // Act
-    const result = await handleListAssets(query);
+```text
+// Act
+```text
+```text
+const result = await handleListAssets(query);
+```text
 
-    // Assert: Validation error
-    expect(result.status).toBe(400);
-    expect(result.body.error).toBeDefined();
+```text
+// Assert: Validation error
+```text
+```text
+expect(result.status).toBe(400);
+```text
+```text
+expect(result.body.error).toBeDefined();
+```text
   });
 });
 ```text
-
 ### Pattern 2: Error Response Validation
 
 **File:** `tests/admin/api/errorResponses.test.ts`
@@ -372,44 +601,73 @@ describe('GET /api/media', () => {
 ```typescript
 describe('Error Response Format', () => {
   it('returns consistent error format', async () => {
-    // Arrange: Setup handler to trigger error
-    const mockGallery = {
+```text
+// Arrange: Setup handler to trigger error
+```text
+```text
+const mockGallery = {
+```text
       getAssetDetail: vi.fn()
         .mockRejectedValue(new Error('Not found'))
-    };
+```text
+};
+```text
 
-    // Act
-    const result = await handleGetAsset('invalid-id');
+```text
+// Act
+```text
+```text
+const result = await handleGetAsset('invalid-id');
+```text
 
-    // Assert: Error format
-    expect(result.status).toBe(404);
-    expect(result.body).toMatchObject({
+```text
+// Assert: Error format
+```text
+```text
+expect(result.status).toBe(404);
+```text
+```text
+expect(result.body).toMatchObject({
+```text
       error: {
         type: expect.any(String),
         message: expect.any(String),
         userMessage: expect.any(String)
       }
-    });
+```text
+});
+```text
   });
 
   it('classifies status codes correctly', async () => {
-    // Arrange: Different error types
-    const testCases = [
+```text
+// Arrange: Different error types
+```text
+```text
+const testCases = [
+```text
       { error: { statusCode: 400 }, expectedStatus: 400 },
       { error: { statusCode: 404 }, expectedStatus: 404 },
       { error: { statusCode: 409 }, expectedStatus: 409 },
       { error: new Error('timeout'), expectedStatus: 500 }
-    ];
+```text
+];
+```text
 
-    // Act & Assert
-    for (const { error, expectedStatus } of testCases) {
+```text
+// Act & Assert
+```text
+```text
+for (const { error, expectedStatus } of testCases) {
+```text
       const result = await handleGetAsset('test');
       expect(result.status).toBe(expectedStatus);
-    }
+```text
+}
+```text
   });
 });
 ```text
-
 ---
 
 ## Error Scenario Testing
@@ -422,7 +680,9 @@ describe('Error Response Format', () => {
 ```typescript
 describe('Transient Error Handling', () => {
   describe('Network Errors', () => {
-    it('retries and succeeds', async () => {
+```text
+it('retries and succeeds', async () => {
+```text
       const operation = vi.fn()
         .mockRejectedValueOnce(new TypeError('fetch failed'))
         .mockResolvedValueOnce('success');
@@ -431,11 +691,15 @@ describe('Transient Error Handling', () => {
 
       expect(result.success).toBe(true);
       expect(result.retryCount).toBeGreaterThan(0);
-    });
+```text
+});
+```text
   });
 
   describe('Timeouts', () => {
-    it('retries timeout errors', async () => {
+```text
+it('retries timeout errors', async () => {
+```text
       const operation = vi.fn()
         .mockRejectedValueOnce(new Error('operation timed out'))
         .mockResolvedValueOnce('success');
@@ -443,11 +707,15 @@ describe('Transient Error Handling', () => {
       const result = await retryHandler.execute(operation);
 
       expect(result.success).toBe(true);
-    });
+```text
+});
+```text
   });
 
   describe('Rate Limiting', () => {
-    it('retries 429 responses', async () => {
+```text
+it('retries 429 responses', async () => {
+```text
       const operation = vi.fn()
         .mockRejectedValueOnce({ statusCode: 429, message: 'rate limited' })
         .mockResolvedValueOnce('success');
@@ -456,11 +724,12 @@ describe('Transient Error Handling', () => {
 
       expect(result.success).toBe(true);
       expect(result.error?.type).not.toBe(ErrorType.RATE_LIMITED);
-    });
+```text
+});
+```text
   });
 });
 ```text
-
 ### Pattern 2: Permanent Error Handling
 
 **File:** `tests/admin/services/permanentErrors.test.ts`
@@ -469,7 +738,9 @@ describe('Transient Error Handling', () => {
 ```typescript
 describe('Permanent Error Handling', () => {
   describe('Validation Errors', () => {
-    it('fails immediately without retry', async () => {
+```text
+it('fails immediately without retry', async () => {
+```text
       const operation = vi.fn()
         .mockRejectedValue({ statusCode: 400, message: 'invalid' });
 
@@ -478,11 +749,15 @@ describe('Permanent Error Handling', () => {
       expect(result.success).toBe(false);
       expect(result.retryCount).toBe(0);
       expect(operation).toHaveBeenCalledTimes(1);
-    });
+```text
+});
+```text
   });
 
   describe('Authorization Errors', () => {
-    it('fails immediately on 401', async () => {
+```text
+it('fails immediately on 401', async () => {
+```text
       const operation = vi.fn()
         .mockRejectedValue({ statusCode: 401, message: 'unauthorized' });
 
@@ -490,11 +765,15 @@ describe('Permanent Error Handling', () => {
 
       expect(result.success).toBe(false);
       expect(result.error?.type).toBe(ErrorType.AUTHORIZATION_ERROR);
-    });
+```text
+});
+```text
   });
 
   describe('Not Found', () => {
-    it('fails immediately on 404', async () => {
+```text
+it('fails immediately on 404', async () => {
+```text
       const operation = vi.fn()
         .mockRejectedValue({ statusCode: 404, message: 'not found' });
 
@@ -502,11 +781,12 @@ describe('Permanent Error Handling', () => {
 
       expect(result.success).toBe(false);
       expect(result.error?.type).toBe(ErrorType.NOT_FOUND);
-    });
+```text
+});
+```text
   });
 });
 ```text
-
 ---
 
 ## Performance Testing
@@ -519,48 +799,93 @@ describe('Permanent Error Handling', () => {
 ```typescript
 describe('Performance Benchmarks', () => {
   it('list 100 assets in <1s', async () => {
-    // Arrange: Setup 100 test assets
-    const assets = Array.from({ length: 100 }, (_, i) => ({
+```text
+// Arrange: Setup 100 test assets
+```text
+```text
+const assets = Array.from({ length: 100 }, (_, i) => ({
+```text
       assetId: `asset-${i}`,
       filename: `file-${i}.jpg`,
       // ... other fields
-    }));
+```text
+}));
+```text
 
-    // Act: Measure list operation
-    const start = performance.now();
-    const result = await mediaGallery.listAssets({
+```text
+// Act: Measure list operation
+```text
+```text
+const start = performance.now();
+```text
+```text
+const result = await mediaGallery.listAssets({
+```text
       limit: 100,
       offset: 0
-    });
-    const duration = performance.now() - start;
+```text
+});
+```text
+```text
+const duration = performance.now() - start;
+```text
 
-    // Assert: Performance target
-    expect(duration).toBeLessThan(1000);
-    expect(result).toHaveLength(100);
+```text
+// Assert: Performance target
+```text
+```text
+expect(duration).toBeLessThan(1000);
+```text
+```text
+expect(result).toHaveLength(100);
+```text
   });
 
   it('search 100 assets in <500ms', async () => {
-    // Arrange: Index 100 assets
-    const assets = Array.from({ length: 100 }, (_, i) => ({
+```text
+// Arrange: Index 100 assets
+```text
+```text
+const assets = Array.from({ length: 100 }, (_, i) => ({
+```text
       assetId: `asset-${i}`,
       filename: `sunset-${i}.jpg`
-    }));
-    for (const asset of assets) {
+```text
+}));
+```text
+```text
+for (const asset of assets) {
+```text
       await searchIndex.indexAsset(asset);
-    }
+```text
+}
+```text
 
-    // Act: Measure search
-    const start = performance.now();
-    const result = await searchIndex.search({ query: 'sunset' });
-    const duration = performance.now() - start;
+```text
+// Act: Measure search
+```text
+```text
+const start = performance.now();
+```text
+```text
+const result = await searchIndex.search({ query: 'sunset' });
+```text
+```text
+const duration = performance.now() - start;
+```text
 
-    // Assert
-    expect(duration).toBeLessThan(500);
-    expect(result.results.length).toBeGreaterThan(0);
+```text
+// Assert
+```text
+```text
+expect(duration).toBeLessThan(500);
+```text
+```text
+expect(result.results.length).toBeGreaterThan(0);
+```text
   });
 });
 ```text
-
 ### Pattern 2: Throughput Testing
 
 **File:** `tests/admin/services/throughput.bench.ts`
@@ -569,27 +894,50 @@ describe('Performance Benchmarks', () => {
 ```typescript
 describe('Throughput', () => {
   it('handles 10+ concurrent writes', async () => {
-    // Arrange: Setup concurrent operations
-    const operations = Array.from({ length: 10 }, (_, i) => ({
+```text
+// Arrange: Setup concurrent operations
+```text
+```text
+const operations = Array.from({ length: 10 }, (_, i) => ({
+```text
       assetId: `asset-${i}`,
       filename: `file-${i}.jpg`
-    }));
+```text
+}));
+```text
 
-    // Act: Execute concurrently
-    const start = performance.now();
-    const results = await Promise.all(
+```text
+// Act: Execute concurrently
+```text
+```text
+const start = performance.now();
+```text
+```text
+const results = await Promise.all(
+```text
       operations.map(op => assetStorage.writeAsset(op.assetId, op))
-    );
-    const duration = performance.now() - start;
+```text
+);
+```text
+```text
+const duration = performance.now() - start;
+```text
 
-    // Assert: All succeeded and within time
-    expect(results).toHaveLength(10);
-    expect(results.every(r => r.success)).toBe(true);
-    expect(duration).toBeLessThan(1000);
+```text
+// Assert: All succeeded and within time
+```text
+```text
+expect(results).toHaveLength(10);
+```text
+```text
+expect(results.every(r => r.success)).toBe(true);
+```text
+```text
+expect(duration).toBeLessThan(1000);
+```text
   });
 });
 ```text
-
 ---
 
 ## Test Data Management
@@ -602,7 +950,9 @@ describe('Throughput', () => {
 ```typescript
 export class AssetFixtures {
   static createMockAsset(overrides?: Partial<AssetMetadata>): AssetMetadata {
-    return {
+```text
+return {
+```text
       assetId: v4(),
       contentHash: 'sha256-abc123',
       filename: 'default.jpg',
@@ -616,20 +966,25 @@ export class AssetFixtures {
       status: 'published',
       updatedAt: new Date().toISOString(),
       ...overrides
-    };
+```text
+};
+```text
   }
 
   static createMockAssets(count: number): AssetMetadata[] {
-    return Array.from({ length: count }, (_, i) =>
+```text
+return Array.from({ length: count }, (_, i) =>
+```text
       this.createMockAsset({
         assetId: `asset-${i}`,
         filename: `file-${i}.jpg`
       })
-    );
+```text
+);
+```text
   }
 }
 ```text
-
 ### Pattern 2: Test Database Seeding
 
 **File:** `tests/setup/seedTestData.ts`
@@ -645,8 +1000,12 @@ export async function seedTestData() {
   // Seed test assets
   const assets = AssetFixtures.createMockAssets(50);
   for (const asset of assets) {
-    await assetMetadata.create(asset);
-    await searchIndex.indexAsset(asset);
+```text
+await assetMetadata.create(asset);
+```text
+```text
+await searchIndex.indexAsset(asset);
+```text
   }
 
   return { assets };
@@ -662,7 +1021,6 @@ afterAll(async () => {
   await mediaGallery.clear();
 });
 ```text
-
 ---
 
 ## Mocking Strategies
@@ -673,9 +1031,15 @@ afterAll(async () => {
 // Mock entire service
 vi.mock('../../../src/admin/services/assetStorage', () => ({
   assetStorage: {
-    writeAsset: vi.fn(),
-    readAsset: vi.fn(),
-    updateMetadata: vi.fn()
+```text
+writeAsset: vi.fn(),
+```text
+```text
+readAsset: vi.fn(),
+```text
+```text
+updateMetadata: vi.fn()
+```text
   }
 }));
 
@@ -683,7 +1047,6 @@ vi.mock('../../../src/admin/services/assetStorage', () => ({
 const { assetStorage } = await import('../../../src/admin/services/assetStorage');
 (assetStorage.writeAsset as Mock).mockResolvedValue({ success: true });
 ```text
-
 ### Pattern 2: Partial Mocking
 
 ```typescript
@@ -695,18 +1058,20 @@ const spy = vi.spyOn(realGallery, 'listAssets').mockResolvedValue([]);
 await realGallery.listAssets();
 expect(spy).toHaveBeenCalled();
 ```text
-
 ### Pattern 3: Error Injection
 
 ```typescript
 // Inject errors into mock
 const mockStorage = {
   readAsset: vi.fn()
-    .mockRejectedValueOnce(new Error('timeout'))
-    .mockResolvedValueOnce({ ... })
+```text
+.mockRejectedValueOnce(new Error('timeout'))
+```text
+```text
+.mockResolvedValueOnce({ ... })
+```text
 };
 ```text
-
 ---
 
 ## Test Maintenance
@@ -729,22 +1094,20 @@ it('works', async () => {
   expect(x).toBeDefined();
 });
 ```text
-
 ✅ **Do this:**
 ```typescript
 it('returns asset metadata when given valid ID', async () => {
   // Arrange
   const assetId = 'test-123';
-  
+
   // Act
   const result = await mediaGallery.getAssetDetail(assetId);
-  
+
   // Assert
   expect(result).toBeDefined();
   expect(result.assetId).toBe(assetId);
 });
 ```text
-
 ---
 
 ## References
@@ -756,5 +1119,5 @@ it('returns asset metadata when given valid ID', async () => {
 
 ---
 
-*Phase 2c Testing Patterns — Version 1.0.0*  
-*Last updated: 2026-12-02*
+_Phase 2c Testing Patterns — Version 1.0.0_
+_Last updated: 2026-12-02_

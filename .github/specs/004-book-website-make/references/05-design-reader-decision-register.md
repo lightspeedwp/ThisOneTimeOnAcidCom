@@ -1,12 +1,16 @@
 # TOA - Book website — Design and reader decision register
 
 | Field | Value |
+
 | -- | -- |
 | Version | 1.9.0 |
+
 | Document status | Decision register draft; candidate specifications remain unapproved |
 | Last revised | 9 November 2026 — Asia/Bangkok |
+
 | Scope | TOA personal book website, design and reader continuity |
 | Design and final editorial/publication authority | Ash |
+
 | Approval boundary | Saving this register does not approve embedded proposals, implementation, testing, publication or launch |
 | Validation | Static screenshot inspection completed within the recorded boundary; planned behavioural, responsive and accessibility checks remain Not run |
 
@@ -29,18 +33,25 @@ Repository evidence was refreshed through targeted static inspection at `84242de
 ### Typography and layout direction
 
 | Role | Confirmed direction |
+
 | -- | -- |
 | Interface fonts | Space Grotesk headings; Inter body and UI |
+
 | Hero headings | 48–80px |
 | Section headings | 32–48px |
+
 | Card headings | 20–24px |
 | Website body | 16–20px; line height 1.6 |
+
 | Reader starting comparison | 18px; line height 1.7; reader adjustment |
 | Short supporting text | 14px; not sustained prose or essential instructions |
+
 | Preferred prose measure | 65 characters, allowing responsive narrowing; not a guaranteed count |
 | Reading wrapper | Maximum 768px |
+
 | Forms | Maximum 640px |
 | Standard content | Maximum 1280px |
+
 | Wide media | Optional 1600px comparison, not universal |
 
 Separately approved cover/logo lettering may fall outside the two-family interface limit. No particular artwork lettering is approved by existing font declarations.
@@ -48,14 +59,19 @@ Separately approved cover/logo lettering may fall outside the two-family interfa
 ### Dark palette
 
 | Proposed semantic role | Approved value |
+
 | -- | -- |
 | Page background | `#0B0B10` |
+
 | Secondary surface | `#12121A` |
 | Panel | `#171722` |
+
 | Primary text | `#F6F2EB` |
 | Secondary text | `#CFC7BB` |
+
 | Tertiary text | `#9C9488` |
 | Pink accent | `#FF3AAE` |
+
 | Yellow accent | `#F4FF3C` |
 | Violet accent | `#8A63FF` |
 
@@ -66,18 +82,25 @@ Palette direction is approved; these role assignments do not establish verified 
 Ash approved the displayed candidates on 4 November 2026 at 14:30 Asia/Bangkok as design choices subject to the stated checks—not as verified accessibility results.
 
 | Role | Approved candidate |
+
 | -- | -- |
 | Error | `#FF8FA3` text/icon/outline on secondary surface or panel |
+
 | Warning | `#F4FF3C` on dark surfaces |
 | Success | `#8DE0B2` on dark surfaces; confirmed outcomes only |
+
 | Focus | `#F4FF3C`; candidate 3px outline, 3px offset; dark separator where needed |
 | Decorative border | `#3A3545`; not the sole interactive boundary |
+
 | Control border | `#9C9488` |
 | Disabled | `#9C9488` text, `#171722` background, `#3A3545` border; no blanket opacity reduction |
+
 | Hover emphasis | `#CFC7BB` border; links also gain underline emphasis |
 | Pressed emphasis | `#F6F2EB` border with a non-colour state cue |
+
 | Primary action | `#FF3AAE` fill, `#0B0B10` label; hover `#FF67C0`; pressed `#E82D98` |
 | Secondary action | Default `#12121A` fill / `#F6F2EB` label / `#9C9488` border; hover `#171722` fill / `#CFC7BB` border; pressed `#0B0B10` fill / `#F6F2EB` border |
+
 | Inline links | `#FF3AAE`, underlined; stronger underline on hover; underline retained when pressed |
 
 Colour must not be the only error, warning, success or state cue. Every applicable pairing still requires verification.
@@ -91,10 +114,13 @@ Ash selected preservation of both themes with dark-mode reconciliation first. Pr
 The candidate summaries below remain unapproved. Their original review text is preserved under Unapproved candidate review material, separately from subsequent review findings. Preservation does not adopt the proposals or resolve their open findings.
 
 | Reference | Current candidate | Approval and outstanding boundary |
+
 | -- | -- | -- |
 | R3 | Responsive typography, gutters, spacing and containers; clarifies gutter ownership, fractional interpolation and spacing composition | Unapproved. Additional layouts, typography roles, mixed prose spacing and acceptance coverage remain open |
+
 | T1 | Chapter titles, prose subheadings, modal headings and font weights; separates visual roles from semantic levels | Unapproved. Font availability/styles and complete role coverage remain unresolved |
 | RT2 | Reader sizing, root-relative heading scaling, text-role inheritance, persistence and typography-only reset | Unapproved. Proposed size range 16–28 in increments of 1; line-height range 1.5–2.0 in increments of 0.1. Reader-specific heading-range exception requires approval |
+
 | C1 | Exact automatic restoration, reader-confirmed approximate recovery and explicit storage-failure states | Unapproved. Source contract, mapping eligibility, recovery state and privacy dependencies remain open |
 | Responsive checklist | Human-readable wrapping, reflow, zoom, text-spacing, narrow-screen, theme and continuity checks | Planned only; no execution approval or results |
 
@@ -115,10 +141,13 @@ R1/R2 and RT1 are historical drafts, not competing current candidates. Saving re
 ### Fluid hero and section headings — proposed
 
 | Viewport width | Hero heading | Section heading |
+
 | -- | -- | -- |
 | 320px and below | 48px | 32px |
+
 | 640px | 56px | 36px |
 | 1024px | 64px | 40px |
+
 | 1536px and above | 80px | 48px |
 
 Use viewport width in CSS pixels, including fractional widths. At each stated anchor, use its exact heading size. Between adjacent anchors, interpolate continuously and linearly without rounding the viewport width or calculated font size to whole pixels.
@@ -132,10 +161,13 @@ Proposed line height: **1.2** for both roles. These mappings remain within the c
 ### Stepped and viewport-independent text
 
 | Role | Below 640px | 640–<1024px | 1024–<1536px | 1536px upwards | Line height |
+
 | -- | -- | -- | -- | -- | -- |
 | Card heading | 20px | 20px | 22px | 24px | 1.3 — proposed |
+
 | Website body | 16px | 18px | 18px | 20px | 1.6 — confirmed |
 | Reader prose starting comparison | 18px | 18px | 18px | 18px | 1.7 — confirmed |
+
 | Short supporting text | 14px | 14px | 14px | 14px | 1.5 — proposed |
 
 Card and website-body mappings are proposed. Changes occur at the exact band boundary.
@@ -147,12 +179,16 @@ Supporting text must not contain sustained prose, essential instructions, errors
 ## Gutters and spacing — proposed
 
 | Property | Below 640px | 640–<1024px | 1024–<1536px | 1536px upwards |
+
 | -- | -- | -- | -- | -- |
 | Page gutter, each side | 16px | 24px | 32px | 48px |
+
 | Section padding, top and bottom | 48px | 64px | 80px | 96px |
 | Card padding, each side | 16px | 24px | 24px | 32px |
+
 | Grid gap | 16px | 24px | 24px | 32px |
 | Heading-to-content gap | 16px | 24px | 24px | 32px |
+
 | Prose paragraph gap | 1em | 1em | 1em | 1em |
 
 Paragraph spacing uses the prose element’s computed font size. Between consecutive prose paragraphs, apply the stated 1em gap once; do not accumulate separate trailing and leading paragraph margins.
@@ -172,10 +208,13 @@ These values are not yet adopted tokens; component exceptions require a separate
 The maxima and preferred prose measure are **confirmed**; centring, gutter application and content-width interpretation below remain **proposed mappings**.
 
 | Area | R3 rule |
+
 | -- | -- |
 | Standard content | Centred; maximum 1280px, within page gutters |
+
 | Reading wrapper | Centred; maximum 768px, within page gutters |
 | Reader text | Preferred maximum 65ch, constrained by the wrapper; not a guaranteed character count |
+
 | Forms | Centred; maximum 640px, within page gutters |
 | Wide media | Optional maximum 1600px for explicitly selected media components only; never inherited by prose |
 
@@ -220,10 +259,13 @@ No records, repository files or Figma content were changed.
 ## Additional visual roles
 
 | Role | Proposed size mapping | Proposed line height | Family / weight |
+
 | -- | -- | -- | -- |
 | Chapter title | Reuse R3’s section anchors: 32px at ≤320px; 36px at 640px; 40px at 1024px; 48px at ≥1536px; linear interpolation between anchors | 1.2 | Space Grotesk / 600 |
+
 | Primary prose subheading | 24px below 1024px; 28px from 1024px | 1.3 | Space Grotesk / 600 |
 | Secondary prose subheading | 20px below 1024px; 22px from 1024px | 1.3 | Space Grotesk / 500 |
+
 | Modal heading | 20px below 1024px; 24px from 1024px | 1.3 | Space Grotesk / 600 |
 
 Chapter titles reuse the confirmed **32–48px section range**, with R3’s mapping still proposed. The prose-subheading and modal mappings are **new proposals**, not previously approved ranges.
@@ -233,14 +275,19 @@ Modal headings should wrap without truncation. Reader subheading behaviour under
 ## Proposed font weights
 
 | Role | Proposed weight |
+
 | -- | -- |
 | Hero heading | Space Grotesk 700 |
+
 | Section and chapter heading | Space Grotesk 600 |
 | Card and modal heading | Space Grotesk 600 |
+
 | Primary prose subheading | Space Grotesk 600 |
 | Secondary prose subheading | Space Grotesk 500 |
+
 | Body and reader prose | Inter 400 |
 | Essential form labels and buttons | Inter 600 |
+
 | Short supporting text | Inter 400 |
 | Strong emphasis within prose | Inter 600 |
 
@@ -283,8 +330,10 @@ No runtime behaviour, successful font loading, contrast result or accessibility 
 ## Reader controls — proposed
 
 | Setting | Starting value | Proposed range | Proposed increment |
+
 | -- | -- | -- | -- |
 | Reader body size | **18px comparison — confirmed** | 16–28px | 1px |
+
 | Reader body line height | **1.7 — confirmed** | 1.5–2.0 | 0.1 |
 
 These ranges are **new proposals**, not confirmed limits. They bound the reader controls—not browser zoom, operating-system enlargement or user stylesheet overrides.
@@ -307,8 +356,10 @@ Browser zoom does not enter these calculations as an additional multiplier. Brow
 ## Editorial heading baselines — proposed
 
 | Role | Baseline before reader scaling |
+
 | -- | -- |
 | Chapter title | R3’s fluid anchors: 32 / 36 / 40 / 48px at viewport widths 320 / 640 / 1024 / 1536px |
+
 | Primary prose subheading | T1: 24px below 1024px; 28px from 1024px |
 | Secondary prose subheading | T1: 20px below 1024px; 22px from 1024px |
 
@@ -319,12 +370,16 @@ R3 and T1 remain unapproved. Reader adjustment and root enlargement may take ren
 Apply reader typography by content role:
 
 | Manuscript role | Size behaviour | Line-height behaviour |
+
 | -- | -- | -- |
 | Body paragraphs | Selected reader body size | Selected reader body line height |
+
 | Ordered/unordered list text, including nested items | Inherit reader body size without compounding by nesting level | Selected reader body line height |
 | Prose quotations and blockquotes | Inherit reader body size without an additional size multiplier | Selected reader body line height |
+
 | Inline links, emphasis and strong emphasis within those roles | Inherit the containing text size | Inherit the containing line height |
 | Chapter titles | Root-relative chapter baseline × reader scale | Proposed 1.2 |
+
 | Primary and secondary prose subheadings | Root-relative subheading baseline × reader scale | Proposed 1.3 |
 
 Do not impose a second heading-size cap that defeats reader enlargement.
@@ -409,12 +464,16 @@ The definition of “leading visible passage”, anchor representation and layou
 ## 2. Recovery rules
 
 | Resolution | Proposed behaviour |
+
 | -- | -- |
 | Exact location resolves in the same source revision | Restore automatically. |
+
 | An approved revision mapping identifies an equivalent location | Restore automatically using that mapping. Do not imply the text is unchanged. |
 | Exact location fails; section survives | Offer **Start of this section**, **Start of this chapter** and **Contents**, where each destination exists. |
+
 | Section is unavailable; chapter survives | Offer **Start of this chapter** and **Contents**. |
 | Chapter is removed or cannot be identified | Open contents with an explanation that the saved location could not be restored. Do not select another chapter automatically. |
+
 | Manuscript collection is empty or invalid | Show an unavailable-content state; do not dereference a page or fabricate recovery destinations. |
 
 For approximate recovery, state:
@@ -434,12 +493,16 @@ Only present destinations established by the current authorised manuscript inven
 ## 4. Storage states
 
 | State | Proposed behaviour |
+
 | -- | -- |
 | Saved position is valid | Resolve it using the recovery rules above. |
+
 | No saved position exists | Show contents with no claim of resumed progress. |
 | Saved position is corrupt or invalid | Explain that saved progress could not be read; offer contents and an explicit progress-only reset. Do not clear other preferences automatically. |
+
 | Storage cannot be read | Allow authorised reading using current-view memory; explain that saved progress is unavailable. |
 | Saving fails | Preserve the current-view position and explain that it has not been saved for later visits. Do not label an older stored value as updated. |
+
 | Storage later becomes available | Do not replace the current-view position automatically with an older saved position. Reconciliation behaviour requires a separate decision. |
 
 Proposed storage-failure message:
@@ -488,18 +551,25 @@ Before review, identify the exact candidate revision, selected mapping, routes/c
 ## Planned checks
 
 | Area | Check | Observable pass condition |
+
 | -- | -- | -- |
 | Heading wrapping | Inspect representative short and long headings across each proposed band and immediately around its boundaries. | No clipping, overlap or obscured content; headings remain within their confirmed size ranges. Awkward editorial breaks are recorded for Ash’s review. |
+
 | Prose wrapping | Inspect paragraphs, links, emphasis, lists and long unbroken strings. | Text stays within its container without page-level horizontal overflow; long strings do not displace neighbouring content. |
 | Measure and containers | Compare narrow screens and wide layouts. | Prose respects the preferred measure within the 768px wrapper; forms stay within 640px and standard content within 1280px. Optional wide media does not widen prose. |
+
 | Text resize | Review text enlarged to 200%. | Content and functionality remain available without clipped labels, hidden instructions or overlapping controls. |
 | Reflow | Review at a width equivalent to 320 CSS pixels, including desktop zoom where applicable. | No two-dimensional scrolling for ordinary reading and controls; any genuinely necessary exception is identified and justified. |
+
 | Text-spacing overrides | Apply line height 1.5 times font size, paragraph spacing 2 times, letter spacing 0.12 times and word spacing 0.16 times. | No loss of content or functionality. These are override-tolerance checks, not replacements for the approved typography. |
 | Narrow-screen navigation | Inspect menus, headers, footers and direct-route entry. | Controls remain reachable, labels readable and navigation operable without covering essential reading content. |
+
 | Reader controls | Inspect typography/settings controls, chapter navigation and any sticky elements. | Controls neither obscure prose nor overlap each other; keyboard focus remains visible and reachable. |
 | Forms and feedback | Inspect labels, inputs, errors, pending states and acknowledgements. | Essential instructions remain readable; controls and messages wrap without clipping. Supporting-text styling does not shrink essential content to 14px. |
+
 | Reader adjustment | Exercise each available setting and combinations at its proposed limits. | Settings remain operable; text stays readable and contained. Limits not yet selected are recorded as an unresolved prerequisite. |
 | Reading continuity | Change reader settings, viewport and orientation. | Logical reading location is preserved against the selected continuity contract; numerical page persistence alone is insufficient evidence. |
+
 | Theme preservation | Repeat representative checks in dark and existing light states. | Neither theme loses content, controls or focus visibility; no light-support removal is introduced. This does not establish colour conformance. |
 | Optional 768px exception | Compare the affected component with and without the exception. | Record the specific crowding problem and demonstrated improvement; do not adopt a site-wide breakpoint without justification. |
 
@@ -520,12 +590,16 @@ These findings remain separate from the preserved drafts. They do not amend or a
 ## T1 review findings
 
 | Finding | Classification | Impact / unresolved decision |
+
 | -- | -- | -- |
 | **T1-01 — Reader-adjustment relationship** | Major unresolved choice | Fixed 20–28px prose subheadings could become smaller than enlarged reader body text. T1 acknowledges this but does not define scaling, precedence or limits. |
+
 | **T1-02 — Chapter-title context** | Major unresolved choice | Reusing viewport-driven section sizing is compatible with R3, but does not establish whether reader chapter titles should respond to reader settings. Dedicated chapter pages and combined reading views may need different treatment. |
 | **T1-03 — Semantic mapping** | Unresolved choice, not contradiction | T1 correctly separates visual roles from heading levels. Actual levels remain dependent on the selected page, chapter and dialog structure; no semantic hierarchy is approved. |
+
 | **T1-04 — Weight availability** | Verification prerequisite | Proposed weights are internally consistent, but selected font files, loading, licensing and synthetic-weight behaviour have not been verified. Availability must not be reported as established. |
 | **T1-05 — Prose emphasis** | Minor coverage gap | T1 proposes strong emphasis but leaves italic/emphasised text and combined strong emphasis unspecified. Their source-content treatment and available font styles remain unresolved. |
+
 | **T1-06 — Form/UI typography** | Coverage gap, explicitly bounded | Weight 600 is proposed for labels and buttons, but sizes and line heights remain open. T1 cannot serve as a complete UI typography contract. |
 | **T1-07 — Spacing integration** | Existing unresolved choice | Additional heading roles do not resolve R3’s spacing before subheadings or between headings, lists and quotations. |
 
@@ -534,28 +608,38 @@ RT2 proposes responses to some reader-scaling questions; it does not establish a
 ## RT1/RT2 review findings
 
 | Finding | Classification | Impact / unresolved decision |
+
 | -- | -- | -- |
 | **RT1-01 — Heading-range exception** | New scope, explicitly disclosed | Reader scaling can exceed or fall below confirmed baseline heading ranges. The exception remains unapproved. |
+
 | **RT1-02 — Line-height control** | New scope | Adjustable 1.5–2.0 line height and 0.1 increments extend the confirmed starting comparison. |
 | **RT1-03 — Control limits** | New scope | The 16–28px range and 1px increments remain proposals, separate from browser enlargement. |
+
 | **RT1-04 — Root-relative scaling** | Major ambiguity in RT1 | RT2 supplies proposed wording to prevent double scaling or headings failing to follow root enlargement. No implementation is verified. |
 | **RT1-05 — Line-height coverage** | Unresolved choice | RT2 supplies proposed coverage for paragraphs, lists and quotations; specialised manuscript roles remain unresolved. |
+
 | **RT1-06 — Reset and continuity** | Major unresolved choice | Reset’s promised location preservation depends on the unresolved continuity contract. |
 | **RT1-07 — Storage failure and migration** | Major unresolved choice | Notification frequency, cross-tab behaviour and legacy-setting precedence remain unspecified. |
+
 | **RT1-08 — Reader chrome enlargement** | Coverage prerequisite | Exclusion from reader-specific scaling must not prevent root/browser enlargement. |
 | **RT1-09 — Measure and spread geometry** | Major unresolved choice | The changing physical width of 65ch interacts with the 768px cap, spreads, pagination and available height. |
 
 ## C1 review findings
 
 | Finding | Classification | Impact / unresolved prerequisite |
+
 | -- | -- | -- |
 | **C1-01 — Recovery screen versus saved target** | Major ambiguity | Opening contents could trigger ordinary position-saving and overwrite the unresolved target. Recovery screens and reader-selected destinations need distinct treatment. |
+
 | **C1-02 — Exact versus mapped restoration** | Major ambiguity | Automatic revision mapping requires eligibility rules distinguishing equivalent from approximate replacements. |
 | **C1-03 — Pending reflow failure** | Major coverage gap | Failed, indefinitely pending or superseded layout changes lack a defined recovery/precedence rule. |
+
 | **C1-04 — Persistence scope** | Ambiguity against RT2 | Position and typography saving may have different outcomes. Messages must distinguish partial success. |
 | **C1-05 — Corrupt progress and reset** | Unresolved choice | Choosing recovery versus replacing corrupt data and confirming progress-only reset remain undefined. |
+
 | **C1-06 — Authorisation expiry during recovery** | Major unresolved prerequisite | Pending-target retention and resumption need definition without retaining manuscript content or bypassing authorisation. |
 | **C1-07 — Source and location contract** | Major unresolved prerequisite | Stable identifiers, leading-passage selection, mappings and layout completion remain unestablished. |
+
 | **C1-08 — Privacy and deletion interaction** | Unresolved prerequisite | Local progress retention and sign-out, reader-record deletion and shared-device effects remain undecided. |
 | **C1-09 — Launch inclusion** | Unresolved scope decision | Drafting continuity behaviour does not approve its inclusion in launch. |
 
@@ -624,18 +708,25 @@ No review execution, commands, tests, implementation, publication or launch is a
 ## Outstanding decision register
 
 | ID | Decision or evidence needed |
+
 | -- | -- |
 | OPEN-01 | Responsive component transitions, navigation collapse, remaining prose spacing and intentional accumulated section padding |
+
 | OPEN-02 | Font weights/styles/loading/licensing; specialised manuscript roles and semantic hierarchy |
 | OPEN-03 | Reader control scope, limits, root-relative scaling, heading-range exception and spread interaction |
+
 | OPEN-04 | Legacy migration, partial position/settings saving, notifications, retries and cross-tab reconciliation |
 | OPEN-05 | Stable source/revision/location identifiers and leading-visible-passage selection |
+
 | OPEN-06 | Eligibility for automatic revision mapping versus reader-confirmed approximate recovery |
 | OPEN-07 | Recovery-screen persistence, failed or overlapping reflow, authorisation interruption and progress-only reset |
+
 | OPEN-08 | Local progress privacy, retention, sign-out/deletion effects and shared-device behaviour |
 | OPEN-09 | Continuity launch inclusion; drafting C1 does not resolve it |
+
 | OPEN-10 | Light-theme design and acceptance; default/system/saved-choice behaviour |
 | OPEN-11 | Exact artwork, rights, credits and placement; publication inventory and reference layout |
+
 | OPEN-12 | Browser/device coverage and criterion-specific visual, contrast, accessibility and continuity evidence |
 
 ## Related PRD and design-brief reconciliation status
@@ -690,10 +781,13 @@ Exclude website-wide auditing, provider selection, implementation, final artwork
 These revisions were identified through the preceding read-only inspections. Update timestamps identify the observed saved content; they are not immutable snapshot identifiers.
 
 | Reference | Document and revision | Observed update, UTC | Role |
+
 | -- | -- | -- | -- |
 | M-01 | [Decision register v1.3.0](<https://linear.app/lightspeedwp/document/book-website-design-and-reader-decision-register-be84aedd1a47>) | 5 November 2026, 04:17:42.867 | Confirmed design baseline, preserved candidates, findings and selected review-planning decisions. |
+
 | M-02 | [PRD v1.1.1](<https://linear.app/lightspeedwp/document/prd-this-one-time-on-acid-website-and-reading-experience-b7f8974e507e>) | 4 November 2026, 14:40:15.853 | Recorded requirements, authorisation, privacy, visibility and publication boundaries. Provisional draft. |
 | M-03 | [Design brief v1.1.1](<https://linear.app/lightspeedwp/document/design-brief-book-website-and-verified-reading-experience-26b0558529b0>) | 4 November 2026, 16:02:16.929 | WEB-D requirements, acceptance references and partial DEL-01 coverage. |
+
 | M-04 | [Author-decisions brief v1.1.1](<https://linear.app/lightspeedwp/document/book-website-brief-author-decisions-and-launch-scope-8d63b8dda8d8>) | 4 November 2026, 05:01:59.680 | Starting book brief, intended inventory, shorter-edition direction and editorial authority. |
 
 M-01 identifies the pre-insertion v1.3.0 source baseline, not the resulting register version. M-03’s S-11 reference intentionally identifies historical register v1.0.0. Preserve those historical references; consult the current register for later recording updates.
@@ -808,16 +902,22 @@ If artwork becomes necessary, identify its exact file/revision, source, placemen
 ### 7. Explicit coverage gaps
 
 | Gap | Current position |
+
 | -- | -- |
 | Nested manuscript subheadings | No explicit nested structure found in the complete proposed copies inspected for Chapters 7, 16, 17 and 19. This was not an exhaustive manuscript audit. |
+
 | Long-title stress coverage | M-06 provides a longer existing title, not a verified worst-case specimen. |
 | Heading semantics | M-07’s labels have no assigned hierarchy. Review-document headings are not manuscript specimens. |
+
 | Chapter 5 drift | Document title and update-timestamp drift remain recorded. Completed manual comparison found no differences in the complete fenced manuscript, including frontmatter and five body breaks; byte-level identity, hidden formatting, other document sections, repository parity, rendered pagination and factual accuracy remain outside that finding. |
 | Contents | Exact website-edition inventory, order and comparison revision remain unselected. |
+
 | Homepage/access copy | Existing screenshots identify captured review copy, not approved final visitor copy. Capture dates and source/deployment revisions remain unknown; no frame/component mapping is established. |
 | Rendered design | Homepage and draft-access screenshots support bounded static review. Additional reader-state representations were not found within the inspected records. Figma remains an unverified historical pointer, not a required input for this comparison. |
+
 | Continuity | Stable source/revision/location contract, mapping eligibility and recovery-state details remain unresolved. |
 | Environments | Exact viewports, browser versions, available devices and review arrangements remain to be recorded. |
+
 | Light states | Preserve existing support; corresponding comparison references and final light design remain unresolved. |
 
 ### 8. Use and approval boundary
@@ -843,12 +943,16 @@ The review scope and RT2 comparison model are selected. **The mappings below rem
 ### 1. Proposed comparison environments
 
 | Reference | Proposed coverage | Availability |
+
 | -- | -- | -- |
 | V-N | 320 and 390 CSS-pixel widths: reflow stress and representative narrow layout | Heights, devices and representations unselected |
+
 | V-M | 768 CSS-pixel width: intermediate comparison, not adoption of a site-wide breakpoint | Environment unconfirmed |
 | V-W | 1280 and 1536 CSS-pixel widths: wide layout and R3 upper anchor | Environment unconfirmed |
+
 | V-B | Immediately below, at and above R3’s proposed 640, 1024 and 1536 boundaries; fractional widths between fluid anchors | Supplementary candidate checks, not approved breakpoints |
 | B-M | Mobile Safari on iOS and mobile Chrome on Android | Exact versions, devices and access unconfirmed |
+
 | B-D | Desktop Safari, Chrome and Firefox | Exact versions, operating systems and access unconfirmed |
 | T-D/L | Dark-first comparison, followed by corresponding existing light states | Exact light-state references unpinned; preserve support |
 
@@ -857,16 +961,22 @@ Viewport width does not establish a device, browser or usable height. Record act
 ### 2. Surface and specimen matrix
 
 | Surface / specimen | Proposed viewports and browsers | Themes | Planned review methods | Missing inputs |
+
 | -- | -- | -- | -- | -- |
 | Homepage: hero, prose, reading action | V-N/M/W; B-M and B-D; V-B where R3 affects layout | T-D/L | Heading/action wrapping, hierarchy, reading order, keyboard/focus, zoom/reflow, text-spacing tolerance and contrast | Exact copy, rendered revision and artwork placeholder treatment |
+
 | Reading access: code entry, invalid/expired code, reverification | V-N/M/W; B-M and B-D | T-D/L | Labels/instructions, error association, non-colour cues, focus order/visibility, narrow-screen controls and acknowledgement clarity | Exact state designs, copy and interaction representation; provider behaviour unverified |
 | Contents | V-N/M/W; B-M and B-D | T-D/L | Title/link wrapping, hierarchy, keyboard navigation, focus and distinction between contents and protected reading | Edition inventory/order, exact design and route |
+
 | Chapter 5 complete proposed copy, M-05 | V-N/M/W plus relevant V-B; B-M and B-D | T-D/L | Sustained prose, scene breaks, measure/container relationships, zoom/reflow and text-spacing tolerance | Rendered chapter revision and permitted comparison use; source-to-render mapping |
 | Chapter 7 title/subtitle, M-06 | V-N/M/W plus fluid-anchor/boundary comparisons; B-M and B-D | T-D/L | Multi-line wrapping, title/subtitle separation and interaction with reader enlargement | Rendered specimen; not established as worst-case title |
+
 | Chapter 19 standalone labels, M-07 | V-N/M/W; B-M and B-D | T-D/L | Compare label wrapping only; assess hierarchy only after a separately identified role proposal | Semantic levels and primary/secondary visual roles unassigned |
 | RT2 typography controls and reset | V-N/M/W; B-M and B-D | T-D/L | Control reachability, labels, keyboard/focus, enlargement, heading/body distinction and reset feedback | Exact controls, specialised text roles, legacy settings and persistence notices |
+
 | C1 exact restoration | V-N/M/W, including proposed orientation/layout transitions; B-M and B-D | T-D/L | Trace expected source/location before and after adjustment/reset; distinguish exact from mapped restoration | Stable identifiers, mapping eligibility and reflow-completion contract |
 | C1 approximate recovery | V-N/M/W; B-M and B-D | T-D/L | Reader choice, truthful approximation wording, focus and preservation of unresolved saved target | Exact destinations, recovery-screen persistence and authorisation-interruption rules |
+
 | C1 unavailable storage | V-N/M/W; B-M and B-D | T-D/L | Distinguish current-view changes from saved changes; review notice/retry clarity and preservation of unrelated preferences | Storage-failure representation, partial-success rules, retry and notification decisions |
 
 **Shared representation limits:** identified homepage and empty draft-access screenshots provide partial static coverage. No additional verification, contents, manuscript-reader, settings or recovery-state screenshots were found within the bounded inspection. Asset references do not establish capture/source revisions. Screenshots cannot establish keyboard behaviour, semantics, announcements, persistence or continuity.
@@ -920,12 +1030,16 @@ These asset URLs identify inspected images, not source commits or deployed build
 ### Completed static findings
 
 | Finding | Visible evidence and comparison | Limit |
+
 | -- | -- | -- |
 | VIS-01 | Draft-access wording describes early excerpts and selected chapters, rather than the complete approved shorter website edition after verification. | Captured wording does not establish current deployed copy or actual entitlement. |
+
 | VIS-02 | Homepage/access wording associates reading entry with updates and launch news without a visible independent consent choice in those forms. | Actual subscription processing is unknown; this does not establish that newsletter enrolment occurs. |
 | VIS-03 | The draft-entry presentation does not explain the emailed-code verification step. | This is a visible communication gap, not evidence that verification is bypassed. |
+
 | VIS-04 | Both reviewed page footers link to Speaking/Workshops, Events and Media/Press, conflicting with confirmed retention without menu/footer links. | Captures do not establish current deployment, effective noindex or Google removal. |
 | VIS-05 | Primary actions visibly use pink-to-violet gradients and pale labels rather than the approved pink-fill/dark-label candidate pairing. | Exact colours and contrast were not measured. |
+
 | VIS-06 | Stylised interface heading/button lettering requires reconciliation with confirmed Space Grotesk/Inter direction. | Font identity cannot be established from these images alone; artwork exceptions do not automatically extend to interface text. |
 
 Additional observations remain bounded: unfinished process-like visitor copy is visible; the homepage email field lacks a visible persistent label in the capture; existing spacing and card arrangements do not demonstrate conformity with unapproved R3; and visible cover artwork does not establish rights or approval. Accessible naming, runtime behaviour and exact typography measurements remain unknown.
@@ -933,12 +1047,16 @@ Additional observations remain bounded: unfinished process-like visitor copy is 
 ### Available coverage and remaining gaps
 
 | Review area | Available evidence | Remaining coverage |
+
 | -- | -- | -- |
 | Homepage and access entry | SS-01 and SS-02 support static hierarchy, copy, form and action observations; SS-03 supplies another upload of the entry presentation. | No replacement images are needed for these observations. Source/deployment provenance remains unresolved. |
+
 | Verification | Empty email-entry form only. | Code entry, invalid/expired messages, successful verification and reverification were not found. |
 | Contents | Editorial and planned navigation requirements exist in [TOA-429](https://linear.app/lightspeedwp/issue/TOA-429/content-book-contents-approve-the-website-editions-contents-and)/330. | No rendered contents screen found. |
+
 | Manuscript reading | Written source/reader requirements exist; the launch image set also contains a journal article. | No manuscript-reader capture found. A journal article does not substitute for Chapter 5 prose or Chapter 7 title/subtitle. |
 | Settings and adjustments | [TOA-376](https://linear.app/lightspeedwp/issue/TOA-376/fix-ebook-contain-settings-focus-and-restore-it-on-close) explicitly records that no screenshots were supplied. | No settings dialog, reader enlargement, adjusted line height or reset representation found. |
+
 | Recovery and storage | [TOA-329](https://linear.app/lightspeedwp/issue/TOA-329/feat-ebook-add-source-anchored-reading-continuity) and preserved C1 provide written requirements/proposals. | No exact-restoration, approximate-recovery or storage-failure representation found. |
 | Narrow and light reader | Existing references include narrow About Ash presentation and visible theme controls. | Neither establishes narrow manuscript/settings layouts or existing light reader states. |
 
@@ -1018,10 +1136,13 @@ Concurrent operations must have a determinate authoritative order. The mechanism
 Challenge replacement, email-send acceptance and delivery are separate outcomes. None proves the next occurred.
 
 | Situation | Candidate behaviour |
+
 | -- | -- |
 | Replacement takes effect; sending is confirmed failed | Earlier challenges remain invalid. On explicit reader retry, create another replacement; invalidate the failed-send challenge when that replacement takes effect. Do not automatically loop. |
+
 | Replacement is confirmed; send outcome is uncertain | Keep the current challenge within its original expiry while reconciling. Report uncertainty without claiming successful sending or delivery. Do not automatically replace or extend it. |
 | Reconciliation cannot establish the send outcome | Allow an explicit reader-requested replacement, subject to unresolved abuse controls. The current challenge retains only its original validity until replacement takes effect, then becomes invalid. It may already have expired. |
+
 | Replacement outcome itself is uncertain | Do not claim which challenge is current or blindly issue further replacements. Reconcile the authoritative replacement outcome. The selected uncertain-send recovery does not settle this case. |
 
 An explicit retry is not an automatic retry. Repeating the **same logical replacement request** must not accidentally create additional challenges; a deliberate subsequent request is distinct. The mechanism for distinguishing them remains unresolved.
@@ -1059,14 +1180,19 @@ Resending, replacement creation and email delivery grant no manuscript access. V
 ## 7. Outstanding decisions and prerequisites
 
 | Area | Still unresolved |
+
 | -- | -- |
 | Timing | Option A and the proposed single creation/activation event remain unapproved. The authoritative timestamp source and failure/reconciliation mechanism require feasibility assessment. |
+
 | Concurrency | The proposed ordering outcomes remain unapproved. The mechanism for enforcing them, concurrent replacement-request handling and recovery after successful redemption but incomplete session establishment remain unresolved. |
 | Journey identity | Linked-tab identification, unavailable storage, email-address changes and isolation between journeys. |
+
 | Uncertain replacement | Reconciliation mechanism and reader recovery if the authoritative outcome cannot be established. |
 | Send reconciliation | Evidence distinguishing failure, acceptance, delivery and continuing uncertainty; when reconciliation is considered unsuccessful. |
+
 | Reader feedback | Pending, failed, expired and superseded-code messages; accessible status communication and retry actions. |
 | Abuse controls | Justified resend, attempt and rate limits; no numerical values selected. |
+
 | Feasibility and privacy | Provider support, secure challenge handling, request identity, necessary records and operational retention. |
 
 ## 8. Preservation and evidence limits
@@ -1119,7 +1245,7 @@ Preserve the existing book title and unrelated introductory copy.
 
 **Supporting copy**
 
-> A complete, self-contained shorter edition of *This one time on acid...*, free to read online. This is the website edition—not a sample chapter or the complete future long-form book.
+> A complete, self-contained shorter edition of _This one time on acid..._, free to read online. This is the website edition—not a sample chapter or the complete future long-form book.
 
 ### Navigation-only reading links
 
@@ -1165,7 +1291,7 @@ Repeated homepage entry points must use the wording appropriate to their action:
 
 **Introduction**
 
-> Read the complete, self-contained shorter website edition of *This one time on acid...* free online. Verify your email address to begin.
+> Read the complete, self-contained shorter website edition of _This one time on acid..._ free online. Verify your email address to begin.
 
 ### Email form
 
@@ -1247,10 +1373,13 @@ This action opens the separately defined newsletter journey; its exact destinati
 ### Homepage
 
 | Placement | Proposed content |
+
 | -- | -- |
 | Main reading introduction | Show the full explanation of the complete, self-contained shorter edition **once**. |
+
 | Navigation-only reading link | **Read the website edition** |
 | First standalone reading link without nearby access explanation | Add: “Verify your email to read the complete shorter website edition free online.” |
+
 | Repeated reading links within an already explained section | Use the link label only; do not repeat the full edition or verification explanation. |
 | Email form requesting a code | Show its field label, **Send a reading code** button and the form explanation below. Do not also add the navigation-link explanation. |
 
@@ -1431,12 +1560,16 @@ The competing fresh-request outcome when recovery establishes a session first re
 ## 3. Consolidated state contract
 
 | Observed state | Candidate response |
+
 | -- | -- |
 | Redemption confirmed; session establishment incomplete; secure same-journey link established | Permit secure session recovery, subject to unresolved safeguards and lifetime. Do not redeem the code again. |
+
 | Server confirms loss of the secure link between confirmed redemption and the same browser-profile verification journey—not merely temporary inability to verify that link | Require fresh email verification. Temporary inability remains uncertainty, with fresh verification available only by explicit reader choice under the separately selected uncertainty rule. |
 | Secure-link verification is temporarily unavailable or uncertain | Communicate uncertainty and allow explicit fresh verification. Do not treat uncertainty as confirmed link loss. |
+
 | Reader requests fresh verification, but the new journey is not established | The request alone does not supersede pending recovery. |
 | Fresh verification journey becomes authoritative before recovery establishes a session | Supersede pending recovery; it must not later establish a session. |
+
 | Recovery establishes an authorised session before the fresh journey becomes authoritative | Preserve that session. Treatment of the competing fresh-verification request remains unresolved. |
 | Redemption itself is uncertain | Do not apply the confirmed-redemption recovery path by assumption. Reconciliation and recovery rules remain unresolved. |
 
@@ -1457,16 +1590,22 @@ These are selected directions expressed as a consolidated candidate—not verifi
 ## 5. Outstanding decisions and prerequisites
 
 | Area | Still unresolved |
+
 | -- | -- |
 | Recovery-first race | Whether the competing fresh-verification request is cancelled, suppressed or otherwise handled when recovery establishes the matching session first. No recommendation has been selected. |
+
 | Recovery lifetime | How long confirmed redemption remains eligible for recovery; no numerical duration is selected. The ten-minute code expiry must not silently become a recovery lifetime. |
 | Secure association | Evidence and safeguards establishing the same browser-profile journey without treating the consumed code as a reusable credential. |
+
 | Authoritative transitions | How fresh-journey establishment and recovery supersession obtain a consistent outcome across concurrent requests and linked tabs. |
 | Uncertain outcomes | How to reconcile uncertain redemption, session establishment or supersession without assuming success or failure. |
+
 | Repeated requests | How retries avoid duplicate session-establishment effects and how deliberate fresh verification differs from repeated requests. |
 | Numerical controls | Attempt, retry and rate limits; none are selected here. |
+
 | Privacy and security | Necessary recovery records, retention/deletion, shared-device treatment and permitted operational access. |
 | Reader feedback | Accessible pending, unavailable, superseded, recovered and fresh-verification messages; exact wording remains unapproved. |
+
 | Feasibility | Provider support, server/session architecture and operational capability remain unverified. |
 | Delivery failure | Recovery when an authorised session exists but manuscript delivery fails remains separately unresolved. |
 
@@ -1503,12 +1642,14 @@ The review’s reference to the candidate “above” identifies its original ch
 The exact proposed PSR-02 amendment replaced this earlier table row:
 
 | Observed state | Candidate response |
+
 | -- | -- |
 | Server confirms the secure recovery link cannot be established | Require fresh email verification. |
 
 With this row, incorporated in the corrected candidate:
 
 | Observed state | Candidate response |
+
 | -- | -- |
 | Server confirms loss of the secure link between confirmed redemption and the same browser-profile verification journey—not merely temporary inability to verify that link | Require fresh email verification. Temporary inability remains uncertainty, with fresh verification available only by explicit reader choice under the separately selected uncertainty rule. |
 
@@ -1527,8 +1668,10 @@ Existing register material, historical approvals, Option A/R-B status, visitor-c
 The local **component proposal C1-R1** was accepted as a proposal baseline only. It is distinct from this register’s existing **C1 reader-continuity candidate**. Neither that acceptance nor the three selections below approve unresolved component mappings, visual exceptions or implementation-system selection.
 
 | Direction | Selected design direction | Conditions and unresolved evidence |
+
 | -- | -- | -- |
 | Waitlist action hierarchy | Treat the waitlist submit control as the form’s primary action. | Selection recorded on 9 November 2026 at 11:55 Asia/Bangkok. Exact typography, combined states, implementation mapping and validation remain unresolved. No migration from the existing button system is selected. |
+
 | Whole-card navigation | Allow whole-card navigation where a card has one destination and no conflicting nested controls. | Selection recorded on 9 November 2026 at 11:55 Asia/Bangkok. Verify actual structure before applying. Preserve a single interactive target rather than creating nested links or conflicting controls. Do not invent destinations for informational cards. |
 | Truthful form feedback | Use neutral acknowledgement rather than success wording or styling when an outcome is unverified. Use success feedback only when evidence supports the claimed outcome. | Selection recorded on 9 November 2026 at 11:56 Asia/Bangkok. Local state, navigation, a page visit or an acknowledgement response alone does not establish stored receipt, newsletter enrolment, email delivery or verified manuscript access. Exact visitor-facing wording remains unapproved. |
 
@@ -1537,10 +1680,13 @@ The local **component proposal C1-R1** was accepted as a proposal baseline only.
 The following findings come from static inspection of `lightspeedwp/ThisOneTimeOnAcidCom`, `develop` revision `84242de7857e1ec03742e20aaaf1df469f44355f`. They describe inspected source, not executed behaviour, deployed configuration or independently verified service outcomes.
 
 | Source and inspected area | Source finding | Consequence and limit |
+
 | -- | -- | -- |
 | `src/app/components/pages/book-site/BookHomePage.tsx` — `handleUnlock` | Prevents default submission, reads and lowercases the email value, routes a hardcoded special-case address to `/ebook` and other values to `/thank-you`. No request, persistence or provider-confirmation handling was observed in this handler. | Navigation does not establish receipt, enrolment, email verification or authorised reading access. The source contains a special-case navigation branch; actual route enforcement was not tested. |
+
 | `src/app/components/pages/book-site/WaitlistPage.tsx` — `handleWaitlist` | Uses the same special-case navigation; otherwise sets local `submitted` state to true. No request, persistence or provider-confirmation handling was observed in this handler. | The local submitted state does not establish enrolment. The current secondary-styled submit differs from the selected primary-action direction. |
 | `WaitlistPage.tsx` — submitted branch | Displays “You're on the list.”, promises future updates and shows a checkmark/confetti treatment. | Those outcome claims and success cues are not supported by the inspected handler evidence. Exact replacement copy and presentation require a separate proposal. |
+
 | `src/app/components/pages/book-site/ThankYouPage.tsx` | Displays “Success”, “You’re in.” and claims reading access and future updates without response verification in the inspected component. | The inspected home-form transition does not substantiate those claims. Preserve the separate requirements for verified manuscript access and optional newsletter consent. |
 | Both inspected forms | Required email-field attributes are present. The waitlist has an explicitly associated label; the home input has an accessible label attribute. | Validation was not executed. Request-loading, provider-error and double-opt-in handling were not observed in these inspected flows; behaviour elsewhere remains unverified. |
 
@@ -1553,10 +1699,13 @@ Source references:
 #### Card-structure assessment
 
 | Inspected group | Current structure | Assessment against the selected direction |
+
 | -- | -- | -- |
 | Home journal Essay, Video and Podcast cards | Each non-interactive card container contains one anchor to `/journal`, with no other nested controls observed. | Structurally eligible for consideration using the existing destination, subject to preserving one interactive target. No whole-card conversion or media-specific destination is approved. |
+
 | Home Stories, Lessons, Energy and Permission cards | Heading and paragraph only; no destination or controls observed. | Not eligible by inference. A destination would require a separate decision. |
 | Home draft-preview inner card | Text/list only; the reading button is outside that card. | Do not borrow the adjacent button’s destination. |
+
 | Waitlist informational card | Heading/list, separate from the form; no destination or controls observed. | Remains informational unless a separate purpose and destination are approved. |
 
 #### Existing work and preservation boundaries
@@ -1578,5 +1727,6 @@ The bounded static screenshot inspection recorded above is complete. Planned beh
 ## Changelog
 
 | Version | Date | Change |
+
 | -- | -- | -- |
 | 1.9.0 | 9 November 2026 — Asia/Bangkok | Recorded Ash’s selected primary waitlist-action, conditional whole-card navigation and evidence-based form-feedback directions, separately from proposal-only component acceptance and register candidate C1. Added bounded revision-specific card and form-handler findings, source links, overlap boundaries and evidence limits. Preserved existing revision notes, candidate states, verified-access and consent requirements. Added this bottom changelog. No implementation, testing, Figma edits, publication or launch authorised. |

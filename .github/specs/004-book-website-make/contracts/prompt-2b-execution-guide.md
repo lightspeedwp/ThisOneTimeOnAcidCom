@@ -64,20 +64,19 @@ Design the complete navigation component with all interactive states (default, h
 └─────────────────────────────────────────┘
 ```text
 
-### 3. Tablet Design (768-1023px)
-
-**Layout**:
+```text
+```text
 - Same as desktop but with potential wrapping
-- If space is constrained, links may wrap to second line
-- Similar styling and spacing
-
+```text
+```text
+```text
 **States**:
-- Same as desktop (default, hover, active)
-
+```text
+```text
 **Typography**:
-- Font: Inter
+```text
 - Weight: 400 (default), 600 (active)
-- Size: 16px (or slightly smaller if space needed)
+```text
 
 **Notes**:
 - No hamburger menu needed at tablet width
@@ -117,45 +116,53 @@ Design the complete navigation component with all interactive states (default, h
 **Example Visuals**:
 ```text
 CLOSED:                    OPEN:
-┌─────────────────────┐   ┌─────────────────────────┐
+```text
 │              [≡]    │   │ ✕                       │
-│                     │   │                         │
+```text
 │                     │   │ Home                    │
-│                     │   │ About                   │
-│                     │   │ Book                    │
+```text
+```text
 │                     │   │ Contact                 │
 │                     │   │                         │
 └─────────────────────┘   └─────────────────────────┘
-                          (semi-transparent backdrop behind)
+```text
 ```text
 
----
+```text
+```text
+```text
 
-## Design Specifications
+```text
 
-### Color Palette (Approved)
-
-| Property | Light Theme | Dark Theme |
 | ---------- | ------------- | ----------- |
 | Primary Text | #0B0B10 | #F6F2EB |
+
 | Accent (hover/active) | #FF3AAE | #FF3AAE |
-| Backdrop Overlay | rgba(0,0,0,0.5) | rgba(0,0,0,0.7) |
+
+```text
+
 
 ### Responsive Breakpoints
 
+
 | Breakpoint | Width Range | Layout | Behavior |
+
 | ----------- | ------------- | -------- | ---------- |
 | Desktop | ≥1024px | Horizontal menu | All links visible |
+
 | Tablet | 768-1023px | Horizontal menu | All links visible |
 | Mobile | <768px | Hamburger + drawer | Links hidden until toggled |
 
 ### Typography
 
 | Element | Font | Weight | Size | Color |
+
 | --------- | ------ | -------- | ------ | ------- |
 | Nav Link (default) | Inter | 400 | 16px | Primary |
+
 | Nav Link (hover) | Inter | 400 | 16px | Accent + underline |
 | Nav Link (active) | Inter | 600 | 16px | Accent |
+
 | Hamburger Icon | — | — | 24px | Primary |
 
 ---
@@ -212,10 +219,9 @@ Claude receives the design baseline and navigation specification, then produces 
 
 **Example Input Prompt**:
 ```txt
-# Design Navigation Component — Prompt 2B
-
-Create a detailed design specification for the navigation component with:
-
+```text
+```text
+```text
 ## Requirements
 1. Display 4 menu items: Home, About, Book, Contact
 2. Support 3 responsive breakpoints:
@@ -251,41 +257,53 @@ Claude produces:
 
 1. **Component Layout Specifications** (for each breakpoint)
    ```markdown
-   ### Desktop Navigation (≥1024px)
+```text
    - Layout: Flexbox, flex-direction: row, justify-content: space-between
-   - Items: 4 horizontal items in one row
+```markdown
    - Spacing: gap: 2rem
    - Item styling: 16px Inter, medium weight
-   - States: Hover (pink accent + underline), active (pink accent + bold), focus (outline)
-
-   ### Tablet Navigation (768–1023px)
-   - Layout: Flexbox with wrapping
+```text
+```text
+```text
    - Items: 4 items, may wrap to 2 rows
-   - Spacing: gap: 1.5rem
-   - Item styling: Same as desktop
-
-   ### Mobile Navigation (<768px)
+```text
+```text
+```text
    - Hamburger button: 24×24px, top-right
    - Drawer: Overlay from left, 80–90% width
-   - Animation: Slide-in 0.3s ease
+```text
    - Items: Stacked vertically, full-width
    - Font: 16–18px Inter, medium weight (larger for touch)
-   ```
-
+   ```text
+   ```text
 2. **Component State Matrix**
-   ```markdown
-   | Component | State | Appearance | Transition |
-   |-----------|-------|-----------|-----------|
-   | Navigation Item | Default | Text: dark/cream, no background | — |
-   | Navigation Item | Hover | Text: pink (#FF3AAE), underline | 0.2s ease |
-   | Navigation Item | Active | Text: pink + bold (600) | Instant |
-   | Navigation Item | Focus | Outline: 2px pink | Instant |
-   | Mobile Drawer | Closed | Hidden, off-screen | — |
-   | Mobile Drawer | Open | Visible, left-aligned | 0.3s slide-in |
-   ```
+```text
+| Component | State | Appearance | Transition |
 
+```text
+```text
+```text
+
+```text
+```text
+
+
+
+
+```text
+```text
+
+
+
+
+
+
+
+
+
+```text
 3. **Design Token Mappings**
-   ```markdown
+```text
    ### Color Mappings
    - Text: --color-primary-text-dark or --color-primary-text-light
    - Accent (hover/active): --color-accent-pink (#FF3AAE)
@@ -301,10 +319,9 @@ Claude produces:
    - Tablet gap: 1.5rem
    - Mobile item padding: 1rem 1.5rem
    - Drawer padding: 1.5rem
-   ```
-
+```text
 4. **Component Interface / Props**
-   ```typescript
+```text
    interface NavigationProps {
      items: NavigationItem[];
      currentRoute: string;
@@ -318,10 +335,9 @@ Claude produces:
      route: string;        // "/", "/about", "/book", "/contact"
      external?: boolean;   // false (all internal routes)
    }
-   ```
-
+```text
 5. **Accessibility Specification**
-   ```markdown
+```text
    ### Keyboard Navigation
    - Tab moves focus through navigation items
    - Shift+Tab moves focus backward
@@ -348,8 +364,7 @@ Claude produces:
    - Hover state: Pink text + underline (not color alone)
    - Focus state: 2px outline (visible in greyscale)
    - Active state: Pink text + bold weight (600)
-   ```
-
+```text
 ### Validation Criteria
 
 Claude output is VALID when:
