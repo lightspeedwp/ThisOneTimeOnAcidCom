@@ -18,7 +18,7 @@
 }
 
 .dark .podcasts-archive__header {
-  background: rgb(15 15 15 / 50%);
+  background: var(--rgb-atomic-black-50);
 }
 
 .podcasts-archive__count {
@@ -193,7 +193,7 @@
 }
 
 .dark .podcast-detail__header {
-  background: rgb(15 15 15 / 50%);
+  background: var(--rgb-atomic-black-50);
 }
 
 .podcast-detail__cover {

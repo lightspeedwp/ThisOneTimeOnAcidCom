@@ -27,7 +27,7 @@
 }
 
 .dark .about-dropdown {
-  background: rgb(15 15 15 / 94%);
+  background: var(--rgb-atomic-black-94);
   border-color: rgb(246 242 235 / 10%);
   box-shadow: 0 var(--spacing-sm) var(--spacing-xl) rgb(11 11 16 / 50%), 0 0 1px rgb(246 242 235 / 6%);
 }
@@ -159,7 +159,7 @@
 }
 
 .dark .about-dropdown__dot {
-  background: rgb(15 15 15 / 90%);
+  background: var(--rgb-atomic-black-90);
 }
 
 .about-dropdown__dot-icon {
