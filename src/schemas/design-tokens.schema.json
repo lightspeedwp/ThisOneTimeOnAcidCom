@@ -140,7 +140,7 @@
   "definitions": {
     "colorToken": {
       "type": "object",
-      "description": "Color token with preset triplet pattern + WCAG + exceptions",
+      "description": "Color token with preset triplet pattern + WCAG + exceptions + derived variants",
       "properties": {
         "name": {
           "type": "string",
@@ -167,16 +167,49 @@
         },
         "category": {
           "type": "string",
-          "enum": ["palette", "semantic", "state", "custom"],
-          "description": "Token category: palette (immutable), semantic (purpose-driven), state (hover/active), custom (exceptions)"
+          "enum": ["palette", "semantic", "state", "opacity-variant", "custom"],
+          "description": "Token category: palette (immutable), semantic (purpose-driven), state (hover/active), opacity-variant (Phase 2), custom (exceptions)"
         },
         "usage": {
           "type": "string",
           "description": "Intended usage context (e.g., 'primary CTA color', 'text on dark background')"
         },
+        "theme": {
+          "type": "string",
+          "enum": ["dark", "light"],
+          "description": "Theme this token is for (dark or light)"
+        },
         "light_theme_equivalent": {
           "type": ["string", "null"],
           "description": "Reference to light theme variant (if applicable)"
+        },
+        "dark_theme_equivalent": {
+          "type": ["string", "null"],
+          "description": "Reference to dark theme variant (reciprocal link)"
+        },
+        "parent_slug": {
+          "type": ["string", "null"],
+          "description": "Parent token this is derived from (for variants)"
+        },
+        "relationship": {
+          "type": "string",
+          "enum": ["base", "parent-variant", "parent-opacity", "sibling-theme"],
+          "description": "Relationship type: base (no parent), parent-variant (hover/active/disabled), parent-opacity (Phase 2), sibling-theme (light/dark pair)"
+        },
+        "variant_type": {
+          "type": "string",
+          "enum": ["hover", "active", "focus", "disabled"],
+          "description": "If a variant, what type of variant"
+        },
+        "derivation": {
+          "type": "string",
+          "description": "How this token is derived (e.g., 'lighten(base, -10%)', 'identity')"
+        },
+        "opacity_level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99,
+          "description": "If opacity variant, the opacity percentage"
         },
         "contrast_white": {
           "type": "number",
@@ -194,9 +227,27 @@
           "type": ["integer", "null"],
           "enum": [1, 2, 3],
           "description": "If this token is an exception, which phase? (null = no exception)"
+        },
+        "exception_reason": {
+          "type": ["string", "null"],
+          "description": "Why this exception exists"
+        },
+        "exception_approved_by": {
+          "type": ["string", "null"],
+          "description": "Who approved this exception"
+        },
+        "exception_approved_at": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "When this exception was approved"
         }
       },
-      "required": ["name", "slug", "value", "rgb", "category", "usage", "wcag_level"]
+      "required": ["name", "slug", "value", "rgb", "category", "usage", "wcag_level"],
+      "conditionalRequired": {
+        "if_variant": ["parent_slug", "variant_type", "derivation"],
+        "if_opacity_variant": ["parent_slug", "opacity_level", "exception_phase"],
+        "if_theme_specific": ["theme"]
+      }
     },
     "spacingToken": {
       "type": "object",
