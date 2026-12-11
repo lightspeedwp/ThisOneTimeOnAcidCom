@@ -8,11 +8,11 @@
      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
   
   /* Primary backgrounds - Soft neon-tinted pastels */
-  --color-atomic-black: #FFFBFE; /* Soft pink tint */
-  --color-dark-charcoal: #FFF5FC; /* Light pink blush */
+  --color-atomic-black: var(--color-warm-cream)BFE; /* Soft pink tint */
+  --color-dark-charcoal: var(--color-warm-cream)5FC; /* Light pink blush */
   --color-dark-panel: #F0F8FF; /* Soft cyan tint */
-  --color-surface-base: #FFFBFE;
-  --color-surface-elevated: #FFF5FC;
+  --color-surface-base: var(--color-warm-cream)BFE;
+  --color-surface-elevated: var(--color-warm-cream)5FC;
   --color-surface-hover: #FFE8F7; /* Pink on hover */
   
   /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -62,7 +62,7 @@
      NEUTRAL PALETTE - Colorful neutrals with neon tints
      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
   
-  --color-gray-50: #FFF5FC;
+  --color-gray-50: var(--color-warm-cream)5FC;
   --color-gray-100: #FFE8F7;
   --color-gray-200: #FFD0EE;
   --color-gray-300: #FFB8E5;
@@ -75,8 +75,8 @@
   
   /* White and Black constants */
   --color-white: #000; /* Inverted for light mode */
-  --color-black: #FFFBFE; /* Inverted for light mode */
-  --color-atomic-black: #FFFBFE;
+  --color-black: var(--color-warm-cream)BFE; /* Inverted for light mode */
+  --color-atomic-black: var(--color-warm-cream)BFE;
   
   /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
      BORDERS & DIVIDERS - Colorful neon accents
@@ -100,7 +100,7 @@
      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
   
   /* Page background: Warm cream for comfortable reading */
-  --ebook-page-bg: #FFFBF7;
+  --ebook-page-bg: var(--color-warm-cream)BF7;
   
   /* Body text: Deep charcoal (16.1:1 on cream = AAA) */
   --ebook-text-primary: #2A1A2A;
@@ -124,7 +124,7 @@
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 :root[data-theme="light"] body {
-  background: linear-gradient(135deg, #FFFBFE 0%, #FFF5FC 50%, #F0F8FF 100%);
+  background: linear-gradient(135deg, var(--color-warm-cream)BFE 0%, var(--color-warm-cream)5FC 50%, #F0F8FF 100%);
   color: #2A1A2A;
 }
 
@@ -184,7 +184,7 @@
 
 :root[data-theme="light"] .button--primary {
   background: linear-gradient(135deg, #E0007A, #6200DD);
-  color: #FFF;
+  color: var(--color-warm-cream);
   border: none;
   box-shadow: 0 var(--spacing-xs) var(--font-size-xs) rgb(224 0 122 / 25%);
 }
@@ -196,7 +196,7 @@
 }
 
 :root[data-theme="light"] .button--secondary {
-  background: linear-gradient(135deg, #FFE8F7, #FFF);
+  background: linear-gradient(135deg, #FFE8F7, var(--color-warm-cream));
   color: #E0007A;
   border: 2px solid #FFD0EE;
 }
@@ -226,7 +226,7 @@
 
 :root[data-theme="light"] .button--outline:hover {
   background: linear-gradient(135deg, #E0007A, #6200DD);
-  color: #FFF;
+  color: var(--color-warm-cream);
   box-shadow: 0 var(--spacing-xs) var(--font-size-xs) rgb(224 0 122 / 30%);
 }
 
@@ -261,7 +261,7 @@
 :root[data-theme="light"] input,
 :root[data-theme="light"] textarea,
 :root[data-theme="light"] select {
-  background: linear-gradient(135deg, #FFF, #FFF5FC);
+  background: linear-gradient(135deg, var(--color-warm-cream), var(--color-warm-cream)5FC);
   border: 2px solid #FFD0EE;
   color: #2A1A2A;
 }
@@ -271,7 +271,7 @@
 :root[data-theme="light"] select:focus {
   border-color: #E0007A;
   box-shadow: 0 0 0 3px rgb(224 0 122 / 20%);
-  background: #FFF;
+  background: var(--color-warm-cream);
 }
 
 :root[data-theme="light"] input::placeholder,
@@ -292,7 +292,7 @@
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 :root[data-theme="light"] .card {
-  background: linear-gradient(135deg, #FFF, #FFF5FC);
+  background: linear-gradient(135deg, var(--color-warm-cream), var(--color-warm-cream)5FC);
   border: 2px solid #FFD0EE;
   color: #2A1A2A;
   box-shadow: 0 2px var(--spacing-sm) rgb(224 0 122 / 12%);
@@ -302,7 +302,7 @@
   border-color: #E0007A;
   box-shadow: 0 var(--spacing-sm) var(--font-size-xl) rgb(224 0 122 / 25%);
   transform: translateY(-2px);
-  background: linear-gradient(135deg, #FFF, #FFE8F7);
+  background: linear-gradient(135deg, var(--color-warm-cream), #FFE8F7);
 }
 
 :root[data-theme="light"] .card__title {
@@ -337,7 +337,7 @@
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 :root[data-theme="light"] .footer {
-  background: linear-gradient(135deg, #FFF5FC 0%, #F0F8FF 100%);
+  background: linear-gradient(135deg, var(--color-warm-cream)5FC 0%, #F0F8FF 100%);
   border-top: 2px solid #FFD0EE;
   color: #5A4A5A;
 }
@@ -443,7 +443,7 @@
 
 :root[data-theme="light"] ::selection {
   background-color: #D4008C;
-  color: #FFF;
+  color: var(--color-warm-cream);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -475,14 +475,14 @@
 :root[data-theme="light"] .badge--primary,
 :root[data-theme="light"] .tag--primary {
   background-color: #D4008C;
-  color: #FFF;
+  color: var(--color-warm-cream);
   border-color: #D4008C;
 }
 
 :root[data-theme="light"] .badge--secondary,
 :root[data-theme="light"] .tag--secondary {
   background-color: #50C;
-  color: #FFF;
+  color: var(--color-warm-cream);
   border-color: #50C;
 }
 
@@ -503,7 +503,7 @@
 }
 
 :root[data-theme="light"] .alert--warning {
-  background-color: #FFF8E6;
+  background-color: var(--color-warm-cream)8E6;
   border-color: #8C7A00;
   color: #6B5A00;
 }

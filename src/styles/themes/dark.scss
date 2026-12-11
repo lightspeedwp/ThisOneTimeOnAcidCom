@@ -17,16 +17,16 @@
      TEXT COLORS - High Contrast for Readability
      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
   
-  /* Primary text: #F6F2EB = 14.8:1 contrast (AAA) */
-  --color-text-light: #F6F2EB;
-  --color-text-primary: #FFF;
+  /* Primary text: var(--color-warm-cream) = 14.8:1 contrast (AAA) */
+  --color-text-light: var(--color-warm-cream);
+  --color-text-primary: var(--color-warm-cream);
   
-  /* Secondary text: #CFC7BB = 10.2:1 contrast (AAA) */
-  --color-text-muted: #CFC7BB;
+  /* Secondary text: var(--color-warm-tan) = 10.2:1 contrast (AAA) */
+  --color-text-muted: var(--color-warm-tan);
   --color-text-secondary: #AAA;
   
-  /* Tertiary text: #9C9488 = 6.5:1 contrast (AA large, near AAA) */
-  --color-text-fine: #9C9488;
+  /* Tertiary text: var(--color-warm-brown) = 6.5:1 contrast (AA large, near AAA) */
+  --color-text-fine: var(--color-warm-brown);
   
   /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
      NEON ACCENT COLORS - Full Brightness for Dark Mode
@@ -72,7 +72,7 @@
   --color-gray-900: #F5F5F5;
   
   /* White and Black constants */
-  --color-white: #FFF; /* Pure white for text in dark mode */
+  --color-white: var(--color-warm-cream); /* Pure white for text in dark mode */
   --color-black: #000; /* Pure black */
   --color-atomic-black: #0F0F0F;
   
@@ -104,7 +104,7 @@
   --ebook-text-primary: #F0F0F0;
   
   /* Headings: Pure white for maximum contrast */
-  --ebook-text-heading: #FFF;
+  --ebook-text-heading: var(--color-warm-cream);
   
   /* Secondary text: #E0E0E0 (8.7:1 = AAA) */
   --ebook-text-secondary: #E0E0E0;
@@ -186,7 +186,7 @@ body.dark .footer__link:hover {
 .dark .button,
 body.dark .button {
   background-color: #1A1A1A;
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
   border: 1px solid #333;
 }
 
@@ -199,7 +199,7 @@ body.dark .button:hover {
 .dark .button--primary,
 body.dark .button--primary {
   background: linear-gradient(135deg, #FF3AAE 0%, #8A63FF 100%);
-  color: #FFF;
+  color: var(--color-warm-cream);
   border: none;
 }
 
@@ -212,7 +212,7 @@ body.dark .button--primary:hover {
 .dark .button--secondary,
 body.dark .button--secondary {
   background: transparent;
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
   border: 1px solid #333;
 }
 
@@ -240,14 +240,14 @@ body.dark .button--ghost:hover {
 .dark .button--outline,
 body.dark .button--outline {
   background: transparent;
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
   border: 2px solid #FF3AAE;
 }
 
 .dark .button--outline:hover,
 body.dark .button--outline:hover {
   background: #FF3AAE;
-  color: #FFF;
+  color: var(--color-warm-cream);
   box-shadow: 0 0 var(--font-size-xl) rgb(255 58 174 / 40%);
 }
 
@@ -274,7 +274,7 @@ body.dark .button--outline:disabled {
 body.dark .card {
   background-color: #1A1A1A;
   border: 1px solid #333;
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
 }
 
 .dark .card:hover,
@@ -285,12 +285,12 @@ body.dark .card:hover {
 
 .dark .card__title,
 body.dark .card__title {
-  color: #FFF;
+  color: var(--color-warm-cream);
 }
 
 .dark .card__description,
 body.dark .card__description {
-  color: #CFC7BB;
+  color: var(--color-warm-tan);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -305,7 +305,7 @@ body.dark textarea,
 body.dark select {
   background-color: #1A1A1A;
   border: 1px solid #333;
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
 }
 
 .dark input:focus,
@@ -322,7 +322,7 @@ body.dark select:focus {
 .dark textarea::placeholder,
 body.dark input::placeholder,
 body.dark textarea::placeholder {
-  color: #9C9488;
+  color: var(--color-warm-brown);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -349,7 +349,7 @@ body.dark pre,
 body.dark code {
   background-color: #12121A;
   border: 1px solid #333;
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -364,14 +364,14 @@ body.dark table {
 .dark th,
 body.dark th {
   background-color: #1A1A1A;
-  color: #FFF;
+  color: var(--color-warm-cream);
   border-color: #333;
 }
 
 .dark td,
 body.dark td {
   border-color: #333;
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
 }
 
 .dark tr:hover,
@@ -412,7 +412,7 @@ body.dark ::-webkit-scrollbar-thumb:hover {
 .dark ::selection,
 body.dark ::selection {
   background-color: #FF3AAE;
-  color: #FFF;
+  color: var(--color-warm-cream);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -441,7 +441,7 @@ body.dark .modal__backdrop {
 body.dark .badge,
 body.dark .tag {
   background-color: #242424;
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
   border: 1px solid #333;
 }
 
@@ -450,7 +450,7 @@ body.dark .tag {
 body.dark .badge--primary,
 body.dark .tag--primary {
   background-color: #FF3AAE;
-  color: #FFF;
+  color: var(--color-warm-cream);
   border-color: #FF3AAE;
 }
 
@@ -459,7 +459,7 @@ body.dark .tag--primary {
 body.dark .badge--secondary,
 body.dark .tag--secondary {
   background-color: #8A63FF;
-  color: #FFF;
+  color: var(--color-warm-cream);
   border-color: #8A63FF;
 }
 
@@ -471,7 +471,7 @@ body.dark .tag--secondary {
 body.dark .alert {
   background-color: #1A1A1A;
   border: 1px solid #333;
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
 }
 
 .dark .alert--success,
@@ -510,7 +510,7 @@ body.dark .alert--info {
 body.dark blockquote {
   border-left: var(--spacing-xs) solid #FF3AAE;
   background-color: #1A1A1A;
-  color: #CFC7BB;
+  color: var(--color-warm-tan);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -529,7 +529,7 @@ body.dark h3,
 body.dark h4,
 body.dark h5,
 body.dark h6 {
-  color: #FFF;
+  color: var(--color-warm-cream);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -540,7 +540,7 @@ body.dark h6 {
 .dark ol,
 body.dark ul,
 body.dark ol {
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
 }
 
 .dark ul li::marker,
@@ -555,18 +555,18 @@ body.dark ol li::marker {
 
 .dark dl,
 body.dark dl {
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
 }
 
 .dark dt,
 body.dark dt {
-  color: #FFF;
+  color: var(--color-warm-cream);
   font-weight: 600;
 }
 
 .dark dd,
 body.dark dd {
-  color: #CFC7BB;
+  color: var(--color-warm-tan);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -577,7 +577,7 @@ body.dark dd {
 .dark b,
 body.dark strong,
 body.dark b {
-  color: #FFF;
+  color: var(--color-warm-cream);
   font-weight: 700;
 }
 
@@ -618,12 +618,12 @@ body.dark hr.neon-divider {
 
 .dark .breadcrumbs,
 body.dark .breadcrumbs {
-  color: #CFC7BB;
+  color: var(--color-warm-tan);
 }
 
 .dark .breadcrumbs__link,
 body.dark .breadcrumbs__link {
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
 }
 
 .dark .breadcrumbs__link:hover,
@@ -633,7 +633,7 @@ body.dark .breadcrumbs__link:hover {
 
 .dark .breadcrumbs__separator,
 body.dark .breadcrumbs__separator {
-  color: #9C9488;
+  color: var(--color-warm-brown);
 }
 
 .dark .breadcrumbs__current,
@@ -647,14 +647,14 @@ body.dark .breadcrumbs__current {
 
 .dark .pagination,
 body.dark .pagination {
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
 }
 
 .dark .pagination__link,
 body.dark .pagination__link {
   background-color: #1A1A1A;
   border: 1px solid #333;
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
 }
 
 .dark .pagination__link:hover,
@@ -669,7 +669,7 @@ body.dark .pagination__link:hover {
 body.dark .pagination__link--active {
   background: linear-gradient(135deg, #FF3AAE 0%, #8A63FF 100%);
   border-color: #FF3AAE;
-  color: #FFF;
+  color: var(--color-warm-cream);
   box-shadow: 0 0 var(--spacing-md) rgb(255 58 174 / 50%);
 }
 
@@ -699,12 +699,12 @@ body.dark .tabs__button {
   background-color: transparent;
   border: none;
   border-bottom: 3px solid transparent;
-  color: #CFC7BB;
+  color: var(--color-warm-tan);
 }
 
 .dark .tabs__button:hover,
 body.dark .tabs__button:hover {
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
   border-bottom-color: rgb(255 58 174 / 30%);
 }
 
@@ -719,7 +719,7 @@ body.dark .tabs__button--active {
 body.dark .tabs__panel {
   background-color: #1A1A1A;
   border: 1px solid #333;
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -739,7 +739,7 @@ body.dark .accordion__item {
 .dark .accordion__header,
 body.dark .accordion__header {
   background-color: #1A1A1A;
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
   border: none;
 }
 
@@ -758,7 +758,7 @@ body.dark .accordion__header--active {
 
 .dark .accordion__icon,
 body.dark .accordion__icon {
-  color: #CFC7BB;
+  color: var(--color-warm-tan);
 }
 
 .dark .accordion__header--active .accordion__icon,
@@ -769,7 +769,7 @@ body.dark .accordion__header--active .accordion__icon {
 .dark .accordion__content,
 body.dark .accordion__content {
   background-color: #0F0F0F;
-  color: #CFC7BB;
+  color: var(--color-warm-tan);
   border-top: 1px solid #333;
 }
 
@@ -781,7 +781,7 @@ body.dark .accordion__content {
 body.dark .tooltip {
   background-color: #0F0F0F;
   border: 1px solid #FF3AAE;
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
   box-shadow: 0 var(--spacing-xs) var(--font-size-xs) rgb(0 0 0 / 80%), 0 0 var(--spacing-sm) rgb(255 58 174 / 30%);
 }
 
@@ -803,7 +803,7 @@ body.dark .dropdown {
 
 .dark .dropdown__item,
 body.dark .dropdown__item {
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
   border-bottom: 1px solid #222;
 }
 
@@ -861,7 +861,7 @@ body.dark .progress__bar--error {
 
 .dark .progress__label,
 body.dark .progress__label {
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -911,12 +911,12 @@ body.dark .search {
 body.dark .search__input {
   background-color: transparent;
   border: none;
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
 }
 
 .dark .search__input::placeholder,
 body.dark .search__input::placeholder {
-  color: #9C9488;
+  color: var(--color-warm-brown);
 }
 
 .dark .search__input:focus,
@@ -933,7 +933,7 @@ body.dark .search:focus-within {
 .dark .search__button,
 body.dark .search__button {
   background-color: transparent;
-  color: #CFC7BB;
+  color: var(--color-warm-tan);
   border: none;
 }
 
@@ -950,7 +950,7 @@ body.dark .search__button:hover {
 body.dark .filter {
   background-color: #1A1A1A;
   border: 1px solid #333;
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
 }
 
 .dark .filter:hover,
@@ -963,7 +963,7 @@ body.dark .filter:hover {
 body.dark .filter--active {
   background: linear-gradient(135deg, #FF3AAE 0%, #8A63FF 100%);
   border-color: #FF3AAE;
-  color: #FFF;
+  color: var(--color-warm-cream);
   box-shadow: 0 0 var(--font-size-xs) rgb(255 58 174 / 40%);
 }
 
@@ -975,12 +975,12 @@ body.dark .filter--active {
 body.dark .chip {
   background-color: #242424;
   border: 1px solid #333;
-  color: #F6F2EB;
+  color: var(--color-warm-cream);
 }
 
 .dark .chip__close,
 body.dark .chip__close {
-  color: #CFC7BB;
+  color: var(--color-warm-tan);
 }
 
 .dark .chip__close:hover,
@@ -1006,7 +1006,7 @@ body.dark .switch--checked {
 
 .dark .switch__thumb,
 body.dark .switch__thumb {
-  background-color: #FFF;
+  background-color: var(--color-warm-cream);
   box-shadow: 0 2px var(--spacing-xs) rgb(0 0 0 / 50%);
 }
 
