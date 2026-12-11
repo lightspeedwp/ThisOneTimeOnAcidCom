@@ -10,7 +10,7 @@ import {
   getToken,
   clearToken,
   hasToken,
-} from '../lib/auth-storage';
+} from '../../../src/app/admin/lib/auth-storage';
 
 describe('Auth Storage', () => {
   const TEST_TOKEN = 'test-bearer-token-abc123==';

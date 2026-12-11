@@ -16,8 +16,8 @@
 
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { MetadataPreview } from '../MetadataPreview';
-import { type MediaAssetCatalogue } from '../../lib/media-api-client';
+import { MetadataPreview } from '../../../src/app/admin/components/MetadataPreview';
+import { type MediaAssetCatalogue } from '../../../src/app/admin/lib/media-api-client';
 
 describe('MetadataPreview', () => {
   const mockAsset: MediaAssetCatalogue = {

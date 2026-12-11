@@ -1,4 +1,4 @@
-import { findPageForPosition, positionForPage, readSavedPosition, savePosition } from './ebookPreferences';
+import { findPageForPosition, positionForPage, readSavedPosition, savePosition } from '../../src/app/utils/ebookPreferences';
 
 function storage(): Storage {
   var values: Record<string, string> = {};
