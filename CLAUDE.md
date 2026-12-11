@@ -13,23 +13,237 @@ work in this session
 
 **Primary Reference:** Read these before CSS/design token work:
 
-1. **[DESIGN-SYSTEM-GUIDELINES.md](/.github/specs/DESIGN-SYSTEM-GUIDELINES.md)** (Master Reference)
+1. **[DESIGN-SYSTEM-GUIDELINES.md](/.github/docs/design-system/DESIGN-SYSTEM-GUIDELINES.md)** (Master Reference)
    - Unified naming convention across SCSS, CSS, JS/TS, JSON, Markdown
    - 180+ tokens organized by 8 categories
    - Usage patterns for all file types
    - Enforcement rules & validation
 
-2. **[DESIGN-TOKEN-INVENTORY.md](/.github/specs/DESIGN-TOKEN-INVENTORY.md)** (Complete Catalog)
+2. **[DESIGN-TOKEN-INVENTORY.md](/.github/docs/design-system/DESIGN-TOKEN-INVENTORY.md)** (Complete Catalog)
    - All 180+ tokens with RGB values
    - Quick reference by category
    - WCAG compliance notes
 
-3. **[DESIGN-SYSTEM-MIGRATION-ROADMAP.md](/.github/specs/DESIGN-SYSTEM-MIGRATION-ROADMAP.md)** (Timeline)
+3. **[DESIGN-SYSTEM-MIGRATION-ROADMAP.md](/.github/specs/008-css-migration-phase2/DESIGN-SYSTEM-MIGRATION-ROADMAP.md)** (Timeline)
    - Specs 008/009/010 consolidated roadmap
    - Locked decisions & success metrics
    - Implementation dependencies
 
 **Key Principle:** Always use design tokens or CSS variable names in all files (SCSS, CSS, JS/TS, JSON, Markdown). Never hardcode colors, spacing, or typography values.
+
+---
+
+## 📊 Specification Catalog Maintenance
+
+**Purpose:** Keep [.github/specs/CATALOG.md](./.github/specs/CATALOG.md) as the **single source of truth** for all 19 specifications, their status, dependencies, and next actions.
+
+**Key Principle:** Specification sprawl is the enemy. Without active maintenance, duplicate specs accumulate, blocking decisions pile up, and developers don't know which spec to implement. This catalog prevents that.
+
+### When to Update
+
+1. **Monthly Sync (1st of each month)** — Refresh status across all active specs
+2. **After Status Changes** — Spec phase completes, decision locks, or new duplicate discovered
+3. **Before Q Planning** — Align roadmap with current spec state
+4. **On Annual Review (Jan 1)** — Deep audit to consolidate duplicates and retire stale specs
+
+### How to Update (Systematic Process)
+
+1. **Status Check** — Read first 50 lines of each active spec.md for current phase
+2. **% Complete Calculation** — Count tasks completed vs. total (from tasks.md if available)
+3. **Dependencies Review** — Verify blocking dependencies are still correct
+4. **Parallelization Analysis** — Identify any new parallel-safe specs
+5. **Update Matrix** — Refresh status matrix rows with new data
+6. **Identify Blockers** — Flag any specs stalled >60 days without decision
+7. **Commit** — `git commit -m "chore: update CATALOG.md spec status (monthly sync)"`
+
+### Key Responsibilities
+
+- **Catalog is owned by:** Ash Shaw (ashley@lightspeedwp.agency)
+- **Updates can be made by:** Any developer/agent working on specs
+- **Can be read by:** Everyone (reference-only; no permissions needed)
+- **Breaking changes require:** Owner decision + amendment to DECISIONS-ROADMAP.md
+
+### File Organization Rule
+
+**`.github/specs/` root contains ONLY:**
+- `CATALOG.md` ← This file (source of truth)
+
+**Everything else in subfolders:**
+- Specification folders: `001-repo-governance-layout-and-agentic-workflows/`, `002-media-library/`, etc.
+- Governance decisions: `001-repo-governance/decisions/` ← DECISIONS-ROADMAP.md, etc.
+- Governance handoff: `001-repo-governance/handoff/` ← HANDOFF-SPEC-001-TO-NEXT.md, etc.
+- CSS migration reference: `008-css-migration/` ← DESIGN-SYSTEM-MIGRATION-ROADMAP.md
+
+**Design system docs (`.github/docs/design-system/`):**
+- `DESIGN-SYSTEM-GUIDELINES.md` ← 180+ tokens, master reference
+- `DESIGN-TOKEN-INVENTORY.md` ← Token catalog with RGB values
+- `DESIGN-TOKEN-INVENTORY.md` ← Token catalog with RGB values
+
+### Related Documentation
+
+- **[CATALOG.md](./.github/specs/CATALOG.md)** — Full status matrix + parallelization roadmap
+- **[DECISIONS-ROADMAP.md](./.github/specs/001-repo-governance/decisions/DECISIONS-ROADMAP.md)** — All approved governance decisions (SPEC-001–STYLE-001)
+- **[HANDOFF-SPEC-001-TO-NEXT.md](./.github/specs/001-repo-governance/handoff/HANDOFF-SPEC-001-TO-NEXT.md)** — State at end of Phase 9
+
+---
+
+## 🔄 Maintaining CATALOG.md — Future Sessions
+
+### Quick Start: Create New Chat with Master Prompt
+
+**When:** Monthly (1st of each month), after spec phase completion, or before Q planning  
+**Where:** New Claude Code session at [claude.ai](https://claude.ai)  
+**Time:** ~2 hours for full audit; 30 min for incremental updates
+
+#### Step 1: Create New Chat with Full Master Prompt
+
+1. Open **New Chat** at [claude.ai/code](https://claude.ai/code)
+2. **Paste the entire prompt below** into the message box
+3. Press **Send** — the new session inherits full context and runs the audit
+
+#### Master Prompt for CATALOG.md Refresh
+
+```markdown
+# Task: Refresh CATALOG.md Specification Status — Monthly Audit
+
+## Context
+Single source of truth for all 19 specifications needs quarterly/monthly refresh.
+Previous audit: `.github/specs/CATALOG.md` (Dec 10, 2026).
+
+## Branch & PR Strategy
+- **Branch name:** `docs/spec-catalog-monthly-refresh` (or add date: `docs/spec-catalog-refresh-2027-01`)
+- **PR title:** Chore: Update CATALOG.md spec status (monthly refresh)
+- **Target:** main
+
+## Phase 1: Status Analysis (Using `/speckit-analyze`)
+
+Run `/speckit-analyze` on each spec folder to extract:
+1. **Status** (Planned, In Progress, Complete, Blocked)
+2. **% complete** (task count: X/Y from tasks.md)
+3. **Dependencies** (what blocks, what this blocks)
+4. **Parallelization** (can run with which other specs)
+5. **Next actionable step** (what happens next)
+
+**Specs to analyze (priority order):**
+- Active specs with recent changes (from git log)
+- Specs marked "Blocked" or ">60 days since last update"
+- Specs with new phases or decisions since last refresh
+- All remaining specs (cycle through every ~3 months)
+
+## Phase 2: CATALOG.md Refresh
+
+Update `.github/specs/CATALOG.md` with:
+
+1. **Status Matrix** — Refresh rows for changed specs only
+   - Update: Status, % Complete, Phase, Dependencies
+   - Identify new parallelization opportunities
+   
+2. **Recommended Next Actions** — Priority 1–3
+   - What 3 specs should start this cycle
+   - What's blocked and why
+   - Timeline for Q1 2027 alignment
+
+3. **Last Updated Timestamp** — `<!-- Updated: 2027-01-XX -->`
+
+## Phase 3: Validation & Commit
+
+- Verify no broken links in CATALOG.md
+- Confirm all spec folders referenced exist
+- Run `npm run validate:branch-name -- --branch docs/spec-catalog-monthly-refresh`
+- Commit: `git commit -m "chore: update CATALOG.md spec status (monthly refresh)"`
+- Create draft PR (do not merge unless all checks pass)
+
+## Success Criteria
+
+- ✅ All active specs analyzed with `/speckit-analyze`
+- ✅ CATALOG.md rows updated with fresh status/% complete
+- ✅ Dependencies and parallelization reviewed
+- ✅ Next actions identified for 3 priority specs
+- ✅ No broken links or missing specs
+- ✅ Branch validated before push
+- ✅ PR ready for review
+
+## Additional Notes
+- **For incremental updates:** Only analyze specs with recent changes (check git log)
+- **For annual deep audit (Jan 1):** Run full analysis on all 19 specs
+- **If duplicates found:** Flag in "Recommended Next Actions" for consolidation
+```
+
+#### Step 2: Monitor the Session
+
+The new session will:
+1. ✅ Analyze each spec with `/speckit-analyze`
+2. ✅ Rebuild CATALOG.md status matrix
+3. ✅ Identify blockers and parallelization opportunities
+4. ✅ Create PR #XXX ready for review
+5. ✅ Notify you when complete
+
+---
+
+### Monthly Maintenance Workflow
+
+**Timeline:** 1st of each month (or trigger on demand)
+
+```bash
+# Every month on day 1 at 09:00 UTC:
+# 1. Create new chat with Master Prompt (above)
+# 2. Session runs full analysis (2 hours)
+# 3. PR created: docs/spec-catalog-monthly-refresh → main
+# 4. Review and merge (5 min)
+```
+
+**Typical monthly rhythm:**
+- **Week 1:** Refresh CATALOG.md (1st of month)
+- **Week 2–4:** Execute work from "Recommended Next Actions"
+- **End of month:** Prep next month's priority specs
+
+---
+
+### For Incremental Updates (Between Monthly Cycles)
+
+When a spec phase completes or a decision locks **between months**, run a quick update:
+
+**Quick 30-min Update Template:**
+
+```markdown
+# Task: Incremental CATALOG.md Update — Spec Phase Change
+
+## Changed Spec(s)
+- Spec 008: Phase 1 → Phase 2 (hex replacements starting)
+- Spec 010: Completed → Archive
+
+## Branch
+- **Name:** `docs/spec-catalog-update-spec-008-phase-2`
+- **PR title:** Chore: Update CATALOG.md — Spec 008 Phase 2 start
+
+## Steps
+1. Run `/speckit-analyze .github/specs/008-css-migration-phase2`
+2. Update CATALOG.md row: Status, % Complete, Phase, Next Step
+3. Review dependencies: Does this unblock Spec 005?
+4. Commit: `git commit -m "chore: update CATALOG.md — Spec 008 to Phase 2"`
+5. Create PR (auto-merge OK if all checks pass)
+
+## Success
+- ✅ Spec 008 row updated
+- ✅ Blocking dependencies reviewed
+- ✅ No other changes to CATALOG.md
+```
+
+---
+
+### Catalog Ownership & Permissions
+
+| Role | Responsibility |
+|------|-----------------|
+| **Owner** | Ash Shaw (ashley@lightspeedwp.agency) — approved decisions, breaking changes |
+| **Maintainers** | Any agent/developer working on specs — incremental updates, monthly refresh |
+| **Readers** | Everyone — reference-only, no permissions needed |
+
+**When You Need Owner Approval:**
+- Major restructuring of CATALOG.md layout
+- Retiring 3+ duplicate specs
+- Changing file organization rules
+- Amending DECISIONS-ROADMAP.md
 
 ---
 
