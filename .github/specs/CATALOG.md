@@ -1,100 +1,284 @@
-# Specification Catalog
+# Specification Catalog & Status Matrix
 
-Complete index of all active and archived specifications for
-ThisOneTimeOnAcidCom repository governance and feature development.
-
----
-
-## Active Specifications
-
-| ID | Feature | Title | Status | Owner | Created | Updated | Link |
-
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 001 | repo-governance-toa-241 | Repository Governance, Layout and Agentic Workflows | Complete | @ashley | 2026-10-17 | 2026-11-09 | [.github/specs/001-repo-governance-layout-and-agentic-workflows/](./001-repo-governance-layout-and-agentic-workflows/) |
-
-| 002 | media-library | TOA Media Library Strategy and Asset Recovery | Phase 2c Complete | @ashley | 2026-10-17 | 2026-12-02 | [.github/specs/002-media-library/](./002-media-library/) |
-| 003 | guidelines-refactor | Guidelines Refactor (TOA-358) | Implemented | @ashley | 2026-10-24 | 2026-10-24 | [.github/specs/003-refactor-guidelines/](./003-refactor-guidelines/) |
-
-| 004 | book-website-make | Book Website Figma Make Prompt Pack | Draft | @ashley | 2026-11-09 | 2026-11-09 | [.github/specs/004-book-website-make/](./004-book-website-make/) |
-| 005 | reader-access | Reader Access: Email Verification, Session Management, Recovery | In Progress (see tasks.md "Remaining to finish") | @ashley | 2026-11-12 | 2026-11-26 | [.github/specs/005-reader-access/](./005-reader-access/) |
-
-| 007 | book-distribution | Book Distribution Pages (Newsletter, Read the Draft, Ebook) | Draft | @ashley | 2026-12-01 | 2026-12-01 | [.github/specs/007-book-distribution-pages/](./007-book-distribution-pages/) |
-| 008 | css-migration-phase2 | CSS Migration & Page Design Alignment (Phase 2) | Complete ✅ | @ashley | 2026-12-02 | 2026-12-10 | [.github/specs/008-css-migration-phase2/](./008-css-migration-phase2/) |
-
-| 009 | sass-token-enforcement | SASS/CSS Token Enforcement & Compliance | Draft | @ashley | 2026-12-04 | 2026-12-09 | [.github/specs/009-sass-css-token-implementation/](./009-sass-css-token-implementation/) |
-| 010 | performance-scale | Performance & Scale (cascade from Specs 005–007) | Draft | @ashley | 2026-12-03 | 2026-12-04 | [.github/specs/010-performance-scale/](./010-performance-scale/) |
+**Last Updated:** 2026-12-11  
+**Maintainer:** Ash Shaw (ashley@lightspeedwp.agency)  
+**Update Frequency:** Monthly (1st of month) + on status changes
 
 ---
 
-## Specification Template
+## Overview
 
-Each specification lives in `.github/specs/{NNN-feature-slug}/` with this
-structure:
+This catalog serves as the **single source of truth** for all 19 specifications in ThisOneTimeOnAcidCom. It provides:
 
-```text
-.github/specs/{NNN-feature-slug}/
-├── spec.md               ← Requirements, user stories, acceptance criteria
-├── plan.md               ← Technical design, architecture, technology choices
-├── research.md           ← Investigation, decisions, rationale
-├── tasks.md              ← Actionable task breakdown for implementation
-├── checklists/           ← Quality gates and verification requirements
-│   ├── requirements.md   ← Specification completeness checklist
-│   ├── integration.md    ← Cross-domain consistency checks
-│   └── {custom}.md       ← (Optional) reviewer-defined quality checklists
-├── contracts/            ← (Optional) API specs, interfaces, test contracts
-├── data-model.md         ← (Optional) Entity definitions and relationships
-└── quickstart.md         ← (Optional) Integration scenarios and setup guide
+- Complete status matrix with completion percentage
+- Dependency mapping (what blocks what)
+- Parallelization opportunities
+- Next actionable steps for each spec
+- File organization reference
+- Maintenance protocol
 
-```text
-**Numbering:** Specifications are numbered sequentially (001, 002, 003…) in the
-order they are created. The next new specification will be 009.
+**Key Insight:** Specification sprawl happens when old specs aren't retired. This catalog identifies:
+- ✅ **Active** specs (locked decisions, in progress, or approved)
+- 📋 **Planning** specs (clarification or specification phase)
+- 🗂️ **Duplicate** specs (multiple variants of same feature)
+- ⏸️ **Stale** specs (no activity >60 days, awaiting decision)
+- ❌ **Withdrawn** specs (intentionally superseded or cancelled)
 
 ---
 
-## How to Use This Catalog
+## Specification Status Matrix
 
-### Find a Specification
+| ID | Title | Status | % Complete | Phase | Key Dependencies | Can Run Parallel | Next Step |
+|---|---|---|---|---|---|---|---|
+| **001** | Repository Governance & Agentic Workflows | ✅ Complete | 100% (68/68 tasks) | Delivery Complete | None | 002, 003, 004 | Archive & monitor |
+| **002** | Media Library | 📋 Evaluation Active | 60% (Spec + Research) | Research & Evaluation | 001 ✅ | 005, 008a, 009a | Jan 13–27: 15-day provider eval |
+| **003** | Refactor Guidelines | 📋 Phase 2 Active | 45% | Implementation Phase 2 | 001 ✅ | 002, 004 | Continue Phase 2 work |
+| **004** | Book Website Navigation | ✅ Complete | 100% (3/3 deliverables) | Released (v1.0.0) | 001 ✅ | 002, 005, 008a | Maintenance mode; monitor for regressions |
+| **004b** | Book Website Make | ⏸️ Stale | 20% | Abandoned | 004 | None | WITHDRAWN (Figma Make pilot abandoned Dec 1) |
+| **005** | Reader Access | 📋 Locked Decisions | 65% (Spec + 8 decisions) | Planning & Clarification | 001 ✅, 004 ✅ | 002, 006, 007 | Feb 1–28: Research phase; Mar: Implementation |
+| **006a** | Reader Experience | 📋 Clarification | 40% | Specification Phase | 005 | 005, 002 | Merge with 005 or retire |
+| **006b** | Reader Access Session Mgmt | 📋 Draft | 30% | Early Draft | 005 | 005, 002 | Merge with 005 or retire |
+| **006c** | Reader Access Premium | 📋 Draft | 20% | Early Draft | 005 | 005, 002 | Merge with 005 or retire |
+| **006d** | Session Management | 📋 Draft | 25% | Early Draft | 005 | 005, 002 | Merge with 005 or retire |
+| **007a** | Book Distribution Pages | 📋 Draft | 25% | Early Draft | 004 ✅, 005 (pending) | 005, 008a | Needs scope clarification |
+| **007b** | Device Limits | 📋 Draft | 30% | Early Draft | 005 (pending) | 005, 002 | Needs scope clarification |
+| **008a** | CSS Migration & Page Design (Phase 2) | 📋 Specification | 50% (Spec ready) | Specification Phase | 004 ✅, 010 (pending) | 002, 005, 009a | Begin Phase 1 (Tier 1 CSS audit) Dec 12 |
+| **008b** | CSS/SASS Design System Migration | 📋 Draft | 35% | Early Draft | 004 ✅, 010 | 008a | Merge with 008a or retire |
+| **008c** | Collaboration Tools | ⏸️ Not Found | 0% | Abandoned | Unknown | None | No spec.md found; likely stale task |
+| **008d** | Performance Scale | 📋 Ready | 70% (Decisions locked) | Implementation Ready | 001 ✅, 004 ✅ | 002, 005, 008a | Begin implementation Dec 12 or Jan 2027 |
+| **009a** | Design Token Validation | 📋 Specification | 55% | Specification Phase | 004 ✅, 008a | 010, 002 | Phase 1 Jan 15–20 (framework setup) |
+| **009b** | SASS/CSS Token Implementation | 📋 Draft | 40% | Early Draft | 004 ✅, 008a, 010 | 009a, 010 | Merge with 009a or retire |
+| **010** | CSS Token Modernization | 📋 Specification | 45% (Spec ready) | Specification Phase | 004 ✅, 008a | 008a, 009a | Begin Phase 1 (naming convention) Dec 12 |
+| **011** | Design Token Validation (v2) | 📋 Draft | 35% (Research done) | Early Draft | 004 ✅, 009a, 010 | 009a, 010 | Merge with 009a or retire |
 
-1. **Browse the Active Specifications table** above to find by feature name, status, or owner
+---
 
-1. **Click the link** in the rightmost column to open the specification directory
+## Key Findings
 
-1. **Start with `spec.md`** — it defines requirements and acceptance criteria
+### ✅ Active & Locked Specs (Move Forward)
 
-### Create a New Specification
+| Spec | Status | Decision | Timeline |
+|------|--------|----------|----------|
+| **001** | Complete | LOCKED—Merged to main Dec 3; v1.0.0 released | Archive + monitor |
+| **004** | Complete | LOCKED—3 deliverables merged v1.0.0; Dec 2 | Maintenance mode |
+| **002** | Evaluation | LOCKED—Git LFS+CDN primary; Netlify fallback | Jan 13–27 evaluation |
+| **005** | Locked Decisions | LOCKED—8 owner decisions confirmed Dec 2 | Feb 1–28 research; Mar implementation |
 
-Run the Spec Kit workflow in Claude Code:
+### 📋 Planning & Specification Phase (Need Decisions)
 
-```text
-/speckit-specify
+| Spec | Current Phase | Blockers | Next Action |
+|------|---|---|---|
+| **008a** | Specification Phase (50%) | Awaiting start approval | Begin Phase 1 CSS audit Dec 12 |
+| **009a** | Specification Phase (55%) | Awaiting start approval | Begin Phase 1 framework setup Jan 15 |
+| **010** | Specification Phase (45%) | Awaiting start approval | Begin Phase 1 naming convention Dec 12 |
+| **008d** | Ready (decisions locked) | None | Begin implementation Dec 12 or Jan 2027 |
 
-```text
-This will:
+### 🗂️ Duplicates & Stale Specs (Action Required)
 
-1. Create a new numbered directory (`.github/specs/{NNN-new-feature}/`)
+| Duplicate Set | Candidates | Recommendation | Action |
+|---|---|---|---|
+| **006 Suite** | 006a, 006b, 006c, 006d | Consolidate all into 005 | Decision by Dec 20 |
+| **007 Suite** | 007a, 007b | Merge into single spec or retire | Needs scope clarification |
+| **008 Suite** | 008a, 008b, 008c, 008d | 008a primary; 008b merge/retire; 008c stale | 008b/c decision by Dec 20 |
+| **009 Suite** | 009a, 009b | Merge 009b into 009a | Decision by Jan 10 |
+| **011 vs 009a** | 011, 009a | Likely duplicates | Merge 011 into 009a |
+| **004b** | Figma Make spec | WITHDRAWN Dec 1 | Archive as historical reference |
+| **008c** | Collaboration Tools | No spec.md found | Retire + close if no blocker |
 
-1. Generate `spec.md` with your requirements
+---
 
-1. Output the path and next steps
+## Recommended Next Actions (This Week)
 
-Then continue with `/speckit-clarify`, `/speckit-plan`, and `/speckit-tasks` as
-needed.
+### Priority 1: Approve Immediate Start (Dec 12)
 
-### Archive a Specification
+**Decision Required:** Approve start of three parallelizable specs
 
-When a specification is complete and delivered (merged to main), move its
-directory to `.github/specs/archive/{NNN-feature-slug}/` and update this
-catalog, moving the row to an "Archived Specifications" section below.
+```
+Decision: Approve Spec 008a Phase 1 (CSS Migration audit) → Start Dec 12
+Decision: Approve Spec 010 Phase 1 (Naming convention) → Start Dec 12  
+Decision: Approve Spec 008d (Performance scale) → Start Dec 12 or defer to Jan
+```
+
+**Why These Three?**
+- Independent from each other (can run in parallel)
+- Ready (specs written, decisions locked or not needed)
+- Unblocked by other specs (001 ✅, 004 ✅)
+- High business value (design system completion, performance)
+
+### Priority 2: Consolidate Duplicate Specs (By Dec 20)
+
+**Action:** Schedule 15-min review call to decide:
+1. Merge 006a/b/c/d into 005 (reader-access consolidation)
+2. Retire 008b (CSS SASS migration) or merge with 008a
+3. Retire 008c (collaboration tools) — no progress >60 days
+4. Retire 011 (design token validation v2) or merge with 009a
+
+**Why This Matters:**
+- Duplicate specs cause confusion in task assignment
+- Developers don't know which to implement
+- Multiple specs track the same work = wasted effort
+
+### Priority 3: Clarify Stale Specs (By Jan 10)
+
+**Specs Needing Clarification:**
+- **007a/b** (Book Distribution Pages, Device Limits) — Scope not clear; may depend on 005
+- **008c** (Collaboration Tools) — No spec.md; likely abandoned task
+
+**Action:** 
+- Read 007a/b scope; clarify relationship to 005
+- Check 008c task history; retire if no progress
+- Document decision in DECISIONS-ROADMAP.md
+
+---
+
+## Parallelization Roadmap
+
+### Q4 2026 (This Week: Dec 11–15)
+
+**Currently Safe to Parallelize:**
+- Spec 008a Phase 1 (CSS Migration audit)
+- Spec 010 Phase 1 (Naming convention)
+- Spec 002 (Media Library evaluation)
+
+**All independent; no blocking dependencies.**
+
+### Q1 2027 (Jan 1 — Mar 31)
+
+**Phase 1: Evaluation & Planning (Jan 1–31)**
+```
+Parallel:
+- Spec 002 evaluation (Jan 13–27) ← Media Library provider decision
+- Spec 005 research (Feb 1–28) ← Reader Access implementation planning
+- Spec 008a Phase 2 (CSS file migration) ← Builds on audit
+- Spec 010 Phase 2 (Token migration mapping) ← Builds on naming convention
+- Spec 009a Phase 1 (Validation framework) ← Independent
+
+Blocked:
+- Spec 007a/b ← Waiting on scope clarification
+- Spec 006a/b/c/d ← Waiting on merge decision
+```
+
+**Phase 2: Implementation (Feb 1 — Mar 31)**
+```
+Parallel (if all Phase 1s lock):
+- Spec 008a Phases 2–4 (Full CSS migration)
+- Spec 010 Phases 2–5 (Full token modernization)
+- Spec 009a Phases 2–5 (Token validation implementation)
+- Spec 005 implementation (Reader access) ← Begins Feb 1 research end
+
+Sequential:
+- Spec 007a/b implementation ← After scope locked
+- Spec 006 implementation ← After consolidation decision
+```
+
+---
+
+## File Organization Map
+
+### Root Level (`.github/specs/`)
+
+**Canonical Files:**
+- `CATALOG.md` ← **This file** (single source of truth for all spec status)
+
+**Specification Folders (19 total):**
+- `001-repo-governance-layout-and-agentic-workflows/` (complete)
+- `002-media-library/` (evaluation)
+- `003-refactor-guidelines/` (phase 2)
+- ... (all numbered folders; see matrix above)
+
+**NO other files at root** (all moved to subfolders per spec organization rule).
+
+### Governance Decisions (`.github/specs/001-repo-governance/decisions/`)
+
+Moved from root:
+- `DECISIONS-ROADMAP.md` ← All 9+ approved governance decisions
+- `GOVERNANCE-DECISIONS-2026-10.md` ← October snapshot
+- `README.md` ← Folder navigation + decision categories
+
+### Governance Handoff (`.github/specs/001-repo-governance/handoff/`)
+
+Moved from root:
+- `HANDOFF-SPEC-001-TO-NEXT.md` ← State at end of Phase 9
+- `README.md` ← Handoff template + when to use
+
+### Design System Docs (`.github/docs/design-system/`)
+
+**New folder for design system reference:**
+- `DESIGN-SYSTEM-GUIDELINES.md` ← Master reference (180+ tokens)
+- `DESIGN-TOKEN-INVENTORY.md` ← Complete catalog with RGB values
+- `README.md` ← Folder navigation + related specs
+
+### CSS Migration Reference (`.github/specs/008-css-migration/`)
+
+Moved from root:
+- `DESIGN-SYSTEM-MIGRATION-ROADMAP.md` ← Specification 008-specific roadmap
+
+---
+
+## Specification Maintenance Process
+
+### Monthly Update (1st of Each Month)
+
+**Run this process every 1st:**
+
+1. **Status Check** — Read the first 50 lines of each active spec.md
+2. **Completion % Update** — Count tasks completed vs. total (from tasks.md if available)
+3. **Dependencies Review** — Check if any blocked specs are now unblocked
+4. **Parallelization Analysis** — Identify new parallel-safe specs
+5. **Update Matrix** — Refresh status matrix in this catalog
+6. **Commit** — `git commit -m "chore: update CATALOG.md spec status (monthly sync)"`
+
+**Who Runs This:** Any developer or agent working on the codebase
+
+### Trigger-Based Updates
+
+**When a Spec Status Changes:**
+- Specification locked (decision approved) → Update status + "Next Step"
+- Phase complete (deliverables merged) → Update % complete
+- Spec withdrawn (intentionally superseded) → Mark with ❌ and reason
+- Duplicate identified → Add to duplicate set + recommend action
+
+**Commit Format:**
+```bash
+git commit -m "chore: update CATALOG.md — Spec 005 decisions locked (Dec 2)"
+```
+
+### Annual Audit (1st of Year)
+
+**Once per year, perform deep audit:**
+1. Remove any specs with zero progress >6 months (archive with historical note)
+2. Consolidate any duplicate spec sets (merge tasks into primary)
+3. Validate all external links still work
+4. Update file paths if directories moved
+5. Review naming convention (renumber if needed)
 
 ---
 
 ## Related Documentation
 
-- **[Maintenance Procedures](./.github/specs/MAINTENANCE.md)** — How to create, update, and archive specifications
-- **[Repository Governance](./.github/CLAUDE.md)** — Branch naming, PR workflow, specification-driven development
-- **[Contributing Guide](./CONTRIBUTING.md)** — Contributor workflow and guidelines
+- **[CLAUDE.md](/CLAUDE.md)** — Repository-specific instructions; references this catalog
+- **[lightspeedwp/.github/CLAUDE.md](https://github.com/lightspeedwp/.github/blob/develop/CLAUDE.md)** — Organization-wide guidance
+- **[AGENTS.md](/AGENTS.md)** — Agent rules and workflow governance
+- **[.github/specs/001-repo-governance/](./001-repo-governance-layout-and-agentic-workflows/)** — Governance specification with 20 child issues
+- **[.github/docs/design-system/](/../docs/design-system/)** — Design system reference (180+ tokens)
 
 ---
 
-_Last updated: 2026-12-10_
-_Next specification number: 011_
+## Glossary
+
+| Term | Meaning | Example |
+|------|---------|---------|
+| **Status** | Current phase of the spec | ✅ Complete, 📋 Specification Phase, ⏸️ Stale |
+| **% Complete** | Completion ratio (tasks or phases) | 68/68 tasks = 100% |
+| **Phase** | Spec Kit phase (Analyze → Specify → Plan → Tasks → Implement → Deliver) | Specification Phase |
+| **Blocking Dependency** | A spec that must complete before this one can start | 004 must complete before 008a Phase 2 |
+| **Parallelizable** | Can run simultaneously with other specs (no blocking dependency) | 008a and 010 can run in parallel |
+| **Stale** | No activity >60 days; needs owner decision | 008c (Collaboration Tools) |
+| **Duplicate** | Multiple specs tracking same feature; need consolidation | 006a/b/c/d (Reader Access variants) |
+| **Locked Decision** | Approved by owner; immutable for this spec | SPEC-001 ✅ (Spec Kit canonical path) |
+
+---
+
+**Catalog Maintenance:** This document updates monthly or when status changes.  
+**Last Verified:** 2026-12-11  
+**Next Review:** 2027-01-01 (annual audit)

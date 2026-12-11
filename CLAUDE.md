@@ -13,23 +13,77 @@ work in this session
 
 **Primary Reference:** Read these before CSS/design token work:
 
-1. **[DESIGN-SYSTEM-GUIDELINES.md](/.github/specs/DESIGN-SYSTEM-GUIDELINES.md)** (Master Reference)
+1. **[DESIGN-SYSTEM-GUIDELINES.md](/.github/docs/design-system/DESIGN-SYSTEM-GUIDELINES.md)** (Master Reference)
    - Unified naming convention across SCSS, CSS, JS/TS, JSON, Markdown
    - 180+ tokens organized by 8 categories
    - Usage patterns for all file types
    - Enforcement rules & validation
 
-2. **[DESIGN-TOKEN-INVENTORY.md](/.github/specs/DESIGN-TOKEN-INVENTORY.md)** (Complete Catalog)
+2. **[DESIGN-TOKEN-INVENTORY.md](/.github/docs/design-system/DESIGN-TOKEN-INVENTORY.md)** (Complete Catalog)
    - All 180+ tokens with RGB values
    - Quick reference by category
    - WCAG compliance notes
 
-3. **[DESIGN-SYSTEM-MIGRATION-ROADMAP.md](/.github/specs/DESIGN-SYSTEM-MIGRATION-ROADMAP.md)** (Timeline)
+3. **[DESIGN-SYSTEM-MIGRATION-ROADMAP.md](/.github/specs/008-css-migration/DESIGN-SYSTEM-MIGRATION-ROADMAP.md)** (Timeline)
    - Specs 008/009/010 consolidated roadmap
    - Locked decisions & success metrics
    - Implementation dependencies
 
 **Key Principle:** Always use design tokens or CSS variable names in all files (SCSS, CSS, JS/TS, JSON, Markdown). Never hardcode colors, spacing, or typography values.
+
+---
+
+## 📊 Specification Catalog Maintenance
+
+**Purpose:** Keep [.github/specs/CATALOG.md](./.github/specs/CATALOG.md) as the **single source of truth** for all 19 specifications, their status, dependencies, and next actions.
+
+**Key Principle:** Specification sprawl is the enemy. Without active maintenance, duplicate specs accumulate, blocking decisions pile up, and developers don't know which spec to implement. This catalog prevents that.
+
+### When to Update
+
+1. **Monthly Sync (1st of each month)** — Refresh status across all active specs
+2. **After Status Changes** — Spec phase completes, decision locks, or new duplicate discovered
+3. **Before Q Planning** — Align roadmap with current spec state
+4. **On Annual Review (Jan 1)** — Deep audit to consolidate duplicates and retire stale specs
+
+### How to Update (Systematic Process)
+
+1. **Status Check** — Read first 50 lines of each active spec.md for current phase
+2. **% Complete Calculation** — Count tasks completed vs. total (from tasks.md if available)
+3. **Dependencies Review** — Verify blocking dependencies are still correct
+4. **Parallelization Analysis** — Identify any new parallel-safe specs
+5. **Update Matrix** — Refresh status matrix rows with new data
+6. **Identify Blockers** — Flag any specs stalled >60 days without decision
+7. **Commit** — `git commit -m "chore: update CATALOG.md spec status (monthly sync)"`
+
+### Key Responsibilities
+
+- **Catalog is owned by:** Ash Shaw (ashley@lightspeedwp.agency)
+- **Updates can be made by:** Any developer/agent working on specs
+- **Can be read by:** Everyone (reference-only; no permissions needed)
+- **Breaking changes require:** Owner decision + amendment to DECISIONS-ROADMAP.md
+
+### File Organization Rule
+
+**`.github/specs/` root contains ONLY:**
+- `CATALOG.md` ← This file (source of truth)
+
+**Everything else in subfolders:**
+- Specification folders: `001-repo-governance-layout-and-agentic-workflows/`, `002-media-library/`, etc.
+- Governance decisions: `001-repo-governance/decisions/` ← DECISIONS-ROADMAP.md, etc.
+- Governance handoff: `001-repo-governance/handoff/` ← HANDOFF-SPEC-001-TO-NEXT.md, etc.
+- CSS migration reference: `008-css-migration/` ← DESIGN-SYSTEM-MIGRATION-ROADMAP.md
+
+**Design system docs (`.github/docs/design-system/`):**
+- `DESIGN-SYSTEM-GUIDELINES.md` ← 180+ tokens, master reference
+- `DESIGN-TOKEN-INVENTORY.md` ← Token catalog with RGB values
+- `DESIGN-TOKEN-INVENTORY.md` ← Token catalog with RGB values
+
+### Related Documentation
+
+- **[CATALOG.md](./.github/specs/CATALOG.md)** — Full status matrix + parallelization roadmap
+- **[DECISIONS-ROADMAP.md](./.github/specs/001-repo-governance/decisions/DECISIONS-ROADMAP.md)** — All approved governance decisions (SPEC-001–STYLE-001)
+- **[HANDOFF-SPEC-001-TO-NEXT.md](./.github/specs/001-repo-governance/handoff/HANDOFF-SPEC-001-TO-NEXT.md)** — State at end of Phase 9
 
 ---
 
