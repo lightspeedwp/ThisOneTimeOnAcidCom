@@ -284,7 +284,7 @@
 /* Cancelled / missed dot muted */
 .edition-entry__dot--muted {
   border-color: var(--color-gray-300);
-  background: rgb(11 11 16 / 3%);
+  background: var(--rgb-deepest-dark-3);
 }
 
 .dark .edition-entry__dot--muted {
@@ -360,7 +360,7 @@
 
 .edition-entry__status-badge--missed {
   color: var(--color-gray-400);
-  background: rgb(11 11 16 / 4%);
+  background: var(--rgb-deepest-dark-4);
 }
 
 .dark .edition-entry__status-badge--missed {

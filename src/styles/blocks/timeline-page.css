@@ -168,11 +168,11 @@
 
 .timeline-card:hover {
   transform: translateY(-var(--spacing-xs));
-  box-shadow: 0 var(--spacing-sm) var(--spacing-lg) rgb(11 11 16 / 12%);
+  box-shadow: 0 var(--spacing-sm) var(--spacing-lg) var(--rgb-deepest-dark-12);
 }
 
 .dark .timeline-card:hover {
-  box-shadow: 0 var(--spacing-sm) var(--spacing-lg) rgb(11 11 16 / 40%);
+  box-shadow: 0 var(--spacing-sm) var(--spacing-lg) var(--rgb-deepest-dark-40);
 }
 
 .timeline-card--major {

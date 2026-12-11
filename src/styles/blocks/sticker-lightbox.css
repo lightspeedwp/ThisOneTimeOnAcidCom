@@ -11,7 +11,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgb(11 11 16 / 88%);
+  background: var(--rgb-deepest-dark-88);
   animation: sticker-lightbox-fadein 250ms ease forwards;
 }
 
@@ -34,7 +34,7 @@
 .sticker-lightbox__polaroid {
   background: var(--color-warm-cream);
   border-radius: var(--spacing-xs);
-  box-shadow: 0 20px 60px rgb(11 11 16 / 50%);
+  box-shadow: 0 20px 60px var(--rgb-deepest-dark-50);
   display: flex;
   flex-direction: column;
   max-width: 520px;

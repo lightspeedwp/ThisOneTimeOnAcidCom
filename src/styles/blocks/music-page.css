@@ -70,7 +70,7 @@
   height: 100%;
   transform: rotateX(60deg) rotateZ(-45deg);
   transform-style: preserve-3d;
-  filter: drop-shadow(0 20px 30px rgb(11 11 16 / 50%));
+  filter: drop-shadow(0 20px 30px var(--rgb-deepest-dark-50));
 }
 
 .music-hero__grid-plane {
@@ -188,12 +188,12 @@
 .music-card:hover {
   transform: translateY(-var(--spacing-xs)) perspective(1000px) rotateX(2deg);
   border-color: var(--music-accent);
-  box-shadow: 0 var(--spacing-sm) 30px rgb(11 11 16 / 30%), 0 0 15px rgb(0 195 255 / 15%);
+  box-shadow: 0 var(--spacing-sm) 30px var(--rgb-deepest-dark-30), 0 0 15px rgb(0 195 255 / 15%);
 }
 
 .music-card--spotify:hover {
   border-color: var(--spotify-accent);
-  box-shadow: 0 var(--spacing-sm) 30px rgb(11 11 16 / 30%), 0 0 15px rgb(30 215 96 / 15%);
+  box-shadow: 0 var(--spacing-sm) 30px var(--rgb-deepest-dark-30), 0 0 15px rgb(30 215 96 / 15%);
 }
 
 .music-card--spotify .music-card__overlay-icon {
@@ -212,7 +212,7 @@
 
 .music-card--soundcloud:hover {
   border-color: var(--soundcloud-accent);
-  box-shadow: 0 var(--spacing-sm) 30px rgb(11 11 16 / 30%), 0 0 15px rgb(255 85 0 / 15%);
+  box-shadow: 0 var(--spacing-sm) 30px var(--rgb-deepest-dark-30), 0 0 15px rgb(255 85 0 / 15%);
 }
 
 .music-card__title {
@@ -254,7 +254,7 @@
   border-color: rgb(0 243 255 / 30%);
   color: var(--neon-cyan);
   transform: translateX(var(--spacing-xs));
-  box-shadow: 0 var(--spacing-xs) 10px rgb(11 11 16 / 20%);
+  box-shadow: 0 var(--spacing-xs) 10px var(--rgb-deepest-dark-20);
 }
 
 .music-list-item__icon {

@@ -11,7 +11,7 @@
   z-index: var(--z-index--header);
   background-color: rgb(246 242 235 / 85%);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgb(11 11 16 / 5%);
+  border-bottom: 1px solid var(--rgb-deepest-dark-5);
   transition: all 0.3s ease;
 }
 
@@ -41,12 +41,12 @@
 .header--scrolled {
   background-color: rgb(246 242 235 / 92%);
   backdrop-filter: blur(var(--spacing-md));
-  box-shadow: 0 2px 20px rgb(11 11 16 / 8%);
+  box-shadow: 0 2px 20px var(--rgb-deepest-dark-8);
 }
 
 .dark .header--scrolled {
   background-color: var(--rgb-atomic-black-88);
-  box-shadow: 0 2px 20px rgb(11 11 16 / 40%);
+  box-shadow: 0 2px 20px var(--rgb-deepest-dark-40);
 }
 
 /* Compact padding when scrolled */
@@ -66,7 +66,7 @@
 /* Dark mode: white text over dark hero */
 .dark .header--at-top .header__nav-link {
   color: rgb(246 242 235 / 90%);
-  text-shadow: 0 1px var(--spacing-xs) rgb(11 11 16 / 50%);
+  text-shadow: 0 1px var(--spacing-xs) var(--rgb-deepest-dark-50);
 }
 
 .dark .header--at-top .header__nav-link:hover,
@@ -100,12 +100,12 @@
 .dark .header--at-top .header__nav-link--active[data-nav-color="blue"] { color: var(--color-neon-blue); }
 
 .dark .header--at-top .header__nav-icon {
-  filter: drop-shadow(0 1px 2px rgb(11 11 16 / 50%));
+  filter: drop-shadow(0 1px 2px var(--rgb-deepest-dark-50));
 }
 
 .dark .header--at-top .header__burger-button {
   color: rgb(246 242 235 / 90%);
-  filter: drop-shadow(0 1px 2px rgb(11 11 16 / 50%));
+  filter: drop-shadow(0 1px 2px var(--rgb-deepest-dark-50));
 }
 
 /* Light mode: dark text when header is transparent at top */

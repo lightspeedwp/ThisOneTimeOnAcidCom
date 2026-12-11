@@ -222,7 +222,7 @@
   width: 1.75rem;
   height: 1.75rem;
   color: var(--color-warm-cream);
-  filter: drop-shadow(0 1px 2px rgb(11 11 16 / 20%));
+  filter: drop-shadow(0 1px 2px var(--rgb-deepest-dark-20));
 }
 
 .dark .about-skill-icon {

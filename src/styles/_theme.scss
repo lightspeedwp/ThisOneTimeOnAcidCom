@@ -18,7 +18,7 @@
   --accent-foreground: #030213;
   --destructive: #d4183d;
   --destructive-foreground: #fff;
-  --border: rgb(0 0 0 / 10%);
+  --border: var(--rgb-deepest-dark-10);
   --input: transparent;
   --input-background: #f3f3f5;
   --switch-background: #cbced4;

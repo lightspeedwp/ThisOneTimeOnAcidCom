@@ -431,7 +431,7 @@
 .polaroid-inner {
   background-color: var(--color-warm-cream);
   padding: 1rem 1rem 3rem;
-  box-shadow: 0 10px 20px rgb(11 11 16 / 20%);
+  box-shadow: 0 10px 20px var(--rgb-deepest-dark-20);
   border-radius: 2px;
   position: relative;
 }

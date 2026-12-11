@@ -62,7 +62,7 @@
 }
 
 .dark .portfolio-feedback__card {
-  background: rgb(246 242 235 / 2%);
+  background: var(--rgb-warm-cream-2);
   border-color: var(--color-gray-800);
 }
 

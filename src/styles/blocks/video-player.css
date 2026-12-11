@@ -26,7 +26,7 @@
   bottom: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(to top, rgb(11 11 16 / 80%), transparent);
+  background: linear-gradient(to top, var(--rgb-deepest-dark-80), transparent);
   padding: 1rem 1.5rem;
   opacity: 0;
   transition: opacity 0.3s ease;
@@ -134,7 +134,7 @@
 .video-player__play-icon {
   width: 4rem;
   height: 4rem;
-  background-color: rgb(11 11 16 / 50%);
+  background-color: var(--rgb-deepest-dark-50);
   backdrop-filter: blur(var(--spacing-xs));
   border-radius: 50%;
   display: flex;
@@ -164,7 +164,7 @@
   left: 0;
   right: 0;
   padding: 1.5rem;
-  background: linear-gradient(to bottom, rgb(11 11 16 / 70%), transparent);
+  background: linear-gradient(to bottom, var(--rgb-deepest-dark-70), transparent);
   pointer-events: none;
 }
 
@@ -173,7 +173,7 @@
   font-family: var(--font-family--brand-heading);
   font-size: 1.125rem;
   font-weight: 600;
-  text-shadow: 0 2px var(--spacing-xs) rgb(11 11 16 / 50%);
+  text-shadow: 0 2px var(--spacing-xs) var(--rgb-deepest-dark-50);
 }
 
 /* Helper for spacer */

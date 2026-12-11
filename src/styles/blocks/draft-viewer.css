@@ -5,7 +5,7 @@
   left: 0;
   width: 100%;
   height: 3px;
-  background: rgb(246 242 235 / 8%);
+  background: var(--rgb-warm-cream-8);
   z-index: 9000;
 }
 

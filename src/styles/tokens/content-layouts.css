@@ -253,7 +253,7 @@
 }
 
 .dark .chapter-nav__link:hover {
-  background-color: rgb(255 255 255 / 8%);
+  background-color: var(--rgb-warm-cream-8);
 }
 
 .chapter-nav__item--active .chapter-nav__link {

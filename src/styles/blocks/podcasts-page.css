@@ -105,7 +105,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgb(11 11 16 / 30%);
+  background: var(--rgb-deepest-dark-30);
   opacity: 0;
   transition: opacity 200ms ease;
 }

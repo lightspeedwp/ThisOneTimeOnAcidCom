@@ -590,7 +590,7 @@ body.dark i {
 
 .dark mark,
 body.dark mark {
-  background-color: rgb(244 255 60 / 30%);
+  background-color: var(--rgb-accent-yellow-30);
   color: #F4FF3C;
   padding: 0.1em 0.3em;
 }
@@ -850,7 +850,7 @@ body.dark .progress__bar--success {
 .dark .progress__bar--warning,
 body.dark .progress__bar--warning {
   background: linear-gradient(90deg, #F4FF3C 0%, #FF7A00 100%);
-  box-shadow: 0 0 var(--font-size-xs) rgb(244 255 60 / 50%);
+  box-shadow: 0 0 var(--font-size-xs) var(--rgb-accent-yellow-50);
 }
 
 .dark .progress__bar--error,

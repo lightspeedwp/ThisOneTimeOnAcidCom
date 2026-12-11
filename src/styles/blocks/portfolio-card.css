@@ -51,12 +51,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(to bottom, transparent, rgb(11 11 16 / 40%));
+  background: linear-gradient(to bottom, transparent, var(--rgb-deepest-dark-40));
   transition: background 0.3s ease;
 }
 
 .portfolio-card:hover .portfolio-card__video-overlay {
-  background: linear-gradient(to bottom, transparent, rgb(11 11 16 / 60%));
+  background: linear-gradient(to bottom, transparent, var(--rgb-deepest-dark-60));
 }
 
 .portfolio-card__play-button {
@@ -252,7 +252,7 @@
   width: 2rem;
   height: 2rem;
   border-radius: 50%;
-  background-color: rgb(11 11 16 / 40%);
+  background-color: var(--rgb-deepest-dark-40);
   color: var(--color-warm-cream);
   border: none;
   display: flex;
@@ -269,7 +269,7 @@
 }
 
 .portfolio-card__nav-button:hover {
-  background-color: rgb(11 11 16 / 70%);
+  background-color: var(--rgb-deepest-dark-70);
   transform: translateY(-50%) scale(1.1);
 }
 
@@ -289,7 +289,7 @@
   bottom: 1rem;
   left: 50%;
   transform: translateX(-50%);
-  background-color: rgb(11 11 16 / 60%);
+  background-color: var(--rgb-deepest-dark-60);
   padding: 0.25rem 0.75rem;
   border-radius: var(--radius-full);
   color: var(--color-warm-cream);
@@ -353,7 +353,7 @@
   position: absolute;
   top: 1rem;
   left: 1rem;
-  background-color: rgb(11 11 16 / 60%);
+  background-color: var(--rgb-deepest-dark-60);
   color: var(--color-warm-cream);
   padding: 0.25rem 0.5rem;
   border-radius: var(--radius-md);

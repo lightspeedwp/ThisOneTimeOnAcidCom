@@ -736,7 +736,7 @@
 
 .search-result-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 var(--spacing-xs) var(--spacing-md) rgb(11 11 16 / 8%);
+  box-shadow: 0 var(--spacing-xs) var(--spacing-md) var(--rgb-deepest-dark-8);
 }
 
 .dark .search-result-card {
@@ -745,7 +745,7 @@
 }
 
 .dark .search-result-card:hover {
-  box-shadow: 0 var(--spacing-xs) 20px rgb(11 11 16 / 30%);
+  box-shadow: 0 var(--spacing-xs) 20px var(--rgb-deepest-dark-30);
 }
 
 /* Per-type hover border colours (light) */

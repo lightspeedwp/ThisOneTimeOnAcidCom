@@ -242,7 +242,7 @@
 .feature-card:hover {
   transform: translateY(-5px);
   border-color: var(--color-cyberpunk-purple);
-  box-shadow: 0 10px 30px rgb(11 11 16 / 10%);
+  box-shadow: 0 10px 30px var(--rgb-deepest-dark-10);
 }
 
 .dark .feature-card:hover {

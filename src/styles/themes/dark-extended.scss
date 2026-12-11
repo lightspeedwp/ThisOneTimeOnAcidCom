@@ -213,7 +213,7 @@ body.dark .status--busy {
 .dark .status--away,
 body.dark .status--away {
   background-color: #F4FF3C;
-  box-shadow: 0 0 var(--spacing-sm) rgb(244 255 60 / 60%);
+  box-shadow: 0 0 var(--spacing-sm) var(--rgb-accent-yellow-60);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -233,13 +233,13 @@ body.dark .rating__star {
 .dark .rating__star--filled,
 body.dark .rating__star--filled {
   color: #F4FF3C;
-  text-shadow: 0 0 var(--spacing-sm) rgb(244 255 60 / 50%);
+  text-shadow: 0 0 var(--spacing-sm) var(--rgb-accent-yellow-50);
 }
 
 .dark .rating__star--half,
 body.dark .rating__star--half {
   color: #F4FF3C;
-  text-shadow: 0 0 var(--spacing-sm) rgb(244 255 60 / 50%);
+  text-shadow: 0 0 var(--spacing-sm) var(--rgb-accent-yellow-50);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
