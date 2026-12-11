@@ -2,13 +2,14 @@
 
 **Last Updated:** 2026-12-11  
 **Maintainer:** Ash Shaw (ashley@lightspeedwp.agency)  
-**Update Frequency:** Monthly (1st of month) + on status changes
+**Update Frequency:** Monthly (1st of month) + on status changes  
+**Total Specs:** 24 folders (20 active, 4 stale/abandoned)
 
 ---
 
 ## Overview
 
-This catalog serves as the **single source of truth** for all 19 specifications in ThisOneTimeOnAcidCom. It provides:
+This catalog serves as the **single source of truth** for all 24 specification folders in ThisOneTimeOnAcidCom. It provides:
 
 - Complete status matrix with completion percentage
 - Dependency mapping (what blocks what)
@@ -26,30 +27,33 @@ This catalog serves as the **single source of truth** for all 19 specifications 
 
 ---
 
-## Specification Status Matrix
+## Specification Status Matrix (All 24 Folders)
 
-| ID | Title | Status | % Complete | Phase | Key Dependencies | Can Run Parallel | Next Step |
+| ID | Title | Folder | Status | % Complete | Phase | Has spec.md | Next Step |
 |---|---|---|---|---|---|---|---|
-| **001** | Repository Governance & Agentic Workflows | ✅ Complete | 100% (68/68 tasks) | Delivery Complete | None | 002, 003, 004 | Archive & monitor |
-| **002** | Media Library | 📋 Evaluation Active | 60% (Spec + Research) | Research & Evaluation | 001 ✅ | 005, 008a, 009a | Jan 13–27: 15-day provider eval |
-| **003** | Refactor Guidelines | 📋 Phase 2 Active | 45% | Implementation Phase 2 | 001 ✅ | 002, 004 | Continue Phase 2 work |
-| **004** | Book Website Navigation | ✅ Complete | 100% (3/3 deliverables) | Released (v1.0.0) | 001 ✅ | 002, 005, 008a | Maintenance mode; monitor for regressions |
-| **004b** | Book Website Make | ⏸️ Stale | 20% | Abandoned | 004 | None | WITHDRAWN (Figma Make pilot abandoned Dec 1) |
-| **005** | Reader Access | 📋 Locked Decisions | 65% (Spec + 8 decisions) | Planning & Clarification | 001 ✅, 004 ✅ | 002, 006, 007 | Feb 1–28: Research phase; Mar: Implementation |
-| **006a** | Reader Experience | 📋 Clarification | 40% | Specification Phase | 005 | 005, 002 | Merge with 005 or retire |
-| **006b** | Reader Access Session Mgmt | 📋 Draft | 30% | Early Draft | 005 | 005, 002 | Merge with 005 or retire |
-| **006c** | Reader Access Premium | 📋 Draft | 20% | Early Draft | 005 | 005, 002 | Merge with 005 or retire |
-| **006d** | Session Management | 📋 Draft | 25% | Early Draft | 005 | 005, 002 | Merge with 005 or retire |
-| **007a** | Book Distribution Pages | 📋 Draft | 25% | Early Draft | 004 ✅, 005 (pending) | 005, 008a | Needs scope clarification |
-| **007b** | Device Limits | 📋 Draft | 30% | Early Draft | 005 (pending) | 005, 002 | Needs scope clarification |
-| **008a** | CSS Migration & Page Design (Phase 2) | 📋 Specification | 50% (Spec ready) | Specification Phase | 004 ✅, 010 (pending) | 002, 005, 009a | Begin Phase 1 (Tier 1 CSS audit) Dec 12 |
-| **008b** | CSS/SASS Design System Migration | 📋 Draft | 35% | Early Draft | 004 ✅, 010 | 008a | Merge with 008a or retire |
-| **008c** | Collaboration Tools | ⏸️ Not Found | 0% | Abandoned | Unknown | None | No spec.md found; likely stale task |
-| **008d** | Performance Scale | 📋 Ready | 70% (Decisions locked) | Implementation Ready | 001 ✅, 004 ✅ | 002, 005, 008a | Begin implementation Dec 12 or Jan 2027 |
-| **009a** | Design Token Validation | 📋 Specification | 55% | Specification Phase | 004 ✅, 008a | 010, 002 | Phase 1 Jan 15–20 (framework setup) |
-| **009b** | SASS/CSS Token Implementation | 📋 Draft | 40% | Early Draft | 004 ✅, 008a, 010 | 009a, 010 | Merge with 009a or retire |
-| **010** | CSS Token Modernization | 📋 Specification | 45% (Spec ready) | Specification Phase | 004 ✅, 008a | 008a, 009a | Begin Phase 1 (naming convention) Dec 12 |
-| **011** | Design Token Validation (v2) | 📋 Draft | 35% (Research done) | Early Draft | 004 ✅, 009a, 010 | 009a, 010 | Merge with 009a or retire |
+| **001** | Repository Governance & Agentic Workflows | `001-repo-governance-layout-and-agentic-workflows` | ✅ Complete | 100% | Released (v1.0.0) | ✅ | Archive & monitor |
+| **002** | Media Library | `002-media-library` | 📋 Evaluation Active | 60% | Research & Evaluation | ✅ | Jan 13–27: 15-day provider eval |
+| **002-pilot** | Media Library Recovery Pilot | `002-media-library-recovery-pilot` | ⏸️ Stale | 10% | Pilot/Exploration | ❌ | Superseded by Spec 002 (Dec 1) |
+| **003** | Refactor Guidelines | `003-refactor-guidelines` | 📋 Active | 45% | Implementation | ✅ | Continue Phase 2 work |
+| **004** | Book Website Navigation | `004-book-website-make` | ✅ Complete | 100% | Released (v1.0.0) | ✅ | Maintenance mode |
+| **005** | Reader Access | `005-reader-access` | 📋 Locked Decisions | 65% | Planning & Clarification | ✅ | Feb 1–28: Research; Mar: Implementation |
+| **005-recovery** | Reader Recovery | `005-reader-recovery` | ⏸️ Stale | 15% | Pilot/Exploration | ❌ | Superseded by Spec 005 (Dec 1) |
+| **006a** | Reader Experience | `006-reader-experience` | 📋 Clarification | 40% | Specification | ✅ | RECOMMENDATION: Merge with 005 or retire |
+| **006b** | Reader Access Session Mgmt | `006-reader-access-session-mgmt` | 📋 Draft | 30% | Early Draft | ✅ | RECOMMENDATION: Merge with 005 or retire |
+| **006c** | Reader Access Premium | `006-reader-access-premium` | 📋 Draft | 20% | Early Draft | ✅ | RECOMMENDATION: Merge with 005 or retire |
+| **006d** | Session Management | `006-session-management` | 📋 Draft | 25% | Early Draft | ✅ | RECOMMENDATION: Merge with 005 or retire |
+| **007a** | Book Distribution Pages | `007-book-distribution-pages` | 📋 Draft | 25% | Early Draft | ✅ | Scope clarification needed |
+| **007b** | Device Limits | `007-device-limits` | 📋 Draft | 30% | Early Draft | ✅ | Scope clarification needed |
+| **007-collab** | Collaboration Tools (v1) | `007-collaboration-tools` | ⏸️ Stale | 0% | Abandoned | ❌ | No spec.md; likely superseded |
+| **008a** | CSS Migration & Page Design (Phase 2) | `008-css-migration-phase2` | 📋 Specification | 50% | Specification Phase | ✅ | Begin Phase 1 (CSS audit) Dec 12 |
+| **008b** | SASS/Design System Migration | `008-sass-design-system-migration` | 📋 Draft | 35% | Early Draft | ✅ | RECOMMENDATION: Merge with 008a or retire |
+| **008c** | Collaboration Tools (v2) | `008-collaboration-tools` | 📋 Draft | 15% | Early Draft | ✅ | Needs scope definition or retirement |
+| **008d** | Performance Scale | `008-performance-scale` | 📋 Ready | 70% | Implementation Ready | ✅ | Begin implementation Dec 12 or Jan 2027 |
+| **008-legacy** | CSS Migration (Stale) | `008-css-migration` | ⏸️ Stale | 0% | Abandoned | ❌ | Superseded by Spec 008a & 010 |
+| **009a** | Design Token Validation | `009-design-token-validation` | 📋 Specification | 55% | Specification Phase | ✅ | Phase 1 Jan 15–20 (framework setup) |
+| **009b** | SASS/CSS Token Implementation | `009-sass-css-token-implementation` | 📋 Draft | 40% | Early Draft | ✅ | RECOMMENDATION: Merge with 009a or retire |
+| **010** | CSS Token Modernization | `010-css-token-modernization` | ✅ Complete | 100% | Released (v1.0.0) | ✅ | Maintenance mode; monitor for integration |
+| **011** | Design Token Validation (v2) | `011-design-token-validation` | 📋 Draft | 35% | Early Draft | ✅ | RECOMMENDATION: Merge with 009a or retire |
 
 ---
 
