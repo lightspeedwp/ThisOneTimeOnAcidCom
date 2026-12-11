@@ -18,9 +18,9 @@ This folder contains the canonical design system documentation for ThisOneTimeOn
 
 ## Related Specifications
 
-- **[Spec 004: Book Website Navigation](/../specs/004-book-website-navigation/)** — Established design system v2.0
-- **[Spec 008: CSS Migration & Page Design Alignment](/../specs/008-css-migration-phase2/)** — Phase 2 migration across all pages
-- **[Spec 010: CSS Token Modernization](/../specs/010-css-token-modernization/)** — Remove WordPress prefixes, modern naming
+- **[Spec 004: Book Website Navigation](../../specs/004-book-website-navigation/)** — Established design system v2.0
+- **[Spec 008: CSS Migration & Page Design Alignment](../../specs/008-css-migration-phase2/)** — Phase 2 migration across all pages
+- **[Spec 010: CSS Token Modernization](../../specs/010-css-token-modernization/)** — Remove WordPress prefixes, modern naming
 
 ## Key Principle
 

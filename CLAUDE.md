@@ -24,7 +24,7 @@ work in this session
    - Quick reference by category
    - WCAG compliance notes
 
-3. **[DESIGN-SYSTEM-MIGRATION-ROADMAP.md](/.github/specs/008-css-migration/DESIGN-SYSTEM-MIGRATION-ROADMAP.md)** (Timeline)
+3. **[DESIGN-SYSTEM-MIGRATION-ROADMAP.md](/.github/specs/008-css-migration-phase2/DESIGN-SYSTEM-MIGRATION-ROADMAP.md)** (Timeline)
    - Specs 008/009/010 consolidated roadmap
    - Locked decisions & success metrics
    - Implementation dependencies

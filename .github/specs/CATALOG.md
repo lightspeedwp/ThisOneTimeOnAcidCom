@@ -3,13 +3,13 @@
 **Last Updated:** 2026-12-11  
 **Maintainer:** Ash Shaw (ashley@lightspeedwp.agency)  
 **Update Frequency:** Monthly (1st of month) + on status changes  
-**Total Specs:** 24 folders (20 active, 4 stale/abandoned)
+**Total Specs:** 25 folders (20 active, 5 stale/abandoned)
 
 ---
 
 ## Overview
 
-This catalog serves as the **single source of truth** for all 24 specification folders in ThisOneTimeOnAcidCom. It provides:
+This catalog serves as the **single source of truth** for all 25 specification folders in ThisOneTimeOnAcidCom. It provides:
 
 - Complete status matrix with completion percentage
 - Dependency mapping (what blocks what)
@@ -27,7 +27,7 @@ This catalog serves as the **single source of truth** for all 24 specification f
 
 ---
 
-## Specification Status Matrix (All 24 Folders)
+## Specification Status Matrix (All 25 Folders)
 
 | ID | Title | Folder | Status | % Complete | Phase | Has spec.md | Next Step |
 |---|---|---|---|---|---|---|---|
@@ -36,7 +36,7 @@ This catalog serves as the **single source of truth** for all 24 specification f
 | **002-pilot** | Media Library Recovery Pilot | `002-media-library-recovery-pilot` | ⏸️ Stale | 10% | Pilot/Exploration | ❌ | Superseded by Spec 002 (Dec 1) |
 | **003** | Refactor Guidelines | `003-refactor-guidelines` | 📋 Active | 45% | Implementation | ✅ | Continue Phase 2 work |
 | **004** | Book Website Navigation | `004-book-website-make` | ✅ Complete | 100% | Released (v1.0.0) | ✅ | Maintenance mode |
-| **005** | Reader Access | `005-reader-access` | 📋 Locked Decisions | 65% | Planning & Clarification | ✅ | Feb 1–28: Research; Mar: Implementation |
+| **005** | Reader Access | `005-reader-access` | 📋 Locked Decisions | 65% | Planning & Clarification | ✅ | Feb 1–28: Research; Mar implementation pending approval |
 | **005-recovery** | Reader Recovery | `005-reader-recovery` | ⏸️ Stale | 15% | Pilot/Exploration | ❌ | Superseded by Spec 005 (Dec 1) |
 | **006a** | Reader Experience | `006-reader-experience` | 📋 Clarification | 40% | Specification | ✅ | RECOMMENDATION: Merge with 005 or retire |
 | **006b** | Reader Access Session Mgmt | `006-reader-access-session-mgmt` | 📋 Draft | 30% | Early Draft | ✅ | RECOMMENDATION: Merge with 005 or retire |
@@ -48,12 +48,13 @@ This catalog serves as the **single source of truth** for all 24 specification f
 | **008a** | CSS Migration & Page Design (Phase 2) | `008-css-migration-phase2` | 📋 Specification | 50% | Specification Phase | ✅ | Begin Phase 1 (CSS audit) Dec 12 |
 | **008b** | SASS/Design System Migration | `008-sass-design-system-migration` | 📋 Draft | 35% | Early Draft | ✅ | RECOMMENDATION: Merge with 008a or retire |
 | **008c** | Collaboration Tools (v2) | `008-collaboration-tools` | 📋 Draft | 15% | Early Draft | ✅ | Needs scope definition or retirement |
-| **008d** | Performance Scale | `008-performance-scale` | 📋 Ready | 70% | Implementation Ready | ✅ | Begin implementation Dec 12 or Jan 2027 |
+| **008d** | Performance Scale | `008-performance-scale` | 📋 Ready | 70% | Implementation Ready | ✅ | Blocked by Spec 005 research completion (Feb 28); implementation Jan 2027+ |
 | **008-legacy** | CSS Migration (Stale) | `008-css-migration` | ⏸️ Stale | 0% | Abandoned | ❌ | Superseded by Spec 008a & 010 |
 | **009a** | Design Token Validation | `009-design-token-validation` | 📋 Specification | 55% | Specification Phase | ✅ | Phase 1 Jan 15–20 (framework setup) |
 | **009b** | SASS/CSS Token Implementation | `009-sass-css-token-implementation` | 📋 Draft | 40% | Early Draft | ✅ | RECOMMENDATION: Merge with 009a or retire |
-| **010** | CSS Token Modernization | `010-css-token-modernization` | ✅ Complete | 100% | Released (v1.0.0) | ✅ | Maintenance mode; monitor for integration |
-| **011** | Design Token Validation (v2) | `011-design-token-validation` | 📋 Draft | 35% | Early Draft | ✅ | RECOMMENDATION: Merge with 009a or retire |
+| **010** | CSS Token Modernization | `010-css-token-modernization` | 📋 Specification | 100% | Specification Phase | ✅ | Monitor spec.md for phase updates; plan implementation integration |
+| **011** | Design Token Validation (v2) | `011-design-token-validation` | 📋 Draft | 35% | Early Draft | ✅ | Merge with 009a or retire if duplicate |
+| **TOA-451** | Renovate Vitest Migration Assessment | `toa-451-renovate-vitest-migration-assessment` | 📋 Active | 50% | Specification Phase | ✅ | Assessment in progress; decision pending |
 
 ---
 
@@ -65,7 +66,7 @@ This catalog serves as the **single source of truth** for all 24 specification f
 |------|--------|----------|----------|
 | **001** | Complete | LOCKED—Merged to main Dec 3; v1.0.0 released | Archive + monitor |
 | **004** | Complete | LOCKED—3 deliverables merged v1.0.0; Dec 2 | Maintenance mode |
-| **002** | Evaluation | LOCKED—Git LFS+CDN primary; Netlify fallback | Jan 13–27 evaluation |
+| **002** | Evaluation | LOCKED—Evaluation ongoing; decision Jan 25 | Jan 13–27 evaluation; Netlify Blobs primary candidate |
 | **005** | Locked Decisions | LOCKED—8 owner decisions confirmed Dec 2 | Feb 1–28 research; Mar implementation |
 
 ### 📋 Planning & Specification Phase (Need Decisions)
@@ -81,13 +82,13 @@ This catalog serves as the **single source of truth** for all 24 specification f
 
 | Duplicate Set | Candidates | Recommendation | Action |
 |---|---|---|---|
-| **006 Suite** | 006a, 006b, 006c, 006d | Consolidate all into 005 | Decision by Dec 20 |
-| **007 Suite** | 007a, 007b | Merge into single spec or retire | Needs scope clarification |
-| **008 Suite** | 008a, 008b, 008c, 008d | 008a primary; 008b merge/retire; 008c stale | 008b/c decision by Dec 20 |
-| **009 Suite** | 009a, 009b | Merge 009b into 009a | Decision by Jan 10 |
-| **011 vs 009a** | 011, 009a | Likely duplicates | Merge 011 into 009a |
+| **006 Suite** | 006a, 006b, 006c, 006d | Consider consolidating into 005 or retiring | Needs owner decision by Dec 20 |
+| **007 Suite** | 007a, 007b | Clarify scope; consider merging or retiring | Needs scope clarification by Jan 10 |
+| **008 Suite** | 008a, 008b, 008c, 008d | 008a is primary; 008b and 008c need scope clarity | 008b/c decision by Dec 20 |
+| **009 Suite** | 009a, 009b | 009b should be reviewed for consolidation with 009a | Owner decision by Jan 10 |
+| **011 vs 009a** | 011, 009a | Assess whether duplicates; if so, consider merging | Owner decision by Jan 10 |
 | **004b** | Figma Make spec | WITHDRAWN Dec 1 | Archive as historical reference |
-| **008c** | Collaboration Tools | No spec.md found | Retire + close if no blocker |
+| **008c** | Collaboration Tools | No spec.md found; assess if still needed | Owner review recommended |
 
 ---
 
@@ -219,6 +220,33 @@ Moved from root:
 
 ---
 
+## Catalog Accuracy & Limitations
+
+**How This Catalog Is Built:**
+- Automated `/speckit-analyze` skill analyzes each spec folder for status, tasks, and completion percentage
+- Manual review confirms decisions, blockers, and next steps from spec.md files
+- Monthly updates verify task completion and dependency changes
+
+**Known Limitations:**
+- **Automated completion %:** Based on task count (X completed / Y total). Actual progress may differ if tasks are unequally sized
+- **Status inference:** Derived from spec.md phase field, not from real-time ticket or PR status
+- **Dependency detection:** May miss implicit blockers not documented in spec.md
+- **Link validation:** External links are checked on annual audits; breakage may go undetected between audits
+
+**When This Catalog Is Accurate:**
+- Spec.md file exists and is current (< 30 days old)
+- Status field in spec.md reflects actual phase
+- Tasks.md file reflects all actionable work
+- Decision rationale is documented in spec.md
+
+**When to Request a Manual Update:**
+- Specification status changed in the last 7 days (automated audit lag)
+- Decision made outside of spec.md (file needs update first)
+- Task completion significantly lags behind spec.md estimate
+- External spec docs or dependencies changed
+
+---
+
 ## Specification Maintenance Process
 
 ### Monthly Update (1st of Each Month)
@@ -264,7 +292,7 @@ git commit -m "chore: update CATALOG.md — Spec 005 decisions locked (Dec 2)"
 - **[lightspeedwp/.github/CLAUDE.md](https://github.com/lightspeedwp/.github/blob/develop/CLAUDE.md)** — Organization-wide guidance
 - **[AGENTS.md](/AGENTS.md)** — Agent rules and workflow governance
 - **[.github/specs/001-repo-governance/](./001-repo-governance-layout-and-agentic-workflows/)** — Governance specification with 20 child issues
-- **[.github/docs/design-system/](/../docs/design-system/)** — Design system reference (180+ tokens)
+- **[.github/docs/design-system/](../../docs/design-system/)** — Design system reference (180+ tokens)
 
 ---
 
