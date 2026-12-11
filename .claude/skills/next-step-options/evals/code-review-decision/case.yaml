@@ -1,0 +1,3 @@
+name: "code-review-decision"
+description: "A code review has identified a decision point; what are the next steps?"
+expectations: "Should present 2-3 card options that help move toward a decision. Cards should have clear titles and brief excerpts. No JSON format."
