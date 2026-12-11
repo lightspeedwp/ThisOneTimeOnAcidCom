@@ -80,6 +80,7 @@
 ## Duplicate Spec Sets Retired
 
 ### Spec 001 Suite
+
 | Folder | Status | Action |
 |--------|--------|--------|
 | 001-repo-governance | Stale | Archive (old, superseded) |
@@ -90,6 +91,7 @@
 ---
 
 ### Spec 002 Suite
+
 | Folder | Status | Action |
 |--------|--------|--------|
 | 002-media-library | ✅ Active | **Keep (canonical)** |
@@ -100,6 +102,7 @@
 ---
 
 ### Spec 005 Suite
+
 | Folder | Status | Action |
 |--------|--------|--------|
 | 005-reader-access | ✅ Locked | **Keep (canonical)** |
@@ -110,6 +113,7 @@
 ---
 
 ### Spec 006 Suite (4 folders → Consolidate into Spec 005)
+
 | Folder | Status | Action |
 |--------|--------|--------|
 | 006-reader-access-premium | Pre-spec | Archive (consolidate) |
@@ -124,6 +128,7 @@
 ---
 
 ### Spec 007 Suite
+
 | Folder | Status | Action |
 |--------|--------|--------|
 | 007-book-distribution-pages | Draft | **Keep (canonical)** |
@@ -135,11 +140,13 @@
 ---
 
 ### Spec 008 Suite (5 folders → Keep 008-css-migration-phase2, archive 4)
+
 *See "Critical Issue Resolved: Spec 008 Numbering Conflict" section above*
 
 ---
 
 ### Spec 009 Suite
+
 | Folder | Status | Action |
 |--------|--------|--------|
 | 009-design-token-validation | ✅ Specification | **Keep (canonical)** |
@@ -150,6 +157,7 @@
 ---
 
 ### Spec 011 Duplicate
+
 | Folder | Status | Action |
 |--------|--------|--------|
 | 011-design-token-validation | Draft | Archive (duplicate of 009) |
