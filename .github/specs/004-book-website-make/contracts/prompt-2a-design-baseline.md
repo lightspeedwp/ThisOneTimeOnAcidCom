@@ -115,7 +115,7 @@ Claude produces **two files**:
  */
 
 :root {
-  /* Typography */
+  /_ Typography _/
   --font-heading: 'Space Grotesk';
   --font-heading-weight-600: 600;
   --font-heading-weight-700: 700;
@@ -131,7 +131,7 @@ Claude produces **two files**:
   --font-body-size-16: 16px;
   --font-body-size-18: 18px;
 
-  /* Shared Palette Primitives */
+  /_ Shared Palette Primitives _/
   --color-deepest-dark: #0B0B10;
   --color-dark-purple: #12121A;
   --color-lighter-dark: #171722;
@@ -142,7 +142,7 @@ Claude produces **two files**:
   --color-accent-yellow: #F4FF3C;
   --color-accent-purple: #8A63FF;
 
-  /* Dark Theme Variables (Approved) */
+  /_ Dark Theme Variables (Approved) _/
   --color-primary-text-dark: var(--color-warm-cream);
   --color-primary-bg-dark: var(--color-deepest-dark);
   --color-secondary-text-dark: var(--color-warm-tan);
@@ -151,8 +151,8 @@ Claude produces **two files**:
   --color-accent-yellow-dark: var(--color-accent-yellow);
   --color-accent-purple-dark: var(--color-accent-purple);
 
-  /* Light Theme Variables (Pending Approval) */
-  /* ⚠️ Light theme role mapping not approved; existing light support preserved */
+  /_ Light Theme Variables (Pending Approval) _/
+  /_ ⚠️ Light theme role mapping not approved; existing light support preserved _/
   --color-primary-text-light: var(--color-deepest-dark);
   --color-primary-bg-light: var(--color-warm-cream);
   --color-secondary-text-light: var(--color-dark-purple);
@@ -161,7 +161,7 @@ Claude produces **two files**:
   --color-accent-yellow-light: var(--color-accent-yellow);
   --color-accent-purple-light: var(--color-accent-purple);
 
-  /* Component Variables */
+  /_ Component Variables _/
   --button-bg-primary: var(--color-accent-pink);
   --button-text-primary: var(--color-primary-bg-dark);
   --button-bg-secondary: var(--color-secondary-bg-dark);
@@ -186,32 +186,49 @@ Claude produces **two files**:
   --form-input-error-text: #FF6B6B;
   --form-input-placeholder: var(--color-warm-brown);
 }
-```txt
-
+```text
 #### 2. `design-tokens.json` (Design Token Format)
 
 ```json
 {
   "metadata": {
-    "version": "v1.1.2",
-    "generated": "2026-11-20",
-    "approval": "Gate 2 Sign-off",
-    "lightThemeApproval": "pending"
+```text
+"version": "v1.1.2",
+```text
+```text
+"generated": "2026-11-20",
+```text
+```text
+"approval": "Gate 2 Sign-off",
+```text
+```text
+"lightThemeApproval": "pending"
+```text
   },
   "typography": {
-    "heading": {
+```text
+"heading": {
+```text
       "family": "Space Grotesk",
       "weights": { "600": 600, "700": 700 },
       "sizes": { "24": "24px", "32": "32px", "40": "40px", "48": "48px" }
-    },
-    "body": {
+```text
+},
+```text
+```text
+"body": {
+```text
       "family": "Inter",
       "weights": { "400": 400, "500": 500 },
       "sizes": { "14": "14px", "16": "16px", "18": "18px" }
-    }
+```text
+}
+```text
   },
   "colors": {
-    "primitives": {
+```text
+"primitives": {
+```text
       "deepest_dark": "#0B0B10",
       "dark_purple": "#12121A",
       "lighter_dark": "#171722",
@@ -221,8 +238,12 @@ Claude produces **two files**:
       "accent_pink": "#FF3AAE",
       "accent_yellow": "#F4FF3C",
       "accent_purple": "#8A63FF"
-    },
-    "themes": {
+```text
+},
+```text
+```text
+"themes": {
+```text
       "dark": {
         "primary_text": "#F6F2EB",
         "primary_bg": "#0B0B10",
@@ -242,17 +263,26 @@ Claude produces **two files**:
         "accent_yellow": "#F4FF3C",
         "accent_purple": "#8A63FF"
       }
-    }
+```text
+}
+```text
   },
   "components": {
-    "button": { "primary_bg": "#FF3AAE", "primary_text": "#0B0B10" },
-    "card": { "bg": "#12121A", "border": "#171722" },
-    "navigation": { "link_hover": "#FF3AAE", "link_active": "#FF3AAE" },
-    "form": { "bg": "#171722", "border": "#171722", "focused_border": "#FF3AAE" }
+```text
+"button": { "primary_bg": "#FF3AAE", "primary_text": "#0B0B10" },
+```text
+```text
+"card": { "bg": "#12121A", "border": "#171722" },
+```text
+```text
+"navigation": { "link_hover": "#FF3AAE", "link_active": "#FF3AAE" },
+```text
+```text
+"form": { "bg": "#171722", "border": "#171722", "focused_border": "#FF3AAE" }
+```text
   }
 }
-```txt
-
+```text
 ### Validation Criteria
 
 ✅ CSS file is valid and parses correctly

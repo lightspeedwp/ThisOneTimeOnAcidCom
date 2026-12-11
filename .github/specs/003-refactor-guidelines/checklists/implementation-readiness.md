@@ -4,7 +4,7 @@
 
 **Validation Method:** Unit tests for specification-to-implementation traceability
 
-**Created:** 2026-10-25 | **Reviewer:** [Owner/Team]
+| **Created:** 2026-10-25 | **Reviewer:** [Owner/Team] |
 
 ---
 
@@ -163,11 +163,11 @@
 **Checklist Status:**
 - **Readiness:** 0 of 65 items verified — pending
 - **Blocking Issues:** Unresolved — see blockers above; further assessment pending
-- **Non-Blocking Recommendations:** ___ (logged for future reference)
+- **Non-Blocking Recommendations:** _** (logged for future reference)
 - **Approved for Phase 2:** No — pending validation, scope reconciliation, and owner decisions
 
-**Reviewer:** ________________________  **Date:** __________
+**Reviewer:** **____________________**  **Date:** **________
 
 ---
 
-*Checklist template: Implementation Readiness | Part of TOA-358 Requirements-Quality Validation*
+| _Checklist template: Implementation Readiness | Part of TOA-358 Requirements-Quality Validation_ |

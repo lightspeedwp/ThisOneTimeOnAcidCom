@@ -16,8 +16,10 @@
 **Recovered design (hybrid responsive + stateful).**
 
 | Breakpoint | Width      | Pattern                                                              | State                           |
+
 | ---------- | ---------- | -------------------------------------------------------------------- | ------------------------------- |
 | Desktop    | ≥1024px    | Inline link row in the header                                        | Stateless                       |
+
 | Tablet     | 768–1023px | Inline link row below the logo bar; wraps to a second line if needed | Stateless                       |
 | Mobile     | <768px     | Toggle button + side drawer with backdrop                            | `drawerReducer` (closed ⇄ open) |
 
@@ -26,10 +28,13 @@ Only mobile carries open/closed state, so most of the header becomes simple CSS 
 ### Conflicts (⚠️)
 
 | ID       | Conflict                                                                                                                                                | Resolution                                                                                                                                               |
+
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | ⚠️ C2B-1 | The contract assumes 4 links (Home, About, Book, Contact).                                                                                              | Use the 8 links from Prompt 1 (see Prompt 1 ⚠️ C1-2). The component is data-driven, so a later cut to 4 needs only a data change.                        |
+
 | ⚠️ C2B-2 | The contract SCSS sample uses `max-width: 768px`, which overlaps the tablet range at exactly 768px.                                                     | Use `max-width: 767.98px` for mobile and `min-width: 768px` for tablet.                                                                                  |
 | ⚠️ C2B-3 | The contract asks for a 3-line hamburger icon. The live header uses the visible text `[ ≡ ] Menu`.                                                      | Keep the visible text label: it matches the brand's bracket style and is clearer than an icon alone.                                                     |
+
 | ⚠️ C2B-4 | The contract specifies pink hover/active link text. Pink is 6.05:1 on the dark background (below the repository AAA target of 7:1) and 2.91:1 on cream. | Link text keeps the default colour in every state (cream in dark, deepest in light); the pink underline and weight show hover and active (Prompt 2A §3). |
 
 ---
@@ -52,20 +57,19 @@ interface NavigationProps {
 }
 
 type DrawerEvent =
-  | { type: "TOGGLE" }
-  | { type: "ESCAPE" }
-  | { type: "BACKDROP_CLICK" }
-  | { type: "LINK_ACTIVATED"; samePath: boolean }
-  | { type: "ROUTE_CHANGED" }
-  | { type: "BREAKPOINT_CHANGED"; breakpoint: Breakpoint };
+| { type: "TOGGLE" } |
+| { type: "ESCAPE" } |
+| { type: "BACKDROP_CLICK" } |
+| { type: "LINK_ACTIVATED"; samePath: boolean } |
+| { type: "ROUTE_CHANGED" } |
+| { type: "BREAKPOINT_CHANGED"; breakpoint: Breakpoint }; |
 
 function drawerReducer(state: DrawerState, event: DrawerEvent): DrawerState;
 function resolveActiveHref(
   pathname: string,
   items?: readonly NavItem[],
-): string | null;
-```txt
-
+| ): string | null; |
+```text
 The contract's `isActive` and `isHidden` fields on `NavItem` were dropped on purpose:
 
 - **Active** is derived from the path by `resolveActiveHref`. Storing it on the item lets it go stale.
@@ -74,12 +78,16 @@ The contract's `isActive` and `isHidden` fields on `NavItem` were dropped on pur
 ### Active-link rules (`resolveActiveHref`)
 
 | Path                       | Active item    | Why                                                                      |
+
 | -------------------------- | -------------- | ------------------------------------------------------------------------ |
 | `/`                        | Home           | Exact match only for `/`                                                 |
+
 | `/journal/my-post`         | Journal        | Whole-segment prefix                                                     |
 | `/journalism`              | none           | Not a whole segment (the current `startsWith` logic would wrongly match) |
+
 | `/read-the-book`           | Read the Draft | Registered alias for the same page                                       |
 | `/the-book/?ref=x`         | The Book       | Query and trailing slash ignored                                         |
+
 | `/media`, `/events/launch` | none           | Hidden routes never highlight an item                                    |
 
 ---
@@ -89,14 +97,19 @@ The contract's `isActive` and `isHidden` fields on `NavItem` were dropped on pur
 Colours are token names from `design-tokens.css`. Dark values are approved; light values are pending (Prompt 2A §4).
 
 | Breakpoint | State                 | Visual treatment                                                                                              | Dark                            | Light (⚠️ pending)              |
+
 | ---------- | --------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------- | ------------------------------- |
 | All        | Default               | Inter 500, 16px; no underline                                                                                 | Cream `#F6F2EB`                 | Deepest `#0B0B10`               |
+
 | All        | Hover                 | 2px pink underline, 6px offset (text colour unchanged)                                                        | Cream text + pink underline     | Dark text + pink underline      |
 | All        | Focus-visible         | 2px outline, 3px offset (in addition to hover styles)                                                         | Pink ring                       | Deepest ring                    |
+
 | All        | Active (current page) | Weight 600 + 2px underline + `aria-current="page"`                                                            | Cream text + pink underline     | Dark text + pink underline      |
 | Desktop    | Layout                | Single row, 24px gap, right of logo                                                                           | —                               | —                               |
+
 | Tablet     | Layout                | Row below logo bar, 16px gap, may wrap                                                                        | —                               | —                               |
 | Mobile     | Closed                | Toggle `[ ≡ ] Menu`, `aria-expanded="false"`                                                                  | —                               | —                               |
+
 | Mobile     | Open                  | Drawer from the right, 80vw (max 320px); backdrop; links stacked; toggle `[ X ] Menu`, `aria-expanded="true"` | Surface `#0B0B10`, backdrop 70% | Surface `#F6F2EB`, backdrop 50% |
 | Mobile     | Link in drawer        | Full-width row, min-height 44px, same hover/focus/active rules                                                | —                               | —                               |
 
@@ -109,7 +122,7 @@ Every state change is visible **without relying on colour**, and link text stays
 Uses the unsuffixed aliases from `design-tokens.css`, so theme switching needs no extra rules.
 
 ```css
-.nav__list {
+.nav**list {
   display: flex;
   gap: 24px;
   list-style: none;
@@ -120,23 +133,27 @@ Uses the unsuffixed aliases from `design-tokens.css`, so theme switching needs n
   font-weight: var(--font-ui-weight-500);
 }
 
-.nav__link {
+.nav**link {
   color: var(--nav-link-color);
   text-decoration: none;
   text-underline-offset: var(--nav-underline-offset);
   text-decoration-thickness: var(--nav-underline-thickness);
   transition:
-    color var(--nav-transition),
-    text-decoration-color var(--nav-transition);
+```text
+color var(--nav-transition),
+```text
+```text
+text-decoration-color var(--nav-transition);
+```text
 }
 
-.nav__link:hover {
+.nav**link:hover {
   color: var(--nav-link-color-hover);
   text-decoration-line: underline;
   text-decoration-color: var(--nav-underline-active);
 }
 
-.nav__link:focus-visible {
+.nav**link:focus-visible {
   outline: var(--nav-focus-ring-width) solid var(--nav-focus-ring);
   outline-offset: var(--nav-focus-ring-offset);
 }
@@ -148,66 +165,113 @@ Uses the unsuffixed aliases from `design-tokens.css`, so theme switching needs n
   text-decoration-color: var(--nav-underline-active);
 }
 
-/* Tablet: row below the logo bar, may wrap */
+/_ Tablet: row below the logo bar, may wrap _/
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .nav__list {
-    flex-wrap: wrap;
-    gap: 8px 16px;
+```text
+flex-wrap: wrap;
+```text
+```text
+gap: 8px 16px;
+```text
   }
 }
 
-/* Inline nav from tablet up; drawer pieces hidden */
+/_ Inline nav from tablet up; drawer pieces hidden _/
 @media (min-width: 768px) {
-  .nav__toggle,
-  .nav__backdrop {
-    display: none;
+  .nav**toggle,
+  .nav**backdrop {
+```text
+display: none;
+```text
   }
 }
 
-/* Mobile: drawer */
+/_ Mobile: drawer _/
 @media (max-width: 767.98px) {
   .nav__drawer {
-    position: fixed;
-    inset: 0 0 0 auto;
-    width: min(80vw, 320px);
-    max-height: 100dvh; /* stays within short viewports, e.g. landscape phones */
-    overflow-y: auto; /* every link stays reachable when the list is taller than the screen */
-    padding-block: 8px; /* room for focus outlines at the scroll edges */
-    background: var(--nav-surface);
-    transform: translateX(100%);
-    transition: transform 250ms ease;
+```text
+position: fixed;
+```text
+```text
+inset: 0 0 0 auto;
+```text
+```text
+width: min(80vw, 320px);
+```text
+```text
+max-height: 100dvh; /_ stays within short viewports, e.g. landscape phones _/
+```text
+```text
+overflow-y: auto; /_ every link stays reachable when the list is taller than the screen _/
+```text
+```text
+padding-block: 8px; /_ room for focus outlines at the scroll edges _/
+```text
+```text
+background: var(--nav-surface);
+```text
+```text
+transform: translateX(100%);
+```text
+```text
+transition: transform 250ms ease;
+```text
   }
-  .nav__drawer[data-state="open"] {
-    transform: translateX(0);
+  .nav**drawer[data-state="open"] {
+```text
+transform: translateX(0);
+```text
   }
-  .nav__drawer[data-state="closed"] {
-    visibility: hidden;
-  } /* removes links from tab order */
-  .nav__backdrop {
-    position: fixed;
-    inset: 0;
-    background: var(--nav-overlay-bg);
+  .nav**drawer[data-state="closed"] {
+```text
+visibility: hidden;
+```text
+  } /_ removes links from tab order _/
+  .nav**backdrop {
+```text
+position: fixed;
+```text
+```text
+inset: 0;
+```text
+```text
+background: var(--nav-overlay-bg);
+```text
   }
-  .nav__list {
-    flex-direction: column;
-    gap: 0;
+  .nav**list {
+```text
+flex-direction: column;
+```text
+```text
+gap: 0;
+```text
   }
-  .nav__link {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 16px;
+  .nav**link {
+```text
+display: flex;
+```text
+```text
+align-items: center;
+```text
+```text
+min-height: 44px;
+```text
+```text
+padding: 0 16px;
+```text
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav__drawer,
+  .nav**drawer,
   .nav__link {
-    transition: none;
+```text
+transition: none;
+```text
   }
 }
-```txt
-
+```text
 `visibility: hidden` on the **closed drawer** is correct: it removes the links from the accessibility tree and tab order. Hidden _routes_ are different: they are never rendered at all.
 
 ---
@@ -217,12 +281,16 @@ Uses the unsuffixed aliases from `design-tokens.css`, so theme switching needs n
 The component dispatches `DrawerEvent`s and acts on the resulting `focusTarget`.
 
 | Trigger                                   | Event                                | Result                                                                    |
+
 | ----------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------- |
 | Toggle click / Enter / Space              | `TOGGLE`                             | Open → focus first link; or close → focus toggle                          |
+
 | Escape key while open                     | `ESCAPE`                             | Close → focus toggle                                                      |
 | Backdrop click                            | `BACKDROP_CLICK`                     | Close → focus toggle                                                      |
+
 | Link click to another page                | `LINK_ACTIVATED` (`samePath: false`) | Close; RootLayout moves focus to `#main-content`                          |
 | Link click to the current page            | `LINK_ACTIVATED` (`samePath: true`)  | Close → focus toggle (no route change, so RootLayout does not move focus) |
+
 | Router path change                        | `ROUTE_CHANGED`                      | Close (covers back/forward)                                               |
 | `matchMedia('(min-width: 768px)')` change | `BREAKPOINT_CHANGED`                 | Close if the layout leaves mobile                                         |
 
@@ -267,12 +335,16 @@ While the drawer is open:
 ## 8. Acceptance criteria
 
 | ID      | Criterion                                                        | Result                  | Evidence                                      |
+
 | ------- | ---------------------------------------------------------------- | ----------------------- | --------------------------------------------- |
 | CR-2B.1 | Only approved visible items                                      | ✅ Pass (with ⚠️ C2B-1) | 8 items from Prompt 1; `assertNoHiddenRoutes` |
+
 | CR-2B.2 | Default, hover, active styled; hover underlined; not colour-only | ✅ Pass                 | §3 matrix, §4 CSS                             |
 | CR-2B.3 | Horizontal desktop, hamburger/drawer mobile                      | ✅ Pass                 | §1 table; inline ≥768px, drawer <768px        |
+
 | CR-2B.4 | Inter for navigation links                                       | ✅ Pass                 | `--font-ui` (Inter) 16px, weights 500/600     |
 | CR-2B.5 | Mobile drawer overlay and interaction documented                 | ✅ Pass                 | §4, §5, `drawerReducer`                       |
+
 | CR-2B.6 | Breakpoints 1024px and 768px specified                           | ✅ Pass                 | `BREAKPOINTS`; §4 media queries (⚠️ C2B-2)    |
 
 ### Validation run

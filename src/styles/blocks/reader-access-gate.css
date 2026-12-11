@@ -126,7 +126,7 @@
   padding: 0.75rem 1.5rem;
   font-size: 1rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--color-warm-cream);
   background-color: var(--color-focus, #06c);
   border: none;
   border-radius: var(--spacing-xs);
@@ -213,7 +213,7 @@
 /* Dark mode support */
 @media (prefers-color-scheme: dark) {
   .reader-access-gate {
-    --color-text: var(--color-text-primary-dark, #fff);
+    --color-text: var(--color-text-primary-dark, var(--color-warm-cream));
     --color-text-secondary: var(--color-text-secondary-dark, #aaa);
     --color-border: var(--color-border-dark, #444);
   }

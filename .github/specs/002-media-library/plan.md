@@ -5,7 +5,7 @@
 > This plan reflects spec 002 v2.0 with all owner decisions resolved (Q4–Q7).
 > Figma recovery has been withdrawn (no assets to recover); scope is greenfield library for original TOA assets.
 
-**Branch**: `feat/media-library-phase1-setup` | **Date**: 2026-12-01 | **Spec**: [spec.md](spec.md)
+| **Branch**: `feat/media-library-phase1-setup` | **Date**: 2026-12-01 | **Spec**: [spec.md](spec.md) |
 
 **Input**: Media Library specification v2.0 (all clarifications resolved by owner, 2026-12-01)
 
@@ -119,8 +119,7 @@
 ├── checklists/
 │   └── requirements.md                  # Pre-merge quality checklist
 └── tasks.md                             # Phase 1 breakdown (TO CREATE via /speckit-tasks)
-```txt
-
+```text
 ---
 
 ## Phase 0: Research → Clarifications (✅ COMPLETE)
@@ -128,10 +127,13 @@
 All owner decisions resolved:
 
 | Q | Topic | Answer | Decided |
+
 |---|-------|--------|---------|
 | Q4 | Storage for binaries | Netlify Blobs | 2026-12-01 ✅ |
+
 | Q5 | Catalogue location | Git JSON (validated in CI) | 2026-12-01 ✅ |
 | Q6 | Print requirements | Web-only (defer print to P2) | 2026-12-01 ✅ |
+
 | Q7 | Asset upload workflow | Content owner via CLI (Phase 1) → form (Phase 2) | 2026-12-01 ✅ |
 
 **Output**: Decisions documented in spec 002 v2.0 clarifications section.
@@ -156,7 +158,7 @@ All owner decisions resolved:
    - Examples: 2–3 sample assets
 
 3. **Delivery API** (documentation in `quickstart.md`)
-   - `GET /api/media/{assetId}?format=[binary|metadata]`
+| - `GET /api/media/{assetId}?format=[binary|metadata]` |
    - `POST /api/media/upload` (multipart/form-data)
    - Response: 200 OK with asset + ETag, 201 Created, 304 Not Modified (ETag match), 409 Conflict (duplicate)
 
@@ -173,13 +175,17 @@ All owner decisions resolved:
 **7 Core Tasks** (T001–T007):
 
 | Task | Purpose | File |
+
 |------|---------|------|
 | T001 | Create asset catalogue schema | `netlify/lib/media/types.ts` |
+
 | T002 | Implement Blobs adapter (read/write/validate) | `netlify/lib/media/blobs-adapter.ts` |
 | T003 | Build authentication system | `netlify/lib/media/auth.ts` |
+
 | T004 | Create media upload endpoint | `netlify/functions/media-upload.ts` |
 | T005 | Create media retrieval endpoint | `netlify/functions/media-get.ts` |
-| T006 | Implement 100+ validation tests | `netlify/lib/media/__tests__/**` |
+
+| T006 | Implement 100+ validation tests | `netlify/lib/media/**tests**/**` |
 | T007 | Update CHANGELOG & spec completion | `CHANGELOG.md` |
 
 **Timeline**: Phase 1 → Ready for Phase 2 (admin UI + content owner workflows)
@@ -189,10 +195,13 @@ All owner decisions resolved:
 ## Gates & Validations
 
 | Phase | Gate | Validation | Owner Sign-Off |
+
 |-------|------|-----------|----------------|
 | Phase 1 Setup | Branch & spec approved | Branch: `feat/media-library-phase1-setup`; Spec 002 v2.0 ✅ | YES ✅ 2026-12-01 |
+
 | Phase 1 Design | Schema testable | JSON schema validates sample assets | Dev team ✅ |
 | Phase 1 Code | Tests passing | 100+ Jest tests pass locally | CI ✅ |
+
 | Phase 1 Deploy | Vercel ready | Preview deploys successfully | Vercel ✅ |
 | Phase 2 Prep | Downstream ready | TOA-284/285/286 have inputs; catalogue schema stable | Owner review |
 
@@ -203,12 +212,16 @@ All owner decisions resolved:
 **Linear Issues Using Phase 1 Outputs**:
 
 | Issue | Dependency | Use |
+
 |-------|-----------|-----|
 | TOA-277 | Asset catalogue schema | Required for catalogue validation |
+
 | TOA-283 | Asset catalogue schema | Finalise after Phase 1 validation |
 | TOA-282 | Validation approach | Test framework for quality gates |
+
 | TOA-284 | Storage decision + schema | Configure Netlify Blobs in production |
 | TOA-285 | Delivery API + reference mappings | Build image delivery layer |
+
 | TOA-286 | Validation checklist + quickstart | Operational handover runbook |
 
 ---
@@ -216,12 +229,16 @@ All owner decisions resolved:
 ## Complexity & Effort
 
 | Component | Complexity | Effort | Why |
+
 |-----------|-----------|--------|-----|
 | **Blobs adapter** | LOW | Straightforward key-value with metadata | Well-documented API |
+
 | **Auth system** | LOW | Bearer token + constant-time comparison | Standard patterns |
 | **Upload endpoint** | MEDIUM | Multipart/form-data parsing + hash computation | File I/O, crypto |
+
 | **Retrieval endpoint** | LOW | Key lookup + cache headers | Standard REST pattern |
 | **Validation** | MEDIUM | 13 schema checks + custom validators | Comprehensive but clear |
+
 | **Tests** | MEDIUM | 100+ tests covering workflows | Jest + Netlify mocks |
 
 **Total Phase 1 Effort**: 3–5 days (single developer)
@@ -264,4 +281,4 @@ After Phase 1 implementation is merged:
 
 ---
 
-**Version**: 2.0-implementation-active | **Created**: 2026-10-17 | **Updated**: 2026-12-01 | **Status**: Ready for tasks decomposition
+| **Version**: 2.0-implementation-active | **Created**: 2026-10-17 | **Updated**: 2026-12-01 | **Status**: Ready for tasks decomposition |

@@ -18,7 +18,7 @@
 }
 
 .dark .podcasts-archive__header {
-  background: rgb(15 15 15 / 50%);
+  background: var(--rgb-atomic-black-50);
 }
 
 .podcasts-archive__count {
@@ -105,7 +105,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgb(0 0 0 / 30%);
+  background: rgb(11 11 16 / 30%);
   opacity: 0;
   transition: opacity 200ms ease;
 }
@@ -193,7 +193,7 @@
 }
 
 .dark .podcast-detail__header {
-  background: rgb(15 15 15 / 50%);
+  background: var(--rgb-atomic-black-50);
 }
 
 .podcast-detail__cover {

@@ -30,13 +30,15 @@ All Jest mocks found are straightforward and have direct Vitest equivalents.
 
 ## Complete Mock Inventory
 
-### File 1: `scripts/__tests__/test-figma-access.test.js` (50 lines inspected)
+### File 1: `scripts/**tests**/test-figma-access.test.js` (50 lines inspected)
 
 **Mocks used:**
 
 | Line(s) | Jest Pattern | Type | Vitest Equivalent | Rewrite Effort |
+
 | --------- | -------------- | ------ | ------------------- | --- |
 | 13–16 | `process.env` (direct read/write) | Environment access | `vi.stubEnv()` | Low |
+
 | 11–21 | `beforeEach()` with state reset | Test hook | `beforeEach()` (same) | None |
 | 8 | `execSync` import | Native Node import | (no change) | None |
 
@@ -46,19 +48,19 @@ beforeEach(() => {
   // Reset environment before each test
   process.env = { ...originalEnv };
 });
-```txt
-
+```text
 **Vitest equivalent:**
 ```javascript
 beforeEach(() => {
   // Vitest prefers explicit stubbing over wholesale env replacement
   Object.keys(process.env).forEach(key => {
-    if (!originalEnv[key]) delete process.env[key];
+```text
+if (!originalEnv[key]) delete process.env[key];
+```text
   });
   Object.assign(process.env, originalEnv);
 });
-```txt
-
+```text
 OR (cleaner, using Vitest API):
 ```javascript
 import { beforeEach, afterEach, vi } from 'vitest';
@@ -73,11 +75,10 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllEnvs();
 });
-```txt
-
+```text
 ---
 
-### File 2: `scripts/__tests__/[future Vitest tests]`
+### File 2: `scripts/**tests**/[future Vitest tests]`
 
 No other test files exist yet. When new tests are added, watch for:
 
@@ -98,14 +99,13 @@ No other test files exist yet. When new tests are added, watch for:
 
 ### Phase 2: Rewrite (Ready to Execute)
 
-**File:** `scripts/__tests__/test-figma-access.test.js`
+**File:** `scripts/**tests**/test-figma-access.test.js`
 
 **Step 1 — Add imports:**
 ```javascript
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
 import { execSync } from 'child_process';
-```txt
-
+```text
 **Step 2 — Update `beforeEach` to use `vi.stubEnv`:**
 
 Replace lines 13–16:
@@ -114,25 +114,27 @@ beforeEach(() => {
   // Reset environment before each test
   process.env = { ...originalEnv };
 });
-```txt
-
+```text
 With:
 ```javascript
 beforeEach(() => {
   // Vitest explicit environment stubbing
   const envVars = ['FIGMA_API_TOKEN', 'FIGMA_MAKE_FILE_KEY', 'FIGMA_TEAM_ID', 'FIGMA_EXPORT_FORMAT', 'FIGMA_EXPORT_SCALE'];
   envVars.forEach(key => {
-    if (originalEnv[key]) {
+```text
+if (originalEnv[key]) {
+```text
       vi.stubEnv(key, originalEnv[key]);
-    }
+```text
+}
+```text
   });
 });
 
 afterEach(() => {
   vi.unstubAllEnvs();
 });
-```txt
-
+```text
 **Step 3 — No other changes needed**
 
 Rest of test code is 100% Jest/Vitest compatible (describe, test, expect, beforeEach all identical).
@@ -148,24 +150,37 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
-    globals: true,  // ✅ Enables describe/test/expect without imports
-    environment: 'node',
-    include: [
-      '**/scripts/**/*.test.{ts,js}',  // ✅ Covers scripts/__tests__/*.test.js
-      '**/tests/**/*.test.{ts,js}',
-      '**/*.test.{ts,js}',
-    ],
-    coverage: {
+```text
+globals: true,  // ✅ Enables describe/test/expect without imports
+```text
+```text
+environment: 'node',
+```text
+```text
+include: [
+```text
+      '**/scripts/**/_.test.{ts,js}',  // ✅ Covers scripts/**tests**/_.test.js
+      '*_/tests/__/_.test.{ts,js}',
+      '*_/_.test.{ts,js}',
+```text
+],
+```text
+```text
+coverage: {
+```text
       provider: 'v8',
       reporter: ['text', 'json', 'html'],
-      include: ['scripts/**/*.{ts,js}'],
-      exclude: ['node_modules/', '**/*.test.{ts,js}'],
-    },
-    testTimeout: 10000,
+      include: ['scripts/*_/_.{ts,js}'],
+      exclude: ['node_modules/', '*_/_.test.{ts,js}'],
+```text
+},
+```text
+```text
+testTimeout: 10000,
+```text
   },
 });
-```txt
-
+```text
 **Verdict:** ✅ Configuration is correct; no changes needed.
 
 **Note:** `globals: true` on line 5 means test files don't need explicit imports of `describe`, `test`, `expect`. However, for clarity and IDE support, imports are recommended (they don't hurt with globals enabled).
@@ -175,10 +190,13 @@ export default defineConfig({
 ## Coverage Continuity Check
 
 | Metric | Jest Current | Vitest (Expected) | Status |
+
 | -------- | -------------- | ------------------- | -------- |
-| **Scope** | `scripts/**/*.js` | `scripts/**/*.{ts,js}` | ✅ Expanded (TS support) |
+| *_Scope** | `scripts/**/_.js` | `scripts/*_/_.{ts,js}` | ✅ Expanded (TS support) |
+
 | **Files covered** | `test-figma-access.test.js` | Same | ✅ Same |
 | **Reporters** | JSON (default Jest) | text/json/html | ✅ More output options |
+
 | **Format** | Jest JSON schema | V8 JSON schema | ⚠️ Different (see CI strategy) |
 
 ---
@@ -190,8 +208,7 @@ export default defineConfig({
 **Vitest equivalent command:**
 ```bash
 npx vitest run --config vitest.config.ts --reporter=json --outputFile=jest-report.json
-```txt
-
+```text
 **JSON format difference:**
 
 Jest output (current):
@@ -201,15 +218,16 @@ Jest output (current):
   "numFailedTests": 0,
   "testResults": [...]
 }
-```txt
-
+```text
 Vitest output (native JSON reporter):
 ```json
 {
   "numTotalTests": 15,
   "numFailedTests": 0,
   "testResults": [
-    {
+```text
+{
+```text
       "name": "/path/to/test-figma-access.test.js",
       "numFailingTests": 0,
       "assertionResults": [
@@ -218,11 +236,12 @@ Vitest output (native JSON reporter):
           "status": "passed"
         }
       ]
-    }
+```text
+}
+```text
   ]
 }
-```txt
-
+```text
 **Solution:** Two options available (see assessment Part 3 & parallel-work-ci-reporter-strategy.md)
 
 ---
@@ -232,7 +251,7 @@ Vitest output (native JSON reporter):
 - [ ] Add `vi` and test hooks to imports (line 8)
 - [ ] Replace `beforeEach` (lines 13–16) with `vi.stubEnv` calls
 - [ ] Add `afterEach` with `vi.unstubAllEnvs()`
-- [ ] Run locally: `npx vitest run scripts/__tests__/test-figma-access.test.js`
+- [ ] Run locally: `npx vitest run scripts/**tests**/test-figma-access.test.js`
 - [ ] Verify all tests pass
 - [ ] Compare coverage metrics (Jest vs Vitest)
 - [ ] Push to branch for CI validation
@@ -242,10 +261,13 @@ Vitest output (native JSON reporter):
 ## Risk Assessment
 
 | Risk | Likelihood | Severity | Mitigation |
+
 | ------ | ----------- | ---------- | ----------- |
 | Environment stubbing doesn't work | Low | Medium | Test locally first; fallback to wholesale env replacement |
+
 | Vitest discovery misses test file | Very Low | High | Verify `vitest list` shows the file |
 | Coverage drop after migration | Low | Medium | Compare V8 reports; investigate gaps |
+
 | Test passes but behaves differently | Very Low | High | Run full test suite locally before CI |
 
 ---

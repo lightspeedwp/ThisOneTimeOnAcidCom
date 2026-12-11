@@ -26,7 +26,7 @@
   bottom: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(to top, rgb(0 0 0 / 80%), transparent);
+  background: linear-gradient(to top, rgb(11 11 16 / 80%), transparent);
   padding: 1rem 1.5rem;
   opacity: 0;
   transition: opacity 0.3s ease;
@@ -42,7 +42,7 @@
 .video-player__progress {
   width: 100%;
   height: var(--spacing-xs);
-  background: rgb(255 255 255 / 30%);
+  background: rgb(246 242 235 / 30%);
   border-radius: 2px;
   cursor: pointer;
   appearance: none;
@@ -105,7 +105,7 @@
 .video-player__volume {
   width: 60px;
   height: var(--spacing-xs);
-  background: rgb(255 255 255 / 30%);
+  background: rgb(246 242 235 / 30%);
   border-radius: 2px;
   appearance: none;
 }
@@ -134,13 +134,13 @@
 .video-player__play-icon {
   width: 4rem;
   height: 4rem;
-  background-color: rgb(0 0 0 / 50%);
+  background-color: rgb(11 11 16 / 50%);
   backdrop-filter: blur(var(--spacing-xs));
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid rgb(255 255 255 / 30%);
+  border: 2px solid rgb(246 242 235 / 30%);
   transition: all 0.3s ease;
 }
 
@@ -164,7 +164,7 @@
   left: 0;
   right: 0;
   padding: 1.5rem;
-  background: linear-gradient(to bottom, rgb(0 0 0 / 70%), transparent);
+  background: linear-gradient(to bottom, rgb(11 11 16 / 70%), transparent);
   pointer-events: none;
 }
 
@@ -173,7 +173,7 @@
   font-family: var(--font-family--brand-heading);
   font-size: 1.125rem;
   font-weight: 600;
-  text-shadow: 0 2px var(--spacing-xs) rgb(0 0 0 / 50%);
+  text-shadow: 0 2px var(--spacing-xs) rgb(11 11 16 / 50%);
 }
 
 /* Helper for spacer */

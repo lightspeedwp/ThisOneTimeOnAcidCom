@@ -31,7 +31,7 @@ Phase 1 sets up the foundation for all reader-access functionality. It creates:
 **Deliverables**:
 - Create `netlify/functions/` directory (if not present)
 - Create `netlify/lib/reader-access/` directory for shared utilities
-- Verify `netlify.toml` routes `/api/reader/*` → Netlify Functions **before** `/*` → `/index.html` fallback
+- Verify `netlify.toml` routes `/api/reader/_` → Netlify Functions **before** `/_` → `/index.html` fallback
 
 **Files to create**:
 ```txt
@@ -44,8 +44,7 @@ netlify/functions/
 
 netlify/lib/reader-access/
   (empty directory; filled in Phase 2)
-```txt
-
+```text
 **Files to update**:
 - `netlify.toml` — Add or confirm route precedence
 
@@ -117,8 +116,10 @@ Plus:
 ## Implementation Sequence
 
 | Task | Depends on | Effort | Days |
+
 | --- | --- | --- | --- |
 | RA-T019 | Phase 0 approval ✓ | 1–2 hours | 1 |
+
 | RA-T020 | Phase 0 approval ✓ | 30–45 min | 1 |
 | RA-T021 | Privacy notice (Ash) | 1–2 hours | 1 |
 
@@ -171,8 +172,10 @@ Once Phase 1 merges, Phase 2 (Foundational) can begin:
 ## Blockers & Risks
 
 | Item | Blocker? | Mitigation |
+
 | --- | --- | --- |
 | Privacy notice copy approval | No (can use placeholder) | Ash approves by EOD 2026-11-19 |
+
 | Mailgun SDK version compatibility | Low | Test `npm ci` before merge |
 | Netlify.toml route precedence | Low | Verify via screenshot or Netlify UI |
 

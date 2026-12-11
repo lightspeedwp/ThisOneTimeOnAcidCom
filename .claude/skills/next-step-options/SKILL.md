@@ -70,50 +70,45 @@ Present options when:
 
 ## Output format
 
-### Claude Code and Cowork (with clickable controls)
+Present options as bordered cards for maximum clarity and scannability across all environments.
 
-Use a single JSON object:
+### Card format (all environments)
 
-```json
-{
-  "title": "Which next step should I prepare?",
-  "options": [
-    {
-      "label": "Draft acceptance criteria",
-      "prompt": "Draft acceptance criteria for the agreed scope. Do not save or implement anything."
-    },
-    {
-      "label": "Summarise open decisions",
-      "prompt": "Summarise the unresolved decisions for the agreed scope without changing records."
-    }
-  ]
-}
-```txt
+Render each option as a distinct card with a clear title and one-sentence excerpt. Use box-drawing characters or markdown styling to visually separate each card.
 
-**Rules:**
-- `title` is optional; use it only if the question is not already stated in surrounding prose
-- `label` is short, plain text (1–3 words)
-- `prompt` is self-contained: resolve all references so it stands alone if pasted
-- Do not repeat choices in prose and JSON; place JSON at the decision point
-- Do not claim that selections execute work or that rendering is verified without observation
+**Example:**
 
-### Claude.ai (no clickable controls)
+```
+┌──────────────────────────────────────────────────────┐
+│ Draft acceptance criteria                            │
+│ Clarify scope further before moving in.              │
+│ → reply: "Draft acceptance criteria"                 │
+└──────────────────────────────────────────────────────┘
 
-Disclose the limitation and present numbered options:
-
-> I don't have clickable buttons here, but here are three next steps you could take:
->
-> 1. **Draft acceptance criteria** — Draft acceptance criteria for the agreed scope. Do not save or implement anything.
->
-> 2. **Summarise open decisions** — Summarise the unresolved decisions for the agreed scope without changing records.
->
-> Reply with `1`, `2`, or the exact action you'd like instead.
+┌──────────────────────────────────────────────────────┐
+│ Summarise open decisions                             │
+│ Surface unresolved decisions that might block work.  │
+│ → reply: "Summarise open decisions"                  │
+└──────────────────────────────────────────────────────┘
+```
 
 **Rules:**
-- Name the limitation first (briefly)
-- Number each option (1–3)
-- Use bold for the label
-- Provide a copy-ready reply instruction
+- One card per option; maximum three cards
+- **Title:** Short, action-oriented (2–5 words)
+- **Excerpt:** One sentence explaining what it does or achieves (not the full prompt)
+- **Reply instruction:** Show the exact reply phrase (e.g., `"Draft acceptance criteria"`) or the number if numbered
+- Self-contained: resolve all references so the card stands alone
+- No duplicate information between cards and surrounding prose
+- In Claude.ai, number the cards if box-drawing doesn't render; use `1.`, `2.`, `3.` before each title
+
+### Why cards instead of JSON?
+
+Cards are:
+- **Scannable** — Visual borders make options jump out
+- **Self-explanatory** — Excerpt shows purpose at a glance
+- **Action-ready** — Reply phrase is clear and copy-ready
+- **Consistent** — Same format works in Claude Code, Claude.ai, and Cowork
+- **Humble** — No claimed interactivity; just present the choice clearly
 
 ### When no options remain
 
@@ -163,29 +158,29 @@ Example:
 
 **Chosen options** (three distinct, advancing paths):
 1. Draft acceptance criteria (clarifies scope further)
-2. Summarise open decisions (identifies blockers before moving in)
-3. Move to In Progress and assign (starts implementation)
+2. Identify open decisions (surfaces blockers before moving in)
+3. Move to In Progress (starts implementation)
 
-**Rendered (Claude Code):**
-```json
-{
-  "title": "What's next for this ticket?",
-  "options": [
-    {
-      "label": "Draft acceptance criteria",
-      "prompt": "Draft acceptance criteria for this ticket's scope. Do not modify the ticket itself."
-    },
-    {
-      "label": "Identify open decisions",
-      "prompt": "List the unresolved decisions that might block this ticket. Do not change the ticket."
-    },
-    {
-      "label": "Move to In Progress",
-      "prompt": "Move this ticket to In Progress and assign it to a team member. I'll approve before you save."
-    }
-  ]
-}
-```txt
+**Rendered:**
+```
+┌──────────────────────────────────────────────────────┐
+│ Draft acceptance criteria                            │
+│ Clarify scope further without modifying the ticket.  │
+│ → reply: "Draft acceptance criteria"                 │
+└──────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────┐
+│ Identify open decisions                              │
+│ Surface unresolved decisions that might block work.  │
+│ → reply: "Identify open decisions"                   │
+└──────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────┐
+│ Move to In Progress                                  │
+│ Start implementation immediately (requires approval).│
+│ → reply: "Move to In Progress"                       │
+└──────────────────────────────────────────────────────┘
+```
 
 ### Code review: decision on architecture
 
@@ -197,22 +192,20 @@ Example:
 1. Draft a comparison of the two approaches (helps decide)
 2. Request a third opinion from the team lead (escalates decision)
 
-**Rendered (Claude Code):**
-```json
-{
-  "title": "How should we decide on this refactor?",
-  "options": [
-    {
-      "label": "Compare approaches",
-      "prompt": "Draft a brief comparison of the two refactor approaches (reusable utility vs. inline). Include trade-offs. Do not commit anything."
-    },
-    {
-      "label": "Ask for a second opinion",
-      "prompt": "Summarise the trade-offs for the team lead and ask for their perspective. Do not change the PR."
-    }
-  ]
-}
-```txt
+**Rendered:**
+```
+┌──────────────────────────────────────────────────────┐
+│ Compare approaches                                   │
+│ Draft a brief comparison of trade-offs for decision. │
+│ → reply: "Compare approaches"                        │
+└──────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────┐
+│ Ask for a second opinion                             │
+│ Escalate to the team lead for perspective.           │
+│ → reply: "Ask for a second opinion"                  │
+└──────────────────────────────────────────────────────┘
+```
 
 ### Research summary: planning next
 
@@ -224,15 +217,20 @@ Example:
 1. Draft a summary for stakeholders (prepares for the conversation)
 2. Create issues for each finding (turns findings into work)
 
-**Rendered (Claude.ai):**
+**Rendered:**
+```
+┌──────────────────────────────────────────────────────┐
+│ Draft a stakeholder summary                          │
+│ Prepare a one-page summary for the team.             │
+│ → reply: "Draft a stakeholder summary"               │
+└──────────────────────────────────────────────────────┘
 
-> I don't have clickable buttons here, but here are two next steps you could take:
->
-> 1. **Draft a stakeholder summary** — Create a one-page summary of the key findings for the team. Do not send it yet.
->
-> 2. **Create action items** — Turn each finding into a brief action item. Do not file them yet.
->
-> Reply with `1`, `2`, or let me know what you'd prefer instead.
+┌──────────────────────────────────────────────────────┐
+│ Create action items                                  │
+│ Turn each finding into a brief action item.          │
+│ → reply: "Create action items"                       │
+└──────────────────────────────────────────────────────┘
+```
 
 ### Chat closure: work is complete
 

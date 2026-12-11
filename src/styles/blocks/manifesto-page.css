@@ -5,7 +5,7 @@
 
 .manifesto-page {
   background: var(--color--atomic-black);
-  color: #fff;
+  color: var(--color-warm-cream);
   min-height: 100vh;
 }
 
@@ -57,7 +57,7 @@
 
 /* Override content-section colors for dark manifesto page */
 .manifesto-page .content-section__title {
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .manifesto-page .content-section__subtitle {

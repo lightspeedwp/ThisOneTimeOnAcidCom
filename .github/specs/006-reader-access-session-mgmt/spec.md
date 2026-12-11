@@ -8,7 +8,7 @@
 
 **Input**: Phase 3: Reader Access Session Management — Implement user session lifecycle (creation, renewal, expiration, termination) with 30-day rolling window, activity tracking, and concurrent device limit enforcement. Enable seamless chapter access after verification with security-first session validation.
 
-## User Scenarios & Testing *(mandatory)*
+## User Scenarios & Testing _(mandatory)_
 
 <!--
 IMPORTANT: User stories should be PRIORITIZED as user journeys ordered by
@@ -115,7 +115,7 @@ Reader can explicitly sign out, terminating their session immediately. System al
 - How does system recover if device runs out of concurrent session slots and reader loses connection?
 - What happens if reader reverifies email while existing session is active—does it create new session or extend existing one?
 
-## Requirements *(mandatory)*
+## Requirements _(mandatory)_
 
 <!--
   ACTION REQUIRED: The content in this section represents placeholders.
@@ -137,13 +137,13 @@ Reader can explicitly sign out, terminating their session immediately. System al
 - **FR-011**: System MUST rate-limit session creation to prevent abuse (max 5 attempts per email per 15 minutes; return 429 Too Many Requests on excess)
 - **FR-012**: System MUST log all session lifecycle events (created, renewed, terminated) with timestamp, email, deviceId, and event type for audit trail and operational visibility
 
-### Key Entities *(include if feature involves data)*
+### Key Entities _(include if feature involves data)_
 
 - **Session**: Represents an active reader session. Attributes: sessionId (unique), deviceId (device identifier), email (reader identifier), createdAt, expiresAt, renewedAt, active/terminated status
 - **Device**: Represents a unique device accessing the system. Attributes: deviceId (unique fingerprint/identifier), lastActivityAt, sessionCount
 - **Activity**: Represents session events. Attributes: timestamp, sessionId, eventType (created/renewed/terminated), deviceId
 
-## Success Criteria *(mandatory)*
+## Success Criteria _(mandatory)_
 
 <!--
   ACTION REQUIRED: Define measurable success criteria.

@@ -6,7 +6,8 @@ consistency, integration dependencies, and cross-cutting enforcement.
 
 **Created**: 2026-10-17
 
-**Feature**: [spec.md](../spec.md) | [plan.md](../plan.md) |
+| **Feature**: [spec.md](../spec.md) | [plan.md](../plan.md) |
+
 [tasks.md](../tasks.md)
 
 **Note**: This custom checklist tests the quality of requirements themselves,
@@ -145,7 +146,7 @@ confirmed the requirement-quality criterion is satisfied.
 ## Spec Kit Routing & Regression Pipeline
 
 - [ ] CHK031 Does Spec Kit path resolution (R9.1: `.github/specs/{NNN-feature}/`
-  canonical) account for SPECIFY*FEATURE*DIRECTORY environment variable? Is the
+  canonical) account for SPECIFY_FEATURE_DIRECTORY environment variable? Is the
   mechanism documented? [Completeness, Spec §R9.1]
 - [ ] CHK032 Are Spec Kit regression test requirements (R9.2: create → plan →
   tasks pipeline) defined with explicit pass/fail criteria? What does

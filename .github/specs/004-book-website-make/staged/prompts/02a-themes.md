@@ -24,12 +24,13 @@ blocks/book-dark-mode.css, book.css, theme-toggle.css, theme-switcher.css.
 Repository findings to re-verify: ThemeProvider not mounted; footer switcher
 setter is a no-op showing dark; header toggle has separate state, light/dark
 only; storage key 'theme'; .dark and data-theme on <html>; modes
-light|dark|brutalist; first visit writes 'dark'; globals.css uses #0F0F0F
+| light|dark|brutalist; first visit writes 'dark'; globals.css uses #0F0F0F |
 and #FF10F0.
 
 RETURN FIRST (before any diff)
-1. Mapping table: approved role | current variable/value | definition |
-   consumer | theme behaviour | conflict | proposed disposition
+| 1. Mapping table: approved role | current variable/value | definition |
+
+| consumer | theme behaviour | conflict | proposed disposition |
    (primitive → semantic → component → state).
 2. Theme-state trace and missing-context behaviour.
 3. Decisions needed: first-visit default, system preference, invalid value,
@@ -47,8 +48,7 @@ Both controls reflect the same actual theme; saved light survives reload and
 navigation; invalid/unavailable storage falls back without crashing; no
 false selected state; approved colours distinguished from verified pairings;
 unrelated reader preferences unchanged. Checks V-THEME-01–05.
-```txt
-
+```text
 ```text
 PROTOCOL (applies to this stage; self-contained)
 1. Goal and stage are named above. Do only this stage.
@@ -67,7 +67,9 @@ PROTOCOL (applies to this stage; self-contained)
 9. After approval, re-read affected files before writing.
 10. If source changed materially since the preview, stop for revised approval.
 11. Perform only checks Ash authorised; report results as passed / failed /
-    Not run. Separate static, calculated, runtime and deployment evidence.
+```text
+Not run. Separate static, calculated, runtime and deployment evidence.
+```text
 12. Report actual changed files and results, then stop at the checkpoint:
     - all required checks passed or exceptions explicitly accepted, no
       blocking findings → list changed files, checks, exceptions, target
@@ -83,4 +85,4 @@ change dependencies, provision providers, upload media, change credentials,
 edit governance/workflows/skills/guidelines, change Linear records.
 Make's current source is the editing target, not the product or design
 authority. Use UK English. Do not invent biography, media, rights or credits.
-```txt
+```text

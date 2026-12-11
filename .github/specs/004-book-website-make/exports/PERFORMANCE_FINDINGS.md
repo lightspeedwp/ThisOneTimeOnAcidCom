@@ -2,8 +2,8 @@
 
 **Date**: 2026-12-02  
 **Status**: Initial Baseline Complete  
-**Next Phase**: Code Splitting & Optimization
-
+**Date**: 2026-12-02
+**Status**: Initial Baseline Complete
 ---
 
 ## Executive Summary
@@ -11,8 +11,10 @@
 **Bundle is significantly oversized**. Main `index.js` chunk is **622.37 KB** (199.48 KB gzipped) — well above 500 KB recommendation. Primary culprit: **SearchResultsPage at 298 KB** is bundled into main instead of being lazy-loaded.
 
 | Metric | Current | Target | Status |
+
 |--------|---------|--------|--------|
 | **Main Bundle** | 622 KB | < 300 KB | 🔴 2.1× over target |
+
 | **Total Gzip** | 199.5 KB | < 100 KB | 🟡 ~2× over target |
 | **Page Load** | 1600–2200ms | < 2000ms | 🟡 Borderline |
 
@@ -21,10 +23,13 @@
 ## Bundle Breakdown (Top Contributors)
 
 | Chunk | Size | Gzip | % of Main | Priority |
+
 |-------|------|------|-----------|----------|
 | **SearchResultsPage** | 298 KB | 98 KB | 48% | 🔴 P1 |
+
 | **Main (index)** | 622 KB | 199 KB | 100% | 🔴 P1 |
 | **StyleGuidePage** | 79 KB | 19 KB | 13% | 🟡 P2 |
+
 | **hooks** | 75 KB | 25 KB | 12% | 🟡 P2 |
 | **EbookPage** | 63 KB | 16 KB | 10% | 🟡 P2 |
 
@@ -33,18 +38,32 @@
 ## Page Load Performance
 
 ### Desktop
+
 | Route | Total Size | Load Time |
 |-------|-----------|-----------|
+
+
+
+
 | `/` (home) | 29.0 MB | 2208 ms |
+
 | `/the-book` | 26.9 MB | 1678 ms |
 | `/read-the-draft` | 26.9 MB | 1589 ms |
+
 | `/style-guide` | 26.9 MB | 1733 ms |
 
 ### Mobile
+
 | Route | Total Size | Load Time |
+
+
+
+
 |-------|-----------|-----------|
+
 | `/` (home) | 27.0 MB | 1669 ms |
 | `/the-book` | 26.9 MB | 1695 ms |
+
 | `/read-the-draft` | 26.9 MB | 1795 ms |
 | `/style-guide` | 26.9 MB | 1764 ms |
 
@@ -64,7 +83,7 @@
 ### 2. 🔴 Large CSS Bundle (136 KB minified)
 - **Issue**: All global CSS included in `index-2gXbnLls.css` (136 KB, 23 KB gzip)
 - **Impact**: Global styles loaded for every route
-- **Solution**: 
+- **Solution**:
   - Audit unused Tailwind classes
   - Use CSS modules for page-specific styles
   - Consider critical CSS extraction
@@ -87,10 +106,13 @@
 ## Opportunities Summary
 
 | Opportunity | Potential Savings | Effort | Priority |
+
 |-------------|------------------|--------|----------|
 | SearchResultsPage lazy load | ~298 KB | 2h | P1 |
+
 | CSS optimization | ~40 KB | 3h | P1 |
 | Hooks tree-shaking | ~20 KB | 2h | P2 |
+
 | Image optimization | Unknown | 2h | P2 |
 | **Total Potential** | **~360 KB** | **~9h** | — |
 

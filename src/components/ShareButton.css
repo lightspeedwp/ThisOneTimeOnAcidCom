@@ -14,9 +14,9 @@
   min-width: var(--spacing-2xl);
   min-height: var(--spacing-2xl);
   padding: 0.5rem 1rem;
-  background-color: #0066cc;
-  color: #fff;
-  border: none;
+  background-color: var(--button-bg-primary-dark);
+  color: var(--button-text-primary-dark);
+  border: 2px solid var(--button-border-primary-dark);
   border-radius: var(--spacing-xs);
   cursor: pointer;
   font-size: 0.95rem;
@@ -28,12 +28,12 @@
 }
 
 .share-button:hover {
-  background-color: #0052a3;
-  box-shadow: 0 2px var(--spacing-sm) rgba(0, 102, 204, 0.3);
+  background-color: var(--button-bg-primary-hover-dark);
+  box-shadow: 0 2px var(--spacing-sm) rgb(var(--rgb-accent-pink) / 30%);
 }
 
 .share-button:focus {
-  outline: 2px solid rgba(0, 102, 204, 0.5);
+  outline: 2px solid rgb(var(--rgb-accent-pink) / 50%);
   outline-offset: 2px;
 }
 
@@ -50,8 +50,8 @@
   position: absolute;
   top: calc(100% + 0.5rem);
   right: 0;
-  background: #fff;
-  border: 1px solid #cbd5e0;
+  background: var(--color-warm-cream);
+  border: 1px solid var(--color-warm-tan);
   border-radius: var(--spacing-sm);
   box-shadow: 0 var(--spacing-xs) var(--spacing-md) rgba(0, 0, 0, 0.12);
   z-index: 1000;
@@ -61,10 +61,10 @@
 
 .share-menu-title {
   padding: 1rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--color-primary-text-dark);
   font-size: 0.95rem;
   font-weight: 600;
-  color: #2d3748;
+  color: var(--color-deepest-dark);
 }
 
 .share-options {
@@ -80,9 +80,9 @@
   padding: 0.75rem 1rem;
   background: none;
   border: none;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--color-primary-text-dark);
   cursor: pointer;
-  color: #2d3748;
+  color: var(--color-deepest-dark);
   font-size: 0.95rem;
   text-align: left;
   transition: all 0.2s;
@@ -94,12 +94,12 @@
 }
 
 .share-option:hover {
-  background-color: #f7fafc;
-  color: #0066cc;
+  background-color: var(--color-warm-cream);
+  color: var(--color-accent-purple);
 }
 
 .share-option:active {
-  background-color: #e6f2ff;
+  background-color: var(--color-panel-light);
 }
 
 .share-icon {
@@ -117,15 +117,15 @@
 
 .share-link-preview {
   padding: 1rem;
-  background-color: #f9fafb;
-  border-top: 1px solid #e2e8f0;
+  background-color: var(--color-panel-light);
+  border-top: 1px solid var(--color-primary-text-dark);
 }
 
 .share-link-label {
   margin: 0 0 0.5rem 0;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #718096;
+  color: var(--color-secondary-text-dark);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -133,11 +133,11 @@
 .share-link {
   display: block;
   padding: 0.5rem;
-  background-color: #fff;
-  border: 1px solid #cbd5e0;
+  background-color: var(--color-warm-cream);
+  border: 1px solid var(--color-warm-tan);
   border-radius: var(--spacing-xs);
   font-size: 0.75rem;
-  color: #2d3748;
+  color: var(--color-deepest-dark);
   word-break: break-all;
   font-family: 'Monaco', 'Courier New', monospace;
   overflow-wrap: break-word;
@@ -146,42 +146,42 @@
 /* Dark Mode */
 @media (prefers-color-scheme: dark) {
   .share-menu {
-    background: #2d3748;
-    border-color: #4a5568;
+    background: var(--color-dark-purple);
+    border-color: var(--color-lighter-dark);
   }
 
   .share-menu-title {
-    border-bottom-color: #4a5568;
-    color: #e2e8f0;
+    border-bottom-color: var(--color-lighter-dark);
+    color: var(--color-primary-text-dark);
   }
 
   .share-option {
-    color: #cbd5e0;
-    border-bottom-color: #4a5568;
+    color: var(--color-secondary-text-dark);
+    border-bottom-color: var(--color-lighter-dark);
   }
 
   .share-option:hover {
-    background-color: #4a5568;
-    color: #90cdf4;
+    background-color: var(--color-lighter-dark);
+    color: var(--color-accent-purple);
   }
 
   .share-option:active {
-    background-color: #1e3a8a;
+    background-color: var(--color-panel-dark);
   }
 
   .share-link-preview {
-    background-color: #1a202c;
-    border-top-color: #4a5568;
+    background-color: var(--color-deepest-dark);
+    border-top-color: var(--color-lighter-dark);
   }
 
   .share-link-label {
-    color: #a0aec0;
+    color: var(--color-secondary-text-dark);
   }
 
   .share-link {
-    background-color: #2d3748;
-    border-color: #4a5568;
-    color: #cbd5e0;
+    background-color: var(--color-dark-purple);
+    border-color: var(--color-lighter-dark);
+    color: var(--color-secondary-text-dark);
   }
 }
 

@@ -1,6 +1,6 @@
 # Data Model: Guidelines Refactor (TOA-358)
 
-**Specification:** [Specification 003](./spec.md) | **Research:** [research.md](./research.md)
+| **Specification:** [Specification 003](./spec.md) | **Research:** [research.md](./research.md) |
 **Status:** Phase 1 Design — Pending Owner Gate Decisions
 **Date:** 2026-10-24
 
@@ -35,8 +35,7 @@ BASELINE (verified at creation)
   → CONSOLIDATED (changes applied; old path mapped if moved)
   → VERIFIED (verification checksum matches expected)
   → COMPLETE
-```txt
-
+```text
 **Validation Rules:**
 - Each G-entity must preserve all unique safeguards and historical notes
 - No content deletion without explicit approval (D5)
@@ -69,8 +68,7 @@ S006: .agents/skills/branch-validation/SKILL.md (protected; canonical tracked so
 S007: .agents/skills/labeling/SKILL.md (protected; canonical tracked source)
 S008: AGENTS.md (protected)
 S009: CONTRIBUTING.md (protected)
-```txt
-
+```text
 **State Transitions (S-Document):**
 ```text
 BASELINE
@@ -80,8 +78,7 @@ BASELINE
   → UPDATED (changes applied)
   → VERIFIED (checksum validated)
   → COMPLETE
-```txt
-
+```text
 **Validation Rules:**
 - All protected S-entities require approval before merge
 - Changes must be bounded to scope defined in plan.md
@@ -117,8 +114,7 @@ OR
 
   → REJECTED (not approved in D4)
   → ARCHIVED (decision recorded, path reserved)
-```txt
-
+```text
 **Validation Rules:**
 - Creation only if approved as part of D4 gate decision
 - Must reference related G-entities or pointer replacements
@@ -156,8 +152,7 @@ G-Entity → [CONSOLIDATED TO] → N-Entity
 
 G-Entity → [REFERENCED BY] → N-Entity
 (if N complements or extends G)
-```txt
-
+```text
 **Example:**
 - G042: "CSS Architecture Rules" → moves to N014: "Styling Discipline & BEM Guidelines"
 - G015: "Component Patterns" → referenced by N027: "Advanced Pattern Library"
@@ -166,8 +161,7 @@ G-Entity → [REFERENCED BY] → N-Entity
 ```text
 G-Entity → [REDIRECTED VIA] → P-Entity → [POINTS TO] → G-or-N-Entity
 (if G is moved but old path must remain discoverable)
-```txt
-
+```text
 **Example:**
 - Old location: `guidelines/old-rules.md` (G-entity at baseline)
 - New location: `guidelines/consolidated/new-rules.md` (G-entity after consolidation)
@@ -177,8 +171,7 @@ G-Entity → [REDIRECTED VIA] → P-Entity → [POINTS TO] → G-or-N-Entity
 ```text
 S-Entity → [REFERENCES] → G-Entity or N-Entity
 (S-documents like AGENTS.md reference guideline locations)
-```txt
-
+```text
 **Example:**
 - S008 (AGENTS.md) references G012 (path convention table)
 - When G012 moves, S008 must update reference
@@ -199,8 +192,7 @@ EXPECTED COMPLETE STATE:
   S-count: 9 ✓ (updated references, no new S-documents unless approved)
   N-count: 0–33 (depends on D4 approval subset)
   P-count: Variable (depends on D5 preservation strategy)
-```txt
-
+```text
 G-count tracks coverage of all 116 baseline G-entities, not the number of active guideline files. D4 currently approves 29 N-documents, so 145 (116 G + 29 N) is the planning total before consolidation. The Phase 2A consolidation manifest must reconcile the final active, archive and pointer counts separately: archived G-documents remain preserved in `guidelines/_archive/` per D5 and require valid Type 3 destinations. Any explicitly approved per-document exception to this preservation baseline must be recorded in that manifest before implementation.
 
 ### Verification Checksum
@@ -212,21 +204,25 @@ Expected post-refactor checksum:
   All 116 unique safeguards preserved ✓
   All 9 S-files dependencies updated ✓
   All references/pointers validated ✓
-```txt
-
+```text
 ---
 
 ## Decision Gates & State Dependencies
 
 | Gate | Controls | Impact on Model |
+
 | --- | --- | --- |
 | **D1** (book/site identity) | N-documents that make identity claims | Blocks N-content development for identity-bearing docs |
+
 | **D2** (manuscript/access) | Publication boundaries in documentation | Blocks N-documents about access control, visibility |
 | **D3** (design authority) | Design examples, palette/font references | Blocks design-related N-documents until authority confirmed |
+
 | **D4** (destinations & N-subset) | Which N-documents are created; G→new-path mapping | Blocks all G/N operations until mapping confirmed |
 | **D5** (preservation) | P-entity creation, old-path handling | Blocks pointer/redirect operations |
+
 | **D6** (backend) | Backend integration documentation | Blocks N-documents about signup/contact/providers |
 | **D7** (branch naming) | Specification branch validation and PR routing | ✅ RESOLVED — Canonical specification branch: `docs/spec-003-phase2-implementation` (active Phase 2 branch). Historical Phase 1 branch: `docs/spec-003-guidelines-reconcile` (superseded). Historical branch routing issues are documented in research.md; D7 gate validates current canonical branch and routing template mapping |
+
 | **D8** (WordPress) | WordPress-related guidance scope | Blocks N-documents about WordPress migration |
 
 ---
@@ -250,4 +246,4 @@ Proceed to contracts/ and quickstart.md once owner decisions (D1–D8) are recor
 
 ---
 
-*Data model complete 2026-10-24 | Awaiting gate decisions for Phase 2*
+| _Data model complete 2026-10-24 | Awaiting gate decisions for Phase 2_ |

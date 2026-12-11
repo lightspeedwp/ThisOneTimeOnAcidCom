@@ -34,69 +34,99 @@ Each option below is a complete, ready-to-implement Renovate configuration corre
 ```json
 {
   "extends": [
-    "github>lightspeedwp/.github:renovate",
-    "config:base"
+```text
+"github>lightspeedwp/.github:renovate",
+```text
+```text
+"config:base"
+```text
   ],
   "labels": [
-    "area:dependencies",
-    "area:ci"
+```text
+"area:dependencies",
+```text
+```text
+"area:ci"
+```text
   ],
   "npm": {
-    "postUpdateOptions": [
+```text
+"postUpdateOptions": [
+```text
       "npmDedupe"
-    ]
+```text
+]
+```text
   }
 }
-```txt
-
+```text
 **lightspeedwp/.github `renovate.json` (canonical):**
 
 ```json
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:base"
+```text
+"config:base"
+```text
   ],
   "baseBranches": ["develop"],
   "schedule": [
-    "before 3am on Monday"
+```text
+"before 3am on Monday"
+```text
   ],
   "timezone": "Africa/Johannesburg",
   "packageRules": [
-    {
+```text
+{
+```text
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "dependencies (minor/patch)",
       "groupSlug": "minor-patch",
       "extends": ["schedule:weekly"]
-    },
-    {
+```text
+},
+```text
+```text
+{
+```text
       "matchUpdateTypes": ["major"],
       "groupName": "dependencies (major)",
       "groupSlug": "major",
       "extends": ["schedule:weekly"]
-    },
-    {
+```text
+},
+```text
+```text
+{
+```text
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "CI/CD (minor/patch)",
       "groupSlug": "ci-minor-patch",
       "extends": ["schedule:weekly"]
-    },
-    {
+```text
+},
+```text
+```text
+{
+```text
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["major"],
       "groupName": "CI/CD (major)",
       "groupSlug": "ci-major",
       "extends": ["schedule:weekly"]
-    }
+```text
+}
+```text
   ],
   "prConcurrentLimit": 10,
   "semanticCommits": "enabled",
   "semanticCommitType": "deps",
   "commitMessagePrefix": "chore(deps):"
 }
-```txt
-
+```text
 **Pros:**
 - Single source of truth for org-wide policy
 - Automatic policy updates cascade
@@ -119,62 +149,96 @@ Each option below is a complete, ready-to-implement Renovate configuration corre
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:base"
+```text
+"config:base"
+```text
   ],
   "baseBranches": ["develop"],
   "schedule": [
-    "before 3am on Monday"
+```text
+"before 3am on Monday"
+```text
   ],
   "timezone": "Africa/Johannesburg",
   "labels": [
-    "area:dependencies",
-    "area:ci"
+```text
+"area:dependencies",
+```text
+```text
+"area:ci"
+```text
   ],
   "prConcurrentLimit": 10,
   "semanticCommits": "enabled",
   "semanticCommitType": "deps",
   "commitMessagePrefix": "chore(deps):",
   "packageRules": [
-    {
+```text
+{
+```text
       "matchDatasources": ["npm"],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "dependencies (minor/patch)",
       "groupSlug": "minor-patch",
       "minimumReleaseAge": "3 days",
       "extends": ["schedule:weekly"]
-    },
-    {
+```text
+},
+```text
+```text
+{
+```text
       "matchDatasources": ["npm"],
       "matchUpdateTypes": ["major"],
       "groupName": "dependencies (major)",
       "groupSlug": "major",
       "minimumReleaseAge": "7 days",
       "extends": ["schedule:weekly"]
-    },
-    {
+```text
+},
+```text
+```text
+{
+```text
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "CI/CD (minor/patch)",
       "groupSlug": "ci-minor-patch",
       "extends": ["schedule:weekly"]
-    },
-    {
+```text
+},
+```text
+```text
+{
+```text
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["major"],
       "groupName": "CI/CD (major)",
       "groupSlug": "ci-major",
       "extends": ["schedule:weekly"]
-    }
+```text
+}
+```text
   ],
   "npm": {
-    "enabled": true,
-    "postUpdateOptions": [
+```text
+"enabled": true,
+```text
+```text
+"postUpdateOptions": [
+```text
       "npmDedupe"
-    ]
+```text
+]
+```text
   },
   "github-actions": {
-    "enabled": true,
-    "grouping": {
+```text
+"enabled": true,
+```text
+```text
+"grouping": {
+```text
       "default": true,
       "minor": {
         "groupName": "CI/CD (minor/patch)",
@@ -185,11 +249,12 @@ Each option below is a complete, ready-to-implement Renovate configuration corre
         "groupName": "CI/CD (major)",
         "groupSlug": "ci-major"
       }
-    }
+```text
+}
+```text
   }
 }
-```txt
-
+```text
 **Pros:**
 - Immediate implementation; no coordination with org governance
 - Complete control over ThisOneTimeOnAcidCom policy
@@ -211,21 +276,39 @@ Each option below is a complete, ready-to-implement Renovate configuration corre
 ```json
 {
   "renovate": {
-    "extends": [
+```text
+"extends": [
+```text
       "config:base"
-    ],
-    "semanticCommits": "enabled",
-    "semanticCommitType": "deps",
-    "commitMessagePrefix": "chore(deps):"
+```text
+],
+```text
+```text
+"semanticCommits": "enabled",
+```text
+```text
+"semanticCommitType": "deps",
+```text
+```text
+"commitMessagePrefix": "chore(deps):"
+```text
   },
   "schedule-weekly-sast": {
-    "schedule": [
+```text
+"schedule": [
+```text
       "before 3am on Monday"
-    ],
-    "timezone": "Africa/Johannesburg"
+```text
+],
+```text
+```text
+"timezone": "Africa/Johannesburg"
+```text
   },
   "npm-grouping": {
-    "packageRules": [
+```text
+"packageRules": [
+```text
       {
         "matchDatasources": ["npm"],
         "matchUpdateTypes": ["minor", "patch"],
@@ -242,10 +325,14 @@ Each option below is a complete, ready-to-implement Renovate configuration corre
         "minimumReleaseAge": "7 days",
         "postUpdateOptions": ["npmDedupe"]
       }
-    ]
+```text
+]
+```text
   },
   "ci-grouping": {
-    "packageRules": [
+```text
+"packageRules": [
+```text
       {
         "matchManagers": ["github-actions"],
         "matchUpdateTypes": ["minor", "patch"],
@@ -258,30 +345,42 @@ Each option below is a complete, ready-to-implement Renovate configuration corre
         "groupName": "CI/CD (major)",
         "groupSlug": "ci-major"
       }
-    ]
+```text
+]
+```text
   }
 }
-```txt
-
+```text
 **ThisOneTimeOnAcidCom `.github/renovate.json`:**
 
 ```json
 {
   "extends": [
-    "github>lightspeedwp/.github:renovate-presets/renovate",
-    "github>lightspeedwp/.github:renovate-presets/schedule-weekly-sast",
-    "github>lightspeedwp/.github:renovate-presets/npm-grouping",
-    "github>lightspeedwp/.github:renovate-presets/ci-grouping"
+```text
+"github>lightspeedwp/.github:renovate-presets/renovate",
+```text
+```text
+"github>lightspeedwp/.github:renovate-presets/schedule-weekly-sast",
+```text
+```text
+"github>lightspeedwp/.github:renovate-presets/npm-grouping",
+```text
+```text
+"github>lightspeedwp/.github:renovate-presets/ci-grouping"
+```text
   ],
   "baseBranches": ["develop"],
   "prConcurrentLimit": 10,
   "labels": [
-    "area:dependencies",
-    "area:ci"
+```text
+"area:dependencies",
+```text
+```text
+"area:ci"
+```text
   ]
 }
-```txt
-
+```text
 **⚠️ BLOCKING ISSUE:** The preset paths (`renovate-presets/renovate`, etc.) must be published in `lightspeedwp/.github` repository before this configuration can be deployed. As of now, the upstream repo has no root `renovate.json` or preset directory. **Action Required:** Either (1) publish the presets to `lightspeedwp/.github` on the develop branch, or (2) change the preset reference to an approved preset that is already available upstream. See Part 4 (Blocking: Upstream Preset Availability) for details.
 
 **Pros:**
@@ -300,12 +399,16 @@ Each option below is a complete, ready-to-implement Renovate configuration corre
 ## Decision Matrix
 
 | Factor | Option A | Option B | Option C |
+
 | -------- | ---------- | ---------- | ---------- |
 | **Setup complexity** | Medium | Low | High |
+
 | **Org alignment** | ✅ Best | ❌ Diverges | ✅ Good |
 | **Flexibility** | ✅ Good | ✅ Best | ✅ Good |
+
 | **Maintenance burden** | Low | Medium | Medium |
 | **Policy standardization** | ✅ Enforced | ❌ None | ✅ Partial |
+
 | **Implementation speed** | Medium | Fast | Slow |
 
 ---

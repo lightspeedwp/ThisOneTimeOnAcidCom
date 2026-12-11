@@ -42,12 +42,12 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 1px solid rgb(0 0 0 / 10%);
+  border: 1px solid rgb(11 11 16 / 10%);
   transition: all 0.3s ease;
 }
 
 .dark .scroll-down-arrow__border {
-  border-color: rgb(255 255 255 / 20%);
+  border-color: rgb(246 242 235 / 20%);
 }
 
 .scroll-down-arrow:hover .scroll-down-arrow__border {
@@ -112,7 +112,7 @@
 }
 
 .scroll-to-top__icon {
-  color: #fff;
+  color: var(--color-warm-cream);
   width: 1.5rem;
   height: 1.5rem;
 }

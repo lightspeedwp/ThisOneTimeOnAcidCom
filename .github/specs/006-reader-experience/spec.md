@@ -1,8 +1,8 @@
 # Specification 006: Reader Experience
 
-**Status:** Spec 005 decisions locked; Spec 006 clarification phase  
-**Branch:** `feat/spec-006-reader-experience`  
-**Timeline:** Week 3 Q1 2027  
+**Status:** Spec 005 decisions locked; Spec 006 clarification phase
+**Branch:** `feat/spec-006-reader-experience`
+**Timeline:** Week 3 Q1 2027
 **Duration:** ~2–3 hours per cascade cycle
 
 ## Overview
@@ -20,12 +20,16 @@ Spec 005's locked decisions form hard constraints on Spec 006. See [DECISIONS.md
 ### Key Locked Decisions
 
 | Decision | Detail | Impact on Spec 006 |
+
 |----------|--------|-------------------|
 | **1. Email provider** | Resend for transactional SMTP | Personalized emails via Resend; analytics from delivery events |
+
 | **2. Storage** | Netlify Blobs (atomic consume-once) | Reading history & recommendations stored in Blobs; encrypted at rest |
 | **4. Session lifetime** | 30-day rolling from last activity; active readers never expire mid-session | Recommendations refresh daily for active readers; inactive readers reset on re-activation |
+
 | **5. Recovery mechanics** | HttpOnly Secure SameSite=Lax cookie; Broadcast Channel sync | Cross-tab personalization state must stay in sync |
 | **9. Privacy & deletion** | 12-month inactivity TTL; Ash as privacy reviewer | Recommendation model must purge data after 12 months; deletion triggers cascade wipe |
+
 | **10. Production host** | Netlify + auto-deploy on `main` | Features release via feature flags; no manual gates |
 | **11. Edition storage** | Netlify Blobs (Option 1); fetch chapters at build-time | Personalization metadata co-located with protected chapters |
 
@@ -221,12 +225,16 @@ Clarifications resolve 6 pending decisions using Spec 005 constraints as guardra
 **Resolved during clarification:**
 
 | Ambiguity | Resolution | Maps to |
+
 |-----------|-----------|---------|
 | When do Resend events trigger rec updates? | Email open + link click (Option A, C1) | Decision 1 |
+
 | How to encrypt reading history? | Per-reader AES-256 (Option A, C2) | Decision 2 |
 | When do recs refresh for active readers? | Daily batch 00:00 UTC (Option A, C3) | Decision 3 |
+
 | Which comment events feed signals? | Approved comments only (Option A, C4) | Decision 4 |
 | Does Subscriber role include editing? | No, read-only premium (Option A, C5) | Decision 5 |
+
 | Which feature flag provider? | Netlify built-in MVP (Option A, C6) | Decision 6 |
 
 ---

@@ -42,8 +42,7 @@ id="main-content" with RootLayout.
 ACCEPTANCE
 GUIDE-01: route and nine anchors preserved, no duplicate surface, no Nova
 News. Consistent with approved 02A mappings. Checks V-GUIDE-01–02.
-```txt
-
+```text
 ```text
 PROTOCOL (applies to this stage; self-contained)
 1. Goal and stage are named above. Do only this stage.
@@ -62,7 +61,9 @@ PROTOCOL (applies to this stage; self-contained)
 9. After approval, re-read affected files before writing.
 10. If source changed materially since the preview, stop for revised approval.
 11. Perform only checks Ash authorised; report results as passed / failed /
-    Not run. Separate static, calculated, runtime and deployment evidence.
+```text
+Not run. Separate static, calculated, runtime and deployment evidence.
+```text
 12. Report actual changed files and results, then stop at the checkpoint:
     - all required checks passed or exceptions explicitly accepted, no
       blocking findings → list changed files, checks, exceptions, target
@@ -78,4 +79,4 @@ change dependencies, provision providers, upload media, change credentials,
 edit governance/workflows/skills/guidelines, change Linear records.
 Make's current source is the editing target, not the product or design
 authority. Use UK English. Do not invent biography, media, rights or credits.
-```txt
+```text

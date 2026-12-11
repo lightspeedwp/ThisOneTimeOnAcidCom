@@ -1,7 +1,7 @@
 # Spec 005: Reader Recovery — Locked Decisions
 
-**Decision Review Date:** 2026-12-03  
-**Decided By:** Ash Shaw  
+**Decision Review Date:** 2026-12-03
+**Decided By:** Ash Shaw
 **Status:** ✅ Locked (ready for Specs 006 & 007 implementation)
 
 ---
@@ -68,10 +68,13 @@ Predictable—reader knows exactly when they need to re-authenticate. Sessions d
 ## Decision Summary Table
 
 | # | Question | Choice | Security | UX | Complexity |
+
 |---|----------|--------|----------|-----|------------|
 | Q1 | Resend cooldown | 30s | ⭐⭐⭐ | ⭐⭐⭐⭐ | Low |
+
 | Q2 | Rate limits | Both | ⭐⭐⭐⭐ | ⭐⭐⭐ | Medium |
 | Q3 | Concurrent recovery | Cancel | ⭐⭐⭐ | ⭐⭐⭐ | Low |
+
 | Q4 | Device limit | 5 | ⭐⭐⭐ | ⭐⭐⭐⭐ | Medium |
 | Q5 | Recovery event | Timestamp | ⭐⭐⭐⭐ | ⭐⭐⭐ | Low |
 
@@ -87,4 +90,4 @@ Predictable—reader knows exactly when they need to re-authenticate. Sessions d
 
 ---
 
-*Locked decisions unblock Specs 006 (Session Management) and 007 (Device Limits) implementation.*
+_Locked decisions unblock Specs 006 (Session Management) and 007 (Device Limits) implementation._

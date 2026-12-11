@@ -1,9 +1,9 @@
 # Phase 2c: Media Library Asset Management Foundation (T023–T028)
 
-**Status:** Foundation specification — Ready for implementation  
-**Date:** 2026-12-02  
-**Phase:** 2c (Asset Management Layer)  
-**Branch:** `feat/media-library-phase2c-asset-mgmt`  
+**Status:** Foundation specification — Ready for implementation
+**Date:** 2026-12-02
+**Phase:** 2c (Asset Management Layer)
+**Branch:** `feat/media-library-phase2c-asset-mgmt`
 **Base:** Phase 2a + 2b merged to `main` (commit ead4d46+)
 
 ---
@@ -14,7 +14,7 @@
 
 **Completion Status:**
 - ✅ Phase 2a (Admin UI Foundation): Merged to main
-- ✅ Phase 2b (Upload System): Merged to main  
+- ✅ Phase 2b (Upload System): Merged to main
 - 🔄 Phase 2c (Asset Management): In progress (T023–T026 ✅, T027–T028 pending)
 
 **What Phase 2c Delivers:**
@@ -246,12 +246,16 @@
 ## Success Criteria
 
 | Criterion | Status | Evidence |
+
 |-----------|--------|----------|
 | **SC-C1:** T023–T026 acceptance criteria met | ✅ Complete | All 95+ tests passing (T023: 18, T024: 22, T025: 25, T026: 30) |
+
 | **SC-C2:** 100+ unit tests for T023–T026 | ✅ Complete | 95 tests verified passing locally |
 | **SC-C3:** Performance baselines for T023–T026 | ✅ Complete | Storage <100ms, search <500ms, all metrics collected |
+
 | **SC-C4:** T027–T028 pending | 🔄 In progress | Error handling and documentation next |
 | **SC-C5:** WCAG 2.2 AA compliance for gallery UI | 🔄 In progress | Deferred to Phase 2d accessibility review |
+
 | **SC-C6:** All CI checks green (build, tests, lint) | ✅ Green | Lefthook validation passing on each commit |
 
 ---
@@ -283,7 +287,6 @@ interface AssetStorage {
   index: SearchIndex;  // /search-index/v1/assets.json (lazy-built)
 }
 ```text
-
 ### Metadata Schema (T024)
 
 ```typescript
@@ -292,7 +295,7 @@ interface AssetMetadata {
   assetId: string;
   content_hash: string;
   filename: string;
-  format: 'image' | 'video' | 'document' | 'other';
+| format: 'image' | 'video' | 'document' | 'other'; |
   size_bytes: number;
   created_at: ISO8601;
 
@@ -301,21 +304,23 @@ interface AssetMetadata {
   caption: string;         // Editorial label
   credits: string;         // Creator attribution
   rights_notes: string;    // Licensing info
-  
+
   // Lifecycle
-  status: 'active' | 'retired';
+| status: 'active' | 'retired'; |
   updated_at: ISO8601;
   retired_at?: ISO8601;
 }
 ```text
-
 ### CRUD Endpoints
 
 | Operation | Endpoint | Method | Phase |
+
 |-----------|----------|--------|-------|
 | List assets | `/api/media` | GET | 2c |
+
 | Get asset detail | `/api/media/{id}` | GET | 2c |
 | Update metadata | `/api/media/{id}` | PATCH | 2c |
+
 | Retire asset | `/api/media/{id}` | DELETE | 2c |
 | Search assets | `/api/media/search` | POST | 2c |
 
@@ -334,6 +339,6 @@ interface AssetMetadata {
 
 ---
 
-*Phase 2c specification created 2026-12-02 by Claude Haiku 4.5*  
-*Branch: feat/media-library-phase2c-asset-mgmt*  
-*Base: main (Phase 2a + 2b merged)*
+_Phase 2c specification created 2026-12-02 by Claude Haiku 4.5_
+_Branch: feat/media-library-phase2c-asset-mgmt_
+_Base: main (Phase 2a + 2b merged)_

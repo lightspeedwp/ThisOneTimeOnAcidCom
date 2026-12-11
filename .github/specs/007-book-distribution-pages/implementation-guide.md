@@ -1,7 +1,7 @@
 # Implementation Guide: Book Distribution Pages (Spec 007)
 
-**Last Updated**: 2026-12-02  
-**Status**: Complete  
+**Last Updated**: 2026-12-02
+**Status**: Complete
 **Phase**: 7-8 (Sharing & Polish)
 
 ---
@@ -44,13 +44,22 @@ Frontend Layer:
 │   ├── EmptyStateBookmarks.tsx      (No bookmarks state)
 │   └── EmptyStateSessionExpired.tsx (Session expired state)
 └── src/hooks/
-    ├── useSessionAuth.ts            (Session token validation)
-    ├── useBookmarks.ts              (Bookmark state management)
-    ├── useTheme.ts                  (Theme preference)
-    ├── useReadingProgress.ts        (Last-read chapter tracking)
-    └── useAnalytics.ts              (Event tracking)
-```
-
+```text
+├── useSessionAuth.ts            (Session token validation)
+```text
+```text
+├── useBookmarks.ts              (Bookmark state management)
+```text
+```text
+├── useTheme.ts                  (Theme preference)
+```text
+```text
+├── useReadingProgress.ts        (Last-read chapter tracking)
+```text
+```text
+└── useAnalytics.ts              (Event tracking)
+```text
+```text
 ### Backend Layer
 
 ```text
@@ -62,15 +71,28 @@ Backend (Netlify Functions):
 │   ├── verify-token.ts              (Ebook access verification)
 │   └── verify-read-draft.ts         (Legacy verification handler)
 └── netlify/functions/lib/
-    ├── models/
-    │   ├── subscriber.ts            (Email subscriber schema)
-    │   └── reader-session.ts        (Reader session schema)
-    ├── blobs-store.ts               (Netlify Blobs adapter)
-    ├── mailgun-client.ts            (Email service client)
-    ├── email-templates.ts           (Email HTML generators)
-    └── response-handler.ts          (Standardized API responses)
-```
-
+```text
+├── models/
+```text
+```text
+│   ├── subscriber.ts            (Email subscriber schema)
+```text
+```text
+│   └── reader-session.ts        (Reader session schema)
+```text
+```text
+├── blobs-store.ts               (Netlify Blobs adapter)
+```text
+```text
+├── mailgun-client.ts            (Email service client)
+```text
+```text
+├── email-templates.ts           (Email HTML generators)
+```text
+```text
+└── response-handler.ts          (Standardized API responses)
+```text
+```text
 ### Data Storage
 
 ```text
@@ -85,8 +107,7 @@ localStorage (Client):
 ├── toa_reading_progress            (Last-read chapter)
 ├── toa_theme                       (Light/dark preference)
 └── toa_analytics_queue             (Queued analytics events)
-```
-
+```text
 ---
 
 ## Key Implementation Decisions
@@ -108,9 +129,8 @@ localStorage (Client):
 // Validation: Check token exists + not expired + email matches
 
 const sessionToken = crypto.randomBytes(32).toString('hex');
-const expiresAt = Date.now() + (30 * 24 * 60 * 60 * 1000); // 30 days
-```
-
+const expiresAt = Date.now() + (30 _ 24 _ 60 _ 60 _ 1000); // 30 days
+```text
 ### Email Verification Flow
 
 **Decision**: 24-hour token expiry with single-use enforcement
@@ -143,8 +163,7 @@ const expiresAt = Date.now() + (30 * 24 * 60 * 60 * 1000); // 30 days
 useBookmarks()     // Add/remove chapters, check bookmarked status
 useTheme()         // Toggle light/dark, persist preference
 useReadingProgress() // Track last-read chapter per session
-```
-
+```text
 ---
 
 ## Analytics Implementation
@@ -162,8 +181,7 @@ trackThemeChanged()        // Dark/light mode toggled
 trackNewsletterSignup()    // Newsletter form submitted
 trackReadTheDraftSignup()  // Ebook access form submitted
 trackEbookAccess()         // Reader verified + gained access
-```
-
+```text
 ### Production Analytics Setup
 
 For production, extend `sendAnalyticsEvent()` in `useAnalytics.ts`:
@@ -177,8 +195,7 @@ await fetch('/api/analytics', {
 
 // Option 2: Third-party service (Segment, Mixpanel, etc)
 // Option 3: Google Analytics 4 via gtag
-```
-
+```text
 ---
 
 ## Deployment Checklist (T053 / T054)
@@ -216,8 +233,7 @@ await fetch('/api/analytics', {
 2. Open in incognito window
 3. Verify redirect to /read-the-draft?ref=chapter-3
 4. Sign up and verify → Redirect to /ebook (all chapters, not just 3)
-```
-
+```text
 ### Production Deployment
 
 - [ ] Database backup before first deployment
@@ -240,10 +256,13 @@ await fetch('/api/analytics', {
 **Common Issues & Troubleshooting**:
 
 | Issue | Cause | Fix |
+
 |-------|-------|-----|
 | Emails not arriving | DKIM/SPF not configured | Verify DNS records in Mailgun |
+
 | Session token invalid | Token expired | Regenerate token, ask user to re-verify |
 | Bookmarks disappear | localStorage cleared | Recommend not clearing browser data |
+
 | Broken verification link | URL changed between deploy | Update email templates after deploy |
 | Blobs quota exceeded | Too many sessions stored | Implement cleanup script for 30+ day old sessions |
 
@@ -260,40 +279,48 @@ export default function MyPage() {
   const { trackEvent } = useAnalytics();
 
   useEffect(() => {
-    trackEvent({
+```text
+trackEvent({
+```text
       event_name: 'my_page_viewed',
       timestamp: Date.now(),
-    });
+```text
+});
+```text
   }, []);
 
-  return <div>{/* ... */}</div>;
+  return <div>{/_ ... _/}</div>;
 }
-```
-
+```text
 ### Extending Reader State
 
 ```typescript
 // Add new localStorage key to storage helper
 const storage = {
-  getBookmarks: () => JSON.parse(localStorage.getItem('toa_bookmarks') || '[]'),
+| getBookmarks: () => JSON.parse(localStorage.getItem('toa_bookmarks') || '[]'), |
   setBookmarks: (bookmarks) => localStorage.setItem('toa_bookmarks', JSON.stringify(bookmarks)),
-  
+
   // Add new state type
-  getNotes: () => JSON.parse(localStorage.getItem('toa_notes') || '{}'),
+| getNotes: () => JSON.parse(localStorage.getItem('toa_notes') || '{}'), |
   setNotes: (notes) => localStorage.setItem('toa_notes', JSON.stringify(notes)),
 };
 
 // Create corresponding hook (follow useBookmarks pattern)
 export function useNotes() {
   function addNote(chapterId: string, note: string) {
-    const notes = storage.getNotes();
-    notes[chapterId] = (notes[chapterId] || []).concat(note);
-    storage.setNotes(notes);
+```text
+const notes = storage.getNotes();
+```text
+```text
+| notes[chapterId] = (notes[chapterId] || []).concat(note); |
+```text
+```text
+storage.setNotes(notes);
+```text
   }
   return { addNote, getNotes: storage.getNotes };
 }
-```
-
+```text
 ---
 
 ## Testing Strategy
@@ -350,8 +377,7 @@ npm test -- useReadingProgress.test.ts
 npx playwright test tests/e2e/newsletter-flow.spec.ts
 npx playwright test tests/e2e/ebook-flow.spec.ts
 npx playwright test tests/e2e/sharing.spec.ts
-```
-
+```text
 ### Responsive Design Testing (T052)
 
 **Mobile (<768px)**
@@ -385,8 +411,7 @@ Theme Toggle:       <100ms (instant appearance)
 Verification Email: <60 seconds from submit to inbox
 Mobile FCP:         <2 seconds
 Mobile LCP:         <3 seconds
-```
-
+```text
 ### Optimization Techniques
 
 1. **Code Splitting**: Lazy-load Chapter component
@@ -420,5 +445,5 @@ Mobile LCP:         <3 seconds
 
 ---
 
-**Last Updated By**: Claude Haiku 4.5  
+**Last Updated By**: Claude Haiku 4.5
 **Next Review**: After first production deployment

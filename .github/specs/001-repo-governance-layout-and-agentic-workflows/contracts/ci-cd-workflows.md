@@ -73,7 +73,7 @@ gates that downstream workflows depend on.
 - **Enforces**: R1.2 (branch naming: `{type}/{scope}-{title}`)
 - **Failure Mode**: Comments on PR with validation failure; lists valid type values
 - **Dependencies**: None (first-phase gate)
-- **Exemptions**: `dependabot/*`, `renovate/*`, `release/*` bypass validation
+- *_Exemptions__: `dependabot/_`, `renovate/_`, `release/_` bypass validation
 
 ### changelog-unified.yml
 
@@ -93,7 +93,7 @@ gates that downstream workflows depend on.
 - **Inputs**: PR branch name; file changes; PR description
 - **Outputs**: Applied labels from canonical set (labels.yml)
 - **Blocking**: YES (must pass before PR merge; labeling failures block merges)
-- **Enforces**: R5.1 (label families: type:*, status:*, area:*, priority:*, meta:*)
+- *_Enforces__: R5.1 (label families: type:_, status:_, area:_, priority:_, meta:_)
 - **Failure Mode**: Posts comment if label assignment cannot be automated
 - **Dependencies**: Reads `.github/labels.yml` (protected file)
 
@@ -106,7 +106,7 @@ gates that downstream workflows depend on.
 - **Blocking**: YES (PR must use correct template)
 - **Enforces**: R5.2 (workflow-specific PR templates), GH-002 (local template routing)
 - **Failure Mode**: Comments suggesting template update; lists available templates
-- **Dependencies**: Reads `.github/PULL*REQUEST*TEMPLATE/` templates
+- **Dependencies**: Reads `.github/PULL_REQUEST_TEMPLATE/` templates
 
 ### locked-files-guard.yml (Moved to Implementation per Q2 Clarification)
 
@@ -118,7 +118,7 @@ gates that downstream workflows depend on.
 - **Enforces**: R1.3 (protected files), GH-003 (CODEOWNERS authority)
 - **Protected Paths**: `.github/workflows/`, `CHANGELOG.md`, `AGENTS.md`, `guidelines/`, `.github/labels.yml`
 - **Failure Mode**: Blocks merge; comments with list of protected files modified
-- **Dependencies**: On `pull*request`, runs after `branch-name-validation.yml` (knows branch is valid). On `push`, has no branch-name-validation dependency because `branch-name-validation.yml` runs only on `pull*request`.
+- **Dependencies**: On `pull_request`, runs after `branch-name-validation.yml` (knows branch is valid). On `push`, has no branch-name-validation dependency because `branch-name-validation.yml` runs only on `pull_request`.
 - **Override Process**: Requires CODEOWNERS approval (@ashley) via GitHub review
 
 ---
@@ -216,22 +216,31 @@ gates that downstream workflows depend on.
 ## Workflow Activation Status
 
 | Workflow | Status | Trigger | Blocking | Executes By Default |
+
 | ---------- | -------- | --------- | ---------- | --------------------- |
 | lint.yml | Implementation | push, pull_request | YES | ✅ Always |
+
 | tests.yml | Implementation | push, pull_request | YES | ✅ Always |
 | documentation.yml | Implementation | push, pull_request | YES | ✅ Always |
+
 | workflow-lint.yml | Implementation | push, pull_request | YES | ✅ Always |
 | branch-name-validation.yml | Implementation | pull_request | YES | ✅ Always |
+
 | changelog-unified.yml | Implementation | pull_request | YES | ✅ Always |
 | labeling-unified.yml | Implementation | pull_request | YES | ✅ Always |
+
 | pr-template-routing.yml | Implementation | pull_request | YES | ✅ Always |
 | locked-files-guard.yml | Implementation | push, pull_request | YES | ✅ Always |
+
 | validate-specifications.yml | Evaluation | workflow_dispatch | NO | ⏹️ Manual |
 | claude-guard-tests.yml | Evaluation | workflow_dispatch | NO | ⏹️ Manual |
+
 | ruleset-drift.yml | Evaluation | workflow_dispatch | NO | ⏹️ Manual |
 | ai-feedback-validation.yml | Evaluation | workflow_dispatch | NO | ⏹️ Manual |
+
 | ai-feedback.yml | Evaluation | workflow_dispatch | NO | ⏹️ Manual |
 | branch-validation-metrics-aggregator.yml | Deferred | (pending) | NO | ⏸️ Disabled |
+
 | keep-pr-current.yml | Deferred | (pending) | NO | ⏸️ Disabled |
 | label-drift-check.yml | Deferred | (pending) | NO | ⏸️ Disabled |
 
@@ -257,7 +266,6 @@ Phase 3: PR Routing & Metadata (Sequential, parallel safe, ~1 min)
   └─ pr-template-routing.yml
 
 ```text
-
 Total expected CI time: 5–6 minutes for all implementation workflows on a
 typical PR.
 
