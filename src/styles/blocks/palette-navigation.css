@@ -48,7 +48,7 @@
   }
 
   .palette-navigation__link:hover {
-    background-color: rgb(190 0 254 / 8%);
+    background-color: var(--rgb-accent-purple-8);
     border-color: var(--color-cyberpunk-purple);
     color: var(--color-cyberpunk-purple);
   }
@@ -57,21 +57,21 @@
     background-color: rgb(255 16 240 / 12%);
     border-color: var(--color-neon-pink);
     color: var(--color-neon-pink);
-    box-shadow: 0 0 var(--spacing-md) rgb(255 16 240 / 30%);
+    box-shadow: 0 0 var(--spacing-md) var(--rgb-accent-pink-30);
   }
 
   .palette-navigation__link--active {
-    background: linear-gradient(135deg, rgb(190 0 254 / 15%), rgb(31 81 255 / 15%));
+    background: linear-gradient(135deg, var(--rgb-accent-purple-15), rgb(31 81 255 / 15%));
     border-color: var(--color-cyberpunk-purple);
     color: var(--color-cyberpunk-purple);
     font-weight: 600;
   }
 
   .dark .palette-navigation__link--active {
-    background: linear-gradient(135deg, rgb(255 16 240 / 20%), rgb(31 81 255 / 20%));
+    background: linear-gradient(135deg, var(--rgb-accent-pink-20), rgb(31 81 255 / 20%));
     border-color: var(--color-neon-pink);
     color: var(--color-neon-pink);
-    box-shadow: 0 0 20px rgb(255 16 240 / 40%);
+    box-shadow: 0 0 20px var(--rgb-accent-pink-40);
   }
 }
 
@@ -124,13 +124,13 @@
   }
 
   .palette-navigation__link:hover {
-    background-color: rgb(190 0 254 / 10%);
+    background-color: var(--rgb-accent-purple-10);
     border-color: var(--color-cyberpunk-purple);
     color: var(--color-cyberpunk-purple);
   }
 
   .dark .palette-navigation__link:hover {
-    background-color: rgb(255 16 240 / 15%);
+    background-color: var(--rgb-accent-pink-15);
     border-color: var(--color-neon-pink);
     color: var(--color-neon-pink);
   }

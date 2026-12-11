@@ -32,7 +32,7 @@
 }
 
 .dark .slider-card:hover {
-  border-color: rgb(190 0 254 / 50%);
+  border-color: var(--rgb-accent-purple-50);
   box-shadow: 0 0 20px rgb(190 0 254 / 20%);
 }
 
@@ -170,7 +170,7 @@
 .slider-card__nav-btn:hover {
   background-color: var(--color-cyberpunk-purple);
   transform: translateY(-50%) scale(1.1);
-  box-shadow: 0 0 10px rgb(190 0 254 / 50%);
+  box-shadow: 0 0 10px var(--rgb-accent-purple-50);
 }
 
 .slider-card__nav-icon {
@@ -345,7 +345,7 @@
 
 .dark .slider-card__date {
   color: var(--color-neon-pink);
-  text-shadow: 0 0 10px rgb(255 16 240 / 35%);
+  text-shadow: 0 0 10px var(--rgb-accent-pink-35);
 }
 
 .slider-card__date-icon {

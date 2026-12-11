@@ -48,7 +48,7 @@
 }
 
 .dark .sticker-lightbox__polaroid {
-  background: #1a1a1a;
+  background: var(--color-deepest-dark);
 }
 
 .sticker-lightbox__image-frame {
@@ -154,7 +154,7 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius-full);
-  background: rgb(246 242 235 / 10%);
+  background: var(--rgb-warm-cream-10);
   color: var(--color-warm-cream);
   display: flex;
   align-items: center;

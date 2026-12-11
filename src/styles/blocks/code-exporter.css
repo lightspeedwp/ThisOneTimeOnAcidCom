@@ -34,7 +34,7 @@
 
 .code-exporter__tab--active {
   color: var(--color-neon-pink);
-  background: rgb(255 16 240 / 10%);
+  background: var(--rgb-accent-pink-10);
 }
 
 .code-exporter__actions {

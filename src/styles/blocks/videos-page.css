@@ -44,10 +44,10 @@
   position: relative;
   width: 100%;
   padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
-  background-color: #000;
+  background-color: var(--color-deepest-dark);
   border-radius: var(--radius-xl);
   overflow: hidden;
-  box-shadow: 0 0 30px rgb(190 0 254 / 30%);
+  box-shadow: 0 0 30px var(--rgb-accent-purple-30);
   border: 1px solid var(--color-cyberpunk-purple);
 
   /* Pulse animation on the border/shadow for featured video */
@@ -134,7 +134,7 @@
   aspect-ratio: 1 / 1;
   overflow: hidden;
   position: relative;
-  background-color: #000;
+  background-color: var(--color-deepest-dark);
 }
 
 .video-card__thumbnail {
@@ -273,7 +273,7 @@
 
 .dark .video-card__read-more:hover {
   color: var(--color-neon-pink);
-  text-shadow: 0 0 var(--spacing-sm) rgb(255 16 240 / 40%);
+  text-shadow: 0 0 var(--spacing-sm) var(--rgb-accent-pink-40);
 }
 
 /* Video Modal */
@@ -293,10 +293,10 @@
 .video-modal-content {
   width: 100%;
   max-width: 1000px;
-  background-color: #000;
+  background-color: var(--color-deepest-dark);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: 0 0 50px rgb(190 0 254 / 50%);
+  box-shadow: 0 0 50px var(--rgb-accent-purple-50);
   position: relative;
   animation: scaleIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   border: 1px solid var(--color-cyberpunk-purple);
@@ -602,7 +602,7 @@
 
 .video-detail__category-link:hover {
   background: var(--color-neon-blue);
-  color: #000;
+  color: var(--color-deepest-dark);
   box-shadow: 0 0 15px rgb(0 243 255 / 40%);
 }
 
@@ -613,7 +613,7 @@
 
 .dark .video-detail__category-link:hover {
   background: var(--color-neon-blue);
-  color: #000;
+  color: var(--color-deepest-dark);
   box-shadow: 0 0 20px rgb(0 243 255 / 50%);
 }
 

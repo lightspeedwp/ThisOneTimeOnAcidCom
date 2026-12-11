@@ -163,7 +163,7 @@
 /* Dot color accents */
 .timeline--pink .timeline__dot {
   background-color: var(--color-neon-pink);
-  box-shadow: 0 0 var(--spacing-sm) rgb(255 16 240 / 40%);
+  box-shadow: 0 0 var(--spacing-sm) var(--rgb-accent-pink-40);
 }
 
 .timeline--green .timeline__dot {
@@ -178,7 +178,7 @@
 
 .timeline--purple .timeline__dot {
   background-color: var(--color-neon-purple);
-  box-shadow: 0 0 var(--spacing-sm) rgb(190 0 254 / 40%);
+  box-shadow: 0 0 var(--spacing-sm) var(--rgb-accent-purple-40);
 }
 
 .timeline--yellow .timeline__dot {
@@ -268,10 +268,10 @@
 }
 
 /* --- Timeline v2: Per-event dot colour overrides --- */
-.timeline__dot--pink { background-color: var(--color-neon-pink); box-shadow: 0 0 var(--spacing-sm) rgb(255 16 240 / 40%); }
+.timeline__dot--pink { background-color: var(--color-neon-pink); box-shadow: 0 0 var(--spacing-sm) var(--rgb-accent-pink-40); }
 .timeline__dot--green { background-color: var(--color-neon-green); box-shadow: 0 0 var(--spacing-sm) rgb(57 255 20 / 40%); }
 .timeline__dot--blue { background-color: var(--color-neon-blue); box-shadow: 0 0 var(--spacing-sm) rgb(31 81 255 / 40%); }
-.timeline__dot--purple { background-color: var(--color-neon-purple); box-shadow: 0 0 var(--spacing-sm) rgb(190 0 254 / 40%); }
+.timeline__dot--purple { background-color: var(--color-neon-purple); box-shadow: 0 0 var(--spacing-sm) var(--rgb-accent-purple-40); }
 .timeline__dot--yellow { background-color: var(--color-neon-yellow); box-shadow: 0 0 var(--spacing-sm) rgb(255 229 0 / 40%); }
 .timeline__dot--orange { background-color: var(--color-neon-orange); box-shadow: 0 0 var(--spacing-sm) rgb(255 107 0 / 40%); }
 .timeline__dot--red { background-color: var(--color-neon-red); box-shadow: 0 0 var(--spacing-sm) rgb(255 0 50 / 40%); }

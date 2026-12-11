@@ -503,7 +503,7 @@
 .hero__mosaic-image:hover {
   transform: scale(1.05);
   z-index: var(--z-index--20);
-  box-shadow: 0 30px 60px rgb(190 0 254 / 30%);
+  box-shadow: 0 30px 60px var(--rgb-accent-purple-30);
   border-color: var(--color-neon-pink);
 }
 

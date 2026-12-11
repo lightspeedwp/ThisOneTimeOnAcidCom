@@ -56,6 +56,12 @@
   --color-accent-yellow: #f4ff3c;
   --color-accent-purple: #8a63ff;
 
+  /* ===== NEON/DECORATIVE PALETTE EXTENSIONS (Phase 3 addition) ===== */
+  --color-neon-yellow: #f4ff3c;
+  --color-neon-purple: var(--color-neon-purple);
+  --color-neon-green: var(--color-neon-green);
+  --color-deep-magenta: var(--color-deep-magenta);
+
   /* ===== DARK THEME ROLES (9, approved) ===== */
   --color-primary-text-dark: var(--color-warm-cream);
   --color-primary-bg-dark: var(--color-deepest-dark);
@@ -297,9 +303,9 @@
   --rgb-warm-cream-100: rgb(246 242 235 / 100%);
   --rgb-warm-cream-98: rgb(246 242 235 / 98%);
   --rgb-warm-cream-97: rgb(246 242 235 / 97%);
-  --rgb-warm-cream-96: rgb(246 242 235 / 96%);
+  --rgb-warm-cream-96: var(--rgb-warm-cream-96);
   --rgb-warm-cream-92: rgb(246 242 235 / 92%);
-  --rgb-warm-cream-90: rgb(246 242 235 / 90%);
+  --rgb-warm-cream-90: var(--rgb-warm-cream-90);
   --rgb-warm-cream-85: rgb(246 242 235 / 85%);
   --rgb-warm-cream-80: rgb(246 242 235 / 80%);
   --rgb-warm-cream-75: rgb(246 242 235 / 75%);
@@ -310,15 +316,15 @@
   --rgb-warm-cream-30: rgb(246 242 235 / 30%);
   --rgb-warm-cream-25: rgb(246 242 235 / 25%);
   --rgb-warm-cream-22: rgb(246 242 235 / 22%);
-  --rgb-warm-cream-20: rgb(246 242 235 / 20%);
+  --rgb-warm-cream-20: var(--rgb-warm-cream-20);
   --rgb-warm-cream-15: rgb(246 242 235 / 15%);
   --rgb-warm-cream-12: rgb(246 242 235 / 12%);
-  --rgb-warm-cream-10: rgb(246 242 235 / 10%);
-  --rgb-warm-cream-8: rgb(246 242 235 / 8%);
-  --rgb-warm-cream-6: rgb(246 242 235 / 6%);
-  --rgb-warm-cream-5: rgb(246 242 235 / 5%);
-  --rgb-warm-cream-4: rgb(246 242 235 / 4%);
-  --rgb-warm-cream-3: rgb(246 242 235 / 3%);
+  --rgb-warm-cream-10: var(--rgb-warm-cream-10);
+  --rgb-warm-cream-8: var(--rgb-warm-cream-8);
+  --rgb-warm-cream-6: var(--rgb-warm-cream-6);
+  --rgb-warm-cream-5: var(--rgb-warm-cream-5);
+  --rgb-warm-cream-4: var(--rgb-warm-cream-4);
+  --rgb-warm-cream-3: var(--rgb-warm-cream-3);
   --rgb-warm-cream-2: rgb(246 242 235 / 2%);
 
   /* Dark purple: rgb(18 18 26) */
@@ -340,7 +346,7 @@
   /* Accent pink: rgb(255 58 174) */
   --rgb-accent-pink: 255 58 174;
   --rgb-accent-pink-100: rgb(255 58 174 / 100%);
-  --rgb-accent-pink-50: rgb(255 58 174 / 50%);
+  --rgb-accent-pink-50: var(--rgb-neon-pink-50);
   --rgb-accent-pink-20: rgb(255 58 174 / 20%);
   --rgb-accent-pink-15: rgb(255 58 174 / 15%);
 
@@ -360,6 +366,52 @@
   /* Accent purple: rgb(138 99 255) */
   --rgb-accent-purple: 138 99 255;
   --rgb-accent-purple-100: rgb(138 99 255 / 100%);
+
+  /* ===== NEON/DECORATIVE RGB VARIANTS (Phase 3 addition) ===== */
+
+  /* Neon yellow: rgb(244 255 60) */
+  --rgb-neon-yellow: 244 255 60;
+  --rgb-neon-yellow-100: rgb(244 255 60 / 100%);
+  --rgb-neon-yellow-96: rgb(244 255 60 / 96%);
+  --rgb-neon-yellow-50: rgb(244 255 60 / 50%);
+  --rgb-neon-yellow-30: rgb(244 255 60 / 30%);
+  --rgb-neon-yellow-20: rgb(244 255 60 / 20%);
+  --rgb-neon-yellow-15: rgb(244 255 60 / 15%);
+  --rgb-neon-yellow-10: rgb(244 255 60 / 10%);
+  --rgb-neon-yellow-5: rgb(244 255 60 / 5%);
+
+  /* Neon purple: rgb(255 16 240) */
+  --rgb-neon-purple: 255 16 240;
+  --rgb-neon-purple-100: rgb(255 16 240 / 100%);
+  --rgb-neon-purple-96: rgb(255 16 240 / 96%);
+  --rgb-neon-purple-50: rgb(255 16 240 / 50%);
+  --rgb-neon-purple-30: rgb(255 16 240 / 30%);
+  --rgb-neon-purple-20: rgb(255 16 240 / 20%);
+  --rgb-neon-purple-15: rgb(255 16 240 / 15%);
+  --rgb-neon-purple-10: rgb(255 16 240 / 10%);
+  --rgb-neon-purple-5: rgb(255 16 240 / 5%);
+
+  /* Neon green: rgb(57 255 20) */
+  --rgb-neon-green: 57 255 20;
+  --rgb-neon-green-100: rgb(57 255 20 / 100%);
+  --rgb-neon-green-96: rgb(57 255 20 / 96%);
+  --rgb-neon-green-50: rgb(57 255 20 / 50%);
+  --rgb-neon-green-30: rgb(57 255 20 / 30%);
+  --rgb-neon-green-20: rgb(57 255 20 / 20%);
+  --rgb-neon-green-15: rgb(57 255 20 / 15%);
+  --rgb-neon-green-10: rgb(57 255 20 / 10%);
+  --rgb-neon-green-5: rgb(57 255 20 / 5%);
+
+  /* Deep magenta: rgb(224 0 122) */
+  --rgb-deep-magenta: 224 0 122;
+  --rgb-deep-magenta-100: rgb(224 0 122 / 100%);
+  --rgb-deep-magenta-96: rgb(224 0 122 / 96%);
+  --rgb-deep-magenta-50: rgb(224 0 122 / 50%);
+  --rgb-deep-magenta-30: rgb(224 0 122 / 30%);
+  --rgb-deep-magenta-20: rgb(224 0 122 / 20%);
+  --rgb-deep-magenta-15: rgb(224 0 122 / 15%);
+  --rgb-deep-magenta-10: rgb(224 0 122 / 10%);
+  --rgb-deep-magenta-5: rgb(224 0 122 / 5%);
 }
 
 /* ===== ACTIVE ALIASES — light (⚠️ pending; saved preference only) ===== */

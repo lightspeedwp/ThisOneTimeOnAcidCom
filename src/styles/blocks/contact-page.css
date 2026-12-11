@@ -212,7 +212,7 @@
 }
 
 .dark .contact-page-separator-line {
-  background: linear-gradient(90deg, transparent, rgb(246 242 235 / 20%), transparent);
+  background: linear-gradient(90deg, transparent, var(--rgb-warm-cream-20), transparent);
 }
 
 /* Bottom Footer Section */

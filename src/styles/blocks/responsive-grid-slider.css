@@ -50,7 +50,7 @@
 }
 
 .dark .rgs-nav-button:hover:not(:disabled) {
-  box-shadow: 0 0 15px rgb(190 0 254 / 50%);
+  box-shadow: 0 0 15px var(--rgb-accent-purple-50);
 }
 
 .rgs-nav-button:disabled {
@@ -146,7 +146,7 @@
 }
 
 .dark .rgs-dot--active {
-  box-shadow: 0 0 10px rgb(255 16 240 / 50%);
+  box-shadow: 0 0 10px var(--rgb-accent-pink-50);
 }
 
 .rgs-dot--inactive:hover {

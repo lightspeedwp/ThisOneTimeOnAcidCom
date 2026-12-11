@@ -105,8 +105,8 @@
 }
 
 .dark .why-section__nav-button {
-  background-color: rgb(246 242 235 / 10%);
-  border-color: rgb(246 242 235 / 20%);
+  background-color: var(--rgb-warm-cream-10);
+  border-color: var(--rgb-warm-cream-20);
   color: var(--color-warm-cream);
   box-shadow: none;
 }
@@ -194,7 +194,7 @@
 
 .dark .why-section__dot {
   border: none;
-  background-color: rgb(246 242 235 / 20%);
+  background-color: var(--rgb-warm-cream-20);
 }
 
 .why-section__dot--active {
@@ -235,7 +235,7 @@
 }
 
 .dark .feature-card {
-  background-color: rgb(246 242 235 / 3%);
+  background-color: var(--rgb-warm-cream-3);
   border-color: var(--color-gray-800);
 }
 
@@ -246,7 +246,7 @@
 }
 
 .dark .feature-card:hover {
-  box-shadow: 0 10px 30px rgb(190 0 254 / 10%);
+  box-shadow: 0 10px 30px var(--rgb-accent-purple-10);
 }
 
 .feature-card__icon-wrapper {

@@ -148,7 +148,7 @@
 
 .dark .portfolio-rich-text h3 {
   color: var(--color-cyberpunk-purple);
-  text-shadow: 0 0 10px rgb(190 0 254 / 40%);
+  text-shadow: 0 0 10px var(--rgb-accent-purple-40);
 }
 
 .portfolio-rich-text h4 {

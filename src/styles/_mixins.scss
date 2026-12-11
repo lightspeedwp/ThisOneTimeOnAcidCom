@@ -253,7 +253,7 @@
     outline: none;
     border-color: var(--form-input-border-focused-#{$theme});
     box-shadow:
-      0 0 0 3px rgb(255 16 240 / 10%),
+      0 0 0 3px var(--rgb-accent-pink-10),
       inset 0 0 10px rgb(255 16 240 / 5%);
   }
 }

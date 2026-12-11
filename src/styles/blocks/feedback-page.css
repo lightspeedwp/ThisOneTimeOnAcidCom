@@ -80,7 +80,7 @@
 
 .dark .feedback-page__search-input:focus {
   border-color: var(--color-neon-pink);
-  box-shadow: 0 0 var(--spacing-md) rgb(255 16 240 / 35%);
+  box-shadow: 0 0 var(--spacing-md) var(--rgb-accent-pink-35);
 }
 
 .dark .feedback-page__search-input::placeholder {
@@ -140,14 +140,14 @@
 .feedback-page__chip:hover {
   border-color: var(--color-neon-pink);
   color: var(--color-neon-pink-text);
-  box-shadow: 0 0 var(--spacing-sm) rgb(255 16 240 / 15%);
+  box-shadow: 0 0 var(--spacing-sm) var(--rgb-accent-pink-15);
 }
 
 .feedback-page__chip--active {
   background: var(--color-neon-pink);
   border-color: var(--color-neon-pink);
   color: var(--color-warm-cream);
-  box-shadow: 0 0 12px rgb(255 16 240 / 30%);
+  box-shadow: 0 0 12px var(--rgb-accent-pink-30);
 }
 
 .feedback-page__chip--active:hover {
@@ -170,7 +170,7 @@
   background: var(--color-neon-pink);
   border-color: var(--color-neon-pink);
   color: var(--color-warm-cream);
-  box-shadow: 0 0 var(--spacing-md) rgb(255 16 240 / 50%);
+  box-shadow: 0 0 var(--spacing-md) var(--rgb-accent-pink-50);
 }
 
 .feedback-page__chip-count {
@@ -249,19 +249,19 @@
 
 .dark .feedback-card:hover {
   border-color: var(--color-neon-pink);
-  box-shadow: 0 0 20px rgb(255 16 240 / 15%);
+  box-shadow: 0 0 20px var(--rgb-accent-pink-15);
 }
 
 /* Featured card */
 .feedback-card--featured {
-  border-color: rgb(255 16 240 / 30%);
+  border-color: var(--rgb-accent-pink-30);
   background: linear-gradient(135deg, rgb(255 16 240 / 2%), rgb(190 0 254 / 2%));
 }
 
 .dark .feedback-card--featured {
-  border-color: rgb(255 16 240 / 40%);
+  border-color: var(--rgb-accent-pink-40);
   background: linear-gradient(135deg, rgb(255 16 240 / 6%), rgb(190 0 254 / 4%));
-  box-shadow: 0 0 15px rgb(255 16 240 / 8%);
+  box-shadow: 0 0 15px var(--rgb-accent-pink-8);
 }
 
 /* Quote mark */
@@ -284,7 +284,7 @@
 
 .dark .feedback-card--featured .feedback-card__quote-icon {
   color: var(--color-neon-pink);
-  filter: drop-shadow(0 0 6px rgb(255 16 240 / 40%));
+  filter: drop-shadow(0 0 6px var(--rgb-accent-pink-40));
 }
 
 /* Quote text */
@@ -379,7 +379,7 @@
 
 .dark .feedback-card__event {
   color: var(--color-neon-pink);
-  text-shadow: 0 0 6px rgb(255 16 240 / 30%);
+  text-shadow: 0 0 6px var(--rgb-accent-pink-30);
 }
 
 .feedback-card__date {
@@ -440,7 +440,7 @@
 
 .dark .feedback-page__empty-icon {
   color: var(--color-neon-pink);
-  filter: drop-shadow(0 0 var(--spacing-sm) rgb(255 16 240 / 40%));
+  filter: drop-shadow(0 0 var(--spacing-sm) var(--rgb-accent-pink-40));
 }
 
 .feedback-page__empty-text {

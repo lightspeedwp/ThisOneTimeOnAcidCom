@@ -19,7 +19,7 @@
   padding-bottom: 5rem;
   background: linear-gradient(180deg, rgb(190 0 254 / 5%) 0%, transparent 100%);
   overflow: hidden;
-  border-bottom: 1px solid rgb(190 0 254 / 10%);
+  border-bottom: 1px solid var(--rgb-accent-purple-10);
 }
 
 .music-hero__container {
@@ -240,7 +240,7 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem 1rem;
-  background-color: rgb(246 242 235 / 3%);
+  background-color: var(--rgb-warm-cream-3);
   border-radius: var(--radius-md);
   font-family: var(--font-body);
   font-size: 0.95rem;
@@ -289,7 +289,7 @@
   padding: 2rem;
   background-color: rgb(246 242 235 / 2%);
   border-radius: var(--radius-xl);
-  border: 1px solid rgb(246 242 235 / 5%);
+  border: 1px solid var(--rgb-warm-cream-5);
 }
 
 .music-group-header {
@@ -334,7 +334,7 @@
 
 .music-btn--spotify {
   background-color: var(--spotify-accent);
-  color: #000;
+  color: var(--color-deepest-dark);
 }
 
 .music-btn--spotify:hover {

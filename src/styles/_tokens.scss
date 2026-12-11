@@ -35,13 +35,13 @@ $color-accent-secondary-focus: #CCFF00;   // Secondary focus
 
 // Background Colors (8)
 $color-bg-dark: #0a0a0a;                  // Main page background
-$color-bg-dark-secondary: #1a1a1a;        // Secondary background (sections)
-$color-bg-dark-tertiary: #2a2a2a;         // Tertiary background (nested)
+$color-bg-dark-secondary: var(--color-deepest-dark);        // Secondary background (sections)
+$color-bg-dark-tertiary: var(--color-deepest-dark);         // Tertiary background (nested)
 $color-bg-overlay: rgba(10, 10, 10, 0.8); // Modal/drawer overlay
-$color-bg-input: #1a1a1a;                 // Form input background
+$color-bg-input: var(--color-deepest-dark);                 // Form input background
 $color-bg-input-hover: #252525;           // Input on hover
-$color-bg-input-focus: #2a2a2a;           // Input on focus
-$color-bg-card: #0f0f0f;                  // Card background
+$color-bg-input-focus: var(--color-deepest-dark);           // Input on focus
+$color-bg-card: var(--color-deepest-dark);                  // Card background
 
 // Text Colors (10)
 $color-text-primary: #FFFFFF;             // Main body text
@@ -57,14 +57,14 @@ $color-text-warning: #FFD43B;             // Warning message text
 
 // Border & Stroke Colors (10)
 $color-border-default: #333333;           // Default border
-$color-border-light: #1a1a1a;             // Light border (subtle dividers)
+$color-border-light: var(--color-deepest-dark);             // Light border (subtle dividers)
 $color-border-dark: #4a4a4a;              // Dark border (emphasis)
 $color-border-accent: #FF1493;            // Accent border (magenta outlines)
 $color-border-input: #CCCCCC;             // Form input border
 $color-border-input-focus: #FF1493;       // Input focus border (magenta)
 $color-border-input-error: #FF6B6B;       // Error input border
 $color-border-disabled: #666666;          // Disabled border
-$color-border-divider: #1a1a1a;           // Divider lines (HR, section dividers)
+$color-border-divider: var(--color-deepest-dark);           // Divider lines (HR, section dividers)
 $color-border-card: #333333;              // Card outline
 
 // ============================================================================

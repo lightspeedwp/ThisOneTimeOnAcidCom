@@ -304,7 +304,7 @@
   border-radius: 50%;
   background: var(--rgb-deepest-dark-50);
   color: white;
-  border: 1px solid rgb(246 242 235 / 20%);
+  border: 1px solid var(--rgb-warm-cream-20);
   cursor: pointer;
   backdrop-filter: blur(var(--spacing-xs));
   transition: all 0.2s ease;
@@ -339,8 +339,8 @@
   color: white;
   border: 2px solid rgb(246 242 235 / 30%);
   box-shadow: 
-    0 var(--spacing-xs) var(--spacing-md) rgb(255 16 240 / 40%),
-    0 0 0 0 rgb(255 16 240 / 40%);
+    0 var(--spacing-xs) var(--spacing-md) var(--rgb-accent-pink-40),
+    0 0 0 0 var(--rgb-accent-pink-40);
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   animation: floatingPulse 3s ease-in-out infinite;
@@ -350,7 +350,7 @@
   transform: scale(1.1) rotate(90deg);
   box-shadow: 
     0 6px var(--spacing-lg) rgb(255 16 240 / 60%),
-    0 0 0 var(--spacing-sm) rgb(255 16 240 / 20%);
+    0 0 0 var(--spacing-sm) var(--rgb-accent-pink-20);
 }
 
 .ebook-reader__floating-settings:focus-visible {
@@ -362,7 +362,7 @@
   background: var(--color-neon-pink);
   box-shadow: 
     0 var(--spacing-xs) 20px rgb(255 16 240 / 60%),
-    0 0 40px rgb(255 16 240 / 30%);
+    0 0 40px var(--rgb-accent-pink-30);
 }
 
 @keyframes floatingPulse {

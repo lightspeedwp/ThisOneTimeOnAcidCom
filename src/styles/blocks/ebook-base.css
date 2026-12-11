@@ -272,9 +272,9 @@ body.ebook-fullscreen .ebook-reader__hero {
 .dark .ebook-reader__spine {
   background: linear-gradient(
     180deg,
-    rgb(246 242 235 / 4%) 0%,
-    rgb(246 242 235 / 8%) 50%,
-    rgb(246 242 235 / 4%) 100%
+    var(--rgb-warm-cream-4) 0%,
+    var(--rgb-warm-cream-8) 50%,
+    var(--rgb-warm-cream-4) 100%
   );
 }
 
@@ -333,11 +333,11 @@ body.ebook-fullscreen .ebook-reader__hero {
   }
 
   .dark .ebook-reader__page--left .ebook-reader__page-inner {
-    box-shadow: inset -var(--spacing-sm) 0 var(--spacing-md) -var(--spacing-sm) rgb(246 242 235 / 3%);
+    box-shadow: inset -var(--spacing-sm) 0 var(--spacing-md) -var(--spacing-sm) var(--rgb-warm-cream-3);
   }
 
   .dark .ebook-reader__page--right .ebook-reader__page-inner {
-    box-shadow: inset var(--spacing-sm) 0 var(--spacing-md) -var(--spacing-sm) rgb(246 242 235 / 3%);
+    box-shadow: inset var(--spacing-sm) 0 var(--spacing-md) -var(--spacing-sm) var(--rgb-warm-cream-3);
   }
 }
 

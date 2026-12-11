@@ -47,7 +47,7 @@
 }
 
 .dark .scroll-down-arrow__border {
-  border-color: rgb(246 242 235 / 20%);
+  border-color: var(--rgb-warm-cream-20);
 }
 
 .scroll-down-arrow:hover .scroll-down-arrow__border {
