@@ -1,10 +1,15 @@
 ---
 name: chat-closure
-description: Use this skill to wrap up productive chat sessions by documenting achievements, summarizing decisions, and generating a continuation prompt for resuming in a new chat. Trigger when a session reaches natural closure — research complete, specification finalized, discovery phase done, or work paused mid-project. Generates a structured session summary and a self-contained continuation prompt so the next chat can resume seamlessly without re-explaining context. Never executes actions or changes records. Works alongside next-step-options skill for end-of-chat handoffs.
-compatibility: Works in Claude Code, Claude.ai, and Cowork. Generates plain-text structured output suitable for copying to a new chat.
+description: Wrap up productive chat sessions by documenting achievements, summarizing decisions, updating persistent memory files, and generating a continuation prompt for resuming in a new chat. Automatically updates `.claude/memory/` files with locked decisions, project state, and discovered patterns. Trigger when session reaches natural closure — research complete, specification finalized, discovery phase done, work paused mid-project, or decisions made. Generates session summary, memory updates status, and self-contained continuation prompt for seamless handoff. Works alongside next-step-options skill for end-of-chat handoffs.
+compatibility: Works in Claude Code, Claude.ai, and Cowork. Generates plain-text structured output suitable for copying to a new chat. Memory files committed to GitHub for persistent context.
 metadata:
-  version: "1.0.0"
-  categories: "delivery-coordination, chat-lifecycle"
+  version: "2.0.0"
+  categories: "delivery-coordination, chat-lifecycle, memory-management"
+  features:
+    - automatic-memory-updates
+    - decision-persistence
+    - project-state-sync
+    - pattern-discovery
 ---
 
 # Chat Closure
@@ -13,9 +18,15 @@ Wrap up sessions cleanly and prepare seamless resumption.
 
 ## Purpose
 
-When a chat reaches natural closure — work is complete, a phase ends, or the session must conclude — this skill documents the session's achievements, extracts context, and generates a continuation prompt for resuming work in a new chat. It preserves all relevant context so the next chat can pick up without re-explaining what happened.
+When a chat reaches natural closure — work is complete, a phase ends, or the session must conclude — this skill documents the session's achievements, automatically updates persistent memory files, and generates a continuation prompt for resuming work in a new chat. It preserves all relevant context so the next chat can pick up without re-explaining what happened.
 
-The skill is **read-only and non-executing**. It summarizes, documents, and generates prompts — it does not save files, change records, or initiate new sessions.
+**Memory management:** Automatically updates `.claude/memory/` files with:
+- Locked decisions with rationale (committed to GitHub)
+- Project state snapshots (spec status, timeline, blockers)
+- Discovered patterns and naming conventions
+- Session-specific notes (local only, for debugging)
+
+This creates persistent context that survives across chat sessions without manual work.
 
 ## When to use
 
@@ -41,30 +52,94 @@ Present closure when:
    - What artifacts, documents, or deliverables were created
    - Who is involved or needs to be looped in
 
-2. **Summarize achievements.** Capture:
+2. **Analyze for memory updates.** Identify:
+   - New decisions that should be locked (with rationale)
+   - Project state changes (spec completion, blockers resolved, timelines updated)
+   - Patterns discovered or gotchas encountered
+   - Session type (merge, implementation, research, bug fix)
+
+3. **Update memory files.** Automatically update `.claude/memory/`:
+   - `DECISIONS.md` ← Add new decisions with approval status
+   - `PROJECT-STATE.md` ← Update spec status, timeline, blockers
+   - `PATTERNS.md` ← Add discovered patterns or gotchas
+   - `.claude/notes/{date}-{topic}.md` ← Create local session notes (if implementation/debugging)
+   - Commit memory updates to GitHub (for GitHub-committed files)
+
+4. **Summarize achievements.** Capture:
    - The session's goal and how far it advanced the overall outcome
    - Key decisions and trade-offs discussed
    - Deliverables created (specs, plans, analyses, etc.)
    - Open questions or blockers identified
    - Dependencies or stakeholder actions needed
+   - **Memory files updated** ← Show what was persisted
 
-3. **Extract decision context.** Document:
+5. **Extract decision context.** Document:
    - Why decisions were made (trade-offs considered)
    - Assumptions underlying recommendations
    - Alternatives rejected and why
    - Criteria used for prioritization
 
-4. **Generate continuation prompt.** Write a self-contained prompt that includes:
+6. **Generate continuation prompt.** Write a self-contained prompt that includes:
    - **Goal**: What the overall work is trying to achieve
    - **Context**: Current state, decisions made to date, what's been completed
    - **What's left**: Outstanding decisions, pending work, next phase
    - **How to resume**: Specific instruction on where to pick up, what the next steps are
 
-5. **Present closure.** Offer:
+7. **Present closure.** Offer:
    - The session summary (what was accomplished)
+   - Memory update status (which files updated, commits created)
    - The continuation prompt (ready to copy into a new chat)
    - Option to create a new session with the continuation prompt loaded
-   - Confirmation that work is documented before closing
+   - Confirmation that work is documented and persisted before closing
+
+## Memory Management
+
+Chat-closure automatically updates persistent memory files at session end. Memory files live in `.claude/memory/` and enable seamless resumption without re-explaining context.
+
+### Memory Files Updated
+
+| File | Location | Trigger | Committed |
+|------|----------|---------|-----------|
+| `DECISIONS.md` | `.claude/memory/` | Decision made in session | ✅ GitHub |
+| `PROJECT-STATE.md` | `.claude/memory/` | Spec status/timeline/blocker changed | ✅ GitHub |
+| `PATTERNS.md` | `.claude/memory/` | Pattern/gotcha discovered | ✅ GitHub |
+| Session Notes | `.claude/notes/{date}-{topic}.md` | Implementation/debugging session | ❌ Local only |
+
+### Update Rules
+
+**When to update:**
+- **DECISIONS.md:** Every locked decision with rationale, approval status, impact
+- **PROJECT-STATE.md:** Every spec completion, timeline change, blocker resolution
+- **PATTERNS.md:** Every discovered pattern or gotcha
+- **Session Notes:** Complex debugging or exploration sessions (optional)
+
+**Commit strategy:**
+```bash
+git add .claude/memory/
+git commit -m "docs: update memory files after [session type] session
+
+- Updated DECISIONS.md with [X] decision(s)
+- Updated PROJECT-STATE.md (spec status, timeline)
+- Updated PATTERNS.md with [X] pattern(s)"
+
+git push origin main
+```
+
+### Session Summary Section with Memory Status
+
+Enhanced session summary now includes:
+
+```txt
+## Memory Files Updated
+✅ DECISIONS.md — 1 decision added (locked Dec 11)
+✅ PROJECT-STATE.md — Spec 008 status updated
+✅ PATTERNS.md — 1 pattern discovered
+📝 Session notes: .claude/notes/2026-12-11-spec-merge.md (local)
+
+Changes committed to main (commit abc1234e)
+```
+
+---
 
 ## Output format
 
@@ -83,6 +158,14 @@ Present closure when:
 ## Decisions Made
 - [Decision]: [Rationale]
 - [Alternative rejected]: [Why]
+
+## Memory Files Updated
+✅ DECISIONS.md — [Number] decision(s) added
+✅ PROJECT-STATE.md — [Updates: spec status/timeline/blockers]
+✅ PATTERNS.md — [Number] pattern(s) discovered
+📝 Session notes: .claude/notes/[date]-[topic].md (local only)
+
+Changes committed to GitHub ✅
 
 ## Pending
 - [Open question]
@@ -146,12 +229,19 @@ Ready to resume in a new chat. See continuation prompt below.
 - Focus on mobile payment support first (all competitors have it; highest user demand)
 - Defer billing analytics feature (lower priority; only 2 competitors have it)
 
+## Memory Files Updated
+✅ DECISIONS.md — 2 decisions added (locked Dec 11)
+✅ PROJECT-STATE.md — Project state snapshot taken
+✅ PATTERNS.md — 1 pattern discovered (prioritization framework)
+
+Changes committed to main (commit a1b2c3d4) ✅
+
 ## Pending
 - Product prioritisation meeting with stakeholders
 - Engineering estimate for mobile payment feature
 
 ## Continuation
-Ready to hand off to product team with full findings document.
+Ready to hand off to product team with full findings document. Memory files persist across chats.
 ```txt
 
 **Continuation prompt:**
@@ -207,6 +297,14 @@ Start by reviewing the full competitive analysis. Use it to guide Thursday's sta
 - SMS-first approach: faster to implement, broader user base can use
 - Defer authenticator app to phase 2: higher friction, smaller user base initially
 
+## Memory Files Updated
+✅ DECISIONS.md — 2 decisions added (locked Dec 10)
+✅ PROJECT-STATE.md — Spec 002 planning phase documented
+✅ PATTERNS.md — Pattern discovered (phase-based rollout)
+📝 Session notes: .claude/notes/2026-12-10-2fa-spec.md (local)
+
+Changes committed to main (commit x9y8z7w6) ✅
+
 ## Pending
 - Engineering review of spec
 - Database schema design for session tokens
@@ -214,7 +312,7 @@ Start by reviewing the full competitive analysis. Use it to guide Thursday's sta
 - Implementation timeline estimate
 
 ## Continuation
-Spec is finalised and ready for implementation. Next session should focus on technical design and engineering.
+Spec is finalised and ready for implementation. Next session should focus on technical design and engineering. All decisions persist in memory files for reference.
 ```txt
 
 **Continuation prompt:**
@@ -254,13 +352,84 @@ Start by reviewing the full specification from the prior chat. Then:
 
 ## Constraints
 
-- **Read-only.** Summarise and document; do not execute, change records, or initiate new sessions.
-- **No execution.** Generate prompts; do not run them.
-- **Respect chat boundaries.** Do not suggest re-opening completed chats or continuing in the same session.
-- **Preserve context.** Include enough detail in the continuation prompt so a new chat needs no context from prior conversation.
-- **Be honest about gaps.** If work is incomplete, be explicit about what's left and why.
-- **No generic closure.** Avoid "have a nice day" or manufactured follow-up. Closure is the point.
-- **Use UK English.** Preserve exact quotations, identifiers, and official names.
+**Documentation & Memory:**
+- **Summarise and document** — Generate prompts, summaries, and memory updates; do not execute other actions
+- **Memory files only** — Update `.claude/memory/` files only; do not modify project code or config
+- **GitHub commits** — Commit memory file updates to main branch with clear commit messages
+- **Preserve context** — Include enough detail in continuation prompt so new chat needs no prior context
+- **Be honest about gaps** — If work is incomplete, be explicit about what's left and why
+
+**Safety Guards:**
+- **Validate before commit** — Check memory file format/validity before committing to GitHub
+- **Atomic commits** — Memory updates are single commits; either all succeed or none
+- **Error handling** — If memory update fails, skip the commit but still generate session summary (non-blocking)
+- **Respect chat boundaries** — Do not suggest re-opening completed chats or continuing same session
+- **No generic closure** — Avoid "have a nice day" or manufactured follow-up. Closure is the point.
+
+**Language & Tone:**
+- **Use UK English** — Preserve exact quotations, identifiers, official names
+- **Clear timestamps** — Memory updates include date (e.g., "Locked Dec 11, 2026")
+- **Show impact** — Memory updates should explain why decisions matter for future work
+
+## Memory Update Process
+
+### Detailed Workflow
+
+**On session closure:**
+
+1. **Analyze session for memory triggers**
+   - Decision made? → Add to DECISIONS.md
+   - Spec status changed? → Update PROJECT-STATE.md
+   - Pattern discovered? → Add to PATTERNS.md
+   - Complex debugging? → Create session notes
+
+2. **Format memory updates**
+   - Use exact structure from MEMORY-STRUCTURE.md
+   - Include timestamps (date in ISO format)
+   - Add rationale/context for decisions
+   - Link decisions to spec or project state
+
+3. **Update files in `.claude/memory/`**
+   ```bash
+   # Example: Adding a decision to DECISIONS.md
+   ## Decision: Merge Strategy (Locked Dec 11, 2026)
+   **Decision:** Use squash merge for single-commit features
+   **Rationale:** Keeps main history clean; full context in PR
+   **Approval:** Ash Shaw + Claude (locked)
+   **Status:** ✅ Active
+   **Impact:** Simplifies git history; enables easier bisects
+   ```
+
+4. **Commit memory updates to GitHub**
+   ```bash
+   git add .claude/memory/
+   git commit -m "docs: update memory files after [session type]"
+   git push origin main
+   ```
+
+5. **Report status in session summary**
+   - Show which files updated
+   - Show commit SHA
+   - Note any skipped updates (if validation failed)
+
+### Session Type Examples
+
+**Merge session:** Updates PROJECT-STATE.md (spec complete), DECISIONS.md (if decisions made)
+**Implementation session:** Updates PATTERNS.md (gotchas), SESSION-NOTES (optional debugging)
+**Research session:** Updates DECISIONS.md (findings), PROJECT-STATE.md (timeline/blockers)
+**Bug fix session:** Updates PATTERNS.md (pattern discovered), SESSION-NOTES (optional)
+
+### Error Handling
+
+If memory update fails:
+- ✅ Still generate session summary
+- ✅ Show which updates failed
+- ⚠️ Report to user (non-blocking)
+- ✅ Suggest manual review of memory files
+
+Memory updates are **best-effort** — session closure proceeds even if memory files don't update.
+
+---
 
 ## Integration with next-step-options
 
