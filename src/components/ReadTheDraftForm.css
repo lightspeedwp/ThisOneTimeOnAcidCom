@@ -32,7 +32,7 @@
 .rtd-label {
   font-size: 0.95rem;
   font-weight: 600;
-  color: #000;
+  color: var(--color-deepest-dark);
   display: block;
 }
 
@@ -40,7 +40,7 @@
 .rtd-input {
   padding: 0.75rem 1rem;
   font-size: 1rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-primary-text-dark);
   border-radius: var(--spacing-xs);
   font-family: inherit;
   transition: all 0.2s ease;
@@ -49,36 +49,36 @@
 
 .rtd-input:focus {
   outline: none;
-  border-color: #0066cc;
-  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+  border-color: var(--color-accent-purple);
+  box-shadow: 0 0 0 3px rgba(138, 99, 255, 0.1);
 }
 
 .rtd-input:disabled {
-  background-color: #f7fafc;
-  color: #718096;
+  background-color: var(--color-warm-cream);
+  color: var(--color-secondary-text-dark);
   cursor: not-allowed;
 }
 
 .rtd-input-error {
-  border-color: #e53e3e;
-  background-color: #fff5f5;
+  border-color: #e53e3e; /* TODO: Phase 2 - add --color-error-primary token */
+  background-color: #fff5f5; /* TODO: Phase 2 - add --color-error-light-bg token */
 }
 
 /* Error Text */
 .rtd-error-text {
   font-size: 0.875rem;
-  color: #c53030;
+  color: #c53030; /* TODO: Phase 2 - add --color-error-primary-dark token */
   line-height: 1.4;
 }
 
 /* Form-Level Error */
 .rtd-form-error {
-  background-color: #fff5f5;
-  border: 1px solid #feb2b2;
-  border-left: var(--spacing-xs) solid #e53e3e;
+  background-color: #fff5f5; /* TODO: Phase 2 - add --color-error-light-bg token */
+  border: 1px solid #feb2b2; /* TODO: Phase 2 - add --color-error-border-light token */
+  border-left: var(--spacing-xs) solid #e53e3e; /* TODO: Phase 2 - add --color-error-primary token */
   padding: 1rem;
   border-radius: var(--spacing-xs);
-  color: #c53030;
+  color: #c53030; /* TODO: Phase 2 - add --color-error-primary-dark token */
   font-size: 0.95rem;
   line-height: 1.5;
 }
@@ -88,9 +88,9 @@
   padding: 0.875rem 2rem;
   font-size: 1rem;
   font-weight: 600;
-  background-color: #0066cc;
-  color: #fff;
-  border: none;
+  background-color: var(--button-bg-primary-dark);
+  color: var(--button-text-primary-dark);
+  border: 2px solid var(--button-border-primary-dark);
   border-radius: var(--spacing-xs);
   cursor: pointer;
   transition: all 0.2s ease;
@@ -101,17 +101,18 @@
 }
 
 .rtd-submit-button:hover:not(:disabled) {
-  background-color: #0052a3;
-  box-shadow: 0 2px var(--spacing-sm) rgba(0, 102, 204, 0.3);
+  background-color: var(--button-bg-primary-hover-dark);
+  box-shadow: 0 2px var(--spacing-sm) rgba(255, 58, 174, 0.3);
 }
 
 .rtd-submit-button:focus {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.3);
+  box-shadow: 0 0 0 3px rgba(255, 58, 174, 0.3);
 }
 
 .rtd-submit-button:disabled {
-  background-color: #cbd5e0;
+  background-color: var(--color-warm-tan);
+  color: var(--color-secondary-text-dark);
   cursor: not-allowed;
   opacity: 0.7;
 }
@@ -123,7 +124,7 @@
 /* Privacy Note */
 .rtd-privacy-note {
   font-size: 0.85rem;
-  color: #718096;
+  color: var(--color-secondary-text-dark);
   text-align: center;
   margin: 0;
   line-height: 1.5;
@@ -169,53 +170,53 @@
 /* Dark Mode */
 @media (prefers-color-scheme: dark) {
   .rtd-label {
-    color: #e2e8f0;
+    color: var(--color-primary-text-dark);
   }
 
   .rtd-input {
-    background-color: #2d3748;
-    border-color: #4a5568;
-    color: #e2e8f0;
+    background-color: var(--color-dark-purple);
+    border-color: var(--color-lighter-dark);
+    color: var(--color-primary-text-dark);
   }
 
   .rtd-input:focus {
-    border-color: #90cdf4;
-    box-shadow: 0 0 0 3px rgba(144, 205, 244, 0.2);
+    border-color: var(--color-accent-purple);
+    box-shadow: 0 0 0 3px rgba(138, 99, 255, 0.2);
   }
 
   .rtd-input:disabled {
-    background-color: #1a202c;
-    color: #718096;
+    background-color: var(--color-deepest-dark);
+    color: var(--color-secondary-text-dark);
   }
 
   .rtd-input-error {
-    background-color: #742a2a;
-    border-color: #fc8181;
+    background-color: #742a2a; /* TODO: Phase 2 - add --color-error-dark-dark-theme token */
+    border-color: #fc8181; /* TODO: Phase 2 - add --color-error-light-dark-theme token */
   }
 
   .rtd-error-text {
-    color: #fc8181;
+    color: #fc8181; /* TODO: Phase 2 - add --color-error-light-dark-theme token */
   }
 
   .rtd-form-error {
-    background-color: #742a2a;
-    border-color: #fc8181;
-    color: #fed7d7;
+    background-color: #742a2a; /* TODO: Phase 2 - add --color-error-dark-dark-theme token */
+    border-color: #fc8181; /* TODO: Phase 2 - add --color-error-light-dark-theme token */
+    color: #fed7d7; /* TODO: Phase 2 - add --color-error-lighter-dark-theme token */
   }
 
   .rtd-submit-button {
-    background-color: #0066cc;
+    background-color: var(--button-bg-primary-dark);
   }
 
   .rtd-submit-button:hover:not(:disabled) {
-    background-color: #0052a3;
+    background-color: var(--button-bg-primary-hover-dark);
   }
 
   .rtd-submit-button:disabled {
-    background-color: #4a5568;
+    background-color: var(--color-lighter-dark);
   }
 
   .rtd-privacy-note {
-    color: #a0aec0;
+    color: var(--color-secondary-text-dark);
   }
 }
