@@ -57,13 +57,13 @@ Error on Phase 1 violation:
    
    Phase 1 is STRICT—no exceptions. Use a design token or escalate to Phase 2.
    Phase 1 files: src/styles/phase1-remediation.scss (and 219 others)
-```
+```text
 
 **CI/CD Validation:**
 ```bash
 npm run validate:tokens -- --phase 1 --fail-hard
 # Fails PR merge if any Phase 1 violations found
-```
+```text
 
 ### Success Criteria
 
@@ -105,7 +105,7 @@ background: rgb(246 242 235 / 50%);  /* warm-cream at 50% opacity */
 
 // Invalid (not in Phase 2 scope)
 background: rgba(255 20 147 / 50%);  /* arbitrary color not allowed */
-```
+```text
 
 ### Policy
 
@@ -145,7 +145,7 @@ Validation on Phase 2 opacity variant:
    Use case: Modal overlay
    
    ✅ Exception valid and approved
-```
+```text
 
 ### Exception Schema
 
@@ -175,7 +175,7 @@ Validation on Phase 2 opacity variant:
     "deprecation_scheduled": false
   }
 }
-```
+```text
 
 ### Approval Process
 
@@ -190,7 +190,7 @@ Validation on Phase 2 opacity variant:
   "use_case": "Modal overlay",
   "reason": "Semi-transparent overlay"
 }
-```
+```text
 
 **Step 2: Request approval from Ash Shaw**
 - Document: Where is it used? (file + line)
@@ -206,7 +206,7 @@ Validation on Phase 2 opacity variant:
 ```scss
 /* @token-exception: id="exc-phase2-20261210-001", reason="modal overlay" */
 background: rgb(246 242 235 / 50%);
-```
+```text
 
 **Step 5: CI/CD validation confirms**
 - Exception ID exists and is approved
@@ -228,7 +228,7 @@ background: rgb(246 242 235 / 50%);
 
 ### Lifecycle
 
-```
+```text
 Created
    ↓
 Approved by Ash Shaw
@@ -240,7 +240,7 @@ Periodic Review (quarterly)
 Renewal or Retirement
    ↓
 Retired (archived in audit log)
-```
+```text
 
 ---
 
@@ -298,7 +298,7 @@ Retired (archived in audit log)
     "deprecation_plan": "Keep indefinitely (Easter egg, low maintenance)"
   }
 }
-```
+```text
 
 ### Categories
 
@@ -310,7 +310,7 @@ Retired (archived in audit log)
   "purpose": "Easter egg decoration",
   "usage": "Box-shadow glow on footer link, non-critical"
 }
-```
+```text
 
 **Category 2: Brand Legacy Colors**
 ```json
@@ -322,7 +322,7 @@ Retired (archived in audit log)
   "purpose": "Maintain visual continuity during site evolution",
   "deprecation_plan": "Phased replacement: 25% per quarter to warm-brown palette"
 }
-```
+```text
 
 **Category 3: Third-Party Colors**
 ```json
@@ -334,7 +334,7 @@ Retired (archived in audit log)
   "purpose": "Third-party API compliance",
   "deprecation_plan": "Cannot deprecate (vendor controlled)"
 }
-```
+```text
 
 ### Approval Process
 
@@ -348,7 +348,7 @@ Retired (archived in audit log)
   "reason": "Easter egg neon glow",
   "purpose": "Design whimsy"
 }
-```
+```text
 
 **Step 2: Request approval from Ash Shaw**
 - Purpose must be clearly justified
@@ -364,7 +364,7 @@ Retired (archived in audit log)
 ```scss
 /* @token-exception: id="exc-phase3-20261210-001", reason="Easter egg neon glow" */
 box-shadow: 0 0 20px #FF10F0;
-```
+```text
 
 **Step 5: Audit trail tracks**
 - Creation: timestamp, purpose, category
@@ -374,7 +374,7 @@ box-shadow: 0 0 20px #FF10F0;
 
 ### Audit Trail & Lifecycle
 
-```
+```text
 Created (Logged)
    ↓
    Active
@@ -383,7 +383,7 @@ Created (Logged)
    └─→ Optional: Renewal or Retirement
    ↓
 Retired (archived)
-```
+```text
 
 **Audit Trail Example:**
 ```json
@@ -412,10 +412,10 @@ Retired (archived)
     }
   ]
 }
-```
+```text
 
 **Deprecation Alert (30 days before expiration):**
-```
+```text
 ⚠️  DEPRECATION ALERT
 ════════════════════════════════════════
 Exception: exc-phase3-20261210-001
@@ -428,7 +428,7 @@ Action required:
   2. Plan replacement or renewal
   3. Update deprecation_plan if renewing
   4. Remove exception if no longer needed
-```
+```text
 
 ---
 
@@ -448,7 +448,7 @@ if hasOpacityVariant(changedFile):
 # 3. Phase 3 custom colors: LOGGED (no CI block, audit only)
 if hasCustomColor(changedFile):
   validatePhase3(changedFile)   # Logs to audit trail, no failure
-```
+```text
 
 ### CI/CD Pipeline
 
@@ -461,7 +461,7 @@ npm run validate:tokens -- --all-phases --report
 # Phase 3: 50/50 decorative colors logged ✅
 # 
 # Merge allowed: All phases passing
-```
+```text
 
 ### Audit Queries
 
@@ -475,7 +475,7 @@ npm run query:exceptions -- --phase 2 --inventory
 # exc-phase2-20261210-001: warm-cream 50% (modal overlay) — Approved ✅
 # exc-phase2-20261210-002: deepest-dark 40% (disabled state) — Approved ✅
 # ...
-```
+```text
 
 **Find expiring Phase 3 exceptions:**
 ```bash
@@ -486,7 +486,7 @@ npm run query:exceptions -- --phase 3 --expiring-soon
 # ═════════════════════════════════════════════
 # exc-phase3-20261210-002 (brand-legacy-tan): expires Jan 15, 2027 (28 days)
 #   Action: Review deprecation plan, approve renewal or retire
-```
+```text
 
 **Generate full exception report:**
 ```bash
@@ -494,7 +494,7 @@ npm run audit:exceptions -- --full-report
 
 # Output: exceptions-report-{date}.json
 # Includes: All phases, audit trails, lifecycle status, recommendations
-```
+```text
 
 ---
 

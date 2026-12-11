@@ -19,24 +19,39 @@ Define all 180+ color values across the design system, including brand primitive
 ### Required Fields
 
 | Field | Type | Description | Example | Notes |
+
 |-------|------|-------------|---------|-------|
+
 | **name** | string | Human-readable token name | "Primary Accent Pink" | Use title case, describe purpose not appearance |
+
 | **slug** | string | Machine-readable identifier | "color-accent-pink" | Lowercase, kebab-case, must match CSS variable name |
+
 | **value** | string | Hex/RGB/HSL color value | "#e94b8e" or "rgb(233, 75, 142)" | Support all CSS color formats |
+
 | **rgb** | string | RGB representation (always required) | "233, 75, 142" | For WCAG contrast calculation |
+
 | **category** | enum | Token group | "palette", "semantic", "state" | Primitive vs. semantic vs. state |
+
 | **usage** | string | Intended usage context | "primary CTA color" | Describe what it's used for |
+
 | **wcag_level** | enum | Compliance level | "AA" or "AAA" | Measured against white/black backgrounds |
 
 ### Optional Fields
 
 | Field | Type | Description | Example |
+
 |-------|------|-------------|---------|
+
 | **light_theme_equivalent** | string | Link to light theme variant | "color-accent-pink-light" |
+
 | **contrast_white** | number | Contrast ratio against white | 5.2 |
+
 | **contrast_black** | number | Contrast ratio against black | 3.1 |
+
 | **accessibility_notes** | string | A11y considerations | "Avoid using alone for status indication" |
+
 | **deprecated** | boolean | Is this token deprecated? | false |
+
 | **replaced_by** | string | If deprecated, what replaces it? | "color-accent-pink-v2" |
 
 ### Category Enum Values
@@ -55,7 +70,7 @@ Define all 180+ color values across the design system, including brand primitive
     "rgb": { "pattern": "^[0-9]{1,3}, [0-9]{1,3}, [0-9]{1,3}$" }
   }
 }
-```
+```text
 
 ### Example Color Token (Complete)
 ```json
@@ -72,7 +87,7 @@ Define all 180+ color values across the design system, including brand primitive
   "light_theme_equivalent": "color-accent-pink-light",
   "accessibility_notes": "High saturation; use with text alternatives for color-only meaning"
 }
-```
+```text
 
 ---
 
@@ -84,22 +99,35 @@ Define consistent padding, margin, gap, and inset values across the design syste
 ### Required Fields
 
 | Field | Type | Description | Example | Notes |
+
 |-------|------|-------------|---------|-------|
+
 | **name** | string | Human-readable name | "Medium Spacing" | Describe size relative (small, medium, large) |
+
 | **slug** | string | Machine identifier | "spacing-md" | Must be lowercase, kebab-case |
+
 | **value** | string | CSS value | "12px" or "0.75rem" | Support px or rem units (px primary) |
+
 | **scale** | enum | Scale level | "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl" | Standard scale (multiples of 8px) |
+
 | **px_value** | number | Pixel equivalent | 12 | For calculations and reference |
+
 | **rem_value** | number | REM equivalent | 0.75 | Assuming 16px = 1rem |
+
 | **usage** | string | Intended use case | "default padding, standard gap" | Describe typical usage |
 
 ### Optional Fields
 
 | Field | Type | Description | Example |
+
 |-------|------|-------------|---------|
+
 | **min_use_cases** | array | Minimal use contexts | ["icon gap", "tight spacing"] |
+
 | **common_use_cases** | array | Common use contexts | ["button padding", "card gap"] |
+
 | **max_use_cases** | array | Maximum use contexts | ["page margin", "section gap"] |
+
 | **deprecated** | boolean | Deprecated? | false |
 
 ### Validation Rules
@@ -113,7 +141,7 @@ Define consistent padding, margin, gap, and inset values across the design syste
     "px_value": { "multipleOf": 4 }  // 4px or 8px grid
   }
 }
-```
+```text
 
 ### Example Spacing Token (Complete)
 ```json
@@ -128,7 +156,7 @@ Define consistent padding, margin, gap, and inset values across the design syste
   "common_use_cases": ["button padding", "card internal spacing", "grid gap"],
   "deprecated": false
 }
-```
+```text
 
 ---
 
@@ -140,35 +168,57 @@ Define font families, sizes, weights, line-height, and letter-spacing for consis
 ### Required Fields
 
 | Field | Type | Description | Example | Notes |
+
 |-------|------|-------------|---------|-------|
+
 | **name** | string | Human-readable name | "Large Heading" | Describe the semantic use |
+
 | **slug** | string | Machine identifier | "font-size-lg" | Category specific: font-size, font-weight, font-family, line-height |
+
 | **category** | enum | Typography category | "size", "weight", "family", "line-height" | Separates different typography aspects |
+
 | **value** | string | CSS value | "24px" or "700" | Appropriate to category |
+
 | **px_value** | number | Pixel size (for size tokens) | 24 | For calculations |
+
 | **rem_value** | number | REM size (for size tokens) | 1.5 | Assuming 16px = 1rem |
+
 | **usage** | string | Typical use case | "subheadings, emphasis text" | Describe semantic role |
+
 | **scale** | enum | Size scale (size tokens only) | "xs", "sm", "base", "lg", "xl", "2xl", "3xl" | Standard scale |
 
 ### Optional Fields (By Category)
 
 **For Font-Size Tokens:**
+
 | Field | Description | Example |
+
 |-------|-------------|---------|
+
 | **recommended_line_height** | Suggested line-height | 1.4 |
+
 | **recommended_letter_spacing** | Suggested letter-spacing | 0 |
 
 **For Font-Weight Tokens:**
+
 | Field | Description | Example |
+
 |-------|-------------|---------|
+
 | **font_name** | Full CSS name | "Light", "Bold", etc. |
+
 | **numeric_value** | Numeric weight | 700 |
 
 **For Font-Family Tokens:**
+
 | Field | Description | Example |
+
 |-------|-------------|---------|
+
 | **fallback_stack** | CSS font-stack | "Space Grotesk, sans-serif" |
+
 | **google_font_url** | Google Font import | "https://fonts.google.com/specimen/Space+Grotesk" |
+
 | **use_cases** | When to use this family | ["headings", "body"] |
 
 ### Validation Rules
@@ -185,7 +235,7 @@ Define font families, sizes, weights, line-height, and letter-spacing for consis
     "family_tokens": ["fallback_stack"]
   }
 }
-```
+```text
 
 ### Example Typography Tokens (Complete)
 
@@ -203,7 +253,7 @@ Define font families, sizes, weights, line-height, and letter-spacing for consis
   "recommended_line_height": 1.4,
   "recommended_letter_spacing": 0
 }
-```
+```text
 
 **Font Weight:**
 ```json
@@ -215,7 +265,7 @@ Define font families, sizes, weights, line-height, and letter-spacing for consis
   "numeric_value": 700,
   "usage": "emphasis, strong text, headings"
 }
-```
+```text
 
 **Font Family:**
 ```json
@@ -229,7 +279,7 @@ Define font families, sizes, weights, line-height, and letter-spacing for consis
   "usage": "headings, display text",
   "use_cases": ["h1", "h2", "h3", "h4", "section-title"]
 }
-```
+```text
 
 ---
 
@@ -241,21 +291,33 @@ Define elevation levels and shadow effects for depth and hierarchy.
 ### Required Fields
 
 | Field | Type | Description | Example | Notes |
+
 |-------|------|-------------|---------|-------|
+
 | **name** | string | Human-readable name | "Medium Shadow" | Describe elevation |
+
 | **slug** | string | Machine identifier | "shadow-md" | Lowercase, kebab-case |
+
 | **value** | string | CSS box-shadow value | "0 4px 8px rgba(0,0,0,0.15)" | Full CSS box-shadow syntax |
+
 | **elevation_level** | number | Elevation 0-5 | 2 | For hierarchy (0=no shadow, 5=max) |
+
 | **usage** | string | Typical use case | "card shadows, raised containers" | Describe when to use |
+
 | **light_theme_equivalent** | string | Light theme variant | "shadow-md-light" | May differ from dark |
 
 ### Optional Fields
 
 | Field | Type | Description | Example |
+
 |-------|------|-------------|---------|
+
 | **blur_radius** | number | Blur distance in px | 8 |
+
 | **spread_radius** | number | Spread distance in px | 0 |
+
 | **opacity** | number | Shadow opacity (0-1) | 0.15 |
+
 | **use_cases** | array | Common applications | ["card", "dropdown", "tooltip"] |
 
 ### Validation Rules
@@ -267,7 +329,7 @@ Define elevation levels and shadow effects for depth and hierarchy.
     "elevation_level": { "minimum": 0, "maximum": 5 }
   }
 }
-```
+```text
 
 ### Example Shadow Token (Complete)
 ```json
@@ -283,7 +345,7 @@ Define elevation levels and shadow effects for depth and hierarchy.
   "use_cases": ["card", "modal-backdrop", "floating-action"],
   "light_theme_equivalent": "shadow-md-light"
 }
-```
+```text
 
 ---
 
@@ -295,25 +357,39 @@ Define border-radius and border-width values for consistency.
 ### Required Fields
 
 | Field | Type | Description | Example | Notes |
+
 |-------|------|-------------|---------|-------|
+
 | **name** | string | Human-readable name | "Medium Border Radius" | Describe the size/style |
+
 | **slug** | string | Machine identifier | "border-radius-md" | Type-specific: radius or width |
+
 | **type** | enum | Border aspect | "radius" or "width" | Categorizes the border token |
+
 | **value** | string | CSS value | "8px" or "2px" | Support px units |
+
 | **px_value** | number | Pixel value | 8 or 2 | For calculations |
+
 | **usage** | string | Typical use case | "card corners, button radius" | Describe when to use |
 
 ### Optional Fields (By Type)
 
 **For Radius Tokens:**
+
 | Field | Description | Example |
+
 |-------|-------------|---------|
+
 | **roundness** | Enum for roundness | "subtle", "moderate", "rounded", "full-circle" |
 
 **For Width Tokens:**
+
 | Field | Description | Example |
+
 |-------|-------------|---------|
+
 | **stroke_weight** | Enum for weight | "thin", "base", "thick" |
+
 | **use_cases** | Common applications | ["focus-ring", "divider", "input-border"] |
 
 ### Validation Rules
@@ -325,7 +401,7 @@ Define border-radius and border-width values for consistency.
     "type": { "enum": ["radius", "width"] }
   }
 }
-```
+```text
 
 ### Example Border Tokens (Complete)
 
@@ -340,7 +416,7 @@ Define border-radius and border-width values for consistency.
   "roundness": "moderate",
   "usage": "card corners, button radius, container corners"
 }
-```
+```text
 
 **Border Width:**
 ```json
@@ -354,7 +430,7 @@ Define border-radius and border-width values for consistency.
   "usage": "standard borders, dividers, input borders",
   "use_cases": ["focus-ring", "divider", "input-border", "card-border"]
 }
-```
+```text
 
 ---
 
@@ -366,20 +442,31 @@ Define stacking layers for consistent element layering and DOM hierarchy.
 ### Required Fields
 
 | Field | Type | Description | Example | Notes |
+
 |-------|------|-------------|---------|-------|
+
 | **name** | string | Human-readable name | "Modal Layer" | Describe the stacking context |
+
 | **slug** | string | Machine identifier | "z-index-modal" | Lowercase, kebab-case |
+
 | **value** | number | Stacking value | 1000 | Integer, increasing with hierarchy |
+
 | **layer** | enum | Stacking layer | "base", "raised", "floating", "modal", "tooltip", "notification" | Standard layer categories |
+
 | **usage** | string | Typical use case | "modal dialogs, full-screen overlays" | Describe when to use |
+
 | **context** | string | DOM context | "modal overlay, full-screen dialog" | Explain stacking behavior |
 
 ### Optional Fields
 
 | Field | Type | Description | Example |
+
 |-------|------|-------------|---------|
+
 | **blocks_interaction_below** | boolean | Blocks interaction below? | true |
+
 | **blocks_scroll** | boolean | Blocks scrolling? | true |
+
 | **needs_backdrop** | boolean | Needs semi-transparent backdrop? | true |
 
 ### Validation Rules
@@ -393,7 +480,7 @@ Define stacking layers for consistent element layering and DOM hierarchy.
   },
   "ordering": "Values must be strictly increasing (1 < 10 < 100 < 1000 < 1100 < 1200)"
 }
-```
+```text
 
 ### Example Z-Index Token (Complete)
 ```json
@@ -408,7 +495,7 @@ Define stacking layers for consistent element layering and DOM hierarchy.
   "blocks_scroll": true,
   "needs_backdrop": true
 }
-```
+```text
 
 ---
 
@@ -420,20 +507,31 @@ Define animation durations for consistent motion and interaction timing.
 ### Required Fields
 
 | Field | Type | Description | Example | Notes |
+
 |-------|------|-------------|---------|-------|
+
 | **name** | string | Human-readable name | "Fast Transition" | Describe speed |
+
 | **slug** | string | Machine identifier | "transition-fast" | Lowercase, kebab-case |
+
 | **value** | string | CSS duration | "200ms" | Milliseconds |
+
 | **ms_value** | number | Milliseconds | 200 | For calculations |
+
 | **speed** | enum | Speed category | "fast", "base", "slow", "slower" | Standard speed scale |
+
 | **usage** | string | Typical use case | "hover effects, quick feedback" | Describe when to use |
+
 | **acceptable_uses** | array | Recommended use cases | ["hover-state", "opacity-change", "small-movement"] | What this duration works for |
 
 ### Optional Fields
 
 | Field | Type | Description | Example |
+
 |-------|------|-------------|---------|
+
 | **recommended_easing** | string | Suggested easing function | "ease-out" |
+
 | **wcag_prefers_reduced_motion** | boolean | Respect prefers-reduced-motion? | true |
 
 ### Validation Rules
@@ -447,7 +545,7 @@ Define animation durations for consistent motion and interaction timing.
     "speed": { "enum": ["fast", "base", "slow", "slower"] }
   }
 }
-```
+```text
 
 ### Example Transition Token (Complete)
 ```json
@@ -462,7 +560,7 @@ Define animation durations for consistent motion and interaction timing.
   "recommended_easing": "ease-out",
   "wcag_prefers_reduced_motion": true
 }
-```
+```text
 
 ---
 
@@ -474,19 +572,29 @@ Define timing functions for consistent animation feel across the design system.
 ### Required Fields
 
 | Field | Type | Description | Example | Notes |
+
 |-------|------|-------------|---------|-------|
+
 | **name** | string | Human-readable name | "Ease Out" | Describe the motion curve |
+
 | **slug** | string | Machine identifier | "easing-ease-out" | Lowercase, kebab-case |
+
 | **value** | string | CSS timing function | "cubic-bezier(0, 0, 0.58, 1)" | Valid CSS function |
+
 | **category** | enum | Easing category | "linear", "ease-in", "ease-out", "ease-in-out" | Standard easing types |
+
 | **usage** | string | Typical use case | "exit animations, fade outs" | Describe when to use |
+
 | **motion_feel** | string | Motion characteristics | "fast start, slow finish" | How the animation feels |
 
 ### Optional Fields
 
 | Field | Type | Description | Example |
+
 |-------|------|-------------|---------|
+
 | **recommended_duration** | string | Suggested duration | "transition-base" |
+
 | **motion_principle** | string | Animation principle | "material-design" or "web-standard" |
 
 ### Validation Rules
@@ -499,7 +607,7 @@ Define timing functions for consistent animation feel across the design system.
     "category": { "enum": ["linear", "ease-in", "ease-out", "ease-in-out"] }
   }
 }
-```
+```text
 
 ### Example Easing Token (Complete)
 ```json
@@ -513,7 +621,7 @@ Define timing functions for consistent animation feel across the design system.
   "recommended_duration": "transition-base",
   "motion_principle": "web-standard"
 }
-```
+```text
 
 ---
 

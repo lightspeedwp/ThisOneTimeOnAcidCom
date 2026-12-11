@@ -18,7 +18,7 @@ The following GitHub branch protection rules **must be configured** for `main` a
 
 ### 1. **Require "token-validation" Status Check**
 
-```
+```yaml
 ✅ Require status checks to pass before merging
    └─ Required checks: "Design Token Validation"
 ```
@@ -32,7 +32,7 @@ The following GitHub branch protection rules **must be configured** for `main` a
 
 ### 2. **Require Pull Request Reviews**
 
-```
+```yaml
 ✅ Require pull request reviews before merging
    └─ Required number of reviews: 1 (can be owner review)
    └─ Require code owner reviews: (optional)
@@ -42,7 +42,7 @@ The following GitHub branch protection rules **must be configured** for `main` a
 
 ### 3. **Require Up-to-Date Branches**
 
-```
+```yaml
 ✅ Require branches to be up to date before merging
 ```
 
@@ -50,7 +50,7 @@ The following GitHub branch protection rules **must be configured** for `main` a
 
 ### 4. **Restrict who can Push**
 
-```
+```yaml
 ✅ Restrict who can push to matching branches
    └─ Administrators only (or specific team)
 ```
@@ -74,7 +74,7 @@ The GitHub Actions workflow sets the following status check:
 
 **Workflow sets status based on:**
 
-```
+```yaml
 phase1 = PASS  → ✅ Green (can merge)
 phase1 = FAIL  → ❌ Red (blocks merge)
 
@@ -96,7 +96,7 @@ Workflow posts a detailed comment on each PR showing:
 
 **Example:**
 
-```markdown
+```text
 ## 🎨 Design Token Validation
 
 | Validator | Status |
@@ -112,7 +112,7 @@ Workflow posts a detailed comment on each PR showing:
 
 ### ✅ Green PR (Ready to Merge)
 
-```
+```text
 Phase 1: ✅ PASS (no hardcoded colors)
 Phase 2: ✅ PASS (no opacity variants, or all have exceptions)
 Suppression: ✅ PASS (all syntax valid)
@@ -124,7 +124,7 @@ Status Check: ✅ GREEN
 
 ### 🟡 Yellow PR (Phase 2 Warnings Only)
 
-```
+```text
 Phase 1: ✅ PASS
 Phase 2: ⚠️ WARN (opacity variants found)
 Suppression: ✅ PASS
@@ -136,7 +136,7 @@ Status Check: ✅ GREEN (doesn't block)
 
 ### 🔴 Red PR (Cannot Merge)
 
-```
+```text
 Phase 1: ❌ FAIL (hardcoded colors detected)
 OR
 Suppression: ❌ FAIL (invalid syntax)
@@ -160,13 +160,13 @@ Status Check: ❌ RED
 1. Go to **Settings** → **Branches**
 2. Click **Add Rule** or edit **main** branch protection
 3. Configure required status check:
-   ```
+   ```yaml
    ✅ Require status checks to pass
       └─ Search for "Design Token Validation"
       └─ Ensure it's checked
    ```
 4. Configure other requirements:
-   ```
+   ```yaml
    ✅ Require a pull request review before merging (1 required)
    ✅ Require branches to be up to date before merging
    ✅ Include administrators (optional, for forcing merges)

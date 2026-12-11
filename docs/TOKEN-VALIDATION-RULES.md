@@ -56,7 +56,7 @@ $color: $color-deepest-dark;
 
 /* ✅ VALID: Use RGB token (Phase 2+) */
 background: rgb(246 242 235 / 50%);
-```
+```text
 
 ### Invalid Usage
 ```scss
@@ -71,7 +71,7 @@ color: #000000;
 
 /* ❌ INVALID: Pure white (use --color-warm-cream) */
 background: #FFFFFF;
-```
+```text
 
 ### Forbidden Static Values
 
@@ -108,7 +108,7 @@ $padding: $spacing-xs;
 
 /* ✅ VALID: Use rem units (baseline spacing) */
 gap: 1rem;  /* 16px, maps to --spacing-md */
-```
+```text
 
 ### Invalid Usage
 ```scss
@@ -118,13 +118,13 @@ margin: 24px 8px;
 
 /* ❌ INVALID: Arbitrary units */
 gap: 20px;
-```
+```text
 
 ### Allowed Spacing Values
-```
+```text
 Tokens: xs (4px), sm (8px), md (16px), lg (24px), xl (32px), 2xl (48px), 3xl (64px)
 Conversion: 1px ≈ 0.0625rem, 16px = 1rem
-```
+```text
 
 ### Validation Rules
 
@@ -158,7 +158,7 @@ font-size: var(--font-size-lg);
 
 /* ✅ VALID: Use line-height variable */
 line-height: var(--line-height-tight);
-```
+```text
 
 ### Invalid Usage
 ```scss
@@ -170,7 +170,7 @@ font-size: 18px;
 
 /* ❌ INVALID: Arbitrary line-height */
 line-height: 1.6;
-```
+```text
 
 ### Validation Rules
 
@@ -210,7 +210,7 @@ box-shadow: var(--shadow-lg);
 box-shadow: 
   var(--shadow-sm),
   var(--shadow-inset);
-```
+```text
 
 ### Invalid Usage
 ```scss
@@ -219,7 +219,7 @@ box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 
 /* ❌ INVALID: Arbitrary blur/spread */
 box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.15);
-```
+```text
 
 ### Validation Rules
 
@@ -252,7 +252,7 @@ border-width: var(--border-width-default);
 /* ✅ VALID: Combined */
 border: var(--border-width-default) solid var(--color-deepest-dark);
 border-radius: var(--border-radius-lg);
-```
+```text
 
 ### Invalid Usage
 ```scss
@@ -261,7 +261,7 @@ border-radius: 8px;
 
 /* ❌ INVALID: Arbitrary width */
 border-width: 2px;
-```
+```text
 
 ### Validation Rules
 
@@ -290,7 +290,7 @@ border-width: 2px;
 z-index: var(--z-index-dropdown);
 z-index: var(--z-index-modal);
 z-index: var(--z-index-tooltip);
-```
+```text
 
 ### Invalid Usage
 ```scss
@@ -298,7 +298,7 @@ z-index: var(--z-index-tooltip);
 z-index: 10;
 z-index: 1000;
 z-index: 9999;
-```
+```text
 
 ### Validation Rules
 
@@ -321,7 +321,7 @@ z-index: 9999;
 /* ✅ VALID: Use animation variables */
 transition: color var(--animation-duration-fast) var(--animation-easing-ease-out);
 animation: fadeIn var(--animation-duration-normal) var(--animation-easing-ease-in-out);
-```
+```text
 
 ### Invalid Usage
 ```scss
@@ -330,7 +330,7 @@ transition: color 150ms ease-out;
 
 /* ❌ INVALID: Arbitrary easing */
 animation: fadeIn 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
-```
+```text
 
 ### Validation Rules
 
@@ -387,7 +387,7 @@ background: #00FF00;
   background: #004E89;
 }
 /* @token-exception-end */
-```
+```text
 
 ---
 
@@ -409,7 +409,7 @@ const padding = 'var(--spacing-md)';
 // ❌ INVALID
 const bgColor = '#F6F2EB';
 const padding = '16px';
-```
+```text
 
 ### JSON Files (Figma tokens, theme.json)
 ```json
@@ -421,7 +421,7 @@ const padding = '16px';
     }
   }
 }
-```
+```text
 
 ---
 
@@ -495,7 +495,7 @@ Each contract specifies:
 
 ### Enforcement Architecture
 
-```
+```text
 Pre-Commit Hook (Phase 1)
 ├── Scan staged files
 ├── Detect forbidden values
@@ -514,7 +514,7 @@ Audit Script (Phase 2–3)
 ├── Track exception approvals
 ├── Generate compliance reports
 └── Alert on expiring exceptions
-```
+```text
 
 ### Token Categories Covered
 

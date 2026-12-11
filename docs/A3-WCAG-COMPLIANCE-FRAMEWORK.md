@@ -38,13 +38,13 @@ WCAG 2.2 Level AA compliance is mandatory for all color tokens. Level AAA is rec
 ### Contrast Calculation
 
 Luminance formula (sRGB):
-```
+```text
 L = 0.2126 * R + 0.7152 * G + 0.0722 * B
 (where R, G, B are normalized 0–1)
 
 Contrast Ratio = (L1 + 0.05) / (L2 + 0.05)
 (where L1 is lighter color, L2 is darker)
-```
+```text
 
 ### Color Token Contrast Matrix
 
@@ -95,7 +95,7 @@ background: rgb(246 242 235);  /* warm-cream */
 /* ❌ INVALID: Low contrast pair */
 color: rgb(255 206 0);  /* accent-yellow on warm-cream: 1.3:1 ✗ */
 background: rgb(246 242 235);
-```
+```text
 
 **JavaScript/TypeScript:**
 ```typescript
@@ -105,7 +105,7 @@ const textColor = tokens.color.deepestDark;  // 18.5:1 on warm-cream ✅
 
 /* ❌ INVALID: Hardcoded color without token */
 const textColor = '#FFB800';  // Unknown contrast ratio
-```
+```text
 
 ---
 
@@ -119,14 +119,14 @@ const textColor = '#FFB800';  // Unknown contrast ratio
 - Reciprocal linking required
 
 **Rule 2: Pairing naming convention**
-```
+```text
 Light theme: --color-{semantic}-light
 Dark theme: --color-{semantic}-dark
 
 Examples:
 --color-link-light: rgb(0 102 204)   /* 8.2:1 on white ✅ */
 --color-link-dark: rgb(102 204 255)  /* 5.1:1 on black ✅ */
-```
+```text
 
 **Rule 3: Both must meet minimum contrast**
 - Light theme variant must pass on light background (white/cream)
@@ -156,17 +156,17 @@ function getThemeColor(tokenName, theme = 'light') {
 
 // Theme-aware CSS variable
 var(--color-{name}-{theme})  // falls back to var(--color-{name})
-```
+```text
 
 ### Coverage Validation
 
 **Coverage Report Query:**
 ```bash
 npm run audit:wcag -- --theme-coverage
-```
+```text
 
 **Expected Output:**
-```
+```text
 Light/Dark Theme Coverage Report
 ═════════════════════════════════════
 Total Tokens: 35 color tokens
@@ -175,7 +175,7 @@ Partial Coverage: 0
 Not Covered: 0
 
 ✅ All 180+ tokens have light/dark variants
-```
+```text
 
 ---
 
@@ -208,12 +208,12 @@ Not Covered: 0
     "exceptions_reviewed": 2
   }
 }
-```
+```text
 
 ### Report Sections
 
 **1. Executive Summary**
-```
+```text
 WCAG 2.2 Compliance Report — Design System v2.0
 ═════════════════════════════════════════════════
 
@@ -226,7 +226,7 @@ Status: ✅ COMPLIANT with WCAG AA
 
 Action Items: 2 tokens need optimization
             (see "Below Standard" section)
-```
+```text
 
 **2. Compliance Details**
 
@@ -271,11 +271,11 @@ Action Items: 2 tokens need optimization
 
 **5. Trend Analysis (Last 3 Cycles)**
 
-```
+```text
 Cycle 1 (Oct 2026):  AA: 85.0% | AAA: 72.1%
 Cycle 2 (Nov 2026):  AA: 88.3% | AAA: 75.5%
 Cycle 3 (Dec 2026):  AA: 91.7% | AAA: 78.9%  ✅ Trend: Improving
-```
+```text
 
 ---
 
@@ -291,7 +291,7 @@ Cycle 3 (Dec 2026):  AA: 91.7% | AAA: 78.9%  ✅ Trend: Improving
 **Validation command:**
 ```bash
 npm run validate:wcag -- --phase 1 --file src/styles/phase1-remediation.scss
-```
+```text
 
 ### Phase 2 (Approval-Based)
 
@@ -307,7 +307,7 @@ npm run validate:wcag -- --phase 1 --file src/styles/phase1-remediation.scss
 # Opacity: 10.3:1 ✅ AA
 
 npm run validate:wcag -- --phase 2 --opacity-variants
-```
+```text
 
 ### Phase 3 (Logged)
 
@@ -319,7 +319,7 @@ npm run validate:wcag -- --phase 2 --opacity-variants
 **Validation:**
 ```bash
 npm run validate:wcag -- --phase 3 --exceptions-only
-```
+```text
 
 ---
 
@@ -332,7 +332,7 @@ npm run validate:wcag -- --phase 3 --exceptions-only
 # Checks: All changed color values pass ≥4.5:1 on intended background
 # Blocks: If violations found
 # Output: File:line:col: Insufficient contrast (3.1:1 on white, need 4.5:1)
-```
+```text
 
 ### CI/CD Pipeline
 
@@ -343,7 +343,7 @@ npm run validate:wcag -- --all-files --report
 # Generates HTML report: ./.wcag-reports/compliance-{date}.html
 # Posts to PR comment if violations found
 # Blocks merge if below AA threshold
-```
+```text
 
 ### Audit Script
 
@@ -355,7 +355,7 @@ npm run audit:wcag -- --trend --light-dark-coverage --exceptions
 # - Light/dark coverage matrix
 # - Exception audit log
 # - Recommended actions
-```
+```text
 
 ---
 
@@ -371,7 +371,7 @@ npm run query:wcag -- --level aaa
 # --color-deepest-dark: 18.5:1 ✅ AAA
 # --color-warm-brown: 5.6:1 ✅ AAA
 # ... (142 total)
-```
+```text
 
 ### Find Tokens Below Standard
 
@@ -381,7 +381,7 @@ npm run query:wcag -- --below-standard
 # Output:
 # --color-accent-yellow: 1.3:1 ⚠️ Below AA on warm-cream
 # (Recommendation: Use dark variant or decorative-only)
-```
+```text
 
 ### Light/Dark Coverage Check
 
@@ -392,7 +392,7 @@ npm run query:wcag -- --coverage light-dark
 # Light theme variants: 180/180 (100%) ✅
 # Dark theme variants: 180/180 (100%) ✅
 # All variants compliant: 180/180 (100%) ✅
-```
+```text
 
 ---
 
@@ -404,7 +404,7 @@ npm run query:wcag -- --coverage light-dark
 ```scss
 color: var(--color-deepest-dark);       /* 18.5:1 ✅ */
 background: var(--color-warm-cream);    /* AAA on light */
-```
+```text
 
 ✅ **Pair theme variants with media queries**
 ```scss
@@ -414,7 +414,7 @@ background: var(--color-warm-cream);    /* AAA on light */
 @media (prefers-color-scheme: dark) {
   color: var(--color-text-dark);        /* 15.0:1 on black ✅ */
 }
-```
+```text
 
 ✅ **Document exceptions with reason**
 ```json
@@ -425,12 +425,12 @@ background: var(--color-warm-cream);    /* AAA on light */
   "reason": "Decorative Easter egg, not text",
   "usage_context": "Icon glow only"
 }
-```
+```text
 
 ✅ **Validate before shipping**
 ```bash
 npm run validate:wcag -- --all-files --fail-on-warnings
-```
+```text
 
 ### DON'T
 
@@ -439,26 +439,26 @@ npm run validate:wcag -- --all-files --fail-on-warnings
 /* ❌ INVALID: 1.3:1 on warm-cream below AA */
 color: var(--color-accent-yellow);
 background: var(--color-warm-cream);
-```
+```text
 
 ❌ **Don't hardcode contrast-sensitive colors**
 ```scss
 /* ❌ INVALID: Unknown contrast */
 color: #FFD700;
 background: #F6F2EB;
-```
+```text
 
 ❌ **Don't forget light/dark variants**
 ```scss
 /* ❌ INVALID: Light theme only */
 --color-link: rgb(0 102 204);  /* No dark variant */
-```
+```text
 
 ❌ **Don't ignore warnings in Phase 1**
 ```bash
 # Phase 1 is STRICT—no exceptions allowed
 # If contrast too low, adjust color or background
-```
+```text
 
 ---
 
