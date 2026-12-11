@@ -87,6 +87,166 @@ work in this session
 
 ---
 
+## 🔄 Maintaining CATALOG.md — Future Sessions
+
+### Quick Start: Create New Chat with Master Prompt
+
+**When:** Monthly (1st of each month), after spec phase completion, or before Q planning  
+**Where:** New Claude Code session at [claude.ai](https://claude.ai)  
+**Time:** ~2 hours for full audit; 30 min for incremental updates
+
+#### Step 1: Create New Chat with Full Master Prompt
+
+1. Open **New Chat** at [claude.ai/code](https://claude.ai/code)
+2. **Paste the entire prompt below** into the message box
+3. Press **Send** — the new session inherits full context and runs the audit
+
+#### Master Prompt for CATALOG.md Refresh
+
+```markdown
+# Task: Refresh CATALOG.md Specification Status — Monthly Audit
+
+## Context
+Single source of truth for all 19 specifications needs quarterly/monthly refresh.
+Previous audit: `.github/specs/CATALOG.md` (Dec 10, 2026).
+
+## Branch & PR Strategy
+- **Branch name:** `docs/spec-catalog-monthly-refresh` (or add date: `docs/spec-catalog-refresh-2027-01`)
+- **PR title:** Chore: Update CATALOG.md spec status (monthly refresh)
+- **Target:** main
+
+## Phase 1: Status Analysis (Using `/speckit-analyze`)
+
+Run `/speckit-analyze` on each spec folder to extract:
+1. **Status** (Planned, In Progress, Complete, Blocked)
+2. **% complete** (task count: X/Y from tasks.md)
+3. **Dependencies** (what blocks, what this blocks)
+4. **Parallelization** (can run with which other specs)
+5. **Next actionable step** (what happens next)
+
+**Specs to analyze (priority order):**
+- Active specs with recent changes (from git log)
+- Specs marked "Blocked" or ">60 days since last update"
+- Specs with new phases or decisions since last refresh
+- All remaining specs (cycle through every ~3 months)
+
+## Phase 2: CATALOG.md Refresh
+
+Update `.github/specs/CATALOG.md` with:
+
+1. **Status Matrix** — Refresh rows for changed specs only
+   - Update: Status, % Complete, Phase, Dependencies
+   - Identify new parallelization opportunities
+   
+2. **Recommended Next Actions** — Priority 1–3
+   - What 3 specs should start this cycle
+   - What's blocked and why
+   - Timeline for Q1 2027 alignment
+
+3. **Last Updated Timestamp** — `<!-- Updated: 2027-01-XX -->`
+
+## Phase 3: Validation & Commit
+
+- Verify no broken links in CATALOG.md
+- Confirm all spec folders referenced exist
+- Run `npm run validate:branch-name -- --branch docs/spec-catalog-monthly-refresh`
+- Commit: `git commit -m "chore: update CATALOG.md spec status (monthly refresh)"`
+- Create draft PR (do not merge unless all checks pass)
+
+## Success Criteria
+
+- ✅ All active specs analyzed with `/speckit-analyze`
+- ✅ CATALOG.md rows updated with fresh status/% complete
+- ✅ Dependencies and parallelization reviewed
+- ✅ Next actions identified for 3 priority specs
+- ✅ No broken links or missing specs
+- ✅ Branch validated before push
+- ✅ PR ready for review
+
+## Additional Notes
+- **For incremental updates:** Only analyze specs with recent changes (check git log)
+- **For annual deep audit (Jan 1):** Run full analysis on all 19 specs
+- **If duplicates found:** Flag in "Recommended Next Actions" for consolidation
+```
+
+#### Step 2: Monitor the Session
+
+The new session will:
+1. ✅ Analyze each spec with `/speckit-analyze`
+2. ✅ Rebuild CATALOG.md status matrix
+3. ✅ Identify blockers and parallelization opportunities
+4. ✅ Create PR #XXX ready for review
+5. ✅ Notify you when complete
+
+---
+
+### Monthly Maintenance Workflow
+
+**Timeline:** 1st of each month (or trigger on demand)
+
+```bash
+# Every month on day 1 at 09:00 UTC:
+# 1. Create new chat with Master Prompt (above)
+# 2. Session runs full analysis (2 hours)
+# 3. PR created: docs/spec-catalog-monthly-refresh → main
+# 4. Review and merge (5 min)
+```
+
+**Typical monthly rhythm:**
+- **Week 1:** Refresh CATALOG.md (1st of month)
+- **Week 2–4:** Execute work from "Recommended Next Actions"
+- **End of month:** Prep next month's priority specs
+
+---
+
+### For Incremental Updates (Between Monthly Cycles)
+
+When a spec phase completes or a decision locks **between months**, run a quick update:
+
+**Quick 30-min Update Template:**
+
+```markdown
+# Task: Incremental CATALOG.md Update — Spec Phase Change
+
+## Changed Spec(s)
+- Spec 008: Phase 1 → Phase 2 (hex replacements starting)
+- Spec 010: Completed → Archive
+
+## Branch
+- **Name:** `docs/spec-catalog-update-spec-008-phase-2`
+- **PR title:** Chore: Update CATALOG.md — Spec 008 Phase 2 start
+
+## Steps
+1. Run `/speckit-analyze .github/specs/008-css-migration-phase2`
+2. Update CATALOG.md row: Status, % Complete, Phase, Next Step
+3. Review dependencies: Does this unblock Spec 005?
+4. Commit: `git commit -m "chore: update CATALOG.md — Spec 008 to Phase 2"`
+5. Create PR (auto-merge OK if all checks pass)
+
+## Success
+- ✅ Spec 008 row updated
+- ✅ Blocking dependencies reviewed
+- ✅ No other changes to CATALOG.md
+```
+
+---
+
+### Catalog Ownership & Permissions
+
+| Role | Responsibility |
+|------|-----------------|
+| **Owner** | Ash Shaw (ashley@lightspeedwp.agency) — approved decisions, breaking changes |
+| **Maintainers** | Any agent/developer working on specs — incremental updates, monthly refresh |
+| **Readers** | Everyone — reference-only, no permissions needed |
+
+**When You Need Owner Approval:**
+- Major restructuring of CATALOG.md layout
+- Retiring 3+ duplicate specs
+- Changing file organization rules
+- Amending DECISIONS-ROADMAP.md
+
+---
+
 ## Shared custom skills and roles
 
 Custom skills in `.claude/skills/` link to `.agents/skills/`. Native agent
