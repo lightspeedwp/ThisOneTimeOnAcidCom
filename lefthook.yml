@@ -42,6 +42,39 @@ pre-commit:
       skip:
         - merge
         - rebase
+    validate-tokens-phase1:
+      glob: '{src/**/*.{css,scss},src/**/*.{ts,tsx,js,jsx}}'
+      run: npm run validate:tokens:phase1 -- --staged
+      fail_text: |
+        ❌ Spec 011 Phase 1 Validation Failed
+        Hardcoded color values detected in Phase 1 files.
+        Replace with design tokens from: npm run validate:tokens:phase1:file <path>
+        See docs/A2.3-SUPPRESSION-SYNTAX.md for suppression syntax.
+      skip:
+        - merge
+        - rebase
+    validate-tokens-phase2:
+      glob: '{src/**/*.{css,scss},src/**/*.{ts,tsx,js,jsx}}'
+      run: npm run validate:tokens:phase2 -- --staged
+      fail_text: |
+        ⚠️  Spec 011 Phase 2 Validation Warnings
+        Opacity variants detected without exceptions.
+        Review with: npm run validate:tokens:phase2:file <path>
+        These are warnings and will not block your commit.
+      skip:
+        - merge
+        - rebase
+    validate-suppression-syntax:
+      glob: '{src/**/*.{css,scss},src/**/*.{ts,tsx,js,jsx}}'
+      run: npm run validate:suppression-syntax -- --staged
+      fail_text: |
+        ❌ Spec 011 Suppression Syntax Validation Failed
+        Exception suppressions are invalid or improperly documented.
+        Review with: npm run validate:suppression-syntax:file <path>
+        See docs/A2.3-SUPPRESSION-SYNTAX.md for format guidelines.
+      skip:
+        - merge
+        - rebase
 
 # Pre-push: validate branch naming and build verification before pushing to remote
 # Logs errors without blocking push to allow Figma Make and automation to proceed

@@ -24,7 +24,7 @@ This plan breaks down Spec 011 into 4 phases spanning 4 weeks:
 
 ## Phase Overview & Dependencies
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │ Phase A: Schema Design (Week 1) [DEC 11-15]                │
 │ - tokens.schema.json                                        │
@@ -482,7 +482,7 @@ This plan breaks down Spec 011 into 4 phases spanning 4 weeks:
 ## Critical Path & Dependencies
 
 **Critical Path (Blocks everything):**
-```
+```text
 Phase A (5 days) → Phase B (5 days) → Phase C (5 days) → Phase D (10 days)
                  ↓                  ↓                  ↓
            Validator Ready    Pre-commit Ready    CI/CD Ready

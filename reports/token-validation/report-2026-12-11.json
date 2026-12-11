@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-12-11T06:41:41.408Z",
+  "summary": {
+    "totalChecks": 3,
+    "phase1Status": "pass",
+    "phase2Status": "pass",
+    "phase3Status": "pass",
+    "overallStatus": "pass",
+    "phase1Violations": 0,
+    "phase2Warnings": 0,
+    "phase3Findings": 0,
+    "coveragePercentage": 100
+  },
+  "phases": {
+    "phase1": {
+      "name": "Phase 1: Strict Color Enforcement",
+      "description": "Detects hardcoded colors - blocks merge if violations found",
+      "status": "pass",
+      "violations": []
+    },
+    "phase2": {
+      "name": "Phase 2: Opacity Variant Tracking",
+      "description": "Checks opacity variants have valid exceptions - warnings only",
+      "status": "pass",
+      "warnings": []
+    },
+    "phase3": {
+      "name": "Phase 3: Decorative Color Logging",
+      "description": "Tracks decorative out-of-system colors",
+      "status": "pass",
+      "findings": []
+    }
+  },
+  "recommendations": []
+}
