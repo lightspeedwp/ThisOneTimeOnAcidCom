@@ -101,6 +101,9 @@ test-results/
 .claude/settings.local.json
 .claude/*.local.json
 
+# Claude Code session notes (local debugging only, not shared)
+.claude/notes/
+
 # Empty install subfolder (leftover from initial init)
 thisonetimeonacid/
 src/app/reports/comprehensive-hero-architecture/routing-fix-FINAL.md
