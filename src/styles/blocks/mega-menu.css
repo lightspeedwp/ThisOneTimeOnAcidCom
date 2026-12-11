@@ -528,7 +528,7 @@
 
 .mega-menu__view-all:hover {
   background: var(--color-neon-green);
-  color: #0F0F0F;
+  color: var(--color-deepest-dark);
   box-shadow: 0 0 12px var(--rgb-accent-yellow-30);
 }
 
@@ -539,7 +539,7 @@
 
 .mega-menu__view-all--blog:hover {
   background: var(--color-neon-pink);
-  color: #0F0F0F;
+  color: var(--color-deepest-dark);
   box-shadow: 0 0 12px var(--rgb-accent-pink-30);
 }
 
@@ -695,7 +695,7 @@
 
 .mega-menu__cat-link:hover .mega-menu__cat-count {
   background: var(--neon-accent, var(--color-neon-pink));
-  color: #0F0F0F;
+  color: var(--color-deepest-dark);
   box-shadow: 0 0 var(--spacing-sm) var(--neon-accent, var(--color-neon-pink));
 }
 

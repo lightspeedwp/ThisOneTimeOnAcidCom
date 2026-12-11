@@ -437,7 +437,7 @@
 }
 
 .dark .polaroid-inner {
-  background-color: #1a1a1a; /* Dark background for dark mode - FIXED from #f0f0f0 */
+  background-color: var(--color-deepest-dark); /* Dark background for dark mode - FIXED from #f0f0f0 */
 }
 
 .polaroid-inner img {
@@ -451,7 +451,7 @@
 .polaroid-inner figcaption {
   font-family: "Shadows Into Light", cursive, sans-serif; /* Fallback to sans if handwriting not loaded */
   text-align: center;
-  color: #333;
+  color: var(--color-deepest-dark);
   margin-top: 1.5rem;
   font-size: 1.25rem;
   transform: rotate(-1deg);

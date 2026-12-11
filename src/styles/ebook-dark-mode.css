@@ -12,7 +12,7 @@ html[data-theme="light"],
 html.light {
   --ebook-bg: var(--color-warm-cream);
   --ebook-bg-secondary: #f9fafb;
-  --ebook-text: #000;
+  --ebook-text: var(--color-deepest-dark);
   --ebook-text-secondary: #2d3748;
   --ebook-text-muted: #718096;
   --ebook-border: #e2e8f0;
@@ -66,7 +66,7 @@ html.dark {
   html:not([data-theme="dark"]) {
     --ebook-bg: var(--color-warm-cream);
     --ebook-bg-secondary: #f9fafb;
-    --ebook-text: #000;
+    --ebook-text: var(--color-deepest-dark);
     --ebook-text-secondary: #2d3748;
     --ebook-text-muted: #718096;
     --ebook-border: #e2e8f0;

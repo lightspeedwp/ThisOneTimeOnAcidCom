@@ -397,7 +397,7 @@
 
 /* ── POLAROID — DARK MODE ── */
 .dark .polaroid {
-  background: #1a1a1a;
+  background: var(--color-deepest-dark);
   border-color: var(--rgb-warm-cream-4);
   box-shadow:
     0 2px 12px rgb(11 11 16 / 35%),

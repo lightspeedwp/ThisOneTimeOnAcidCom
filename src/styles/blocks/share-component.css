@@ -205,8 +205,8 @@
   filter: brightness(1.1);
 }
 
-.share-component__btn-icon--x { background-color: #000; }
-.dark .share-component__btn-icon--x { background-color: var(--color-warm-cream); color: #000; }
+.share-component__btn-icon--x { background-color: var(--color-deepest-dark); }
+.dark .share-component__btn-icon--x { background-color: var(--color-warm-cream); color: var(--color-deepest-dark); }
 
 .share-component__btn-icon--facebook { background-color: #1877F2; }
 .share-component__btn-icon--instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
@@ -226,7 +226,7 @@
 
 .share-component__btn-icon--success {
   background-color: var(--color-neon-green);
-  color: #000;
+  color: var(--color-deepest-dark);
 }
 
 .share-component__social-icon {

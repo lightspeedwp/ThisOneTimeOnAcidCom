@@ -29,7 +29,7 @@ html.dark .header {
   }
 
   50% {
-    color: #39FF14;
+    color: var(--color-neon-green);
     text-shadow: 
       0 0 10px rgb(57 255 20 / 80%),
       0 0 20px rgb(57 255 20 / 60%),
@@ -82,7 +82,7 @@ body.dark .header__nav-link {
 
 .dark .header__nav-link:hover,
 body.dark .header__nav-link:hover {
-  color: #FF10F0 !important;
+  color: var(--color-neon-purple) !important;
 }
 
 .dark .header__burger-button,
@@ -158,7 +158,7 @@ body.dark .hero p {
 .dark .hero .eyebrow,
 body.dark .section .eyebrow,
 body.dark .hero .eyebrow {
-  color: #FF10F0;
+  color: var(--color-neon-purple);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -180,7 +180,7 @@ body.dark .hero .card {
 body.dark .section .card:hover,
 body.dark .hero .card:hover {
   background-color: var(--rgb-atomic-black-95);
-  border-color: #FF10F0;
+  border-color: var(--color-neon-purple);
   box-shadow: 
     0 var(--spacing-sm) var(--spacing-lg) var(--rgb-deepest-dark-60),
     0 0 30px var(--rgb-accent-pink-40),
@@ -215,7 +215,7 @@ body.dark .section .tag {
 
 .dark .section .tag:hover,
 body.dark .section .tag:hover {
-  border-color: #FF10F0;
+  border-color: var(--color-neon-purple);
   box-shadow: 0 0 10px var(--rgb-accent-pink-30);
 }
 
@@ -282,7 +282,7 @@ body.dark .book-cover__author {
 
 .dark .text-neon-rainbow,
 body.dark .text-neon-rainbow {
-  background: linear-gradient(90deg, #FF10F0 0%, #F4FF3C 50%, #00D4FF 100%);
+  background: linear-gradient(90deg, var(--color-neon-purple) 0%, #F4FF3C 50%, #00D4FF 100%);
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
@@ -293,7 +293,7 @@ body.dark .text-neon-rainbow {
 
 .dark .text-neon-pink,
 body.dark .text-neon-pink {
-  color: #FF10F0 !important;
+  color: var(--color-neon-purple) !important;
   text-shadow: 0 0 20px var(--rgb-accent-pink-50);
 }
 
@@ -303,7 +303,7 @@ body.dark .text-neon-pink {
 
 .dark .button--primary,
 body.dark .button--primary {
-  background: linear-gradient(135deg, #FF10F0 0%, #8A63FF 100%);
+  background: linear-gradient(135deg, var(--color-neon-purple) 0%, #8A63FF 100%);
   color: white;
   border: none;
   box-shadow: 0 var(--spacing-xs) var(--spacing-md) var(--rgb-accent-pink-30);
@@ -326,8 +326,8 @@ body.dark .button--secondary {
 .dark .button--secondary:hover,
 body.dark .button--secondary:hover {
   background: var(--rgb-accent-pink-10);
-  border-color: #FF10F0;
-  color: #FF10F0;
+  border-color: var(--color-neon-purple);
+  color: var(--color-neon-purple);
   box-shadow: 0 0 20px var(--rgb-accent-pink-30);
 }
 
@@ -363,7 +363,7 @@ body.dark .form__textarea::placeholder {
 body.dark .form__input:focus,
 body.dark .form__textarea:focus {
   outline: none !important;
-  border-color: #FF10F0 !important;
+  border-color: var(--color-neon-purple) !important;
   box-shadow: 0 0 20px var(--rgb-accent-pink-40) !important;
   background-color: var(--rgb-atomic-black-80) !important;
 }
@@ -389,7 +389,7 @@ body.dark .card {
 .dark .card:hover,
 body.dark .card:hover {
   transform: translateY(-5px);
-  border-color: #FF10F0 !important;
+  border-color: var(--color-neon-purple) !important;
   box-shadow: 
     0 10px 30px var(--rgb-deepest-dark-50),
     0 0 25px var(--rgb-accent-pink-40) !important;
@@ -450,13 +450,13 @@ body.dark a {
 
 .dark a:hover,
 body.dark a:hover {
-  color: #FF10F0;
+  color: var(--color-neon-purple);
   text-shadow: 0 0 10px var(--rgb-accent-pink-50);
 }
 
 .dark a:focus-visible,
 body.dark a:focus-visible {
-  outline: 2px solid #FF10F0;
+  outline: 2px solid var(--color-neon-purple);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -467,7 +467,7 @@ body.dark a:focus-visible {
 
 .dark .button--primary,
 body.dark .button--primary {
-  background: linear-gradient(135deg, #FF10F0 0%, #BE00FE 100%) !important;
+  background: linear-gradient(135deg, var(--color-neon-purple) 0%, #BE00FE 100%) !important;
   color: var(--color-warm-cream) !important;
   border: 1px solid var(--rgb-accent-pink-30);
   box-shadow: 
@@ -483,7 +483,7 @@ body.dark .button--primary:hover {
     0 6px 25px var(--rgb-accent-pink-50),
     0 0 25px var(--rgb-accent-pink-40) !important;
   transform: translateY(-3px) !important;
-  border-color: #FF10F0;
+  border-color: var(--color-neon-purple);
 }
 
 .dark .button--secondary,
@@ -561,7 +561,7 @@ body.dark .tag,
 body.dark .badge {
   background-color: var(--rgb-accent-pink-10) !important;
   border: 1px solid var(--rgb-accent-pink-30) !important;
-  color: #FF10F0 !important;
+  color: var(--color-neon-purple) !important;
   padding: var(--spacing-xs) 12px;
   border-radius: 20px;
   font-size: 12px;
@@ -575,7 +575,7 @@ body.dark .badge {
 body.dark .tag:hover,
 body.dark .badge:hover {
   background-color: var(--rgb-accent-pink-20) !important;
-  border-color: #FF10F0 !important;
+  border-color: var(--color-neon-purple) !important;
   box-shadow: 0 0 12px var(--rgb-accent-pink-30);
 }
 
@@ -603,7 +603,7 @@ body.dark .tag--green,
 body.dark .badge--green {
   background-color: var(--rgb-accent-yellow-10) !important;
   border-color: var(--rgb-accent-yellow-30) !important;
-  color: #39FF14 !important;
+  color: var(--color-neon-green) !important;
 }
 
 .dark .tag--green:hover,
@@ -611,7 +611,7 @@ body.dark .badge--green {
 body.dark .tag--green:hover,
 body.dark .badge--green:hover {
   background-color: rgb(57 255 20 / 20%) !important;
-  border-color: #39FF14 !important;
+  border-color: var(--color-neon-green) !important;
   box-shadow: 0 0 12px var(--rgb-accent-yellow-30);
 }
 
@@ -651,7 +651,7 @@ body.dark code,
 body.dark pre {
   background-color: var(--rgb-deepest-dark-50) !important;
   border: 1px solid rgb(57 255 20 / 20%) !important;
-  color: #39FF14 !important;
+  color: var(--color-neon-green) !important;
   font-family: 'Space Mono', 'Courier New', monospace;
   padding: 2px 6px;
   border-radius: 3px;
@@ -677,7 +677,7 @@ body.dark pre code {
 
 .dark blockquote,
 body.dark blockquote {
-  border-left: 3px solid #FF10F0 !important;
+  border-left: 3px solid var(--color-neon-purple) !important;
   padding-left: 20px;
   margin-left: 0;
   color: var(--color-warm-tan) !important;
@@ -698,7 +698,7 @@ body.dark blockquote p {
 
 .dark ul li::marker,
 body.dark ul li::marker {
-  color: #FF10F0;
+  color: var(--color-neon-purple);
 }
 
 .dark ol li::marker,
@@ -721,7 +721,7 @@ body.dark table {
 .dark th,
 body.dark th {
   background-color: var(--rgb-accent-pink-10) !important;
-  color: #FF10F0 !important;
+  color: var(--color-neon-purple) !important;
   padding: 12px;
   text-align: left;
   border-bottom: 2px solid var(--rgb-accent-pink-30);
@@ -778,7 +778,7 @@ body.dark ::-webkit-scrollbar-track {
 
 .dark ::-webkit-scrollbar-thumb,
 body.dark ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #FF10F0 0%, #BE00FE 100%);
+  background: linear-gradient(180deg, var(--color-neon-purple) 0%, #BE00FE 100%);
   border-radius: 5px;
   border: 2px solid var(--rgb-atomic-black-50);
 }
@@ -808,7 +808,7 @@ body.dark .mobile-menu__nav-link {
 .dark .mobile-menu__nav-link[aria-current="page"],
 body.dark .mobile-menu__nav-link:hover,
 body.dark .mobile-menu__nav-link[aria-current="page"] {
-  color: #FF10F0 !important;
+  color: var(--color-neon-purple) !important;
   text-shadow: 0 0 15px var(--rgb-accent-pink-50);
 }
 
@@ -828,7 +828,7 @@ body.dark .mobile-menu__email-link:focus-visible {
 /* Mobile menu orbs - neon pink/yellow/green */
 .dark .mobile-menu__orb--1,
 body.dark .mobile-menu__orb--1 {
-  background: #FF10F0 !important;
+  background: var(--color-neon-purple) !important;
   opacity: 0.15;
 }
 
@@ -840,7 +840,7 @@ body.dark .mobile-menu__orb--2 {
 
 .dark .mobile-menu__orb--3,
 body.dark .mobile-menu__orb--3 {
-  background: #39FF14 !important;
+  background: var(--color-neon-green) !important;
   opacity: 0.1;
 }
 
@@ -866,7 +866,7 @@ body.dark .footer__link-btn {
 
 .dark .footer__link-btn:hover,
 body.dark .footer__link-btn:hover {
-  color: #FF10F0 !important;
+  color: var(--color-neon-purple) !important;
 }
 
 .dark .footer__legal-link,
@@ -886,5 +886,5 @@ body.dark .footer__copy-link {
 
 .dark .footer__copy-link:hover,
 body.dark .footer__copy-link:hover {
-  color: #39FF14 !important;
+  color: var(--color-neon-green) !important;
 }

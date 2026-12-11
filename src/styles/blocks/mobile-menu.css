@@ -19,7 +19,7 @@
   position: fixed;
   inset: 0;
   z-index: 900; /* Below header (1000) but above content */
-  background-color: #0F0F0F; /* Atomic black */
+  background-color: var(--color-deepest-dark); /* Atomic black */
   display: none; /* Hidden by default */
   flex-direction: column;
   justify-content: center; /* CENTER instead of flex-start */
@@ -29,7 +29,7 @@
   -webkit-overflow-scrolling: touch;
   
   /* Neon border glow */
-  border: 3px solid #FF10F0; /* Neon pink border */
+  border: 3px solid var(--color-neon-purple); /* Neon pink border */
   box-shadow: 
     inset 0 0 80px var(--rgb-accent-pink-10),
     0 0 30px var(--rgb-accent-pink-40);
@@ -258,13 +258,13 @@
 /* Hover state — INTENSE */
 .mobile-menu__nav-link:hover {
   background: var(--rgb-accent-pink-8);
-  color: #FF10F0; /* Neon pink */
+  color: var(--color-neon-purple); /* Neon pink */
   padding-left: 6rem; /* SHIFT RIGHT */
   text-shadow: 
     0 0 20px rgb(255 16 240 / 80%),
     0 0 40px var(--rgb-accent-pink-40),
     0 0 60px var(--rgb-accent-pink-20);
-  box-shadow: inset var(--spacing-xs) 0 0 #FF10F0; /* Left neon bar */
+  box-shadow: inset var(--spacing-xs) 0 0 var(--color-neon-purple); /* Left neon bar */
 }
 
 /* Show arrow on hover */

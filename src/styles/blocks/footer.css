@@ -223,12 +223,12 @@
 }
 
 .footer__nav-link--dev-tools:hover {
-  color: #39FF14;
+  color: var(--color-neon-green);
   background-color: var(--rgb-accent-yellow-6);
 }
 
 .dark .footer__nav-link--dev-tools:hover {
-  color: #39FF14;
+  color: var(--color-neon-green);
   background-color: var(--rgb-accent-yellow-10);
 }
 

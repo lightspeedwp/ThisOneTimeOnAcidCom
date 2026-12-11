@@ -19,9 +19,9 @@
   /* Atomic black transparency */
   background-color: var(--rgb-atomic-black-70); 
 
-  /* Fallback if variable works with rgba, but it's hex so hardcoding rgba relative to #0F0F0F is safer for transparency */
+  /* Fallback if variable works with rgba, but it's hex so hardcoding rgba relative to var(--color-deepest-dark) is safer for transparency */
 
-  /* #0F0F0F is 15, 15, 15 */
+  /* var(--color-deepest-dark) is 15, 15, 15 */
   border-bottom: 1px solid var(--rgb-warm-cream-5);
 }
 

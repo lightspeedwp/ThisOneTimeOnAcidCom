@@ -192,7 +192,7 @@
 /* Shared structural containers for all demo sub-components */
 .demo-section {
   padding: 2rem;
-  background-color: #0F0F0F;
+  background-color: var(--color-deepest-dark);
   border-radius: var(--spacing-sm);
 }
 
@@ -282,7 +282,7 @@
   border-radius: 6px;
   font-weight: 600;
   cursor: pointer;
-  color: #000;
+  color: var(--color-deepest-dark);
 }
 
 /* ── Demo Component Classes ── */

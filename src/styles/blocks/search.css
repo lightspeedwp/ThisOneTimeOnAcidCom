@@ -7,13 +7,13 @@
 /* ═══════════════════════════════════════════
    NEON COLOUR MAP (per content type)
    ═══════════════════════════════════════════
-   all       → pink   (#FF10F0)
+   all       → pink   (var(--color-neon-purple))
    page      → blue   (#0044FF)
    blog      → purple (#BE00FE)
-   portfolio → pink   (#FF10F0)
+   portfolio → pink   (var(--color-neon-purple))
    video     → orange (#FF6B00)
    podcast   → cyan   (#00F3FF)
-   event     → green  (#39FF14)
+   event     → green  (var(--color-neon-green))
    faq       → yellow (#FFE500)
    ═══════════════════════════════════════════ */
 
@@ -432,7 +432,7 @@
 }
 
 .search-tabs__tab--portfolio.search-tabs__tab--active::after {
-  background: linear-gradient(90deg, #FF10F0, #BE00FE);
+  background: linear-gradient(90deg, var(--color-neon-purple), #BE00FE);
 }
 
 .dark .search-tabs__tab--portfolio.search-tabs__tab--active {
@@ -440,7 +440,7 @@
 }
 
 .dark .search-tabs__tab--portfolio.search-tabs__tab--active::after {
-  background: linear-gradient(90deg, #FF10F0, #BE00FE);
+  background: linear-gradient(90deg, var(--color-neon-purple), #BE00FE);
   box-shadow: 0 0 12px var(--rgb-accent-pink-40);
 }
 

@@ -12,11 +12,11 @@
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 .six-cats-page {
-  --sc-accent: var(--neon-green, #39FF14);
+  --sc-accent: var(--neon-green, var(--color-neon-green));
   --sc-accent-alt: var(--neon-cyan, #00F0FF);
   --sc-card-bg: var(--rgb-warm-cream-4);
   --sc-card-border: var(--rgb-warm-cream-8);
-  --sc-memorial-accent: var(--neon-pink, #FF10F0);
+  --sc-memorial-accent: var(--neon-pink, var(--color-neon-purple));
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -39,7 +39,7 @@
 .six-cats-page__website-link:hover,
 .six-cats-page__website-link:focus-visible {
   background-color: var(--sc-accent);
-  color: var(--color-atomic-black, #0F0F0F);
+  color: var(--color-atomic-black, var(--color-deepest-dark));
 }
 
 .six-cats-page__link-icon {
@@ -430,7 +430,7 @@
   height: 2.5rem;
   border-radius: var(--radius-full, 999px);
   background: var(--sc-accent);
-  color: var(--color-atomic-black, #0F0F0F);
+  color: var(--color-atomic-black, var(--color-deepest-dark));
 }
 
 .six-cats-page__harvest-icon {

@@ -179,17 +179,17 @@
      ═══════════════════════════════════════════════ */
   
   /* Color Aliases */
-  --wp--preset--color--atomic-black: #0F0F0F;
+  --wp--preset--color--atomic-black: var(--color-deepest-dark);
   --wp--preset--color--dark-charcoal: #12121A;
   --wp--preset--color--dark-panel: #171722;
   --wp--preset--color--light-gray: #F0F0F0;
   --wp--preset--color--lighter-gray: #FAFAFA;
-  --wp--preset--color--neon-pink: #FF10F0;
+  --wp--preset--color--neon-pink: var(--color-neon-purple);
   --wp--preset--color--neon-yellow: #F4FF3C;
   --wp--preset--color--neon-blue: #1F51FF;
   --wp--preset--color--neon-magenta: #D4008C;
   --wp--preset--color--uv-violet: #8A63FF;
-  --wp--preset--color--neon-green: #39FF14;
+  --wp--preset--color--neon-green: var(--color-neon-green);
   --wp--preset--color--neon-cyan: #00F7FF;
   --wp--preset--color--neon-orange: #FF6B00;
   --wp--preset--color--neon-red: #FF3860;
@@ -208,9 +208,9 @@
   --wp--preset--color--neon-purple-text: #6B3FCC;
 
   /* Gradient Presets */
-  --wp--preset--gradient--cyberpunk: linear-gradient(135deg, #FF10F0 0%, #1F51FF 100%);
-  --wp--preset--gradient--hyperpop: linear-gradient(135deg, #FF10F0 0%, #F4FF3C 50%, #1F51FF 100%);
-  --wp--preset--gradient--toxic-lime: linear-gradient(135deg, #39FF14 0%, #00F7FF 100%);
+  --wp--preset--gradient--cyberpunk: linear-gradient(135deg, var(--color-neon-purple) 0%, #1F51FF 100%);
+  --wp--preset--gradient--hyperpop: linear-gradient(135deg, var(--color-neon-purple) 0%, #F4FF3C 50%, #1F51FF 100%);
+  --wp--preset--gradient--toxic-lime: linear-gradient(135deg, var(--color-neon-green) 0%, #00F7FF 100%);
   --wp--preset--gradient--solar-flare: linear-gradient(135deg, #FF7A00 0%, #F4FF3C 100%);
 
   /* Font Family Aliases */

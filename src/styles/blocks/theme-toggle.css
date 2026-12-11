@@ -21,7 +21,7 @@
   justify-content: center;
   border: 2px solid var(--color-neon-pink);  /* Neon pink border for visibility */
   background-color: var(--color-warm-cream);
-  color: #0F0F0F;  /* Dark text for contrast */
+  color: var(--color-deepest-dark);  /* Dark text for contrast */
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   overflow: hidden;
@@ -80,7 +80,7 @@
 
 /* Sun Icon (Light Mode) */
 .theme-toggle__icon--sun {
-  color: #0F0F0F;  /* Atomic black for maximum contrast on white */
+  color: var(--color-deepest-dark);  /* Atomic black for maximum contrast on white */
   filter: drop-shadow(0 0 2px var(--rgb-atomic-black-30));
 }
 

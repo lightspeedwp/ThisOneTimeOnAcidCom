@@ -334,7 +334,7 @@
 
 .music-btn--spotify {
   background-color: var(--spotify-accent);
-  color: #000;
+  color: var(--color-deepest-dark);
 }
 
 .music-btn--spotify:hover {

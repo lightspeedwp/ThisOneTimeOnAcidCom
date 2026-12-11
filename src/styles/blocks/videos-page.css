@@ -44,7 +44,7 @@
   position: relative;
   width: 100%;
   padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
-  background-color: #000;
+  background-color: var(--color-deepest-dark);
   border-radius: var(--radius-xl);
   overflow: hidden;
   box-shadow: 0 0 30px var(--rgb-accent-purple-30);
@@ -134,7 +134,7 @@
   aspect-ratio: 1 / 1;
   overflow: hidden;
   position: relative;
-  background-color: #000;
+  background-color: var(--color-deepest-dark);
 }
 
 .video-card__thumbnail {
@@ -293,7 +293,7 @@
 .video-modal-content {
   width: 100%;
   max-width: 1000px;
-  background-color: #000;
+  background-color: var(--color-deepest-dark);
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: 0 0 50px var(--rgb-accent-purple-50);
@@ -602,7 +602,7 @@
 
 .video-detail__category-link:hover {
   background: var(--color-neon-blue);
-  color: #000;
+  color: var(--color-deepest-dark);
   box-shadow: 0 0 15px rgb(0 243 255 / 40%);
 }
 
@@ -613,7 +613,7 @@
 
 .dark .video-detail__category-link:hover {
   background: var(--color-neon-blue);
-  color: #000;
+  color: var(--color-deepest-dark);
   box-shadow: 0 0 20px rgb(0 243 255 / 50%);
 }
 
