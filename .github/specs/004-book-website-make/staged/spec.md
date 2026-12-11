@@ -1,14 +1,19 @@
 # Feature Specification: Book website — staged Figma Make specification package
 
 | Field | Value |
+
 | -- | -- |
 | Package location | `.github/specs/004-book-website-make/staged/` (feature 004) |
+
 | Version | 1.0.0 |
 | Status | Draft — documentation only; implementation paused |
+
 | Last revised | 2026-11-12 (Asia/Bangkok) |
 | Inspected revision | Application source: `main` at `55079087373e6bc2c85e689aecde2815130b146b`. Documentation branch tip at save: `f5ef1ef`. Between these two, the relevant application paths differ only in comments in `RootLayout.tsx` and `SafetyWrapper.tsx`. |
+
 | Documentation branch | `docs/book-website-make-spec` |
 | Authority | Ash — design, editorial and publication authority |
+
 | Authority boundary | Saving this package authorises no implementation, Git operation by agents, publication or deployment |
 
 This package sits alongside the existing 004 files in the parent folder: `spec.md`, `plan.md`, `tasks.md`, `contracts/`, `exports/`, `references/` and the Gate 1 and Gate 2 records. It does not modify any of them.
@@ -70,7 +75,7 @@ Make's current source is the **editing target**. It is not automatically the app
 
 Superseded positions in `content/book/this-one-time-on-acid-brief.md` must not be restored. Those positions are: signup-unlocks-excerpts, automatic newsletter follow-up, pre-order promises, and Speaking/Events/Media navigation.
 
-## User Scenarios & Testing *(mandatory)*
+## User Scenarios & Testing _(mandatory)_
 
 ### User Story 1 — Verified source baseline (Priority: P1)
 
@@ -130,21 +135,27 @@ Visitors can discover the show, open one approved episode, play real audio and r
 - **Podcast data reaches search while routes are unregistered:** report the exposure in 03A; do not fix it outside the approved stage.
 - **Required verification cannot run:** end with `Blocked — do not commit yet`.
 
-## Requirements *(mandatory)*
+## Requirements _(mandatory)_
 
 ### Functional Requirements
 
 | ID | Requirement | Acceptance evidence | Source |
+
 | -- | -- | -- | -- |
 | BASE-01 | Identify current Make sources and revision limits. | File-equivalence table with explicit gaps. | 01 §3 |
+
 | BASE-02 | Use a specification-first, approval-gated sequence. | Requirements, plan and tasks are traceable; no automatic implementation. | 01 §3 |
 | NAV-01 | Remove deferred navigation exposure without deleting pages. | The exact entries are removed; retained routes are unchanged. | 01 §3; 03 v1.3.0; PRD REQ-010/AC-011 |
+
 | NAV-02 | Apply the recorded sitemap-card treatment. | Correct omissions/withholdings; the reading entry is preserved. | 01 §5; 03 v1.3.0 |
 | THEME-01 | Apply approved foundations through explicit mappings. | Source → token → consumer comparison. | 01 §3; 04; 05 |
+
 | THEME-02 | Preserve light support and saved-light preferences. | Approved switching/persistence contract and verification evidence. | 01 §3; 05 |
 | GUIDE-01 | Refine the existing nine-section style guide. | Route and anchors preserved; no duplicate surface. | 01 §3; 03; 04 |
+
 | POD-01 | Support an intentional one-episode experience. | Archive and detail work without invented additional episodes. | 01 §3; 02 WP-04 |
 | POD-02 | Use approved real audio and checked equivalent text. | Identified revisions, eligibility, rights and credits. | 01 §3 |
+
 | POD-03 | Provide truthful playback and recovery states. | Actual media-backed behaviour, or honest unavailability. | 01 §3 |
 | SAFE-01 | Preserve manual GitHub and release boundaries. | No automatic commit, push, publication or deployment. | 01 §2; PRD REQ-009 |
 
@@ -157,7 +168,7 @@ Visitors can discover the show, open one approved episode, play real audio and r
 - **Source:** a repository file or Make report with its version, revision and inspection extent.
 - **Check:** a proposed verification with a classification (static, calculated, runtime or deployment) and a result (Not run, passed, failed or accepted exception).
 
-## Success Criteria *(mandatory)*
+## Success Criteria _(mandatory)_
 
 ### Measurable Outcomes
 

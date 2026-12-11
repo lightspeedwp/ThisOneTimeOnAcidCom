@@ -20,7 +20,7 @@
 .pwa-install-prompt__overlay {
   position: absolute;
   inset: 0;
-  background: rgb(15 15 15 / 80%);
+  background: var(--rgb-atomic-black-80);
   backdrop-filter: blur(var(--spacing-xs));
   animation: fadeIn 0.3s ease-out;
 }
@@ -36,12 +36,12 @@
   max-width: 500px;
   width: 100%;
   box-shadow: 0 0 40px rgb(190 0 254 / 30%),
-              0 20px 60px rgb(0 0 0 / 50%);
+              0 20px 60px rgb(11 11 16 / 50%);
   animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .dark .pwa-install-prompt__container {
-  background: rgb(15 15 15 / 95%);
+  background: var(--rgb-atomic-black-95);
   border-color: var(--color-cyberpunk-purple);
 }
 

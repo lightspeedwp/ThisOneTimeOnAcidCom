@@ -91,7 +91,7 @@
 }
 
 .dark .portfolio-rich-text strong {
-  color: #fff;
+  color: var(--color-warm-cream);
   text-shadow: 0 0 var(--spacing-sm) rgb(0 255 0 / 25%);
 }
 
@@ -116,7 +116,7 @@
 }
 
 .dark .portfolio-rich-text h2 {
-  color: #fff;
+  color: var(--color-warm-cream);
   background: linear-gradient(to right, var(--color-neon-green), var(--color-neon-cyan));
   background-clip: text;
   -webkit-text-fill-color: transparent;

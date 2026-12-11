@@ -30,12 +30,16 @@
 <!-- markdownlint-disable MD060 -->
 
 | Old Path                                             | New Path                                                                               | File                      | Status      |
+
 | ---------------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------- | ----------- |
 | `content/book/01-book-website-specification.md`      | `.github/specs/004-book-website-make/references/01-book-website-specification.md`      | Master execution contract | ✅ Migrated |
+
 | `content/book/02-companion-session-plan.md`          | `.github/specs/004-book-website-make/references/02-companion-session-plan.md`          | Companion session plan    | ✅ Migrated |
 | `content/book/03-author-decisions-launch-scope.md`   | `.github/specs/004-book-website-make/references/03-author-decisions-launch-scope.md`   | Author decisions & scope  | ✅ Migrated |
+
 | `content/book/04-design-brief.md`                    | `.github/specs/004-book-website-make/references/04-design-brief.md`                    | Design brief              | ✅ Migrated |
 | `content/book/05-design-reader-decision-register.md` | `.github/specs/004-book-website-make/references/05-design-reader-decision-register.md` | Decision register         | ✅ Migrated |
+
 | `content/book/06-website-reading-prd.md`             | `.github/specs/004-book-website-make/references/06-website-reading-prd.md`             | Product requirements      | ✅ Migrated |
 
 <!-- markdownlint-enable MD060 -->
@@ -49,12 +53,16 @@
 <!-- markdownlint-disable MD060 -->
 
 | File                                                   | Old References                 | New References      | Status     |
+
 | ------------------------------------------------------ | ------------------------------ | ------------------- | ---------- |
 | `spec.md`                                              | `content/book/01–06`           | `references/01–06`  | ✅ Updated |
+
 | `plan.md`                                              | `content/book/01–06`           | `references/01–06`  | ✅ Updated |
 | `checklists/specification-quality.md`                  | `content/book/`                | `references/`       | ✅ Updated |
+
 | `checklists/pre-approval-reconciliation-validation.md` | `content/book/`                | `references/`       | ✅ Updated |
 | `exports/GATE_2_READINESS_REPORT.md`                   | `content/book/`                | `references/`       | ✅ Updated |
+
 | References in contracts/                               | Minimum refs (mostly relative) | No changes required | ✅ OK      |
 
 <!-- markdownlint-enable MD060 -->
@@ -65,21 +73,19 @@
 
 ```markdown
 - **[01-book-website-specification.md](content/book/01-book-website-specification.md)** — Master execution contract (v1.0.0)
-```txt
-
+```text
 **After**:
 
 ```markdown
 - **[01-book-website-specification.md](references/01-book-website-specification.md)** — Master execution contract (v1.0.0)
-```txt
-
+```text
 ---
 
 ## Broken Link Verification
 
 ✅ **Verification method**: Manual search for `content/book/` across Spec 004 files
 
-✅ **Result** (updated 2026-11-26): no working Spec 004 file still points at `content/book/` as a source path. *Historical (2026-11-20): the first check found the references below pending; all were updated in the Phase 9 reconciliation (T076).*
+✅ **Result** (updated 2026-11-26): no working Spec 004 file still points at `content/book/` as a source path. _Historical (2026-11-20): the first check found the references below pending; all were updated in the Phase 9 reconciliation (T076)._
 
 - data-model.md (lines 11, 15) — ✅ updated to `references/`
 - version-reconciliation.md (line 11) — ✅ updated to `references/`

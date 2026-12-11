@@ -1,8 +1,8 @@
 # Phase 2c Architecture Guide
 
-**Media Library Asset Management Foundation**  
-**Date:** 2026-12-02  
-**Version:** 1.0.0  
+**Media Library Asset Management Foundation**
+**Date:** 2026-12-02
+**Version:** 1.0.0
 **Status:** Specification Complete
 
 ---
@@ -53,18 +53,22 @@
                 │  Storage    │  │   Protection  │
                 └─────────────┘  └───────────────┘
 ```text
-
 ### Component Responsibilities
 
 | Component | Responsibility | Location |
+
 |-----------|-----------------|----------|
 | **API Routes** | HTTP request handling, validation, response formatting | `src/admin/api/mediaRoutes.ts` |
+
 | **Gallery Service** | CRUD operations, filtering, sorting, pagination | `src/admin/services/mediaGallery.ts` |
 | **Search Index** | Full-text search, faceting, relevance scoring | `src/admin/services/searchIndex.ts` |
+
 | **Asset Storage** | Versioned asset storage with atomic operations | `src/admin/services/assetStorage.ts` |
 | **Asset Metadata** | Metadata CRUD, audit logging, mutation guards | `src/admin/services/assetMetadata.ts` |
+
 | **Retry Handler** | Exponential backoff, circuit breaker logic | `src/admin/services/retryHandler.ts` |
 | **Error Logger** | Structured error tracking and statistics | `src/admin/services/errorLogger.ts` |
+
 | **Audit Log** | Change tracking, operation history | `src/admin/services/auditLog.ts` |
 
 ---
@@ -91,14 +95,12 @@ updateMetadata(assetId, updates) → Promise<UpdateResult>
 // Archive asset (soft delete)
 retireAsset(assetId) → Promise<RetireResult>
 ```text
-
 **Storage Path Structure:**
 ```text
 /assets/v1/{assetId}/{filename}        # Binary data
 /assets/v1/{assetId}/metadata.json     # Metadata
 /assets/v1/{assetId}/audit.jsonl       # Audit trail
 ```text
-
 **Performance Targets:**
 - Write: <100ms (atomic binary + metadata)
 - Read: <100ms (metadata only), <500ms (with binary for 50MB asset)
@@ -138,7 +140,6 @@ GET  /api/media/{assetId}          Retrieve asset detail + metadata
 PATCH /api/media/{assetId}         Update metadata fields
 DELETE /api/media/{assetId}        Retire asset (soft delete)
 ```text
-
 **List Query Parameters:**
 - `offset` - Pagination offset (default 0)
 - `limit` - Results per page (default 20, max 100)
@@ -153,7 +154,9 @@ DELETE /api/media/{assetId}        Retire asset (soft delete)
 ```json
 {
   "assets": [
-    {
+```text
+{
+```text
       "assetId": "uuid",
       "filename": "image.jpg",
       "format": "image/jpeg",
@@ -162,7 +165,9 @@ DELETE /api/media/{assetId}        Retire asset (soft delete)
       "caption": "Description",
       "createdAt": "2026-01-01T00:00:00Z",
       "updatedAt": "2026-01-02T12:00:00Z"
-    }
+```text
+}
+```text
   ],
   "total": 150,
   "offset": 0,
@@ -170,7 +175,6 @@ DELETE /api/media/{assetId}        Retire asset (soft delete)
   "hasMore": true
 }
 ```text
-
 ### 4. Search Index (T026)
 
 **Purpose:** Enable fast full-text search with faceted navigation.
@@ -204,37 +208,51 @@ DELETE /api/media/{assetId}        Retire asset (soft delete)
   "offset": 0
 }
 ```text
-
 **Response:**
 ```json
 {
   "results": [
-    {
+```text
+{
+```text
       "assetId": "uuid",
       "filename": "sunset-landscape.jpg",
       "relevanceScore": 92,
       "highlights": ["sunset", "landscape"],
       "type": "image/jpeg",
       "status": "published"
-    }
+```text
+}
+```text
   ],
   "total": 45,
   "facets": {
-    "types": [
+```text
+"types": [
+```text
       { "value": "image/jpeg", "count": 30 },
       { "value": "image/png", "count": 15 }
-    ],
-    "statuses": [
+```text
+],
+```text
+```text
+"statuses": [
+```text
       { "value": "published", "count": 45 }
-    ],
-    "usages": [
+```text
+],
+```text
+```text
+"usages": [
+```text
       { "value": "blog-post", "count": 25 },
       { "value": "social", "count": 20 }
-    ]
+```text
+]
+```text
   }
 }
 ```text
-
 ### 5. Error Handling & Retry Logic (T027)
 
 **Purpose:** Provide resilient execution with automatic recovery from transient failures.
@@ -242,14 +260,19 @@ DELETE /api/media/{assetId}        Retire asset (soft delete)
 **Error Classification:**
 
 | Category | Error Type | Retryable | Action |
+
 |----------|-----------|-----------|--------|
 | Transient | NETWORK_ERROR | ✅ Yes | Retry with backoff |
+
 | Transient | TIMEOUT | ✅ Yes | Retry with backoff |
 | Transient | RATE_LIMITED | ✅ Yes | Retry with backoff |
+
 | Transient | SERVICE_UNAVAILABLE | ✅ Yes | Retry with backoff |
 | Permanent | VALIDATION_ERROR | ❌ No | Fail fast (400) |
+
 | Permanent | AUTHORIZATION_ERROR | ❌ No | Fail fast (401/403) |
 | Permanent | NOT_FOUND | ❌ No | Fail fast (404) |
+
 | Permanent | CONFLICT | ❌ No | Fail fast (409) |
 
 **Retry Strategy:**
@@ -260,7 +283,6 @@ Attempt 3: 200ms + jitter
 Attempt 4: 400ms + jitter
 Max: 3 retries, 10 second timeout
 ```text
-
 **Circuit Breaker:**
 ```text
 CLOSED (normal)
@@ -273,7 +295,6 @@ CLOSED (recovery complete)
   ↓ [any failure]
 OPEN (circuit reopens)
 ```text
-
 ---
 
 ## Data Models
@@ -295,11 +316,10 @@ interface AssetMetadata {
   caption: string;                    // Editorial description
   credits: string;                    // Creator attribution
   rightsNotes: string;                // Licensing info
-  status: "draft" | "published" | "retired";
+| status: "draft" | "published" | "retired"; |
   updatedAt: ISO8601;                 // Last update
 }
 ```text
-
 ### SearchIndexEntry
 
 ```typescript
@@ -310,14 +330,13 @@ interface SearchIndexEntry {
   caption: string;
   credits: string;
   type: string;                       // MIME type
-  status: "draft" | "published" | "retired";
+| status: "draft" | "published" | "retired"; |
   usages: string[];
   createdAt: ISO8601;
   updatedAt: ISO8601;
   relevanceScore: number;             // Calculated during search
 }
 ```text
-
 ### ErrorLogEntry
 
 ```typescript
@@ -326,7 +345,7 @@ interface ErrorLogEntry {
   timestamp: ISO8601;
   operation: string;                  // Operation name
   errorType: ErrorType;               // Classification
-  severity: ErrorSeverity;            // DEBUG|INFO|WARNING|ERROR|CRITICAL
+| severity: ErrorSeverity;            // DEBUG|INFO|WARNING|ERROR|CRITICAL |
   message: string;                    // Technical message
   userMessage: string;                // User-facing message
   statusCode?: number;                // HTTP status
@@ -336,7 +355,6 @@ interface ErrorLogEntry {
   circuitBreakerState?: CircuitBreakerState;
 }
 ```text
-
 ---
 
 ## API Contracts
@@ -347,14 +365,21 @@ interface ErrorLogEntry {
 ```json
 {
   "error": {
-    "type": "VALIDATION_ERROR",
-    "message": "Invalid query parameters",
-    "userMessage": "Invalid input. Please check your data and try again.",
-    "statusCode": 400
+```text
+"type": "VALIDATION_ERROR",
+```text
+```text
+"message": "Invalid query parameters",
+```text
+```text
+"userMessage": "Invalid input. Please check your data and try again.",
+```text
+```text
+"statusCode": 400
+```text
   }
 }
 ```text
-
 **HTTP Status Codes:**
 - `200` - Success
 - `400` - Validation/immutable field error
@@ -372,30 +397,40 @@ interface ErrorLogEntry {
 ### Latency Targets
 
 | Operation | Target | Measured | Status |
+
 |-----------|--------|----------|--------|
 | Write asset + metadata | <100ms | 45-85ms | ✅ Met |
+
 | Read metadata only | <100ms | 20-45ms | ✅ Met |
 | Read with 50MB binary | <500ms | 300-450ms | ✅ Met |
+
 | List 100 assets | <1s | 150-250ms | ✅ Met |
 | Search 100 assets | <500ms | 50-200ms | ✅ Met |
+
 | Index rebuild (1000 assets) | <2s | 800-1500ms | ✅ Met |
 
 ### Throughput
 
 | Scenario | Throughput | Notes |
+
 |----------|-----------|-------|
 | Concurrent writes | 10+ per second | Lock-free versioning |
+
 | Concurrent reads | 100+ per second | No lock contention |
 | Search queries | 20+ per second | In-memory index |
+
 | Index updates | 50+ per second | Incremental indexing |
 
 ### Resource Usage
 
 | Resource | Limit | Usage |
+
 |----------|-------|-------|
 | Memory (search index) | <100MB | 1000 assets ≈ 50MB |
+
 | Error logs | 100 per operation | LRU eviction |
 | Retry queue | Unbounded | Circuit breaker limits |
+
 | Network (Blobs) | 1 Gbps | Netlify standard |
 
 ---
@@ -410,29 +445,48 @@ interface ErrorLogEntry {
 // Test file: tests/admin/services/mediaGallery.test.ts
 describe('MediaGallery', () => {
   let gallery: MediaGallery;
-  
+
   beforeEach(() => {
-    // Setup test instance
-    gallery = new MediaGallery();
+```text
+// Setup test instance
+```text
+```text
+gallery = new MediaGallery();
+```text
   });
 
   it('filters assets by status', async () => {
-    // Arrange: Setup test data
-    const assets = [
+```text
+// Arrange: Setup test data
+```text
+```text
+const assets = [
+```text
       { status: 'published', ... },
       { status: 'draft', ... }
-    ];
-    
-    // Act: Call function
-    const result = gallery.filterByStatus(assets, 'published');
-    
-    // Assert: Verify result
-    expect(result).toHaveLength(1);
-    expect(result[0].status).toBe('published');
+```text
+];
+```text
+
+```text
+// Act: Call function
+```text
+```text
+const result = gallery.filterByStatus(assets, 'published');
+```text
+
+```text
+// Assert: Verify result
+```text
+```text
+expect(result).toHaveLength(1);
+```text
+```text
+expect(result[0].status).toBe('published');
+```text
   });
 });
 ```text
-
 ### Integration Testing
 
 **Pattern:** Test multiple components together without external services.
@@ -441,21 +495,38 @@ describe('MediaGallery', () => {
 // Test file: tests/admin/services/assetMetadata.integration.test.ts
 describe('AssetMetadata Integration', () => {
   it('creates asset and records audit entry', async () => {
-    // Arrange
-    const metadata: AssetMetadata = { ... };
-    
-    // Act
-    const created = await assetMetadata.create(metadata);
-    
-    // Assert: Check metadata AND audit log
-    expect(created.assetId).toBeDefined();
-    const audit = await auditLog.getByAssetId(created.assetId);
-    expect(audit).toHaveLength(1);
-    expect(audit[0].operation).toBe('CREATE');
+```text
+// Arrange
+```text
+```text
+const metadata: AssetMetadata = { ... };
+```text
+
+```text
+// Act
+```text
+```text
+const created = await assetMetadata.create(metadata);
+```text
+
+```text
+// Assert: Check metadata AND audit log
+```text
+```text
+expect(created.assetId).toBeDefined();
+```text
+```text
+const audit = await auditLog.getByAssetId(created.assetId);
+```text
+```text
+expect(audit).toHaveLength(1);
+```text
+```text
+expect(audit[0].operation).toBe('CREATE');
+```text
   });
 });
 ```text
-
 ### API Testing
 
 **Pattern:** Test HTTP contract with realistic payloads.
@@ -464,23 +535,38 @@ describe('AssetMetadata Integration', () => {
 // Test file: tests/admin/api/mediaRoutes.integration.test.ts
 describe('GET /api/media', () => {
   it('returns paginated results with facets', async () => {
-    // Arrange: Setup test data
-    
-    // Act: Call API handler
-    const result = await handleListAssets({
+```text
+// Arrange: Setup test data
+```text
+
+```text
+// Act: Call API handler
+```text
+```text
+const result = await handleListAssets({
+```text
       offset: 0,
       limit: 20,
       status: 'published'
-    });
-    
-    // Assert: Verify contract
-    expect(result.status).toBe(200);
-    expect(result.body).toMatchSchema(ListAssetsResponseSchema);
-    expect(result.body.total).toBeGreaterThan(0);
-  });
+```text
 });
 ```text
 
+```text
+// Assert: Verify contract
+```text
+```text
+expect(result.status).toBe(200);
+```text
+```text
+expect(result.body).toMatchSchema(ListAssetsResponseSchema);
+```text
+```text
+expect(result.body.total).toBeGreaterThan(0);
+```text
+  });
+});
+```text
 ### Error Handling Testing
 
 **Pattern:** Verify error classification and retry behavior.
@@ -489,21 +575,34 @@ describe('GET /api/media', () => {
 // Test file: tests/admin/services/retryHandler.test.ts
 describe('RetryHandler', () => {
   it('retries transient errors', async () => {
-    // Arrange: Mock transient failure then success
-    const operation = vi.fn()
+```text
+// Arrange: Mock transient failure then success
+```text
+```text
+const operation = vi.fn()
+```text
       .mockRejectedValueOnce(new Error('timeout'))
       .mockResolvedValueOnce('success');
-    
-    // Act
-    const result = await retryHandler.execute(operation);
-    
-    // Assert
-    expect(result.success).toBe(true);
-    expect(result.retryCount).toBe(1);
+
+```text
+// Act
+```text
+```text
+const result = await retryHandler.execute(operation);
+```text
+
+```text
+// Assert
+```text
+```text
+expect(result.success).toBe(true);
+```text
+```text
+expect(result.retryCount).toBe(1);
+```text
   });
 });
 ```text
-
 ---
 
 ## Troubleshooting
@@ -608,10 +707,13 @@ describe('RetryHandler', () => {
 ### Planned Improvements
 
 | Optimization | Impact | Effort | Timeline |
+
 |--------------|--------|--------|----------|
 | Backend search service (Meilisearch) | 10x faster search, advanced queries | High | Phase 2d |
+
 | Asset caching layer (Redis) | 2x faster reads | Medium | Phase 2d |
 | Bulk operations API | 5x faster batch updates | Medium | Phase 2d |
+
 | Stemming + stop words | Better search relevance | Low | Phase 2d |
 | Persistent audit log (database) | Query audit history | Medium | Phase 2d |
 
@@ -626,5 +728,5 @@ describe('RetryHandler', () => {
 
 ---
 
-*Phase 2c Architecture Guide — Version 1.0.0*  
-*Last updated: 2026-12-02 by Claude Haiku 4.5*
+_Phase 2c Architecture Guide — Version 1.0.0_
+_Last updated: 2026-12-02 by Claude Haiku 4.5_

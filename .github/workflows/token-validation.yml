@@ -1,0 +1,192 @@
+name: Design Token Validation
+
+on:
+  pull_request:
+    branches:
+      - main
+      - develop
+  push:
+    branches:
+      - feat/**
+      - main
+
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+  statuses: write
+
+jobs:
+  validate-tokens:
+    name: Validate Design Tokens
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Get changed files for validation
+        id: changed
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            files=$(git diff --name-only origin/${{ github.base_ref }}...HEAD | tr '\n' ' ')
+          else
+            files=$(git diff --name-only HEAD~1 HEAD | tr '\n' ' ')
+          fi
+          echo "files=$files" >> $GITHUB_OUTPUT
+
+      - name: Run Phase 1 validation (strict)
+        id: phase1
+        run: |
+          if [ -z "${{ steps.changed.outputs.files }}" ]; then
+            echo "No files changed, skipping validation"
+            exit 0
+          fi
+          npm run validate:tokens:phase1 -- ${{ steps.changed.outputs.files }}
+        continue-on-error: true
+
+      - name: Run Phase 2 validation (opacity variants)
+        id: phase2
+        run: |
+          if [ -z "${{ steps.changed.outputs.files }}" ]; then
+            echo "No files changed, skipping validation"
+            exit 0
+          fi
+          npm run validate:tokens:phase2 -- ${{ steps.changed.outputs.files }}
+        continue-on-error: true
+
+      - name: Run suppression syntax validation
+        id: suppression
+        run: |
+          if [ -z "${{ steps.changed.outputs.files }}" ]; then
+            echo "No files changed, skipping validation"
+            exit 0
+          fi
+          npm run validate:suppression-syntax -- ${{ steps.changed.outputs.files }}
+        continue-on-error: true
+
+      - name: Generate validation report
+        id: report
+        run: |
+          cat > /tmp/token-validation-report.md << 'EOF'
+          ## 🎨 Design Token Validation Report
+
+          ### Phase 1: Strict Color Enforcement
+          **Status**: $([ "${{ steps.phase1.outcome }}" = "success" ] && echo "✅ PASSED" || echo "❌ FAILED")
+          - Hardcoded colors in Phase 1 files are **not allowed**
+          - All colors must use design tokens from `config/design-tokens.schema.json`
+
+          ### Phase 2: Opacity Variant Tracking
+          **Status**: $([ "${{ steps.phase2.outcome }}" = "success" ] && echo "✅ PASSED (Warnings OK)" || echo "⚠️ WARNINGS")
+          - Opacity variants (rgb(R G B / N%)) must have valid exceptions
+          - Exceptions must exist in `config/token-exceptions.json`
+
+          ### Suppression Syntax Validation
+          **Status**: $([ "${{ steps.suppression.outcome }}" = "success" ] && echo "✅ PASSED" || echo "❌ FAILED")
+          - Exception suppressions must be properly formatted
+          - Comment syntax: `/* @token-exception: id="exc-phase..." */`
+
+          ### Summary
+          - **Total Checks**: 3 validators
+          - **Strict Failures** (blocks merge): ${{ steps.phase1.outcome != 'success' && '1' || '0' }}
+          - **Warnings** (doesn't block): ${{ steps.phase2.outcome != 'success' && '1' || '0' }}
+
+          ### Next Steps
+          If validation failed:
+          1. Run locally: `npm run validate:tokens:phase1:file <path>`
+          2. Fix violations or add exceptions to `config/token-exceptions.json`
+          3. Push changes and PR will re-validate
+
+          ### Documentation
+          - **Design System**: [DESIGN-SYSTEM-GUIDELINES.md](.github/specs/DESIGN-SYSTEM-GUIDELINES.md)
+          - **Validation Framework**: [Spec 011](.github/specs/011-design-token-validation/)
+          - **Suppression Syntax**: [A2.3-SUPPRESSION-SYNTAX.md](docs/A2.3-SUPPRESSION-SYNTAX.md)
+          EOF
+          cat /tmp/token-validation-report.md >> $GITHUB_STEP_SUMMARY
+
+      - name: Comment on PR with validation results
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const phase1Status = '${{ steps.phase1.outcome }}' === 'success' ? '✅' : '❌';
+            const phase2Status = '${{ steps.phase2.outcome }}' === 'success' ? '✅' : '⚠️';
+            const suppressionStatus = '${{ steps.suppression.outcome }}' === 'success' ? '✅' : '❌';
+
+            const comment = `## 🎨 Design Token Validation
+
+            | Validator | Status |
+            |-----------|--------|
+            | Phase 1 (Strict) | ${phase1Status} |
+            | Phase 2 (Opacity) | ${phase2Status} |
+            | Suppression Syntax | ${suppressionStatus} |
+
+            ### Details
+            - **Phase 1**: Detects hardcoded colors in Phase 1 files (blocks merge)
+            - **Phase 2**: Checks opacity variants have valid exceptions (warnings only)
+            - **Suppression**: Validates exception suppression comments in code
+
+            #### To Debug Locally
+            \`\`\`bash
+            npm run validate:tokens:phase1 -- --staged
+            npm run validate:tokens:phase2 -- --staged
+            npm run validate:suppression-syntax -- --staged
+            \`\`\`
+
+            Or for a specific file:
+            \`\`\`bash
+            npm run validate:tokens:phase1:file <path>
+            \`\`\`
+
+            For more details, see [Spec 011](.github/specs/011-design-token-validation/).`;
+
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });
+
+      - name: Set status check
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const phase1Failed = '${{ steps.phase1.outcome }}' !== 'success';
+            const suppressionFailed = '${{ steps.suppression.outcome }}' !== 'success';
+
+            const state = (phase1Failed || suppressionFailed) ? 'failure' : 'success';
+            const description = phase1Failed
+              ? 'Phase 1: Hardcoded colors detected'
+              : suppressionFailed
+              ? 'Suppression syntax invalid'
+              : 'All token validations passed';
+
+            const target_url = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+
+            github.rest.repos.createCommitStatus({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              sha: context.sha,
+              state: state,
+              description: description,
+              context: 'Design Token Validation',
+              target_url: target_url
+            });
+
+      - name: Fail on Phase 1 violations
+        if: steps.phase1.outcome != 'success' || steps.suppression.outcome != 'success'
+        run: exit 1

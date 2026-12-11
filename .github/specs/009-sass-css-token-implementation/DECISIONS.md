@@ -1,8 +1,8 @@
 # Specification 009: Owner Decisions & Approvals
 
-**Status:** ✅ **ALL DECISIONS APPROVED**  
-**Approved By:** @ashley  
-**Approval Date:** 2026-12-04  
+**Status:** ✅ **ALL DECISIONS APPROVED**
+**Approved By:** @ashley
+**Approval Date:** 2026-12-04
 **Effective Date:** Jan 13, 2027 (Spec 009 kickoff)
 
 ---
@@ -32,8 +32,7 @@ $color-primary: #2d1b69;
 $color-primary-old: #2d1b69; // Migration guide in TOKENS.md
 
 // Migration: $color-primary-old → $color-primary (before 2027-06-30)
-```
-
+```text
 **Timeline:** Deprecation policy takes effect Phase 1 (Week 1)
 
 **Documentation:** TOKENS.md will include migration guide for each deprecated token
@@ -79,8 +78,7 @@ fi
 
 echo "✅ CSS tokens compliant. Commit allowed."
 exit 0
-```
-
+```text
 **Bypass Policy:**
 - `git commit --no-verify` allowed for emergencies only
 - Bypass logged in git history (audit trail)
@@ -111,10 +109,9 @@ exit 0
 {
   "extends": "stylelint-config-standard-scss",
   "ignoreFiles": ["node_modules/**", "dist/**", "public/**"],
-  "rules": { /* ... */ }
+  "rules": { /_ ... _/ }
 }
-```
-
+```text
 **Audit Scope (897 violations):**
 - ✅ `src/styles/` (global styles)
 - ✅ `src/components/` (component CSS)
@@ -168,13 +165,14 @@ Week 5–6: Final Push (Parallel)
 ├─ Spec 009: Edge cases + documentation
 ├─ Sync Point 3: Integration testing
 └─ Both merge to main by end of Week 6
-```
-
+```text
 **Sync Points (Weekly 1-hour meetings):**
 
 | Week | Agenda | Attendees |
+
 |------|--------|-----------|
 | Week 2 | Confirm token naming alignment | Spec 008 Lead + Spec 009 Lead |
+
 | Week 4 | Integration checkpoint (build + linting) | Both teams |
 | Week 6 | Final merge coordination | Both teams + Ashley |
 
@@ -200,10 +198,13 @@ Week 5–6: Final Push (Parallel)
 ## 📋 Decision Approval Summary
 
 | ID | Decision | Option | Owner | Status | Date |
+
 |----|----------|--------|-------|--------|------|
 | **D1** | Deprecated Token Handling | A: Keep + Mark | Ashley | ✅ Approved | 2026-12-04 |
+
 | **D2** | Pre-commit Hook Severity | A: Block | Ashley | ✅ Approved | 2026-12-04 |
 | **D3** | Third-Party CSS Scope | C: Exclude Vendor | Ashley | ✅ Approved | 2026-12-04 |
+
 | **D4** | Spec 008/009 Timeline | B: Parallel | Ashley | ✅ Approved | 2026-12-04 |
 
 ---
@@ -211,10 +212,13 @@ Week 5–6: Final Push (Parallel)
 ## 🎯 Impact Summary
 
 | Decision | Impact | Timeline | Team |
+
 |----------|--------|----------|------|
 | **D1: Keep + Mark** | ✅ No disruption<br>✅ Gradual migration | Phase 1–3 | Spec 009 |
+
 | **D2: Block** | ✅ Stronger enforcement<br>✅ Better quality gate | Phase 1 (setup) | Dev team |
 | **D3: Exclude Vendor** | ✅ Cleaner metrics<br>✅ Less maintenance | Phase 2 (audit) | Spec 009 |
+
 | **D4: Parallel** | ✅ Saves 2–4 weeks<br>✅ Faster delivery | Jan 13 – Feb 24 | Both specs |
 
 ---
@@ -260,17 +264,19 @@ Goal: 897 → <5 violations (>99% reduction)
 Release: v2.1.0 (end of February)
 
 See you at kickoff! 🚀
-```
-
+```text
 ---
 
 ## 🔄 Decision Review Schedule
 
 | Review | Date | Trigger | Action |
+
 |--------|------|---------|--------|
 | **D1 Review** | June 2027 | v3.0 planning | Remove deprecated tokens (if safe) |
+
 | **D2 Review** | March 2027 | Phase 5 sign-off | Analyze --no-verify usage; monitor for patterns |
 | **D3 Review** | Ongoing | Each audit | Confirm vendor code properly excluded |
+
 | **D4 Review** | Feb 24, 2027 | Spec merge | Confirm parallel approach worked; lessons learned |
 
 ---
@@ -290,8 +296,8 @@ See you at kickoff! 🚀
 
 ---
 
-**Approved By:** Ashley  
-**Approval Date:** 2026-12-04  
-**Specification:** 009-sass-css-token-implementation  
-**Branch:** feat/spec-009-sass-token-implementation  
+**Approved By:** Ashley
+**Approval Date:** 2026-12-04
+**Specification:** 009-sass-css-token-implementation
+**Branch:** feat/spec-009-sass-token-implementation
 **Status:** ✅ **READY FOR EXECUTION**

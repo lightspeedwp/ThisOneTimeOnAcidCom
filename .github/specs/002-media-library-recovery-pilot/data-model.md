@@ -1,6 +1,6 @@
 # Data Model: Media Library Recovery Pilot
 
-**Version**: 1.0.0 | **Date**: 2026-10-18
+| **Version**: 1.0.0 | **Date**: 2026-10-18 |
 
 ---
 
@@ -45,7 +45,9 @@ Phase 1b uses three primary data structures:
   "fallback": 2,
   "failed": 0,
   "assets": [
-    {
+```text
+{
+```text
       "catalogueId": "toa-asset-001",
       "figmaAssetId": "f4a28f747d49fc9d37311b17f513b62e2b95a73e",
       "originalFilename": "heroImage1.png",
@@ -60,8 +62,12 @@ Phase 1b uses three primary data structures:
       "extractionTime_ms": 2345,
       "timestamp": "2026-10-18T14:34:56Z",
       "notes": ""
-    },
-    {
+```text
+},
+```text
+```text
+{
+```text
       "catalogueId": "toa-asset-042",
       "figmaAssetId": "378acbf4a7518ca6c40b44540bd7a121a91375fe",
       "originalFilename": "jungleImage1.png",
@@ -72,32 +78,43 @@ Phase 1b uses three primary data structures:
       "extractionTime_ms": 0,
       "timestamp": "2026-10-18T14:35:12Z",
       "notes": "Asset not found in Make project after 4 API retries (429 rate limit); Unsplash fallback applied"
-    }
+```text
+}
+```text
   ]
 }
-```txt
-
+```text
 **Field Definitions**:
 
 | Field | Type | Required | Description |
+
 |-------|------|----------|-------------|
 | extraction_date | ISO 8601 timestamp | Yes | Start time of extraction run |
+
 | total_assets | integer | Yes | Count of assets attempted |
 | success | integer | Yes | Count with recoveryStatus="recovered" |
+
 | fallback | integer | Yes | Count with recoveryStatus="fallback" |
 | failed | integer | Yes | Count with recoveryStatus="failed" |
+
 | assets | array | Yes | Per-asset extraction records |
 | assets[].catalogueId | string | Yes | Cross-reference to FULL-CATALOGUE.json assetId |
+
 | assets[].figmaAssetId | string | Yes | 40-character Figma node hash |
 | assets[].originalFilename | string | Yes | Asset name (e.g., heroImage1.png) |
+
 | assets[].category | string | Yes | Asset category (hero, portfolio/{series}, unmapped, etc.) |
 | assets[].recoveryStatus | enum | Yes | One of: recovered, fallback, failed |
+
 | assets[].exportedPath | string (or null) | Yes | File path relative to project root (null if fallback/failed) |
 | assets[].fallbackSource | string (or null) | Yes | Unsplash ID for fallback assets; null otherwise |
+
 | assets[].fileSize | integer | Yes | File size in bytes (0 if fallback/failed) |
 | assets[].dimensions | object | Yes | { width, height } in pixels; from PNG header or Figma metadata |
+
 | assets[].extractionTime_ms | integer | Yes | Wall-clock time in milliseconds (0 if fallback/failed) |
 | assets[].timestamp | ISO 8601 timestamp | Yes | Extraction completion time for this asset |
+
 | assets[].notes | string | Yes | Error message, recovery decision, or empty string |
 
 **Validation Rules**:
@@ -124,7 +141,9 @@ Phase 1b uses three primary data structures:
   "warnings": 1,
   "failed": 0,
   "assets": [
-    {
+```text
+{
+```text
       "catalogueId": "toa-asset-001",
       "exportedPath": "recovered-assets/hero/heroImage1.png",
       "status": "valid",
@@ -138,8 +157,12 @@ Phase 1b uses three primary data structures:
         "height": 900
       },
       "notes": ""
-    },
-    {
+```text
+},
+```text
+```text
+{
+```text
       "catalogueId": "toa-asset-005",
       "exportedPath": "recovered-assets/portfolio/jungle-festival/jungleImage2.png",
       "status": "warning",
@@ -153,26 +176,34 @@ Phase 1b uses three primary data structures:
         "height": 768
       },
       "notes": "Dimension mismatch: expected 1024x768, got 800x600 (scaled export?). File valid; may need upscaling in Phase 2."
-    }
+```text
+}
+```text
   ]
 }
-```txt
-
+```text
 **Field Definitions**:
 
 | Field | Type | Required | Description |
+
 |-------|------|----------|-------------|
 | validation_date | ISO 8601 timestamp | Yes | Start time of validation run |
+
 | total_assets | integer | Yes | Assets validated (only recovered assets, not fallback) |
 | valid | integer | Yes | Count with status="valid" |
+
 | warnings | integer | Yes | Count with status="warning" (mismatch, etc.) |
 | failed | integer | Yes | Count with status="failed" (corrupted, unreadable) |
+
 | assets | array | Yes | Per-asset validation records |
 | assets[].catalogueId | string | Yes | Cross-reference to FULL-CATALOGUE.json |
+
 | assets[].exportedPath | string | Yes | File path to recovered PNG |
 | assets[].status | enum | Yes | One of: valid, warning, failed |
+
 | assets[].fileSize | integer | Yes | File size in bytes |
 | assets[].dimensions | object | Yes | { width, height } parsed from PNG header |
+
 | assets[].catalogueDimensions | object | Yes | { width, height } from FULL-CATALOGUE.json |
 | assets[].notes | string | Yes | Mismatch details, corruption notes, or empty string |
 
@@ -202,15 +233,17 @@ Phase 1b uses three primary data structures:
   "extractedAt": "2026-10-18T14:34:56Z",
   "validatedAt": "2026-10-18T15:45:00Z"
 }
-```txt
-
+```text
 **Field Definitions** (new to Phase 1b):
 
 | Field | Type | Valid Values | Description |
+
 |-------|------|--------------|-------------|
 | recoveryStatus | enum | recovered, fallback, pending | Phase 1b recovery outcome; pending = not sampled |
+
 | recoveryNotes | string | free text | Extraction details, fallback reason, or manual review notes |
 | extractedAt | ISO 8601 timestamp | — | T012 extraction completion time |
+
 | validatedAt | ISO 8601 timestamp | — | T013 validation completion time |
 
 **Mapping from Extraction Manifest** (T014 logic):
@@ -224,18 +257,27 @@ Phase 1b uses three primary data structures:
 
 ```txt
 FULL-CATALOGUE.json (Phase 1a)
-    ↓ (select 10-15 assets)
+```text
+↓ (select 10-15 assets)
+```text
 pilot-selection.json (T010 output)
-    ↓ (extract via Figma API)
+```text
+↓ (extract via Figma API)
+```text
 recovered-assets/*.png + extraction-manifest.json (T012 output)
-    ↓ (validate dimensions + integrity)
+```text
+↓ (validate dimensions + integrity)
+```text
 validation-report.json (T013 output)
-    ↓ (record status + timestamps)
+```text
+↓ (record status + timestamps)
+```text
 FULL-CATALOGUE.json (updated by T014)
-    ↓ (synthesize findings + metrics)
+```text
+↓ (synthesize findings + metrics)
+```text
 RECOVERY-PILOT-REPORT.md (T015 output)
-```txt
-
+```text
 ---
 
 ## Validation Invariants

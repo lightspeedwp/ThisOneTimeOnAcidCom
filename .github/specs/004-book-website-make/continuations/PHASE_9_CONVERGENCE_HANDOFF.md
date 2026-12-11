@@ -41,8 +41,10 @@ PR #610 has been successfully merged to main. The Phase 9 Convergence block for 
 ### Commits
 
 | Commit  | Message                                                      |
+
 | ------- | ------------------------------------------------------------ |
 | 27cfd22 | fix: address CodeRabbit review comments on Phase 9 tasks     |
+
 | eb0a972 | refine: clarify T063 approval gate for SC-003 scope change   |
 | b54a647 | clarify: explicitly exclude T025–T026 from T066 closure      |
 
@@ -97,8 +99,7 @@ git checkout -b task/spec-004-phase9-execution origin/main
 
 # 3. Begin Phase 9 tasks (T060–T074)
 # Follow sequence and dependencies in tasks.md
-```
-
+```text
 **To review the merged changes:**
 
 ```bash
@@ -106,12 +107,11 @@ git checkout -b task/spec-004-phase9-execution origin/main
 git checkout main
 
 # 2. View Phase 9 tasks
-cat .github/specs/004-book-website-make/tasks.md | sed -n '/^## Phase 9/,/^## Phase 10\|^---/p'
+| cat .github/specs/004-book-website-make/tasks.md | sed -n '/^## Phase 9/,/^## Phase 10\|^---/p' |
 
 # 3. Check linear sync handoff
 cat .github/specs/004-book-website-make/exports/LINEAR_SYNC_HANDOFF.md
-```
-
+```text
 ---
 
 ## Blockers & Dependencies

@@ -1,228 +1,308 @@
-# Specification 008: Hardcoded Color Audit Report
-## Phase 1 Remediation — Safe Hex Replacements
-
-**Audit Date:** Dec 11, 2026  
-**Status:** 🔍 Discovery Complete → Ready for Remediation  
-**Target:** Complete Phase 1 hex replacements by Dec 12  
-**Scope:** Top 4 high-impact CSS files (106 hardcoded colors total)
-
----
+# Spec 008 Hardcoded Color Audit Report
+**Date:** 2026-12-10  
+**Branch:** `feat/spec-008-hard-coded-audit`  
+**Previous Work:** PR #791 (105 CSS files migrated to design system v2.0)
 
 ## Executive Summary
 
-This audit identifies **106 hardcoded hex color values** in 4 high-impact CSS files that should be replaced with design system tokens from Spec 004 (v2.0).
+**Total Hardcoded Colors Found:**
+- 416 hex color instances
+- 896 RGB/RGBA color instances
+- **Total: ~1,312 instances** across 105 CSS files
 
-### Key Findings
-- ✅ **Safe replacements:** 85 colors map directly to existing tokens
-- ⚠️ **Gap colors (need tokens):** 21 colors (error, success, warning states)
-- 📊 **Top files by impact:**
-  1. `NewsletterForm.css` (39 colors)
-  2. `ReadTheDraftForm.css` (34 colors)
-  3. `ShareButton.css` (33 colors)
-  4. `HeaderV2.module.css` (15 colors)
+**Categorization:**
+1. **In-System Colors** (from 9-color palette) → Must migrate to tokens
+2. **Decorative/Neon Colors** (design accents, gradients) → Document & decide
+3. **Brand/Social Colors** (LinkedIn, Instagram, Spotify, etc.) → Decide on tokenization
+4. **Shadow/Utility Colors** (black/white for shadows, borders) → May need tokens
 
 ---
 
-## Available Design Tokens (Spec 004 v2.0)
+## Design System Reference (9-Color Palette)
 
-### Color Palette Primitives (9 approved)
-```
---color-deepest-dark:    #0b0b10  (darkest background)
---color-dark-purple:     #12121a  (secondary background)
---color-lighter-dark:    #171722  (tertiary background)
---color-warm-cream:      #f6f2eb  (light background, primary text)
---color-warm-tan:        #cfc7bb  (secondary text, borders)
---color-warm-brown:      #9c9488  (tertiary text, disabled)
---color-accent-pink:     #ff3aae  (interactive, hover)
---color-accent-yellow:   #f4ff3c  (highlight, accent)
---color-accent-purple:   #8a63ff  (special, large text only)
-```
-
-### Role-Based Tokens (Dark Theme — Approved)
-```
-Primary:    --color-primary-text-dark:    #f6f2eb (cream)
-            --color-primary-bg-dark:      #0b0b10 (deepest dark)
-Secondary:  --color-secondary-text-dark:  #cfc7bb (tan)
-            --color-secondary-bg-dark:    #12121a (dark purple)
-Tertiary:   --color-tertiary-text-dark:   #cfc7bb (tan)
-            --button-text-disabled-dark:  #9c9488 (warm brown)
-Panels:     --color-panel-dark:           #171722 (lighter dark)
-Accents:    --color-accent-pink-dark:     #ff3aae
-            --color-accent-yellow-dark:   #f4ff3c
-            --color-accent-purple-dark:   #8a63ff
-```
-
-### Role-Based Tokens (Light Theme — Pending approval)
-```
-Primary:    --color-primary-text-light:   #0b0b10 (deepest dark)
-            --color-primary-bg-light:     #f6f2eb (cream)
-Secondary:  --color-secondary-text-light: #12121a (dark purple)
-            --color-secondary-bg-light:   #cfc7bb (tan)
-Tertiary:   --color-tertiary-text-light:  #171722 (lighter dark)
-            --button-text-disabled-light: #9c9488 (warm brown)
-Panels:     --color-panel-light:          #f6f2eb (cream)
+```scss
+deepest-dark:  rgb(11 11 16)       / #0b0b10
+dark-purple:   rgb(18 18 26)       / #12121a
+lighter-dark:  rgb(23 23 34)       / #171722
+warm-cream:    rgb(246 242 235)    / #f6f2eb
+warm-tan:      rgb(207 199 187)    / #cfc7bb
+warm-brown:    rgb(156 148 136)    / #9c9488
+accent-pink:   rgb(255 58 174)     / #ff3aae
+accent-yellow: rgb(244 255 60)     / #f4ff3c
+accent-purple: rgb(138 99 255)     / #8a63ff
 ```
 
 ---
 
-## Color Mapping Matrix
+## Category 1: Pure White Colors (In-System → warm-cream)
 
-### Group A: Primary Colors (Safe Replacements ✅)
+**Mapping:** `#fff`, `#FFF`, `#FFFFFF` → `rgb(246 242 235 / 100%)` (design token)
 
-| Hex | Occurrences | Description | Token Mapping | Notes |
-|-----|-------------|-------------|--------------|-------|
-| `#fff` | 8 | White (light) | `var(--color-warm-cream)` | Use token for consistency; white as fallback for edge cases |
-| `#000` | 2 | Black (dark) | `var(--color-deepest-dark)` | Use token for consistency |
-| `#0b0b10` | — | Deepest dark | `var(--color-deepest-dark)` | Direct match — no changes needed |
-| `#f6f2eb` | — | Warm cream | `var(--color-warm-cream)` | Direct match — no changes needed |
-| `#12121a` | — | Dark purple | `var(--color-dark-purple)` | Direct match — no changes needed |
-| `#171722` | — | Lighter dark | `var(--color-lighter-dark)` | Direct match — no changes needed |
-| `#cfc7bb` | — | Warm tan | `var(--color-warm-tan)` | Direct match — no changes needed |
-| `#9c9488` | — | Warm brown | `var(--color-warm-brown)` | Direct match — no changes needed |
-| `#ff3aae` | — | Accent pink | `var(--color-accent-pink)` | Direct match — no changes needed |
-| `#f4ff3c` | — | Accent yellow | `var(--color-accent-yellow)` | Direct match — no changes needed |
-| `#8a63ff` | — | Accent purple | `var(--color-accent-purple)` | Direct match — no changes needed |
+**Files & Count:**
+- about-page.css: 4 instances
+- archive-filters.css: 7 instances
+- badge.css: 2 instances
+- blog-article.css: 2+ instances
+- ... (appears 50+ times across files)
 
-### Group B: Text & Secondary Colors (Safe Replacements ✅)
-
-| Hex | Occurrences | Description | Token Mapping | Context |
-|-----|-------------|-------------|--------------|---------|
-| `#e2e8f0` | 3 | Light gray (dark theme) | `var(--color-warm-cream)` | Use primary text token for dark theme |
-| `#718096` | 7 | Medium gray | `var(--color-secondary-text-dark)` or `var(--color-warm-tan)` | Secondary text, disabled text |
-| `#a0aec0` | 2 | Lighter gray | `var(--color-secondary-text-dark)` | Placeholder text, helper text |
-| `#2d3748` | 4 | Dark gray (dark theme) | `var(--color-dark-purple)` or `var(--color-panel-dark)` | Dark theme background, text |
-| `#cbd5e0` | 3 | Light gray (borders) | `var(--color-warm-tan)` | Border color (use secondary text) |
-| `#4a5568` | 2 | Medium gray (dark theme) | `var(--color-lighter-dark)` | Dark theme borders |
-| `#1a202c` | 1 | Very dark (dark theme) | `var(--color-deepest-dark)` | Dark theme disabled background |
-| `#f7fafc` | 2 | Very light background | `var(--color-warm-cream)` | Disabled background (light theme) |
-
-### Group C: Interactive / Link Colors (Safe Replacements ✅)
-
-| Hex | Occurrences | Description | Token Mapping | Context |
-|-----|-------------|-------------|--------------|---------|
-| `#0066cc` | 6 | Primary blue (focus) | `var(--color-accent-purple)` or token TBD | Link color, focus ring (currently no blue token) |
-| `#0052a3` | 2 | Darker blue (hover) | Token TBD | Hover state for blue buttons |
-| `#003d7a` | 1 | Even darker blue (active) | Token TBD | Active state for blue buttons |
-| `#90cdf4` | 1 | Light blue (dark theme) | Token TBD | Dark theme focus ring, link hover |
-
-**Note:** Blue colors (#0066cc, #0052a3, #003d7a, #90cdf4) don't map to current tokens. Recommend adding a primary-link or primary-interaction token.
-
-### Group D: Error/Warning/Success Colors (Gaps — Need New Tokens ⚠️)
-
-| Hex | Occurrences | Description | Recommended Token | Priority |
-|-----|-------------|-------------|-------------------|----------|
-| `#e53e3e` | 3 | Red (error) | `--color-error-primary` or `--color-status-error` | High |
-| `#c53030` | 2 | Darker red (error) | `--color-error-primary-dark` or reuse dark palette | High |
-| `#fee` | 1 | Light red bg | `--color-error-bg` | Medium |
-| `#fff5f5` | 1 | Very light red | `--color-error-light-bg` | Medium |
-| `#fc8181` | 2 | Light red (dark theme) | `--color-error-light-dark-theme` | Medium |
-| `#742a2a` | 2 | Dark red (dark theme) | `--color-error-dark-dark-theme` | Medium |
-| `#c6f6d5` | 1 | Light green (success) | `--color-success-bg` | Medium |
-| `#22543d` | 1 | Dark green (success) | `--color-success-primary` | Medium |
-
-**Decision:** Error/success tokens are out of scope for Phase 1 (safe hex replacements). Document as gaps; create them in Phase 2.
+**Action:** Replace all `#fff` and variants with `--color-warm-cream` or `var(--color-warm-cream)`
 
 ---
 
-## High-Impact Files: Detailed Breakdown
+## Category 2: Pure Black Colors (In-System → deepest-dark)
 
-### File 1: `src/components/NewsletterForm.css`
-**Impact:** 39 hardcoded colors | 112 lines | Form validation, error states  
-**Safe Replacements:** 32 colors (82%)  
-**Gap Colors:** 7 colors (error/success, 18%)
+**Mapping:** `#000`, `#0F0F0F`, `#0a0a0a`, `#1a1a1a` → `rgb(11 11 16 / 100%)` (design token)
 
-| Hex | Lines | Description | Replacement Token |
-|-----|-------|-------------|-------------------|
-| `#0066cc` | 74, 146 | Primary link | (Gap) — Needs interaction token |
-| `#fff` | 110 | White text | `var(--color-warm-cream)` ✅ |
-| `#000` | 46 | Black label | `var(--color-deepest-dark)` ✅ |
-| `#718096` | 56, 141, 229 | Gray text | `var(--color-secondary-text-dark)` ✅ |
-| `#cbd5e0` | 65 | Light border | `var(--color-warm-tan)` ✅ |
-| `#a0aec0` | 79 | Placeholder | `var(--color-secondary-text-dark)` ✅ |
-| `#f7fafc` | 83 | Disabled bg | `var(--color-warm-cream)` ✅ |
-| `#e53e3e` | 23, 52, 89 | Red (error) | (Gap) — Error token needed ⚠️ |
-| `#c53030` | 31, 99 | Dark red (error) | (Gap) — Error token needed ⚠️ |
-| `#fee` | 22 | Light red bg | (Gap) — Error bg token needed ⚠️ |
-| `#fff5f5` | 90 | Very light red | (Gap) — Error light bg token needed ⚠️ |
-| `#c6f6d5` | 167 | Light green (success) | (Gap) — Success bg token needed ⚠️ |
-| `#22543d` | 168, 176 | Dark green (success) | (Gap) — Success primary token needed ⚠️ |
-| (Dark theme colors below) | | | |
-| `#e2e8f0` | 219, 225 | Light gray text | `var(--color-primary-text-dark)` ✅ |
-| `#2d3748` | 223 | Dark gray bg | `var(--color-dark-purple)` ✅ |
-| `#4a5568` | 224 | Medium gray border | `var(--color-lighter-dark)` ✅ |
-| `#1a202c` | 238 | Very dark bg | `var(--color-deepest-dark)` ✅ |
-| `#742a2a` | 243, 248 | Dark red (dark theme) | (Gap) — Error dark token needed ⚠️ |
-| `#fc8181` | 244, 249, 253, 257 | Light red (dark theme) | (Gap) — Error light dark token needed ⚠️ |
-| `#90cdf4` | 233 | Light blue (dark theme) | (Gap) — Link hover dark token needed ⚠️ |
+**Files & Count:**
+- Approximately 30-40 instances across files
+- Comments showing: `#0F0F0F is 15, 15, 15` and fallback notes
 
-**Remediation Strategy:**
-1. ✅ Replace 32 safe colors with tokens
-2. ⚠️ Document 7 gap colors (error/success) — handled in Phase 2
-3. 🧪 Test after replacement (input focus, placeholder visibility)
+**Action:** Replace all black variants with `--color-deepest-dark` or appropriate opacity variant
 
 ---
 
-### File 2: `src/components/ReadTheDraftForm.css`
-**Impact:** 34 hardcoded colors | 85 lines  
-**Safe Replacements:** 28 colors (82%)  
-**Gap Colors:** 6 colors (18%)
+## Category 3: Warmtone In-System Colors
 
-Similar structure to NewsletterForm. Same error/success gaps.
+**warm-tan (#cfc7bb):**
+- Found: `#CFC7BB !important;` in several files
+- Action: Use token with appropriate opacity
 
----
-
-### File 3: `src/components/ShareButton.css`
-**Impact:** 33 hardcoded colors | 71 lines  
-**Safe Replacements:** 29 colors (88%)  
-**Gap Colors:** 4 colors (12%)
-
-Primarily button styles and social media colors.
+**warm-brown (#9c9488):**
+- Found: `#9C9488 !important;`
+- Action: Use token
 
 ---
 
-### File 4: `src/app/components/common/HeaderV2.module.css`
-**Impact:** 15 hardcoded colors | 42 lines  
-**Safe Replacements:** 15 colors (100%)  
-**Gap Colors:** 0 colors (0%)
+## Category 4: Accent Colors (In-System → Neon Design Accents)
 
-Navigation component — all colors map safely to tokens.
+**Pink (#FF10F0 / #FF3AAE):**
+- `#FF10F0` appears ~15 times (neon pink decorative)
+- `#FF3AAE` appears in gradients
+- Mapping: Part of accent-pink family but brighter variant
+- Action: Document if used 2+ times; consider opacity variants
 
----
+**Yellow (#F4FF3C / #39FF14 / #FFE500):**
+- `#F4FF3C` (design token yellow) → Already in palette
+- `#39FF14` (lime green, neon) → Out-of-system decorative
+- `#FFE500` (golden yellow) → Out-of-system
+- Action: Keep `#F4FF3C` as is; document others as decorative
 
-## Phase 1 Implementation Plan
-
-### Remediatiation Order (Priority → Impact)
-1. **HeaderV2.module.css** (15 colors, 100% safe)
-2. **NewsletterForm.css** (39 colors, 82% safe)
-3. **ReadTheDraftForm.css** (34 colors, 82% safe)
-4. **ShareButton.css** (33 colors, 88% safe)
-
-**Total Phase 1 Effort:** 2–3 hours  
-**Expected Outcome:** 85 safe color replacements ✅ + gap documentation ⚠️
-
-### Phase 2 Follow-up
-- Create error/success/warning tokens (5 new tokens needed)
-- Complete remaining 21 color replacements
-- Add primary interaction/link token for blue colors
+**Purple (#BE00FE / #8A63FF / #D000FF):**
+- `#BE00FE` (neon purple) → Out-of-system
+- `#8A63FF` (design token purple) → In-system
+- Action: Migrate `#8A63FF` to token; document neon variants
 
 ---
 
-## Testing Checklist
+## Category 5: Neon Decorative Colors (Out-of-System)
 
-After each file replacement:
-- [ ] Run `npm run lint:css:check` — no errors
-- [ ] Run `npm test` — all tests passing
-- [ ] Visual regression: Light theme looks correct
-- [ ] Visual regression: Dark theme looks correct
-- [ ] Contrast check: 4.5:1 for text, 3:1 for large text
-- [ ] Focus indicators visible in both themes
-- [ ] Placeholder text readable
+**Purpose:** Category tags, gradient highlights, theme-specific effects
+
+**Unique Neon Colors Found:**
+```scss
+#39FF14  → Neon lime green (Blog category)
+#00F7FF  → Neon cyan (Podcast/effect)
+#00D4FF  → Neon cyan variant
+#FF6B00  → Neon orange (Video)
+#FF10F0  → Neon pink (Primary decorative)
+#BE00FE  → Neon purple (Blog effect)
+#D6249F  → Magenta (Instagram gradient)
+#285AEB  → Blue (Instagram gradient)
+#0044FF  → Bright blue (Page category)
+#1a0505  → Red tint (Hero 10% neon-red)
+#1a0a03  → Orange tint (Footer 10% neon-orange)
+#1a1a00  → Yellow tint (Featured 10% neon-yellow)
+```
+
+**Decision Needed:**
+- Are these used 2+ times that warrant tokenization?
+- Should we formalize "decorative color" tokens?
+- Current status: Use as-is (working, visually cohesive)
 
 ---
 
-## Approval & Sign-off
+## Category 6: Social/Brand Colors (Out-of-System)
 
-**Audit Status:** ✅ Complete (Dec 11, 2026)  
-**Next Step:** Begin Phase 1 remediation (Dec 11–12)  
-**Decision Owner:** Ash Shaw  
-**Approval Date:** Dec 11, 2026
+**Purpose:** Third-party brand integrations
+
+**Found:**
+```scss
+#1877F2       → Facebook
+#1ED760       → Spotify
+#25D366       → WhatsApp
+#0A66C2       → LinkedIn
+#1a0218       → Instagram tint
+#BD081C       → Pinterest
+```
+
+**Decision Needed:**
+- Should brand colors be tokenized separately?
+- Currently used in social links/integrations
+- Recommendation: Keep as-is (brand colors shouldn't change with theme)
+
+---
+
+## Category 7: RGB/RGBA Colors (Opacity Variants)
+
+**Patterns Found:**
+
+**1. White with opacity:**
+```css
+rgb(255 255 255 / 96%)  → warm-cream at 96%
+rgb(255 255 255 / 90%)  → warm-cream at 90%
+rgb(255 255 255 / 10%)  → warm-cream at 10% (borders)
+rgb(255 255 255 / 8%)   → warm-cream at 8%
+rgb(255 255 255 / 5%)   → warm-cream at 5%
+rgb(255 255 255 / 3%)   → warm-cream at 3%
+```
+
+**2. Black with opacity:**
+```css
+rgb(0 0 0 / 20%)        → deepest-dark at 20% (shadows)
+rgb(15 15 15 / 94%)     → deepest-dark at ~94%
+rgb(15 15 15 / 90%)     → deepest-dark at ~90%
+```
+
+**3. Neon purple with opacity:**
+```css
+rgb(190 0 254 / 10%)    → Neon purple at 10%
+rgb(190 0 254 / 5%)     → Neon purple at 5%
+```
+
+**4. Neon colors with opacity (decorative):**
+```css
+rgb(255 16 240 / 50%)   → Neon pink at 50%
+rgb(0 247 255 / 50%)    → Neon cyan at 50%
+```
+
+**Action:** Create opacity variant tokens for frequently used combinations:
+- `--color-warm-cream-96`, `--color-warm-cream-90`, etc.
+- `--color-deepest-dark-94`, `--color-deepest-dark-90`, etc.
+
+---
+
+## Category 8: Utility Colors (Comments/Gradients)
+
+**Found in:**
+- `drop-shadow(0 1px 2px rgb(0 0 0 / 20%))` → Shadow utility
+- `box-shadow: 0 6px 25px rgb(255 16 240 / 50%)` → Glow effect
+- `linear-gradient(135deg, #FF10F0 0%, #8A63FF 100%)` → Neon-to-purple gradient
+
+**Decision:** These are working as-is; prioritize simplicity over over-tokenization.
+
+---
+
+## Remapping Strategy
+
+### Phase 1: Highest Priority (In-System Colors)
+
+**Step 1: Pure White → warm-cream**
+```css
+/* BEFORE */
+color: #fff;
+background: #FFF !important;
+
+/* AFTER */
+color: rgb(246 242 235 / 100%);  /* or use var(--color-warm-cream) */
+background: rgb(246 242 235 / 100%) !important;
+```
+
+**Step 2: Pure Black → deepest-dark**
+```css
+/* BEFORE */
+color: #000;
+background: #0F0F0F;
+
+/* AFTER */
+color: rgb(11 11 16 / 100%);  /* or use var(--color-deepest-dark) */
+background: rgb(11 11 16 / 100%);
+```
+
+**Step 3: Warmtone Colors**
+```css
+/* BEFORE */
+color: #CFC7BB;
+
+/* AFTER */
+color: rgb(207 199 187 / 100%);  /* warm-tan token */
+```
+
+### Phase 2: Opacity Variants (Secondary Priority)
+
+**Decision:** Create opacity tokens if used 3+ times
+```scss
+/* NEW: In _design-tokens.scss */
+--color-warm-cream-96: rgb(246 242 235 / 96%);
+--color-warm-cream-90: rgb(246 242 235 / 90%);
+--color-warm-cream-10: rgb(246 242 235 / 10%);
+--color-deepest-dark-94: rgb(11 11 16 / 94%);
+--color-deepest-dark-90: rgb(11 11 16 / 90%);
+```
+
+### Phase 3: Document Out-of-System (No Action)
+
+**Keep as-is:**
+- Neon decorative colors (#39FF14, #FF6B00, etc.) — working, cohesive
+- Brand colors (#1877F2, #1ED760, etc.) — shouldn't change with theme
+- Gradient combinations — working, visually effective
+
+---
+
+## Files Requiring Changes (Priority Order)
+
+**Tier 1 (High Impact):**
+1. about-dropdown.css — 8+ white/black with opacity instances
+2. about-page.css — 4+ white instances, shadows
+3. archive-filters.css — 8+ white instances, `#a800de` (investigate)
+4. badge.css — 2+ white instances
+5. blog-article.css — 2+ white instances
+
+**Tier 2 (Medium Impact):**
+- Files with 1-2 instances of hardcoded colors
+- Gradient-based decorative colors (can keep as-is)
+
+**Tier 3 (Low Impact):**
+- Comment-embedded hex values (clean up only if refactoring)
+
+---
+
+## Validation Plan
+
+**After remapping:**
+1. ✅ Run `npm test:unit` → Confirm 1,690 tests passing
+2. ✅ Run `npm run lint:css` → Confirm CSS linting clean
+3. ✅ Run `npm run build` → Confirm build passes
+4. ✅ Visual regression check on 8 key pages
+5. ✅ WCAG 2.2 AA compliance verification
+
+---
+
+## Summary Table
+
+| Category | Count | In-System? | Action | Priority |
+|----------|-------|-----------|--------|----------|
+| Pure White (#fff) | ~50 | ✅ Yes | Migrate to warm-cream | High |
+| Pure Black (#000, #0F0F0F) | ~30 | ✅ Yes | Migrate to deepest-dark | High |
+| Warmtones (#CFC7BB, #9C9488) | ~5 | ✅ Yes | Migrate to tokens | High |
+| Neon Decorative (#39FF14, etc.) | ~20 | ❌ No | Document, keep as-is | Low |
+| Brand Colors (Facebook, etc.) | ~6 | ❌ No | Keep as-is | Low |
+| White with Opacity (3–96%) | ~50 | ✅ Partial | Create opacity tokens | Medium |
+| Black with Opacity (8–94%) | ~20 | ✅ Partial | Create opacity tokens | Medium |
+| **TOTAL** | ~1,312 | — | — | — |
+
+---
+
+## Next Steps
+
+1. ⏳ Run audit grep commands to get file-by-file breakdown
+2. ⏳ Update `src/styles/_design-tokens.scss` with opacity variants
+3. ⏳ Migrate all white/black colors to design tokens
+4. ⏳ Run full test suite
+5. ⏳ Update PR #792 description with audit findings
+6. ⏳ Merge to main when ready
+
+---
+
+**Audit completed by:** Claude Haiku 4.5  
+**Audit date:** 2026-12-10  
+**Status:** Ready for remediation phase

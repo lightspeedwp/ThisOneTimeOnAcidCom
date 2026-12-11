@@ -1,7 +1,7 @@
 # Phase 2c Troubleshooting Guide
 
-**Media Library Asset Management — Common Issues & Solutions**  
-**Date:** 2026-12-02  
+**Media Library Asset Management — Common Issues & Solutions**
+**Date:** 2026-12-02
 **Version:** 1.0.0
 
 ---
@@ -11,12 +11,16 @@
 ### Symptom Matrix
 
 | Symptom | Likely Cause | First Check |
+
 |---------|--------------|-------------|
 | Slow requests (>500ms) | Netlify CDN latency | Check error logs |
+
 | Requests rejected | Circuit breaker open | `resilientExecutor.getCircuitBreakerState()` |
 | Wrong search results | Index out of sync | `searchIndex.checkConsistency()` |
+
 | Update fails with 400 | Immutable field mutation | Check request body |
 | Data corruption | Concurrent write race | Review audit log |
+
 | High memory usage | Error log unchecked | `errorLogger.getStatistics()` |
 
 ---
@@ -34,7 +38,6 @@ console.log(`Avg: ${metrics.avg}ms, Max: ${metrics.max}ms`);
 const stats = errorLogger.getStatistics();
 console.log(`Errors: ${stats.totalErrors}`);
 ```text
-
 ### Common Causes & Solutions
 
 #### Cause 1: Netlify CDN Degradation
@@ -77,12 +80,11 @@ const consistency = await searchIndex.checkConsistency(expectedIds);
 if (!consistency.consistent) {
   console.log('Missing:', consistency.missing);
   console.log('Extra:', consistency.extra);
-  
+
   // Rebuild if corrupted
   await searchIndex.rebuildIndex(allAssets);
 }
 ```text
-
 #### Cause 4: Too Many Concurrent Operations
 
 **Symptoms:**
@@ -109,7 +111,6 @@ console.log(state); // Should be CLOSED, is OPEN?
 const errors = errorLogger.getSeverityLogs(ErrorSeverity.ERROR);
 errors.forEach(e => console.log(e.message));
 ```text
-
 ### Root Causes & Recovery
 
 #### Cause 1: Cascading Service Failure
@@ -130,7 +131,6 @@ errors.forEach(e => console.log(e.message));
 resilientExecutor.resetCircuitBreaker();
 // WARNING: Verify root cause first
 ```text
-
 #### Cause 2: Threshold Too Strict
 
 **Symptoms:**
@@ -146,7 +146,6 @@ const executor = new ResilientExecutor(
   { failureThreshold: 10 } // Increase threshold
 );
 ```text
-
 #### Cause 3: Misconfigured Timeout
 
 **Symptoms:**
@@ -158,13 +157,16 @@ const executor = new ResilientExecutor(
 ```typescript
 // Increase retry timeout
 const executor = new ResilientExecutor(
-  { 
-    maxRetries: 3,
-    maxDelayMs: 20000 // Increase from 10000
+  {
+```text
+maxRetries: 3,
+```text
+```text
+maxDelayMs: 20000 // Increase from 10000
+```text
   }
 );
 ```text
-
 ---
 
 ## Issue: Search Index Out of Sync
@@ -183,7 +185,6 @@ console.log({
   extra: consistency.extra.length
 });
 ```text
-
 ### Common Causes
 
 #### Cause 1: Asset Not Indexed After Create
@@ -202,7 +203,6 @@ await searchIndex.indexAsset(asset);
 // Verify
 const results = await searchIndex.search({ query: asset.filename });
 ```text
-
 #### Cause 2: Index Corrupted or Incomplete
 
 **Symptoms:**
@@ -220,7 +220,6 @@ console.log(`Indexed: ${result.indexed}, Failed: ${result.failed}`);
 const stats = await searchIndex.getIndexStats();
 console.log(`Health: ${stats.indexHealth}`);
 ```text
-
 #### Cause 3: Stale Cache
 
 **Symptoms:**
@@ -243,14 +242,21 @@ console.log(`Health: ${stats.indexHealth}`);
 // Example error response
 {
   "error": {
-    "type": "VALIDATION_ERROR",
-    "message": "Cannot mutate immutable field: contentHash",
-    "userMessage": "Invalid input. Please check your data and try again.",
-    "statusCode": 400
+```text
+"type": "VALIDATION_ERROR",
+```text
+```text
+"message": "Cannot mutate immutable field: contentHash",
+```text
+```text
+"userMessage": "Invalid input. Please check your data and try again.",
+```text
+```text
+"statusCode": 400
+```text
   }
 }
 ```text
-
 ### Immutable Field Mutation
 
 **Immutable Fields (cannot be changed):**
@@ -282,7 +288,6 @@ await mediaGallery.updateAssetMetadata(assetId, {
   credits: 'New artist'
 });
 ```text
-
 ### Other Validation Errors
 
 #### Invalid Status Value
@@ -295,7 +300,6 @@ await mediaGallery.updateAssetMetadata(assetId, {
 { status: 'published' }
 { status: 'retired' } // Only in delete, not in update
 ```text
-
 #### Invalid Array Elements
 ```typescript
 // ❌ Invalid usages
@@ -304,7 +308,6 @@ await mediaGallery.updateAssetMetadata(assetId, {
 // ✅ Valid usages
 { usages: ['blog-post', 'social-media'] }
 ```text
-
 ---
 
 ## Issue: High Memory Usage
@@ -324,7 +327,6 @@ console.log(`Total errors logged: ${stats.totalErrors}`);
 const indexStats = await searchIndex.getIndexStats();
 console.log(`Assets indexed: ${indexStats.indexedAssets}`);
 ```text
-
 ### Common Causes
 
 #### Cause 1: Error Log Unbounded Growth
@@ -346,7 +348,6 @@ errorLogger.clearOperation('upload');
 const stats = errorLogger.getStatistics();
 // Should show <100 errors per operation
 ```text
-
 #### Cause 2: Search Index Too Large
 
 **Symptoms:**
@@ -366,7 +367,6 @@ console.log(`Memory per asset: ${sizePerAsset / 1024}KB`);
 // - Implement tiered indexing
 // - Use backend search service (Meilisearch)
 ```text
-
 #### Cause 3: Retained References
 
 **Symptoms:**
@@ -391,11 +391,12 @@ console.log(`Memory per asset: ${sizePerAsset / 1024}KB`);
 const auditLog = await assetMetadata.getAuditLog(assetId);
 auditLog.forEach(entry => {
   if (entry.operation === 'UPDATE') {
-    console.log(`${entry.timestamp}: ${entry.operator}`);
+```text
+console.log(`${entry.timestamp}: ${entry.operator}`);
+```text
   }
 });
 ```text
-
 ### Causes & Prevention
 
 #### Cause 1: Race Condition on Update
@@ -417,7 +418,6 @@ await mediaGallery.updateAssetMetadata(assetId, {
   ifVersion: currentVersion // Only update if version matches
 });
 ```text
-
 #### Cause 2: Concurrent Deletes
 
 **Symptoms:**
@@ -436,7 +436,6 @@ if (!exists) {
   throw new Error('Asset was deleted');
 }
 ```text
-
 ---
 
 ## Diagnostic Commands
@@ -450,30 +449,52 @@ async function healthCheck() {
   // 1. Storage
   console.log('1. Storage:');
   try {
-    const testAsset = await assetStorage.writeAsset('test', 'test.jpg', new Blob());
-    await assetStorage.readAsset('test');
-    console.log('✅ Storage working\n');
+```text
+const testAsset = await assetStorage.writeAsset('test', 'test.jpg', new Blob());
+```text
+```text
+await assetStorage.readAsset('test');
+```text
+```text
+console.log('✅ Storage working\n');
+```text
   } catch (e) {
-    console.log('❌ Storage error:', e.message, '\n');
+```text
+console.log('❌ Storage error:', e.message, '\n');
+```text
   }
 
   // 2. Metadata
   console.log('2. Metadata:');
   try {
-    const stats = await assetMetadata.getStatistics();
-    console.log(`✅ ${stats.total} assets recorded\n`);
+```text
+const stats = await assetMetadata.getStatistics();
+```text
+```text
+console.log(`✅ ${stats.total} assets recorded\n`);
+```text
   } catch (e) {
-    console.log('❌ Metadata error:', e.message, '\n');
+```text
+console.log('❌ Metadata error:', e.message, '\n');
+```text
   }
 
   // 3. Search
   console.log('3. Search:');
   try {
-    const indexStats = await searchIndex.getIndexStats();
-    console.log(`✅ ${indexStats.indexedAssets} assets indexed`);
-    console.log(`   Health: ${(indexStats.indexHealth * 100).toFixed(0)}%\n`);
+```text
+const indexStats = await searchIndex.getIndexStats();
+```text
+```text
+console.log(`✅ ${indexStats.indexedAssets} assets indexed`);
+```text
+```text
+console.log(`   Health: ${(indexStats.indexHealth * 100).toFixed(0)}%\n`);
+```text
   } catch (e) {
-    console.log('❌ Search error:', e.message, '\n');
+```text
+console.log('❌ Search error:', e.message, '\n');
+```text
   }
 
   // 4. Circuit Breaker
@@ -488,26 +509,24 @@ async function healthCheck() {
   console.log(`   By type:`, errorStats.errorsByType, '\n');
 }
 ```text
-
 ### Reset All Diagnostic State
 
 ```typescript
 async function resetDiagnosticState() {
   console.log('Resetting diagnostic state...');
-  
+
   // Clear error logs
   errorLogger.clear();
-  
+
   // Reset circuit breaker
   resilientExecutor.resetCircuitBreaker();
-  
+
   // Clear transient cache (if any)
   // Note: Do NOT clear actual data
-  
+
   console.log('✅ Reset complete');
 }
 ```text
-
 ---
 
 ## Escalation Paths
@@ -515,10 +534,13 @@ async function resetDiagnosticState() {
 ### When to Escalate
 
 | Situation | Action | Contact |
+
 |-----------|--------|---------|
 | Netlify Blobs down | Wait for status page update | Netlify Support |
+
 | Memory leak persists | File bug with heap dump | Engineering team |
 | Performance degrades | Implement Phase 2d optimizations | Product management |
+
 | Data corruption suspected | Restore from backup | Database team |
 | Cascading failures | Implement circuit breaker tuning | DevOps |
 
@@ -539,7 +561,6 @@ const diagnostic = {
 // Save for investigation
 console.log(JSON.stringify(diagnostic, null, 2));
 ```text
-
 ---
 
 ## Prevention Best Practices
@@ -572,9 +593,9 @@ console.log(JSON.stringify(diagnostic, null, 2));
 - **Health Check Script:** `scripts/health-check.ts`
 - **Diagnostic Commands:** `scripts/diagnose.ts`
 - **Error Logger:** `src/admin/services/errorLogger.ts`
-- **Performance Metrics:** `src/admin/services/*.ts` (recordMetric)
+- *_Performance Metrics:__ `src/admin/services/_.ts` (recordMetric)
 
 ---
 
-*Phase 2c Troubleshooting Guide — Version 1.0.0*  
-*Last updated: 2026-12-02 by Claude Haiku 4.5*
+_Phase 2c Troubleshooting Guide — Version 1.0.0_
+_Last updated: 2026-12-02 by Claude Haiku 4.5_

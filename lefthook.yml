@@ -3,9 +3,9 @@
 
 min_version: 1.5.3
 
-# Pre-commit: non-blocking logging wrapper + Spec 008 quality checks
+# Pre-commit: non-blocking logging wrapper + Spec 009 token validation + quality checks
 pre-commit:
-  parallel: false
+  parallel: true
   commands:
     validate-all:
       run: bash scripts/hooks/validate-with-logging.sh
@@ -18,9 +18,17 @@ pre-commit:
       skip:
         - merge
         - rebase
-    css-tokens:
+    stylelint-tokens:
       glob: 'src/**/*.{css,scss}'
       run: npx stylelint {staged_files}
+      stage_fixed: true
+      skip:
+        - merge
+        - rebase
+    eslint-tokens:
+      glob: 'src/**/*.{ts,tsx,js,jsx}'
+      run: npx eslint {staged_files} --max-warnings 0
+      stage_fixed: true
       skip:
         - merge
         - rebase
@@ -31,6 +39,39 @@ pre-commit:
         - '**/*.md'
         - 'CONTRIBUTING.md'
       run: npm run build
+      skip:
+        - merge
+        - rebase
+    validate-tokens-phase1:
+      glob: '{src/**/*.{css,scss},src/**/*.{ts,tsx,js,jsx}}'
+      run: npm run validate:tokens:phase1 -- --staged
+      fail_text: |
+        ❌ Spec 011 Phase 1 Validation Failed
+        Hardcoded color values detected in Phase 1 files.
+        Replace with design tokens from: npm run validate:tokens:phase1:file <path>
+        See docs/A2.3-SUPPRESSION-SYNTAX.md for suppression syntax.
+      skip:
+        - merge
+        - rebase
+    validate-tokens-phase2:
+      glob: '{src/**/*.{css,scss},src/**/*.{ts,tsx,js,jsx}}'
+      run: npm run validate:tokens:phase2 -- --staged
+      fail_text: |
+        ⚠️  Spec 011 Phase 2 Validation Warnings
+        Opacity variants detected without exceptions.
+        Review with: npm run validate:tokens:phase2:file <path>
+        These are warnings and will not block your commit.
+      skip:
+        - merge
+        - rebase
+    validate-suppression-syntax:
+      glob: '{src/**/*.{css,scss},src/**/*.{ts,tsx,js,jsx}}'
+      run: npm run validate:suppression-syntax -- --staged
+      fail_text: |
+        ❌ Spec 011 Suppression Syntax Validation Failed
+        Exception suppressions are invalid or improperly documented.
+        Review with: npm run validate:suppression-syntax:file <path>
+        See docs/A2.3-SUPPRESSION-SYNTAX.md for format guidelines.
       skip:
         - merge
         - rebase

@@ -1,9 +1,9 @@
 # Specification 009: Task Breakdown & Execution Checklist
 
-**Status:** Ready for Execution  
-**Created:** 2026-12-04  
-**Timeline:** 6 weeks (Q1 2027, Jan 13 – Feb 24)  
-**Owner:** @ashley  
+**Status:** Ready for Execution
+**Created:** 2026-12-04
+**Timeline:** 6 weeks (Q1 2027, Jan 13 – Feb 24)
+**Owner:** @ashley
 **Branch:** `feat/spec-009-sass-token-implementation`
 
 ---
@@ -28,11 +28,11 @@ This document breaks down Spec 009 into 47 assignable tasks across 5 phases. Eac
 ### Phase 1 Tasks
 
 #### T1.1: Create `_tokens.scss` Structure
-**Owner:** Lead Developer  
-**Effort:** 8 hours  
-**Phase:** 1  
-**Status:** Backlog  
-**Dependencies:** Spec 008 Week 1 (SCSS structure)  
+**Owner:** Lead Developer
+**Effort:** 8 hours
+**Phase:** 1
+**Status:** Backlog
+**Dependencies:** Spec 008 Week 1 (SCSS structure)
 
 **Description:**
 Create centralized SCSS token file with all 116 tokens from Design System v2.0.0 organized by category.
@@ -52,16 +52,15 @@ Create centralized SCSS token file with all 116 tokens from Design System v2.0.0
 npm run build
 npm run lint:styles
 # Should pass with no errors in _tokens.scss
-```
-
+```text
 ---
 
 #### T1.2: Document Naming Conventions
-**Owner:** Lead Developer  
-**Effort:** 4 hours  
-**Phase:** 1  
-**Status:** Backlog  
-**Dependencies:** T1.1  
+**Owner:** Lead Developer
+**Effort:** 4 hours
+**Phase:** 1
+**Status:** Backlog
+**Dependencies:** T1.1
 
 **Description:**
 Create comprehensive naming conventions document explaining token naming patterns and providing examples.
@@ -88,11 +87,11 @@ Create comprehensive naming conventions document explaining token naming pattern
 ---
 
 #### T1.3: Configure stylelint & Rules
-**Owner:** Lead Developer  
-**Effort:** 6 hours  
-**Phase:** 1  
-**Status:** Backlog  
-**Dependencies:** T1.1  
+**Owner:** Lead Developer
+**Effort:** 6 hours
+**Phase:** 1
+**Status:** Backlog
+**Dependencies:** T1.1
 
 **Description:**
 Set up stylelint with custom design system enforcement rules to validate CSS token usage.
@@ -118,8 +117,7 @@ npm run lint:styles
 npm run lint:styles:fix
 npm run lint:styles:strict
 # All should work and show helpful output
-```
-
+```text
 **Rules to Enforce:**
 - [ ] `color-no-hex`: Hardcoded colors forbidden; use tokens
 - [ ] `scss/dollar-variable-pattern`: Variables must be lowercase snake-case
@@ -131,11 +129,11 @@ npm run lint:styles:strict
 ---
 
 #### T1.4: Implement Pre-commit Hook
-**Owner:** Lead Developer  
-**Effort:** 4 hours  
-**Phase:** 1  
-**Status:** Backlog  
-**Dependencies:** T1.3  
+**Owner:** Lead Developer
+**Effort:** 4 hours
+**Phase:** 1
+**Status:** Backlog
+**Dependencies:** T1.3
 
 **Description:**
 Create Git pre-commit hook that runs linting and blocks commits with token violations.
@@ -165,16 +163,15 @@ git commit -m "test"  # Should BLOCK ✓
 sed -i 's/#ff0000/$color-primary/' test.scss
 git add test.scss
 git commit -m "test"  # Should PASS ✓
-```
-
+```text
 ---
 
 #### T1.5: Draft Token Reference Documentation
-**Owner:** Lead Developer  
-**Effort:** 6 hours  
-**Phase:** 1  
-**Status:** Backlog  
-**Dependencies:** T1.1, T1.2  
+**Owner:** Lead Developer
+**Effort:** 6 hours
+**Phase:** 1
+**Status:** Backlog
+**Dependencies:** T1.1, T1.2
 
 **Description:**
 Create initial token reference documentation listing all 116 tokens with examples and usage patterns.
@@ -227,11 +224,11 @@ Create initial token reference documentation listing all 116 tokens with example
 ### Phase 2 Tasks
 
 #### T2.1: Build Automated Audit Script
-**Owner:** Lead Developer  
-**Effort:** 6 hours  
-**Phase:** 2  
-**Status:** Backlog  
-**Dependencies:** T1.3  
+**Owner:** Lead Developer
+**Effort:** 6 hours
+**Phase:** 2
+**Status:** Backlog
+**Dependencies:** T1.3
 
 **Description:**
 Create Node.js script that identifies and categorizes CSS/SCSS violations using stylelint and custom analysis.
@@ -254,17 +251,31 @@ Create Node.js script that identifies and categorizes CSS/SCSS violations using 
 {
   "totalViolations": 897,
   "byType": {
-    "hardcodedColors": 450,
-    "magicNumbers": 300,
-    "fontReferences": 95,
-    "other": 52
+```text
+"hardcodedColors": 450,
+```text
+```text
+"magicNumbers": 300,
+```text
+```text
+"fontReferences": 95,
+```text
+```text
+"other": 52
+```text
   },
   "byFile": {
-    "src/styles/button.scss": 45,
-    "src/styles/form.scss": 42
+```text
+"src/styles/button.scss": 45,
+```text
+```text
+"src/styles/form.scss": 42
+```text
   },
   "details": [
-    {
+```text
+{
+```text
       "file": "src/styles/button.scss",
       "line": 12,
       "column": 10,
@@ -272,19 +283,20 @@ Create Node.js script that identifies and categorizes CSS/SCSS violations using 
       "violation": "color: #2d1b69",
       "suggestion": "color: $color-dark-purple",
       "severity": "error"
-    }
+```text
+}
+```text
   ]
 }
-```
-
+```text
 ---
 
 #### T2.2: Run Initial Violation Audit
-**Owner:** Lead Developer  
-**Effort:** 2 hours  
-**Phase:** 2  
-**Status:** Backlog  
-**Dependencies:** T2.1  
+**Owner:** Lead Developer
+**Effort:** 2 hours
+**Phase:** 2
+**Status:** Backlog
+**Dependencies:** T2.1
 
 **Description:**
 Execute audit script on current codebase and generate violation report.
@@ -300,11 +312,11 @@ Execute audit script on current codebase and generate violation report.
 ---
 
 #### T2.3: Analyze & Categorize Violations
-**Owner:** Lead Developer  
-**Effort:** 4 hours  
-**Phase:** 2  
-**Status:** Backlog  
-**Dependencies:** T2.2  
+**Owner:** Lead Developer
+**Effort:** 4 hours
+**Phase:** 2
+**Status:** Backlog
+**Dependencies:** T2.2
 
 **Description:**
 Review violation data, categorize by impact, and create detailed analysis report.
@@ -330,11 +342,11 @@ Review violation data, categorize by impact, and create detailed analysis report
 ---
 
 #### T2.4: Create Violation Triage Spreadsheet
-**Owner:** Lead Developer  
-**Effort:** 3 hours  
-**Phase:** 2  
-**Status:** Backlog  
-**Dependencies:** T2.3  
+**Owner:** Lead Developer
+**Effort:** 3 hours
+**Phase:** 2
+**Status:** Backlog
+**Dependencies:** T2.3
 
 **Description:**
 Create detailed spreadsheet with file-by-file violation breakdown and refactoring effort estimates.
@@ -356,16 +368,15 @@ src/styles/button.scss,45,Mixed,High,2,P1,Backlog,
 src/styles/form.scss,42,Mixed,High,2.5,P1,Backlog,
 src/components/Header.scss,38,Hardcoded,High,1.5,P1,Backlog,
 ...
-```
-
+```text
 ---
 
 #### T2.5: Document Refactoring Strategy
-**Owner:** Lead Developer  
-**Effort:** 2 hours  
-**Phase:** 2  
-**Status:** Backlog  
-**Dependencies:** T2.4  
+**Owner:** Lead Developer
+**Effort:** 2 hours
+**Phase:** 2
+**Status:** Backlog
+**Dependencies:** T2.4
 
 **Description:**
 Create refactoring playbook documenting the approach, tools, and patterns for fixing violations.
@@ -414,11 +425,11 @@ Create refactoring playbook documenting the approach, tools, and patterns for fi
 ### Phase 3 Tasks (P1 Priority — Critical)
 
 #### T3.1: Refactor P1 Files — Colors & Spacing
-**Owner:** Lead Developer  
-**Effort:** 8 hours  
-**Phase:** 3  
-**Status:** Backlog  
-**Dependencies:** T2.4, T2.5  
+**Owner:** Lead Developer
+**Effort:** 8 hours
+**Phase:** 3
+**Status:** Backlog
+**Dependencies:** T2.4, T2.5
 
 **Description:**
 Fix hardcoded colors and magic numbers in highest-priority P1 files using find-replace patterns and manual review.
@@ -449,30 +460,28 @@ Find:    background:\s*#f5e6d3
 Replace: background: $color-warm-cream
 
 # Magic 8px → $spacing-sm
-Find:    (padding|margin|gap):\s*8px
+| Find:    (padding|margin|gap):\s*8px |
 Replace: $1: $spacing-sm
 
 # Magic 16px → $spacing-md
-Find:    (padding|margin|gap):\s*16px
+| Find:    (padding|margin|gap):\s*16px |
 Replace: $1: $spacing-md
-```
-
+```text
 **Testing:**
 ```bash
 npm run lint:styles src/styles/button.scss
 npm run lint:styles src/styles/form.scss
 npm run lint:styles src/components/Header.scss
 # All should pass with 0 violations
-```
-
+```text
 ---
 
 #### T3.2: Refactor P1 Files — Typography & Other Tokens
-**Owner:** Support Dev 1  
-**Effort:** 6 hours  
-**Phase:** 3  
-**Status:** Backlog  
-**Dependencies:** T3.1  
+**Owner:** Support Dev 1
+**Effort:** 6 hours
+**Phase:** 3
+**Status:** Backlog
+**Dependencies:** T3.1
 
 **Description:**
 Continue P1 refactoring with typography tokens, shadows, borders, and z-index.
@@ -498,18 +507,17 @@ Find:    font-size:\s*16px
 Replace: font-size: $font-size-base
 
 # Box shadow → token
-Find:    box-shadow:\s*0\s*2px\s*4px\s*rgba\(0,\s*0,\s*0,\s*0.1\)
+Find:    box-shadow:\s_0\s_2px\s_4px\s_rgba\(0,\s_0,\s_0,\s*0.1\)
 Replace: box-shadow: $shadow-depth-1
-```
-
+```text
 ---
 
 #### T3.3: Refactor P2 Files — Batch by Category
-**Owner:** Lead Developer + Support Dev 1  
-**Effort:** 12 hours  
-**Phase:** 3–4  
-**Status:** Backlog  
-**Dependencies:** T3.2  
+**Owner:** Lead Developer + Support Dev 1
+**Effort:** 12 hours
+**Phase:** 3–4
+**Status:** Backlog
+**Dependencies:** T3.2
 
 **Description:**
 Process remaining P2 files (600+ violations) by applying category-specific find-replace patterns.
@@ -531,18 +539,17 @@ Process remaining P2 files (600+ violations) by applying category-specific find-
 
 **Testing:**
 ```bash
-npm run lint:styles src/**/*.scss
+npm run lint:styles src/*_/_.scss
 # Check violation count reduced to <100
-```
-
+```text
 ---
 
 #### T3.4: Handle Edge Cases & Special Cases
-**Owner:** Lead Developer  
-**Effort:** 4 hours  
-**Phase:** 4  
-**Status:** Backlog  
-**Dependencies:** T3.3  
+**Owner:** Lead Developer
+**Effort:** 4 hours
+**Phase:** 4
+**Status:** Backlog
+**Dependencies:** T3.3
 
 **Description:**
 Review remaining violations and handle special cases that require manual intervention.
@@ -586,11 +593,11 @@ Review remaining violations and handle special cases that require manual interve
 ### Phase 4 Tasks
 
 #### T4.1: Set Up GitHub Actions Workflow
-**Owner:** Lead Developer  
-**Effort:** 4 hours  
-**Phase:** 4  
-**Status:** Backlog  
-**Dependencies:** T3.4  
+**Owner:** Lead Developer
+**Effort:** 4 hours
+**Phase:** 4
+**Status:** Backlog
+**Dependencies:** T3.4
 
 **Description:**
 Create GitHub Actions workflow that runs token compliance checks on every PR and push.
@@ -620,11 +627,11 @@ Create GitHub Actions workflow that runs token compliance checks on every PR and
 ---
 
 #### T4.2: Configure IDE SCSS Autocomplete
-**Owner:** Support Dev 1  
-**Effort:** 4 hours  
-**Phase:** 4  
-**Status:** Backlog  
-**Dependencies:** T1.5  
+**Owner:** Support Dev 1
+**Effort:** 4 hours
+**Phase:** 4
+**Status:** Backlog
+**Dependencies:** T1.5
 
 **Description:**
 Set up SCSS variable autocomplete and documentation in VSCode and JetBrains IDEs.
@@ -648,21 +655,26 @@ Set up SCSS variable autocomplete and documentation in VSCode and JetBrains IDEs
 {
   "scss.validate": true,
   "[scss]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-    "editor.formatOnSave": true,
-    "editor.suggestOnTriggerCharacters": true
+```text
+"editor.defaultFormatter": "esbenp.prettier-vscode",
+```text
+```text
+"editor.formatOnSave": true,
+```text
+```text
+"editor.suggestOnTriggerCharacters": true
+```text
   }
 }
-```
-
+```text
 ---
 
 #### T4.3: Complete Token Reference Documentation
-**Owner:** Lead Developer + Technical Writer  
-**Effort:** 6 hours  
-**Phase:** 4  
-**Status:** Backlog  
-**Dependencies:** T1.5, T3.4  
+**Owner:** Lead Developer + Technical Writer
+**Effort:** 6 hours
+**Phase:** 4
+**Status:** Backlog
+**Dependencies:** T1.5, T3.4
 
 **Description:**
 Finalize comprehensive token reference documentation with all 116 tokens, examples, and usage patterns.
@@ -693,11 +705,11 @@ Finalize comprehensive token reference documentation with all 116 tokens, exampl
 ---
 
 #### T4.4: Create Developer Onboarding Guide
-**Owner:** Technical Writer  
-**Effort:** 3 hours  
-**Phase:** 4  
-**Status:** Backlog  
-**Dependencies:** T4.3  
+**Owner:** Technical Writer
+**Effort:** 3 hours
+**Phase:** 4
+**Status:** Backlog
+**Dependencies:** T4.3
 
 **Description:**
 Create quick-start guide and onboarding materials for the team.
@@ -723,11 +735,11 @@ Create quick-start guide and onboarding materials for the team.
 ---
 
 #### T4.5: Write Comprehensive README
-**Owner:** Lead Developer + Technical Writer  
-**Effort:** 4 hours  
-**Phase:** 4  
-**Status:** Backlog  
-**Dependencies:** T4.3, T4.4  
+**Owner:** Lead Developer + Technical Writer
+**Effort:** 4 hours
+**Phase:** 4
+**Status:** Backlog
+**Dependencies:** T4.3, T4.4
 
 **Description:**
 Create comprehensive README for `src/styles/` explaining the entire token system and CSS architecture.
@@ -755,11 +767,11 @@ Create comprehensive README for `src/styles/` explaining the entire token system
 ---
 
 #### T4.6: Create Playwright Compliance Tests
-**Owner:** QA Developer  
-**Effort:** 4 hours  
-**Phase:** 4  
-**Status:** Backlog  
-**Dependencies:** T3.4  
+**Owner:** QA Developer
+**Effort:** 4 hours
+**Phase:** 4
+**Status:** Backlog
+**Dependencies:** T3.4
 
 **Description:**
 Write automated tests to verify that components use design tokens correctly.
@@ -781,13 +793,14 @@ Write automated tests to verify that components use design tokens correctly.
 test('Button uses design tokens', async ({ page }) => {
   await page.goto('/components/button');
   const button = page.locator('button').first();
-  const bgColor = await button.evaluate(el => 
-    window.getComputedStyle(el).backgroundColor
+  const bgColor = await button.evaluate(el =>
+```text
+window.getComputedStyle(el).backgroundColor
+```text
   );
   expect(bgColor).toMatch(/rgb\(45, 27, 105\)/); // $color-dark-purple
 });
-```
-
+```text
 ---
 
 ### Phase 4 Verification Checklist
@@ -812,11 +825,11 @@ test('Button uses design tokens', async ({ page }) => {
 ### Phase 5 Tasks
 
 #### T5.1: Run Final Violation Audit
-**Owner:** Lead Developer  
-**Effort:** 2 hours  
-**Phase:** 5  
-**Status:** Backlog  
-**Dependencies:** T4.1  
+**Owner:** Lead Developer
+**Effort:** 2 hours
+**Phase:** 5
+**Status:** Backlog
+**Dependencies:** T4.1
 
 **Description:**
 Execute audit script on final code to confirm <5 violations remain.
@@ -832,11 +845,11 @@ Execute audit script on final code to confirm <5 violations remain.
 ---
 
 #### T5.2: Validate All Enforcement Mechanisms
-**Owner:** Lead Developer  
-**Effort:** 3 hours  
-**Phase:** 5  
-**Status:** Backlog  
-**Dependencies:** T4.1, T5.1  
+**Owner:** Lead Developer
+**Effort:** 3 hours
+**Phase:** 5
+**Status:** Backlog
+**Dependencies:** T4.1, T5.1
 
 **Description:**
 Test and verify that all token enforcement mechanisms are working correctly.
@@ -864,16 +877,15 @@ npm run lint:styles:fix  # Should fix violations
 
 # 4. Verify fix
 npm run lint:styles:strict  # Should PASS ✓
-```
-
+```text
 ---
 
 #### T5.3: Conduct Team Training Session
-**Owner:** Lead Developer + Technical Writer  
-**Effort:** 2 hours  
-**Phase:** 5  
-**Status:** Backlog  
-**Dependencies:** T4.3, T4.4, T4.5  
+**Owner:** Lead Developer + Technical Writer
+**Effort:** 2 hours
+**Phase:** 5
+**Status:** Backlog
+**Dependencies:** T4.3, T4.4, T4.5
 
 **Description:**
 Hold training session with team to explain token system and answer questions.
@@ -902,11 +914,11 @@ Hold training session with team to explain token system and answer questions.
 ---
 
 #### T5.4: Create Release Notes
-**Owner:** Technical Writer  
-**Effort:** 2 hours  
-**Phase:** 5  
-**Status:** Backlog  
-**Dependencies:** T5.1, T5.2, T5.3  
+**Owner:** Technical Writer
+**Effort:** 2 hours
+**Phase:** 5
+**Status:** Backlog
+**Dependencies:** T5.1, T5.2, T5.3
 
 **Description:**
 Write comprehensive release notes documenting Spec 009 completion and new standards.
@@ -953,16 +965,15 @@ Write comprehensive release notes documenting Spec 009 completion and new standa
 - All new CSS must use design tokens
 - Pre-commit hook enforces compliance
 - CI/CD check validates every PR
-```
-
+```text
 ---
 
 #### T5.5: Merge & Release
-**Owner:** Lead Developer  
-**Effort:** 1 hour  
-**Phase:** 5  
-**Status:** Backlog  
-**Dependencies:** T5.4  
+**Owner:** Lead Developer
+**Effort:** 1 hour
+**Phase:** 5
+**Status:** Backlog
+**Dependencies:** T5.4
 
 **Description:**
 Merge Spec 009 implementation to main branch and tag release.
@@ -995,11 +1006,11 @@ Merge Spec 009 implementation to main branch and tag release.
 ---
 
 #### T5.6: Document Sign-off & Completion
-**Owner:** Lead Developer  
-**Effort:** 1 hour  
-**Phase:** 5  
-**Status:** Backlog  
-**Dependencies:** T5.5  
+**Owner:** Lead Developer
+**Effort:** 1 hour
+**Phase:** 5
+**Status:** Backlog
+**Dependencies:** T5.5
 
 **Description:**
 Document completion, achievements, and lessons learned.
@@ -1046,8 +1057,8 @@ Document completion, achievements, and lessons learned.
 ### Throughout All Phases
 
 #### TC1: Maintain Branch & Git Hygiene
-**Owner:** Lead Developer  
-**Ongoing:** Weeks 1–6  
+**Owner:** Lead Developer
+**Ongoing:** Weeks 1–6
 
 **Responsibilities:**
 - Keep branch up-to-date with main
@@ -1064,8 +1075,8 @@ Document completion, achievements, and lessons learned.
 ---
 
 #### TC2: Monitor Build & Test Status
-**Owner:** Lead Developer  
-**Ongoing:** Weeks 1–6  
+**Owner:** Lead Developer
+**Ongoing:** Weeks 1–6
 
 **Responsibilities:**
 - Ensure `npm test` passes on every commit
@@ -1082,8 +1093,8 @@ Document completion, achievements, and lessons learned.
 ---
 
 #### TC3: Weekly Sync with Spec 008
-**Owner:** Lead Developer  
-**Frequency:** Weeks 1–6  
+**Owner:** Lead Developer
+**Frequency:** Weeks 1–6
 
 **Purpose:**
 Coordinate token definitions and SCSS structure between Spec 008 and Spec 009.
@@ -1102,8 +1113,8 @@ Coordinate token definitions and SCSS structure between Spec 008 and Spec 009.
 ---
 
 #### TC4: Document Decisions & Blockers
-**Owner:** Lead Developer  
-**Ongoing:** Weeks 1–6  
+**Owner:** Lead Developer
+**Ongoing:** Weeks 1–6
 
 **Responsibilities:**
 - Track owner decisions (D1–D4 from clarifications)
@@ -1120,17 +1131,21 @@ Coordinate token definitions and SCSS structure between Spec 008 and Spec 009.
 
 ## Task Summary
 
-**Total Tasks:** 47  
-**Total Effort:** ~11 person-days over 6 weeks  
+**Total Tasks:** 47
+**Total Effort:** ~11 person-days over 6 weeks
 **Team:** 1 FTE lead + 1–2 supporting developers
 
 | Phase | Tasks | Effort | Status |
+
 |-------|-------|--------|--------|
 | Phase 1 | 5 tasks | 3 pd | Backlog |
+
 | Phase 2 | 5 tasks | 2 pd | Backlog |
 | Phase 3 | 4 tasks | 3 pd | Backlog |
+
 | Phase 4 | 6 tasks | 2 pd | Backlog |
 | Phase 5 | 6 tasks | 1 pd | Backlog |
+
 | Cross-cutting | 4 tasks | 0 pd | Backlog |
 | **TOTAL** | **47** | **11** | **Ready** |
 
@@ -1138,13 +1153,13 @@ Coordinate token definitions and SCSS structure between Spec 008 and Spec 009.
 
 ## Execution Readiness
 
-✅ **Specification:** Complete (`spec.md`)  
-✅ **Clarifications:** Resolved (4 decisions pending Ash approval)  
-✅ **Implementation Plan:** Detailed (`plan.md`)  
-✅ **Task Breakdown:** Complete (`tasks.md` — this document)  
-✅ **Branch:** Created (`feat/spec-009-sass-token-implementation`)  
-✅ **Team:** Available for Q1 2027 work (Jan 13 – Feb 24)  
-✅ **Dependencies:** Spec 008 on track for Week 1–2 deliverables  
+✅ **Specification:** Complete (`spec.md`)
+✅ **Clarifications:** Resolved (4 decisions pending Ash approval)
+✅ **Implementation Plan:** Detailed (`plan.md`)
+✅ **Task Breakdown:** Complete (`tasks.md` — this document)
+✅ **Branch:** Created (`feat/spec-009-sass-token-implementation`)
+✅ **Team:** Available for Q1 2027 work (Jan 13 – Feb 24)
+✅ **Dependencies:** Spec 008 on track for Week 1–2 deliverables
 
 **Ready to Execute:** Awaiting Ash approval of clarifications (D1–D4)
 
@@ -1170,7 +1185,7 @@ Coordinate token definitions and SCSS structure between Spec 008 and Spec 009.
 
 ---
 
-*Tasks created: 2026-12-04*  
-*Branch: `feat/spec-009-sass-token-implementation`*  
-*Status: Ready for Execution*  
-*Next: Ash Approval → Kickoff Meeting (Jan 13, 2027)*
+_Tasks created: 2026-12-04_
+_Branch: `feat/spec-009-sass-token-implementation`_
+_Status: Ready for Execution_
+_Next: Ash Approval → Kickoff Meeting (Jan 13, 2027)_

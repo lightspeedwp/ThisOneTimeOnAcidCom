@@ -202,14 +202,14 @@
   color: var(--color-gray-600);
   padding: 0.25rem 0.5rem;
   border-radius: var(--radius-small);
-  background: rgb(0 0 0 / 3%);
+  background: rgb(11 11 16 / 3%);
   white-space: nowrap;
   margin-left: auto;
 }
 
 .dark .ebook-reader__session-status {
   color: var(--color-gray-300);
-  background: rgb(255 255 255 / 5%);
+  background: rgb(246 242 235 / 5%);
 }
 
 .ebook-reader__nav-btn--signout:disabled {

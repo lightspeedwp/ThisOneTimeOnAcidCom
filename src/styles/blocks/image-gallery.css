@@ -296,7 +296,7 @@
 .image-gallery__overlay {
   position: absolute;
   inset: 0;
-  background-color: rgb(0 0 0 / 45%);
+  background-color: rgb(11 11 16 / 45%);
   opacity: 0;
   transition: opacity 0.3s ease;
   display: flex;
@@ -324,9 +324,9 @@
   width: 3rem;
   height: 3rem;
   border-radius: var(--radius-full);
-  background-color: rgb(255 255 255 / 15%);
-  border: 2px solid rgb(255 255 255 / 50%);
-  color: #fff;
+  background-color: rgb(246 242 235 / 15%);
+  border: 2px solid rgb(246 242 235 / 50%);
+  color: var(--color-warm-cream);
   backdrop-filter: blur(var(--spacing-xs));
   transition: transform 0.25s ease, background-color 0.25s ease;
 }

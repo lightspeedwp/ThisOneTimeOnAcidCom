@@ -22,7 +22,7 @@
 
 ---
 
-## User Scenarios & Testing *(mandatory)*
+## User Scenarios & Testing _(mandatory)_
 
 ### User Story 1 - Visitor Signs Up for Writing Updates via Newsletter (Priority: P1)
 
@@ -128,7 +128,7 @@ After signing up on `/newsletter`, subscriber receives verification email, click
 
 ---
 
-## Requirements *(mandatory)*
+## Requirements _(mandatory)_
 
 ### Functional Requirements
 
@@ -150,7 +150,7 @@ After signing up on `/newsletter`, subscriber receives verification email, click
 - **FR-016**: All pages MUST be responsive on desktop (≥1024px), tablet (768-1023px), and mobile (<768px)
 - **FR-017**: Touch targets on all interactive elements MUST meet 44px minimum height/width standard
 
-### Key Entities *(feature involves data)*
+### Key Entities _(feature involves data)_
 
 - **Subscriber**: Email subscriber with status (pending verification, active, unsubscribed). Attributes: email, first_name (optional), source (Newsletter vs. Waitlist vs. Read the Draft), subscription_date, verification_token (expires after 24 hours)
 - **Reader Session**: Authenticated reader session. Attributes: email, verification_token, session_created_at, session_expires_at (expires after 30 days of creation)
@@ -159,7 +159,7 @@ After signing up on `/newsletter`, subscriber receives verification email, click
 
 ---
 
-## Success Criteria *(mandatory)*
+## Success Criteria _(mandatory)_
 
 ### Measurable Outcomes
 

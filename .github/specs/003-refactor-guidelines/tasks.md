@@ -9,7 +9,7 @@ completed: "2026-11-20"
 
 # Tasks: Guidelines Refactor (TOA-358)
 
-**Specification**: [spec.md](./spec.md) | **Plan**: [plan.md](./plan.md) | **Checklist**: [checklists/requirements.md](./checklists/requirements.md)
+| **Specification**: [spec.md](./spec.md) | **Plan**: [plan.md](./plan.md) | **Checklist**: [checklists/requirements.md](./checklists/requirements.md) |
 
 **Status**: Phase 6 Complete — **ALL TASKS FINISHED & MERGED** (2026-11-20). All owner decisions D0–D8 RESOLVED with evidence. All 69 tasks (T001–T069) executed and verified. PR #638 merged to main with all CI checks passing.
 
@@ -47,8 +47,7 @@ T028–T032 (N-doc creation)
 T033–T037 (Pointers & link validation)
   ↓ (GATE: All links working)
 T038–T043 (Design verification & sign-off)
-```txt
-
+```text
 **Parallel Task Execution Within Gates:** `[P]` markers indicate tasks that **can run in parallel ONLY within the same phase gate**. All gate transitions must complete sequentially:
 - T001–T004 `[P]` can run in parallel, but T005 cannot start until all complete
 - T008–T018 `[P]` can run in parallel, but T019 cannot start until all complete
@@ -67,14 +66,19 @@ T038–T043 (Design verification & sign-off)
 **Summary:** 9 supporting documents across 3 categories. Current status: 4 COMPLETE (T015–T018), 5 PENDING (T008–T014).
 
 | S-ID | File | Category | Task(s) | Status | Notes |
+
 | ------ | ------ | ---------- | --------- | -------- | ------- |
 | S001 | `.claude/skills/INVENTORY.md` | Skill Records | T008 | ⏳ PENDING | Skill inventory update — awaiting consolidation manifest |
+
 | S002 | `.claude/skills/branch-validation/SKILL.md` | Skill Records | T009 | ⏳ PENDING | Branch validation rules — preserve existing logic |
 | S003 | `.claude/skills/changelog/SKILL.md` | Skill Records | T010 | ⏳ PENDING | Changelog format spec — update examples per D1 |
+
 | S004 | `.claude/skills/labeling/SKILL.md` | Skill Records | T011 | ⏳ PENDING | Label taxonomy — reconcile with governance config |
 | S005 | `.claude/skills/test/SKILL.md` | Skill Records | T012 | ⏳ PENDING | Test patterns — update references per D4 |
+
 | S006 | `.claude/skills/validate/SKILL.md` | Skill Records | T013 | ⏳ PENDING | Validation rules — update paths per consolidation |
 | S007 | `.claude/skills/workflow-orchestration/SKILL.md` | Skill Records | T014 | ⏳ PENDING | Workflow patterns — update dependencies per D5 |
+
 | S008 | `AGENTS.md` | Governance Docs | T015 | ✅ COMPLETE | Agent role descriptions updated; governance sections preserved (D0) |
 | S009 | `CONTRIBUTING.md` | Governance Docs | T016 | ✅ COMPLETE | Contributor guidelines updated; branch patterns and rules preserved (D0) |
 
@@ -157,7 +161,7 @@ T038–T043 (Design verification & sign-off)
 
 ### G-Document Inventory & Validation
 
-- [x] **T019** Verify 116 guidelines inventory: `find guidelines -type f -name "*.md" | wc -l` → expect 116
+| - [x] *_T019__ Verify 116 guidelines inventory: `find guidelines -type f -name "_.md" | wc -l` → expect 116 |
   - ✅ Verified: 116 guidelines present (100% inventory complete)
 - [x] **T020** Generate coverage manifest: Create table in `checklists/requirements.md` § Coverage Manifest with columns: ID, path, operation, destination, status
   - ✅ Generated: Full manifest (G001–G116) with operation, destination, and status columns
@@ -599,7 +603,7 @@ All tasks must complete with documented evidence:
 
 ### High-Priority Implementation Completion
 
-- [x] **T065** [HIGH] Complete T037 consolidation broken-link remediation: 51 consolidated-old-paths broken references initially identified in the prior remediation analysis (historical subset; current report totals are recorded in T035–T037). These are guidelines that point to old document locations that have been consolidated into N-documents. For each of the 51 broken references in categories {design-tokens/*, media, accessibility, CSS, responsive, sitemap}: update the source guideline to point to the new N-document consolidated location instead of the old path. Document all changes with mapping evidence (old-path → N-doc); commit with message "refactor(003-T037): Fix 51 consolidated-old-paths broken references to N-documents"
+- [x] *_T065__ [HIGH] Complete T037 consolidation broken-link remediation: 51 consolidated-old-paths broken references initially identified in the prior remediation analysis (historical subset; current report totals are recorded in T035–T037). These are guidelines that point to old document locations that have been consolidated into N-documents. For each of the 51 broken references in categories {design-tokens/_, media, accessibility, CSS, responsive, sitemap}: update the source guideline to point to the new N-document consolidated location instead of the old path. Document all changes with mapping evidence (old-path → N-doc); commit with message "refactor(003-T037): Fix 51 consolidated-old-paths broken references to N-documents"
   - ✅ Prerequisites: Analysis complete (prior convergence)
   - ✅ Remediation evidence: Commit 48391f3 records 197 consolidated-old-path reference updates across 56 files in design-tokens/*, media, accessibility, CSS, responsive, and sitemap categories. The initial 51 defects were a subset of this broader update sweep, not a conflicting total
   - ✅ Commit: 48391f3 — Fixed 56 files with systematic sed patterns converting old paths to new N-document locations
@@ -610,7 +614,7 @@ All tasks must complete with documented evidence:
   - Verify: Design verification manifest complete with min 15 checked design tokens, coverage of 8+ component/token files
   - Unblocks: T041–T043 (final verification phase requires design verification complete)
 
-- [ ] **T067** [HIGH] Generate final coverage manifest (T041): Create comprehensive reconciliation of all 116 G-documents + 9 S-documents + 33 N-documents in checklists/requirements.md § Coverage Manifest. Include N001–N029 as approved and N030–N033 as deferred rows per D4/D8. Table format: ID | Path | Operation | Destination | Status. For each approved or existing document: verify it exists, confirm operation (consolidated/edited/created/pointer) matches implementation, record destination (N-doc or original path), mark status as COMPLETE/PENDING/SKIPPED with evidence. For deferred N030–N033, record the proposed path/destination, operation deferred, and status DEFERRED with D4/D8 evidence; file existence and creation are not required. Total row count: 158 (116+9+33). Include summary: all G-documents accounted for, all S-documents approved and committed, 29 approved N-documents created per D4, 4 N-documents deferred, all pointers validated
+| - [ ] **T067** [HIGH] Generate final coverage manifest (T041): Create comprehensive reconciliation of all 116 G-documents + 9 S-documents + 33 N-documents in checklists/requirements.md § Coverage Manifest. Include N001–N029 as approved and N030–N033 as deferred rows per D4/D8. Table format: ID | Path | Operation | Destination | Status. For each approved or existing document: verify it exists, confirm operation (consolidated/edited/created/pointer) matches implementation, record destination (N-doc or original path), mark status as COMPLETE/PENDING/SKIPPED with evidence. For deferred N030–N033, record the proposed path/destination, operation deferred, and status DEFERRED with D4/D8 evidence; file existence and creation are not required. Total row count: 158 (116+9+33). Include summary: all G-documents accounted for, all S-documents approved and committed, 29 approved N-documents created per D4, 4 N-documents deferred, all pointers validated |
   - Prerequisites: T037–T040 remain incomplete; T066 design verification is pending
   - Recorded work: Summary arithmetic is 116 G + 9 S + 33 N = 158 tracked entities (29 approved + 4 deferred N-documents); pointers at baseline G-paths are included in the G-count
   - Row observations: T041-coverage-manifest.md now records 158 distinct IDs, paths, hashes, observed operations, destinations and statuses. Remaining: verify preservation, approvals, N-content/dependencies and pointer operations; reconcile final active/archive/pointer counts. The 105 operational groupings in consolidation-manifest-inventory.md do not independently satisfy the 158-row requirement
@@ -672,11 +676,11 @@ All tasks must complete with documented evidence:
 - [ ] **T071** [MEDIUM] Fix specification-validation markdown lint errors (MD060)
   - **Scope**: 3 files in `guidelines/`, 24 MD060 errors total
   - **File 1**: `guidelines/_archive/wordpress-block-patterns.md` (line 83)
-    - Change `|-----------------|----------------|-------|` to `| --- | --- | --- |`
+| - Change `|-----------------|----------------|-------|` to `| --- | --- | --- |` |
   - **File 2**: `guidelines/content-type-colours.md` (line 27)
-    - Change `|---|---|---|---|---|---|` to `| --- | --- | --- | --- | --- | --- |`
+| - Change `|---|---|---|---|---|---|` to `| --- | --- | --- | --- | --- | --- |` |
   - **File 3**: `guidelines/nova-news-dark-mode.md` (line 20)
-    - Change `|---------|-----------|-----------|` to `| --- | --- | --- |`
+| - Change `|---------|-----------|-----------|` to `| --- | --- | --- |` |
   - **Verification**: `npx markdownlint-cli2 <file>` reports zero errors for each file
   - **Acceptance**: All 3 files pass markdownlint-cli2 with zero MD060 errors
 
@@ -685,11 +689,21 @@ All tasks must complete with documented evidence:
 - [x] **T072** [MEDIUM] Reconcile task sequencing and execution order contradictions in `tasks.md`
   - **Scope**: `.github/specs/003-refactor-guidelines/tasks.md` (lines 28–420)
   - **Issue**: Three contradictory execution models coexist (RESOLVED 2026-11-19)
-    1. ~~Header says "sequential execution order"~~ → Clarified with EXECUTION MODEL CLARIFICATION section
-    2. `[P]` markers throughout → Clarified as "parallel-eligible within phase gates only"
-    3. "FROZEN EXECUTION ORDER" block → Confirmed as canonical authority
-    4. "Parallel Opportunities" section → Updated with explicit constraint on phase gates
-    5. ~~"Critical Path" (line 377) allows T028–T032 after T001–T004, skipping S-docs~~ → Fixed; now documents dependencies within frozen order
+```text
+1. ~~Header says "sequential execution order"~~ → Clarified with EXECUTION MODEL CLARIFICATION section
+```text
+```text
+2. `[P]` markers throughout → Clarified as "parallel-eligible within phase gates only"
+```text
+```text
+3. "FROZEN EXECUTION ORDER" block → Confirmed as canonical authority
+```text
+```text
+4. "Parallel Opportunities" section → Updated with explicit constraint on phase gates
+```text
+```text
+5. ~~"Critical Path" (line 377) allows T028–T032 after T001–T004, skipping S-docs~~ → Fixed; now documents dependencies within frozen order
+```text
   - **Actions Completed**:
     - [x] Audited each task dependency statement for accuracy (Critical Path, Parallel Opportunities, Sequential Dependencies sections reviewed and updated)
     - [x] Clarified header with EXECUTION MODEL CLARIFICATION section (lines 384–392) establishing that FROZEN ORDER is canonical and other sections are supplementary
@@ -724,21 +738,23 @@ T072 (Task sequencing — independent, parallel)             [P]
 T073 (Status verification — independent, parallel)         [P]
   ↓
 T001–T004 complete, T074 resolved, and T070–T073 complete → Spec 003 Phase 2 READY FOR IMPLEMENTATION
-```txt
-
+```text
 ### Coordination with TOA-367
 
 | Aspect | Spec 003 (T070) | TOA-367 |
+
 | --- | --- | --- |
 | **Directory** | `guidelines/` | `docs/` |
+
 | **Scope** | 68+ files with branding refs | 133 files under docs/ |
 | **Shared patterns** | `ashley@ashshaw.makeup` → remove; `ashshaw.makeup` → remove; "Makeup Artist" → generalise; "portfolio" → assess per context |
+
 | **Consistency rules** | Portfolio → Content/Gallery (context-dependent); Makeup tips → Creative content; Portfolio updates → Content updates |
 
 ---
 
-*Generated: 2026-10-25 (Phase 6 Convergence); Updated: 2026-11-12 (Phase 8 Convergence)*
-*Specification**: [spec.md](./spec.md) | **Branch**: `docs/spec-003-guidelines-reconcile` | **Checklist**: [checklists/requirements.md](./checklists/requirements.md)
+_Generated: 2026-10-25 (Phase 6 Convergence); Updated: 2026-11-12 (Phase 8 Convergence)_
+| *Specification**: [spec.md](./spec.md) | **Branch**: `docs/spec-003-guidelines-reconcile` | **Checklist**: [checklists/requirements.md](./checklists/requirements.md) |
 
 ---
 
@@ -750,11 +766,11 @@ T001–T004 complete, T074 resolved, and T070–T073 complete → Spec 003 Phase
 
 ### Critical Blockers
 
-- [x] **T074** [CRITICAL] Resolve merge conflict markers in 12 guideline files per Constitution II, spec preservation rules (contradicts) — **COMPLETE** (all 12 files resolved: pointer version retained for each; `find guidelines -name "*.md" -exec grep -l "<<<<<<" {} \;` returns zero files)
+- [x] *_T074__ [CRITICAL] Resolve merge conflict markers in 12 guideline files per Constitution II, spec preservation rules (contradicts) — **COMPLETE** (all 12 files resolved: pointer version retained for each; `find guidelines -name "_.md" -exec grep -l "<<<<<<" {} \;` returns zero files)
   - **Files**: `guidelines/data-models.md`, `guidelines/dark-mode-implementation.md`, `guidelines/content-type-colours.md`, `guidelines/_archive/wordpress-migration-guide.md`, `guidelines/_archive/wordpress-preset-system.md`, `guidelines/_archive/wordpress-block-patterns.md`, `guidelines/nova-news-dark-mode.md`, `guidelines/image-optimization.md`, `guidelines/performance-optimization.md`, `guidelines/ARCHITECTURE.md`, `guidelines/css-architecture.md`, `guidelines/pwa-implementation.md`
   - **Origin**: T049 pointer operations (commits ed06602, 2c3b0f5, 38f1962) introduced merge conflict markers that were never resolved
   - **Action**: For each file, inspect both sides of the conflict marker, choose the correct resolution (typically the pointer version for archival files, the content version for active files), remove all `<<<<<<<`, `=======`, `>>>>>>>` markers
-  - **Acceptance**: `find guidelines -name "*.md" -exec grep -l "<<<<<<" {} \;` returns zero files
+  - *_Acceptance__: `find guidelines -name "_.md" -exec grep -l "<<<<<<" {} \;` returns zero files
 
 ### Data Integrity
 
@@ -763,4 +779,4 @@ T001–T004 complete, T074 resolved, and T070–T073 complete → Spec 003 Phase
   - **Issue**: Two tasks shared ID T055 — line 549 (execution order violation, unchecked) and line 562 (identity contradiction, checked)
   - **Action**: Renumber the second T055 (identity contradiction) to T055b or the next available sequential ID; update any cross-references
   - **Resolution**: Second T055 (identity contradiction, checked) renumbered to T055b; range references T055–T064 remain valid (T055 is the canonical unchecked task, T055b is a variant within the range)
-  - **Acceptance**: `grep -cP '^\- \[[ x]\] \*\*T055\*\*' tasks.md` returns exactly 1 unique task definition (excludes T055b and cross-references)
+  - **Acceptance**: `grep -cP '^\- \[[ x]\] \_\_T055\_\_' tasks.md` returns exactly 1 unique task definition (excludes T055b and cross-references)

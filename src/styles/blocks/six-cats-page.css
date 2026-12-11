@@ -14,8 +14,8 @@
 .six-cats-page {
   --sc-accent: var(--neon-green, #39FF14);
   --sc-accent-alt: var(--neon-cyan, #00F0FF);
-  --sc-card-bg: rgb(255 255 255 / 4%);
-  --sc-card-border: rgb(255 255 255 / 8%);
+  --sc-card-bg: rgb(246 242 235 / 4%);
+  --sc-card-border: rgb(246 242 235 / 8%);
   --sc-memorial-accent: var(--neon-pink, #FF10F0);
 }
 
@@ -97,7 +97,7 @@
 }
 
 .six-cats-page__vm-text {
-  color: var(--text-secondary, rgb(255 255 255 / 75%));
+  color: var(--text-secondary, rgb(246 242 235 / 75%));
   line-height: 1.7;
 }
 
@@ -112,7 +112,7 @@
   max-width: var(--content-width, 72rem);
   margin: 0 auto 2rem;
   padding: 0 var(--gutter, 1.5rem);
-  color: var(--text-primary, #FFF);
+  color: var(--text-primary, var(--color-warm-cream));
 }
 
 .six-cats-page__heading-icon {
@@ -185,7 +185,7 @@
 }
 
 .six-cats-page__cat-nickname {
-  color: var(--text-tertiary, rgb(255 255 255 / 50%));
+  color: var(--text-tertiary, rgb(246 242 235 / 50%));
 }
 
 .six-cats-page__cat-role {
@@ -207,11 +207,11 @@
 }
 
 .six-cats-page__cat-date {
-  color: var(--text-tertiary, rgb(255 255 255 / 50%));
+  color: var(--text-tertiary, rgb(246 242 235 / 50%));
 }
 
 .six-cats-page__cat-bio {
-  color: var(--text-secondary, rgb(255 255 255 / 75%));
+  color: var(--text-secondary, rgb(246 242 235 / 75%));
   line-height: 1.65;
 }
 
@@ -311,16 +311,16 @@
 }
 
 .six-cats-page__grade-name {
-  color: var(--text-primary, #FFF);
+  color: var(--text-primary, var(--color-warm-cream));
 }
 
 .six-cats-page__grade-tagline {
-  color: var(--text-tertiary, rgb(255 255 255 / 50%));
+  color: var(--text-tertiary, rgb(246 242 235 / 50%));
 }
 
 .six-cats-page__grade-desc {
   padding: 0 1.5rem 1.5rem;
-  color: var(--text-secondary, rgb(255 255 255 / 75%));
+  color: var(--text-secondary, rgb(246 242 235 / 75%));
   line-height: 1.65;
 }
 
@@ -368,11 +368,11 @@
 }
 
 .six-cats-page__cultivation-title {
-  color: var(--text-primary, #FFF);
+  color: var(--text-primary, var(--color-warm-cream));
 }
 
 .six-cats-page__cultivation-desc {
-  color: var(--text-secondary, rgb(255 255 255 / 75%));
+  color: var(--text-secondary, rgb(246 242 235 / 75%));
   line-height: 1.65;
 }
 
@@ -454,7 +454,7 @@
 }
 
 .six-cats-page__harvest-text {
-  color: var(--text-secondary, rgb(255 255 255 / 75%));
+  color: var(--text-secondary, rgb(246 242 235 / 75%));
   line-height: 1.65;
 }
 
@@ -497,11 +497,11 @@
 }
 
 .six-cats-page__packaging-title {
-  color: var(--text-primary, #FFF);
+  color: var(--text-primary, var(--color-warm-cream));
 }
 
 .six-cats-page__packaging-text {
-  color: var(--text-secondary, rgb(255 255 255 / 75%));
+  color: var(--text-secondary, rgb(246 242 235 / 75%));
   line-height: 1.65;
 }
 
@@ -554,7 +554,7 @@
 }
 
 .six-cats-page__value-desc {
-  color: var(--text-secondary, rgb(255 255 255 / 75%));
+  color: var(--text-secondary, rgb(246 242 235 / 75%));
   line-height: 1.6;
 }
 
@@ -565,13 +565,13 @@
 [data-theme="light"] .six-cats-page {
   --sc-accent: #1a8f00;
   --sc-accent-alt: #007a8f;
-  --sc-card-bg: rgb(0 0 0 / 3%);
-  --sc-card-border: rgb(0 0 0 / 8%);
+  --sc-card-bg: rgb(11 11 16 / 3%);
+  --sc-card-border: rgb(11 11 16 / 8%);
   --sc-memorial-accent: #b0008f;
 }
 
 [data-theme="light"] .six-cats-page__harvest-number {
-  color: #FFF;
+  color: var(--color-warm-cream);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

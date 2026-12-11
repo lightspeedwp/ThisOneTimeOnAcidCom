@@ -132,7 +132,7 @@ The extraction script MUST:
 
 **Subtasks:**
 1. Create `recovered-assets/` directory structure
-   ```txt
+```txt
    recovered-assets/
      hero/
        heroImage1.png
@@ -146,7 +146,7 @@ The extraction script MUST:
        nail-art/
          nailRainbowFusion.png
        ...
-   ```
+```text
 2. Create extraction script (`scripts/extract-figma-assets.js`)
    - Input: asset list (figmaAssetIds, target paths)
    - Process: For each asset:
@@ -170,7 +170,7 @@ The extraction script MUST:
 6. Create extraction manifest (`recovered-assets/extraction-manifest.json`)
    **Location:** Must be placed at `recovered-assets/extraction-manifest.json` for T013 validation script to consume.
    **Schema:** Structure per example below. The `recoveryStatus` field in this manifest reflects the extraction outcome (recovered/fallback/failed); this differs from `FULL-CATALOGUE.json` recoveryStatus, which reflects overall Phase 2 planning status.
-   ```json
+```json
    {
      "extraction_date": "2026-10-17T...",
      "total_assets": 10,
@@ -203,7 +203,7 @@ The extraction script MUST:
        }
      ]
    }
-   ```
+```text
    **Field Definitions:**
    - `catalogueId`: Cross-reference to FULL-CATALOGUE.json for matching
    - `recoveryStatus`: One of ["recovered", "fallback", "failed"]. Indicates extraction outcome only.
@@ -251,7 +251,7 @@ The extraction script MUST:
    - File corruption: Re-export asset from Figma
    - Missing file: Mark as failed, use fallback
 4. Create validation report (`recovered-assets/validation-report.json`)
-   ```json
+```json
    {
      "validation_date": "2026-10-17T...",
      "total_assets": 10,
@@ -271,7 +271,7 @@ The extraction script MUST:
        ...
      ]
    }
-   ```
+```text
 5. Test loading in application context
    - Create test page or component that loads recovered assets
    - Verify no 404 errors, no broken images
@@ -381,7 +381,7 @@ This allows extraction script autonomy while preserving phase-wide status for pl
      - Link to Phase 1a FULL-CATALOGUE.json (updated with recovery status)
 
 3. Create workflow diagram (ASCII or Mermaid)
-   ```txt
+```txt
    FULL-CATALOGUE.json (56 assets)
            ↓
    T010: Select 10–15 pilot assets
@@ -397,8 +397,7 @@ This allows extraction script autonomy while preserving phase-wide status for pl
    T015: Generate recovery pilot report
            ↓
    Recommendation → Phase 2 (full recovery, 56 assets)
-   ```
-
+```text
 4. Estimate scaling for Phase 2 (C1 - Based on Actual Pilot Metrics):
    - Extract pilot per-asset extraction time from extraction-manifest.json: mean(extractionTime_ms)
    - Pilot validation overhead per asset: Record from validation script execution time
@@ -432,8 +431,7 @@ T011 (Figma Access) ──→ T012 (Extract) [P - parallelizable per asset]
                            T014 (Update Catalogue)
                               ↓
                            T015 (Report)
-```txt
-
+```text
 **Sequential Phases:**
 - Phase 1 (Setup): T010 → T011 (must complete before extraction)
 - Phase 2 (Extraction): T012 [P] (per-asset parallelizable, ~2–3 days)

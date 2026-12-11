@@ -1,0 +1,95 @@
+{
+  "root": true,
+  "env": {
+    "browser": true,
+    "es2021": true,
+    "node": true
+  },
+  "extends": [
+    "eslint:recommended"
+  ],
+  "parserOptions": {
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+  },
+  "rules": {
+    "no-restricted-syntax": [
+      "error",
+      {
+        "selector": "Literal[value=/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/]",
+        "message": "Hardcoded hex color values are not allowed. Use design tokens instead (e.g., useToken('color-primary'))."
+      },
+      {
+        "selector": "Literal[value=/^rgb\\(/]",
+        "message": "Hardcoded RGB color values are not allowed. Use design tokens instead."
+      },
+      {
+        "selector": "Literal[value=/^rgba\\(/]",
+        "message": "Hardcoded RGBA color values are not allowed. Use design tokens instead."
+      },
+      {
+        "selector": "Literal[value=/^hsl\\(/]",
+        "message": "Hardcoded HSL color values are not allowed. Use design tokens instead."
+      },
+      {
+        "selector": "Literal[value=/^hsla\\(/]",
+        "message": "Hardcoded HSLA color values are not allowed. Use design tokens instead."
+      },
+      {
+        "selector": "Literal[value=/^(red|blue|green|yellow|orange|purple|pink|black|white|gray|grey|brown|tan|cream)$/i]",
+        "message": "Hardcoded named color values are not allowed. Use design tokens instead."
+      }
+    ],
+    "no-var": "error",
+    "prefer-const": "warn",
+    "semi": ["error", "always"],
+    "quotes": ["error", "double", { "avoidEscape": true }],
+    "indent": ["error", 2],
+    "comma-dangle": ["error", "never"],
+    "no-trailing-spaces": "error",
+    "no-multiple-empty-lines": ["error", { "max": 1 }],
+    "eol-last": ["error", "always"]
+  },
+  "overrides": [
+    {
+      "files": ["**/*.ts", "**/*.tsx"],
+      "parser": "@typescript-eslint/parser",
+      "extends": [
+        "eslint:recommended",
+        "plugin:@typescript-eslint/recommended"
+      ],
+      "plugins": ["@typescript-eslint"],
+      "rules": {
+        "@typescript-eslint/no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }],
+        "@typescript-eslint/explicit-function-return-types": "off",
+        "@typescript-eslint/explicit-module-boundary-types": "off"
+      }
+    },
+    {
+      "files": ["**/*.vue"],
+      "parser": "vue-eslint-parser",
+      "extends": ["plugin:vue/vue3-recommended"],
+      "rules": {
+        "vue/multi-word-component-names": "off"
+      }
+    },
+    {
+      "files": ["./.github/**", "./docs/**", "./**/*.md"],
+      "rules": {
+        "no-restricted-syntax": "off"
+      }
+    },
+    {
+      "files": [
+        "**/design-tokens*",
+        "**/token*",
+        "**/theme*",
+        "**/*.test.{js,ts,jsx,tsx}",
+        "**/__tests__/**"
+      ],
+      "rules": {
+        "no-restricted-syntax": "off"
+      }
+    }
+  ]
+}

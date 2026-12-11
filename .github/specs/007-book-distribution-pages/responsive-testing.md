@@ -8,10 +8,13 @@
 ## Breakpoints Tested
 
 | Device Class | Width | Height | Test Focus |
+
 |--------------|-------|--------|-----------|
 | **Mobile** | 375px | 812px | Stack, touch, full-width |
+
 | **Tablet** | 768px | 1024px | 2-column, side nav |
 | **Desktop** | 1024px | 768px | 3-column, sticky |
+
 | **Wide** | 1440px | 900px | Max-width constraints |
 
 ---
@@ -198,7 +201,6 @@ npm run dev
 
 # 4. Test viewport sizes
 ```text
-
 ### Manual Testing Devices (If Available)
 - [ ] iPhone SE (375px)
 - [ ] iPad (768px)
@@ -233,7 +235,6 @@ npm run dev
 window.performance.timing.loadEventEnd - window.performance.timing.navigationStart
 // Should be <3000ms
 ```text
-
 ---
 
 ## Screenshot Locations
@@ -250,21 +251,21 @@ Document screenshots at each breakpoint:
 ## Sign-Off Checklist
 
 **Mobile Testing (<768px):**
-- [ ] Completed by: _______________
-- [ ] Date: _______________
-- [ ] Issues found: _______________
+- [ ] Completed by: _____________**
+- [ ] Date: **___________**
+- [ ] Issues found: **___________**
 
 **Tablet Testing (768-1023px):**
-- [ ] Completed by: _______________
-- [ ] Date: _______________
-- [ ] Issues found: _______________
+- [ ] Completed by: **___________**
+- [ ] Date: **___________**
+- [ ] Issues found: **___________**
 
 **Desktop Testing (≥1024px):**
-- [ ] Completed by: _______________
-- [ ] Date: _______________
-- [ ] Issues found: _______________
+- [ ] Completed by: **___________**
+- [ ] Date: **___________**
+- [ ] Issues found: **___________**
 
-**All Breakpoints Passed:** _______________
+**All Breakpoints Passed:** **_____________
 
 ---
 

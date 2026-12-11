@@ -1,6 +1,6 @@
 # Implementation Plan: Reader Access Session Management (Phase 3)
 
-**Branch**: `feat/phase-3-reader-access` | **Date**: 2026-11-19 | **Spec**: [spec.md](spec.md)
+| **Branch**: `feat/phase-3-reader-access` | **Date**: 2026-11-19 | **Spec**: [spec.md](spec.md) |
 
 **Input**: Phase 3 reader session lifecycle management with 30-day rolling window, device tracking, and secure session validation.
 
@@ -45,7 +45,7 @@ Implement user session lifecycle (creation, renewal, expiration, termination) wi
 
 ## Constitution Check
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+_GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 
 [Gates determined based on constitution file]
 
@@ -64,7 +64,6 @@ Implement user session lifecycle (creation, renewal, expiration, termination) wi
 /speckit.plan)
 
 ```text
-
 ### Source Code (repository root)
 
 <!--
@@ -114,7 +113,6 @@ ios/ or android/
 └── [platform-specific structure: feature modules, UI flows, platform tests]
 
 ```text
-
 **Structure Decision**: [Document the selected structure and reference the real
 directories captured above]
 
@@ -123,6 +121,8 @@ directories captured above]
 > **Fill ONLY if Constitution Check has violations that must be justified**
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
+
 |-----------|------------|-------------------------------------|
 | [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
+
 | [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |

@@ -30,7 +30,6 @@ Data:
   - timestamp
   - session_token (if exists)
 ```text
-
 **Implementation Location:** `src/pages/NewsletterPage.tsx` - handleSubscribe()
 
 ```tsx
@@ -40,39 +39,46 @@ export default function NewsletterPage() {
   const { trackEvent } = useAnalytics();
 
   async function handleSubscribe(email: string, firstName: string) {
-    trackEvent({
+```text
+trackEvent({
+```text
       event_name: 'newsletter_signup',
       email_domain: email.split('@')[1], // Track domain, not full email
       has_first_name: !!firstName,
-    });
-    // ... rest of signup logic
+```text
+});
+```text
+```text
+// ... rest of signup logic
+```text
   }
 }
 ```text
-
 ### 2. Newsletter Verification (US1 + US5)
 ```text
 Event: newsletter_verified
 When: User clicks verification link on /newsletter?verify=
 Data:
   - timestamp
-  - verification_method (email|link)
+| - verification_method (email|link) |
   - session_token
 ```text
-
 **Implementation Location:** `src/pages/NewsletterPage.tsx` - handleVerification()
 
 ```tsx
 async function handleVerification(token: string) {
   // ... verify token logic
   trackEvent({
-    event_name: 'newsletter_verified',
-    verification_method: 'email_link',
+```text
+event_name: 'newsletter_verified',
+```text
+```text
+verification_method: 'email_link',
+```text
   });
   navigate('/newsletter/thank-you');
 }
 ```text
-
 ### 3. Read the Draft Signup (US2)
 ```text
 Event: read_draft_signup
@@ -83,7 +89,6 @@ Data:
   - referral_source (from ?ref= param)
   - timestamp
 ```text
-
 **Implementation Location:** `src/pages/ReadTheDraftPage.tsx` - handleSubscribe()
 
 ```tsx
@@ -91,39 +96,48 @@ async function handleSubscribe(email: string, firstName: string) {
   const refParam = searchParams.get('ref');
 
   trackEvent({
-    event_name: 'read_draft_signup',
-    email_domain: email.split('@')[1],
-    has_first_name: !!firstName,
-    referral_source: refParam || null,
+```text
+event_name: 'read_draft_signup',
+```text
+```text
+email_domain: email.split('@')[1],
+```text
+```text
+has_first_name: !!firstName,
+```text
+```text
+| referral_source: refParam || null, |
+```text
   });
   navigate('/read-the-draft/thank-you');
 }
 ```text
-
 ### 4. Email Verification (US2 + US5)
 ```text
 Event: email_verified
 When: User verifies email token for ebook access
 Data:
-  - verification_source (read-the-draft|newsletter)
+| - verification_source (read-the-draft|newsletter) |
   - is_expired (true if token was expired)
   - timestamp
 ```text
-
 **Implementation Location:** `src/pages/ReadTheDraftPage.tsx` - handleVerification()
 
 ```tsx
 async function handleVerification(token: string) {
   // After successful verification
   trackEvent({
-    event_name: 'email_verified',
-    verification_source: 'read_draft',
+```text
+event_name: 'email_verified',
+```text
+```text
+verification_source: 'read_draft',
+```text
   });
   localStorage.setItem('toa_session_token', data.session_token);
   navigate('/ebook');
 }
 ```text
-
 ### 5. Ebook Access (US2)
 ```text
 Event: ebook_session_created
@@ -132,20 +146,22 @@ Data:
   - session_duration_days (30)
   - timestamp
 ```text
-
 **Implementation Location:** `src/pages/EbookPage.tsx` - useEffect() on mount
 
 ```tsx
 useEffect(() => {
   if (isAuthenticated && sessionToken) {
-    trackEvent({
+```text
+trackEvent({
+```text
       event_name: 'ebook_session_created',
       session_duration_days: 30,
-    });
+```text
+});
+```text
   }
 }, [isAuthenticated, sessionToken]);
 ```text
-
 ### 6. Chapter View (US2 + US3)
 ```text
 Event: chapter_viewed
@@ -156,24 +172,28 @@ Data:
   - chapter_title
   - timestamp
 ```text
-
 **Implementation Location:** `src/pages/EbookPage.tsx` - handleChapterSelect()
 
 ```tsx
 function handleChapterSelect(chapterId: string) {
   const chapter = CHAPTERS.find((ch) => ch.id === chapterId);
   if (chapter) {
-    trackEvent({
+```text
+trackEvent({
+```text
       event_name: 'chapter_viewed',
       chapter_id: chapterId,
       chapter_number: chapter.number,
       chapter_title: chapter.title,
-    });
-    setCurrentChapterId(chapterId);
+```text
+});
+```text
+```text
+setCurrentChapterId(chapterId);
+```text
   }
 }
 ```text
-
 ### 7. Bookmark Added (US3)
 ```text
 Event: bookmark_added
@@ -184,7 +204,6 @@ Data:
   - chapter_title
   - timestamp
 ```text
-
 **Implementation Location:** `src/hooks/useBookmarks.ts` - toggleBookmark()
 
 **OR** `src/components/Chapter.tsx` - handleBookmarkClick()
@@ -193,17 +212,20 @@ Data:
 function handleBookmarkClick() {
   const newState = toggleBookmark(chapter.id, chapter.number, chapter.title);
   if (newState) {
-    trackEvent({
+```text
+trackEvent({
+```text
       event_name: 'bookmark_added',
       chapter_id: chapter.id,
       chapter_number: chapter.number,
       chapter_title: chapter.title,
-    });
+```text
+});
+```text
   }
   // ... rest of logic
 }
 ```text
-
 ### 8. Bookmark Removed (US3)
 ```text
 Event: bookmark_removed
@@ -214,32 +236,33 @@ Data:
   - chapter_title
   - timestamp
 ```text
-
 **Implementation Location:** `src/components/Chapter.tsx` - same as bookmark_added but check if removed
 
 ```tsx
 function handleBookmarkClick() {
   const newState = toggleBookmark(chapter.id, chapter.number, chapter.title);
   if (!newState) {
-    trackEvent({
+```text
+trackEvent({
+```text
       event_name: 'bookmark_removed',
       chapter_id: chapter.id,
       chapter_number: chapter.number,
       chapter_title: chapter.title,
-    });
+```text
+});
+```text
   }
 }
 ```text
-
 ### 9. Theme Changed (US3)
 ```text
 Event: theme_changed
 When: User toggles theme preference
 Data:
-  - theme (light|dark|system)
+| - theme (light|dark|system) |
   - timestamp
 ```text
-
 **Implementation Location:** `src/hooks/useTheme.ts` - toggleTheme()
 
 ```tsx
@@ -247,13 +270,18 @@ export function useTheme() {
   const { trackThemeChanged } = useAnalytics();
 
   function toggleTheme() {
-    const newTheme = isDark ? 'light' : 'dark';
-    setTheme(newTheme);
-    trackThemeChanged(newTheme);
+```text
+const newTheme = isDark ? 'light' : 'dark';
+```text
+```text
+setTheme(newTheme);
+```text
+```text
+trackThemeChanged(newTheme);
+```text
   }
 }
 ```text
-
 ### 10. Chapter Shared (US4)
 ```text
 Event: chapter_shared
@@ -262,10 +290,9 @@ Data:
   - chapter_id
   - chapter_number
   - chapter_title
-  - share_method (email|copy_link|twitter|facebook)
+| - share_method (email|copy_link|twitter|facebook) |
   - timestamp
 ```text
-
 **Implementation Location:** `src/components/ShareButton.tsx` - Already implemented!
 
 The component already tracks this event via `trackChapterShared()` calls on each share method.
@@ -281,8 +308,8 @@ interface AnalyticsEvent {
   chapter_id?: string;          // For chapter-related events
   chapter_number?: number;      // For chapter-related events
   chapter_title?: string;       // For chapter-related events
-  share_method?: 'email' | 'copy_link' | 'twitter' | 'facebook';
-  theme?: 'light' | 'dark' | 'system';
+| share_method?: 'email' | 'copy_link' | 'twitter' | 'facebook'; |
+| theme?: 'light' | 'dark' | 'system'; |
   email_domain?: string;        // For privacy: domain only, not full email
   has_first_name?: boolean;     // For privacy: boolean flag
   referral_source?: string;     // For tracking referrals
@@ -294,7 +321,6 @@ interface AnalyticsEvent {
   session_token?: string;       // User's session token (auto-added)
 }
 ```text
-
 ### Privacy Considerations
 ✅ **Email Privacy:**
 - Track domain only (`example.com`), never full email
@@ -351,7 +377,6 @@ interface AnalyticsEvent {
   "session_token": "abc123..."
 }
 ```text
-
 ### Response
 ```json
 {
@@ -360,12 +385,11 @@ interface AnalyticsEvent {
   "queued": false
 }
 ```text
-
 ### Batch Processing
 Events queue in localStorage. When ready:
 ```typescript
 // Send all events to backend
-const events = JSON.parse(localStorage.getItem('toa_analytics_queue') || '[]');
+| const events = JSON.parse(localStorage.getItem('toa_analytics_queue') || '[]'); |
 await fetch('/api/analytics/batch', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
@@ -373,7 +397,6 @@ await fetch('/api/analytics/batch', {
 });
 localStorage.removeItem('toa_analytics_queue');
 ```text
-
 ---
 
 ## Testing Analytics
@@ -381,9 +404,8 @@ localStorage.removeItem('toa_analytics_queue');
 ### DevTools Inspection
 ```javascript
 // In browser console
-JSON.parse(localStorage.getItem('toa_analytics_queue') || '[]')
+| JSON.parse(localStorage.getItem('toa_analytics_queue') || '[]') |
 ```text
-
 ### Expected Queue After Scenarios
 ```javascript
 [
@@ -398,7 +420,6 @@ JSON.parse(localStorage.getItem('toa_analytics_queue') || '[]')
   { event_name: 'chapter_shared', chapter_id: 'ch2', share_method: 'copy_link', ... },
 ]
 ```text
-
 ---
 
 ## Privacy & GDPR Compliance
@@ -425,10 +446,13 @@ JSON.parse(localStorage.getItem('toa_analytics_queue') || '[]')
 ## Recommended Tools (Post-MVP)
 
 | Tool | Purpose | Cost |
+
 |------|---------|------|
 | **Plausible** | Privacy-focused analytics | $20/mo |
+
 | **Fathom** | Simple event tracking | $14/mo |
 | **Mixpanel** | In-depth user behavior | Free-$999/mo |
+
 | **Segment** | Analytics pipeline | Free-$1,200/mo |
 
 ---
