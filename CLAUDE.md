@@ -35,9 +35,28 @@ work in this session
 
 ## 📊 Specification Catalog Maintenance
 
-**Purpose:** Keep [.github/specs/CATALOG.md](./.github/specs/CATALOG.md) as the **single source of truth** for all 19 specifications, their status, dependencies, and next actions.
+**Purpose:** Keep [.github/specs/CATALOG.md](./.github/specs/CATALOG.md) as the **single source of truth** for all 9 canonical specifications, their status, dependencies, and next actions.
 
 **Key Principle:** Specification sprawl is the enemy. Without active maintenance, duplicate specs accumulate, blocking decisions pile up, and developers don't know which spec to implement. This catalog prevents that.
+
+### Registry Consolidation (Dec 11, 2026)
+
+**Issue Resolved:** Spec 008 numbering conflict (5 specs claimed same ID) and 15 orphaned/duplicate specs causing registry confusion.
+
+**Action Taken:**
+- ✅ Archived 15 orphaned/duplicate specs to `.github/specs/archive/`
+- ✅ Identified canonical Spec 008 as `008-css-migration-phase2` (CSS Migration & Page Design Alignment)
+- ✅ Consolidated Spec 006 variants (4 folders) into Spec 005
+- ✅ Cleaned root-level spec folders (now 9 canonical specs only)
+- ✅ Documented consolidation in [archive/CONSOLIDATION_LOG.md](./.github/specs/archive/CONSOLIDATION_LOG.md)
+
+**Result:**
+- **Canonical Specs:** 9 (001–005, 007–010)
+- **Archived Specs:** 15 (deprecated, consolidated, orphaned)
+- **Next Available Spec ID:** 012 (Spec 011 reserved for infrastructure cascade work)
+- **Archive Location:** `.github/specs/archive/{orphaned,consolidated,deprecated}/`
+
+**Reference:** [Consolidation Log](./.github/specs/archive/CONSOLIDATION_LOG.md) explains each decision and provides historical context.
 
 ### When to Update
 
