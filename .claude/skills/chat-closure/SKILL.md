@@ -103,6 +103,7 @@ Chat-closure automatically updates persistent memory files at session end. Memor
 | `DECISIONS.md` | `.claude/memory/` | Decision made in session | ✅ GitHub |
 | `PROJECT-STATE.md` | `.claude/memory/` | Spec status/timeline/blocker changed | ✅ GitHub |
 | `PATTERNS.md` | `.claude/memory/` | Pattern/gotcha discovered | ✅ GitHub |
+| `CATALOG.md` | `.github/specs/` | Spec status/completion % changed | ✅ GitHub (main) |
 | Session Notes | `.claude/notes/{date}-{topic}.md` | Implementation/debugging session | ❌ Local only |
 
 ### Update Rules
@@ -111,10 +112,12 @@ Chat-closure automatically updates persistent memory files at session end. Memor
 - **DECISIONS.md:** Every locked decision with rationale, approval status, impact
 - **PROJECT-STATE.md:** Every spec completion, timeline change, blocker resolution
 - **PATTERNS.md:** Every discovered pattern or gotcha
+- **CATALOG.md:** Every spec status change, completion % change, phase change, blocker resolved
 - **Session Notes:** Complex debugging or exploration sessions (optional)
 
 **Commit strategy:**
 ```bash
+# Memory files commit (to main)
 git add .claude/memory/
 git commit -m "docs: update memory files after [session type] session
 
@@ -122,8 +125,22 @@ git commit -m "docs: update memory files after [session type] session
 - Updated PROJECT-STATE.md (spec status, timeline)
 - Updated PATTERNS.md with [X] pattern(s)"
 
+# Spec catalog commit (to main, if spec changed)
+git add .github/specs/CATALOG.md
+git commit -m "docs: update CATALOG.md after Spec [ID] status change
+
+- Spec [ID] status: [Old Status] → [New Status]
+- Completion: [Old %] → [New %]
+- Phase: [Old Phase] → [New Phase]"
+
 git push origin main
 ```
+
+**Notes:**
+- Memory files always commit together
+- CATALOG.md commits separately (only if spec status changed)
+- Both commits go to main branch directly
+- Catalog updates preserve "Last Updated" timestamp
 
 ### Session Summary Section with Memory Status
 
@@ -412,12 +429,37 @@ Start by reviewing the full specification from the prior chat. Then:
    - Show commit SHA
    - Note any skipped updates (if validation failed)
 
+### Catalog Update Logic
+
+**When to update CATALOG.md:**
+- Spec status changed (e.g., Planning → Complete, Stale → Active)
+- Completion % changed (e.g., 50% → 100%)
+- Phase changed (Specification → Implementation → Released)
+- Next Step updated
+- Blocker resolved
+
+**Spec detection:**
+- Scans session for changes to files in `.github/specs/`
+- Extracts spec ID from folder name (e.g., `001-repo-governance` → Spec 001)
+- Reads spec.md to get current status/phase/% complete
+- Updates corresponding row in `CATALOG.md`
+
+**Example update:**
+```markdown
+# Before
+| **008a** | CSS Migration & Page Design (Phase 2) | `008-css-migration-phase2` | 📋 Specification | 50% | Specification Phase | ✅ | Begin Phase 1 (CSS audit) Dec 12 |
+
+# After (Phase 1 starts)
+| **008a** | CSS Migration & Page Design (Phase 2) | `008-css-migration-phase2` | 📋 Active | 60% | Phase 1 (CSS Audit) | ✅ | Hex remediation 220 instances |
+```
+
 ### Session Type Examples
 
-**Merge session:** Updates PROJECT-STATE.md (spec complete), DECISIONS.md (if decisions made)
-**Implementation session:** Updates PATTERNS.md (gotchas), SESSION-NOTES (optional debugging)
-**Research session:** Updates DECISIONS.md (findings), PROJECT-STATE.md (timeline/blockers)
-**Bug fix session:** Updates PATTERNS.md (pattern discovered), SESSION-NOTES (optional)
+**Merge session:** Updates PROJECT-STATE.md (spec complete), DECISIONS.md (if decisions made), CATALOG.md (status → Complete)
+**Implementation session:** Updates PATTERNS.md (gotchas), SESSION-NOTES (optional debugging), CATALOG.md (% completion)
+**Research session:** Updates DECISIONS.md (findings), PROJECT-STATE.md (timeline/blockers), CATALOG.md (status → Active)
+**Bug fix session:** Updates PATTERNS.md (pattern discovered), SESSION-NOTES (optional), CATALOG.md (if spec changed)
+**Spec phase change:** Updates CATALOG.md (phase/next step), DECISIONS.md (if decisions), PROJECT-STATE.md
 
 ### Error Handling
 
