@@ -1,15 +1,58 @@
 {
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "github>lightspeedwp/.github:renovate",
     "config:base"
   ],
+  "baseBranches": ["develop"],
+  "schedule": [
+    "before 3am on Monday"
+  ],
+  "timezone": "Africa/Johannesburg",
   "labels": [
     "area:dependencies",
     "area:ci"
   ],
+  "prConcurrentLimit": 10,
+  "semanticCommits": "enabled",
+  "semanticCommitType": "deps",
+  "commitMessagePrefix": "chore(deps):",
+  "packageRules": [
+    {
+      "matchDatasources": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "dependencies (minor/patch)",
+      "groupSlug": "minor-patch",
+      "minimumReleaseAge": "3 days",
+      "extends": ["schedule:weekly"]
+    },
+    {
+      "matchDatasources": ["npm"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "dependencies (major)",
+      "groupSlug": "major",
+      "minimumReleaseAge": "7 days",
+      "extends": ["schedule:weekly"]
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "CI/CD (minor/patch)",
+      "groupSlug": "ci-minor-patch",
+      "extends": ["schedule:weekly"]
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "CI/CD (major)",
+      "groupSlug": "ci-major",
+      "extends": ["schedule:weekly"]
+    }
+  ],
   "npm": {
-    "postUpdateOptions": [
-      "npmDedupe"
-    ]
+    "enabled": true,
+    "postUpdateOptions": ["npmDedupe"]
+  },
+  "github-actions": {
+    "enabled": true
   }
 }
