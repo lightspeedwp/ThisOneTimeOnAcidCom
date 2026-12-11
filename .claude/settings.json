@@ -27,5 +27,8 @@
       "reasoning_effort": "medium"
     }
   },
+  "env": {
+    "BRANCH_VALIDATION_AUTO_DECIDE": "true"
+  },
   "notes": "Shared custom skills are in .agents/skills (linked from .claude/skills). Agent adapters load .agents/roles. Do not commit credentials or personal paths; use .claude/settings.local.json for machine-specific overrides."
 }
