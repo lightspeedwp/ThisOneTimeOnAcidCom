@@ -18,7 +18,7 @@
   --accent-foreground: #030213;
   --destructive: #d4183d;
   --destructive-foreground: #fff;
-  --border: rgb(0 0 0 / 10%);
+  --border: var(--rgb-deepest-dark-10);
   --input: transparent;
   --input-background: #f3f3f5;
   --switch-background: #cbced4;
@@ -59,7 +59,7 @@
   --destructive: #B83232;
   --destructive-foreground: #FAA;
   --border: rgb(255 255 255 / 7%);
-  --input: rgb(255 255 255 / 5%);
+  --input: var(--rgb-warm-cream-5);
   --ring: rgb(200 144 42 / 40%);
   --font-weight-medium: 500;
   --font-weight-normal: 400;

@@ -152,7 +152,7 @@
 
 .btn--neon-primary:hover {
   box-shadow:
-    0 0 12px rgb(255 16 240 / 50%),
+    0 0 12px var(--rgb-accent-pink-50),
     0 0 var(--spacing-lg) rgb(31 81 255 / 35%),
     0 var(--spacing-xs) var(--spacing-md) rgb(255 16 240 / 25%);
   transform: translateY(-2px);
@@ -193,7 +193,7 @@
   border-color: transparent;
   transform: translateY(-2px);
   box-shadow:
-    0 0 12px rgb(255 16 240 / 40%),
+    0 0 12px var(--rgb-accent-pink-40),
     0 0 var(--spacing-lg) rgb(31 81 255 / 25%);
 }
 
@@ -213,7 +213,7 @@
 }
 
 .btn--neon-secondary:hover {
-  background-color: rgb(255 16 240 / 10%);
+  background-color: var(--rgb-accent-pink-10);
 }
 
 /* Gradient shift keyframe for neon buttons */

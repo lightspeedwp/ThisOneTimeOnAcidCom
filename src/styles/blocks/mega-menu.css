@@ -27,9 +27,9 @@
 
 .dark .mega-menu {
   background: var(--rgb-atomic-black-96);
-  border-color: rgb(246 242 235 / 8%);
-  box-shadow: 0 12px var(--spacing-2xl) rgb(11 11 16 / 60%),
-              0 0 1px rgb(246 242 235 / 6%);
+  border-color: var(--rgb-warm-cream-8);
+  box-shadow: 0 12px var(--spacing-2xl) var(--rgb-deepest-dark-60),
+              0 0 1px var(--rgb-warm-cream-6);
 }
 
 /* ── Portfolio variant ── */
@@ -161,7 +161,7 @@
 }
 
 .dark .mega-menu__col + .mega-menu__col {
-  border-left-color: rgb(246 242 235 / 6%);
+  border-left-color: var(--rgb-warm-cream-6);
 }
 
 /* Column heading */
@@ -199,13 +199,13 @@
 }
 
 .dark .mega-menu__featured-btn {
-  border-color: rgb(246 242 235 / 8%);
+  border-color: var(--rgb-warm-cream-8);
 }
 
 /* Portfolio hover: green-cyan neon glow */
 .mega-menu--portfolio .mega-menu__featured-btn:hover {
   border-color: var(--color-neon-green);
-  box-shadow: 0 0 var(--spacing-md) rgb(57 255 20 / 15%);
+  box-shadow: 0 0 var(--spacing-md) var(--rgb-accent-yellow-15);
 }
 
 .dark .mega-menu--portfolio .mega-menu__featured-btn:hover {
@@ -215,7 +215,7 @@
 /* Blog hover: pink-purple neon glow */
 .mega-menu--blog .mega-menu__featured-btn:hover {
   border-color: var(--color-neon-pink);
-  box-shadow: 0 0 var(--spacing-md) rgb(255 16 240 / 15%);
+  box-shadow: 0 0 var(--spacing-md) var(--rgb-accent-pink-15);
 }
 
 .dark .mega-menu--blog .mega-menu__featured-btn:hover {
@@ -254,7 +254,7 @@
   background: linear-gradient(
     180deg,
     transparent 40%,
-    rgb(57 255 20 / 8%) 100%
+    var(--rgb-accent-yellow-8) 100%
   );
   pointer-events: none;
   transition: opacity 0.3s ease;
@@ -269,7 +269,7 @@
   background: linear-gradient(
     180deg,
     transparent 40%,
-    rgb(255 16 240 / 8%) 100%
+    var(--rgb-accent-pink-8) 100%
   );
 }
 
@@ -398,11 +398,11 @@
 }
 
 .dark .mega-menu__recent-link:hover {
-  background: rgb(57 255 20 / 8%);
+  background: var(--rgb-accent-yellow-8);
 }
 
 .dark .mega-menu--blog .mega-menu__recent-link:hover {
-  background: rgb(255 16 240 / 8%);
+  background: var(--rgb-accent-pink-8);
 }
 
 .mega-menu__recent-link:focus-visible {
@@ -462,7 +462,7 @@
 }
 
 .dark .mega-menu__recent-thumb {
-  border-color: rgb(246 242 235 / 6%);
+  border-color: var(--rgb-warm-cream-6);
 }
 
 .mega-menu__recent-link:hover .mega-menu__recent-thumb {
@@ -528,8 +528,8 @@
 
 .mega-menu__view-all:hover {
   background: var(--color-neon-green);
-  color: #0F0F0F;
-  box-shadow: 0 0 12px rgb(57 255 20 / 30%);
+  color: var(--color-deepest-dark);
+  box-shadow: 0 0 12px var(--rgb-accent-yellow-30);
 }
 
 .mega-menu__view-all--blog {
@@ -539,8 +539,8 @@
 
 .mega-menu__view-all--blog:hover {
   background: var(--color-neon-pink);
-  color: #0F0F0F;
-  box-shadow: 0 0 12px rgb(255 16 240 / 30%);
+  color: var(--color-deepest-dark);
+  box-shadow: 0 0 12px var(--rgb-accent-pink-30);
 }
 
 .dark .mega-menu__view-all {
@@ -627,11 +627,11 @@
 }
 
 .mega-menu__cat-link:hover {
-  background: rgb(246 242 235 / 6%);
+  background: var(--rgb-warm-cream-6);
 }
 
 .dark .mega-menu__cat-link:hover {
-  background: rgb(246 242 235 / 4%);
+  background: var(--rgb-warm-cream-4);
 }
 
 .mega-menu__cat-link:focus-visible {
@@ -689,13 +689,13 @@
 }
 
 .dark .mega-menu__cat-count {
-  background: rgb(246 242 235 / 6%);
+  background: var(--rgb-warm-cream-6);
   color: var(--color-gray-500);
 }
 
 .mega-menu__cat-link:hover .mega-menu__cat-count {
   background: var(--neon-accent, var(--color-neon-pink));
-  color: #0F0F0F;
+  color: var(--color-deepest-dark);
   box-shadow: 0 0 var(--spacing-sm) var(--neon-accent, var(--color-neon-pink));
 }
 

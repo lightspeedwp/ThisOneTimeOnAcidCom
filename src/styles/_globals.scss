@@ -179,17 +179,17 @@
      ═══════════════════════════════════════════════ */
   
   /* Color Aliases */
-  --wp--preset--color--atomic-black: #0F0F0F;
+  --wp--preset--color--atomic-black: var(--color-deepest-dark);
   --wp--preset--color--dark-charcoal: #12121A;
   --wp--preset--color--dark-panel: #171722;
   --wp--preset--color--light-gray: #F0F0F0;
   --wp--preset--color--lighter-gray: #FAFAFA;
-  --wp--preset--color--neon-pink: #FF10F0;
+  --wp--preset--color--neon-pink: var(--color-neon-purple);
   --wp--preset--color--neon-yellow: #F4FF3C;
   --wp--preset--color--neon-blue: #1F51FF;
   --wp--preset--color--neon-magenta: #D4008C;
   --wp--preset--color--uv-violet: #8A63FF;
-  --wp--preset--color--neon-green: #39FF14;
+  --wp--preset--color--neon-green: var(--color-neon-green);
   --wp--preset--color--neon-cyan: #00F7FF;
   --wp--preset--color--neon-orange: #FF6B00;
   --wp--preset--color--neon-red: #FF3860;
@@ -208,9 +208,9 @@
   --wp--preset--color--neon-purple-text: #6B3FCC;
 
   /* Gradient Presets */
-  --wp--preset--gradient--cyberpunk: linear-gradient(135deg, #FF10F0 0%, #1F51FF 100%);
-  --wp--preset--gradient--hyperpop: linear-gradient(135deg, #FF10F0 0%, #F4FF3C 50%, #1F51FF 100%);
-  --wp--preset--gradient--toxic-lime: linear-gradient(135deg, #39FF14 0%, #00F7FF 100%);
+  --wp--preset--gradient--cyberpunk: linear-gradient(135deg, var(--color-neon-purple) 0%, #1F51FF 100%);
+  --wp--preset--gradient--hyperpop: linear-gradient(135deg, var(--color-neon-purple) 0%, #F4FF3C 50%, #1F51FF 100%);
+  --wp--preset--gradient--toxic-lime: linear-gradient(135deg, var(--color-neon-green) 0%, #00F7FF 100%);
   --wp--preset--gradient--solar-flare: linear-gradient(135deg, #FF7A00 0%, #F4FF3C 100%);
 
   /* Font Family Aliases */
@@ -296,27 +296,27 @@
   /* ═══════════════════════════════════════════════
      Shadow Tokens
      ═══════════════════════════════════════════════ */
-  --wp--preset--shadow--focus-ring: 0 0 0 3px rgb(255 16 240 / 40%);
-  --wp--preset--shadow--neon-sm: 0 0 8px rgb(255 16 240 / 35%);
-  --wp--preset--shadow--card-hover: 0 8px 24px rgb(0 0 0 / 40%);
-  --wp--preset--shadow--neon-pink: 0 0 12px rgb(255 16 240 / 50%), 0 0 24px rgb(255 16 240 / 25%);
+  --wp--preset--shadow--focus-ring: 0 0 0 3px var(--rgb-accent-pink-40);
+  --wp--preset--shadow--neon-sm: 0 0 8px var(--rgb-accent-pink-35);
+  --wp--preset--shadow--card-hover: 0 8px 24px var(--rgb-deepest-dark-40);
+  --wp--preset--shadow--neon-pink: 0 0 12px var(--rgb-accent-pink-50), 0 0 24px rgb(255 16 240 / 25%);
   --wp--preset--shadow--neon-blue: 0 0 12px rgb(31 81 255 / 50%), 0 0 24px rgb(31 81 255 / 25%);
-  --wp--preset--shadow--neon-purple: 0 0 12px rgb(190 0 254 / 50%), 0 0 24px rgb(190 0 254 / 25%);
+  --wp--preset--shadow--neon-purple: 0 0 12px var(--rgb-accent-purple-50), 0 0 24px rgb(190 0 254 / 25%);
 
   /* Extended shadow scale */
-  --wp--preset--shadow--sm: 0 1px 3px rgb(0 0 0 / 40%), 0 1px 2px rgb(0 0 0 / 30%);
-  --wp--preset--shadow--md: 0 4px 6px rgb(0 0 0 / 40%), 0 2px 4px rgb(0 0 0 / 20%);
-  --wp--preset--shadow--lg: 0 10px 15px rgb(0 0 0 / 40%), 0 4px 6px rgb(0 0 0 / 20%);
-  --wp--preset--shadow--xl: 0 20px 25px rgb(0 0 0 / 50%), 0 10px 10px rgb(0 0 0 / 20%);
-  --wp--preset--shadow--2xl: 0 25px 50px rgb(0 0 0 / 60%);
-  --wp--preset--shadow--card: 0 4px 20px rgb(0 0 0 / 50%), 0 0 0 1px rgb(255 255 255 / 4%);
-  --wp--preset--shadow--action-btn: 0 4px 14px rgb(255 16 240 / 35%);
-  --wp--preset--shadow--action-btn-glow: 0 0 20px rgb(255 16 240 / 50%), 0 4px 14px rgb(255 16 240 / 40%);
-  --wp--preset--shadow--action-btn-hover: 0 6px 20px rgb(255 16 240 / 50%), 0 0 30px rgb(255 16 240 / 30%);
-  --wp--preset--shadow--focus-ring-pink: 0 0 0 3px rgb(255 16 240 / 50%), 0 0 0 5px rgb(255 16 240 / 15%);
+  --wp--preset--shadow--sm: 0 1px 3px var(--rgb-deepest-dark-40), 0 1px 2px var(--rgb-deepest-dark-30);
+  --wp--preset--shadow--md: 0 4px 6px var(--rgb-deepest-dark-40), 0 2px 4px var(--rgb-deepest-dark-20);
+  --wp--preset--shadow--lg: 0 10px 15px var(--rgb-deepest-dark-40), 0 4px 6px var(--rgb-deepest-dark-20);
+  --wp--preset--shadow--xl: 0 20px 25px var(--rgb-deepest-dark-50), 0 10px 10px var(--rgb-deepest-dark-20);
+  --wp--preset--shadow--2xl: 0 25px 50px var(--rgb-deepest-dark-60);
+  --wp--preset--shadow--card: 0 4px 20px var(--rgb-deepest-dark-50), 0 0 0 1px rgb(255 255 255 / 4%);
+  --wp--preset--shadow--action-btn: 0 4px 14px var(--rgb-accent-pink-35);
+  --wp--preset--shadow--action-btn-glow: 0 0 20px var(--rgb-accent-pink-50), 0 4px 14px var(--rgb-accent-pink-40);
+  --wp--preset--shadow--action-btn-hover: 0 6px 20px var(--rgb-accent-pink-50), 0 0 30px var(--rgb-accent-pink-30);
+  --wp--preset--shadow--focus-ring-pink: 0 0 0 3px var(--rgb-accent-pink-50), 0 0 0 5px var(--rgb-accent-pink-15);
   --wp--preset--shadow--focus-ring-strong: 0 0 0 3px rgb(255 16 240 / 70%);
-  --wp--preset--shadow--neon-md: 0 0 20px rgb(255 16 240 / 40%), 0 0 40px rgb(255 16 240 / 20%);
-  --wp--preset--shadow--neon-pink-dot: 0 0 6px rgb(255 16 240 / 80%), 0 0 12px rgb(255 16 240 / 40%);
+  --wp--preset--shadow--neon-md: 0 0 20px var(--rgb-accent-pink-40), 0 0 40px var(--rgb-accent-pink-20);
+  --wp--preset--shadow--neon-pink-dot: 0 0 6px rgb(255 16 240 / 80%), 0 0 12px var(--rgb-accent-pink-40);
   --wp--preset--shadow--neon-purple-hover: 0 0 15px rgb(138 99 255 / 50%), 0 0 30px rgb(138 99 255 / 25%);
 
   /* ═══════════════════════════════════════════════

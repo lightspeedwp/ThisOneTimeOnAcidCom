@@ -137,7 +137,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--spacing--fluid-sm);
-  background-color: rgb(246 242 235 / 90%);
+  background-color: var(--rgb-warm-cream-90);
   border-radius: var(--radius-full);
   padding: var(--spacing--fluid-md);
   font-size: var(--font-size-xs);
@@ -229,7 +229,7 @@
 }
 
 .gallery-main-image__icon-wrapper {
-  background-color: rgb(246 242 235 / 90%);
+  background-color: var(--rgb-warm-cream-90);
   border-radius: var(--radius-full);
   padding: var(--spacing--fluid-md);
   color: var(--color-gray-900);

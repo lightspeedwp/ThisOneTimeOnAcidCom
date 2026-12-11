@@ -17,8 +17,8 @@
 }
 
 .dark .event-card {
-  background: rgb(246 242 235 / 3%);
-  border-color: rgb(246 242 235 / 8%);
+  background: var(--rgb-warm-cream-3);
+  border-color: var(--rgb-warm-cream-8);
 }
 
 .event-card:hover {
@@ -28,7 +28,7 @@
 
 .dark .event-card:hover {
   border-color: var(--color-neon-green);
-  box-shadow: 0 0 20px rgb(57 255 20 / 10%);
+  box-shadow: 0 0 20px var(--rgb-accent-yellow-10);
 }
 
 .event-card:focus-visible {
@@ -71,7 +71,7 @@
   justify-content: center;
   background: linear-gradient(
     135deg,
-    rgb(57 255 20 / 8%) 0%,
+    var(--rgb-accent-yellow-8) 0%,
     rgb(0 247 255 / 8%) 100%
   );
 }

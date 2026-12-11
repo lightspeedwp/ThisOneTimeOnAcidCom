@@ -62,21 +62,21 @@
 }
 
 .dark .portfolio-feedback__card {
-  background: rgb(246 242 235 / 2%);
+  background: var(--rgb-warm-cream-2);
   border-color: var(--color-gray-800);
 }
 
 .dark .portfolio-feedback__card:hover {
   border-color: var(--color-neon-pink);
-  box-shadow: 0 0 15px rgb(255 16 240 / 10%);
+  box-shadow: 0 0 15px var(--rgb-accent-pink-10);
 }
 
 .portfolio-feedback__card--featured {
-  border-color: rgb(255 16 240 / 20%);
+  border-color: var(--rgb-accent-pink-20);
 }
 
 .dark .portfolio-feedback__card--featured {
-  border-color: rgb(255 16 240 / 35%);
+  border-color: var(--rgb-accent-pink-35);
   box-shadow: 0 0 10px rgb(255 16 240 / 6%);
 }
 
@@ -96,7 +96,7 @@
 
 .dark .portfolio-feedback__card--featured .portfolio-feedback__quote-icon {
   color: var(--color-neon-pink);
-  filter: drop-shadow(0 0 var(--spacing-xs) rgb(255 16 240 / 40%));
+  filter: drop-shadow(0 0 var(--spacing-xs) var(--rgb-accent-pink-40));
 }
 
 .portfolio-feedback__quote {

@@ -19,15 +19,15 @@
 
 .home-page-layout {
   /* Light Mode Backgrounds (3% neon tint on white) */
-  --bg-rainbow-1: #fff9f9; /* Hero - 3% neon-red */
-  --bg-rainbow-2: #fffaf8; /* Why - 3% neon-orange */
-  --bg-rainbow-3: #fffff7; /* Featured - 3% neon-yellow */
+  --bg-rainbow-1: var(--color-warm-cream)9f9; /* Hero - 3% neon-red */
+  --bg-rainbow-2: var(--color-warm-cream)af8; /* Why - 3% neon-orange */
+  --bg-rainbow-3: var(--color-warm-cream)ff7; /* Featured - 3% neon-yellow */
   --bg-rainbow-4: #f9fff8; /* Blog - 3% neon-green */
   --bg-rainbow-5: #f8faff; /* Testimonials - 3% neon-blue */
   --bg-rainbow-6: #fdf7ff; /* Festival - 3% neon-purple */
-  --bg-rainbow-7: #fff8ff; /* Instagram - 3% neon-pink */
-  --bg-rainbow-8: #fff9f9; /* UV - 3% neon-red (loop) */
-  --bg-rainbow-9: #fffaf8; /* Footer - 3% neon-orange (loop) */
+  --bg-rainbow-7: var(--color-warm-cream)8ff; /* Instagram - 3% neon-pink */
+  --bg-rainbow-8: var(--color-warm-cream)9f9; /* UV - 3% neon-red (loop) */
+  --bg-rainbow-9: var(--color-warm-cream)af8; /* Footer - 3% neon-orange (loop) */
 }
 
 .dark .home-page-layout {

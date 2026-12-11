@@ -32,7 +32,7 @@
   background:
     linear-gradient(
       180deg,
-      rgb(57 255 20 / 6%) 0%,
+      var(--rgb-accent-yellow-6) 0%,
       transparent 100%
     );
 }
@@ -57,14 +57,14 @@
   padding: 0.25rem 1rem;
   border-radius: var(--radius-full);
   color: var(--color-neon-green-text);
-  background: rgb(57 255 20 / 8%);
-  border: 1px solid rgb(57 255 20 / 15%);
+  background: var(--rgb-accent-yellow-8);
+  border: 1px solid var(--rgb-accent-yellow-15);
 }
 
 .dark .event-detail__hero-badge {
   color: var(--color-neon-green);
   background: rgb(57 255 20 / 12%);
-  border-color: rgb(57 255 20 / 30%);
+  border-color: var(--rgb-accent-yellow-30);
 }
 
 .event-detail__tagline {
@@ -139,7 +139,7 @@
 
 .dark .event-detail__significance-box {
   border-left-color: var(--color-neon-green);
-  background: rgb(57 255 20 / 6%);
+  background: var(--rgb-accent-yellow-6);
 }
 
 .event-detail__significance-label {
@@ -259,13 +259,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgb(57 255 20 / 10%);
+  background: var(--rgb-accent-yellow-10);
   border: 2px solid var(--color-neon-green-text);
   flex-shrink: 0;
 }
 
 .dark .edition-entry__dot {
-  background: rgb(57 255 20 / 15%);
+  background: var(--rgb-accent-yellow-15);
   border-color: var(--color-neon-green);
 }
 
@@ -284,12 +284,12 @@
 /* Cancelled / missed dot muted */
 .edition-entry__dot--muted {
   border-color: var(--color-gray-300);
-  background: rgb(11 11 16 / 3%);
+  background: var(--rgb-deepest-dark-3);
 }
 
 .dark .edition-entry__dot--muted {
   border-color: rgb(246 242 235 / 15%);
-  background: rgb(246 242 235 / 4%);
+  background: var(--rgb-warm-cream-4);
 }
 
 .edition-entry__dot--muted .edition-entry__dot-year {
@@ -330,7 +330,7 @@
 
 .edition-entry__status-badge--attended {
   color: var(--color-neon-green-text);
-  background: rgb(57 255 20 / 8%);
+  background: var(--rgb-accent-yellow-8);
 }
 
 .dark .edition-entry__status-badge--attended {
@@ -360,12 +360,12 @@
 
 .edition-entry__status-badge--missed {
   color: var(--color-gray-400);
-  background: rgb(11 11 16 / 4%);
+  background: var(--rgb-deepest-dark-4);
 }
 
 .dark .edition-entry__status-badge--missed {
   color: var(--color-gray-500);
-  background: rgb(246 242 235 / 5%);
+  background: var(--rgb-warm-cream-5);
 }
 
 /* Edition body */
@@ -435,15 +435,15 @@
   font-size: var(--font-size-xs);
   padding: 0.125rem 0.5rem;
   border-radius: var(--radius-sm);
-  background: rgb(57 255 20 / 6%);
+  background: var(--rgb-accent-yellow-6);
   color: var(--color-gray-600);
-  border: 1px solid rgb(57 255 20 / 10%);
+  border: 1px solid var(--rgb-accent-yellow-10);
 }
 
 .dark .edition-entry__route-stop {
-  background: rgb(57 255 20 / 8%);
+  background: var(--rgb-accent-yellow-8);
   color: var(--color-gray-400);
-  border-color: rgb(57 255 20 / 15%);
+  border-color: var(--rgb-accent-yellow-15);
 }
 
 /* ══════════════════════════════════════
@@ -476,7 +476,7 @@
 }
 
 .dark .event-detail__faq-item {
-  border-color: rgb(246 242 235 / 8%);
+  border-color: var(--rgb-warm-cream-8);
 }
 
 .event-detail__faq-question {

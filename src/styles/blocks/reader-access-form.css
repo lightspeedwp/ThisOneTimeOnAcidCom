@@ -19,7 +19,7 @@
  */
 
 .reader-access-form {
-  --color-text: var(--color-text-primary, #000);
+  --color-text: var(--color-text-primary, var(--color-deepest-dark));
   --color-text-secondary: var(--color-text-secondary, #666);
   --color-border: var(--color-border-light, #ddd);
   --color-background: var(--color-background-light, #fafafa);
@@ -36,7 +36,7 @@
     --color-text: var(--color-text-primary-dark, var(--color-warm-cream));
     --color-text-secondary: var(--color-text-secondary-dark, #aaa);
     --color-border: var(--color-border-dark, #444);
-    --color-background: var(--color-background-dark, #1a1a1a);
+    --color-background: var(--color-background-dark, var(--color-deepest-dark));
     --color-error: var(--color-error-dark, #ff6b6b);
   }
 }
