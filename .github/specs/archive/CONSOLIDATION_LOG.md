@@ -47,7 +47,7 @@
 4. 008-performance-scale (infrastructure cascade work, ready for implementation)
 5. 008-sass-design-system-migration (overlaps with Spec 010)
 
-**Decision:** 
+**Decision:**
 - **Keep 008-css-migration-phase2** as canonical Spec 008 (CSS Migration & Page Design Alignment Phase 2)
   - Status: Complete (Tiers 1–3: 105/105 CSS files migrated)
   - Deliverables merged to main
