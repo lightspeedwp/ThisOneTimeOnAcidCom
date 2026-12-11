@@ -6,9 +6,9 @@ Wrap up sessions cleanly and prepare seamless resumption in new chats.
 
 **When to use:** Phase is complete. Work will resume in a new chat. Document everything so next chat has full context.
 
-**What it does:** Creates session summary + self-contained continuation prompt. Preserves decisions, rationale, and context across chat boundaries.
+**What it does:** Creates session summary + self-contained continuation prompt. Preserves decisions, rationale, and context across chat boundaries. Automatically updates memory files (`.claude/memory/`, `.github/specs/CATALOG.md`) and commits them to GitHub for persistent context.
 
-**What it does NOT do:** Execute code, change records, or create new sessions.
+**What it does NOT do:** Execute code, modify project files outside `.claude/memory/` and `.github/specs/CATALOG.md`, or create new sessions.
 
 ---
 
