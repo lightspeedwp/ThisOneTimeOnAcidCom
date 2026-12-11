@@ -42,12 +42,12 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 1px solid rgb(11 11 16 / 10%);
+  border: 1px solid var(--rgb-deepest-dark-10);
   transition: all 0.3s ease;
 }
 
 .dark .scroll-down-arrow__border {
-  border-color: rgb(246 242 235 / 20%);
+  border-color: var(--rgb-warm-cream-20);
 }
 
 .scroll-down-arrow:hover .scroll-down-arrow__border {

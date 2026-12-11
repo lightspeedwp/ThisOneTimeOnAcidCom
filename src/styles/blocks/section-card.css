@@ -80,13 +80,13 @@
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 0.625rem;
-  box-shadow: 0 2px var(--spacing-sm) rgb(11 11 16 / 15%);
+  box-shadow: 0 2px var(--spacing-sm) var(--rgb-deepest-dark-15);
 }
 
 .dark .section-card__icon-wrap {
   box-shadow:
-    0 2px var(--spacing-sm) rgb(11 11 16 / 30%),
-    0 0 12px rgb(246 242 235 / 6%);
+    0 2px var(--spacing-sm) var(--rgb-deepest-dark-30),
+    0 0 12px var(--rgb-warm-cream-6);
 }
 
 /* The icon inside the wrapper */
@@ -95,7 +95,7 @@
   height: 1.25rem;
   color: var(--color-warm-cream);
   flex-shrink: 0;
-  filter: drop-shadow(0 1px 1px rgb(11 11 16 / 15%));
+  filter: drop-shadow(0 1px 1px var(--rgb-deepest-dark-15));
 }
 
 /* Scale up proportionally for tablets+ */

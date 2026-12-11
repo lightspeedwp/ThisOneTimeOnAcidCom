@@ -21,34 +21,34 @@
   justify-content: center;
   border: 2px solid var(--color-neon-pink);  /* Neon pink border for visibility */
   background-color: var(--color-warm-cream);
-  color: #0F0F0F;  /* Dark text for contrast */
+  color: var(--color-deepest-dark);  /* Dark text for contrast */
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   overflow: hidden;
   flex-shrink: 0;
-  box-shadow: 0 2px var(--spacing-sm) rgb(255 16 240 / 20%), 0 0 12px rgb(255 16 240 / 15%);
+  box-shadow: 0 2px var(--spacing-sm) var(--rgb-accent-pink-20), 0 0 12px var(--rgb-accent-pink-15);
 }
 
 /* ── Dark Mode Styling ── */
 .dark .theme-toggle {
   background-color: var(--rgb-atomic-black-80);
-  border-color: rgb(255 16 240 / 40%);  /* Neon pink border */
+  border-color: var(--rgb-accent-pink-40);  /* Neon pink border */
   color: var(--color-neon-pink);
-  box-shadow: 0 0 12px rgb(255 16 240 / 20%);
+  box-shadow: 0 0 12px var(--rgb-accent-pink-20);
 }
 
 /* ── Hover States ── */
 .theme-toggle:hover {
   transform: rotate(15deg) scale(1.05);
   border-color: var(--color-neon-pink);
-  box-shadow: 0 0 20px rgb(255 16 240 / 30%);
+  box-shadow: 0 0 20px var(--rgb-accent-pink-30);
 }
 
 .dark .theme-toggle:hover {
   border-color: var(--color-neon-yellow);
   background-color: var(--rgb-atomic-black-95);
   box-shadow: 
-    0 0 20px rgb(255 16 240 / 40%),
+    0 0 20px var(--rgb-accent-pink-40),
     0 0 10px var(--rgb-accent-yellow-30);
 }
 
@@ -80,7 +80,7 @@
 
 /* Sun Icon (Light Mode) */
 .theme-toggle__icon--sun {
-  color: #0F0F0F;  /* Atomic black for maximum contrast on white */
+  color: var(--color-deepest-dark);  /* Atomic black for maximum contrast on white */
   filter: drop-shadow(0 0 2px var(--rgb-atomic-black-30));
 }
 

@@ -246,8 +246,8 @@
   background: linear-gradient(
     to bottom,
     transparent 60%,
-    rgb(255 16 240 / 20%) 60%,
-    rgb(255 16 240 / 20%) 90%,
+    var(--rgb-accent-pink-20) 60%,
+    var(--rgb-accent-pink-20) 90%,
     transparent 90%
   );
 }
@@ -256,8 +256,8 @@
   background: linear-gradient(
     to bottom,
     transparent 60%,
-    rgb(255 16 240 / 35%) 60%,
-    rgb(255 16 240 / 35%) 90%,
+    var(--rgb-accent-pink-35) 60%,
+    var(--rgb-accent-pink-35) 90%,
     transparent 90%
   );
 }

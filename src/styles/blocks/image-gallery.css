@@ -296,7 +296,7 @@
 .image-gallery__overlay {
   position: absolute;
   inset: 0;
-  background-color: rgb(11 11 16 / 45%);
+  background-color: var(--rgb-deepest-dark-45);
   opacity: 0;
   transition: opacity 0.3s ease;
   display: flex;

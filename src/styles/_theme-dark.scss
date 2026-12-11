@@ -44,7 +44,7 @@
   --color-text-tertiary: #{$color-text-tertiary};
   --color-text-muted: #{$color-text-muted};
   --color-text-disabled: #555555;
-  --color-text-inverse: #1A1A1A;
+  --color-text-inverse: var(--color-deepest-dark);
   --color-text-link: #{$color-text-link};
   --color-text-link-visited: #{$color-text-link-hover};
 

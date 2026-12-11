@@ -370,7 +370,7 @@
 
 .slider-thumb:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgb(190 0 254 / 30%);
+  box-shadow: 0 0 0 3px var(--rgb-accent-purple-30);
 }
 
 .slider-thumb:disabled {
@@ -417,7 +417,7 @@
   width: 1rem;
   border-radius: 50%;
   background-color: var(--color--base);
-  box-shadow: 0 2px var(--spacing-xs) rgb(11 11 16 / 20%);
+  box-shadow: 0 2px var(--spacing-xs) var(--rgb-deepest-dark-20);
   transition: transform 0.2s;
   transform: translateX(0);
 }

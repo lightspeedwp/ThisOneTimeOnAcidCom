@@ -31,7 +31,7 @@
   background:
     radial-gradient(ellipse 80% 60% at 30% 20%, rgb(255 16 240 / 12%) 0%, transparent 70%),
     radial-gradient(ellipse 60% 50% at 70% 60%, rgb(0 68 255 / 10%) 0%, transparent 70%),
-    radial-gradient(ellipse 50% 40% at 50% 80%, rgb(57 255 20 / 6%) 0%, transparent 70%);
+    radial-gradient(ellipse 50% 40% at 50% 80%, var(--rgb-accent-yellow-6) 0%, transparent 70%);
   pointer-events: none;
   z-index: 0;
 }
@@ -225,7 +225,7 @@
   padding: clamp(1.25rem, 1rem + 0.75vw, 2rem);
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-gray-800);
-  background: rgb(246 242 235 / 2%);
+  background: var(--rgb-warm-cream-2);
   text-decoration: none;
   color: inherit;
   transition: border-color 250ms ease, box-shadow 250ms ease, transform 250ms ease;
@@ -252,8 +252,8 @@
 }
 
 .hidden-about__media-card--pink:hover {
-  border-color: rgb(255 16 240 / 50%);
-  box-shadow: 0 0 var(--spacing-lg) rgb(255 16 240 / 10%);
+  border-color: var(--rgb-accent-pink-50);
+  box-shadow: 0 0 var(--spacing-lg) var(--rgb-accent-pink-10);
 }
 
 .hidden-about__media-card--orange:hover {
@@ -384,7 +384,7 @@
 
 .hidden-about__card:hover {
   transform: translateY(-2px);
-  background: rgb(246 242 235 / 3%);
+  background: var(--rgb-warm-cream-3);
 }
 
 .hidden-about__card:focus-visible {
@@ -393,10 +393,10 @@
 }
 
 /* Accent glow on hover */
-.hidden-about__card--pink:hover { border-color: rgb(255 16 240 / 45%); box-shadow: 0 0 20px rgb(255 16 240 / 8%); }
+.hidden-about__card--pink:hover { border-color: rgb(255 16 240 / 45%); box-shadow: 0 0 20px var(--rgb-accent-pink-8); }
 .hidden-about__card--blue:hover { border-color: rgb(0 68 255 / 45%); box-shadow: 0 0 20px rgb(0 68 255 / 8%); }
-.hidden-about__card--green:hover { border-color: rgb(57 255 20 / 45%); box-shadow: 0 0 20px rgb(57 255 20 / 8%); }
-.hidden-about__card--purple:hover { border-color: rgb(190 0 254 / 45%); box-shadow: 0 0 20px rgb(190 0 254 / 8%); }
+.hidden-about__card--green:hover { border-color: rgb(57 255 20 / 45%); box-shadow: 0 0 20px var(--rgb-accent-yellow-8); }
+.hidden-about__card--purple:hover { border-color: rgb(190 0 254 / 45%); box-shadow: 0 0 20px var(--rgb-accent-purple-8); }
 .hidden-about__card--cyan:hover { border-color: rgb(0 255 245 / 45%); box-shadow: 0 0 20px rgb(0 255 245 / 8%); }
 .hidden-about__card--orange:hover { border-color: rgb(255 140 0 / 45%); box-shadow: 0 0 20px rgb(255 140 0 / 8%); }
 .hidden-about__card--yellow:hover { border-color: rgb(255 229 0 / 45%); box-shadow: 0 0 20px rgb(255 229 0 / 8%); }
