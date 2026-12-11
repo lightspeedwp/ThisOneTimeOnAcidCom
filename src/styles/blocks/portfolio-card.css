@@ -51,7 +51,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(to bottom, transparent, rgb(11 11 16 / 40%));
+  background: linear-gradient(to bottom, transparent, var(--rgb-deepest-dark-40));
   transition: background 0.3s ease;
 }
 
@@ -252,7 +252,7 @@
   width: 2rem;
   height: 2rem;
   border-radius: 50%;
-  background-color: rgb(11 11 16 / 40%);
+  background-color: var(--rgb-deepest-dark-40);
   color: var(--color-warm-cream);
   border: none;
   display: flex;
@@ -269,7 +269,7 @@
 }
 
 .portfolio-card__nav-button:hover {
-  background-color: rgb(11 11 16 / 70%);
+  background-color: var(--rgb-deepest-dark-70);
   transform: translateY(-50%) scale(1.1);
 }
 

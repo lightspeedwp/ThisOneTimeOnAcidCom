@@ -8,7 +8,7 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background-color: rgb(11 11 16 / 85%);
+  background-color: var(--rgb-deepest-dark-85);
   backdrop-filter: blur(var(--spacing-xs));
   display: flex;
   align-items: center;
@@ -33,7 +33,7 @@
 .dark .palette-demo-modal__content {
   background: linear-gradient(135deg, var(--rgb-warm-cream-8), var(--rgb-warm-cream-4));
   border-color: var(--rgb-warm-cream-20);
-  box-shadow: 0 20px 80px rgb(11 11 16 / 90%), 0 0 60px var(--rgb-accent-pink-20);
+  box-shadow: 0 20px 80px var(--rgb-deepest-dark-90), 0 0 60px var(--rgb-accent-pink-20);
 }
 
 /* ── Header ── */

@@ -298,18 +298,18 @@
      ═══════════════════════════════════════════════ */
   --wp--preset--shadow--focus-ring: 0 0 0 3px var(--rgb-accent-pink-40);
   --wp--preset--shadow--neon-sm: 0 0 8px var(--rgb-accent-pink-35);
-  --wp--preset--shadow--card-hover: 0 8px 24px rgb(0 0 0 / 40%);
+  --wp--preset--shadow--card-hover: 0 8px 24px var(--rgb-deepest-dark-40);
   --wp--preset--shadow--neon-pink: 0 0 12px var(--rgb-accent-pink-50), 0 0 24px rgb(255 16 240 / 25%);
   --wp--preset--shadow--neon-blue: 0 0 12px rgb(31 81 255 / 50%), 0 0 24px rgb(31 81 255 / 25%);
   --wp--preset--shadow--neon-purple: 0 0 12px var(--rgb-accent-purple-50), 0 0 24px rgb(190 0 254 / 25%);
 
   /* Extended shadow scale */
-  --wp--preset--shadow--sm: 0 1px 3px rgb(0 0 0 / 40%), 0 1px 2px rgb(0 0 0 / 30%);
-  --wp--preset--shadow--md: 0 4px 6px rgb(0 0 0 / 40%), 0 2px 4px rgb(0 0 0 / 20%);
-  --wp--preset--shadow--lg: 0 10px 15px rgb(0 0 0 / 40%), 0 4px 6px rgb(0 0 0 / 20%);
-  --wp--preset--shadow--xl: 0 20px 25px rgb(0 0 0 / 50%), 0 10px 10px rgb(0 0 0 / 20%);
-  --wp--preset--shadow--2xl: 0 25px 50px rgb(0 0 0 / 60%);
-  --wp--preset--shadow--card: 0 4px 20px rgb(0 0 0 / 50%), 0 0 0 1px rgb(255 255 255 / 4%);
+  --wp--preset--shadow--sm: 0 1px 3px var(--rgb-deepest-dark-40), 0 1px 2px var(--rgb-deepest-dark-30);
+  --wp--preset--shadow--md: 0 4px 6px var(--rgb-deepest-dark-40), 0 2px 4px var(--rgb-deepest-dark-20);
+  --wp--preset--shadow--lg: 0 10px 15px var(--rgb-deepest-dark-40), 0 4px 6px var(--rgb-deepest-dark-20);
+  --wp--preset--shadow--xl: 0 20px 25px var(--rgb-deepest-dark-50), 0 10px 10px var(--rgb-deepest-dark-20);
+  --wp--preset--shadow--2xl: 0 25px 50px var(--rgb-deepest-dark-60);
+  --wp--preset--shadow--card: 0 4px 20px var(--rgb-deepest-dark-50), 0 0 0 1px rgb(255 255 255 / 4%);
   --wp--preset--shadow--action-btn: 0 4px 14px var(--rgb-accent-pink-35);
   --wp--preset--shadow--action-btn-glow: 0 0 20px var(--rgb-accent-pink-50), 0 4px 14px var(--rgb-accent-pink-40);
   --wp--preset--shadow--action-btn-hover: 0 6px 20px var(--rgb-accent-pink-50), 0 0 30px var(--rgb-accent-pink-30);

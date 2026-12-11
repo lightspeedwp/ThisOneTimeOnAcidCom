@@ -245,7 +245,7 @@
   transition: all 0.3s ease;
   cursor: pointer;
   min-height: 200px;
-  box-shadow: 0 2px var(--spacing-sm) rgb(11 11 16 / 8%);
+  box-shadow: 0 2px var(--spacing-sm) var(--rgb-deepest-dark-8);
 }
 
 .dark .sitemap-book-card {
@@ -256,7 +256,7 @@
 
 .sitemap-book-card:hover {
   transform: translateY(-var(--spacing-sm));
-  box-shadow: 0 12px var(--spacing-xl) rgb(11 11 16 / 15%);
+  box-shadow: 0 12px var(--spacing-xl) var(--rgb-deepest-dark-15);
 }
 
 .dark .sitemap-book-card:hover {

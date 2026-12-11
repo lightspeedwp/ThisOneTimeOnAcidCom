@@ -565,8 +565,8 @@
 [data-theme="light"] .six-cats-page {
   --sc-accent: #1a8f00;
   --sc-accent-alt: #007a8f;
-  --sc-card-bg: rgb(11 11 16 / 3%);
-  --sc-card-border: rgb(11 11 16 / 8%);
+  --sc-card-bg: var(--rgb-deepest-dark-3);
+  --sc-card-border: var(--rgb-deepest-dark-8);
   --sc-memorial-accent: #b0008f;
 }
 
