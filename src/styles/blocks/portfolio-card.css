@@ -79,7 +79,7 @@
 .portfolio-card__play-icon {
   width: 1.5rem;
   height: 1.5rem;
-  color: #fff;
+  color: var(--color-warm-cream);
   margin-left: 0.25rem;
 }
 
@@ -96,7 +96,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #fff;
+  color: var(--color-warm-cream);
   backdrop-filter: blur(var(--spacing-xs));
   background-color: rgb(15 15 15 / 70%);
   cursor: pointer;
@@ -209,7 +209,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #fff;
+  color: var(--color-warm-cream);
   backdrop-filter: blur(var(--spacing-xs));
   background-color: rgb(15 15 15 / 70%);
 }
@@ -218,7 +218,7 @@
   cursor: pointer;
   transition: all 0.2s ease;
   text-decoration: none;
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .portfolio-card__category.clickable:hover {
@@ -253,7 +253,7 @@
   height: 2rem;
   border-radius: 50%;
   background-color: rgb(0 0 0 / 40%);
-  color: #fff;
+  color: var(--color-warm-cream);
   border: none;
   display: flex;
   align-items: center;
@@ -292,7 +292,7 @@
   background-color: rgb(0 0 0 / 60%);
   padding: 0.25rem 0.75rem;
   border-radius: var(--radius-full);
-  color: #fff;
+  color: var(--color-warm-cream);
   font-size: 0.75rem;
   font-weight: 500;
   z-index: 20;
@@ -342,7 +342,7 @@
 }
 
 .portfolio-card__dot--active {
-  background-color: #fff;
+  background-color: var(--color-warm-cream);
   transform: scale(1.2);
 }
 
@@ -354,7 +354,7 @@
   top: 1rem;
   left: 1rem;
   background-color: rgb(0 0 0 / 60%);
-  color: #fff;
+  color: var(--color-warm-cream);
   padding: 0.25rem 0.5rem;
   border-radius: var(--radius-md);
   font-size: 0.75rem;
@@ -392,7 +392,7 @@
 }
 
 .dark .portfolio-card__title {
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 /* Subtitle / tagline — uppercase accent, neutral */
@@ -488,7 +488,7 @@
 .portfolio-card__action-btn:hover {
   filter: none;
   background-color: var(--color-cyberpunk-purple);
-  color: #fff;
+  color: var(--color-warm-cream);
   border-color: var(--color-cyberpunk-purple);
   transform: translateY(-2px);
   box-shadow: var(--shadow--action-btn-hover);

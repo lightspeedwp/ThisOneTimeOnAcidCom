@@ -87,14 +87,14 @@
 .slider-card:hover .slider-card__play-button {
   transform: scale(1.1);
   background-color: rgb(255 255 255 / 30%);
-  border-color: #fff;
+  border-color: var(--color-warm-cream);
   box-shadow: var(--shadow--neon-purple);
 }
 
 .slider-card__play-icon {
   width: 1.5rem;
   height: 1.5rem;
-  color: #fff;
+  color: var(--color-warm-cream);
   fill: currentcolor;
   margin-left: 0.25rem;
 }
@@ -108,7 +108,7 @@
   right: 12px;
   background-color: rgb(15 15 15 / 70%);
   backdrop-filter: blur(var(--spacing-xs));
-  color: #fff;
+  color: var(--color-warm-cream);
   padding: var(--spacing-xs) 12px;
   border-radius: var(--radius-full);
   font-size: 0.6875rem;
@@ -122,7 +122,7 @@
   cursor: pointer;
   transition: all 0.2s ease;
   text-decoration: none;
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .slider-card__category.clickable:hover {
@@ -149,7 +149,7 @@
   top: 50%;
   transform: translateY(-50%);
   background-color: rgb(0 0 0 / 40%);
-  color: #fff;
+  color: var(--color-warm-cream);
   border: none;
   border-radius: 50%;
   width: 2.5rem;
@@ -176,7 +176,7 @@
 .slider-card__nav-icon {
   width: 1.25rem;
   height: 1.25rem;
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .slider-card__nav-btn--prev { left: 0.5rem; }
@@ -191,7 +191,7 @@
   background-color: rgb(0 0 0 / 60%);
   padding: 0.25rem 0.75rem;
   border-radius: var(--radius-full);
-  color: #fff;
+  color: var(--color-warm-cream);
   font-size: 0.75rem;
   font-weight: 500;
   z-index: 20;
@@ -213,7 +213,7 @@
 .slider-card__swipe-icon {
   width: 0.75rem;
   height: 0.75rem;
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 /* Pagination Dots */
@@ -253,7 +253,7 @@
   top: 1rem;
   left: 1rem;
   background-color: rgb(0 0 0 / 60%);
-  color: #fff;
+  color: var(--color-warm-cream);
   padding: 0.25rem 0.5rem;
   border-radius: var(--radius-md);
   font-size: 0.75rem;
@@ -291,7 +291,7 @@
 }
 
 .dark .slider-card__title {
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 /* Subtitle / tagline — uppercase accent */
@@ -385,7 +385,7 @@
 .slider-card__action-btn:hover {
   filter: none;
   background-color: var(--color-cyberpunk-purple);
-  color: #fff;
+  color: var(--color-warm-cream);
   border-color: var(--color-cyberpunk-purple);
   transform: translateY(-2px);
   box-shadow: var(--shadow--action-btn-hover);

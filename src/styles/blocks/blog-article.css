@@ -104,7 +104,7 @@
 .category-badge {
   /* Use accessible color for background in light mode */
   background-color: var(--color-cyberpunk-purple-text);
-  color: #fff;
+  color: var(--color-warm-cream);
   padding: var(--spacing-xs) 12px;
   border-radius: var(--radius-full);
   font-size: var(--font-size-xs);
@@ -176,7 +176,7 @@
 
 .tag-badge.clickable:hover {
   background-color: var(--color-cyberpunk-purple);
-  color: #fff;
+  color: var(--color-warm-cream);
   border-color: var(--color-cyberpunk-purple);
 }
 
@@ -227,7 +227,7 @@
 }
 
 .dark .rich-text-content strong {
-  color: #fff;
+  color: var(--color-warm-cream);
   text-shadow: 0 0 10px rgb(255 255 255 / 20%);
 }
 
@@ -249,8 +249,8 @@
 }
 
 .dark .rich-text-content h2 {
-  color: #fff;
-  background: linear-gradient(to right, #fff, var(--color-neon-blue));
+  color: var(--color-warm-cream);
+  background: linear-gradient(to right, var(--color-warm-cream), var(--color-neon-blue));
   background-clip: text;
   -webkit-text-fill-color: transparent;
   text-shadow: 0 0 20px rgb(0 243 255 / 30%);
@@ -429,7 +429,7 @@
 }
 
 .polaroid-inner {
-  background-color: #fff;
+  background-color: var(--color-warm-cream);
   padding: 1rem 1rem 3rem;
   box-shadow: 0 10px 20px rgb(0 0 0 / 20%);
   border-radius: 2px;
@@ -572,7 +572,7 @@
 }
 
 .dark .section-label {
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 @media (width >= 768px) {
@@ -647,7 +647,7 @@
 }
 
 .dark .author-name {
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .author-bio {
@@ -747,13 +747,13 @@
 .pagination-btn--active {
   /* Use accessible purple text background */
   background-color: var(--color-cyberpunk-purple-text);
-  color: #fff;
+  color: var(--color-warm-cream);
   border-color: var(--color-cyberpunk-purple-text);
 }
 
 .dark .pagination-btn--active {
   background-color: var(--color-cyberpunk-purple);
-  color: #fff;
+  color: var(--color-warm-cream);
   border-color: var(--color-cyberpunk-purple);
 }
 
