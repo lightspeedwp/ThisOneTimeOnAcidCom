@@ -146,9 +146,12 @@ Status Check: ❌ RED
 
 **To fix:**
 1. Run `npm run validate:tokens:phase1:file <path>` to see violations
-2. Replace hardcoded colors with design tokens
-3. OR add valid exceptions to `config/token-exceptions.json`
-4. Push changes → workflow re-runs → status updates
+2. **Replace hardcoded colors with design tokens** (exceptions cannot suppress Phase 1 violations)
+3. Push changes → workflow re-runs → status updates
+
+**For Phase 2 and Phase 3:**
+- Opacity variants and decorative colors can be registered as exceptions in `config/token-exceptions.json`
+- Phase 2 warnings don't block merge but should be addressed
 
 ## Configuration Steps
 

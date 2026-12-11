@@ -79,9 +79,10 @@
 **Deliverable:** Exception lifecycle fully operational
 
 - **Valid until:** 90-day renewal cycle (auto-expire, trigger review)
-- **Renewal:** `npm run manage:exceptions -- renew <exc-id> --days 90`
-- **Deprecation:** `npm run manage:exceptions -- deprecate <exc-id> --plan "Replace with new token"`
-- **Report:** Quarterly review: `npm run manage:exceptions -- quarterly-review`
+- **Renewal:** `npm run manage:exceptions -- renew <exc-id> <ISO-expiry-date> "Claude Haiku 4.5"`
+  - Example: `npm run manage:exceptions -- renew exc-phase2-20250110-001 2026-04-10 "Claude Haiku 4.5"`
+- **Deprecation:** `npm run manage:exceptions -- deprecate <exc-id> "Claude Haiku 4.5"`
+- **Report:** Quarterly review: `npm run manage:exceptions -- review-quarterly Q1 2027`
 
 ### C2.3: Phase 2 CI/CD Integration (1 hour)
 **Deliverable:** Phase 2 validation blocking on unapproved exceptions

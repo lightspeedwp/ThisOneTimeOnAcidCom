@@ -36,6 +36,7 @@ interface ValidationResult {
 }
 
 interface ValidationIssue {
+  file: string;
   variant: OpacityVariant;
   severity: 'error' | 'warning';
   code: string;
@@ -173,6 +174,7 @@ class Phase2Validator {
         const paletteMatch = this.findPaletteMatch(variant.r, variant.g, variant.b);
         if (!paletteMatch) {
           issues.push({
+            file: result.file,
             variant,
             severity: 'error',
             code: 'OPACITY_UNKNOWN_BASE',
@@ -197,6 +199,7 @@ class Phase2Validator {
 
         if (!suppressionId) {
           issues.push({
+            file: result.file,
             variant,
             severity: 'warning',
             code: 'OPACITY_NO_EXCEPTION',
@@ -209,6 +212,7 @@ class Phase2Validator {
         const exception = this.exceptions.get(suppressionId.toLowerCase());
         if (!exception) {
           issues.push({
+            file: result.file,
             variant,
             severity: 'error',
             code: 'OPACITY_EXCEPTION_NOT_FOUND',
@@ -221,6 +225,7 @@ class Phase2Validator {
         if (!this.isExceptionValid(exception)) {
           if (exception.valid_until && new Date() > new Date(exception.valid_until)) {
             issues.push({
+              file: result.file,
               variant,
               severity: 'error',
               code: 'OPACITY_EXCEPTION_EXPIRED',
@@ -228,6 +233,7 @@ class Phase2Validator {
             });
           } else {
             issues.push({
+              file: result.file,
               variant,
               severity: 'error',
               code: 'OPACITY_EXCEPTION_INVALID',
@@ -240,6 +246,7 @@ class Phase2Validator {
         // Validate opacity level matches
         if (exception.opacity_level !== variant.opacity) {
           issues.push({
+            file: result.file,
             variant,
             severity: 'warning',
             code: 'OPACITY_LEVEL_MISMATCH',
@@ -299,7 +306,7 @@ class Phase2Validator {
 
       const byFile = new Map<string, ValidationIssue[]>();
       errors.forEach((issue) => {
-        const file = issue.variant.context;
+        const file = issue.file;
         if (!byFile.has(file)) byFile.set(file, []);
         byFile.get(file)!.push(issue);
       });

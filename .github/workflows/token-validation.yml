@@ -37,19 +37,43 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Get changed files for validation
+        id: changed
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "files=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)" >> $GITHUB_OUTPUT
+          else
+            echo "files=$(git diff --name-only HEAD~1 HEAD)" >> $GITHUB_OUTPUT
+          fi
+
       - name: Run Phase 1 validation (strict)
         id: phase1
-        run: npm run validate:tokens:phase1 -- --staged
+        run: |
+          if [ -z "${{ steps.changed.outputs.files }}" ]; then
+            echo "No files changed, skipping validation"
+            exit 0
+          fi
+          npm run validate:tokens:phase1 -- ${{ steps.changed.outputs.files }}
         continue-on-error: true
 
       - name: Run Phase 2 validation (opacity variants)
         id: phase2
-        run: npm run validate:tokens:phase2 -- --staged
+        run: |
+          if [ -z "${{ steps.changed.outputs.files }}" ]; then
+            echo "No files changed, skipping validation"
+            exit 0
+          fi
+          npm run validate:tokens:phase2 -- ${{ steps.changed.outputs.files }}
         continue-on-error: true
 
       - name: Run suppression syntax validation
         id: suppression
-        run: npm run validate:suppression-syntax -- --staged
+        run: |
+          if [ -z "${{ steps.changed.outputs.files }}" ]; then
+            echo "No files changed, skipping validation"
+            exit 0
+          fi
+          npm run validate:suppression-syntax -- ${{ steps.changed.outputs.files }}
         continue-on-error: true
 
       - name: Generate validation report

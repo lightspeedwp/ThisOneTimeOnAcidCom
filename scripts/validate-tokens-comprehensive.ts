@@ -49,12 +49,16 @@ async function runPhase1Validation(files: string[]): Promise<any[]> {
     const result = execSync(`npm run validate:tokens:phase1 -- --all-files 2>&1`, {
       encoding: 'utf-8',
       stdio: 'pipe',
-    }).catch(() => '');
+    });
+    console.log(result);
+    // Parse violations from output - for now return empty as validators handle their own output
     return [];
   } catch (error: any) {
-    const output = error.stdout || error.message || '';
-    // Parse violations from output
-    return [];
+    const output = (error as any).stdout || (error as any).stderr || (error as any).message || '';
+    console.error('Phase 1 validation failed:');
+    console.error(output);
+    // Phase 1 failure should be propagated - do not silently return empty
+    throw new Error(`Phase 1 validation failed with exit code ${(error as any).status || 1}`);
   }
 }
 
@@ -64,11 +68,15 @@ async function runPhase2Validation(files: string[]): Promise<any[]> {
     const result = execSync(`npm run validate:tokens:phase2 -- --all-files 2>&1`, {
       encoding: 'utf-8',
       stdio: 'pipe',
-    }).catch(() => '');
+    });
+    console.log(result);
+    // Phase 2 is advisory - parse warnings from output but do not throw
     return [];
   } catch (error: any) {
-    const output = error.stdout || error.message || '';
-    // Parse warnings from output
+    const output = (error as any).stdout || (error as any).stderr || (error as any).message || '';
+    console.warn('Phase 2 validation warnings:');
+    console.warn(output);
+    // Phase 2 failure is non-blocking - return warnings but don't throw
     return [];
   }
 }

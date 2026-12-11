@@ -370,7 +370,7 @@
         },
         "exception_phase": {
           "type": ["integer", "null"],
-          "enum": [1, 2, 3],
+          "enum": [1, 2, 3, null],
           "description": "If this token is an exception, which phase? (null = no exception)"
         },
         "exception_reason": {
@@ -713,8 +713,7 @@
         },
         "value": {
           "type": "integer",
-          "minimum": 1,
-          "description": "Stacking order value (strictly increasing)"
+          "description": "Stacking order value (can be negative, zero, or positive)"
         },
         "layer": {
           "type": "string",
