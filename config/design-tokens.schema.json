@@ -1,0 +1,984 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Design Token Validation Schema",
+  "description": "JSON schema for validating ThisOneTimeOnAcidCom's design system tokens",
+  "version": "1.0.0",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Schema version identifier"
+    },
+    "version": {
+      "type": "string",
+      "description": "Design system version (semantic versioning)"
+    },
+    "tokens": {
+      "type": "object",
+      "description": "Root container for all token categories",
+      "properties": {
+        "colors": {
+          "type": "object",
+          "description": "Color design tokens (9 palette + variants)",
+          "patternProperties": {
+            "^[a-z0-9-]+$": {
+              "$ref": "#/definitions/colorToken"
+            }
+          }
+        },
+        "spacing": {
+          "type": "object",
+          "description": "Spacing tokens (units, padding, margin, gap)",
+          "patternProperties": {
+            "^[a-z0-9-]+$": {
+              "$ref": "#/definitions/spacingToken"
+            }
+          }
+        },
+        "typography": {
+          "type": "object",
+          "description": "Typography tokens (font families, sizes, weights, line heights)",
+          "patternProperties": {
+            "^[a-z0-9-]+$": {
+              "$ref": "#/definitions/typographyToken"
+            }
+          }
+        },
+        "shadows": {
+          "type": "object",
+          "description": "Shadow design tokens",
+          "patternProperties": {
+            "^[a-z0-9-]+$": {
+              "$ref": "#/definitions/shadowToken"
+            }
+          }
+        },
+        "borders": {
+          "type": "object",
+          "description": "Border design tokens (radius, width)",
+          "patternProperties": {
+            "^[a-z0-9-]+$": {
+              "$ref": "#/definitions/borderToken"
+            }
+          }
+        },
+        "z-index": {
+          "type": "object",
+          "description": "Z-index / stacking context tokens",
+          "patternProperties": {
+            "^[a-z0-9-]+$": {
+              "$ref": "#/definitions/zIndexToken"
+            }
+          }
+        },
+        "gradients": {
+          "type": "object",
+          "description": "Gradient design tokens",
+          "patternProperties": {
+            "^[a-z0-9-]+$": {
+              "$ref": "#/definitions/gradientToken"
+            }
+          }
+        },
+        "animations": {
+          "type": "object",
+          "description": "Animation design tokens (duration, easing)",
+          "patternProperties": {
+            "^[a-z0-9-]+$": {
+              "$ref": "#/definitions/animationToken"
+            }
+          }
+        }
+      },
+      "required": ["colors", "spacing", "typography"]
+    },
+    "exceptions": {
+      "type": "object",
+      "description": "Token exceptions and approvals (3-phase governance)",
+      "properties": {
+        "phase_1": {
+          "type": "array",
+          "description": "Phase 1: Strict enforcement (no exceptions)",
+          "items": {
+            "$ref": "#/definitions/exception"
+          }
+        },
+        "phase_2": {
+          "type": "array",
+          "description": "Phase 2: Opacity variants (88 cases, explicit approval)",
+          "items": {
+            "$ref": "#/definitions/exception"
+          }
+        },
+        "phase_3": {
+          "type": "array",
+          "description": "Phase 3: Decorative colors (50 cases, audit trail)",
+          "items": {
+            "$ref": "#/definitions/exception"
+          }
+        }
+      }
+    },
+    "compliance": {
+      "type": "object",
+      "description": "WCAG compliance metadata",
+      "properties": {
+        "wcag_level": {
+          "type": "string",
+          "enum": ["AA", "AAA"],
+          "description": "Target compliance level"
+        },
+        "last_verified": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last compliance verification timestamp"
+        }
+      }
+    },
+    "wcag_compliance": {
+      "type": "object",
+      "description": "WCAG 2.2 accessibility compliance framework (Phase A3)",
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": ["AA", "AAA"],
+          "description": "Target WCAG compliance level"
+        },
+        "last_verified": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last compliance verification timestamp"
+        },
+        "contrast_requirements": {
+          "type": "object",
+          "description": "Minimum contrast ratios by text type",
+          "properties": {
+            "normal_text_aa": { "type": "number", "const": 4.5 },
+            "large_text_aa": { "type": "number", "const": 3.0 },
+            "ui_components_aa": { "type": "number", "const": 3.0 },
+            "normal_text_aaa": { "type": "number", "const": 7.0 },
+            "large_text_aaa": { "type": "number", "const": 4.5 },
+            "ui_components_aaa": { "type": "number", "const": 4.5 }
+          }
+        },
+        "theme_coverage": {
+          "type": "object",
+          "description": "Light/dark theme pair coverage",
+          "properties": {
+            "light_dark_pairs": { "type": "integer", "description": "Number of complete light/dark pairs" },
+            "coverage_percentage": { "type": "number", "description": "Percentage of tokens with both variants" }
+          }
+        },
+        "compliance_report": {
+          "type": "string",
+          "description": "Path to compliance report (generated by npm run audit:wcag)"
+        }
+      }
+    },
+    "validation_rules": {
+      "type": "object",
+      "description": "Token usage validation contracts (Phase A2.1 + A4 governance)",
+      "properties": {
+        "enforcement_level": {
+          "type": "string",
+          "enum": ["strict", "approval_based", "audit_trail"],
+          "description": "Overall enforcement level (strict=Phase1, approval=Phase2, audit=Phase3)"
+        },
+        "forbidden_values": {
+          "type": "object",
+          "description": "Mapping of forbidden values to required replacements",
+          "properties": {
+            "colors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "value": { "type": "string", "description": "Forbidden value (e.g., '#000000')" },
+                  "reason": { "type": "string", "description": "Why this value is forbidden" },
+                  "use_instead": { "type": "string", "description": "Recommended token or replacement" }
+                }
+              }
+            },
+            "spacing": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "pattern": { "type": "string", "description": "Regex pattern matching forbidden values (e.g., '[0-9]+px')" },
+                  "reason": { "type": "string" },
+                  "use_instead": { "type": "string", "description": "Use --spacing-* variables or rem units" }
+                }
+              }
+            },
+            "typography": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "property": { "type": "string", "enum": ["font-family", "font-size", "font-weight", "line-height"] },
+                  "forbidden": { "type": "string", "description": "Hardcoded values not allowed" },
+                  "use_instead": { "type": "string", "description": "Use --font-* design tokens" }
+                }
+              }
+            }
+          }
+        },
+        "validation_by_phase": {
+          "type": "object",
+          "description": "Validation rules per phase",
+          "properties": {
+            "phase_1": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string", "const": "Strict Enforcement" },
+                "enforcement": { "type": "string", "const": "Pre-commit hook blocks violations" },
+                "exceptions_allowed": { "type": "boolean", "const": false },
+                "scope": { "type": "string", "description": "Files affected by Phase 1 (220 hex fixes from Spec 008)" }
+              }
+            },
+            "phase_2": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string", "const": "Approval-Based (Opacity Variants)" },
+                "enforcement": { "type": "string", "const": "Exception tracking + CI/CD validation" },
+                "exceptions_allowed": { "type": "boolean", "const": true },
+                "scope": { "type": "string", "description": "88 RGB/RGBA opacity cases" },
+                "approval_required": { "type": "boolean", "const": true },
+                "audit_trail": { "type": "boolean", "const": true }
+              }
+            },
+            "phase_3": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string", "const": "Logged Exceptions (Decorative Colors)" },
+                "enforcement": { "type": "string", "const": "Audit trail only, exceptions recorded" },
+                "exceptions_allowed": { "type": "boolean", "const": true },
+                "scope": { "type": "string", "description": "50 neon glows, brand assets, third-party colors" },
+                "approval_required": { "type": "boolean", "const": true }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": ["version", "tokens"],
+  "definitions": {
+    "colorToken": {
+      "type": "object",
+      "description": "Color token with preset triplet pattern + WCAG + exceptions + derived variants",
+      "examples": [
+        {
+          "name": "Deep Darkest",
+          "slug": "color-deepest-dark",
+          "value": "rgb(20, 23, 26)",
+          "rgb": "20, 23, 26",
+          "category": "palette",
+          "usage": "text color on light backgrounds, primary dark theme color",
+          "wcag_level": "AAA",
+          "contrast_white": 15.1,
+          "contrast_black": 1.0
+        }
+      ],
+      "validation_contract": {
+        "contract_id": "A2.1-COLOR-TOKENS",
+        "contract_version": "1.0.0",
+        "forbidden_values": ["#000000", "#FFFFFF", "rgb(0, 0, 0)", "rgb(255, 255, 255)"],
+        "enforcement": "Phase 1: Strict (pre-commit block); Phase 2+: Exception tracking"
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Human-readable token name (e.g., 'Primary Blue')"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^color-[a-z0-9-]+$",
+          "description": "Machine-readable slug (e.g., 'color-primary-blue')"
+        },
+        "value": {
+          "type": "string",
+          "description": "Color value (hex, rgb, hsl, or token reference)"
+        },
+        "rgb": {
+          "type": "string",
+          "pattern": "^[0-9]{1,3}, [0-9]{1,3}, [0-9]{1,3}$",
+          "description": "RGB representation for WCAG contrast calculation (e.g., '233, 75, 142')"
+        },
+        "wcag_level": {
+          "type": "string",
+          "enum": ["AA", "AAA", "none"],
+          "description": "WCAG compliance level (measured against white/black)"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["palette", "semantic", "state", "opacity-variant", "custom"],
+          "description": "Token category: palette (immutable), semantic (purpose-driven), state (hover/active), opacity-variant (Phase 2), custom (exceptions)"
+        },
+        "usage": {
+          "type": "string",
+          "description": "Intended usage context (e.g., 'primary CTA color', 'text on dark background')"
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["dark", "light"],
+          "description": "Theme this token is for (dark or light)"
+        },
+        "light_theme_equivalent": {
+          "type": ["string", "null"],
+          "description": "Reference to light theme variant (if applicable)"
+        },
+        "dark_theme_equivalent": {
+          "type": ["string", "null"],
+          "description": "Reference to dark theme variant (reciprocal link)"
+        },
+        "parent_slug": {
+          "type": ["string", "null"],
+          "description": "Parent token this is derived from (for variants)"
+        },
+        "relationship": {
+          "type": "string",
+          "enum": ["base", "parent-variant", "parent-opacity", "sibling-theme"],
+          "description": "Relationship type: base (no parent), parent-variant (hover/active/disabled), parent-opacity (Phase 2), sibling-theme (light/dark pair)"
+        },
+        "variant_type": {
+          "type": "string",
+          "enum": ["hover", "active", "focus", "disabled"],
+          "description": "If a variant, what type of variant"
+        },
+        "derivation": {
+          "type": "string",
+          "description": "How this token is derived (e.g., 'lighten(base, -10%)', 'identity')"
+        },
+        "opacity_level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99,
+          "description": "If opacity variant, the opacity percentage"
+        },
+        "contrast_white": {
+          "type": "number",
+          "description": "Contrast ratio against white"
+        },
+        "contrast_black": {
+          "type": "number",
+          "description": "Contrast ratio against black"
+        },
+        "accessibility_notes": {
+          "type": ["string", "null"],
+          "description": "A11y considerations or warnings"
+        },
+        "exception_phase": {
+          "type": ["integer", "null"],
+          "enum": [1, 2, 3, null],
+          "description": "If this token is an exception, which phase? (null = no exception)"
+        },
+        "exception_reason": {
+          "type": ["string", "null"],
+          "description": "Why this exception exists"
+        },
+        "exception_approved_by": {
+          "type": ["string", "null"],
+          "description": "Who approved this exception"
+        },
+        "exception_approved_at": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "When this exception was approved"
+        }
+      },
+      "required": ["name", "slug", "value", "rgb", "category", "usage", "wcag_level"],
+      "conditionalRequired": {
+        "if_variant": ["parent_slug", "variant_type", "derivation"],
+        "if_opacity_variant": ["parent_slug", "opacity_level", "exception_phase"],
+        "if_theme_specific": ["theme"]
+      }
+    },
+    "spacingToken": {
+      "type": "object",
+      "description": "Spacing token using 8px base unit scale",
+      "examples": [
+        {
+          "name": "Medium",
+          "slug": "spacing-md",
+          "value": "1rem",
+          "scale": "md",
+          "px_value": 16,
+          "rem_value": 1.0,
+          "usage": "default padding, standard gap"
+        }
+      ],
+      "validation_contract": {
+        "contract_id": "A2.1-SPACING-TOKENS",
+        "contract_version": "1.0.0",
+        "forbidden_pattern": "[0-9]+px (hardcoded pixel values)",
+        "allowed_pattern": "var(--spacing-*) or [0-9]+rem (rem-based units)",
+        "enforcement": "Phase 1: Strict (pre-commit block)"
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Human-readable name (e.g., 'Medium Spacing')"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^spacing-[a-z0-9-]+$",
+          "description": "Machine identifier (e.g., 'spacing-md')"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[0-9]+(px|rem)$",
+          "description": "CSS value (px or rem)"
+        },
+        "scale": {
+          "type": "string",
+          "enum": ["xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl"],
+          "description": "Scale level (multiples of 4px or 8px)"
+        },
+        "px_value": {
+          "type": "integer",
+          "description": "Pixel equivalent value"
+        },
+        "rem_value": {
+          "type": "number",
+          "description": "REM equivalent (assuming 16px = 1rem)"
+        },
+        "usage": {
+          "type": "string",
+          "description": "Intended use case (e.g., 'default padding, standard gap')"
+        },
+        "common_use_cases": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Common applications of this spacing value"
+        }
+      },
+      "required": ["name", "slug", "value", "scale", "px_value", "usage"]
+    },
+    "typographyToken": {
+      "type": "object",
+      "description": "Typography token (font families, sizes, weights, line-height)",
+      "examples": [
+        {
+          "name": "Size Large",
+          "slug": "font-size-lg",
+          "category": "size",
+          "value": "1.125rem",
+          "px_value": 18,
+          "rem_value": 1.125,
+          "usage": "subheadings, prominent body text"
+        }
+      ],
+      "validation_contract": {
+        "contract_id": "A2.1-TYPOGRAPHY-TOKENS",
+        "contract_version": "1.0.0",
+        "forbidden": {
+          "font_family": "hardcoded font names (e.g., 'Space Grotesk')",
+          "font_size": "hardcoded px values (e.g., 18px)",
+          "font_weight": "numeric values (e.g., 700)",
+          "line_height": "raw decimals (e.g., 1.6)"
+        },
+        "required": "Use --font-* design token variables",
+        "enforcement": "Phase 1: Strict (pre-commit block)"
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Human-readable name (e.g., 'Large Heading')"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^font-[a-z-]+-[a-z0-9-]+$",
+          "description": "Machine identifier (e.g., 'font-size-lg', 'font-weight-bold')"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["size", "weight", "family", "line-height"],
+          "description": "Typography aspect this token represents"
+        },
+        "value": {
+          "type": ["string", "number"],
+          "description": "CSS value (varies by category)"
+        },
+        "px_value": {
+          "type": "integer",
+          "description": "Pixel size (for size tokens only)"
+        },
+        "rem_value": {
+          "type": "number",
+          "description": "REM size (for size tokens only)"
+        },
+        "scale": {
+          "type": "string",
+          "enum": ["xs", "sm", "base", "lg", "xl", "2xl", "3xl"],
+          "description": "Size scale (for size tokens only)"
+        },
+        "numeric_value": {
+          "type": "integer",
+          "description": "Numeric weight value (for weight tokens only)"
+        },
+        "fallback_stack": {
+          "type": "string",
+          "description": "CSS font-stack with fallbacks (for family tokens only)"
+        },
+        "usage": {
+          "type": "string",
+          "description": "Intended use case"
+        },
+        "recommended_line_height": {
+          "type": "number",
+          "description": "Suggested line-height for size tokens"
+        },
+        "use_cases": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Common applications"
+        }
+      },
+      "required": ["name", "slug", "category", "value", "usage"]
+    },
+    "shadowToken": {
+      "type": "object",
+      "description": "Shadow token for elevation and depth",
+      "examples": [
+        {
+          "name": "Medium Shadow",
+          "slug": "shadow-md",
+          "value": "0 4px 12px rgba(0, 0, 0, 0.1)",
+          "elevation_level": 2,
+          "blur_radius": 12,
+          "spread_radius": 0,
+          "opacity": 0.1,
+          "usage": "medium elevation, card shadows"
+        }
+      ],
+      "validation_contract": {
+        "contract_id": "A2.1-SHADOW-TOKENS",
+        "contract_version": "1.0.0",
+        "forbidden": "hardcoded box-shadow values (e.g., '0 1px 3px rgba(0,0,0,0.1)')",
+        "required": "Use --shadow-* design token variables only",
+        "enforcement": "Phase 1: Strict (CI/CD detection)"
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Human-readable name (e.g., 'Medium Shadow')"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^shadow-[a-z0-9-]+$",
+          "description": "Machine identifier (e.g., 'shadow-md')"
+        },
+        "value": {
+          "type": "string",
+          "description": "Full CSS box-shadow value"
+        },
+        "elevation_level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Elevation 0 (no shadow) to 5 (maximum)"
+        },
+        "blur_radius": {
+          "type": "integer",
+          "description": "Blur distance in px"
+        },
+        "spread_radius": {
+          "type": "integer",
+          "description": "Spread distance in px"
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Shadow opacity (0-1)"
+        },
+        "usage": {
+          "type": "string",
+          "description": "Typical use case"
+        },
+        "light_theme_equivalent": {
+          "type": ["string", "null"],
+          "description": "Light theme variant (may differ)"
+        },
+        "use_cases": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Common applications"
+        }
+      },
+      "required": ["name", "slug", "value", "elevation_level", "usage"]
+    },
+    "borderToken": {
+      "type": "object",
+      "description": "Border token (radius or width)",
+      "examples": [
+        {
+          "name": "Medium Radius",
+          "slug": "border-radius-md",
+          "type": "radius",
+          "value": "4px",
+          "px_value": 4,
+          "roundness": "moderate",
+          "usage": "standard border-radius"
+        }
+      ],
+      "validation_contract": {
+        "contract_id": "A2.1-BORDER-TOKENS",
+        "contract_version": "1.0.0",
+        "forbidden": {
+          "radius": "hardcoded values (e.g., 8px)",
+          "width": "hardcoded values (e.g., 2px)"
+        },
+        "required": "Use --border-radius-* and --border-width-* variables",
+        "enforcement": "Phase 1: Strict (pre-commit block)"
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Human-readable name"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^border-(radius|width)-[a-z0-9-]+$",
+          "description": "Machine identifier (e.g., 'border-radius-md', 'border-width-base')"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["radius", "width"],
+          "description": "Border aspect: radius or width"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[0-9]+(px|rem)$|^9999px$",
+          "description": "CSS value (px units, or 9999px for full-circle)"
+        },
+        "px_value": {
+          "type": "integer",
+          "description": "Pixel value for calculations"
+        },
+        "roundness": {
+          "type": "string",
+          "enum": ["subtle", "moderate", "rounded", "full-circle"],
+          "description": "Roundness category (for radius tokens)"
+        },
+        "stroke_weight": {
+          "type": "string",
+          "enum": ["thin", "base", "thick"],
+          "description": "Weight category (for width tokens)"
+        },
+        "usage": {
+          "type": "string",
+          "description": "Intended use case"
+        },
+        "use_cases": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Common applications"
+        }
+      },
+      "required": ["name", "slug", "type", "value", "usage"]
+    },
+    "zIndexToken": {
+      "type": "object",
+      "description": "Z-index token for stacking layers",
+      "examples": [
+        {
+          "name": "Modal",
+          "slug": "z-index-modal",
+          "value": 1000,
+          "layer": "modal",
+          "usage": "modal overlays, dialogs",
+          "blocks_interaction_below": true,
+          "needs_backdrop": true
+        }
+      ],
+      "validation_contract": {
+        "contract_id": "A2.1-Z-INDEX-TOKENS",
+        "contract_version": "1.0.0",
+        "forbidden": "hardcoded z-index numbers (e.g., 10, 100, 1000, 9999)",
+        "required": "Use --z-index-* design token variables only",
+        "hierarchy": "Must maintain strictly increasing order: dropdown(10) < sticky(100) < modal(1000) < tooltip(1100)",
+        "enforcement": "Phase 1: Strict (pre-commit block + CI hierarchy validation)"
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Human-readable name"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^z-index-[a-z0-9-]+$",
+          "description": "Machine identifier (e.g., 'z-index-modal')"
+        },
+        "value": {
+          "type": "integer",
+          "description": "Stacking order value (can be negative, zero, or positive)"
+        },
+        "layer": {
+          "type": "string",
+          "enum": ["base", "raised", "floating", "modal", "tooltip", "notification"],
+          "description": "Standard layer categories"
+        },
+        "usage": {
+          "type": "string",
+          "description": "Intended use case"
+        },
+        "context": {
+          "type": "string",
+          "description": "DOM context and stacking behavior"
+        },
+        "blocks_interaction_below": {
+          "type": "boolean",
+          "description": "Does this layer block interaction below?"
+        },
+        "blocks_scroll": {
+          "type": "boolean",
+          "description": "Does this layer block scrolling?"
+        },
+        "needs_backdrop": {
+          "type": "boolean",
+          "description": "Does this layer need semi-transparent backdrop?"
+        }
+      },
+      "required": ["name", "slug", "value", "layer", "usage"]
+    },
+    "gradientToken": {
+      "type": "object",
+      "description": "Gradient token for decorative and semantic gradients",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Human-readable name"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^gradient-[a-z0-9-]+$",
+          "description": "Machine identifier (e.g., 'gradient-primary')"
+        },
+        "value": {
+          "type": "string",
+          "description": "Full CSS gradient value (linear-gradient, radial-gradient, etc.)"
+        },
+        "wcag_compliant": {
+          "type": "boolean",
+          "description": "Is this gradient accessible (sufficient contrast if used as background)?"
+        },
+        "usage": {
+          "type": "string",
+          "description": "Intended use case"
+        }
+      },
+      "required": ["name", "slug", "value"]
+    },
+    "animationToken": {
+      "type": "object",
+      "description": "Animation token for durations and easing functions",
+      "examples": [
+        {
+          "name": "Duration Fast",
+          "slug": "animation-duration-fast",
+          "category": "duration",
+          "value": "150ms",
+          "ms_value": 150,
+          "speed": "fast",
+          "usage": "quick feedback, micro-interactions"
+        }
+      ],
+      "validation_contract": {
+        "contract_id": "A2.1-ANIMATION-TOKENS",
+        "contract_version": "1.0.0",
+        "forbidden": {
+          "duration": "hardcoded values (e.g., 150ms, 300ms, 500ms)",
+          "easing": "hardcoded functions (e.g., ease-out, cubic-bezier)"
+        },
+        "required": "Use --animation-duration-* and --animation-easing-* variables",
+        "allowed_durations": ["150ms", "300ms", "500ms"],
+        "allowed_easing": ["linear", "ease-in", "ease-out", "ease-in-out"],
+        "enforcement": "Phase 1: Strict (pre-commit block)"
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Human-readable name"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^(transition|easing)-[a-z0-9-]+$",
+          "description": "Machine identifier (e.g., 'transition-fast', 'easing-ease-out')"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["duration", "easing"],
+          "description": "Animation aspect: duration or easing"
+        },
+        "value": {
+          "type": ["string", "number"],
+          "description": "CSS value (duration in ms/s or cubic-bezier)"
+        },
+        "ms_value": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 2000,
+          "description": "Duration in milliseconds (for duration tokens)"
+        },
+        "speed": {
+          "type": "string",
+          "enum": ["fast", "base", "slow", "slower"],
+          "description": "Speed category (for duration tokens)"
+        },
+        "motion_feel": {
+          "type": "string",
+          "description": "How the animation feels (e.g., 'fast start, slow finish')"
+        },
+        "usage": {
+          "type": "string",
+          "description": "Intended use case"
+        },
+        "acceptable_uses": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Recommended use cases"
+        },
+        "recommended_easing": {
+          "type": "string",
+          "description": "Suggested pairing easing function (for duration tokens)"
+        },
+        "wcag_prefers_reduced_motion": {
+          "type": "boolean",
+          "description": "Should this respect prefers-reduced-motion?"
+        }
+      },
+      "required": ["name", "slug", "category", "value", "usage"]
+    },
+    "exception": {
+      "type": "object",
+      "description": "Base token exception with approval audit trail (Phase A2.2)",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^exc-phase[1-3]-[0-9]{8}-[0-9]{3}$",
+          "description": "Exception ID: exc-phase{N}-YYYYMMDD-{count}"
+        },
+        "phase": {
+          "type": "integer",
+          "enum": [1, 2, 3],
+          "description": "Phase: 1=strict (no exceptions), 2=approval-based (opacity), 3=logged (decorative)"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["opacity-variant", "decorative-color", "legacy-color", "third-party"],
+          "description": "Exception category"
+        },
+        "token_name": {
+          "type": "string",
+          "description": "Name of token or color being excepted"
+        },
+        "value": {
+          "type": "string",
+          "description": "The actual value (hex, rgb, etc.)"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Why this exception exists"
+        },
+        "purpose": {
+          "type": ["string", "null"],
+          "description": "For Phase 3: specific use case (Easter egg, brand legacy, etc.)"
+        },
+        "approved_by": {
+          "type": "string",
+          "description": "Who approved (typically 'Ash Shaw')"
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Approval timestamp (ISO-8601)"
+        },
+        "valid_until": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "Expiration date (ISO-8601) or null for indefinite"
+        },
+        "files_affected": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Files where this exception is used"
+        },
+        "tracking": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": ["approved", "pending", "expired", "retired"],
+              "description": "Exception status"
+            },
+            "deprecation_scheduled": {
+              "type": "boolean",
+              "description": "Is this scheduled for deprecation?"
+            }
+          }
+        },
+        "file": {
+          "type": "string",
+          "description": "File where exception is used"
+        },
+        "line_numbers": {
+          "type": "array",
+          "items": { "type": "integer" }
+        }
+      },
+      "required": ["id", "phase", "category", "token_name", "value", "reason", "approved_by", "approved_at"]
+    },
+    "exceptionPhase2": {
+      "type": "object",
+      "description": "Phase 2 exception schema (opacity variants with approval)",
+      "allOf": [
+        { "$ref": "#/definitions/exception" },
+        {
+          "properties": {
+            "phase": { "const": 2 },
+            "category": { "const": "opacity-variant" },
+            "base_token": {
+              "type": "string",
+              "description": "Base design token this opacity variant is derived from"
+            },
+            "opacity_level": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 99,
+              "description": "Opacity percentage (1-99%)"
+            },
+            "use_case": {
+              "type": "string",
+              "description": "Specific use case (e.g., 'modal overlay fade')"
+            }
+          },
+          "required": ["base_token", "opacity_level", "use_case"]
+        }
+      ]
+    },
+    "exceptionPhase3": {
+      "type": "object",
+      "description": "Phase 3 exception schema (decorative colors with audit trail)",
+      "allOf": [
+        { "$ref": "#/definitions/exception" },
+        {
+          "properties": {
+            "phase": { "const": 3 },
+            "category": { "enum": ["decorative-color", "legacy-color", "third-party"] },
+            "purpose": {
+              "type": "string",
+              "description": "Specific purpose (Easter egg, brand legacy, third-party embed, etc.)"
+            },
+            "deprecation_plan": {
+              "type": ["string", "null"],
+              "description": "Plan for removal/deprecation when valid_until expires"
+            }
+          },
+          "required": ["purpose"]
+        }
+      ]
+    }
+  }
+}

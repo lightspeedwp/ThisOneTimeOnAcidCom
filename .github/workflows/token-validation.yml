@@ -1,31 +1,26 @@
-name: Token Validation
+name: Design Token Validation
 
 on:
   pull_request:
     branches:
       - main
       - develop
-    paths:
-      - 'src/**/*.{scss,css,ts,tsx,js,jsx}'
-      - '.stylelintrc.json'
-      - '.eslintrc.json'
-      - 'package.json'
-      - 'package-lock.json'
-      - '.github/workflows/token-validation.yml'
   push:
     branches:
+      - feat/**
       - main
-      - develop
+
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+  statuses: write
 
 jobs:
-  token-validation:
+  validate-tokens:
     name: Validate Design Tokens
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-
-    strategy:
-      matrix:
-        node-version: ['18.x', '20.x']
+    timeout-minutes: 15
 
     steps:
       - name: Checkout code
@@ -36,100 +31,127 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node-version }}
-          cache: 'npm'
+          node-version: '24'
+          cache: npm
 
       - name: Install dependencies
-        run: npm ci --prefer-offline --no-audit
+        run: npm ci
 
-      - name: Run Stylelint (CSS/SCSS)
-        id: stylelint
+      - name: Get changed files for validation
+        id: changed
         run: |
-          echo "🔍 Linting CSS/SCSS files..."
-          npx stylelint "src/**/*.{css,scss}" --formatter json > stylelint-report.json || true
-
-          # Check for errors (not warnings)
-          ERRORS=$(npx stylelint "src/**/*.{css,scss}" --formatter json | jq -r '[.[] | select(.warnings | length > 0) | .warnings | .[] | select(.severity == "error")] | length' 2>/dev/null || echo "0")
-
-          if [ "$ERRORS" -gt 0 ]; then
-            echo "❌ Stylelint errors found: $ERRORS"
-            npx stylelint "src/**/*.{css,scss}" --formatter verbose
-            exit 1
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            files=$(git diff --name-only origin/${{ github.base_ref }}...HEAD | tr '\n' ' ')
           else
-            echo "✅ Stylelint passed"
+            files=$(git diff --name-only HEAD~1 HEAD | tr '\n' ' ')
           fi
+          echo "files=$files" >> $GITHUB_OUTPUT
 
-      - name: Run ESLint (TypeScript/JavaScript)
-        id: eslint
+      - name: Run Phase 1 validation (strict)
+        id: phase1
         run: |
-          echo "🔍 Linting TypeScript/JavaScript files..."
-          npx eslint "src/**/*.{ts,tsx,js,jsx}" --format json > eslint-report.json || true
-
-          # Check for errors
-          ERROR_COUNT=$(npx eslint "src/**/*.{ts,tsx,js,jsx}" --format json | jq '[.[] | .messages | .[] | select(.severity == 2)] | length' 2>/dev/null || echo "0")
-
-          if [ "$ERROR_COUNT" -gt 0 ]; then
-            echo "❌ ESLint errors found: $ERROR_COUNT"
-            npx eslint "src/**/*.{ts,tsx,js,jsx}" --format pretty
-            exit 1
-          else
-            echo "✅ ESLint passed"
+          if [ -z "${{ steps.changed.outputs.files }}" ]; then
+            echo "No files changed, skipping validation"
+            exit 0
           fi
+          npm run validate:tokens:phase1 -- ${{ steps.changed.outputs.files }}
+        continue-on-error: true
 
-      - name: Validate JSON schema
-        id: schema-validation
+      - name: Run Phase 2 validation (opacity variants)
+        id: phase2
         run: |
-          echo "🔍 Validating design tokens against schema..."
-
-          # Check if design-tokens.json exists and is valid
-          if [ -f "src/styles/design-tokens.json" ]; then
-            # Validate JSON
-            if jq empty "src/styles/design-tokens.json" 2>/dev/null; then
-              echo "✅ design-tokens.json is valid JSON"
-            else
-              echo "❌ design-tokens.json is not valid JSON"
-              exit 1
-            fi
-
-            # Validate against schema (if schema validator is available)
-            if [ -f ".github/specs/009-design-token-validation/design-tokens.schema.json" ]; then
-              echo "📋 Schema file found, schema validation ready for Phase 1"
-            fi
-          else
-            echo "⚠️  design-tokens.json not found, skipping validation"
+          if [ -z "${{ steps.changed.outputs.files }}" ]; then
+            echo "No files changed, skipping validation"
+            exit 0
           fi
+          npm run validate:tokens:phase2 -- ${{ steps.changed.outputs.files }}
+        continue-on-error: true
 
-      - name: Run Drift Detection
-        id: drift-detection
+      - name: Run suppression syntax validation
+        id: suppression
         run: |
-          echo "🔍 Checking for configuration drift..."
-
-          # Verify canonical files are synced
-          if [ -f ".github/labels.yml" ]; then
-            echo "📝 Checking labels.yml"
+          if [ -z "${{ steps.changed.outputs.files }}" ]; then
+            echo "No files changed, skipping validation"
+            exit 0
           fi
+          npm run validate:suppression-syntax -- ${{ steps.changed.outputs.files }}
+        continue-on-error: true
 
-          if [ -f ".github/issue-types.yml" ]; then
-            echo "📝 Checking issue-types.yml"
-          fi
+      - name: Generate validation report
+        id: report
+        run: |
+          cat > /tmp/token-validation-report.md << 'EOF'
+          ## 🎨 Design Token Validation Report
 
-          echo "✅ Drift detection complete"
+          ### Phase 1: Strict Color Enforcement
+          **Status**: $([ "${{ steps.phase1.outcome }}" = "success" ] && echo "✅ PASSED" || echo "❌ FAILED")
+          - Hardcoded colors in Phase 1 files are **not allowed**
+          - All colors must use design tokens from `config/design-tokens.schema.json`
 
-      - name: Comment PR with Results
-        if: always() && github.event_name == 'pull_request'
+          ### Phase 2: Opacity Variant Tracking
+          **Status**: $([ "${{ steps.phase2.outcome }}" = "success" ] && echo "✅ PASSED (Warnings OK)" || echo "⚠️ WARNINGS")
+          - Opacity variants (rgb(R G B / N%)) must have valid exceptions
+          - Exceptions must exist in `config/token-exceptions.json`
+
+          ### Suppression Syntax Validation
+          **Status**: $([ "${{ steps.suppression.outcome }}" = "success" ] && echo "✅ PASSED" || echo "❌ FAILED")
+          - Exception suppressions must be properly formatted
+          - Comment syntax: `/* @token-exception: id="exc-phase..." */`
+
+          ### Summary
+          - **Total Checks**: 3 validators
+          - **Strict Failures** (blocks merge): ${{ steps.phase1.outcome != 'success' && '1' || '0' }}
+          - **Warnings** (doesn't block): ${{ steps.phase2.outcome != 'success' && '1' || '0' }}
+
+          ### Next Steps
+          If validation failed:
+          1. Run locally: `npm run validate:tokens:phase1:file <path>`
+          2. Fix violations or add exceptions to `config/token-exceptions.json`
+          3. Push changes and PR will re-validate
+
+          ### Documentation
+          - **Design System**: [DESIGN-SYSTEM-GUIDELINES.md](.github/specs/DESIGN-SYSTEM-GUIDELINES.md)
+          - **Validation Framework**: [Spec 011](.github/specs/011-design-token-validation/)
+          - **Suppression Syntax**: [A2.3-SUPPRESSION-SYNTAX.md](docs/A2.3-SUPPRESSION-SYNTAX.md)
+          EOF
+          cat /tmp/token-validation-report.md >> $GITHUB_STEP_SUMMARY
+
+      - name: Comment on PR with validation results
+        if: github.event_name == 'pull_request'
         uses: actions/github-script@v7
         with:
           script: |
-            const stylelint = '${{ steps.stylelint.outcome }}';
-            const eslint = '${{ steps.eslint.outcome }}';
-            const schema = '${{ steps.schema-validation.outcome }}';
-            const drift = '${{ steps.drift-detection.outcome }}';
+            const fs = require('fs');
+            const phase1Status = '${{ steps.phase1.outcome }}' === 'success' ? '✅' : '❌';
+            const phase2Status = '${{ steps.phase2.outcome }}' === 'success' ? '✅' : '⚠️';
+            const suppressionStatus = '${{ steps.suppression.outcome }}' === 'success' ? '✅' : '❌';
 
-            let comment = '## Token Validation Results\n\n';
-            comment += `- Stylelint: ${stylelint === 'success' ? '✅' : '❌'}\n`;
-            comment += `- ESLint: ${eslint === 'success' ? '✅' : '❌'}\n`;
-            comment += `- Schema: ${schema === 'success' ? '✅' : '❌'}\n`;
-            comment += `- Drift Detection: ${drift === 'success' ? '✅' : '❌'}\n`;
+            const comment = `## 🎨 Design Token Validation
+
+            | Validator | Status |
+            |-----------|--------|
+            | Phase 1 (Strict) | ${phase1Status} |
+            | Phase 2 (Opacity) | ${phase2Status} |
+            | Suppression Syntax | ${suppressionStatus} |
+
+            ### Details
+            - **Phase 1**: Detects hardcoded colors in Phase 1 files (blocks merge)
+            - **Phase 2**: Checks opacity variants have valid exceptions (warnings only)
+            - **Suppression**: Validates exception suppression comments in code
+
+            #### To Debug Locally
+            \`\`\`bash
+            npm run validate:tokens:phase1 -- --staged
+            npm run validate:tokens:phase2 -- --staged
+            npm run validate:suppression-syntax -- --staged
+            \`\`\`
+
+            Or for a specific file:
+            \`\`\`bash
+            npm run validate:tokens:phase1:file <path>
+            \`\`\`
+
+            For more details, see [Spec 011](.github/specs/011-design-token-validation/).`;
 
             github.rest.issues.createComment({
               issue_number: context.issue.number,
@@ -138,21 +160,33 @@ jobs:
               body: comment
             });
 
-      - name: Upload Linting Reports
+      - name: Set status check
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/github-script@v7
         with:
-          name: linting-reports-node-${{ matrix.node-version }}
-          path: |
-            stylelint-report.json
-            eslint-report.json
-          retention-days: 30
+          script: |
+            const phase1Failed = '${{ steps.phase1.outcome }}' !== 'success';
+            const suppressionFailed = '${{ steps.suppression.outcome }}' !== 'success';
 
-      - name: Report Success
-        if: success()
-        run: |
-          echo "✅ Token validation passed"
-          echo "  - Stylelint: passed"
-          echo "  - ESLint: passed"
-          echo "  - Schema: passed"
-          echo "  - Drift Detection: passed"
+            const state = (phase1Failed || suppressionFailed) ? 'failure' : 'success';
+            const description = phase1Failed
+              ? 'Phase 1: Hardcoded colors detected'
+              : suppressionFailed
+              ? 'Suppression syntax invalid'
+              : 'All token validations passed';
+
+            const target_url = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+
+            github.rest.repos.createCommitStatus({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              sha: context.sha,
+              state: state,
+              description: description,
+              context: 'Design Token Validation',
+              target_url: target_url
+            });
+
+      - name: Fail on Phase 1 violations
+        if: steps.phase1.outcome != 'success' || steps.suppression.outcome != 'success'
+        run: exit 1

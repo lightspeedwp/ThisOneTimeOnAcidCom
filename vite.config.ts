@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import fs from 'fs'
 import path from 'path'
+import { execSync } from 'child_process'
 import react from '@vitejs/plugin-react'
 import { sentryVitePlugin } from '@sentry/vite-plugin'
 import { netlifyHashedAssetHeaders } from './scripts/netlify-hashed-asset-headers.mjs'
@@ -18,6 +19,35 @@ const PLACEHOLDER_SVG =
       '<circle cx="330" cy="240" r="30" fill="#bdbdbd"/>' +
       '</svg>'
   )
+
+/**
+ * Vite plugin that runs token resolution validation during build.
+ * Generates reports on token resolution success/errors and compliance metrics.
+ */
+function tokenResolutionValidator() {
+  let isProduction = false;
+
+  return {
+    name: 'token-resolution-validator',
+    configResolved(config) {
+      isProduction = config.isProduction;
+    },
+    async closeBundle() {
+      if (!isProduction) return; // Only run in production builds
+
+      try {
+        console.log('\n🎨 Running token resolution validation...');
+        execSync('npm run resolve:tokens -- --report', {
+          stdio: 'inherit',
+          cwd: process.cwd()
+        });
+        console.log('✅ Token resolution validation completed\n');
+      } catch (error) {
+        console.warn('⚠️ Token resolution validation failed (non-blocking)\n');
+      }
+    },
+  };
+}
 
 /**
  * Vite plugin that resolves Figma Make asset imports (`figma:asset/*`).
@@ -73,6 +103,7 @@ function sentryClientConfig() {
 
 export default defineConfig({
   plugins: [
+    tokenResolutionValidator(),
     figmaAssetResolver(),
     sentryClientConfig(),
     react(),
