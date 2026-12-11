@@ -69,7 +69,7 @@
   background: transparent;
   border: 1px solid rgb(255 16 240 / 20%);
   border-radius: var(--spacing-xs);
-  color: #FFF;
+  color: var(--color-warm-cream);
   font-family: var(--font-family--brand-body);
   font-size: 14px;
   cursor: pointer;
@@ -129,7 +129,7 @@
 
 .style-guide-page__intro {
   margin-bottom: var(--spacing-xl);
-  color: #FFF;
+  color: var(--color-warm-cream);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -199,7 +199,7 @@
 .style-guide-page__color-name {
   font-family: var(--font-family--brand-heading);
   font-size: 18px;
-  color: #FFF;
+  color: var(--color-warm-cream);
   margin-bottom: var(--spacing-sm);
 }
 
@@ -260,12 +260,12 @@
 .style-guide-page__type-specimen h3,
 .style-guide-page__type-specimen h4 {
   margin-bottom: 12px;
-  color: #FFF;
+  color: var(--color-warm-cream);
 }
 
 .style-guide-page__type-specimen .text-body {
   margin-bottom: 12px;
-  color: #FFF;
+  color: var(--color-warm-cream);
 }
 
 .style-guide-page__type-specimen code {
@@ -391,7 +391,7 @@
 }
 
 .style-guide-page__icon-item svg {
-  color: #FFF;
+  color: var(--color-warm-cream);
   margin-bottom: var(--spacing-sm);
 }
 

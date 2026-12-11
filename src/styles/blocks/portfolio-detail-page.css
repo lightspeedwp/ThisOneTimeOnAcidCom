@@ -109,11 +109,11 @@
 
 .chip.clickable:hover {
   background-color: var(--color-cyberpunk-purple);
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .chip.clickable:hover .icon-sm {
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .tag-badge.clickable {
@@ -123,7 +123,7 @@
 
 .tag-badge.clickable:hover {
   background-color: var(--color-neon-pink);
-  color: #fff;
+  color: var(--color-warm-cream);
   border-color: var(--color-neon-pink);
 }
 
@@ -158,7 +158,7 @@
 
 .dark .breadcrumb-btn {
   background-color: rgb(15 15 15 / 80%);
-  color: #fff;
+  color: var(--color-warm-cream);
   border: 1px solid rgb(255 255 255 / 10%);
 }
 
@@ -433,7 +433,7 @@
 }
 
 .dark .related-post-card__title {
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 .related-post-card__excerpt {
@@ -503,7 +503,7 @@
 }
 
 .dark .section-label {
-  color: #fff;
+  color: var(--color-warm-cream);
 }
 
 @media (width >= 768px) {
