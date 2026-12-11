@@ -126,12 +126,12 @@
 }
 
 .festival-card--purple:hover {
-  box-shadow: 0 10px 30px rgb(190 0 254 / 15%);
+  box-shadow: 0 10px 30px var(--rgb-accent-purple-15);
 }
 
 .dark .festival-card--purple:hover {
   border-color: var(--color-cyberpunk-purple);
-  box-shadow: 0 0 25px rgb(190 0 254 / 40%);
+  box-shadow: 0 0 25px var(--rgb-accent-purple-40);
 }
 
 .festival-card--green {
@@ -139,7 +139,7 @@
 }
 
 .festival-card--green:hover {
-  box-shadow: 0 10px 30px rgb(57 255 20 / 15%);
+  box-shadow: 0 10px 30px var(--rgb-accent-yellow-15);
 }
 
 .dark .festival-card--green:hover {
@@ -393,8 +393,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background-color: rgb(57 255 20 / 10%);
-  border: 1px solid rgb(57 255 20 / 30%);
+  background-color: var(--rgb-accent-yellow-10);
+  border: 1px solid var(--rgb-accent-yellow-30);
   padding: 0.5rem 1rem;
   border-radius: var(--radius-full);
   color: var(--color-neon-green);

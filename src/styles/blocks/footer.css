@@ -157,11 +157,11 @@
 
 .dark .footer__nav-link:hover {
   color: var(--color-neon-pink);
-  background-color: rgb(255 16 240 / 8%);
+  background-color: var(--rgb-accent-pink-8);
 }
 
 /* ── Per-colour footer nav hover (light mode) ── */
-.footer__nav-link[data-nav-color="green"]:hover { color: var(--color-neon-green-text); background-color: rgb(57 255 20 / 6%); }
+.footer__nav-link[data-nav-color="green"]:hover { color: var(--color-neon-green-text); background-color: var(--rgb-accent-yellow-6); }
 .footer__nav-link[data-nav-color="pink"]:hover { color: var(--color-neon-pink-text); background-color: rgb(255 16 240 / 6%); }
 .footer__nav-link[data-nav-color="purple"]:hover { color: var(--color-cyberpunk-purple-text); background-color: rgb(190 0 254 / 6%); }
 .footer__nav-link[data-nav-color="cyan"]:hover { color: var(--color-neon-cyan-text); background-color: rgb(0 247 255 / 6%); }
@@ -171,9 +171,9 @@
 .footer__nav-link[data-nav-color="blue"]:hover { color: var(--color-neon-blue-text); background-color: rgb(31 81 255 / 6%); }
 
 /* ── Per-colour footer nav hover (dark mode) ── */
-.dark .footer__nav-link[data-nav-color="green"]:hover { color: var(--color-neon-green); background-color: rgb(57 255 20 / 8%); }
-.dark .footer__nav-link[data-nav-color="pink"]:hover { color: var(--color-neon-pink); background-color: rgb(255 16 240 / 8%); }
-.dark .footer__nav-link[data-nav-color="purple"]:hover { color: var(--color-cyberpunk-purple); background-color: rgb(190 0 254 / 8%); }
+.dark .footer__nav-link[data-nav-color="green"]:hover { color: var(--color-neon-green); background-color: var(--rgb-accent-yellow-8); }
+.dark .footer__nav-link[data-nav-color="pink"]:hover { color: var(--color-neon-pink); background-color: var(--rgb-accent-pink-8); }
+.dark .footer__nav-link[data-nav-color="purple"]:hover { color: var(--color-cyberpunk-purple); background-color: var(--rgb-accent-purple-8); }
 .dark .footer__nav-link[data-nav-color="cyan"]:hover { color: var(--color-neon-cyan); background-color: rgb(0 247 255 / 8%); }
 .dark .footer__nav-link[data-nav-color="orange"]:hover { color: var(--color--neon-orange); background-color: rgb(255 95 31 / 8%); }
 .dark .footer__nav-link[data-nav-color="yellow"]:hover { color: var(--color-neon-yellow); background-color: rgb(255 255 0 / 8%); }
@@ -224,12 +224,12 @@
 
 .footer__nav-link--dev-tools:hover {
   color: #39FF14;
-  background-color: rgb(57 255 20 / 6%);
+  background-color: var(--rgb-accent-yellow-6);
 }
 
 .dark .footer__nav-link--dev-tools:hover {
   color: #39FF14;
-  background-color: rgb(57 255 20 / 10%);
+  background-color: var(--rgb-accent-yellow-10);
 }
 
 /* ── Divider ── */

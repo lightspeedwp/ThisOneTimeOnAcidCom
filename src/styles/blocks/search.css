@@ -56,7 +56,7 @@
 
 .dark .search-input__field--expanded:focus {
   border-color: var(--color-neon-pink);
-  box-shadow: 0 0 20px rgb(255 16 240 / 35%);
+  box-shadow: 0 0 20px var(--rgb-accent-pink-35);
 }
 
 .search-input__toggle {
@@ -216,7 +216,7 @@
 .search-results__input-wide:focus {
   outline: none;
   border-color: var(--color-neon-pink-text);
-  box-shadow: 0 0 0 3px rgb(190 0 254 / 10%);
+  box-shadow: 0 0 0 3px var(--rgb-accent-purple-10);
 }
 
 .dark .search-results__input-wide {
@@ -226,7 +226,7 @@
 
 .dark .search-results__input-wide:focus {
   border-color: var(--color-neon-pink);
-  box-shadow: 0 0 var(--spacing-lg) rgb(255 16 240 / 30%);
+  box-shadow: 0 0 var(--spacing-lg) var(--rgb-accent-pink-30);
 }
 
 /* ═══════════════════════════════════════════
@@ -336,7 +336,7 @@
 
 .dark .search-tabs__tab--all.search-tabs__tab--active::after {
   background: var(--color-neon-pink);
-  box-shadow: 0 0 10px rgb(255 16 240 / 50%);
+  box-shadow: 0 0 10px var(--rgb-accent-pink-50);
 }
 
 .search-tabs__tab--all.search-tabs__tab--active .search-tabs__tab-count {
@@ -406,7 +406,7 @@
 
 .dark .search-tabs__tab--blog.search-tabs__tab--active::after {
   background: var(--color-cyberpunk-purple);
-  box-shadow: 0 0 10px rgb(190 0 254 / 50%);
+  box-shadow: 0 0 10px var(--rgb-accent-purple-50);
 }
 
 .search-tabs__tab--blog.search-tabs__tab--active .search-tabs__tab-count {
@@ -441,7 +441,7 @@
 
 .dark .search-tabs__tab--portfolio.search-tabs__tab--active::after {
   background: linear-gradient(90deg, #FF10F0, #BE00FE);
-  box-shadow: 0 0 12px rgb(255 16 240 / 40%);
+  box-shadow: 0 0 12px var(--rgb-accent-pink-40);
 }
 
 .search-tabs__tab--portfolio.search-tabs__tab--active .search-tabs__tab-count {
@@ -745,13 +745,13 @@
 }
 
 .dark .search-result-card:hover {
-  box-shadow: 0 var(--spacing-xs) 20px rgb(11 11 16 / 30%);
+  box-shadow: 0 var(--spacing-xs) 20px var(--rgb-deepest-dark-30);
 }
 
 /* Per-type hover border colours (light) */
 .search-result-card--page:hover      { border-color: rgb(0 68 255 / 40%); }
-.search-result-card--blog:hover      { border-color: rgb(190 0 254 / 40%); }
-.search-result-card--portfolio:hover  { border-color: rgb(255 16 240 / 40%); }
+.search-result-card--blog:hover      { border-color: var(--rgb-accent-purple-40); }
+.search-result-card--portfolio:hover  { border-color: var(--rgb-accent-pink-40); }
 .search-result-card--video:hover     { border-color: rgb(255 107 0 / 40%); }
 .search-result-card--podcast:hover   { border-color: rgb(0 243 255 / 40%); }
 .search-result-card--event:hover     { border-color: rgb(57 255 20 / 40%); }
@@ -759,8 +759,8 @@
 
 /* Per-type hover glow (dark) */
 .dark .search-result-card--page:hover      { border-color: rgb(0 68 255 / 50%); box-shadow: 0 0 var(--spacing-md) rgb(0 68 255 / 12%); }
-.dark .search-result-card--blog:hover      { border-color: rgb(190 0 254 / 50%); box-shadow: 0 0 var(--spacing-md) rgb(190 0 254 / 12%); }
-.dark .search-result-card--portfolio:hover  { border-color: rgb(255 16 240 / 50%); box-shadow: 0 0 var(--spacing-md) rgb(255 16 240 / 12%); }
+.dark .search-result-card--blog:hover      { border-color: var(--rgb-accent-purple-50); box-shadow: 0 0 var(--spacing-md) rgb(190 0 254 / 12%); }
+.dark .search-result-card--portfolio:hover  { border-color: var(--rgb-accent-pink-50); box-shadow: 0 0 var(--spacing-md) rgb(255 16 240 / 12%); }
 .dark .search-result-card--video:hover     { border-color: rgb(255 107 0 / 50%); box-shadow: 0 0 var(--spacing-md) rgb(255 107 0 / 12%); }
 .dark .search-result-card--podcast:hover   { border-color: rgb(0 243 255 / 50%); box-shadow: 0 0 var(--spacing-md) rgb(0 243 255 / 12%); }
 .dark .search-result-card--event:hover     { border-color: rgb(57 255 20 / 50%); box-shadow: 0 0 var(--spacing-md) rgb(57 255 20 / 12%); }
@@ -787,7 +787,7 @@
 }
 
 .dark .search-result-card__placeholder {
-  background: rgb(246 242 235 / 5%);
+  background: var(--rgb-warm-cream-5);
 }
 
 .search-result-card__placeholder-icon {
@@ -802,7 +802,7 @@
 .search-result-card__placeholder--portfolio  { background: rgb(255 16 240 / 6%); }
 .search-result-card__placeholder--video     { background: rgb(255 107 0 / 6%); }
 .search-result-card__placeholder--podcast   { background: rgb(0 243 255 / 6%); }
-.search-result-card__placeholder--event     { background: rgb(57 255 20 / 6%); }
+.search-result-card__placeholder--event     { background: var(--rgb-accent-yellow-6); }
 .search-result-card__placeholder--faq       { background: rgb(255 229 0 / 6%); }
 
 .search-result-card__placeholder--page .search-result-card__placeholder-icon      { color: var(--color-neon-blue-text); }
@@ -815,11 +815,11 @@
 
 /* Dark placeholder tints */
 .dark .search-result-card__placeholder--page      { background: rgb(0 68 255 / 10%); }
-.dark .search-result-card__placeholder--blog      { background: rgb(190 0 254 / 10%); }
-.dark .search-result-card__placeholder--portfolio  { background: rgb(255 16 240 / 10%); }
+.dark .search-result-card__placeholder--blog      { background: var(--rgb-accent-purple-10); }
+.dark .search-result-card__placeholder--portfolio  { background: var(--rgb-accent-pink-10); }
 .dark .search-result-card__placeholder--video     { background: rgb(255 107 0 / 10%); }
 .dark .search-result-card__placeholder--podcast   { background: rgb(0 243 255 / 10%); }
-.dark .search-result-card__placeholder--event     { background: rgb(57 255 20 / 10%); }
+.dark .search-result-card__placeholder--event     { background: var(--rgb-accent-yellow-10); }
 .dark .search-result-card__placeholder--faq       { background: rgb(255 229 0 / 10%); }
 
 .dark .search-result-card__placeholder--page .search-result-card__placeholder-icon      { color: var(--color-neon-blue); }
@@ -1096,14 +1096,14 @@
 }
 
 .dark .search-suggestions__chip {
-  border-color: rgb(246 242 235 / 10%);
+  border-color: var(--rgb-warm-cream-10);
   color: var(--color-gray-200);
 }
 
 .dark .search-suggestions__chip:hover {
   border-color: var(--color-cyberpunk-purple);
   color: var(--color-cyberpunk-purple);
-  background: rgb(190 0 254 / 8%);
+  background: var(--rgb-accent-purple-8);
 }
 
 .search-suggestions__chip:focus-visible {

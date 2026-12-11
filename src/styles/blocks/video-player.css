@@ -134,7 +134,7 @@
 .video-player__play-icon {
   width: 4rem;
   height: 4rem;
-  background-color: rgb(11 11 16 / 50%);
+  background-color: var(--rgb-deepest-dark-50);
   backdrop-filter: blur(var(--spacing-xs));
   border-radius: 50%;
   display: flex;
@@ -173,7 +173,7 @@
   font-family: var(--font-family--brand-heading);
   font-size: 1.125rem;
   font-weight: 600;
-  text-shadow: 0 2px var(--spacing-xs) rgb(11 11 16 / 50%);
+  text-shadow: 0 2px var(--spacing-xs) var(--rgb-deepest-dark-50);
 }
 
 /* Helper for spacer */

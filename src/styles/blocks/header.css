@@ -22,7 +22,7 @@
   /* Fallback if variable works with rgba, but it's hex so hardcoding rgba relative to #0F0F0F is safer for transparency */
 
   /* #0F0F0F is 15, 15, 15 */
-  border-bottom: 1px solid rgb(246 242 235 / 5%);
+  border-bottom: 1px solid var(--rgb-warm-cream-5);
 }
 
 /* ── Transparent state — overlaying the homepage hero ── */
@@ -65,8 +65,8 @@
 
 /* Dark mode: white text over dark hero */
 .dark .header--at-top .header__nav-link {
-  color: rgb(246 242 235 / 90%);
-  text-shadow: 0 1px var(--spacing-xs) rgb(11 11 16 / 50%);
+  color: var(--rgb-warm-cream-90);
+  text-shadow: 0 1px var(--spacing-xs) var(--rgb-deepest-dark-50);
 }
 
 .dark .header--at-top .header__nav-link:hover,
@@ -100,12 +100,12 @@
 .dark .header--at-top .header__nav-link--active[data-nav-color="blue"] { color: var(--color-neon-blue); }
 
 .dark .header--at-top .header__nav-icon {
-  filter: drop-shadow(0 1px 2px rgb(11 11 16 / 50%));
+  filter: drop-shadow(0 1px 2px var(--rgb-deepest-dark-50));
 }
 
 .dark .header--at-top .header__burger-button {
-  color: rgb(246 242 235 / 90%);
-  filter: drop-shadow(0 1px 2px rgb(11 11 16 / 50%));
+  color: var(--rgb-warm-cream-90);
+  filter: drop-shadow(0 1px 2px var(--rgb-deepest-dark-50));
 }
 
 /* Light mode: dark text when header is transparent at top */
@@ -495,7 +495,7 @@ html:not(.dark) .header--at-top .header__burger-button {
 .dark .header__search-overlay .search-input__field {
   border-color: var(--color-neon-pink);
   background: rgb(20 20 20 / 80%);
-  box-shadow: 0 0 20px rgb(255 16 240 / 30%);
+  box-shadow: 0 0 20px var(--rgb-accent-pink-30);
 }
 
 /* Close button */

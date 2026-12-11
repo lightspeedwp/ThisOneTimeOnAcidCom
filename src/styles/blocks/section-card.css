@@ -85,8 +85,8 @@
 
 .dark .section-card__icon-wrap {
   box-shadow:
-    0 2px var(--spacing-sm) rgb(11 11 16 / 30%),
-    0 0 12px rgb(246 242 235 / 6%);
+    0 2px var(--spacing-sm) var(--rgb-deepest-dark-30),
+    0 0 12px var(--rgb-warm-cream-6);
 }
 
 /* The icon inside the wrapper */

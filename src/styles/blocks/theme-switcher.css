@@ -30,7 +30,7 @@
 .theme-switcher__option--active {
   color: var(--color-atomic-black, #000);
   background-color: var(--color-neon-pink, #FF10F0);
-  box-shadow: 0 0 10px rgb(255 16 240 / 50%);
+  box-shadow: 0 0 10px var(--rgb-accent-pink-50);
 }
 
 [data-theme="light"] .theme-switcher__option--active {

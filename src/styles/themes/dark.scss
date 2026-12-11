@@ -280,7 +280,7 @@ body.dark .card {
 .dark .card:hover,
 body.dark .card:hover {
   border-color: #FF3AAE;
-  box-shadow: 0 0 var(--font-size-xl) rgb(255 58 174 / 30%);
+  box-shadow: 0 0 var(--font-size-xl) var(--rgb-neon-pink-30);
 }
 
 .dark .card__title,
@@ -609,7 +609,7 @@ body.dark hr {
 .dark hr.neon-divider,
 body.dark hr.neon-divider {
   border-image: linear-gradient(90deg, #FF3AAE 0%, #8A63FF 50%, #00D4FF 100%) 1;
-  box-shadow: 0 0 var(--spacing-sm) rgb(255 58 174 / 30%);
+  box-shadow: 0 0 var(--spacing-sm) var(--rgb-neon-pink-30);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -662,7 +662,7 @@ body.dark .pagination__link:hover {
   background-color: #242424;
   border-color: #FF3AAE;
   color: #FF3AAE;
-  box-shadow: 0 0 var(--font-size-xs) rgb(255 58 174 / 30%);
+  box-shadow: 0 0 var(--font-size-xs) var(--rgb-neon-pink-30);
 }
 
 .dark .pagination__link--active,
@@ -670,7 +670,7 @@ body.dark .pagination__link--active {
   background: linear-gradient(135deg, #FF3AAE 0%, #8A63FF 100%);
   border-color: #FF3AAE;
   color: var(--color-warm-cream);
-  box-shadow: 0 0 var(--spacing-md) rgb(255 58 174 / 50%);
+  box-shadow: 0 0 var(--spacing-md) var(--rgb-neon-pink-50);
 }
 
 .dark .pagination__link--disabled,
@@ -705,14 +705,14 @@ body.dark .tabs__button {
 .dark .tabs__button:hover,
 body.dark .tabs__button:hover {
   color: var(--color-warm-cream);
-  border-bottom-color: rgb(255 58 174 / 30%);
+  border-bottom-color: var(--rgb-neon-pink-30);
 }
 
 .dark .tabs__button--active,
 body.dark .tabs__button--active {
   color: #FF3AAE;
   border-bottom-color: #FF3AAE;
-  box-shadow: 0 2px var(--spacing-sm) rgb(255 58 174 / 30%);
+  box-shadow: 0 2px var(--spacing-sm) var(--rgb-neon-pink-30);
 }
 
 .dark .tabs__panel,
@@ -782,7 +782,7 @@ body.dark .tooltip {
   background-color: #0F0F0F;
   border: 1px solid #FF3AAE;
   color: var(--color-warm-cream);
-  box-shadow: 0 var(--spacing-xs) var(--font-size-xs) rgb(0 0 0 / 80%), 0 0 var(--spacing-sm) rgb(255 58 174 / 30%);
+  box-shadow: 0 var(--spacing-xs) var(--font-size-xs) rgb(0 0 0 / 80%), 0 0 var(--spacing-sm) var(--rgb-neon-pink-30);
 }
 
 .dark .tooltip::before,
@@ -838,7 +838,7 @@ body.dark .progress {
 .dark .progress__bar,
 body.dark .progress__bar {
   background: linear-gradient(90deg, #FF3AAE 0%, #8A63FF 50%, #00D4FF 100%);
-  box-shadow: 0 0 var(--font-size-xs) rgb(255 58 174 / 50%);
+  box-shadow: 0 0 var(--font-size-xs) var(--rgb-neon-pink-50);
 }
 
 .dark .progress__bar--success,
@@ -878,7 +878,7 @@ body.dark .spinner {
 body.dark .spinner--neon {
   border-color: rgb(255 58 174 / 20%);
   border-top-color: #FF3AAE;
-  box-shadow: 0 0 var(--font-size-xs) rgb(255 58 174 / 50%);
+  box-shadow: 0 0 var(--font-size-xs) var(--rgb-neon-pink-50);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -1028,7 +1028,7 @@ body.dark input[type="checkbox"]:checked,
 body.dark input[type="radio"]:checked {
   background-color: #FF3AAE;
   border-color: #FF3AAE;
-  box-shadow: 0 0 var(--spacing-sm) rgb(255 58 174 / 50%);
+  box-shadow: 0 0 var(--spacing-sm) var(--rgb-neon-pink-50);
 }
 
 .dark input[type="checkbox"]:focus,
