@@ -50,7 +50,7 @@
 .rtd-input:focus {
   outline: none;
   border-color: var(--color-accent-purple);
-  box-shadow: 0 0 0 3px rgba(138, 99, 255, 0.1);
+  box-shadow: 0 0 0 3px rgb(var(--rgb-accent-purple) / 10%);
 }
 
 .rtd-input:disabled {
@@ -102,17 +102,17 @@
 
 .rtd-submit-button:hover:not(:disabled) {
   background-color: var(--button-bg-primary-hover-dark);
-  box-shadow: 0 2px var(--spacing-sm) rgba(255, 58, 174, 0.3);
+  box-shadow: 0 2px var(--spacing-sm) rgb(var(--rgb-accent-pink) / 30%);
 }
 
 .rtd-submit-button:focus {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(255, 58, 174, 0.3);
+  box-shadow: 0 0 0 3px rgb(var(--rgb-accent-pink) / 30%);
 }
 
 .rtd-submit-button:disabled {
   background-color: var(--color-warm-tan);
-  color: var(--color-secondary-text-dark);
+  color: var(--color-text-primary);
   cursor: not-allowed;
   opacity: 0.7;
 }
@@ -181,7 +181,7 @@
 
   .rtd-input:focus {
     border-color: var(--color-accent-purple);
-    box-shadow: 0 0 0 3px rgba(138, 99, 255, 0.2);
+    box-shadow: 0 0 0 3px rgb(var(--rgb-accent-purple) / 20%);
   }
 
   .rtd-input:disabled {
