@@ -98,13 +98,13 @@ Chat-closure automatically updates persistent memory files at session end. Memor
 
 ### Memory Files Updated
 
-| File | Location | Trigger | Committed |
-|------|----------|---------|-----------|
-| `DECISIONS.md` | `.claude/memory/` | Decision made in session | ✅ GitHub |
-| `PROJECT-STATE.md` | `.claude/memory/` | Spec status/timeline/blocker changed | ✅ GitHub |
-| `PATTERNS.md` | `.claude/memory/` | Pattern/gotcha discovered | ✅ GitHub |
-| `CATALOG.md` | `.github/specs/` | Spec status/completion % changed | ✅ GitHub (main) |
-| Session Notes | `.claude/notes/{date}-{topic}.md` | Implementation/debugging session | ❌ Local only |
+| File | Location | Trigger | Committed | Gitignore |
+|------|----------|---------|-----------|-----------|
+| `DECISIONS.md` | `.claude/memory/` | Decision made in session | ✅ GitHub | — |
+| `PROJECT-STATE.md` | `.claude/memory/` | Spec status/timeline/blocker changed | ✅ GitHub | — |
+| `PATTERNS.md` | `.claude/memory/` | Pattern/gotcha discovered | ✅ GitHub | — |
+| `CATALOG.md` | `.github/specs/` | Spec status/completion % changed | ✅ GitHub (main) | — |
+| Session Notes | `.claude/notes/{date}-{topic}.md` | Implementation/debugging session | ❌ Local only | ✅ Ignored |
 
 ### Update Rules
 
@@ -117,30 +117,43 @@ Chat-closure automatically updates persistent memory files at session end. Memor
 
 **Commit strategy:**
 ```bash
-# Memory files commit (to main)
-git add .claude/memory/
+# Step 1: Validate and check out approved task branch (must exist and be tracked)
+git fetch origin
+git branch -vv | grep -q '\[origin' || { echo "Abort: branch not tracked"; exit 1; }
+git checkout $(git rev-parse --abbrev-ref HEAD)  # Stay on current branch
+
+# Step 2: Memory files commit (to current branch, then main via PR if applicable)
+git add .claude/memory/DECISIONS.md .claude/memory/PROJECT-STATE.md .claude/memory/PATTERNS.md
 git commit -m "docs: update memory files after [session type] session
 
 - Updated DECISIONS.md with [X] decision(s)
 - Updated PROJECT-STATE.md (spec status, timeline)
-- Updated PATTERNS.md with [X] pattern(s)"
+- Updated PATTERNS.md with [X] pattern(s)
 
-# Spec catalog commit (to main, if spec changed)
+Co-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>"
+
+# Step 3: Spec catalog commit (to main branch directly, if spec status changed)
 git add .github/specs/CATALOG.md
 git commit -m "docs: update CATALOG.md after Spec [ID] status change
 
 - Spec [ID] status: [Old Status] → [New Status]
 - Completion: [Old %] → [New %]
-- Phase: [Old Phase] → [New Phase]"
+- Phase: [Old Phase] → [New Phase]
 
-git push origin main
+Co-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>"
+
+# Step 4: Push to current branch (not main)
+git push -u origin $(git rev-parse --abbrev-ref HEAD)
 ```
 
 **Notes:**
-- Memory files always commit together
-- CATALOG.md commits separately (only if spec status changed)
-- Both commits go to main branch directly
+- Memory files commit on current branch (not main)
+- Use specific file paths in `git add` to avoid unrelated staged changes
+- CATALOG.md updates commit to current branch with separate commit message
+- Both commits include attribution footer
+- Push to current branch, never force-push to main
 - Catalog updates preserve "Last Updated" timestamp
+- Commits are atomic: all succeed or none
 
 ### Session Summary Section with Memory Status
 
@@ -371,8 +384,8 @@ Start by reviewing the full specification from the prior chat. Then:
 
 **Documentation & Memory:**
 - **Summarise and document** — Generate prompts, summaries, and memory updates; do not execute other actions
-- **Memory files only** — Update `.claude/memory/` files only; do not modify project code or config
-- **GitHub commits** — Commit memory file updates to main branch with clear commit messages
+- **Permitted file paths** — Update `.claude/memory/` files and `.github/specs/CATALOG.md` only; do not modify project code, configuration, or other files
+- **GitHub commits** — Commit memory file updates and catalog updates with clear commit messages; use separate commits
 - **Preserve context** — Include enough detail in continuation prompt so new chat needs no prior context
 - **Be honest about gaps** — If work is incomplete, be explicit about what's left and why
 
@@ -433,14 +446,16 @@ Start by reviewing the full specification from the prior chat. Then:
 
 **When to update CATALOG.md:**
 - Spec status changed (e.g., Planning → Complete, Stale → Active)
-- Completion % changed (e.g., 50% → 100%)
+- Completion % changed (e.g., 50% → 100%) — if not available in spec.md, leave unchanged and report "Could not determine"
 - Phase changed (Specification → Implementation → Released)
 - Next Step updated
 - Blocker resolved
 
 **Spec detection:**
 - Scans session for changes to files in `.github/specs/`
-- Extracts spec ID from folder name (e.g., `001-repo-governance` → Spec 001)
+- Extracts full folder name (e.g., `001-repo-governance`, `006-reader-experience`)
+- Matches folder name against CATALOG.md's Folder column for exact row
+- Rejects matches where folder name is ambiguous or missing (e.g., `006-reader-experience` with multiple `006a`, `006b`, `006c` rows requires exact match)
 - Reads spec.md to get current status/phase/% complete
 - Updates corresponding row in `CATALOG.md`
 
