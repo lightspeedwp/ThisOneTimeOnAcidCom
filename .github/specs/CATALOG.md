@@ -93,9 +93,9 @@ This catalog serves as the **single source of truth** for all 19 specifications 
 
 **Decision Required:** Approve start of three parallelizable specs
 
-```
+```text
 Decision: Approve Spec 008a Phase 1 (CSS Migration audit) → Start Dec 12
-Decision: Approve Spec 010 Phase 1 (Naming convention) → Start Dec 12  
+Decision: Approve Spec 010 Phase 1 (Naming convention) → Start Dec 12
 Decision: Approve Spec 008d (Performance scale) → Start Dec 12 or defer to Jan
 ```
 
@@ -124,7 +124,7 @@ Decision: Approve Spec 008d (Performance scale) → Start Dec 12 or defer to Jan
 - **007a/b** (Book Distribution Pages, Device Limits) — Scope not clear; may depend on 005
 - **008c** (Collaboration Tools) — No spec.md; likely abandoned task
 
-**Action:** 
+**Action:**
 - Read 007a/b scope; clarify relationship to 005
 - Check 008c task history; retire if no progress
 - Document decision in DECISIONS-ROADMAP.md
@@ -145,7 +145,7 @@ Decision: Approve Spec 008d (Performance scale) → Start Dec 12 or defer to Jan
 ### Q1 2027 (Jan 1 — Mar 31)
 
 **Phase 1: Evaluation & Planning (Jan 1–31)**
-```
+```text
 Parallel:
 - Spec 002 evaluation (Jan 13–27) ← Media Library provider decision
 - Spec 005 research (Feb 1–28) ← Reader Access implementation planning
@@ -159,7 +159,7 @@ Blocked:
 ```
 
 **Phase 2: Implementation (Feb 1 — Mar 31)**
-```
+```text
 Parallel (if all Phase 1s lock):
 - Spec 008a Phases 2–4 (Full CSS migration)
 - Spec 010 Phases 2–5 (Full token modernization)
