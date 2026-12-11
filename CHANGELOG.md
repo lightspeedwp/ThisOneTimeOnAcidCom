@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Chat Closure Skill: CodeRabbit Review Fixes** — Addressed 7 CodeRabbit review findings: git workflow branch validation, commit isolation, scope constraints, catalogue lookup, completion fallback, .gitignore update, README clarification. All findings resolved. (#807)
+
 - **Spec 008 Phase 1 Hardcoded Color Remediation** — Migrated 85 hardcoded colors to design tokens. Dark theme support with media queries. Token validation passing. (#805)
 
 - **Spec Registry Cleanup & Consolidation** — Consolidated 11 duplicate specs into archive. 9 canonical specs (001–005, 007–010). CATALOG.md rebuilt as single source of truth. (#809)
