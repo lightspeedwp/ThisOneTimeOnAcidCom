@@ -229,7 +229,7 @@
 }
 
 .demo-section__heading {
-  color: #FFF;
+  color: var(--color-warm-cream);
   font-size: 2rem;
   font-weight: 700;
   margin-bottom: 1rem;
@@ -237,13 +237,13 @@
 }
 
 .demo-section__body-text {
-  color: #FFF;
+  color: var(--color-warm-cream);
   opacity: 0.8;
   text-shadow: 0 1px 5px rgb(0 0 0 / 50%);
 }
 
 .demo-section__subtext {
-  color: #FFF;
+  color: var(--color-warm-cream);
   opacity: 0.7;
   font-size: 0.875rem;
   margin-bottom: 1rem;
@@ -258,7 +258,7 @@
 }
 
 .demo-section__nav-link {
-  color: #FFF;
+  color: var(--color-warm-cream);
   opacity: 0.6;
   text-decoration: none;
   padding: 0.5rem 1rem;
@@ -270,7 +270,7 @@
 }
 
 .demo-card__body {
-  color: #FFF;
+  color: var(--color-warm-cream);
   opacity: 0.7;
   font-size: 0.875rem;
   margin-bottom: 1rem;

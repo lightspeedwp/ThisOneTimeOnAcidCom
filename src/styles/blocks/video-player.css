@@ -62,7 +62,7 @@
   display: flex;
   justify-content: space-between;
   font-size: 0.75rem;
-  color: #fff;
+  color: var(--color-warm-cream);
   margin-bottom: 0.5rem;
 }
 
@@ -76,7 +76,7 @@
 .video-player__btn {
   background: none;
   border: none;
-  color: #fff;
+  color: var(--color-warm-cream);
   cursor: pointer;
   padding: 0;
   display: flex;
@@ -114,7 +114,7 @@
   appearance: none;
   width: 10px;
   height: 10px;
-  background: #fff;
+  background: var(--color-warm-cream);
   border-radius: 50%;
   cursor: pointer;
 }
@@ -147,7 +147,7 @@
 .video-player__play-icon svg {
   width: 2rem;
   height: 2rem;
-  color: #fff;
+  color: var(--color-warm-cream);
   margin-left: 0.25rem; /* optical alignment */
 }
 
@@ -169,7 +169,7 @@
 }
 
 .video-player__title {
-  color: #fff;
+  color: var(--color-warm-cream);
   font-family: var(--font-family--brand-heading);
   font-size: 1.125rem;
   font-weight: 600;

@@ -112,7 +112,7 @@
   max-width: var(--content-width, 72rem);
   margin: 0 auto 2rem;
   padding: 0 var(--gutter, 1.5rem);
-  color: var(--text-primary, #FFF);
+  color: var(--text-primary, var(--color-warm-cream));
 }
 
 .six-cats-page__heading-icon {
@@ -311,7 +311,7 @@
 }
 
 .six-cats-page__grade-name {
-  color: var(--text-primary, #FFF);
+  color: var(--text-primary, var(--color-warm-cream));
 }
 
 .six-cats-page__grade-tagline {
@@ -368,7 +368,7 @@
 }
 
 .six-cats-page__cultivation-title {
-  color: var(--text-primary, #FFF);
+  color: var(--text-primary, var(--color-warm-cream));
 }
 
 .six-cats-page__cultivation-desc {
@@ -497,7 +497,7 @@
 }
 
 .six-cats-page__packaging-title {
-  color: var(--text-primary, #FFF);
+  color: var(--text-primary, var(--color-warm-cream));
 }
 
 .six-cats-page__packaging-text {
@@ -571,7 +571,7 @@
 }
 
 [data-theme="light"] .six-cats-page__harvest-number {
-  color: #FFF;
+  color: var(--color-warm-cream);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
