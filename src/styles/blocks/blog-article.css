@@ -114,7 +114,7 @@
   border: none;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  box-shadow: 0 0 10px rgb(190 0 254 / 40%);
+  box-shadow: 0 0 10px var(--rgb-accent-purple-40);
   position: relative;
   overflow: hidden;
   display: inline-block;
@@ -122,7 +122,7 @@
 
 .category-badge:hover {
   transform: scale(1.05) translateY(-2px);
-  box-shadow: 0 0 20px rgb(190 0 254 / 80%), 0 0 40px rgb(190 0 254 / 40%);
+  box-shadow: 0 0 20px rgb(190 0 254 / 80%), 0 0 40px var(--rgb-accent-purple-40);
   text-shadow: 0 0 5px rgb(246 242 235 / 80%);
 }
 
@@ -228,7 +228,7 @@
 
 .dark .rich-text-content strong {
   color: var(--color-warm-cream);
-  text-shadow: 0 0 10px rgb(246 242 235 / 20%);
+  text-shadow: 0 0 10px var(--rgb-warm-cream-20);
 }
 
 .rich-text-content em {
@@ -279,7 +279,7 @@
 
 .dark .rich-text-content h3 {
   color: var(--color-cyberpunk-purple);
-  text-shadow: 0 0 10px rgb(190 0 254 / 40%);
+  text-shadow: 0 0 10px var(--rgb-accent-purple-40);
 }
 
 .rich-text-content h4 {
@@ -431,13 +431,13 @@
 .polaroid-inner {
   background-color: var(--color-warm-cream);
   padding: 1rem 1rem 3rem;
-  box-shadow: 0 10px 20px rgb(11 11 16 / 20%);
+  box-shadow: 0 10px 20px var(--rgb-deepest-dark-20);
   border-radius: 2px;
   position: relative;
 }
 
 .dark .polaroid-inner {
-  background-color: #1a1a1a; /* Dark background for dark mode - FIXED from #f0f0f0 */
+  background-color: var(--color-deepest-dark); /* Dark background for dark mode - FIXED from #f0f0f0 */
 }
 
 .polaroid-inner img {
@@ -451,7 +451,7 @@
 .polaroid-inner figcaption {
   font-family: "Shadows Into Light", cursive, sans-serif; /* Fallback to sans if handwriting not loaded */
   text-align: center;
-  color: #333;
+  color: var(--color-deepest-dark);
   margin-top: 1.5rem;
   font-size: 1.25rem;
   transform: rotate(-1deg);

@@ -35,8 +35,8 @@
     backdrop-filter: blur(15px);
     border-radius: var(--radius-xl);
     padding: var(--spacing--fluid-xl);
-    border: 1px solid rgb(246 242 235 / 10%);
-    box-shadow: 0 20px 50px rgb(11 11 16 / 50%);
+    border: 1px solid var(--rgb-warm-cream-10);
+    box-shadow: 0 20px 50px var(--rgb-deepest-dark-50);
 }
 
 /* Ensure container exists if not global */

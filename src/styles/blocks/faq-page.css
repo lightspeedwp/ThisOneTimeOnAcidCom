@@ -73,7 +73,7 @@
 }
 
 .dark .faq-aggregate__search-input {
-  background: rgb(246 242 235 / 4%);
+  background: var(--rgb-warm-cream-4);
   border-color: var(--color-gray-700);
   color: var(--color-gray-100);
 }
@@ -113,14 +113,14 @@
 .faq-aggregate__chip:hover {
   border-color: var(--color-cyberpunk-purple);
   color: var(--color-cyberpunk-purple-text);
-  box-shadow: 0 0 var(--spacing-sm) rgb(190 0 254 / 15%);
+  box-shadow: 0 0 var(--spacing-sm) var(--rgb-accent-purple-15);
 }
 
 .faq-aggregate__chip--active {
   background: var(--color-cyberpunk-purple);
   border-color: var(--color-cyberpunk-purple);
   color: var(--color-warm-cream);
-  box-shadow: 0 0 12px rgb(190 0 254 / 30%);
+  box-shadow: 0 0 12px var(--rgb-accent-purple-30);
 }
 
 .faq-aggregate__chip--active:hover {
@@ -143,7 +143,7 @@
   background: var(--color-cyberpunk-purple);
   border-color: var(--color-cyberpunk-purple);
   color: var(--color-warm-cream);
-  box-shadow: 0 0 var(--spacing-md) rgb(190 0 254 / 50%);
+  box-shadow: 0 0 var(--spacing-md) var(--rgb-accent-purple-50);
 }
 
 .faq-aggregate__chip-count {
@@ -200,7 +200,7 @@
 }
 
 .dark .faq-aggregate__group-title::after {
-  box-shadow: 0 0 var(--spacing-sm) rgb(190 0 254 / 40%);
+  box-shadow: 0 0 var(--spacing-sm) var(--rgb-accent-purple-40);
 }
 
 .faq-aggregate__list {
@@ -235,7 +235,7 @@
 
 .dark .faq-aggregate__empty-icon {
   color: var(--color-cyberpunk-purple);
-  filter: drop-shadow(0 0 var(--spacing-sm) rgb(190 0 254 / 40%));
+  filter: drop-shadow(0 0 var(--spacing-sm) var(--rgb-accent-purple-40));
 }
 
 .faq-aggregate__empty-text {

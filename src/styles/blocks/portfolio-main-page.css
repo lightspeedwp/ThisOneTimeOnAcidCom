@@ -249,7 +249,7 @@
 .dark .pagination-nav-button:hover:not(:disabled) {
   border-color: var(--color-cyberpunk-purple);
   color: var(--color-cyberpunk-purple);
-  box-shadow: 0 0 10px rgb(190 0 254 / 30%);
+  box-shadow: 0 0 10px var(--rgb-accent-purple-30);
 }
 
 .pagination-nav-button:disabled {
@@ -296,7 +296,7 @@
 .dark .portfolio-main__header {
   background: linear-gradient(
     180deg,
-    rgb(190 0 254 / 8%) 0%,
+    var(--rgb-accent-purple-8) 0%,
     transparent 100%
   );
 }
@@ -317,7 +317,7 @@
 
 .dark .portfolio-main__header-icon {
   color: var(--color-cyberpunk-purple);
-  filter: drop-shadow(0 0 var(--spacing-sm) rgb(190 0 254 / 40%));
+  filter: drop-shadow(0 0 var(--spacing-sm) var(--rgb-accent-purple-40));
 }
 
 /* Entry count text */

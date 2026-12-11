@@ -15,13 +15,13 @@ $color-accent-yellow: #f4ff3c;
 $color-accent-purple: #8a63ff;
 
 // ─── WORDPRESS NEON PALETTE (8)
-$color-neon-pink: #ff10f0;
+$color-neon-pink: var(--color-neon-purple);
 $color-neon-yellow: #f4ff3c;
 $color-neon-blue: #1f51ff;
 $color-neon-magenta: #d4008c;
 $color-uv-violet: #8a63ff;
 $color-neon-red: #ff3860;
-$color-atomic-black: #0f0f0f;
+$color-atomic-black: var(--color-deepest-dark);
 $color-dark-charcoal: #12121a;
 
 // ─── SEMANTIC ROLES — DARK THEME (9)
@@ -73,7 +73,7 @@ $card-shadow-hover-dark: 0 4px 12px rgb(255 58 174 / 15%);
 $card-bg-light: $color-warm-cream;
 $card-border-light: $color-warm-tan;
 $card-border-hover-light: $color-lighter-dark;
-$card-shadow-light: 0 2px 8px rgb(11 11 16 / 10%);
+$card-shadow-light: 0 2px 8px var(--rgb-deepest-dark-10);
 $card-shadow-hover-light: 0 4px 12px rgb(11 11 16 / 18%);
 
 // ─── FORM INPUT — DARK (7)
@@ -110,7 +110,7 @@ $nav-link-color-active-light: $color-deepest-dark;
 $nav-underline-active-light: $color-accent-pink;
 $nav-focus-ring-light: $color-deepest-dark;
 $nav-surface-light: $color-warm-cream;
-$nav-overlay-bg-light: rgb(11 11 16 / 50%);
+$nav-overlay-bg-light: var(--rgb-deepest-dark-50);
 
 // ─── CHART COLORS (5 — oklch)
 $color-chart-1: oklch(64.6% 0.222 41.116deg);

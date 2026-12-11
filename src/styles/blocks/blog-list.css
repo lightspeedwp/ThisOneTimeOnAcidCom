@@ -118,7 +118,7 @@
 }
 
 .dark .blog-card:hover {
-  border-color: rgb(190 0 254 / 50%); /* Neon Purple Border */
+  border-color: var(--rgb-accent-purple-50); /* Neon Purple Border */
   box-shadow: 0 0 20px rgb(190 0 254 / 20%); /* Neon Glow */
 }
 

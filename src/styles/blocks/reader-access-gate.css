@@ -41,7 +41,7 @@
 
 .reader-access-gate__article {
   line-height: 1.8;
-  color: var(--color-text, #000);
+  color: var(--color-text, var(--color-deepest-dark));
   font-size: 1.1rem;
 }
 

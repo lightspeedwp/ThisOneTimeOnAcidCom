@@ -253,18 +253,18 @@
 }
 
 .dark .chapter-nav__link:hover {
-  background-color: rgb(255 255 255 / 8%);
+  background-color: var(--rgb-warm-cream-8);
 }
 
 .chapter-nav__item--active .chapter-nav__link {
   color: var(--color-neon-purple-text);
-  background-color: rgb(190 0 254 / 8%);
+  background-color: var(--rgb-accent-purple-8);
   font-weight: 600;
 }
 
 .dark .chapter-nav__item--active .chapter-nav__link {
   color: var(--color-neon-purple);
-  background-color: rgb(190 0 254 / 15%);
+  background-color: var(--rgb-accent-purple-15);
 }
 
 /* Desktop: vertical sidebar layout */

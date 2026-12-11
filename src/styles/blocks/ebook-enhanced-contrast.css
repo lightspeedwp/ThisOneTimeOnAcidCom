@@ -9,11 +9,11 @@
 
 /* Page Background: Lighter black for better contrast base */
 .dark .ebook-reader__page-inner {
-  background: var(--color-surface-elevated, #1A1A1A); /* Lightened from #0B0B10 */
+  background: var(--color-surface-elevated, var(--color-deepest-dark)); /* Lightened from #0B0B10 */
   color: #F0F0F0; /* Enhanced from neutral-200 */
 }
 
-/* Body Text: WCAG AAA compliant (9.5:1 contrast on var(--color-surface-elevated, #1A1A1A)) */
+/* Body Text: WCAG AAA compliant (9.5:1 contrast on var(--color-surface-elevated, var(--color-deepest-dark))) */
 .dark .ebook-page__body,
 .dark .ebook-page__text,
 .dark .ebook-page p {
@@ -32,7 +32,7 @@
 
 /* Cover Page Titles: Neon yellow with enhanced contrast */
 .dark .ebook-cover__title {
-  color: #FF0; /* Pure yellow (10.4:1 on var(--color-surface-elevated, #1A1A1A)) */
+  color: #FF0; /* Pure yellow (10.4:1 on var(--color-surface-elevated, var(--color-deepest-dark))) */
   text-shadow: 0 0 20px rgb(255 255 0 / 60%), 0 0 40px rgb(255 255 0 / 30%);
 }
 
@@ -51,7 +51,7 @@
 }
 
 .dark .ebook-chapter-start__subtitle {
-  color: #E0E0E0; /* High contrast (8.7:1) */
+  color: var(--color-warm-cream); /* High contrast (8.7:1) */
 }
 
 /* Table of Contents: Enhanced readability */
@@ -60,7 +60,7 @@
 }
 
 .dark .ebook-toc__item {
-  color: #E0E0E0; /* 8.7:1 contrast */
+  color: var(--color-warm-cream); /* 8.7:1 contrast */
 }
 
 .dark .ebook-toc__item:hover {
@@ -82,12 +82,12 @@
 }
 
 .dark .ebook-part__subtitle {
-  color: #E0E0E0;
+  color: var(--color-warm-cream);
 }
 
 /* Epigraphs and Quotes: Enhanced contrast */
 .dark .ebook-epigraph__text {
-  color: #E0E0E0;
+  color: var(--color-warm-cream);
   font-style: italic;
 }
 
@@ -98,7 +98,7 @@
 /* Page Numbers: Visible but non-intrusive */
 .dark .ebook-reader__page-number {
   color: #A0A0A0; /* 4.2:1 = AA for small text */
-  background: var(--color-surface-elevated, #1A1A1A);
+  background: var(--color-surface-elevated, var(--color-deepest-dark));
 }
 
 /* Section Dividers: Visible separation */
@@ -114,7 +114,7 @@
 :root:not(.dark) .ebook-reader__page-inner,
 :root:not(.dark) .ebook-reader__page-inner {
   background: #FAFAF7; /* Warm off-white */
-  color: var(--color-surface-elevated, #1A1A1A); /* 16.1:1 contrast = AAA */
+  color: var(--color-surface-elevated, var(--color-deepest-dark)); /* 16.1:1 contrast = AAA */
 }
 
 /* Body Text: Maximum readability */
@@ -124,7 +124,7 @@
 :root:not(.dark) .ebook-page__body,
 :root:not(.dark) .ebook-page__text,
 :root:not(.dark) .ebook-page p {
-  color: var(--color-surface-elevated, #1A1A1A); /* 16.1:1 = AAA */
+  color: var(--color-surface-elevated, var(--color-deepest-dark)); /* 16.1:1 = AAA */
 }
 
 /* Headings: Pure black for maximum contrast */
@@ -147,14 +147,14 @@
 :root:not(.dark) .ebook-cover__title,
 :root:not(.dark) .ebook-cover__title {
   color: #8C7A00; /* Dark yellow (7.1:1 = AAA) */
-  text-shadow: 0 2px var(--spacing-xs) rgb(11 11 16 / 10%);
+  text-shadow: 0 2px var(--spacing-xs) var(--rgb-deepest-dark-10);
 }
 
 :root:not(.dark) .ebook-cover__subtitle,
 :root:not(.dark) .ebook-cover__author,
 :root:not(.dark) .ebook-cover__subtitle,
 :root:not(.dark) .ebook-cover__author {
-  color: #2A2A2A; /* Near-black (13.5:1 = AAA) */
+  color: var(--color-deepest-dark); /* Near-black (13.5:1 = AAA) */
 }
 
 /* Chapter Start: Dark mode colors for light background */
@@ -181,7 +181,7 @@
 
 :root:not(.dark) .ebook-toc__item,
 :root:not(.dark) .ebook-toc__item {
-  color: #2A2A2A; /* 13.5:1 = AAA */
+  color: var(--color-deepest-dark); /* 13.5:1 = AAA */
 }
 
 :root:not(.dark) .ebook-toc__item:hover,
@@ -208,13 +208,13 @@
 
 :root:not(.dark) .ebook-part__subtitle,
 :root:not(.dark) .ebook-part__subtitle {
-  color: #2A2A2A;
+  color: var(--color-deepest-dark);
 }
 
 /* Epigraphs: Dark colors for light mode */
 :root:not(.dark) .ebook-epigraph__text,
 :root:not(.dark) .ebook-epigraph__text {
-  color: #2A2A2A;
+  color: var(--color-deepest-dark);
 }
 
 :root:not(.dark) .ebook-epigraph__attribution,
@@ -244,7 +244,7 @@
   .dark .ebook-page__body,
   .dark .ebook-page__text,
   .dark .ebook-page p {
-    color: #F5F5F5; /* 10.8:1 contrast = AAA+ */
+    color: var(--color-warm-cream); /* 10.8:1 contrast = AAA+ */
   }
   
   .dark .ebook-reader__page-inner {
@@ -268,7 +268,7 @@
 
 /* Dark Mode Navigation */
 .dark .ebook-reader__nav-btn {
-  background: #2A2A2A;
+  background: var(--color-deepest-dark);
   color: #F0F0F0;
   border: 1px solid #404040;
 }
@@ -280,31 +280,31 @@
 }
 
 .dark .ebook-reader__nav-btn:disabled {
-  background: var(--color-surface-elevated, #1A1A1A);
+  background: var(--color-surface-elevated, var(--color-deepest-dark));
   color: #606060;
-  border-color: #2A2A2A;
+  border-color: var(--color-deepest-dark);
 }
 
 /* Light Mode Navigation */
 :root:not(.dark) .ebook-reader__nav-btn,
 :root:not(.dark) .ebook-reader__nav-btn {
   background: var(--color-warm-cream);
-  color: var(--color-surface-elevated, #1A1A1A);
+  color: var(--color-surface-elevated, var(--color-deepest-dark));
   border: 1px solid #D0D0D0;
 }
 
 :root:not(.dark) .ebook-reader__nav-btn:hover,
 :root:not(.dark) .ebook-reader__nav-btn:hover {
-  background: #F5F5F5;
+  background: var(--color-warm-cream);
   color: var(--color-deepest-dark);
   border-color: #8C7A00;
 }
 
 :root:not(.dark) .ebook-reader__nav-btn:disabled,
 :root:not(.dark) .ebook-reader__nav-btn:disabled {
-  background: #F5F5F5;
+  background: var(--color-warm-cream);
   color: #A0A0A0;
-  border-color: #E0E0E0;
+  border-color: var(--color-warm-cream);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -326,13 +326,13 @@
 }
 
 .dark .ebook-drawer__link {
-  color: #E0E0E0;
-  border-bottom: 1px solid #2A2A2A;
+  color: var(--color-warm-cream);
+  border-bottom: 1px solid var(--color-deepest-dark);
 }
 
 .dark .ebook-drawer__link:hover {
   color: var(--color-neon-yellow);
-  background: #2A2A2A;
+  background: var(--color-deepest-dark);
 }
 
 :root:not(.dark) .ebook-drawer,
@@ -349,19 +349,19 @@
 
 :root:not(.dark) .ebook-drawer__group-title,
 :root:not(.dark) .ebook-drawer__group-title {
-  color: var(--color-surface-elevated, #1A1A1A);
+  color: var(--color-surface-elevated, var(--color-deepest-dark));
 }
 
 :root:not(.dark) .ebook-drawer__link,
 :root:not(.dark) .ebook-drawer__link {
-  color: #2A2A2A;
-  border-bottom: 1px solid #E5E5E5;
+  color: var(--color-deepest-dark);
+  border-bottom: 1px solid var(--color-warm-cream);
 }
 
 :root:not(.dark) .ebook-drawer__link:hover,
 :root:not(.dark) .ebook-drawer__link:hover {
   color: #8C7A00;
-  background: #F5F5F5;
+  background: var(--color-warm-cream);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -369,10 +369,10 @@
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 .dark .ebook-reader {
-  background: var(--color-surface-elevated, #1A1A1A); /* Lightened from atomic black */
+  background: var(--color-surface-elevated, var(--color-deepest-dark)); /* Lightened from atomic black */
 }
 
 :root:not(.dark) .ebook-reader,
 :root:not(.dark) .ebook-reader {
-  background: #F5F5F5; /* Light neutral background */
+  background: var(--color-warm-cream); /* Light neutral background */
 }

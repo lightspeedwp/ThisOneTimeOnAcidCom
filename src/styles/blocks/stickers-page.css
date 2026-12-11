@@ -62,12 +62,12 @@
   background: rgb(255 16 240 / 6%);
   padding: 6px 18px;
   border-radius: var(--radius-full);
-  border: 1px solid rgb(255 16 240 / 15%);
+  border: 1px solid var(--rgb-accent-pink-15);
 }
 
 .dark .stickers-page__hero-badge {
   background: rgb(255 16 240 / 12%);
-  border-color: rgb(255 16 240 / 30%);
+  border-color: var(--rgb-accent-pink-30);
 }
 
 /* Description */
@@ -143,7 +143,7 @@
 }
 
 .dark .stickers-page__search-input {
-  background: rgb(246 242 235 / 4%);
+  background: var(--rgb-warm-cream-4);
   border-color: var(--color-gray-700);
   color: var(--color-gray-100);
 }
@@ -154,7 +154,7 @@
 
 .dark .stickers-page__search-input:focus {
   border-color: var(--color-neon-pink);
-  box-shadow: 0 0 var(--spacing-md) rgb(255 16 240 / 35%);
+  box-shadow: 0 0 var(--spacing-md) var(--rgb-accent-pink-35);
 }
 
 /* ── Random Button ── */
@@ -175,7 +175,7 @@
 }
 
 .stickers-page__random-btn:hover {
-  background: rgb(190 0 254 / 8%);
+  background: var(--rgb-accent-purple-8);
   box-shadow: 0 0 14px rgb(190 0 254 / 20%);
 }
 
@@ -190,7 +190,7 @@
 }
 
 .dark .stickers-page__random-btn:hover {
-  background: rgb(190 0 254 / 15%);
+  background: var(--rgb-accent-purple-15);
   box-shadow: 0 0 18px rgb(190 0 254 / 35%);
 }
 
@@ -282,7 +282,7 @@
   background: var(--color-cyberpunk-purple);
   border-color: var(--color-cyberpunk-purple);
   color: var(--color-warm-cream);
-  box-shadow: 0 0 var(--spacing-md) rgb(190 0 254 / 50%);
+  box-shadow: 0 0 var(--spacing-md) var(--rgb-accent-purple-50);
 }
 
 .stickers-page__chip-count {
@@ -384,9 +384,9 @@
 .polaroid:hover {
   transform: translateY(-var(--spacing-xs)) rotate(-0.8deg);
   box-shadow:
-    0 var(--spacing-sm) var(--spacing-lg) rgb(11 11 16 / 10%),
+    0 var(--spacing-sm) var(--spacing-lg) var(--rgb-deepest-dark-10),
     0 2px var(--spacing-sm) rgb(11 11 16 / 6%);
-  border-color: rgb(190 0 254 / 15%);
+  border-color: var(--rgb-accent-purple-15);
 }
 
 .polaroid:focus-visible {
@@ -397,18 +397,18 @@
 
 /* ── POLAROID — DARK MODE ── */
 .dark .polaroid {
-  background: #1a1a1a;
-  border-color: rgb(246 242 235 / 4%);
+  background: var(--color-deepest-dark);
+  border-color: var(--rgb-warm-cream-4);
   box-shadow:
     0 2px 12px rgb(11 11 16 / 35%),
-    0 0 1px rgb(246 242 235 / 6%);
+    0 0 1px var(--rgb-warm-cream-6);
 }
 
 .dark .polaroid:hover {
-  border-color: rgb(255 16 240 / 20%);
+  border-color: var(--rgb-accent-pink-20);
   box-shadow:
-    0 12px 40px rgb(255 16 240 / 10%),
-    0 var(--spacing-xs) var(--spacing-md) rgb(11 11 16 / 30%);
+    0 12px 40px var(--rgb-accent-pink-10),
+    0 var(--spacing-xs) var(--spacing-md) var(--rgb-deepest-dark-30);
 }
 
 /* ── Image area ── */
@@ -459,14 +459,14 @@
   0% {
     box-shadow:
       0 0 0 0 rgb(190 0 254 / 60%),
-      0 0 30px rgb(190 0 254 / 40%);
+      0 0 30px var(--rgb-accent-purple-40);
     transform: scale(1.03);
   }
 
   50% {
     box-shadow:
       0 0 0 6px rgb(190 0 254 / 25%),
-      0 0 40px rgb(255 16 240 / 30%);
+      0 0 40px var(--rgb-accent-pink-30);
     transform: scale(1.05);
   }
 
@@ -486,21 +486,21 @@
   0% {
     box-shadow:
       0 0 0 0 rgb(255 16 240 / 70%),
-      0 0 40px rgb(255 16 240 / 50%);
+      0 0 40px var(--rgb-accent-pink-50);
     transform: scale(1.03);
   }
 
   50% {
     box-shadow:
-      0 0 0 6px rgb(255 16 240 / 35%),
-      0 0 50px rgb(190 0 254 / 40%);
+      0 0 0 6px var(--rgb-accent-pink-35),
+      0 0 50px var(--rgb-accent-purple-40);
     transform: scale(1.05);
   }
 
   100% {
     box-shadow:
       0 2px 12px rgb(11 11 16 / 35%),
-      0 0 1px rgb(246 242 235 / 6%);
+      0 0 1px var(--rgb-warm-cream-6);
     transform: scale(1);
   }
 }
@@ -514,7 +514,7 @@
     animation: none;
     box-shadow:
       0 0 0 3px var(--color-cyberpunk-purple),
-      0 0 var(--spacing-md) rgb(190 0 254 / 30%);
+      0 0 var(--spacing-md) var(--rgb-accent-purple-30);
   }
 }
 

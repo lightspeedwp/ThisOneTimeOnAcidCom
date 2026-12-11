@@ -28,13 +28,13 @@
 }
 
 .theme-switcher__option--active {
-  color: var(--color-atomic-black, #000);
-  background-color: var(--color-neon-pink, #FF10F0);
-  box-shadow: 0 0 10px rgb(255 16 240 / 50%);
+  color: var(--color-atomic-black, var(--color-deepest-dark));
+  background-color: var(--color-neon-pink, var(--color-neon-purple));
+  box-shadow: 0 0 10px var(--rgb-accent-pink-50);
 }
 
 [data-theme="light"] .theme-switcher__option--active {
-  background-color: var(--color-atomic-black, #000);
+  background-color: var(--color-atomic-black, var(--color-deepest-dark));
   color: var(--color-warm-cream);
   box-shadow: none;
 }
