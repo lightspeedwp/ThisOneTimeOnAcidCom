@@ -3,7 +3,7 @@ import {
   formatSourceDiagnostics,
   parseBookSource,
   sortBookSourcePaths,
-} from '../../src/app/utils/bookContentSource';
+} from '../../../src/app/utils/bookContentSource';
 
 describe('book manuscript source model', function () {
   it('serves bundled chapters from src/content/book/ directories (RA-T054)', function () {
