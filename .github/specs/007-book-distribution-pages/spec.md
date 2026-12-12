@@ -65,7 +65,7 @@
 ### 2.3 User Flows ✅ LOCKED
 
 **Primary Flow:**
-```
+```txt
 Landing (/distribution) 
   → View channel cards
   → Select distribution method
