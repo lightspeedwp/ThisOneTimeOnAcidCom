@@ -65,7 +65,7 @@ export function ContactPage() {
 |-------|---------|-----------|
 | `.typeform-embed` | Container with card styling | ✅ Supported |
 
-### WordPress Design Tokens Used
+### Design Tokens Used
 
 **Colors:**
 
