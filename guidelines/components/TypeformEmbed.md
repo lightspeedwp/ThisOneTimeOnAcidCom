@@ -65,16 +65,16 @@ export function ContactPage() {
 |-------|---------|-----------|
 | `.typeform-embed` | Container with card styling | ✅ Supported |
 
-### WordPress Design Tokens Used
+### Design Tokens Used
 
 **Colors:**
 
-- `--wp--preset--color--neutral-50` - Light mode background
-- `--wp--preset--color--neutral-900` - Dark mode background
-- `--wp--preset--color--neutral-200` - Light mode border
-- `--wp--preset--color--neutral-800` - Dark mode border
-- `--wp--preset--color--neon-purple` - Light mode accent
-- `--wp--preset--color--neon-pink` - Dark mode accent
+- `--color-warm-cream` - Light mode background
+- `--color-deepest-dark` - Dark mode background
+- `--color-warm-cream` - Light mode border (lighter shade)
+- `--color-deepest-dark` - Dark mode border (lighter shade)
+- `--color-neon-purple` - Light mode accent
+- `--color-neon-pink` - Dark mode accent
 
 **Spacing:**
 
@@ -82,13 +82,13 @@ export function ContactPage() {
 
 **Borders:**
 
-- `--wp--preset--border-radius--xl` - Rounded corners (desktop)
-- `--wp--preset--border-radius--lg` - Rounded corners (mobile)
+- `--border-radius-xl` - Rounded corners (desktop)
+- `--border-radius-lg` - Rounded corners (mobile)
 
 **Shadows:**
 
-- `--wp--preset--shadow--card` - Default elevation
-- `--wp--preset--shadow--elevated` - Hover/dark mode elevation
+- `--shadow-md` - Default elevation
+- `--shadow-lg` - Hover/dark mode elevation
 
 ---
 
@@ -264,7 +264,7 @@ The embed uses these data attributes:
 
 /* Heading spacing */
 .contact-page-form h2 {
-  padding: 0 var(--wp--preset--spacing--20);
+  padding: 0 var(--spacing-xl);
 }
 
 ```text

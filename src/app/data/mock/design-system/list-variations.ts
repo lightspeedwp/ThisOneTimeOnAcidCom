@@ -6,13 +6,13 @@ export var listVariations = [
     className: "wp-block-list",
     html: `<ul class="wp-block-list"><li>First item</li><li>Second item</li><li>Third item</li></ul>`,
     css: `.wp-block-list {
-  font-family: var(--wp--preset--font-family--body);
+  font-family: var(--font-body);
   color: var(--color-text-primary);
-  margin-bottom: var(--wp--preset--spacing--30);
-  padding-left: var(--wp--preset--spacing--30);
+  margin-bottom: var(--spacing-30);
+  padding-left: var(--spacing-30);
 }
 .wp-block-list li {
-  margin-bottom: var(--wp--preset--spacing--10);
+  margin-bottom: var(--spacing-10);
 }`
   },
   {
@@ -22,13 +22,13 @@ export var listVariations = [
     className: "wp-block-list",
     html: `<ol class="wp-block-list"><li>First step</li><li>Second step</li><li>Third step</li></ol>`,
     css: `ol.wp-block-list {
-  font-family: var(--wp--preset--font-family--body);
+  font-family: var(--font-body);
   color: var(--color-text-primary);
-  margin-bottom: var(--wp--preset--spacing--30);
-  padding-left: var(--wp--preset--spacing--30);
+  margin-bottom: var(--spacing-30);
+  padding-left: var(--spacing-30);
 }
 ol.wp-block-list li {
-  margin-bottom: var(--wp--preset--spacing--10);
+  margin-bottom: var(--spacing-10);
 }`
   },
   {
@@ -43,7 +43,7 @@ ol.wp-block-list li {
 }
 .wp-block-list.is-style-neon-bullets li {
   position: relative;
-  padding-left: var(--wp--preset--spacing--30);
+  padding-left: var(--spacing-30);
 }
 .wp-block-list.is-style-neon-bullets li::before {
   content: '•';
@@ -67,7 +67,7 @@ ol.wp-block-list li {
 }
 .wp-block-list.is-style-checklist li {
   position: relative;
-  padding-left: var(--wp--preset--spacing--40);
+  padding-left: var(--spacing-40);
 }
 .wp-block-list.is-style-checklist li::before {
   content: '✓';
