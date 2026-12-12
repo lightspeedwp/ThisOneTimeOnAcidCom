@@ -6,7 +6,7 @@ import { readFileSync, statSync } from 'fs';
 import { resolve } from 'path';
 
 describe('Netlify Redirects Configuration', () => {
-  const redirectsPath = resolve(__dirname, '../../public/_redirects');
+  const redirectsPath = resolve(__dirname, '../../../public/_redirects');
 
   describe('Redirect File Structure', () => {
     test('_redirects file exists as regular file (not directory)', () => {

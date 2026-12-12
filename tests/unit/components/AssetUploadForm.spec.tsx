@@ -16,10 +16,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { AssetUploadForm } from '../AssetUploadForm';
+import { AssetUploadForm } from '../../../src/app/admin/components/AssetUploadForm';
 
 // Mock the hooks and components
-vi.mock('../../hooks/useAssetUpload', () => ({
+vi.mock('../../../src/app/admin/hooks/useAssetUpload', () => ({
   useAssetUpload: vi.fn(),
 }));
 
@@ -64,7 +64,7 @@ vi.mock('@/app/components/ui/checkbox', () => ({
   ),
 }));
 
-import { useAssetUpload } from '../../hooks/useAssetUpload';
+import { useAssetUpload } from '../../../src/app/admin/hooks/useAssetUpload';
 
 describe('AssetUploadForm', () => {
   const mockUseAssetUpload = useAssetUpload as any;

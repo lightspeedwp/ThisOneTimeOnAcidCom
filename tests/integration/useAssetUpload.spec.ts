@@ -13,8 +13,8 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { toast } from 'sonner';
-import { uploadFormSchema } from '../../lib/validation-schemas';
-import type { UploadFormData } from '../../lib/validation-schemas';
+import { uploadFormSchema } from '../../src/app/admin/lib/validation-schemas';
+import type { UploadFormData } from '../../src/app/admin/lib/validation-schemas';
 
 vi.mock('sonner', () => ({
   toast: {

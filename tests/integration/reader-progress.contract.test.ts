@@ -27,7 +27,7 @@ vi.mock('@netlify/blobs', () => ({
   })),
 }));
 
-import handler from '../functions/reader-progress';
+import handler from '../../netlify/functions/reader-progress';
 
 describe.skip('Reading Progress Tracking (RA-T050)', () => {
   let mockRequest: Request;

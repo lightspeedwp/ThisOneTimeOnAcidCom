@@ -4,7 +4,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { classifyError, getToastOptions, type ErrorType } from '../error-utils';
+import { classifyError, getToastOptions, type ErrorType } from '../../../src/app/admin/lib/error-utils';
 
 describe('classifyError', () => {
   describe('File size errors', () => {
