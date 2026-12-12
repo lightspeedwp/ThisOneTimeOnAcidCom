@@ -27,7 +27,7 @@ vi.mock('@netlify/blobs', () => ({
   })),
 }));
 
-import handler from '../functions/reader-chapters-list';
+import handler from '../../netlify/functions/reader-chapters-list';
 
 describe.skip('Chapter List & Discovery API (RA-T049)', () => {
   let mockRequest: Request;

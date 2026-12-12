@@ -28,7 +28,7 @@ vi.mock('@netlify/blobs', () => ({
   })),
 }));
 
-import handler from '../functions/reader-analytics';
+import handler from '../../netlify/functions/reader-analytics';
 
 const createTestSession = (sessionId: string = 'valid') => ({
   sessionId,

@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { BrowserRouter } from 'react-router';
-import { HeaderV2, drawerReducer, resolveActiveHref, NavItem, DrawerState } from '../../src/app/components/common/HeaderV2';
+import { HeaderV2, drawerReducer, resolveActiveHref, NavItem, DrawerState } from '../../../src/app/components/common/HeaderV2';
 
 describe('HeaderV2 Component', () => {
   beforeEach(() => {

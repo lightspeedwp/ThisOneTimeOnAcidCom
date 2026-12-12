@@ -28,7 +28,7 @@ vi.mock('@netlify/blobs', () => ({
   })),
 }));
 
-import handler from '../functions/reader-bookmarks';
+import handler from '../../netlify/functions/reader-bookmarks';
 
 const createTestSession = (sessionId: string = 'valid') => ({
   sessionId,
