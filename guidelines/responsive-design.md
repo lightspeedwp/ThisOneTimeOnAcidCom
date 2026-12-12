@@ -48,16 +48,16 @@ Progressive grid that scales from 1 column → 2 columns → 3 columns:
   /* Mobile: 1 column */
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--wp--preset--spacing--20);
-  padding: var(--wp--preset--spacing--20);
+  gap: var(--spacing-20);
+  padding: var(--spacing-20);
 }
 
 @media (min-width: 640px) {
   .portfolio-grid {
     /* Tablet: 2 columns */
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--wp--preset--spacing--30);
-    padding: var(--wp--preset--spacing--40);
+    gap: var(--spacing-30);
+    padding: var(--spacing-40);
   }
 }
 
@@ -65,8 +65,8 @@ Progressive grid that scales from 1 column → 2 columns → 3 columns:
   .portfolio-grid {
     /* Desktop: 3 columns */
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--wp--preset--spacing--40);
-    padding: var(--wp--preset--spacing--60);
+    gap: var(--spacing-40);
+    padding: var(--spacing-60);
   }
 }
 
@@ -74,7 +74,7 @@ Progressive grid that scales from 1 column → 2 columns → 3 columns:
   .portfolio-grid {
     /* XL Desktop: 4 columns */
     grid-template-columns: repeat(4, 1fr);
-    gap: var(--wp--preset--spacing--50);
+    gap: var(--spacing-50);
   }
 }
 ```
@@ -117,23 +117,23 @@ Grid that automatically fits items based on minimum width:
 .blog-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: var(--wp--preset--spacing--30);
-  padding: var(--wp--preset--spacing--20);
+  gap: var(--spacing-30);
+  padding: var(--spacing-20);
 }
 
 @media (min-width: 640px) {
   .blog-grid {
     grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: var(--wp--preset--spacing--40);
-    padding: var(--wp--preset--spacing--40);
+    gap: var(--spacing-40);
+    padding: var(--spacing-40);
   }
 }
 
 @media (min-width: 1024px) {
   .blog-grid {
     grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-    gap: var(--wp--preset--spacing--50);
-    padding: var(--wp--preset--spacing--60);
+    gap: var(--spacing-50);
+    padding: var(--spacing-60);
   }
 }
 ```
@@ -156,8 +156,8 @@ before continuing in the next, so use this when column reading order is suitable
 .masonry-grid {
   /* Mobile: Single column */
   column-count: 1;
-  column-gap: var(--wp--preset--spacing--20);
-  --masonry-item-gap: var(--wp--preset--spacing--20);
+  column-gap: var(--spacing-20);
+  --masonry-item-gap: var(--spacing-20);
 }
 
 .masonry-grid > * {
@@ -169,8 +169,8 @@ before continuing in the next, so use this when column reading order is suitable
   .masonry-grid {
     /* Tablet: 2 columns with independent item heights */
     column-count: 2;
-    column-gap: var(--wp--preset--spacing--30);
-    --masonry-item-gap: var(--wp--preset--spacing--30);
+    column-gap: var(--spacing-30);
+    --masonry-item-gap: var(--spacing-30);
   }
 }
 
@@ -178,8 +178,8 @@ before continuing in the next, so use this when column reading order is suitable
   .masonry-grid {
     /* Desktop: 3 columns */
     column-count: 3;
-    column-gap: var(--wp--preset--spacing--40);
-    --masonry-item-gap: var(--wp--preset--spacing--40);
+    column-gap: var(--spacing-40);
+    --masonry-item-gap: var(--spacing-40);
   }
 }
 ```
@@ -192,7 +192,7 @@ import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
 <ResponsiveMasonry
   columnsCountBreakPoints={{ 350: 1, 640: 2, 1024: 3, 1536: 4 }}
 >
-  <Masonry gutter="var(--wp--preset--spacing--30)">
+  <Masonry gutter="var(--spacing-30)">
     {portfolioItems.map((item) => (
       <PortfolioCard key={item.id} {...item} />
     ))}
@@ -214,15 +214,15 @@ Converts from vertical stack to horizontal row:
   /* Mobile: Stacked */
   display: flex;
   flex-direction: column;
-  gap: var(--wp--preset--spacing--30);
-  padding: var(--wp--preset--spacing--20);
+  gap: var(--spacing-30);
+  padding: var(--spacing-20);
 }
 
 @media (min-width: 640px) {
   .feature-section {
     /* Tablet: Still stacked but more space */
-    gap: var(--wp--preset--spacing--40);
-    padding: var(--wp--preset--spacing--40);
+    gap: var(--spacing-40);
+    padding: var(--spacing-40);
   }
 }
 
@@ -231,8 +231,8 @@ Converts from vertical stack to horizontal row:
     /* Desktop: Horizontal row */
     flex-direction: row;
     align-items: center;
-    gap: var(--wp--preset--spacing--60);
-    padding: var(--wp--preset--spacing--60);
+    gap: var(--spacing-60);
+    padding: var(--spacing-60);
   }
 }
 ```
@@ -248,20 +248,20 @@ Items wrap to new rows as needed:
 .tag-list {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--wp--preset--spacing--10);
-  padding: var(--wp--preset--spacing--20);
+  gap: var(--spacing-10);
+  padding: var(--spacing-20);
 }
 
 @media (min-width: 640px) {
   .tag-list {
-    gap: var(--wp--preset--spacing--20);
-    padding: var(--wp--preset--spacing--40);
+    gap: var(--spacing-20);
+    padding: var(--spacing-40);
   }
 }
 
 @media (min-width: 1024px) {
   .tag-list {
-    gap: var(--wp--preset--spacing--30);
+    gap: var(--spacing-30);
   }
 }
 ```
@@ -278,7 +278,7 @@ Main content with fixed-width sidebar:
   /* Mobile: Stacked */
   display: flex;
   flex-direction: column;
-  gap: var(--wp--preset--spacing--40);
+  gap: var(--spacing-40);
 }
 
 .blog-main {
@@ -293,7 +293,7 @@ Main content with fixed-width sidebar:
   .blog-layout {
     /* Desktop: Side-by-side */
     flex-direction: row;
-    gap: var(--wp--preset--spacing--60);
+    gap: var(--spacing-60);
   }
 
   .blog-main {
@@ -319,7 +319,7 @@ Main content with fixed-width sidebar:
 .section-container {
   /* Mobile: Full width with padding */
   width: 100%;
-  padding-inline: var(--wp--preset--spacing--20);
+  padding-inline: var(--spacing-20);
 }
 
 @media (min-width: 640px) {
@@ -327,7 +327,7 @@ Main content with fixed-width sidebar:
     /* Tablet: Constrained width */
     max-width: 720px;
     margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
+    padding-inline: var(--spacing-40);
   }
 }
 
@@ -335,7 +335,7 @@ Main content with fixed-width sidebar:
   .section-container {
     /* Desktop: Wider constraint */
     max-width: 1280px;
-    padding-inline: var(--wp--preset--spacing--60);
+    padding-inline: var(--spacing-60);
   }
 }
 
@@ -343,7 +343,7 @@ Main content with fixed-width sidebar:
   .section-container {
     /* XL Desktop: Maximum width */
     max-width: 1600px;
-    padding-inline: var(--wp--preset--spacing--80);
+    padding-inline: var(--spacing-80);
   }
 }
 ```
@@ -359,7 +359,7 @@ Content that breaks out of main container:
 .main-container {
   max-width: 1280px;
   margin-inline: auto;
-  padding-inline: var(--wp--preset--spacing--20);
+  padding-inline: var(--spacing-20);
 }
 
 /* Full-Width Breakout */
@@ -371,13 +371,13 @@ Content that breaks out of main container:
 
 @media (min-width: 640px) {
   .main-container {
-    padding-inline: var(--wp--preset--spacing--40);
+    padding-inline: var(--spacing-40);
   }
 }
 
 @media (min-width: 1024px) {
   .main-container {
-    padding-inline: var(--wp--preset--spacing--60);
+    padding-inline: var(--spacing-60);
   }
 }
 ```
@@ -409,8 +409,8 @@ Content that breaks out of main container:
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: var(--wp--preset--spacing--40) var(--wp--preset--spacing--20);
-  gap: var(--wp--preset--spacing--30);
+  padding: var(--spacing-40) var(--spacing-20);
+  gap: var(--spacing-30);
 }
 
 .hero-centered .hero-content {
@@ -419,8 +419,8 @@ Content that breaks out of main container:
 
 @media (min-width: 640px) {
   .hero-centered {
-    padding: var(--wp--preset--spacing--60) var(--wp--preset--spacing--40);
-    gap: var(--wp--preset--spacing--40);
+    padding: var(--spacing-60) var(--spacing-40);
+    gap: var(--spacing-40);
   }
 
   .hero-centered .hero-content {
@@ -430,8 +430,8 @@ Content that breaks out of main container:
 
 @media (min-width: 1024px) {
   .hero-centered {
-    padding: var(--wp--preset--spacing--80) var(--wp--preset--spacing--60);
-    gap: var(--wp--preset--spacing--50);
+    padding: var(--spacing-80) var(--spacing-60);
+    gap: var(--spacing-50);
   }
 
   .hero-centered .hero-content {
@@ -450,8 +450,8 @@ Content that breaks out of main container:
   /* Mobile: Stacked */
   display: flex;
   flex-direction: column;
-  gap: var(--wp--preset--spacing--40);
-  padding: var(--wp--preset--spacing--40) var(--wp--preset--spacing--20);
+  gap: var(--spacing-40);
+  padding: var(--spacing-40) var(--spacing-20);
 }
 
 .hero-split .hero-text {
@@ -464,8 +464,8 @@ Content that breaks out of main container:
 
 @media (min-width: 640px) {
   .hero-split {
-    gap: var(--wp--preset--spacing--50);
-    padding: var(--wp--preset--spacing--60) var(--wp--preset--spacing--40);
+    gap: var(--spacing-50);
+    padding: var(--spacing-60) var(--spacing-40);
   }
 }
 
@@ -474,8 +474,8 @@ Content that breaks out of main container:
     /* Desktop: Side-by-side */
     flex-direction: row;
     align-items: center;
-    gap: var(--wp--preset--spacing--60);
-    padding: var(--wp--preset--spacing--80) var(--wp--preset--spacing--60);
+    gap: var(--spacing-60);
+    padding: var(--spacing-80) var(--spacing-60);
   }
 
   .hero-split .hero-text {
@@ -504,7 +504,7 @@ Content that breaks out of main container:
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: var(--wp--preset--spacing--40) var(--wp--preset--spacing--20);
+  padding: var(--spacing-40) var(--spacing-20);
 }
 
 .hero-fullscreen .hero-content {
@@ -513,7 +513,7 @@ Content that breaks out of main container:
 
 @media (min-width: 640px) {
   .hero-fullscreen {
-    padding: var(--wp--preset--spacing--60) var(--wp--preset--spacing--40);
+    padding: var(--spacing-60) var(--spacing-40);
   }
 
   .hero-fullscreen .hero-content {
@@ -540,14 +540,14 @@ Content that breaks out of main container:
   /* Mobile: 2 columns */
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--wp--preset--spacing--10);
+  gap: var(--spacing-10);
 }
 
 @media (min-width: 640px) {
   .gallery-grid {
     /* Tablet: 3 columns */
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--wp--preset--spacing--20);
+    gap: var(--spacing-20);
   }
 }
 
@@ -555,7 +555,7 @@ Content that breaks out of main container:
   .gallery-grid {
     /* Desktop: 4 columns */
     grid-template-columns: repeat(4, 1fr);
-    gap: var(--wp--preset--spacing--30);
+    gap: var(--spacing-30);
   }
 }
 
@@ -563,7 +563,7 @@ Content that breaks out of main container:
   .gallery-grid {
     /* XL Desktop: 5 columns */
     grid-template-columns: repeat(5, 1fr);
-    gap: var(--wp--preset--spacing--40);
+    gap: var(--spacing-40);
   }
 }
 ```
@@ -576,7 +576,7 @@ Content that breaks out of main container:
 /* Featured Gallery Layout */
 .gallery-featured {
   display: grid;
-  gap: var(--wp--preset--spacing--20);
+  gap: var(--spacing-20);
 }
 
 /* Mobile: All items same size */
@@ -588,7 +588,7 @@ Content that breaks out of main container:
 @media (min-width: 640px) {
   .gallery-featured {
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--wp--preset--spacing--30);
+    gap: var(--spacing-30);
   }
 
   .gallery-featured .featured-item {
@@ -600,7 +600,7 @@ Content that breaks out of main container:
 @media (min-width: 1024px) {
   .gallery-featured {
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--wp--preset--spacing--40);
+    gap: var(--spacing-40);
   }
 
   .gallery-featured .featured-item {
@@ -635,26 +635,26 @@ Desktop (1024px+):
   /* Mobile: Stacked */
   display: flex;
   flex-direction: column;
-  gap: var(--wp--preset--spacing--40);
-  padding: var(--wp--preset--spacing--20);
+  gap: var(--spacing-40);
+  padding: var(--spacing-20);
 }
 
 .blog-list .post-item {
   display: flex;
   flex-direction: column;
-  gap: var(--wp--preset--spacing--20);
+  gap: var(--spacing-20);
 }
 
 @media (min-width: 640px) {
   .blog-list {
-    gap: var(--wp--preset--spacing--50);
-    padding: var(--wp--preset--spacing--40);
+    gap: var(--spacing-50);
+    padding: var(--spacing-40);
   }
 
   .blog-list .post-item {
     /* Tablet: Image + text side-by-side */
     flex-direction: row;
-    gap: var(--wp--preset--spacing--30);
+    gap: var(--spacing-30);
   }
 
   .blog-list .post-image {
@@ -665,8 +665,8 @@ Desktop (1024px+):
 
 @media (min-width: 1024px) {
   .blog-list {
-    gap: var(--wp--preset--spacing--60);
-    padding: var(--wp--preset--spacing--60);
+    gap: var(--spacing-60);
+    padding: var(--spacing-60);
   }
 
   .blog-list .post-image {
@@ -685,16 +685,16 @@ Desktop (1024px+):
   /* Mobile: 1 column */
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--wp--preset--spacing--30);
-  padding: var(--wp--preset--spacing--20);
+  gap: var(--spacing-30);
+  padding: var(--spacing-20);
 }
 
 @media (min-width: 640px) {
   .blog-grid {
     /* Tablet: 2 columns */
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--wp--preset--spacing--40);
-    padding: var(--wp--preset--spacing--40);
+    gap: var(--spacing-40);
+    padding: var(--spacing-40);
   }
 }
 
@@ -702,8 +702,8 @@ Desktop (1024px+):
   .blog-grid {
     /* Desktop: 3 columns */
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--wp--preset--spacing--50);
-    padding: var(--wp--preset--spacing--60);
+    gap: var(--spacing-50);
+    padding: var(--spacing-60);
   }
 }
 ```
@@ -720,7 +720,7 @@ Desktop (1024px+):
   /* Mobile: Stacked */
   display: flex;
   flex-direction: column;
-  gap: var(--wp--preset--spacing--40);
+  gap: var(--spacing-40);
 }
 
 .content-main {
@@ -735,7 +735,7 @@ Desktop (1024px+):
   .content-sidebar-layout {
     /* Desktop: Side-by-side */
     flex-direction: row;
-    gap: var(--wp--preset--spacing--60);
+    gap: var(--spacing-60);
   }
 
   .content-main {
@@ -766,7 +766,7 @@ Desktop (1024px+):
   /* Mobile: Stacked */
   display: flex;
   flex-direction: column;
-  gap: var(--wp--preset--spacing--40);
+  gap: var(--spacing-40);
 }
 
 @media (min-width: 1024px) {
@@ -774,7 +774,7 @@ Desktop (1024px+):
     /* Desktop: Three columns */
     display: grid;
     grid-template-columns: 250px 1fr 250px;
-    gap: var(--wp--preset--spacing--60);
+    gap: var(--spacing-60);
   }
 }
 
@@ -798,19 +798,19 @@ Desktop (1024px+):
   top: 0;
   z-index: 1000;
   background: white;
-  padding: var(--spacing-md);  /* migrated from --wp--preset--spacing--20 */
+  padding: var(--spacing-md);  /* migrated from --spacing-20 */
   box-shadow: var(--shadow-sm);  /* 0 2px 4px rgba(0, 0, 0, 0.1) */
 }
 
 @media (min-width: 640px) {
   .site-header {
-    padding: var(--spacing-lg);  /* migrated from --wp--preset--spacing--30 */
+    padding: var(--spacing-lg);  /* migrated from --spacing-30 */
   }
 }
 
 @media (min-width: 1024px) {
   .site-header {
-    padding: var(--wp--preset--spacing--40);
+    padding: var(--spacing-40);
   }
 }
 ```
@@ -851,18 +851,18 @@ Desktop (1024px+):
 
 2. **Use WordPress spacing variables**
    ```css
-   gap: var(--wp--preset--spacing--40);
-   padding: var(--wp--preset--spacing--20);
+   gap: var(--spacing-40);
+   padding: var(--spacing-20);
    ```
 
 3. **Maintain consistent gaps/gutters**
    ```css
    /* Mobile: 20px gap */
-   gap: var(--wp--preset--spacing--20);
+   gap: var(--spacing-20);
 
    /* Desktop: 40px gap */
    @media (min-width: 1024px) {
-     gap: var(--wp--preset--spacing--40);
+     gap: var(--spacing-40);
    }
    ```
 

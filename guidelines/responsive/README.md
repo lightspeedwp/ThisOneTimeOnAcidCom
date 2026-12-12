@@ -174,7 +174,7 @@ Touch vs Hover vs Keyboard interaction patterns.
 ```css
 /* Start with mobile styles (default) */
 .component {
-  padding: var(--wp--preset--spacing--20);
+  padding: var(--spacing-20);
   display: flex;
   flex-direction: column;
 }
@@ -182,7 +182,7 @@ Touch vs Hover vs Keyboard interaction patterns.
 /* Add tablet styles */
 @media (min-width: 768px) {
   .component {
-    padding: var(--wp--preset--spacing--40);
+    padding: var(--spacing-40);
     flex-direction: row;
   }
 }
@@ -190,7 +190,7 @@ Touch vs Hover vs Keyboard interaction patterns.
 /* Add desktop styles */
 @media (min-width: 1024px) {
   .component {
-    padding: var(--wp--preset--spacing--60);
+    padding: var(--spacing-60);
     max-width: 1280px;
     margin-inline: auto;
   }
@@ -209,20 +209,20 @@ Start with mobile styles, then enhance for larger screens:
 ```css
 /* ✅ GOOD - Mobile first */
 .card {
-  padding: var(--wp--preset--spacing--20);
+  padding: var(--spacing-20);
   width: 100%;
 }
 
 @media (min-width: 768px) {
   .card {
-    padding: var(--wp--preset--spacing--40);
+    padding: var(--spacing-40);
     width: 50%;
   }
 }
 
 @media (min-width: 1024px) {
   .card {
-    padding: var(--wp--preset--spacing--60);
+    padding: var(--spacing-60);
     width: 33.333%;
   }
 }
@@ -232,20 +232,20 @@ Start with mobile styles, then enhance for larger screens:
 ```css
 /* ❌ BAD - Desktop first */
 .card {
-  padding: var(--wp--preset--spacing--60);
+  padding: var(--spacing-60);
   width: 33.333%;
 }
 
 @media (max-width: 1023px) {
   .card {
-    padding: var(--wp--preset--spacing--40);
+    padding: var(--spacing-40);
     width: 50%;
   }
 }
 
 @media (max-width: 767px) {
   .card {
-    padding: var(--wp--preset--spacing--20);
+    padding: var(--spacing-20);
     width: 100%;
   }
 }
@@ -262,7 +262,7 @@ Enhance experiences for capable devices, don't degrade:
 /* Base experience (mobile) - fully functional */
 .interactive-card {
   background: white;
-  padding: var(--wp--preset--spacing--40);
+  padding: var(--spacing-40);
   cursor: pointer;
 }
 
@@ -281,7 +281,7 @@ Enhance experiences for capable devices, don't degrade:
 /* Enhanced for large screens */
 @media (min-width: 1024px) {
   .interactive-card {
-    padding: var(--spacing-3xl);  /* migrated from --wp--preset--spacing--60 */
+    padding: var(--spacing-3xl);  /* migrated from --spacing-60 */
   }
 }
 
@@ -319,7 +319,7 @@ Detect interaction capability; don't assume:
 ```css
 /* Base: Works for both touch and hover */
 .button {
-  padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--40);
+  padding: var(--spacing-20) var(--spacing-40);
   min-height: 44px; /* Touch target minimum */
 }
 
@@ -460,8 +460,8 @@ Use this checklist when building responsive components:
 
    ```css
    .section {
-     padding: var(--wp--preset--spacing--40);
-     font-size: var(--wp--preset--font-size--300);
+     padding: var(--spacing-40);
+     font-size: var(--font-size--300);
    }
 
 ```text
@@ -512,8 +512,8 @@ Use this checklist when building responsive components:
 
    /* ✅ GOOD */
    .component {
-     padding: var(--wp--preset--spacing--40);
-     font-size: var(--wp--preset--font-size--400);
+     padding: var(--spacing-40);
+     font-size: var(--font-size--400);
    }
 
 ```text
