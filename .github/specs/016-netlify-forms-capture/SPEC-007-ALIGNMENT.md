@@ -59,7 +59,7 @@
 5. Verification logic belongs with the pages/features that use it
 
 **Integration Pattern:**
-```
+```text
 User fills form on /read-the-draft
   ↓
 Spec 016: submitNetlifyForm() → POST to "/" → Netlify receives form data
@@ -136,7 +136,7 @@ Spec 007: validateToken() → Creates 30-day reader session → Redirect to /ebo
 - ✗ Send verification emails (Spec 007 handles this after Netlify submission)
 
 **Flow:**
-```
+```text
 1. User submits form on /read-the-draft
 2. Spec 016: Netlify receives form submission ✅
 3. Spec 007: "Thank you! Check your email for a link to access the manuscript"
