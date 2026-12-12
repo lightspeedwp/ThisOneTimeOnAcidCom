@@ -4,7 +4,7 @@
 }
 
 .storybook-eyebrow {
-  color: var(--wp--preset--color--primary);
+  color: var(--color-accent-pink);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -22,8 +22,8 @@
   display: grid;
   gap: 0.35rem;
   padding: 1rem;
-  border: 1px solid var(--wp--preset--color--neutral-300);
-  border-radius: var(--wp--preset--border-radius--md);
+  border: 1px solid var(--color-warm-tan);
+  border-radius: 0.5rem;
 }
 
 .storybook-token code {
@@ -33,7 +33,7 @@
 
 .storybook-note {
   margin-top: 2rem;
-  color: var(--wp--preset--color--neutral-600);
+  color: var(--color-secondary-text-dark);
   font-size: 0.875rem;
 }
 
@@ -43,5 +43,5 @@
 }
 
 .dark .storybook-note {
-  color: var(--wp--preset--color--neutral-300);
+  color: var(--color-warm-cream);
 }

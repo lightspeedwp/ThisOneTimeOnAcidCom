@@ -39,15 +39,15 @@ export const snippetGeneratorUI = {
    ========================================================================== */
 
 .{{block}} {
-  padding: var(--wp--preset--spacing--fluid-lg) var(--wp--preset--spacing--section-horizontal);
+  padding: var(--spacing-lg) var(--spacing-section-horizontal);
 }
 
 .{{block}}__inner {
-  max-width: var(--wp--preset--layout--wide);
+  max-width: var(--layout-wide);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: var(--wp--preset--spacing--fluid-md);
+  gap: var(--spacing-md);
 }
 
 .{{block}}__title {
@@ -61,11 +61,11 @@ export const snippetGeneratorUI = {
 
 .{{block}}__content {
   font-family: var(--wp--preset--font-family--brand-body);
-  color: var(--wp--preset--color--neutral-600);
+  color: var(--color-neutral-600);
 }
 
 .dark .{{block}}__content {
-  color: var(--wp--preset--color--neutral-300);
+  color: var(--color-neutral-300);
 }`,
       jsxTemplate: `import React from 'react';
 import '@/styles/blocks/{{block}}.css';
@@ -135,12 +135,12 @@ export function {{Block}}Section() {
   padding: 0.125rem 0.5rem;
   border-radius: var(--wp--preset--border-radius--full);
   background: rgba(190, 0, 254, 0.08);
-  color: var(--wp--preset--color--neon-purple-text);
+  color: var(--color-accent-purple-text);
 }
 
 .dark .{{block}}__badge {
   background: rgba(190, 0, 254, 0.15);
-  color: var(--wp--preset--color--neon-purple);
+  color: var(--color-accent-purple);
 }
 
 .{{block}}__title {
@@ -155,11 +155,11 @@ export function {{Block}}Section() {
 .{{block}}__excerpt {
   font-family: var(--wp--preset--font-family--brand-body);
   font-size: var(--wp--preset--font-size--100);
-  color: var(--wp--preset--color--neutral-600);
+  color: var(--color-neutral-600);
 }
 
 .dark .{{block}}__excerpt {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-neutral-400);
 }`,
       jsxTemplate: `import React from 'react';
 import '@/styles/blocks/{{block}}.css';
@@ -269,25 +269,25 @@ export function {{Block}}Grid({ children }: {{Block}}Props) {
 
 .{{block}}__input:focus {
   outline: none;
-  border-color: var(--wp--preset--color--neon-pink);
+  border-color: var(--color-accent-pink);
   box-shadow: 0 0 0 3px rgba(255, 16, 240, 0.15);
 }
 
 .{{block}}__input--error {
-  border-color: var(--wp--preset--color--neon-red-text);
+  border-color: var(--color-neon-red-text);
 }
 
 .dark .{{block}}__input--error {
-  border-color: var(--wp--preset--color--neon-red);
+  border-color: var(--color-neon-red);
 }
 
 .{{block}}__error {
   font-size: var(--wp--preset--font-size--100);
-  color: var(--wp--preset--color--neon-red-text);
+  color: var(--color-neon-red-text);
 }
 
 .dark .{{block}}__error {
-  color: var(--wp--preset--color--neon-red);
+  color: var(--color-neon-red);
 }`,
       jsxTemplate: `import React from 'react';
 import '@/styles/blocks/{{block}}.css';
@@ -350,13 +350,13 @@ export function {{Block}}({ label, name, error, type = 'text' }: {{Block}}Props)
 }
 
 .{{block}}__pill:hover {
-  border-color: var(--wp--preset--color--neon-purple-text);
-  color: var(--wp--preset--color--neon-purple-text);
+  border-color: var(--color-accent-purple-text);
+  color: var(--color-accent-purple-text);
 }
 
 .dark .{{block}}__pill:hover {
-  border-color: var(--wp--preset--color--neon-purple);
-  color: var(--wp--preset--color--neon-purple);
+  border-color: var(--color-accent-purple);
+  color: var(--color-accent-purple);
 }
 
 .{{block}}__pill--active {
@@ -366,7 +366,7 @@ export function {{Block}}({ label, name, error, type = 'text' }: {{Block}}Props)
 }
 
 .{{block}}__pill:focus-visible {
-  outline: 2px solid var(--wp--preset--color--neon-pink);
+  outline: 2px solid var(--color-accent-pink);
   outline-offset: 2px;
 }`,
       jsxTemplate: `import React from 'react';
