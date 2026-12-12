@@ -17,7 +17,7 @@
 | **004** | Book Website Navigation | `004-book-website-make` | ✅ Complete | Released (v1.0.0) | 100% | Maintenance mode |
 | **005** | Reader Access | `005-reader-access` | 📋 Locked Decisions | Planning & Clarification | 65% | Feb 1–28: Research phase |
 | **007** | Book Distribution Pages | `007-book-distribution-pages` | 📋 Draft | Early Draft | 25% | Scope clarification |
-| **008** | CSS Migration & Page Design Alignment (Phase 2) | `008-css-migration-phase2` | ✅ Complete | Phase 1 Remediation Active | 95% | Complete Phase 1 hex replacements by Dec 12 |
+| **008** | CSS Migration & Page Design Alignment (Phase 2) | `008-css-migration-phase2` | ✅ Complete | Phase 1 Remediation Complete | 100% | Phase 2: RGB Opacity Variants (Jan 2027) |
 | **009** | Design Token Validation | `009-design-token-validation` | 📋 Specification | Specification Phase | 55% | Phase 1: Framework setup (Jan 15–20) |
 | **010** | CSS Token Modernization | `010-css-token-modernization` | ✅ Complete | Specification Phase | 100% | Monitor for phase updates |
 
@@ -34,7 +34,7 @@
 ### 📊 Current Work
 - **Spec 002:** Media Library evaluation (Jan 13–27, 2027)
 - **Spec 005:** Reader Access planning (Feb 1–28, 2027)
-- **Spec 008:** CSS hardcoded color audit remediation (Dec 12–15, 2026)
+- **Spec 008 Phase 1:** CSS hardcoded color remediation ✅ Complete (Dec 12, 2026)
 - **Spec 009:** Design token validation framework (Jan 15–20, 2027)
 
 ### 🔄 Dependencies & Parallelization
