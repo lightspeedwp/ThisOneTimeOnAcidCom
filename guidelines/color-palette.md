@@ -9,11 +9,11 @@
 ## Brand Palette
 
 **Neon Colors:**
-- Neon Pink: #FF006E
-- Neon Cyan: #00F5FF
-- Neon Yellow: #FFFF00
-- Neon Green: #39FF14
-- Neon Purple: #BC13FE
+- Neon Pink: `--color-neon-pink` (#FF006E)
+- Neon Cyan: `--color-neon-cyan` (#00F5FF)
+- Neon Yellow: `--color-neon-yellow` (#FFFF00)
+- Neon Green: `--color-neon-green` (#39FF14)
+- Neon Purple: `--color-neon-purple` (#BC13FE)
 
 ---
 

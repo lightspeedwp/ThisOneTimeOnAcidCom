@@ -349,31 +349,30 @@ For responsive spacing that scales with viewport:
 
 ---
 
-## Shadow Presets
+## Shadow Presets (Migrated to Design System v2.0)
 
-### Numeric Slug Scale (100-600)
+### New Token References
 
-WordPress box-shadow presets for elevation:
+Use the following v2.0 design tokens instead of old WordPress presets:
 
 ```css
---wp--preset--shadow--100: 0 1px 2px 0 rgb(0 0 0 / 0.06);
---wp--preset--shadow--200: 0 1px 3px 0 rgb(0 0 0 / 0.10), 0 1px 2px -1px rgb(0 0 0 / 0.10);
---wp--preset--shadow--300: 0 4px 6px -1px rgb(0 0 0 / 0.10), 0 2px 4px -2px rgb(0 0 0 / 0.10);
---wp--preset--shadow--400: 0 10px 15px -3px rgb(0 0 0 / 0.10), 0 4px 6px -4px rgb(0 0 0 / 0.10);
---wp--preset--shadow--500: 0 20px 25px -5px rgb(0 0 0 / 0.12), 0 10px 10px -5px rgb(0 0 0 / 0.08);
---wp--preset--shadow--600: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+/* Semantic shadow tokens - use these instead of wp--preset--shadow-- */
+--shadow-sm:  var(--shadow-sm);  /* 0 1px 2px 0 rgb(0 0 0 / 0.06) */
+--shadow-md:  var(--shadow-md);  /* 0 4px 6px -1px rgb(0 0 0 / 0.10) */
+--shadow-lg:  var(--shadow-lg);  /* 0 10px 15px -3px rgb(0 0 0 / 0.10) */
+--shadow-xl:  var(--shadow-xl);  /* 0 20px 25px -5px rgb(0 0 0 / 0.12) */
 ```txt
 
-### Intent Mapping
+### Legacy Mapping (for reference)
 
-| Slug | Label | Intent |
-|------|-------|--------|
-| 100 | Tiny | Subtle lift (chips, inputs) |
-| 200 | Base | Default cards |
-| 300 | Small | Raised cards, dropdowns |
-| 400 | Medium | Modals, sticky UI |
-| 500 | Large | High emphasis overlays |
-| 600 | X-Large | Hero overlays, "floating" elements |
+| Old Slug | New Token | Intent |
+|----------|-----------|--------|
+| 100 | --shadow-sm | Subtle lift (chips, inputs) |
+| 200 | --shadow-md | Default cards |
+| 300 | --shadow-md | Raised cards, dropdowns |
+| 400 | --shadow-lg | Modals, sticky UI |
+| 500 | --shadow-xl | High emphasis overlays |
+| 600 | --shadow-xl | Hero overlays, "floating" elements |
 
 ### Usage Examples
 

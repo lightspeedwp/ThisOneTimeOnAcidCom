@@ -112,9 +112,9 @@ textarea:focus-visible,
 select:focus-visible,
 [role="button"]:focus-visible,
 [tabindex]:focus-visible {
-  outline: 3px solid var(--wp--preset--color--neon-pink);
+  outline: 3px solid var(--color-neon-pink);  /* migrated from --wp--preset--color--neon-pink */
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgba(255, 16, 240, 0.15);
+  box-shadow: 0 0 0 4px var(--color-neon-pink) / 0.15;  /* rgba(255, 16, 240, 0.15) */
 }
 
 /* Dark mode focus states - brighter for better contrast */
@@ -125,10 +125,10 @@ select:focus-visible,
 .dark select:focus-visible,
 .dark [role="button"]:focus-visible,
 .dark [tabindex]:focus-visible {
-  outline: 3px solid var(--wp--preset--color--neon-pink);
+  outline: 3px solid var(--color-neon-pink);  /* migrated from --wp--preset--color--neon-pink */
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgba(255, 16, 240, 0.3),
-              0 0 15px rgba(255, 16, 240, 0.4);
+  box-shadow: 0 0 0 4px var(--color-neon-pink) / 0.3,  /* rgba(255, 16, 240, 0.3) */
+              0 0 15px var(--color-neon-pink) / 0.4;   /* rgba(255, 16, 240, 0.4) */
 }
 
 ```text

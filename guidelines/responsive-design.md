@@ -798,13 +798,13 @@ Desktop (1024px+):
   top: 0;
   z-index: 1000;
   background: white;
-  padding: var(--wp--preset--spacing--20);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: var(--spacing-md);  /* migrated from --wp--preset--spacing--20 */
+  box-shadow: var(--shadow-sm);  /* 0 2px 4px rgba(0, 0, 0, 0.1) */
 }
 
 @media (min-width: 640px) {
   .site-header {
-    padding: var(--wp--preset--spacing--30);
+    padding: var(--spacing-lg);  /* migrated from --wp--preset--spacing--30 */
   }
 }
 

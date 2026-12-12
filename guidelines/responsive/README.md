@@ -274,14 +274,14 @@ Enhance experiences for capable devices, don't degrade:
 
   .interactive-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--shadow-xl);  /* 0 20px 40px rgba(0, 0, 0, 0.15) */
   }
 }
 
 /* Enhanced for large screens */
 @media (min-width: 1024px) {
   .interactive-card {
-    padding: var(--wp--preset--spacing--60);
+    padding: var(--spacing-3xl);  /* migrated from --wp--preset--spacing--60 */
   }
 }
 
