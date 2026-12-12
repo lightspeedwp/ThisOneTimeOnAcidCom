@@ -184,7 +184,7 @@
 
 .resources-kit-card__item {
   padding: 6px 0;
-  border-bottom: 1px solid rgb(246 242 235 / 6%);
+  border-bottom: 1px solid var(--rgb-warm-cream-6);
   color: var(--color-gray-300);
   font-size: 0.88rem;
   line-height: 1.5;
@@ -262,7 +262,7 @@
   font-size: 0.85rem;
   line-height: 1.5;
   padding-top: var(--spacing--fluid-sm);
-  border-top: 1px solid rgb(246 242 235 / 6%);
+  border-top: 1px solid var(--rgb-warm-cream-6);
   margin-top: auto;
 }
 
@@ -302,7 +302,7 @@
   align-items: flex-start;
   gap: 12px;
   padding: var(--spacing--fluid-sm) 0;
-  border-bottom: 1px solid rgb(246 242 235 / 6%);
+  border-bottom: 1px solid var(--rgb-warm-cream-6);
   color: var(--color-gray-300);
   line-height: 1.6;
 }

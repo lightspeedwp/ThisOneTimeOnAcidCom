@@ -7,7 +7,7 @@
 /* --- Story Accent (Hot Pink — biographical content) --- */
 .color-story--border { border-color: var(--color-neon-pink-text); }
 .color-story--text { color: var(--color-neon-pink-text); }
-.color-story--bg { background-color: rgb(255 16 240 / 8%); }
+.color-story--bg { background-color: var(--rgb-accent-pink-8); }
 
 .dark .color-story--border { border-color: var(--color-neon-pink); }
 .dark .color-story--text { color: var(--color-neon-pink); }
@@ -16,7 +16,7 @@
 /* --- Tech Accent (Electric Green — technical content) --- */
 .color-tech--border { border-color: var(--color-neon-green-text); }
 .color-tech--text { color: var(--color-neon-green-text); }
-.color-tech--bg { background-color: rgb(57 255 20 / 8%); }
+.color-tech--bg { background-color: var(--rgb-accent-yellow-8); }
 
 .dark .color-tech--border { border-color: var(--color-neon-green); }
 .dark .color-tech--text { color: var(--color-neon-green); }
@@ -34,7 +34,7 @@
 /* --- Community Accent (Violet Purple — people/tribe content) --- */
 .color-community--border { border-color: var(--color-neon-purple-text); }
 .color-community--text { color: var(--color-neon-purple-text); }
-.color-community--bg { background-color: rgb(190 0 254 / 8%); }
+.color-community--bg { background-color: var(--rgb-accent-purple-8); }
 
 .dark .color-community--border { border-color: var(--color-neon-purple); }
 .dark .color-community--text { color: var(--color-neon-purple); }

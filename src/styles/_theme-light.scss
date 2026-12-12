@@ -28,7 +28,7 @@
   --color-accent-secondary-active: #{darken($color-accent-secondary, 20%)};
 
   // Background Colors — Light Backgrounds (8)
-  --color-bg-primary: #F5F5F5;
+  --color-bg-primary: var(--color-warm-cream);
   --color-bg-secondary: #EEEEEE;
   --color-bg-tertiary: #E8E8E8;
   --color-bg-elevated: #FFFFFF;
@@ -38,7 +38,7 @@
   --color-bg-active: #FAFAFA;
 
   // Text Colors — High Contrast on Light (8)
-  --color-text-primary: #1A1A1A;
+  --color-text-primary: var(--color-deepest-dark);
   --color-text-secondary: #333333;
   --color-text-tertiary: #666666;
   --color-text-muted: #999999;

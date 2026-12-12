@@ -415,8 +415,8 @@
   gap: var(--spacing--fluid-sm);
   padding: var(--spacing--fluid-lg);
   box-shadow:
-    0 var(--spacing-sm) 40px rgb(255 16 240 / 35%),
-    0 0 80px rgb(255 16 240 / 20%);
+    0 var(--spacing-sm) 40px var(--rgb-accent-pink-35),
+    0 0 80px var(--rgb-accent-pink-20);
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -424,8 +424,8 @@
 
 .dark .book-cover {
   box-shadow:
-    0 var(--spacing-sm) 40px rgb(255 16 240 / 35%),
-    0 0 80px rgb(255 16 240 / 20%);
+    0 var(--spacing-sm) 40px var(--rgb-accent-pink-35),
+    0 0 80px var(--rgb-accent-pink-20);
 }
 
 .book-cover__title {
@@ -461,8 +461,8 @@
   letter-spacing: 0.08em;
   padding: 0.25rem 0.75rem;
   border-radius: var(--radius-full);
-  background: rgb(11 11 16 / 25%);
-  color: rgb(246 242 235 / 90%);
+  background: var(--rgb-deepest-dark-25);
+  color: var(--rgb-warm-cream-90);
 }
 
 /* ── Book Chapter Previews (accent-driven) ── */
@@ -722,13 +722,13 @@
   flex-direction: column;
   gap: var(--spacing--fluid-sm);
   padding: var(--spacing--fluid-md);
-  border-left: 3px solid rgb(255 16 240 / 30%);
+  border-left: 3px solid var(--rgb-accent-pink-30);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   background: rgb(255 16 240 / 2%);
 }
 
 .dark .about-subpage__ebook-excerpt {
-  border-left-color: rgb(255 16 240 / 50%);
+  border-left-color: var(--rgb-accent-pink-50);
   background: rgb(255 16 240 / 4%);
 }
 

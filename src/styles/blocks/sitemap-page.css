@@ -64,7 +64,7 @@
   height: 120px;
   background: linear-gradient(
     180deg,
-    rgb(255 16 240 / 8%) 0%,
+    var(--rgb-accent-pink-8) 0%,
     transparent 100%
   );
   pointer-events: none;
@@ -74,7 +74,7 @@
 .dark .sitemap-page__hero::after {
   background: linear-gradient(
     180deg,
-    rgb(255 16 240 / 20%) 0%,
+    var(--rgb-accent-pink-20) 0%,
     var(--rgb-accent-yellow-10) 50%,
     transparent 100%
   );
@@ -112,7 +112,7 @@
   );
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 40px rgb(255 16 240 / 40%);
+  text-shadow: 0 0 40px var(--rgb-accent-pink-40);
 }
 
 .sitemap-page__desc {
@@ -159,9 +159,9 @@
 }
 
 .dark .sitemap-section__title {
-  border-bottom-color: rgb(255 16 240 / 30%);
+  border-bottom-color: var(--rgb-accent-pink-30);
   color: var(--color-neon-pink);
-  text-shadow: 0 0 20px rgb(255 16 240 / 50%);
+  text-shadow: 0 0 20px var(--rgb-accent-pink-50);
 }
 
 .sitemap-section__title svg {
@@ -245,25 +245,25 @@
   transition: all 0.3s ease;
   cursor: pointer;
   min-height: 200px;
-  box-shadow: 0 2px var(--spacing-sm) rgb(11 11 16 / 8%);
+  box-shadow: 0 2px var(--spacing-sm) var(--rgb-deepest-dark-8);
 }
 
 .dark .sitemap-book-card {
   background-color: var(--rgb-atomic-black-80);
-  border-color: rgb(255 16 240 / 30%);
-  box-shadow: 0 2px var(--spacing-sm) rgb(11 11 16 / 50%);
+  border-color: var(--rgb-accent-pink-30);
+  box-shadow: 0 2px var(--spacing-sm) var(--rgb-deepest-dark-50);
 }
 
 .sitemap-book-card:hover {
   transform: translateY(-var(--spacing-sm));
-  box-shadow: 0 12px var(--spacing-xl) rgb(11 11 16 / 15%);
+  box-shadow: 0 12px var(--spacing-xl) var(--rgb-deepest-dark-15);
 }
 
 .dark .sitemap-book-card:hover {
   background-color: var(--rgb-atomic-black-95);
   border-color: var(--color-neon-pink);
-  box-shadow: 0 12px var(--spacing-xl) rgb(11 11 16 / 60%),
-              0 0 40px rgb(255 16 240 / 40%),
+  box-shadow: 0 12px var(--spacing-xl) var(--rgb-deepest-dark-60),
+              0 0 40px var(--rgb-accent-pink-40),
               0 0 20px var(--rgb-accent-yellow-20);
 }
 
@@ -274,7 +274,7 @@
 }
 
 .dark .sitemap-book-card:focus-visible {
-  box-shadow: 0 12px var(--spacing-xl) rgb(11 11 16 / 60%),
+  box-shadow: 0 12px var(--spacing-xl) var(--rgb-deepest-dark-60),
               0 0 40px rgb(255 16 240 / 60%);
 }
 
@@ -291,10 +291,10 @@
 }
 
 .dark .sitemap-book-card__icon-wrapper {
-  border-color: rgb(255 16 240 / 50%);
+  border-color: var(--rgb-accent-pink-50);
   background: linear-gradient(
     135deg,
-    rgb(255 16 240 / 10%) 0%,
+    var(--rgb-accent-pink-10) 0%,
     var(--rgb-accent-yellow-5) 100%
   );
 }
@@ -308,7 +308,7 @@
   border-color: var(--color-neon-yellow);
   background: linear-gradient(
     135deg,
-    rgb(255 16 240 / 20%) 0%,
+    var(--rgb-accent-pink-20) 0%,
     var(--rgb-accent-yellow-20) 100%
   );
   box-shadow: 0 0 30px rgb(255 16 240 / 60%),

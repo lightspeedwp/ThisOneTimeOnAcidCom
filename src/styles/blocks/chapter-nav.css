@@ -60,7 +60,7 @@
 }
 
 .dark .chapter-nav__link:hover {
-  background-color: rgb(190 0 254 / 10%);
+  background-color: var(--rgb-accent-purple-10);
 }
 
 /* Active chapter */
@@ -71,7 +71,7 @@
 }
 
 .dark .chapter-nav__item--active .chapter-nav__link {
-  box-shadow: 0 0 var(--spacing-md) rgb(190 0 254 / 40%);
+  box-shadow: 0 0 var(--spacing-md) var(--rgb-accent-purple-40);
 }
 
 /* ==========================================================================
