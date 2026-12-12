@@ -10,7 +10,7 @@
  * - Chapter status filtering
  */
 
-import { EditionReader, Chapter, EditionManifest, ChapterVersion } from '../lib/reader-access/edition';
+import { EditionReader, Chapter, EditionManifest, ChapterVersion } from '../../netlify/lib/reader-access/edition';
 
 describe.skip('EditionReader — Edition Content Structure (RA-T047)', () => {
   describe('Chapter Metadata', () => {
