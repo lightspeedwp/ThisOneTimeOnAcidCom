@@ -28,7 +28,7 @@ Replace mock Typeform submissions and manual handlers with reliable Netlify Form
 
 ### Enquiry Types (Contact Form)
 
-```
+```text
 media, speaking, events, publisher, general
 ```
 
