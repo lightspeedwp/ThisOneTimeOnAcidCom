@@ -13,7 +13,7 @@
 |---|---|---|---|---|---|---|
 | **001** | Repository Governance & Agentic Workflows | `001-repo-governance-layout-and-agentic-workflows` | ✅ Complete | Released (v1.0.0) | 100% | Archive & monitor |
 | **002** | Media Library | `002-media-library` | 📋 Evaluation | Research & Provider Testing | 60% | Jan 13–27: 15-day evaluation |
-| **003** | Refactor Guidelines | `003-refactor-guidelines-phase-2b` | 📋 Active | Phase 2b: Token Alignment (Planning) | 50% | Day 1 execution (token file migration) |
+| **003** | Refactor Guidelines | `003-refactor-guidelines` | 📋 Active | Phase 2b: Token Alignment (Planning) | 50% | Day 1 execution (token file migration) |
 | **004** | Book Website Navigation | `004-book-website-make` | ✅ Complete | Released (v1.0.0) | 100% | Maintenance mode |
 | **005** | Reader Access | `005-reader-access` | 📋 Locked Decisions | Planning & Clarification | 65% | Feb 1–28: Research phase |
 | **007** | Book Distribution Pages | `007-book-distribution-pages` | 📋 Draft | Early Draft | 25% | Scope clarification |
