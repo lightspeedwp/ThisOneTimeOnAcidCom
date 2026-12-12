@@ -1,9 +1,9 @@
 # Specification Catalog & Status Matrix
 
-**Last Updated:** 2026-12-11  
+**Last Updated:** 2026-12-12  
 **Maintainer:** Ash Shaw (ashley@lightspeedwp.agency)  
 **Update Frequency:** Monthly (1st of month) + on status changes  
-**Total Canonical Specs:** 9 (consolidated from 24 folders, 15 archived)
+**Total Canonical Specs:** 10 (consolidated from 24 folders, 15 archived)
 
 ---
 
@@ -20,18 +20,21 @@
 | **008** | CSS Migration & Page Design Alignment (Phase 2) | `008-css-migration-phase2` | ✅ Complete | Phase 1 Remediation Active | 95% | Complete Phase 1 hex replacements by Dec 12 |
 | **009** | Design Token Validation | `009-design-token-validation` | 📋 Specification | Specification Phase | 55% | Phase 1: Framework setup (Jan 15–20) |
 | **010** | CSS Token Modernization | `010-css-token-modernization` | ✅ Complete | Specification Phase | 100% | Monitor for phase updates |
+| **016** | Netlify Forms Capture | `016-netlify-forms-capture` | ✅ Implementation Active | Phase 1: Module 3 (Page Integration) | 50% | Align Spec 007 & 016 form flows; begin page integration |
 
 ---
 
 ## 📋 Active Work Summary
 
 ### ✅ Recently Completed
+- **Spec 016:** Netlify Forms Capture (Phase 1 Modules 1–2 complete, PR #816 merged Dec 12, 2026)
 - **Spec 003:** Guidelines Token Alignment Phase 2b (47 files, 328 tokens migrated, Dec 12, 2026)
 - **Spec 004:** Book Website Navigation (v1.0.0, Dec 3, 2026)
 - **Spec 010:** CSS Token Modernization (all 5 phases complete)
 - **Spec 008:** CSS Migration Phase 2 (Tiers 1–3: 105/105 CSS files migrated; Phase 1 remediation in progress)
 
 ### 📊 Current Work
+- **Spec 016:** Form page integration (Spec 007/016 alignment Dec 12; begin page builds Dec 13+)
 - **Spec 002:** Media Library evaluation (Jan 13–27, 2027)
 - **Spec 005:** Reader Access planning (Feb 1–28, 2027)
 - **Spec 008:** CSS hardcoded color audit remediation (Dec 12–15, 2026)
