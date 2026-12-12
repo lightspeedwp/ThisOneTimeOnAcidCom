@@ -26,8 +26,8 @@ vi.mock('@netlify/blobs', () => ({
   }),
 }));
 
-import { storeRecoveryAttempt, getRecoveryAttempt, deleteRecoveryAttempt, updateRecoverySession } from '../lib/reader-access/store';
-import type { StoredRecoveryAttempt } from '../lib/reader-access/store';
+import { storeRecoveryAttempt, getRecoveryAttempt, deleteRecoveryAttempt, updateRecoverySession } from '../../netlify/lib/reader-access/store';
+import type { StoredRecoveryAttempt } from '../../netlify/lib/reader-access/store';
 
 describe('Recovery Contract Tests (RA-T048)', () => {
   const now = new Date();
