@@ -379,9 +379,13 @@
 
 - [ ] Verify no broken imports remain
   ```bash
-  grep -r "Cannot find module" tests/integration/ 2>&1 || echo "No import errors"
+  # Run the affected integration tests to catch import resolution errors
+  npm run test:unit -- tests/integration/reader-analytics.contract.test.ts --run
+  
+  # Or run all integration tests
+  npm run test:unit -- tests/integration/ --run
   ```
-  Result: ✅ No errors / ⚠️ Errors found (fix: _______)
+  Result: ✅ All imports resolved / ⚠️ Import errors (details: _______)
 
 #### Validation
 
@@ -389,7 +393,7 @@
   ```bash
   npm test
   ```
-  Result: 83/83 tests passing / ❌ Failures (details: _______)
+  Result: ✅ 1,566+ tests passing / ❌ Failures (details: _______)
 
 - [ ] Run contract tests explicitly
   ```bash

@@ -317,15 +317,32 @@ include: [
 
 **After Migration:**
 ```typescript
+// Node environment: Vitest contract tests & backend tests
 include: [
-  'tests/**/*.{test,spec}.ts',
-  'tests/**/*.{test,spec}.tsx',
-  'scripts/**/*.test.ts',
-  'netlify/functions/__tests__/*.test.ts'  // Only backend functions
+  '**/scripts/**/*.test.{ts,js}',
+  '**/tests/unit/**/*.test.{ts,js}',
+  '**/tests/integration/**/*.contract.test.ts',  // Netlify backend tests
+  '**/tests/integration/**/useAssetUpload.spec.ts'  // Integration test
+]
+exclude: [
+  'node_modules/**',
+  '**/tests/e2e/**',           // Playwright E2E tests
+  '**/tests/integration/**',   // Exclude all integration, then whitelist above
+]
+
+// JSDOM environment: Component & browser tests
+include: [
+  'src/**/*.test.tsx',
+  'tests/unit/**/*.test.tsx',
+  'tests/integration/**/useAssetUpload.spec.ts'  // Vitest integration tests only
+]
+exclude: [
+  'node_modules/**',
+  '**/tests/e2e/**',           // Playwright E2E tests
 ]
 ```
 
-**Benefit:** Cleaner configuration, eliminates source tree and legacy paths.
+**Benefit:** Separates Vitest unit/integration tests from Playwright E2E specs; cleanly excludes all browser tests from unit runners.
 
 #### Update CI/CD Pipelines (if needed)
 
@@ -386,16 +403,39 @@ git log --oneline -- tests/unit/components/ | head -5
 
 ### If Phase Fails Mid-Way
 
-**Option 1: Rollback Entire Phase**
+**Step 1: Identify Phase Commits**
 ```bash
-git reset --hard HEAD~1  # Undo last commit
-# Or if multiple commits: git revert HEAD~2..HEAD
+# View recent commits to find the phase's commits
+git log --oneline -20
+
+# Find the commit before this phase started (e.g., "Phase X complete" or specific migration commit)
+# Note the commit SHA that marks the start of this phase
+```
+
+**Option 1: Rollback Entire Phase (Preserving Prior Work)**
+```bash
+# Revert only the phase's commits (does not discard uncommitted work)
+git revert <start-commit>..<end-commit>
+
+# Example: If Phase 2 commits are abc1234..def5678
+git revert abc1234..def5678
 ```
 
 **Option 2: Selective Rollback**
 ```bash
+# Undo individual migrated files (preserves unrelated changes)
 git mv tests/integration/reader-analytics.contract.test.ts netlify/__tests__/reader-analytics.contract.test.ts
-# (reverse individual moves)
+# (reverse individual moves as needed)
+```
+
+**Option 3: If Uncommitted Work Exists**
+```bash
+# Save uncommitted changes first
+git stash
+
+# Then apply rollback option above
+# Then restore uncommitted work
+git stash pop
 ```
 
 ### Why Rollback Is Safe
