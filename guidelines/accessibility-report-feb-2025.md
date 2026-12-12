@@ -197,15 +197,15 @@ select:focus-visible,
 
 #0F0F0F */
 
---color-neon-green-text: #39FF14; /* Contrast ratio: 11.8:1 ✅ AAA
+--color-neon-green-text: --color-neon-green; /* Contrast ratio: 11.8:1 ✅ AAA
 */
---color-neon-pink-text: #FF10F0;     /* Contrast ratio: 8.2:1 ✅ AAA */
---color-neon-blue-text: #1F51FF;     /* Contrast ratio: 7.9:1 ✅ AAA */
---color-neon-yellow-text: #FFFF00; /* Contrast ratio: 12.3:1 ✅ AAA
+--color-neon-pink-text: --color-neon-pink;     /* Contrast ratio: 8.2:1 ✅ AAA */
+--color-neon-blue-text: --color-neon-blue;     /* Contrast ratio: 7.9:1 ✅ AAA */
+--color-neon-yellow-text: --color-neon-yellow; /* Contrast ratio: 12.3:1 ✅ AAA
 */
---color-neon-orange-text: #FF5F1F; /* Contrast ratio: 9.1:1 ✅ AAA
+--color-neon-orange-text: --color-neon-orange; /* Contrast ratio: 9.1:1 ✅ AAA
 */
---color-neon-purple-text: #BE00FE; /* Contrast ratio: 7.4:1 ✅ AAA
+--color-neon-purple-text: --color-neon-purple; /* Contrast ratio: 7.4:1 ✅ AAA
 */
 --color-neon-cyan-text: #00F7FF;     /* Contrast ratio: 10.6:1 ✅ AAA */
 
@@ -215,12 +215,12 @@ select:focus-visible,
 
 | Color | Hex | Contrast | WCAG Level |
 | ----- | --- | -------- | ---------- |
-| Neon Green | #39FF14 | 11.8:1 | ✅ AAA |
-| Neon Pink | #FF10F0 | 8.2:1 | ✅ AAA |
-| Neon Blue | #1F51FF | 7.9:1 | ✅ AAA |
-| Neon Yellow | #FFFF00 | 12.3:1 | ✅ AAA |
-| Neon Orange | #FF5F1F | 9.1:1 | ✅ AAA |
-| Neon Purple | #BE00FE | 7.4:1 | ✅ AAA |
+| Neon Green | --color-neon-green | 11.8:1 | ✅ AAA |
+| Neon Pink | --color-neon-pink | 8.2:1 | ✅ AAA |
+| Neon Blue | --color-neon-blue | 7.9:1 | ✅ AAA |
+| Neon Yellow | --color-neon-yellow | 12.3:1 | ✅ AAA |
+| Neon Orange | --color-neon-orange | 9.1:1 | ✅ AAA |
+| Neon Purple | --color-neon-purple | 7.4:1 | ✅ AAA |
 | Neon Cyan | #00F7FF | 10.6:1 | ✅ AAA |
 
 **Result:** All colors exceed WCAG AAA (7:1 minimum) in dark mode! 🎉
