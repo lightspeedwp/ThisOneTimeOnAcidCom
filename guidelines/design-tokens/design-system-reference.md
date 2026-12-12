@@ -45,14 +45,14 @@ These are the 8 foundational neon colors used throughout the site:
 
 | Color Name | Hex Code | CSS Variable | Description |
 |---|---|---|---|
-| **Neon Green** | `#39FF14` | `--wp--preset--color--neon-green` | Electric Lime — classic high-visibility glow |
-| **Neon Pink** | `#FF10F0` | `--wp--preset--color--neon-pink` | Hot pink with strong violet undertone |
-| **Neon Blue** | `#1F51FF` | `--wp--preset--color--neon-blue` | Vivid electric cerulean |
-| **Neon Yellow** | `#FFFF00` | `--wp--preset--color--neon-yellow` | Pure digital yellow (Laser Yellow) |
-| **Neon Orange** | `#FF5F1F` | `--wp--preset--color--neon-orange` | Bright punchy orange |
-| **Neon Purple** | `#BE00FE` | `--wp--preset--color--neon-purple` | Deep electric violet |
-| **Neon Cyan** | `#00F7FF` | `--wp--preset--color--neon-cyan` | Electric aqua |
-| **Neon Red** | `#FF3131` | `--wp--preset--color--neon-red` | Vibrant hot red |
+| **Neon Green** | `--color-neon-green` | `--color-neon-green` | Electric Lime — classic high-visibility glow |
+| **Neon Pink** | `--color-neon-pink` | `--color-neon-pink` | Hot pink with strong violet undertone |
+| **Neon Blue** | `--color-neon-blue` | `--color-neon-blue` | Vivid electric cerulean |
+| **Neon Yellow** | `--color-neon-yellow` | `--color-neon-yellow` | Pure digital yellow (Laser Yellow) |
+| **Neon Orange** | `--color-neon-orange` | `--color-neon-orange` | Bright punchy orange |
+| **Neon Purple** | `--color-neon-purple` | `--color-neon-purple` | Deep electric violet |
+| **Neon Cyan** | `#00F7FF` | `--color-neon-cyan` | Electric aqua |
+| **Neon Red** | `--color-neon-red` | `--color-neon-red` | Vibrant hot red |
 
 ---
 
@@ -68,7 +68,7 @@ Specialized neon variations for specific design needs:
 
 ### Neon Color Pairings
 
-#### Neon Green (`#39FF14`)
+#### Neon Green (`--color-neon-green`)
 
 **Best Paired With:**
 
@@ -86,7 +86,7 @@ Specialized neon variations for specific design needs:
 
 ---
 
-#### Neon Pink (`#FF10F0`)
+#### Neon Pink (`--color-neon-pink`)
 
 **Best Paired With:**
 
@@ -96,7 +96,7 @@ Specialized neon variations for specific design needs:
 
 ---
 
-#### Neon Blue (`#1F51FF`)
+#### Neon Blue (`--color-neon-blue`)
 
 **Best Paired With:**
 
@@ -106,7 +106,7 @@ Specialized neon variations for specific design needs:
 
 ---
 
-#### Neon Yellow (`#FFFF00`)
+#### Neon Yellow (`--color-neon-yellow`)
 
 **Usage Note:** Notoriously difficult on the eyes — requires dark, heavy
 backgrounds.
@@ -127,19 +127,19 @@ contexts and emotional impact.
 
 #### Palette 1: Cyberpunk Classic
 
-**Colors:** Pink `#FF10F0`, Blue `#1F51FF`
+**Colors:** Pink `--color-neon-pink`, Blue `--color-neon-blue`
 **Use Cases:** Hero sections, CTAs, high-energy landing pages
 **Mood:** Futuristic, tech-forward, electric
 
 #### Palette 2: Toxic Lime
 
-**Colors:** Neon Green `#39FF14`, Cyan `#00F7FF`
+**Colors:** Neon Green `--color-neon-green`, Cyan `#00F7FF`
 **Use Cases:** Fresh tech interfaces, environmental themes, energy
 **Mood:** High-energy, futuristic, clean
 
 #### Palette 3: Solar Flare
 
-**Colors:** Neon Orange `#FF5F1F`, Yellow `#FFFF00`
+**Colors:** Neon Orange `--color-neon-orange`, Yellow `--color-neon-yellow`
 **Use Cases:** High-visibility alerts, energetic branding, warnings
 **Mood:** Urgent, energetic, attention-grabbing
 
@@ -173,14 +173,14 @@ Marine Blue `#157FD1`
 
 #### Palette 8: Neon Gradient
 
-**Colors:** Laser Green `#39FF14`, Pure Lime Green `#88FF0C`, Spring Bud
-`#B0FF08`, Bright Yellowish-Green `#D7FF04`, Digital Yellow `#FFFF00`
+**Colors:** Laser Green `--color-neon-green`, Pure Lime Green `#88FF0C`, Spring Bud
+`#B0FF08`, Bright Yellowish-Green `#D7FF04`, Digital Yellow `--color-neon-yellow`
 **Use Cases:** Gradient backgrounds, smooth transitions
 **Mood:** Energetic, flowing, progressive
 
 #### Palette 9: DJ Of Love
 
-**Colors:** Red Hot `#F11501`, Yellow Sea `#FEA900`, Digital Yellow `#FFFF00`,
+**Colors:** Red Hot `#F11501`, Yellow Sea `#FEA900`, Digital Yellow `--color-neon-yellow`,
 Neon Green `#1AFF00`, Bright Magenta `#FF00CE`, Purple (Munsell) `#9F00D0`
 **Use Cases:** Music interfaces, DJ branding, nightlife
 **Mood:** Party, nightlife, electric
@@ -212,9 +212,9 @@ Lime `#94EC0E`, Sporty Pink `#FA0098`
 
 | Background | Hex Code | CSS Variable | Use Case |
 |---|---|---|---|
-| **Pure Black** | `#000000` | `--wp--preset--color--black` | Maximum contrast, OLED-friendly |
-| **Atomic Black** | `#0F0F0F` | `--wp--preset--color--atomic-black` | Primary dark background |
-| **Charcoal** | `#333333` | `--wp--preset--color--charcoal` | Secondary dark surfaces |
+| **Pure Black** | `#000000` | `--color-deepest-dark` | Maximum contrast, OLED-friendly |
+| **Atomic Black** | `#0F0F0F` | `--color-deepest-dark` | Primary dark background |
+| **Charcoal** | `#333333` | `--color-dark-purple` | Secondary dark surfaces |
 | **Neutral 900** | `#1A1A1A` | `--wp--preset--color--neutral-900` | Card backgrounds |
 
 ---
@@ -230,7 +230,7 @@ CTAs.
 
 ```css
 /* Vivid Magenta to Electric Blue */
-background: linear-gradient(135deg, #FF10F0 0%, #1F51FF 100%);
+background: linear-gradient(135deg, --color-neon-pink 0%, --color-neon-blue 100%);
 
 ```text
 
@@ -258,7 +258,7 @@ background: linear-gradient(135deg, #FF10F0 0%, #1F51FF 100%);
 
 ```css
 /* Laser Green to Electric Aqua */
-background: linear-gradient(to right, #39FF14 0%, #12FFF7 100%);
+background: linear-gradient(to right, --color-neon-green 0%, #12FFF7 100%);
 
 ```text
 
@@ -286,7 +286,7 @@ background: linear-gradient(to right, #39FF14 0%, #12FFF7 100%);
 
 ```css
 /* Electric Orange to Digital Yellow */
-background: linear-gradient(45deg, #FF5F1F 0%, #FFFF00 100%);
+background: linear-gradient(45deg, --color-neon-orange 0%, --color-neon-yellow 100%);
 
 ```text
 
@@ -350,7 +350,7 @@ Creates fluid, liquid motion.
 ```css
 .neon-glow-bg {
   /* Step 1: Define colors — make background 400% larger */
-  background: linear-gradient(-45deg, #FF10F0, #1F51FF, #00F7FF, #39FF14);
+  background: linear-gradient(-45deg, --color-neon-pink, --color-neon-blue, #00F7FF, --color-neon-green);
   background-size: 400% 400%;
 
   /* Step 2: Run animation */
@@ -396,17 +396,17 @@ Creates fluid, liquid motion.
 
 ```css
 .neon-card {
-  border: 2px solid #39FF14;
-  box-shadow: 0 0 10px #39FF14, inset 0 0 5px #39FF14;
+  border: 2px solid --color-neon-green;
+  box-shadow: 0 0 10px --color-neon-green, inset 0 0 5px --color-neon-green;
   animation: neonPulse 2s infinite alternate;
 }
 
 @keyframes neonPulse {
   from {
-    box-shadow: 0 0 10px #39FF14, 0 0 20px #39FF14;
+    box-shadow: 0 0 10px --color-neon-green, 0 0 20px --color-neon-green;
   }
   to {
-    box-shadow: 0 0 20px #39FF14, 0 0 40px #39FF14;
+    box-shadow: 0 0 20px --color-neon-green, 0 0 40px --color-neon-green;
   }
 }
 
@@ -418,7 +418,7 @@ Creates fluid, liquid motion.
 @media (prefers-reduced-motion: reduce) {
   .neon-card {
     animation: none;
-    box-shadow: 0 0 10px #39FF14, inset 0 0 5px #39FF14;
+    box-shadow: 0 0 10px --color-neon-green, inset 0 0 5px --color-neon-green;
   }
 }
 
@@ -672,12 +672,12 @@ context.
 
 ```css
 .component {
-  background: var(--wp--preset--color--atomic-black);
+  background: var(--color-deepest-dark);
   color: var(--wp--preset--color--neutral-100);
 }
 
 body.light-mode .component {
-  background: var(--wp--preset--color--white);
+  background: var(--color-warm-cream);
   color: var(--wp--preset--color--neutral-900);
 }
 
@@ -737,18 +737,18 @@ body.light-mode .component {
 
 ```css
 /* Core Neon Colors */
-var(--wp--preset--color--neon-green)
-var(--wp--preset--color--neon-pink)
-var(--wp--preset--color--neon-blue)
-var(--wp--preset--color--neon-yellow)
-var(--wp--preset--color--neon-orange)
-var(--wp--preset--color--neon-purple)
-var(--wp--preset--color--neon-cyan)
-var(--wp--preset--color--neon-red)
+var(--color-neon-green)
+var(--color-neon-pink)
+var(--color-neon-blue)
+var(--color-neon-yellow)
+var(--color-neon-orange)
+var(--color-neon-purple)
+var(--color-neon-cyan)
+var(--color-neon-red)
 
 /* Backgrounds */
-var(--wp--preset--color--atomic-black)
-var(--wp--preset--color--charcoal)
+var(--color-deepest-dark)
+var(--color-dark-purple)
 var(--wp--preset--color--neutral-900)
 
 /* Gradients */
