@@ -6,10 +6,10 @@ export var headingVariations = [
     className: "wp-block-heading",
     html: `<h1>The quick brown fox</h1>`,
     css: `h1.wp-block-heading {
-  font-family: var(--wp--preset--font-family--heading);
-  font-size: var(--wp--preset--font-size--x-large);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-x-large);
   line-height: 1.2;
-  margin-bottom: var(--wp--preset--spacing--40);
+  margin-bottom: var(--spacing-40);
 }`
   },
   {
@@ -19,10 +19,10 @@ export var headingVariations = [
     className: "wp-block-heading",
     html: `<h2>Jumps over the lazy dog</h2>`,
     css: `h2.wp-block-heading {
-  font-family: var(--wp--preset--font-family--heading);
-  font-size: var(--wp--preset--font-size--large);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-large);
   line-height: 1.3;
-  margin-bottom: var(--wp--preset--spacing--30);
+  margin-bottom: var(--spacing-30);
 }`
   },
   {
@@ -82,7 +82,7 @@ export var headingVariations = [
     className: "wp-block-heading is-style-brutalist",
     html: `<h1 class="wp-block-heading is-style-brutalist">ATTENTION</h1>`,
     css: `.wp-block-heading.is-style-brutalist {
-  font-family: var(--wp--preset--font-family--title);
+  font-family: var(--font-title);
   text-transform: uppercase;
   letter-spacing: -2px;
   line-height: 0.9;

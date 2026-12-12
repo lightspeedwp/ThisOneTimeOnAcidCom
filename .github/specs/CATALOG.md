@@ -13,7 +13,7 @@
 |---|---|---|---|---|---|---|
 | **001** | Repository Governance & Agentic Workflows | `001-repo-governance-layout-and-agentic-workflows` | ✅ Complete | Released (v1.0.0) | 100% | Archive & monitor |
 | **002** | Media Library | `002-media-library` | 📋 Evaluation | Research & Provider Testing | 60% | Jan 13–27: 15-day evaluation |
-| **003** | Refactor Guidelines | `003-refactor-guidelines` | 📋 Active | Phase 2 Implementation | 45% | Continue implementation |
+| **003** | Refactor Guidelines | `003-refactor-guidelines` | ✅ Complete | Phase 2b: Token Alignment (Complete, Dec 12) | 100% | Merged to main; monitoring phase |
 | **004** | Book Website Navigation | `004-book-website-make` | ✅ Complete | Released (v1.0.0) | 100% | Maintenance mode |
 | **005** | Reader Access | `005-reader-access` | 📋 Locked Decisions | Planning & Clarification | 65% | Feb 1–28: Research phase |
 | **007** | Book Distribution Pages | `007-book-distribution-pages` | 📋 Draft | Early Draft | 25% | Scope clarification |
@@ -26,6 +26,7 @@
 ## 📋 Active Work Summary
 
 ### ✅ Recently Completed
+- **Spec 003:** Guidelines Token Alignment Phase 2b (47 files, 328 tokens migrated, Dec 12, 2026)
 - **Spec 004:** Book Website Navigation (v1.0.0, Dec 3, 2026)
 - **Spec 010:** CSS Token Modernization (all 5 phases complete)
 - **Spec 008:** CSS Migration & Hardcoded Color Remediation (Phases 1-3: 1,098 instances replaced; PR #808 merged, Dec 12, 2026)

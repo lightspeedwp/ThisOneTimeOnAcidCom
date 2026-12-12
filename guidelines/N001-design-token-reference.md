@@ -85,11 +85,11 @@ This guide documents the canonical design tokens used throughout This One Time O
 ## Elevation & Shadows
 
 ```css
-/* Shadow scale for depth */
-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
-shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+/* Shadow scale for depth - use design tokens */
+shadow-sm: var(--shadow-sm);  /* 0 1px 2px rgba(0, 0, 0, 0.05) */
+shadow-md: var(--shadow-md);  /* 0 4px 6px rgba(0, 0, 0, 0.1) */
+shadow-lg: var(--shadow-lg);  /* 0 10px 15px rgba(0, 0, 0, 0.1) */
+shadow-xl: var(--shadow-xl);  /* 0 20px 25px rgba(0, 0, 0, 0.15) */
 ```typescript
 
 ---

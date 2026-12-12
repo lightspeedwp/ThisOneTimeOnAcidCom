@@ -3,11 +3,11 @@
 **Version:** 4.0.0
 **Last Updated:** January 2025
 
-WordPress-aligned section patterns for the This One Time On Acid.
+Section pattern guidelines for the This One Time On Acid.
 
 ## Purpose
 
-Define reusable section patterns following WordPress conventions with:
+Define reusable section patterns with:
 
 - Semantic HTML5 `<section>` elements
 - Consistent container patterns
@@ -21,7 +21,7 @@ Define reusable section patterns following WordPress conventions with:
 ## Section Architecture
 
 Sections are the **top-level layout containers** that organize page content into
-distinct semantic blocks, similar to WordPress block theme sections.
+distinct semantic blocks.
 
 ### Hierarchy
 
@@ -185,21 +185,6 @@ className="bg-black/50"
 </section>
 
 ```text
-
----
-
-## WordPress Block Theme Alignment
-
-### Core Blocks Equivalent
-
-| This One Time On Acid Section | WordPress Block | Purpose |
-| --------------- | --------------- | ------- |
-| `HeroSection` | `core/cover` | Hero with background image/gradient |
-| `FeaturedSection` | `core/query` | Post/portfolio grid display |
-| `WhySection` | `core/group` | Content group with heading |
-| `BlogPreviewSection` | `core/latest-posts` | Recent posts preview |
-| `ThreeColumnPortfolioSection` | `core/gallery` | Image gallery grid |
-| `FusionNailsSection` | `core/media-text` | Image + text combination |
 
 ---
 

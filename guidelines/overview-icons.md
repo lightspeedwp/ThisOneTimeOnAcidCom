@@ -317,8 +317,8 @@ import { Sparkles } from 'lucide-react';
   <Sparkles
     className="w-8 h-8"
     style={{
-      filter: 'drop-shadow(0 0 8px rgba(255, 102, 204, 0.5))',
-      background: 'linear-gradient(135deg, #FF66CC 0%, #9933FF 50%, #3399FF 100%)',
+      filter: `drop-shadow(0 0 8px var(--color-neon-pink) / 0.5)`,  /* rgba(255, 102, 204, 0.5) */
+      background: `linear-gradient(135deg, var(--color-neon-pink) 0%, var(--color-neon-purple) 50%, var(--color-neon-cyan) 100%)`,  /* decorative gradient */
       WebkitBackgroundClip: 'text',
       WebkitTextFillColor: 'transparent'
     }}

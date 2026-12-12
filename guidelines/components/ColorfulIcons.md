@@ -112,10 +112,10 @@ const sizeMap = {
 
 **Color Story:**
 
-- **Gold center** (#FFD700) - Precious/valuable nature
-- **Deep purple** (#4B0082) - Mystery and transformation
-- **Coral rays** (#FF6B6B → #4ECDC4) - Warmth and energy
-- **Blue-yellow rays** (#45B7D1 → #F9CA24) - Creativity
+- **Gold center** (--color-neon-yellow) - Precious/valuable nature
+- **Deep purple** (--color-neon-purple) - Mystery and transformation
+- **Coral rays** (--color-neon-red → --color-neon-cyan) - Warmth and energy
+- **Blue-yellow rays** (--color-neon-blue → --color-neon-yellow) - Creativity
 
 **Animation:**
 
@@ -170,9 +170,9 @@ const sizeMap = {
 
 **Color Story:**
 
-- **Warm pinks** (#FF69B4) - Love and passion
-- **Gold** (#FFD700) - Joy and celebration
-- **Rainbow palette** (#FF6B6B → #F7DC6F) - Unlimited creativity
+- **Warm pinks** (--color-neon-pink) - Love and passion
+- **Gold** (--color-neon-yellow) - Joy and celebration
+- **Rainbow palette** (--color-neon-red → --color-neon-yellow) - Unlimited creativity
 - **Paint drops** - Messy, authentic joy of creation
 
 **Animation:**
@@ -232,9 +232,9 @@ const sizeMap = {
 
 **Color Story:**
 
-- **Green spectrum** (#2E7D32 → #A5D6A7) - Growth, nature, life
-- **Yellow-orange bloom** (#FFD54F → #FF7043) - Achievement, enlightenment
-- **Brown roots** (#8D6E63) - Foundation and grounding
+- **Green spectrum** (--color-neon-green → --color-neon-green) - Growth, nature, life
+- **Yellow-orange bloom** (--color-neon-yellow → --color-neon-orange) - Achievement, enlightenment
+- **Brown roots** (warm-brown) - Foundation and grounding
 
 **Animation:**
 
@@ -501,7 +501,7 @@ function GrowthTimeline() {
 
 ```tsx
 // Uses native SVG <animate> element
-<circle cx="48" cy="16" r="2" fill="#FFD700" opacity="0.7">
+<circle cx="48" cy="16" r="2" fill="--color-neon-yellow" opacity="0.7">
   <animate
     attributeName="opacity"
     values="0.7;1;0.7"          // Start → Peak → End
@@ -552,21 +552,21 @@ function GrowthTimeline() {
 ```css
 /* Gradients */
 
-#shineGradient: #FFD700 → #4B0082        /* Gold to purple */
+#shineGradient: --color-neon-yellow → --color-neon-purple        /* Gold to purple */
 
-#rayGradient1: #FF6B6B → #4ECDC4          /* Coral to teal */
+#rayGradient1: --color-neon-red → --color-neon-cyan          /* Coral to teal */
 
-#rayGradient2: #45B7D1 → #F9CA24          /* Blue to yellow */
+#rayGradient2: --color-neon-blue → --color-neon-yellow          /* Blue to yellow */
 
 /* Sparkles */
 
-#FFD700 (Gold)
+--color-neon-yellow (Gold)
 
-#4ECDC4 (Teal)
+--color-neon-cyan (Teal)
 
-#FF6B6B (Coral)
+--color-neon-red (Coral)
 
-#45B7D1 (Blue)
+--color-neon-blue (Blue)
 
 ```text
 
@@ -577,26 +577,26 @@ function GrowthTimeline() {
 
 #paletteGradient
 
-  #FF6B6B → #4ECDC4 → #45B7D1 → #FFA07A → #98D8C8 → #F7DC6F
+  --color-neon-red → --color-neon-cyan → --color-neon-blue → --color-neon-orange → --color-neon-cyan → --color-neon-yellow
   (6-stop rainbow)
 
-#heartGradient: #FF69B4 → #FFD700        /* Hot pink to gold */
+#heartGradient: --color-neon-pink → --color-neon-yellow        /* Hot pink to gold */
 
-#brushGradient: #8B4513 → #CD853F → #DEB887  /* Wood tones */
+#brushGradient: warm-brown → warm-brown → warm-brown  /* Wood tones */
 
 /* Bristles (6 colors) */
 
-#E91E63 (Pink)
+--color-neon-pink (Pink)
 
-#9C27B0 (Purple)
+--color-neon-purple (Purple)
 
-#3F51B5 (Indigo)
+--color-neon-blue (Indigo)
 
-#2196F3 (Blue)
+--color-neon-blue (Blue)
 
-#00BCD4 (Cyan)
+--color-neon-cyan (Cyan)
 
-#4CAF50 (Green)
+--color-neon-green (Green)
 
 ```text
 
@@ -607,16 +607,16 @@ function GrowthTimeline() {
 
 #growthGradient
 
-  #2E7D32 → #43A047 → #66BB6A → #81C784 → #A5D6A7
+  --color-neon-green → --color-neon-green → --color-neon-green → --color-neon-green → --color-neon-green
   (5-stop green spectrum)
 
-#flowerGradient: #FFD54F → #FFA726 → #FF7043  /* Warm bloom */
+#flowerGradient: --color-neon-yellow → --color-neon-orange → --color-neon-orange  /* Warm bloom */
 
-#leafGradient: #4CAF50 → #2E7D32              /* Leaf shading */
+#leafGradient: --color-neon-green → --color-neon-green              /* Leaf shading */
 
 /* Roots */
 
-#8D6E63 (Brown)
+warm-brown (Brown)
 
 ```text
 

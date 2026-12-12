@@ -59,7 +59,7 @@
   font-weight: 400;
   font-size: var(--spacing-xl);
   letter-spacing: 0.4em;
-  fill: rgb(246 242 235 / 80%);
+  fill: var(--rgb-warm-cream-80);
 }
 
 /* Light mode overrides for text if needed, 

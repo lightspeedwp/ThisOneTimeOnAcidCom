@@ -38,7 +38,7 @@
   max-height: 75dvh;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   transform: translateY(100%);
-  box-shadow: 0 -var(--spacing-xs) var(--spacing-xl) rgb(11 11 16 / 15%);
+  box-shadow: 0 -var(--spacing-xs) var(--spacing-xl) var(--rgb-deepest-dark-15);
 }
 
 .dark .ebook-drawer {

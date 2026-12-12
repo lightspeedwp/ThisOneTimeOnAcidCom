@@ -270,40 +270,6 @@ export const neonStats: DevToolStatsConfig = {
  * Stats for Tools Category
  */
 
-export const tokensStats: DevToolStatsConfig = {
-  pageId: 'design-tokens-ref',
-  stats: [
-    {
-      id: 'total-tokens',
-      label: 'Design tokens',
-      value: 247,
-      icon: 'Cube',
-      description: 'Total design system tokens'
-    },
-    {
-      id: 'color-tokens',
-      label: 'Color tokens',
-      value: 89,
-      icon: 'Palette',
-      description: 'Color system variables'
-    },
-    {
-      id: 'spacing-tokens',
-      label: 'Spacing tokens',
-      value: 24,
-      icon: 'Grid',
-      description: 'Layout spacing scale'
-    },
-    {
-      id: 'typography-tokens',
-      label: 'Typography tokens',
-      value: 42,
-      icon: 'TextAa',
-      description: 'Font and text styles'
-    }
-  ]
-};
-
 export const iconsStats: DevToolStatsConfig = {
   pageId: 'icon-library',
   stats: [
@@ -994,7 +960,6 @@ export const devToolsStatsMap: Record<string, DevToolStatsConfig> = {
   'buttons-specimens': buttonsStats,
   'cards-specimens': cardsStats,
   'neon-specimens': neonStats,
-  'design-tokens-ref': tokensStats,
   'icon-library': iconsStats,
   'phosphor-icons': phosphorStats,
   'color-palettes': colorPalettesStats,

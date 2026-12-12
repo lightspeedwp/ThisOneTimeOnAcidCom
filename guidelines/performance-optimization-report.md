@@ -289,7 +289,7 @@ Update `/styles/globals.css`:
 ```css
 /* Remove static will-change */
 .animate-neon-pulse-green {
-  --glow-color: var(--wp--preset--color--neon-green);
+  --glow-color: var(--color-neon-green);
   animation: neonPulse 2s infinite alternate;
   /* will-change removed - only needed on interaction */
 }
@@ -324,7 +324,7 @@ Add mobile-specific optimizations:
 @media (prefers-reduced-data: reduce) {
   .animate-neon-glow-bg {
     animation: none;
-    background: var(--wp--preset--color--neon-purple);
+    background: var(--color-neon-purple);
   }
 }
 
