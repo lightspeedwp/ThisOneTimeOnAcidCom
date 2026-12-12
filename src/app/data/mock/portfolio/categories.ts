@@ -15,7 +15,7 @@ export const portfolioCategoryData: PortfolioCategoryData[] = [
     slug: 'festival',
     description: 'Vibrant festival artistry and celebration makeup from global psytrance events.',
     count: 0,
-    neonColor: 'var(--wp--preset--color--neon-green)',
+    neonColor: 'var(--color-neon-green)',
   },
   {
     id: 'UV Makeup',
@@ -23,7 +23,7 @@ export const portfolioCategoryData: PortfolioCategoryData[] = [
     slug: 'uv-blacklight',
     description: 'Electric nightlife artistry with UV-reactive paints designed for the trance floor.',
     count: 0,
-    neonColor: 'var(--wp--preset--color--neon-blue)',
+    neonColor: 'var(--color-neon-blue)',
   },
   {
     id: 'Swiss Festivals',
@@ -31,7 +31,7 @@ export const portfolioCategoryData: PortfolioCategoryData[] = [
     slug: 'swiss-festivals',
     description: 'Alpine festival experiences and mountain celebrations at Shankra and Reiserfieber.',
     count: 0,
-    neonColor: 'var(--wp--preset--color--neon-cyan)',
+    neonColor: 'var(--color-neon-cyan)',
   },
   {
     id: 'Fusion Nails',
@@ -39,7 +39,7 @@ export const portfolioCategoryData: PortfolioCategoryData[] = [
     slug: 'fusion-nails',
     description: 'Creative nail artistry with vibrant psychedelic designs and colour explosions.',
     count: 0,
-    neonColor: 'var(--wp--preset--color--neon-pink)',
+    neonColor: 'var(--color-accent-pink)',
   },
   {
     id: 'Thailand Adventures',
@@ -47,6 +47,6 @@ export const portfolioCategoryData: PortfolioCategoryData[] = [
     slug: 'thailand',
     description: 'Tropical festival experiences and cultural immersion across Southeast Asia.',
     count: 0,
-    neonColor: 'var(--wp--preset--color--neon-orange)',
+    neonColor: 'var(--color-neon-orange)',
   },
 ];

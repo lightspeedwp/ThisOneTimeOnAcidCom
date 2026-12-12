@@ -127,9 +127,9 @@ export const richTextSpecimens: Record<string, RichTextSpecimen> = {
             language: 'css',
             code: `.neon-glow {
   box-shadow:
-    0 0 10px var(--wp--preset--color--neon-green),
-    0 0 20px var(--wp--preset--color--neon-green),
-    0 0 30px var(--wp--preset--color--neon-pink);
+    0 0 10px var(--color-neon-green),
+    0 0 20px var(--color-neon-green),
+    0 0 30px var(--color-accent-pink);
   animation: pulse-glow 2s ease-in-out infinite;
 }`,
           },

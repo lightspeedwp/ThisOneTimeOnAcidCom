@@ -108,7 +108,7 @@ export const styleGuideContent = {
 export const neonColorSwatches = [
   {
     name: "Neon Green",
-    token: "--wp--preset--color--neon-green",
+    token: "--color-neon-green",
     hex: "#39FF14",
     textClass: "text-neon-green",
     contrastOnWhite: { ratio: "1.4:1", level: "Fail" },
@@ -116,7 +116,7 @@ export const neonColorSwatches = [
   },
   {
     name: "Neon Pink",
-    token: "--wp--preset--color--neon-pink",
+    token: "--color-accent-pink",
     hex: "#FF10F0",
     textClass: "text-neon-pink",
     contrastOnWhite: { ratio: "3.2:1", level: "AA Large" },
@@ -124,7 +124,7 @@ export const neonColorSwatches = [
   },
   {
     name: "Neon Blue",
-    token: "--wp--preset--color--neon-blue",
+    token: "--color-neon-blue",
     hex: "#1F51FF",
     textClass: "text-neon-blue",
     contrastOnWhite: { ratio: "5.5:1", level: "AA" },
@@ -132,7 +132,7 @@ export const neonColorSwatches = [
   },
   {
     name: "Neon Yellow",
-    token: "--wp--preset--color--neon-yellow",
+    token: "--color-accent-yellow",
     hex: "#FFFF00",
     textClass: "text-neon-yellow",
     contrastOnWhite: { ratio: "1.1:1", level: "Fail" },
@@ -140,7 +140,7 @@ export const neonColorSwatches = [
   },
   {
     name: "Neon Orange",
-    token: "--wp--preset--color--neon-orange",
+    token: "--color-neon-orange",
     hex: "#FF5F1F",
     textClass: "text-neon-orange",
     contrastOnWhite: { ratio: "2.6:1", level: "Fail" },
@@ -148,7 +148,7 @@ export const neonColorSwatches = [
   },
   {
     name: "Neon Purple",
-    token: "--wp--preset--color--neon-purple",
+    token: "--color-accent-purple",
     hex: "#BE00FE",
     textClass: "text-neon-purple",
     contrastOnWhite: { ratio: "4.2:1", level: "AA Large" },
@@ -156,7 +156,7 @@ export const neonColorSwatches = [
   },
   {
     name: "Neon Cyan",
-    token: "--wp--preset--color--neon-cyan",
+    token: "--color-neon-cyan",
     hex: "#00F7FF",
     textClass: "text-neon-cyan",
     contrastOnWhite: { ratio: "1.3:1", level: "Fail" },
@@ -164,7 +164,7 @@ export const neonColorSwatches = [
   },
   {
     name: "Neon Red",
-    token: "--wp--preset--color--neon-red",
+    token: "--color-neon-red",
     hex: "#FF3131",
     textClass: "text-neon-red",
     contrastOnWhite: { ratio: "3.9:1", level: "AA Large" },
@@ -174,16 +174,16 @@ export const neonColorSwatches = [
 
 /** Neutral ramp swatches */
 export const neutralSwatches = [
-  { name: "Neutral 50", token: "--wp--preset--color--neutral-50", hex: "#f9fafb" },
-  { name: "Neutral 100", token: "--wp--preset--color--neutral-100", hex: "#f3f4f6" },
-  { name: "Neutral 200", token: "--wp--preset--color--neutral-200", hex: "#e5e7eb" },
-  { name: "Neutral 300", token: "--wp--preset--color--neutral-300", hex: "#d1d5db" },
-  { name: "Neutral 400", token: "--wp--preset--color--neutral-400", hex: "#9ca3af" },
-  { name: "Neutral 500", token: "--wp--preset--color--neutral-500", hex: "#6b7280" },
-  { name: "Neutral 600", token: "--wp--preset--color--neutral-600", hex: "#4b5563" },
-  { name: "Neutral 700", token: "--wp--preset--color--neutral-700", hex: "#374151" },
-  { name: "Neutral 800", token: "--wp--preset--color--neutral-800", hex: "#1f2937" },
-  { name: "Neutral 900", token: "--wp--preset--color--neutral-900", hex: "#111827" },
+  { name: "Neutral 50", token: "--color-neutral-50", hex: "#f9fafb" },
+  { name: "Neutral 100", token: "--color-neutral-100", hex: "#f3f4f6" },
+  { name: "Neutral 200", token: "--color-neutral-200", hex: "#e5e7eb" },
+  { name: "Neutral 300", token: "--color-neutral-300", hex: "#d1d5db" },
+  { name: "Neutral 400", token: "--color-neutral-400", hex: "#9ca3af" },
+  { name: "Neutral 500", token: "--color-neutral-500", hex: "#6b7280" },
+  { name: "Neutral 600", token: "--color-neutral-600", hex: "#4b5563" },
+  { name: "Neutral 700", token: "--color-neutral-700", hex: "#374151" },
+  { name: "Neutral 800", token: "--color-neutral-800", hex: "#1f2937" },
+  { name: "Neutral 900", token: "--color-neutral-900", hex: "#111827" },
   { name: "Atomic Black", token: "--wp--preset--color--atomic-black", hex: "#0F0F0F" },
 ];
 
@@ -275,11 +275,11 @@ export const buttonSizes = [
 export const spacingTokens = [
   { name: "Fluid XS", token: "--wp--preset--spacing--fluid-xs", value: "clamp(0.5rem, 0.4rem + 0.5vw, 0.75rem)" },
   { name: "Fluid SM", token: "--wp--preset--spacing--fluid-sm", value: "clamp(0.75rem, 0.5rem + 1vw, 1.25rem)" },
-  { name: "Fluid MD", token: "--wp--preset--spacing--fluid-md", value: "clamp(1rem, 0.6rem + 2vw, 2rem)" },
-  { name: "Fluid LG", token: "--wp--preset--spacing--fluid-lg", value: "clamp(1.5rem, 1rem + 2.5vw, 3rem)" },
+  { name: "Fluid MD", token: "--spacing-md", value: "clamp(1rem, 0.6rem + 2vw, 2rem)" },
+  { name: "Fluid LG", token: "--spacing-lg", value: "clamp(1.5rem, 1rem + 2.5vw, 3rem)" },
   { name: "Fluid XL", token: "--wp--preset--spacing--fluid-xl", value: "clamp(2rem, 1.2rem + 4vw, 4rem)" },
   { name: "Fluid 2XL", token: "--wp--preset--spacing--fluid-2xl", value: "clamp(3rem, 1.5rem + 7.5vw, 6rem)" },
-  { name: "Section H", token: "--wp--preset--spacing--section-horizontal", value: "clamp(1.5rem, 1.35rem + 0.714vw, 2rem)" },
+  { name: "Section H", token: "--spacing-section-horizontal", value: "clamp(1.5rem, 1.35rem + 0.714vw, 2rem)" },
   { name: "Section V", token: "--wp--preset--spacing--section-vertical", value: "clamp(2rem, 0.5rem + 4vw, 5rem)" },
 ];
 
