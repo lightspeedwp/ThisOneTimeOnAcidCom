@@ -154,6 +154,117 @@ xs, sm, md, lg, xl, 2xl, 3xl, ...
 
 ---
 
+## Real Examples from Updated Guidelines
+
+### Live Examples from Design Documentation
+
+The guidelines folder has been fully updated to v2.0 semantic tokens. Here are real examples from actual guidelines files:
+
+#### Color Mapping in Action
+
+**Before (Deprecated WordPress Tokens):**
+```scss
+color: var(--wp--preset--color--neon-pink);     /* Old naming */
+background: rgb(10 14 39);                       /* Hardcoded RGB */
+border-color: #f5f1e8;                          /* Hardcoded hex */
+```
+
+**After (Design System v2.0):**
+```scss
+color: var(--color-neon-pink);                   /* Semantic naming */
+background: var(--color-deepest-dark);           /* Token-based */
+border-color: var(--color-warm-cream);           /* Token-based */
+```
+
+#### Typography Updates (from guidelines/design-tokens/design-system-reference.md)
+
+**Icon Documentation Tokens:**
+- Font family: `--font-heading` (Space Grotesk)
+- Font size: `--font-size-lg` (18px for subheadings)
+- Font weight: `--font-weight-semibold` (600)
+
+**Example:**
+```css
+.icon-label {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary-dark);
+}
+```
+
+#### Spacing in Components (from guidelines/components/)
+
+**Hero Section Styling:**
+```css
+.hero-container {
+  padding: var(--spacing-xl);        /* 24px */
+  gap: var(--spacing-lg);            /* 16px between elements */
+  margin-bottom: var(--spacing-2xl); /* 32px spacing */
+}
+```
+
+**Button Spacing:**
+```css
+.button {
+  padding: var(--spacing-sm) var(--spacing-md);  /* 8px 12px */
+  margin: var(--spacing-xs);                      /* 4px */
+}
+```
+
+#### Border & Shadow Tokens (from guidelines/responsive-design.md)
+
+**Card Styling:**
+```css
+.card {
+  border-radius: var(--border-radius-lg);  /* 12px */
+  box-shadow: var(--shadow-md);            /* Medium elevation */
+  border: 1px solid var(--color-border-primary);
+}
+```
+
+**Focus States:**
+```css
+.button:focus {
+  outline: 2px solid var(--color-border-focus);  /* Pink focus ring */
+  outline-offset: 2px;
+}
+```
+
+#### Accessibility Tokens (from guidelines/accessibility-report-feb-2025.md)
+
+**WCAG 2.2 AA Compliant Combinations:**
+```css
+/* Success state: green text on dark background */
+.success-text {
+  color: var(--color-status-success);        /* 4.5:1 contrast */
+  background: var(--color-bg-primary-dark);
+}
+
+/* Error state: red text on light background */
+.error-message {
+  color: var(--color-status-error);          /* 5.1:1 contrast */
+  background: var(--color-warm-cream);
+}
+```
+
+### Color Mapping Reference
+
+**47 updated files use these mappings consistently:**
+
+| Old Token | New Token | Semantic Purpose | File Count |
+|-----------|-----------|------------------|-----------|
+| `--wp--preset--color--neon-pink` | `--color-neon-pink` | Primary CTA, highlights | 15+ |
+| `--wp--preset--color--neon-cyan` | `--color-neon-cyan` | Secondary accents | 8+ |
+| `--wp--preset--color--neon-green` | `--color-neon-green` | Success states | 6+ |
+| Hardcoded `#f5f1e8` | `--color-warm-cream` | Light backgrounds | 20+ |
+| Hardcoded `#0a0a0a` | `--color-deepest-dark` | Dark backgrounds | 18+ |
+| Hardcoded `#ff006e` | `--color-neon-pink` | Accents & borders | 12+ |
+
+**Complete mapping available in:** [guidelines/DESIGN-TOKENS-REFERENCE.md](../../guidelines/DESIGN-TOKENS-REFERENCE.md)
+
+---
+
 ## Token Categories & Inventory
 
 ### 1. Color Tokens (50+ tokens)

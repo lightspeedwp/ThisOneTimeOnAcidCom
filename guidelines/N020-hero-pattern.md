@@ -33,7 +33,7 @@ The Hero section spans full viewport width with immersive imagery and clear valu
 | Element | Purpose | Dimensions |
 | ------- | ------- | ---------- |
 | Background Image | Immersive visual | Full viewport width × 60-80vh |
-| Overlay Gradient | Ensure text readability | RGBA(0,0,0,0.4) to RGBA(0,0,0,0.2) |
+| Overlay Gradient | Ensure text readability | `var(--color-deepest-dark) / 0.4` to `var(--color-deepest-dark) / 0.2` |
 | Heading | Main value proposition | 3.5rem (desktop) / 2rem (mobile) |
 | Subheading | Context/tagline | 1.5rem (desktop) / 1rem (mobile) |
 | CTA Buttons | Primary action | 2 max, clear hierarchy |
@@ -123,9 +123,10 @@ interface HeroProps {
 .hero__overlay {
   background: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.4) 0%,
-    rgba(0, 0, 0, 0.2) 100%
+    var(--color-deepest-dark) 0%,
+    var(--color-deepest-dark) 100%
   );
+  opacity: 0.4;  /* Use opacity for gradient control */
 }
 ```typescript
 
