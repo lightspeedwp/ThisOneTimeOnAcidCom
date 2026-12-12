@@ -266,7 +266,7 @@ Always use CSS variables for values that might change:
 
 /* Avoid hardcoding */
 .button {
-  background: #FF006E;
+  background: --color-neon-pink;
   padding: 16px 24px;
   font-size: 16px;
 }

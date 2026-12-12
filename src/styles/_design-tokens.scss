@@ -462,31 +462,8 @@
 */
 
 /* ═════════════════════════════════════════════════════════════════════════
-   BACKWARD COMPATIBILITY LAYER
-   Maps Spec 004 design tokens to existing WordPress/shadcn variables
+   SHADCN/UI COMPATIBILITY LAYER
    ═════════════════════════════════════════════════════════════════════════ */
-
-:root {
-  /* WordPress Color Aliases (backward compatibility) */
-  --wp--preset--color--atomic-black: var(--color-deepest-dark);
-  --wp--preset--color--dark-charcoal: var(--color-dark-purple);
-  --wp--preset--color--dark-panel: var(--color-lighter-dark);
-  --wp--preset--color--text-light: var(--color-warm-cream);
-  --wp--preset--color--text-muted: var(--color-warm-tan);
-  --wp--preset--color--text-fine: var(--color-warm-brown);
-  --wp--preset--color--neon-pink: var(--color-accent-pink);
-  --wp--preset--color--neon-yellow: var(--color-accent-yellow);
-  --wp--preset--color--uv-violet: var(--color-accent-purple);
-
-  /* WordPress Font Family Aliases (backward compatibility) */
-  --wp--preset--font-family--heading: var(--font-heading);
-  --wp--preset--font-family--body: var(--font-body);
-
-  /* Semantic color aliases */
-  --wp--preset--color--primary: var(--color-accent-pink);
-  --wp--preset--color--base: var(--color-deepest-dark);
-  --wp--preset--color--contrast: var(--color-warm-cream);
-}
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]),
