@@ -29,7 +29,7 @@ This document addresses all potential ambiguities and gaps identified in Specifi
 
 **Decision:** Treat each page's form submission as independent. No cross-page duplicate prevention.
 
-**Impact:** 
+**Impact:**
 - Low complexity (no session tracking needed)
 - Accurate source-route attribution
 - Potential for duplicate email submissions (acceptable—Netlify/manual handling)
