@@ -99,7 +99,7 @@ discomfort
  * Meets WCAG 2.2 Level AAA - Focus Visible (2.4.7)
  */
 :focus-visible {
-  outline: 3px solid var(--wp--preset--color--neon-pink);
+  outline: 3px solid var(--color-neon-pink);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -112,7 +112,7 @@ textarea:focus-visible,
 select:focus-visible,
 [role="button"]:focus-visible,
 [tabindex]:focus-visible {
-  outline: 3px solid var(--color-neon-pink);  /* migrated from --wp--preset--color--neon-pink */
+  outline: 3px solid var(--color-neon-pink);  /* migrated from --color-neon-pink */
   outline-offset: 2px;
   box-shadow: 0 0 0 4px var(--color-neon-pink) / 0.15;  /* rgba(255, 16, 240, 0.15) */
 }
@@ -125,7 +125,7 @@ select:focus-visible,
 .dark select:focus-visible,
 .dark [role="button"]:focus-visible,
 .dark [tabindex]:focus-visible {
-  outline: 3px solid var(--color-neon-pink);  /* migrated from --wp--preset--color--neon-pink */
+  outline: 3px solid var(--color-neon-pink);  /* migrated from --color-neon-pink */
   outline-offset: 2px;
   box-shadow: 0 0 0 4px var(--color-neon-pink) / 0.3,  /* rgba(255, 16, 240, 0.3) */
               0 0 15px var(--color-neon-pink) / 0.4;   /* rgba(255, 16, 240, 0.4) */
@@ -157,13 +157,13 @@ select:focus-visible,
 /* --- ACCESSIBLE TEXT COLORS (Light Mode) --- */
 /* Darker variants for readability on white backgrounds */
 /* WCAG 2.2 AA COMPLIANCE: Most colors meet 4.5:1+ contrast ratio (AA); only blue meets 7:1+ (AAA) */
---wp--preset--color--neon-green-text: #008f00;    /* Contrast ratio: 5.2:1 (AA) */
---wp--preset--color--neon-pink-text: #b300a4;     /* Contrast ratio: 5.8:1 (AA) */
---wp--preset--color--neon-blue-text: #002db3;     /* Contrast ratio: 8.9:1 (AAA) ✅ */
---wp--preset--color--neon-yellow-text: #8a8a00;   /* Contrast ratio: 4.6:1 (AA) */
---wp--preset--color--neon-orange-text: #cc4100;   /* Contrast ratio: 5.1:1 (AA) */
---wp--preset--color--neon-purple-text: #7800a1;   /* Contrast ratio: 6.4:1 (AA) */
---wp--preset--color--neon-cyan-text: #008f94;     /* Contrast ratio: 4.9:1 (AA) */
+--color-neon-green-text: #008f00;    /* Contrast ratio: 5.2:1 (AA) */
+--color-neon-pink-text: #b300a4;     /* Contrast ratio: 5.8:1 (AA) */
+--color-neon-blue-text: #002db3;     /* Contrast ratio: 8.9:1 (AAA) ✅ */
+--color-neon-yellow-text: #8a8a00;   /* Contrast ratio: 4.6:1 (AA) */
+--color-neon-orange-text: #cc4100;   /* Contrast ratio: 5.1:1 (AA) */
+--color-neon-purple-text: #7800a1;   /* Contrast ratio: 6.4:1 (AA) */
+--color-neon-cyan-text: #008f94;     /* Contrast ratio: 4.9:1 (AA) */
 
 ```text
 
@@ -197,17 +197,17 @@ select:focus-visible,
 
 #0F0F0F */
 
---wp--preset--color--neon-green-text: #39FF14; /* Contrast ratio: 11.8:1 ✅ AAA
+--color-neon-green-text: #39FF14; /* Contrast ratio: 11.8:1 ✅ AAA
 */
---wp--preset--color--neon-pink-text: #FF10F0;     /* Contrast ratio: 8.2:1 ✅ AAA */
---wp--preset--color--neon-blue-text: #1F51FF;     /* Contrast ratio: 7.9:1 ✅ AAA */
---wp--preset--color--neon-yellow-text: #FFFF00; /* Contrast ratio: 12.3:1 ✅ AAA
+--color-neon-pink-text: #FF10F0;     /* Contrast ratio: 8.2:1 ✅ AAA */
+--color-neon-blue-text: #1F51FF;     /* Contrast ratio: 7.9:1 ✅ AAA */
+--color-neon-yellow-text: #FFFF00; /* Contrast ratio: 12.3:1 ✅ AAA
 */
---wp--preset--color--neon-orange-text: #FF5F1F; /* Contrast ratio: 9.1:1 ✅ AAA
+--color-neon-orange-text: #FF5F1F; /* Contrast ratio: 9.1:1 ✅ AAA
 */
---wp--preset--color--neon-purple-text: #BE00FE; /* Contrast ratio: 7.4:1 ✅ AAA
+--color-neon-purple-text: #BE00FE; /* Contrast ratio: 7.4:1 ✅ AAA
 */
---wp--preset--color--neon-cyan-text: #00F7FF;     /* Contrast ratio: 10.6:1 ✅ AAA */
+--color-neon-cyan-text: #00F7FF;     /* Contrast ratio: 10.6:1 ✅ AAA */
 
 ```text
 
@@ -241,9 +241,9 @@ accessible variants
 **Before (❌ WRONG):**
 
 ```css
-.text-neon-pink { color: var(--wp--preset--color--neon-pink); }
-.text-neon-purple { color: var(--wp--preset--color--neon-purple); }
-.text-neon-cyan { color: var(--wp--preset--color--neon-blue); }
+.text-neon-pink { color: var(--color-neon-pink); }
+.text-neon-purple { color: var(--color-neon-purple); }
+.text-neon-cyan { color: var(--color-neon-blue); }
 
 ```text
 
@@ -252,18 +252,18 @@ accessible variants
 ```css
 /* ACCESSIBILITY: Use accessible text variants that auto-switch between
 light/dark modes */
-.section-card .text-neon-pink { color: var(--wp--preset--color--neon-pink-text);
+.section-card .text-neon-pink { color: var(--color-neon-pink-text);
 }
 .section-card .text-neon-purple { color:
-var(--wp--preset--color--neon-purple-text); }
-.section-card .text-neon-cyan { color: var(--wp--preset--color--neon-blue-text);
+var(--color-neon-purple-text); }
+.section-card .text-neon-cyan { color: var(--color-neon-blue-text);
 }
 .section-card .text-neon-green { color:
-var(--wp--preset--color--neon-green-text); }
+var(--color-neon-green-text); }
 .section-card .text-neon-yellow { color:
-var(--wp--preset--color--neon-yellow-text); }
+var(--color-neon-yellow-text); }
 .section-card .text-neon-orange { color:
-var(--wp--preset--color--neon-orange-text); }
+var(--color-neon-orange-text); }
 
 ```text
 
