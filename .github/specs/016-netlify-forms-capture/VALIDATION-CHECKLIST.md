@@ -193,7 +193,7 @@ Specification 016 has been validated against comprehensive quality criteria acro
 ### 2.3 Critical Path ✅
 
 **Critical Path Identified:**
-```
+```text
 Transport (T1.1) → Hooks (T1.2) → Components (T1.4–T1.5) → 
 Pages (T1.8–T1.12) → Pre-deployment QA (T1.18–T1.21) → Testing (T2.1–T2.3)
 ```

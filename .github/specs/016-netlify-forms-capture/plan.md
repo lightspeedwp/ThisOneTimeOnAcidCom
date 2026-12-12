@@ -58,7 +58,7 @@ This plan breaks Spec 016 into two implementation phases spanning 5 weeks, with 
 
 ## Critical Path & Dependencies
 
-```
+```text
 Phase 1:
 ┌─────────────────────────────────────────────────────────┐
 │ Day 1–3: Infrastructure (CRITICAL PATH)                 │

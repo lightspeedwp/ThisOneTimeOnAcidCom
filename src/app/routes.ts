@@ -35,6 +35,7 @@ var NewsletterThankYouPage = lazyPage(() => import("../pages/NewsletterThankYouP
 var ReadTheDraftPage    = lazyPage(() => import("../pages/ReadTheDraftPage"),                   "default");
 var ReadTheDraftThankYouPage = lazyPage(() => import("../pages/ReadTheDraftThankYouPage"),      "default");
 var WaitlistThankYouPage = lazyPage(() => import("../pages/WaitlistThankYouPage"),              "default");
+var ContactThankYouPage  = lazyPage(() => import("../pages/ContactThankYouPage"),               "default");
 var EbookPage           = lazyPage(() => import("../pages/EbookPage"),                          "default");
 
 var routeConfig = [
@@ -64,6 +65,7 @@ var routeConfig = [
       { path: "events",             Component: EventsPage, meta: { hidden: true, robots: "noindex, nofollow" } },
       { path: "speaking",           Component: SpeakingWorkshopsPage, meta: { hidden: true, robots: "noindex, nofollow" } },
       { path: "contact",            Component: ContactPage },
+      { path: "contact/thank-you",  Component: ContactThankYouPage },
       { path: "privacy",            Component: PrivacyPage },
       { path: "terms",              Component: TermsPage },
       { path: "media",              Component: MediaPressPage, meta: { hidden: true, robots: "noindex, nofollow" } },
