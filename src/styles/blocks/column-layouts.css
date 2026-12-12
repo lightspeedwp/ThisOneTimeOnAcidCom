@@ -146,7 +146,7 @@
 }
 
 .dark .layout-section-bg-default {
-  background-color: rgb(11 11 16 / 40%);
+  background-color: var(--rgb-deepest-dark-40);
 }
 
 .layout-decorative-bg {

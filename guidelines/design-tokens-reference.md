@@ -30,10 +30,10 @@ Comprehensive reference for all design tokens used throughout the project, inclu
 
 The primary brand palette consists of neon colors optimized for dark mode display:
 
-- **Neon Pink:** `#FF006E` (primary action, highlights)
-- **Neon Cyan:** `#00F5FF` (secondary, accents)
-- **Neon Yellow:** `#FFFF00` (warnings, critical attention)
-- **Neon Green:** `#39FF14` (success, positive states)
+- **Neon Pink:** `--color-neon-pink` (primary action, highlights)
+- **Neon Cyan:** `--color-neon-cyan` (secondary, accents)
+- **Neon Yellow:** `--color-neon-yellow` (warnings, critical attention)
+- **Neon Green:** `--color-neon-green` (success, positive states)
 - **Neon Purple:** `#BC13FE` (tertiary, special features)
 
 ### Neutral Palette
@@ -44,10 +44,10 @@ The primary brand palette consists of neon colors optimized for dark mode displa
 
 ### Semantic Colors
 
-- **Success:** `#39FF14` (form validation, confirmations)
-- **Error:** `#FF006E` (form errors, alerts)
-- **Warning:** `#FFFF00` (warnings, cautions)
-- **Info:** `#00F5FF` (informational content)
+- **Success:** `--color-neon-green` (form validation, confirmations)
+- **Error:** `--color-neon-pink` (form errors, alerts)
+- **Warning:** `--color-neon-yellow` (warnings, cautions)
+- **Info:** `--color-neon-cyan` (informational content)
 
 ### Dark Mode Palette
 
@@ -135,8 +135,8 @@ Design tokens are implemented as CSS custom properties in your theme:
 ```css
 :root {
   /* Colors */
-  --color-primary: #FF006E;
-  --color-secondary: #00F5FF;
+  --color-primary: --color-neon-pink;
+  --color-secondary: --color-neon-cyan;
 
   /* Spacing */
   --spacing-sm: 8px;

@@ -210,7 +210,7 @@ animate-pulse">
 ```tsx
 <SectionCard className="bg-white/80 dark:bg-purple-900/50 backdrop-blur-sm
 rounded-xl p-fluid-md border border-white/50 dark:border-purple-700 shadow-lg
-dark:shadow-[0*0*20px_rgba(168,85,247,0.3)] transition-all duration-300">
+dark:shadow-[0_0_20px_var(--color-neon-purple)_/_0.3] transition-all duration-300">
   <h3 className="text-gray-800 dark:text-purple-100">Glowing Dark Mode Card</h3>
 </SectionCard>
 

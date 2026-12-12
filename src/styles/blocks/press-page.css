@@ -131,7 +131,7 @@
 .press-contact {
     margin-top: var(--spacing--fluid-3xl);
     padding: var(--spacing--fluid-xl);
-    background: linear-gradient(135deg, rgb(255 0 128 / 10%) 0%, rgb(11 11 16 / 0%) 100%);
+    background: linear-gradient(135deg, rgb(255 0 128 / 10%) 0%, var(--rgb-deepest-dark-0) 100%);
     border-radius: var(--radius-xl);
     border: 1px solid var(--color-neon-pink);
     text-align: center;

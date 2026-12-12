@@ -5,11 +5,11 @@ export var paragraphVariations = [
     description: "Standard body text using Inter, optimized for long-form reading.",
     className: "wp-block-paragraph",
     css: `.wp-block-paragraph {
-  font-family: var(--wp--preset--font-family--body);
-  font-size: var(--wp--preset--font-size--normal);
+  font-family: var(--font-body);
+  font-size: var(--font-size-normal);
   line-height: 1.6;
   color: var(--color-text-primary);
-  margin-bottom: var(--wp--preset--spacing--30);
+  margin-bottom: var(--spacing-30);
 }`,
     html: `<p class="wp-block-paragraph">The stars in the bushveld are different from city stars. They're close and bright and they move — or you think they move, which amounts to the same thing when you're nineteen and the bass is making the ground vibrate under your bare feet.</p>`
   },
@@ -19,11 +19,11 @@ export var paragraphVariations = [
     description: "Larger introductory paragraph for articles and case studies.",
     className: "wp-block-paragraph is-style-lead",
     css: `.wp-block-paragraph.is-style-lead {
-  font-size: var(--wp--preset--font-size--large);
+  font-size: var(--font-size-large);
   line-height: 1.5;
   color: var(--color-text-primary);
   font-weight: 300;
-  margin-bottom: var(--wp--preset--spacing--40);
+  margin-bottom: var(--spacing-40);
 }`,
     html: `<p class="wp-block-paragraph is-style-lead">I’d bought the paints on a whim from a craft supply shop in Braamfontein. Six small pots of UV reactive body paint, a pack of cheap brushes, and a conviction that something interesting would happen if I brought them to the party.</p>`
   },
@@ -49,7 +49,7 @@ export var paragraphVariations = [
   line-height: 0.8;
   padding: 0.1em 0.1em 0 0;
   color: var(--color-neon-pink);
-  font-family: var(--wp--preset--font-family--heading);
+  font-family: var(--font-heading);
   font-weight: 700;
 }`,
     html: `<p class="wp-block-paragraph has-drop-cap">Something interesting happened. The dancefloor taught me about impermanence. Every piece I paint will be sweated off by sunrise. There's a Buddhist koan in there somewhere — art that exists to be destroyed by joy.</p>`
@@ -72,10 +72,10 @@ export var paragraphVariations = [
     className: "wp-block-paragraph is-style-bordered-callout",
     css: `.wp-block-paragraph.is-style-bordered-callout {
   border-left: 4px solid var(--color-neon-blue);
-  padding-left: var(--wp--preset--spacing--30);
+  padding-left: var(--spacing-30);
   background: rgba(31, 81, 255, 0.05);
-  padding-top: var(--wp--preset--spacing--20);
-  padding-bottom: var(--wp--preset--spacing--20);
+  padding-top: var(--spacing-20);
+  padding-bottom: var(--spacing-20);
 }`,
     html: `<p class="wp-block-paragraph is-style-bordered-callout">Note: Always test UV paints on a small patch of skin before full application.</p>`
   }

@@ -92,9 +92,9 @@ export const analyticsDashboardUI = {
 
   /** Mock device breakdown */
   devices: [
-    { device: 'Mobile', percentage: 58, color: 'var(--wp--preset--color--neon-pink)' },
-    { device: 'Desktop', percentage: 32, color: 'var(--wp--preset--color--neon-blue)' },
-    { device: 'Tablet', percentage: 10, color: 'var(--wp--preset--color--neon-cyan)' },
+    { device: 'Mobile', percentage: 58, color: 'var(--color-accent-pink)' },
+    { device: 'Desktop', percentage: 32, color: 'var(--color-neon-blue)' },
+    { device: 'Tablet', percentage: 10, color: 'var(--color-neon-cyan)' },
   ] as DeviceBreakdown[],
 
   /** Mock referral sources */
@@ -120,10 +120,10 @@ export const analyticsDashboardUI = {
 
   /** Content type distribution */
   contentTypeDistribution: [
-    { label: 'Portfolio', value: 26, color: 'var(--wp--preset--color--neon-green)' },
-    { label: 'Blog', value: 12, color: 'var(--wp--preset--color--neon-pink)' },
-    { label: 'Videos', value: 8, color: 'var(--wp--preset--color--neon-blue)' },
-    { label: 'Podcasts', value: 6, color: 'var(--wp--preset--color--neon-purple)' },
+    { label: 'Portfolio', value: 26, color: 'var(--color-neon-green)' },
+    { label: 'Blog', value: 12, color: 'var(--color-accent-pink)' },
+    { label: 'Videos', value: 8, color: 'var(--color-neon-blue)' },
+    { label: 'Podcasts', value: 6, color: 'var(--color-accent-purple)' },
   ],
 
   /** Section labels */

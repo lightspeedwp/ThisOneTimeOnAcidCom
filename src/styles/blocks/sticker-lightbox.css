@@ -11,7 +11,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgb(11 11 16 / 88%);
+  background: var(--rgb-deepest-dark-88);
   animation: sticker-lightbox-fadein 250ms ease forwards;
 }
 

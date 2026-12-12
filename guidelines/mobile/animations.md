@@ -44,7 +44,7 @@ Define animation standards with:
 
 .button:hover {
   transform: scale(1.05);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  box-shadow: var(--shadow-lg);  /* 0 10px 30px rgba(0,0,0,0.2) */
 }
 
 /* ✅ CORRECT - CSS for fade-in */

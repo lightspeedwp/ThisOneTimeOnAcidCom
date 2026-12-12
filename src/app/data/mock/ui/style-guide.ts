@@ -108,7 +108,7 @@ export const styleGuideContent = {
 export const neonColorSwatches = [
   {
     name: "Neon Green",
-    token: "--wp--preset--color--neon-green",
+    token: "--color-neon-green",
     hex: "#39FF14",
     textClass: "text-neon-green",
     contrastOnWhite: { ratio: "1.4:1", level: "Fail" },
@@ -116,7 +116,7 @@ export const neonColorSwatches = [
   },
   {
     name: "Neon Pink",
-    token: "--wp--preset--color--neon-pink",
+    token: "--color-accent-pink",
     hex: "#FF10F0",
     textClass: "text-neon-pink",
     contrastOnWhite: { ratio: "3.2:1", level: "AA Large" },
@@ -124,7 +124,7 @@ export const neonColorSwatches = [
   },
   {
     name: "Neon Blue",
-    token: "--wp--preset--color--neon-blue",
+    token: "--color-neon-blue",
     hex: "#1F51FF",
     textClass: "text-neon-blue",
     contrastOnWhite: { ratio: "5.5:1", level: "AA" },
@@ -132,7 +132,7 @@ export const neonColorSwatches = [
   },
   {
     name: "Neon Yellow",
-    token: "--wp--preset--color--neon-yellow",
+    token: "--color-accent-yellow",
     hex: "#FFFF00",
     textClass: "text-neon-yellow",
     contrastOnWhite: { ratio: "1.1:1", level: "Fail" },
@@ -140,7 +140,7 @@ export const neonColorSwatches = [
   },
   {
     name: "Neon Orange",
-    token: "--wp--preset--color--neon-orange",
+    token: "--color-neon-orange",
     hex: "#FF5F1F",
     textClass: "text-neon-orange",
     contrastOnWhite: { ratio: "2.6:1", level: "Fail" },
@@ -148,7 +148,7 @@ export const neonColorSwatches = [
   },
   {
     name: "Neon Purple",
-    token: "--wp--preset--color--neon-purple",
+    token: "--color-accent-purple",
     hex: "#BE00FE",
     textClass: "text-neon-purple",
     contrastOnWhite: { ratio: "4.2:1", level: "AA Large" },
@@ -156,7 +156,7 @@ export const neonColorSwatches = [
   },
   {
     name: "Neon Cyan",
-    token: "--wp--preset--color--neon-cyan",
+    token: "--color-neon-cyan",
     hex: "#00F7FF",
     textClass: "text-neon-cyan",
     contrastOnWhite: { ratio: "1.3:1", level: "Fail" },
@@ -164,7 +164,7 @@ export const neonColorSwatches = [
   },
   {
     name: "Neon Red",
-    token: "--wp--preset--color--neon-red",
+    token: "--color-neon-red",
     hex: "#FF3131",
     textClass: "text-neon-red",
     contrastOnWhite: { ratio: "3.9:1", level: "AA Large" },
@@ -174,42 +174,42 @@ export const neonColorSwatches = [
 
 /** Neutral ramp swatches */
 export const neutralSwatches = [
-  { name: "Neutral 50", token: "--wp--preset--color--neutral-50", hex: "#f9fafb" },
-  { name: "Neutral 100", token: "--wp--preset--color--neutral-100", hex: "#f3f4f6" },
-  { name: "Neutral 200", token: "--wp--preset--color--neutral-200", hex: "#e5e7eb" },
-  { name: "Neutral 300", token: "--wp--preset--color--neutral-300", hex: "#d1d5db" },
-  { name: "Neutral 400", token: "--wp--preset--color--neutral-400", hex: "#9ca3af" },
-  { name: "Neutral 500", token: "--wp--preset--color--neutral-500", hex: "#6b7280" },
-  { name: "Neutral 600", token: "--wp--preset--color--neutral-600", hex: "#4b5563" },
-  { name: "Neutral 700", token: "--wp--preset--color--neutral-700", hex: "#374151" },
-  { name: "Neutral 800", token: "--wp--preset--color--neutral-800", hex: "#1f2937" },
-  { name: "Neutral 900", token: "--wp--preset--color--neutral-900", hex: "#111827" },
-  { name: "Atomic Black", token: "--wp--preset--color--atomic-black", hex: "#0F0F0F" },
+  { name: "Neutral 50", token: "--color-neutral-50", hex: "#f9fafb" },
+  { name: "Neutral 100", token: "--color-neutral-100", hex: "#f3f4f6" },
+  { name: "Neutral 200", token: "--color-neutral-200", hex: "#e5e7eb" },
+  { name: "Neutral 300", token: "--color-neutral-300", hex: "#d1d5db" },
+  { name: "Neutral 400", token: "--color-neutral-400", hex: "#9ca3af" },
+  { name: "Neutral 500", token: "--color-neutral-500", hex: "#6b7280" },
+  { name: "Neutral 600", token: "--color-neutral-600", hex: "#4b5563" },
+  { name: "Neutral 700", token: "--color-neutral-700", hex: "#374151" },
+  { name: "Neutral 800", token: "--color-neutral-800", hex: "#1f2937" },
+  { name: "Neutral 900", token: "--color-neutral-900", hex: "#111827" },
+  { name: "Atomic Black", token: "--color-deepest-dark", hex: "#0F0F0F" },
 ];
 
 /** Gradient presets */
 export const gradientPresets = [
   {
     name: "Cyberpunk",
-    token: "--wp--preset--gradient--cyberpunk",
+    token: "--gradient-cyberpunk",
     css: "linear-gradient(135deg, #FF10F0 0%, #1F51FF 100%)",
     description: "Pink to Blue",
   },
   {
     name: "Toxic Lime",
-    token: "--wp--preset--gradient--toxic-lime",
+    token: "--gradient-toxic-lime",
     css: "linear-gradient(to right, #39FF14 0%, #12FFF7 100%)",
     description: "Green to Cyan",
   },
   {
     name: "Solar Flare",
-    token: "--wp--preset--gradient--solar-flare",
+    token: "--gradient-solar-flare",
     css: "linear-gradient(45deg, #FF5F1F 0%, #FFFF00 100%)",
     description: "Orange to Yellow",
   },
   {
     name: "Hyperpop",
-    token: "--wp--preset--gradient--hyperpop",
+    token: "--gradient-hyperpop",
     css: "linear-gradient(-45deg, #FF10F0, #1F51FF, #00F7FF, #39FF14)",
     description: "Animated Multi-colour",
   },
@@ -217,12 +217,12 @@ export const gradientPresets = [
 
 /** Typography scale entries */
 export const typographyScale = [
-  { label: "Hero H1", cssClass: "text-hero-h1", sample: "Ash Shaw", token: "--wp--preset--font-size--hero" },
-  { label: "Section H2", cssClass: "text-section-h2", sample: "Section Heading", token: "--wp--preset--font-size--section" },
-  { label: "Card H3", cssClass: "text-card-h3", sample: "Card Title", token: "--wp--preset--font-size--500" },
-  { label: "Card H4", cssClass: "text-card-h4", sample: "Sub Heading", token: "--wp--preset--font-size--400" },
-  { label: "Body", cssClass: "text-body-p", sample: "Body text used for paragraphs and general content throughout the site.", token: "--wp--preset--font-size--200" },
-  { label: "Small", cssClass: "text-body-small-p", sample: "Small caption or metadata text.", token: "--wp--preset--font-size--100" },
+  { label: "Hero H1", cssClass: "text-hero-h1", sample: "Ash Shaw", token: "--font-heading-size-48" },
+  { label: "Section H2", cssClass: "text-section-h2", sample: "Section Heading", token: "--font-heading-size-32" },
+  { label: "Card H3", cssClass: "text-card-h3", sample: "Card Title", token: "--font-heading-size-24" },
+  { label: "Card H4", cssClass: "text-card-h4", sample: "Sub Heading", token: "--font-body-size-18" },
+  { label: "Body", cssClass: "text-body-p", sample: "Body text used for paragraphs and general content throughout the site.", token: "--font-body-size-16" },
+  { label: "Small", cssClass: "text-body-small-p", sample: "Small caption or metadata text.", token: "--font-body-size-14" },
 ];
 
 /** Font families */
@@ -231,21 +231,21 @@ export const fontFamilies = [
     name: "Righteous",
     usage: "Hero titles, brand name",
     cssClass: "font-title",
-    token: "--wp--preset--font-family--brand-title",
+    token: "--font-heading",
     sample: "Ash Shaw Makeup Artist",
   },
   {
     name: "Playfair Display",
     usage: "Section headings, card titles",
     cssClass: "font-heading",
-    token: "--wp--preset--font-family--brand-heading",
+    token: "--font-heading",
     sample: "Elegant Serif Headings",
   },
   {
     name: "Inter",
     usage: "Body text, UI elements, buttons",
     cssClass: "font-body",
-    token: "--wp--preset--font-family--brand-body",
+    token: "--font-body",
     sample: "Clean and readable body text for optimal user experience.",
   },
 ];
@@ -273,48 +273,48 @@ export const buttonSizes = [
 
 /** Spacing tokens */
 export const spacingTokens = [
-  { name: "Fluid XS", token: "--wp--preset--spacing--fluid-xs", value: "clamp(0.5rem, 0.4rem + 0.5vw, 0.75rem)" },
-  { name: "Fluid SM", token: "--wp--preset--spacing--fluid-sm", value: "clamp(0.75rem, 0.5rem + 1vw, 1.25rem)" },
-  { name: "Fluid MD", token: "--wp--preset--spacing--fluid-md", value: "clamp(1rem, 0.6rem + 2vw, 2rem)" },
-  { name: "Fluid LG", token: "--wp--preset--spacing--fluid-lg", value: "clamp(1.5rem, 1rem + 2.5vw, 3rem)" },
-  { name: "Fluid XL", token: "--wp--preset--spacing--fluid-xl", value: "clamp(2rem, 1.2rem + 4vw, 4rem)" },
-  { name: "Fluid 2XL", token: "--wp--preset--spacing--fluid-2xl", value: "clamp(3rem, 1.5rem + 7.5vw, 6rem)" },
-  { name: "Section H", token: "--wp--preset--spacing--section-horizontal", value: "clamp(1.5rem, 1.35rem + 0.714vw, 2rem)" },
-  { name: "Section V", token: "--wp--preset--spacing--section-vertical", value: "clamp(2rem, 0.5rem + 4vw, 5rem)" },
+  { name: "Fluid XS", token: "--spacing-xs", value: "4px" },
+  { name: "Fluid SM", token: "--spacing-sm", value: "8px" },
+  { name: "Fluid MD", token: "--spacing-md", value: "16px" },
+  { name: "Fluid LG", token: "--spacing-lg", value: "24px" },
+  { name: "Fluid XL", token: "--spacing-xl", value: "32px" },
+  { name: "Fluid 2XL", token: "--spacing-2xl", value: "48px" },
+  { name: "Section H", token: "--spacing-section-horizontal", value: "clamp(1.5rem, 1.35rem + 0.714vw, 2rem)" },
+  { name: "Section V", token: "--spacing-section-vertical", value: "clamp(2rem, 0.5rem + 4vw, 5rem)" },
 ];
 
 /** Border radius tokens */
 export const borderRadiusTokens = [
-  { name: "SM", token: "--wp--preset--border-radius--sm", value: "0.25rem" },
-  { name: "MD", token: "--wp--preset--border-radius--md", value: "0.5rem" },
-  { name: "LG", token: "--wp--preset--border-radius--lg", value: "1rem" },
-  { name: "XL", token: "--wp--preset--border-radius--xl", value: "1.5rem" },
-  { name: "2XL", token: "--wp--preset--border-radius--2xl", value: "2rem" },
-  { name: "Full", token: "--wp--preset--border-radius--full", value: "9999px" },
+  { name: "SM", token: "--border-radius-sm", value: "0.25rem" },
+  { name: "MD", token: "--border-radius-md", value: "0.5rem" },
+  { name: "LG", token: "--border-radius-lg", value: "1rem" },
+  { name: "XL", token: "--border-radius-xl", value: "1.5rem" },
+  { name: "2XL", token: "--border-radius-2xl", value: "2rem" },
+  { name: "Full", token: "--border-radius-full", value: "9999px" },
 ];
 
 /** Shadow tokens */
 export const shadowTokens = [
-  { name: "SM", token: "--wp--preset--shadow--sm", description: "Subtle depth for inline elements" },
-  { name: "MD", token: "--wp--preset--shadow--md", description: "Standard card/component elevation" },
-  { name: "LG", token: "--wp--preset--shadow--lg", description: "Prominent elevation for modals" },
-  { name: "XL", token: "--wp--preset--shadow--xl", description: "Hero-level depth" },
-  { name: "Card", token: "--wp--preset--shadow--card", description: "Default card elevation" },
-  { name: "Card Hover", token: "--wp--preset--shadow--card-hover", description: "Elevated card on hover" },
-  { name: "Focus Ring", token: "--wp--preset--shadow--focus-ring", description: "Interactive focus indicator" },
-  { name: "Focus Ring Strong", token: "--wp--preset--shadow--focus-ring-strong", description: "High-contrast focus ring" },
-  { name: "Focus Ring Pink", token: "--wp--preset--shadow--focus-ring-pink", description: "Neon pink focus ring" },
-  { name: "Neon SM", token: "--wp--preset--shadow--neon-sm", description: "Subtle neon glow" },
-  { name: "Neon MD", token: "--wp--preset--shadow--neon-md", description: "Medium neon glow" },
-  { name: "Neon LG", token: "--wp--preset--shadow--neon-lg", description: "Strong neon glow" },
-  { name: "Neon Pink", token: "--wp--preset--shadow--neon-pink", description: "Hot pink neon glow" },
-  { name: "Neon Purple", token: "--wp--preset--shadow--neon-purple", description: "Purple neon glow" },
-  { name: "Neon Purple Hover", token: "--wp--preset--shadow--neon-purple-hover", description: "Nav button hover glow" },
-  { name: "Neon Pink Dot", token: "--wp--preset--shadow--neon-pink-dot", description: "Carousel active dot glow" },
-  { name: "Neon Blue", token: "--wp--preset--shadow--neon-blue", description: "Cyan neon glow" },
-  { name: "Action Btn", token: "--wp--preset--shadow--action-btn", description: "Card action button base" },
-  { name: "Action Btn Hover", token: "--wp--preset--shadow--action-btn-hover", description: "Card action button hover" },
-  { name: "Action Btn Glow", token: "--wp--preset--shadow--action-btn-glow", description: "Card action button dark mode" },
+  { name: "SM", token: "--shadow-sm", description: "Subtle depth for inline elements" },
+  { name: "MD", token: "--shadow-md", description: "Standard card/component elevation" },
+  { name: "LG", token: "--shadow-lg", description: "Prominent elevation for modals" },
+  { name: "XL", token: "--shadow-xl", description: "Hero-level depth" },
+  { name: "Card", token: "--shadow-card", description: "Default card elevation" },
+  { name: "Card Hover", token: "--shadow-card-hover", description: "Elevated card on hover" },
+  { name: "Focus Ring", token: "--shadow-focus-ring", description: "Interactive focus indicator" },
+  { name: "Focus Ring Strong", token: "--shadow-focus-ring-strong", description: "High-contrast focus ring" },
+  { name: "Focus Ring Pink", token: "--shadow-focus-ring-pink", description: "Neon pink focus ring" },
+  { name: "Neon SM", token: "--shadow-neon-sm", description: "Subtle neon glow" },
+  { name: "Neon MD", token: "--shadow-neon-md", description: "Medium neon glow" },
+  { name: "Neon LG", token: "--shadow-neon-lg", description: "Strong neon glow" },
+  { name: "Neon Pink", token: "--shadow-neon-pink", description: "Hot pink neon glow" },
+  { name: "Neon Purple", token: "--shadow-neon-purple", description: "Purple neon glow" },
+  { name: "Neon Purple Hover", token: "--shadow-neon-purple-hover", description: "Nav button hover glow" },
+  { name: "Neon Pink Dot", token: "--shadow-neon-pink-dot", description: "Carousel active dot glow" },
+  { name: "Neon Blue", token: "--shadow-neon-blue", description: "Cyan neon glow" },
+  { name: "Action Btn", token: "--shadow-action-btn", description: "Card action button base" },
+  { name: "Action Btn Hover", token: "--shadow-action-btn-hover", description: "Card action button hover" },
+  { name: "Action Btn Glow", token: "--shadow-action-btn-glow", description: "Card action button dark mode" },
 ];
 
 /** Icon categories with their Phosphor icon names */

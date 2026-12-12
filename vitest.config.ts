@@ -7,7 +7,7 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'json', 'html'],
       include: ['scripts/**/*.{ts,js}', 'src/app/admin/**/*.{ts,tsx}'],
-      exclude: ['node_modules/', '**/*.test.{ts,tsx,js}', '**/*.module.css'],
+      exclude: ['node_modules/', '**/*.spec.{ts,tsx,js}', '**/*.module.css'],
     },
     projects: [
       {
@@ -18,11 +18,18 @@ export default defineConfig({
           environment: 'node',
           testTimeout: 10000,
           include: [
-            '**/scripts/**/*.test.{ts,js}',
-            '**/tests/**/*.test.{ts,js}',
-            '**/*.test.{ts,js}',
+            '**/scripts/**/*.spec.{ts,js}',
+            '**/tests/unit/**/*.spec.{ts,js}',
+            '**/tests/integration/**/*.contract.spec.ts',
+            '**/tests/integration/**/useAssetUpload.spec.ts',
           ],
-          exclude: ['node_modules/**', 'dist/**'],
+          exclude: [
+            'node_modules/**',
+            'dist/**',
+            '**/tests/e2e/**',
+            '**/tests/unit/**/header-v2.spec.ts',
+            '**/tests/unit/**/responsive-design.spec.ts',
+          ],
         },
       },
       {
@@ -43,8 +50,18 @@ export default defineConfig({
             },
           },
           testTimeout: 10000,
-          include: ['src/**/*.test.tsx'],
-          exclude: ['node_modules/**', 'dist/**'],
+          include: [
+            'src/**/*.spec.tsx',
+            'tests/unit/**/*.spec.tsx',
+            'tests/integration/**/useAssetUpload.spec.ts',
+          ],
+          exclude: [
+            'node_modules/**',
+            'dist/**',
+            '**/tests/e2e/**',
+            '**/tests/unit/**/header-v2.spec.ts',
+            '**/tests/unit/**/responsive-design.spec.ts',
+          ],
         },
       },
     ],

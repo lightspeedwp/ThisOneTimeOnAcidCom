@@ -18,7 +18,7 @@
   }
 
   .dark .palette-navigation {
-    border-right-color: rgb(246 242 235 / 15%);
+    border-right-color: var(--rgb-warm-cream-15);
   }
 
   .palette-navigation__inner {
@@ -91,7 +91,7 @@
 
   .dark .palette-navigation {
     background-color: var(--color--atomic-black);
-    border-bottom-color: rgb(246 242 235 / 15%);
+    border-bottom-color: var(--rgb-warm-cream-15);
   }
 
   .palette-navigation__inner {

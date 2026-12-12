@@ -39,19 +39,19 @@ export const snippetGeneratorUI = {
    ========================================================================== */
 
 .{{block}} {
-  padding: var(--wp--preset--spacing--fluid-lg) var(--wp--preset--spacing--section-horizontal);
+  padding: var(--spacing-lg) var(--spacing-section-horizontal);
 }
 
 .{{block}}__inner {
-  max-width: var(--wp--preset--layout--wide);
+  max-width: var(--layout-wide);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: var(--wp--preset--spacing--fluid-md);
+  gap: var(--spacing-md);
 }
 
 .{{block}}__title {
-  font-family: var(--wp--preset--font-family--brand-heading);
+  font-family: var(--font-brand-heading);
   color: var(--foreground);
 }
 
@@ -60,12 +60,12 @@ export const snippetGeneratorUI = {
 }
 
 .{{block}}__content {
-  font-family: var(--wp--preset--font-family--brand-body);
-  color: var(--wp--preset--color--neutral-600);
+  font-family: var(--font-brand-body);
+  color: var(--color-neutral-600);
 }
 
 .dark .{{block}}__content {
-  color: var(--wp--preset--color--neutral-300);
+  color: var(--color-neutral-300);
 }`,
       jsxTemplate: `import React from 'react';
 import '@/styles/blocks/{{block}}.css';
@@ -98,8 +98,8 @@ export function {{Block}}Section() {
   display: flex;
   flex-direction: column;
   border: 1px solid var(--border);
-  border-radius: var(--wp--preset--border-radius--md);
-  background: var(--wp--preset--color--base);
+  border-radius: var(--border-radius-md);
+  background: var(--color-base);
   overflow: hidden;
   transition: box-shadow 0.2s ease;
 }
@@ -110,7 +110,7 @@ export function {{Block}}Section() {
 }
 
 .{{block}}:hover {
-  box-shadow: var(--wp--preset--shadow--card-hover);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .{{block}}__image {
@@ -123,7 +123,7 @@ export function {{Block}}Section() {
   padding: var(--wp--preset--spacing--fluid-sm);
   display: flex;
   flex-direction: column;
-  gap: var(--wp--preset--spacing--fluid-xs);
+  gap: var(--spacing-fluid-xs);
 }
 
 .{{block}}__badge {
@@ -133,18 +133,18 @@ export function {{Block}}Section() {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   padding: 0.125rem 0.5rem;
-  border-radius: var(--wp--preset--border-radius--full);
+  border-radius: var(--border-radius-full);
   background: rgba(190, 0, 254, 0.08);
-  color: var(--wp--preset--color--neon-purple-text);
+  color: var(--color-accent-purple-text);
 }
 
 .dark .{{block}}__badge {
   background: rgba(190, 0, 254, 0.15);
-  color: var(--wp--preset--color--neon-purple);
+  color: var(--color-accent-purple);
 }
 
 .{{block}}__title {
-  font-family: var(--wp--preset--font-family--brand-heading);
+  font-family: var(--font-brand-heading);
   color: var(--foreground);
 }
 
@@ -153,13 +153,13 @@ export function {{Block}}Section() {
 }
 
 .{{block}}__excerpt {
-  font-family: var(--wp--preset--font-family--brand-body);
-  font-size: var(--wp--preset--font-size--100);
-  color: var(--wp--preset--color--neutral-600);
+  font-family: var(--font-brand-body);
+  font-size: var(--font-size-100);
+  color: var(--color-neutral-600);
 }
 
 .dark .{{block}}__excerpt {
-  color: var(--wp--preset--color--neutral-400);
+  color: var(--color-neutral-400);
 }`,
       jsxTemplate: `import React from 'react';
 import '@/styles/blocks/{{block}}.css';
@@ -196,7 +196,7 @@ export function {{Block}}Card({ image, badge, title, excerpt }: {{Block}}Props) 
 .{{block}} {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--wp--preset--spacing--fluid-sm);
+  gap: var(--spacing-fluid-sm);
 }
 
 @media (min-width: 768px) {
@@ -241,8 +241,8 @@ export function {{Block}}Grid({ children }: {{Block}}Props) {
 }
 
 .{{block}}__label {
-  font-family: var(--wp--preset--font-family--brand-body);
-  font-size: var(--wp--preset--font-size--100);
+  font-family: var(--font-brand-body);
+  font-size: var(--font-size-100);
   font-weight: 600;
   color: var(--foreground);
 }
@@ -254,10 +254,10 @@ export function {{Block}}Grid({ children }: {{Block}}Props) {
 .{{block}}__input {
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--border);
-  border-radius: var(--wp--preset--border-radius--sm);
-  font-family: var(--wp--preset--font-family--brand-body);
-  font-size: var(--wp--preset--font-size--200);
-  background: var(--wp--preset--color--base);
+  border-radius: var(--border-radius-sm);
+  font-family: var(--font-brand-body);
+  font-size: var(--font-size-200);
+  background: var(--color-base);
   color: var(--foreground);
 }
 
@@ -269,25 +269,25 @@ export function {{Block}}Grid({ children }: {{Block}}Props) {
 
 .{{block}}__input:focus {
   outline: none;
-  border-color: var(--wp--preset--color--neon-pink);
+  border-color: var(--color-accent-pink);
   box-shadow: 0 0 0 3px rgba(255, 16, 240, 0.15);
 }
 
 .{{block}}__input--error {
-  border-color: var(--wp--preset--color--neon-red-text);
+  border-color: var(--color-neon-red-text);
 }
 
 .dark .{{block}}__input--error {
-  border-color: var(--wp--preset--color--neon-red);
+  border-color: var(--color-neon-red);
 }
 
 .{{block}}__error {
-  font-size: var(--wp--preset--font-size--100);
-  color: var(--wp--preset--color--neon-red-text);
+  font-size: var(--font-size-100);
+  color: var(--color-neon-red-text);
 }
 
 .dark .{{block}}__error {
-  color: var(--wp--preset--color--neon-red);
+  color: var(--color-neon-red);
 }`,
       jsxTemplate: `import React from 'react';
 import '@/styles/blocks/{{block}}.css';
@@ -327,16 +327,16 @@ export function {{Block}}({ label, name, error, type = 'text' }: {{Block}}Props)
 
 .{{block}} {
   display: flex;
-  gap: var(--wp--preset--spacing--fluid-xs);
+  gap: var(--spacing-fluid-xs);
   flex-wrap: wrap;
 }
 
 .{{block}}__pill {
   padding: 0.375rem 1rem;
   border: 1px solid var(--border);
-  border-radius: var(--wp--preset--border-radius--full);
-  font-family: var(--wp--preset--font-family--brand-body);
-  font-size: var(--wp--preset--font-size--100);
+  border-radius: var(--border-radius-full);
+  font-family: var(--font-brand-body);
+  font-size: var(--font-size-100);
   font-weight: 600;
   background: transparent;
   color: var(--foreground);
@@ -350,23 +350,23 @@ export function {{Block}}({ label, name, error, type = 'text' }: {{Block}}Props)
 }
 
 .{{block}}__pill:hover {
-  border-color: var(--wp--preset--color--neon-purple-text);
-  color: var(--wp--preset--color--neon-purple-text);
+  border-color: var(--color-accent-purple-text);
+  color: var(--color-accent-purple-text);
 }
 
 .dark .{{block}}__pill:hover {
-  border-color: var(--wp--preset--color--neon-purple);
-  color: var(--wp--preset--color--neon-purple);
+  border-color: var(--color-accent-purple);
+  color: var(--color-accent-purple);
 }
 
 .{{block}}__pill--active {
-  background: var(--wp--preset--gradient--cyberpunk);
+  background: var(--gradient-cyberpunk);
   color: #fff;
   border-color: transparent;
 }
 
 .{{block}}__pill:focus-visible {
-  outline: 2px solid var(--wp--preset--color--neon-pink);
+  outline: 2px solid var(--color-accent-pink);
   outline-offset: 2px;
 }`,
       jsxTemplate: `import React from 'react';

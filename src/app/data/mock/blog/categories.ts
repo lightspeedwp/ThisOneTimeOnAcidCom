@@ -24,7 +24,7 @@ export const blogCategories: BlogCategory[] = [
     slug: 'makeup-tips',
     description: 'Expert tips and tricks for creating stunning makeup looks',
     count: 0,
-    color: 'var(--wp--preset--color--neon-pink)'
+    color: 'var(--color-accent-pink)'
   },
   {
     id: 'tutorials',
@@ -32,7 +32,7 @@ export const blogCategories: BlogCategory[] = [
     slug: 'tutorials',
     description: 'Step-by-step guides for mastering makeup techniques',
     count: 0,
-    color: 'var(--wp--preset--color--neon-purple)'
+    color: 'var(--color-accent-purple)'
   },
   {
     id: 'festival-tips',
@@ -40,7 +40,7 @@ export const blogCategories: BlogCategory[] = [
     slug: 'festival-tips',
     description: 'Everything you need for festival makeup success',
     count: 0,
-    color: 'var(--wp--preset--color--neon-orange)'
+    color: 'var(--color-neon-orange)'
   },
   {
     id: 'travel',
@@ -48,7 +48,7 @@ export const blogCategories: BlogCategory[] = [
     slug: 'travel',
     description: 'Adventures and experiences from Cape Town, Berlin, Koh Phangan, and beyond',
     count: 0,
-    color: 'var(--wp--preset--color--neon-cyan)'
+    color: 'var(--color-neon-cyan)'
   },
   {
     id: 'education',
@@ -56,7 +56,7 @@ export const blogCategories: BlogCategory[] = [
     slug: 'education',
     description: 'Learn the theory and science behind great makeup, WordPress, and AI workflows',
     count: 0,
-    color: 'var(--wp--preset--color--neon-blue)'
+    color: 'var(--color-neon-blue)'
   },
   {
     id: 'insights',
@@ -64,7 +64,7 @@ export const blogCategories: BlogCategory[] = [
     slug: 'insights',
     description: 'Personal reflections, ADHD perspectives, and lessons from the dancefloor',
     count: 0,
-    color: 'var(--wp--preset--color--neon-yellow)'
+    color: 'var(--color-accent-yellow)'
   },
   {
     id: 'festival',
@@ -72,7 +72,7 @@ export const blogCategories: BlogCategory[] = [
     slug: 'festival',
     description: 'Festival culture, dancefloor stories, and scene reflections',
     count: 0,
-    color: 'var(--wp--preset--color--neon-green)'
+    color: 'var(--color-neon-green)'
   },
   {
     id: 'sustainability',
@@ -80,7 +80,7 @@ export const blogCategories: BlogCategory[] = [
     slug: 'sustainability',
     description: 'Eco-friendly practices, responsible art, and environmental awareness',
     count: 0,
-    color: 'var(--wp--preset--color--neon-red)'
+    color: 'var(--color-neon-red)'
   },
 ];
 
