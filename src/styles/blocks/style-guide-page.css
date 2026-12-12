@@ -183,7 +183,7 @@
 
 .style-guide-page__color-swatch:hover {
   transform: translateY(-var(--spacing-xs));
-  box-shadow: 0 var(--spacing-sm) var(--spacing-lg) rgb(11 11 16 / 15%);
+  box-shadow: 0 var(--spacing-sm) var(--spacing-lg) var(--rgb-deepest-dark-15);
   border-color: var(--color-neon-pink);
 }
 

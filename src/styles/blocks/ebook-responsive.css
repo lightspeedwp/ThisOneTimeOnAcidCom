@@ -311,7 +311,7 @@
 }
 
 .ebook-reader__fullscreen-close:hover {
-  background: rgb(11 11 16 / 70%);
+  background: var(--rgb-deepest-dark-70);
   transform: scale(1.1);
 }
 

@@ -305,7 +305,7 @@
 }
 
 .dark .blog-preview__dot--inactive:hover {
-  background-color: rgb(246 242 235 / 40%);
+  background-color: var(--rgb-warm-cream-40);
 }
 
 /* CTA Button Container */

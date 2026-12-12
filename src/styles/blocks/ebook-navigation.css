@@ -202,7 +202,7 @@
   color: var(--color-gray-600);
   padding: 0.25rem 0.5rem;
   border-radius: var(--radius-small);
-  background: rgb(11 11 16 / 3%);
+  background: var(--rgb-deepest-dark-3);
   white-space: nowrap;
   margin-left: auto;
 }
