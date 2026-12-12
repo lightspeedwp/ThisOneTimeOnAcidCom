@@ -180,48 +180,42 @@ guidelines/components/{Footer, Pagination, ImageGallery, LoadingSpinner, ...}
 
 ## Decisions Required
 
-### **D1: Proceed Now or Defer?**
+### **✅ D1: Proceed Now or Defer? — LOCKED**
 
-| Option | Timeline | Rationale | Recommendation |
-|--------|----------|-----------|-----------------|
-| **Proceed immediately** | 3–4 days (this week) | High impact on guidelines quality; developers reference guidelines daily; prevents stale token propagation | ✅ **RECOMMENDED** |
-| **Defer to Q1 2027** | Jan 2027+ | Less urgent than other Q4 work; could batch with other documentation updates | Alternative (lower priority) |
+| Option | Timeline | Decision |
+|--------|----------|----------|
+| **Proceed immediately** | 3–4 days (this week) | ✅ **LOCKED — APPROVED** |
+| Defer to Q1 2027 | Jan 2027+ | — |
 
-**Decision needed:** Approve immediate start or defer?
-
----
-
-### **D2: Token Mapping Strategy**
-
-| Strategy | Approach | Example | Recommendation |
-|----------|----------|---------|-----------------|
-| **Visual Mapping** | Match closest v2.0 token by visual appearance | `#FF006E` → `--color-neon-pink` | ✅ **RECOMMENDED** |
-| **Semantic Mapping** | Choose purpose-based token from v2.0 | `#FF006E` → `--color-accent-primary` | Alternative (requires more judgment) |
-
-**Rationale for Visual Mapping:**
-- ✅ Deterministic (can be automated/verified)
-- ✅ Verifiable against color values
-- ✅ Faster execution (less subjectivity)
-- ✅ Can be semantically refined later if needed
-
-**Decision needed:** Confirm visual mapping as primary strategy?
+**Approval:** Proceed immediately starting today  
+**Rationale:** High impact on guidelines quality; prevents stale token propagation  
+**Locked:** 2026-12-12
 
 ---
 
-### **D3: Mapping Document Scope**
+### **✅ D2: Token Mapping Strategy — LOCKED**
 
-| Scope | Effort | Recommendation |
-|-------|--------|-----------------|
-| **Comprehensive (all 321 instances)** | +3–4 hrs | ✅ **RECOMMENDED** |
-| **High-impact examples only (~50 key mappings)** | +1–2 hrs | Alternative (less complete reference) |
+| Strategy | Approach | Decision |
+|----------|----------|----------|
+| **Visual Mapping** | Match closest v2.0 token by visual appearance (`#FF006E` → `--color-neon-pink`) | ✅ **LOCKED — APPROVED** |
+| Semantic Mapping | Choose purpose-based token (`#FF006E` → `--color-accent-primary`) | — |
 
-**Rationale for Comprehensive:**
-- ✅ Single source of truth for future migrations
-- ✅ Enables automated token replacement in other projects
-- ✅ Minimal additional effort (systematic mapping)
-- ✅ Prevents future "which token should I use?" questions
+**Approval:** Visual mapping (color-based, deterministic)  
+**Rationale:** Faster (saves 2–8 hours), verifiable, consistent, refinable later  
+**Locked:** 2026-12-12
 
-**Decision needed:** Approve comprehensive mapping scope?
+---
+
+### **✅ D3: Mapping Document Scope — LOCKED**
+
+| Scope | Effort | Decision |
+|-------|--------|----------|
+| **Comprehensive (all 321 instances)** | +3–4 hrs | ✅ **LOCKED — APPROVED** |
+| High-impact examples only (~50) | +1–2 hrs | — |
+
+**Approval:** Comprehensive mapping (all 321 instances)  
+**Rationale:** Single source of truth; minimal overhead; enables future automation  
+**Locked:** 2026-12-12
 
 ---
 
@@ -286,11 +280,14 @@ guidelines/components/{Footer, Pagination, ImageGallery, LoadingSpinner, ...}
 
 ## Specification Status
 
-**Current:** ⏳ **Planning (decisions pending)**
+**Current:** ✅ **READY FOR IMPLEMENTATION**
 
-**Approval Gate:** All three decisions (D1, D2, D3) must be confirmed before Phase 2b implementation begins.
+**All Decisions Locked:**
+- ✅ D1: Proceed immediately (approved 2026-12-12)
+- ✅ D2: Visual mapping strategy (approved 2026-12-12)
+- ✅ D3: Comprehensive mapping scope (approved 2026-12-12)
 
-**Next Step:** See [Decision Confirmation](#next-steps) below.
+**Next Step:** Begin implementation on feature branch `feat/spec-003-phase-2b-token-alignment`
 
 ---
 
