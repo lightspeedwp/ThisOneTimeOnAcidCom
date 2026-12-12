@@ -1,7 +1,7 @@
 # Project State Snapshot
 
-**Last updated:** 2026-12-11  
-**Updated by:** Chat closure after Spec 011 merge
+**Last updated:** 2026-12-12  
+**Updated by:** Chat closure after test infrastructure completion
 
 ---
 
@@ -12,7 +12,7 @@
 | **Latest release** | v1.0.0 (Spec 004) — Dec 3, 2026 |
 | **Current work** | Spec 008 Phase 1 hex remediation (ready to start) |
 | **Main branch** | Clean; all checks passing |
-| **Build status** | ✅ All tests passing (1690+ suite) |
+| **Build status** | ✅ All tests passing (1,566+ suite; test infrastructure complete) |
 | **Blockers** | None currently |
 
 ---
@@ -124,6 +124,34 @@
 | Specification Validation | ✅ Pass | Spec 011 merge | Markdown linting clean |
 | Drift Detection | ✅ Pass | Spec 011 merge | No config drift |
 | Vercel Deployment | ✅ Pass | Spec 011 merge | Staging deployment live |
+
+---
+
+## Test Infrastructure (Dec 12, 2026)
+
+✅ **Test Suite Standardization Complete**
+- **Status:** All 1,566+ tests passing across unit/integration/e2e
+- **Naming:** 100% standardized to .spec.ts (54 files renamed)
+- **Organization:** Centralized in tests/ (tests/unit/, tests/integration/, tests/e2e/)
+- **Config cleanup:** Vitest & Playwright configs simplified and deduplicated
+- **Import paths:** Fixed contract test imports (reader-*.contract.spec.ts)
+- **Quality gate:** No configuration drift; all CI checks passing
+
+**Work completed:**
+- PR #813 merged (test reorganization phases 1–3)
+- 54 .test.ts → .spec.ts renames (preserved git history with git mv)
+- Vitest coverage pattern updated (.spec.ts only)
+- Playwright testMatch simplified (single pattern)
+- Contract test import paths corrected (../../netlify/lib/reader-access/)
+- All 4 commits merged to main (commits 94d93013–f12f7a3e)
+
+**Commits to main:**
+1. `94d93013` - Test reorganization (Phase 1–3)
+2. `bcb9cb4d` - Standardize .spec.ts naming
+3. `6b5f0700` - Clean up Vitest & Playwright configs
+4. `f12f7a3e` - Fix contract test import paths
+
+**Impact:** Test infrastructure now clean and maintainable; supports all spec implementations going forward.
 
 ---
 
