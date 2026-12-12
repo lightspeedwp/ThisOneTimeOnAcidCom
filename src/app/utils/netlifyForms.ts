@@ -38,9 +38,12 @@ export async function submitNetlifyForm(
 
     // Convert to URLSearchParams (preserves encoding, multiline text, special chars)
     const params = new URLSearchParams();
-    for (const [key, value] of formData.entries()) {
-      // Handle multiple values for same key (arrays)
+    const entries = formData.entries();
+    let entry = entries.next();
+    while (!entry.done) {
+      const [key, value] = entry.value;
       params.append(key, String(value));
+      entry = entries.next();
     }
 
     // Add form-name as Netlify requires
@@ -60,8 +63,6 @@ export async function submitNetlifyForm(
         signal: controller.signal,
       });
 
-      clearTimeout(timeoutId);
-
       // Handle HTTP error responses
       if (!response.ok) {
         const errorMsg = `HTTP ${response.status}: ${response.statusText}`;
@@ -72,29 +73,10 @@ export async function submitNetlifyForm(
         };
       }
 
-      // Verify response is JSON (Netlify returns 200 OK with JSON)
-      const contentType = response.headers.get('content-type');
-      if (!contentType?.includes('application/json')) {
-        console.error(`Unexpected response type: ${contentType}`);
-        return {
-          success: false,
-          error: `Invalid server response. Please try again.`,
-        };
-      }
-
-      // Parse response
-      const responseData = await response.json();
-
-      // Check for Netlify success response
-      if (responseData && typeof responseData === 'object') {
-        return {
-          success: true,
-        };
-      }
-
+      // Netlify AJAX endpoint returns 200 for successful submissions,
+      // even with HTML body. Any response.ok is a successful submission.
       return {
-        success: false,
-        error: `Server returned unexpected response format.`,
+        success: true,
       };
     } finally {
       clearTimeout(timeoutId);

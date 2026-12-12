@@ -51,8 +51,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({
         {/* Hidden fields */}
         <NetlifyFormFields formName="contact" />
 
-        {/* Form fields */}
-        {state === 'idle' || state === 'error' ? (
+        {/* Form fields — stays mounted during pending to preserve field values on error */}
+        {state !== 'success' ? (
           <div className="form__fields">
             <div className="form__group">
               <label htmlFor="email-contact" className="form__label">

@@ -175,7 +175,7 @@ Line 3</textarea>
       expect(result.error).toContain('failed');
     });
 
-    it('handles non-JSON response', async () => {
+    it('treats HTML 200 response as success (Netlify standard)', async () => {
       const form = document.createElement('form');
       form.innerHTML = `<input type="text" name="test" value="value" />`;
 
@@ -187,11 +187,11 @@ Line 3</textarea>
 
       const result = await submitNetlifyForm(form, 'test');
 
-      expect(result.success).toBe(false);
-      expect(result.error).toContain('Invalid server response');
+      expect(result.success).toBe(true);
+      expect(result.error).toBeUndefined();
     });
 
-    it('handles unexpected response format', async () => {
+    it('treats any 200 response as success', async () => {
       const form = document.createElement('form');
       form.innerHTML = `<input type="text" name="test" value="value" />`;
 
@@ -203,8 +203,8 @@ Line 3</textarea>
 
       const result = await submitNetlifyForm(form, 'test');
 
-      expect(result.success).toBe(false);
-      expect(result.error).toContain('unexpected response format');
+      expect(result.success).toBe(true);
+      expect(result.error).toBeUndefined();
     });
 
     it('sets form-name in body', async () => {

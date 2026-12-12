@@ -75,8 +75,8 @@ export const NetlifyForm: React.FC<NetlifyFormProps> = ({
         {/* Hidden fields for Netlify form detection */}
         <NetlifyFormFields formName={formName} />
 
-        {/* Form content (email, name, etc.) */}
-        {state === 'idle' || state === 'error' ? (
+        {/* Form content (email, name, etc.) — stays mounted during pending to preserve field values on error */}
+        {state !== 'success' ? (
           <fieldset
             className="netlify-form__fieldset"
             disabled={state === 'pending'}
@@ -86,7 +86,7 @@ export const NetlifyForm: React.FC<NetlifyFormProps> = ({
         ) : null}
 
         {/* Submit button (disabled during pending state) */}
-        {state === 'idle' || state === 'error' ? (
+        {state !== 'success' ? (
           <button
             type="submit"
             className="netlify-form__button"

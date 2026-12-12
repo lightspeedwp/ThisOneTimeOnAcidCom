@@ -15,7 +15,7 @@
 **All Core Infrastructure Delivered:**
 - ✅ T1.1–T1.4: Shared infrastructure (transport, hook, config, fields)
 - ✅ T1.5–T1.7: Rendering pipeline (status component, styling, theme)
-- ✅ T1.8–T1.12: Page integration (5 routes, all forms live)
+- ⚠️ T1.8–T1.12: Page integration incomplete. Contact form components built but `/contact` route still uses mock `ContactPage.handleContact()`. DraftUnlockForm and WaitlistForm components ready but not routed to pages yet.
 - ✅ T1.13–T1.14: Netlify configuration (routes, form declarations)
 - ✅ T1.15–T1.21: Pre-deployment QA (accessibility, security, performance)
 

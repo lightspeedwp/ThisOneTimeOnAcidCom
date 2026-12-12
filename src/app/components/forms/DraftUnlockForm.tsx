@@ -50,8 +50,8 @@ export const DraftUnlockForm: React.FC<DraftUnlockFormProps> = ({
         {/* Hidden fields */}
         <NetlifyFormFields formName="draft-unlock" />
 
-        {/* Form fields (visible only during idle/error states) */}
-        {state === 'idle' || state === 'error' ? (
+        {/* Form fields — stays mounted during pending to preserve field values on error */}
+        {state !== 'success' ? (
           <div className="form__fields">
             <div className="form__group">
               <label htmlFor="email-draft-unlock" className="form__label">

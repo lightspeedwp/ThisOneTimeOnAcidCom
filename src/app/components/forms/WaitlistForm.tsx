@@ -50,8 +50,8 @@ export const WaitlistForm: React.FC<WaitlistFormProps> = ({
         {/* Hidden fields */}
         <NetlifyFormFields formName="waitlist" />
 
-        {/* Form fields */}
-        {state === 'idle' || state === 'error' ? (
+        {/* Form fields — stays mounted during pending to preserve field values on error */}
+        {state !== 'success' ? (
           <div className="form__fields">
             <div className="form__group">
               <label htmlFor="email-waitlist" className="form__label">
