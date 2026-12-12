@@ -178,17 +178,17 @@
      WordPress theme.json preset naming conventions
      ═══════════════════════════════════════════════ */
   
-  /* Color Aliases */
+  /* Color Aliases — backward compatibility for WordPress preset system */
   --wp--preset--color--atomic-black: var(--color-deepest-dark);
-  --wp--preset--color--dark-charcoal: #12121A;
-  --wp--preset--color--dark-panel: #171722;
+  --wp--preset--color--dark-charcoal: var(--color-dark-purple);
+  --wp--preset--color--dark-panel: var(--color-lighter-dark);
   --wp--preset--color--light-gray: #F0F0F0;
   --wp--preset--color--lighter-gray: #FAFAFA;
-  --wp--preset--color--neon-pink: var(--color-neon-purple);
-  --wp--preset--color--neon-yellow: #F4FF3C;
+  --wp--preset--color--neon-pink: var(--color-accent-pink);
+  --wp--preset--color--neon-yellow: var(--color-accent-yellow);
   --wp--preset--color--neon-blue: #1F51FF;
   --wp--preset--color--neon-magenta: #D4008C;
-  --wp--preset--color--uv-violet: #8A63FF;
+  --wp--preset--color--uv-violet: var(--color-accent-purple);
   --wp--preset--color--neon-green: var(--color-neon-green);
   --wp--preset--color--neon-cyan: #00F7FF;
   --wp--preset--color--neon-orange: #FF6B00;
@@ -245,7 +245,7 @@
   --wp--preset--color--contrast: var(--wp--preset--color--text-light);
 
   /* Neon aliases referenced by button.css & read-more-btn.css */
-  --wp--preset--color--neon-purple: var(--wp--preset--color--uv-violet);
+  --wp--preset--color--neon-purple: var(--color-accent-purple);
 
   /* ═══════════════════════════════════════════════
      Gray Color Scale (for UI elements)
