@@ -49,11 +49,15 @@ jobs:
       - name: Run specification audit
         id: audit
         run: |
+          # Ensure scripts are executable
+          chmod +x .specify/scripts/bash/*.sh
+
           set -o pipefail
           bash .specify/scripts/bash/audit-specs.sh 2>&1 | tee audit-output.txt
           audit_exit=${PIPESTATUS[0]}
           if [ "$audit_exit" -ne 0 ]; then
             echo "Specification audit failed with exit code $audit_exit" >&2
+            cat audit-output.txt >&2
             exit "$audit_exit"
           fi
 
@@ -61,7 +65,7 @@ jobs:
         id: catalog
         run: |
           set +e
-          bash .specify/scripts/bash/validate-catalog.sh
+          bash .specify/scripts/bash/validate-catalog.sh 2>&1 | tee catalog-output.txt
           exit_code=$?
           set -e
 
@@ -74,6 +78,7 @@ jobs:
             } >> "$GITHUB_OUTPUT"
           else
             echo "Validation failed with exit code $exit_code" >&2
+            cat catalog-output.txt >&2
             exit 1
           fi
 
