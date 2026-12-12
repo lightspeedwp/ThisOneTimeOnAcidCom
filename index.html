@@ -13,10 +13,44 @@
     </head>
 
     <body>
-      
+
       <div id="root"></div>
+
+      <!-- Netlify Forms: Hidden declarations for form detection (Spec 016) -->
+      <!-- These must be OUTSIDE React mount (#root) for Netlify to detect them -->
+
+      <!-- Draft Unlock Form: Routes /, /read-the-draft, /read-the-book -->
+      <form name="draft-unlock" method="POST" data-netlify="true" netlify-honeypot="netlify-honeypot" style="display: none;">
+        <input type="email" name="email" required />
+        <input type="hidden" name="source-route" />
+        <input type="hidden" name="netlify-honeypot" />
+      </form>
+
+      <!-- Waitlist Form: Route /waitlist -->
+      <form name="waitlist" method="POST" data-netlify="true" netlify-honeypot="netlify-honeypot" style="display: none;">
+        <input type="email" name="email" required />
+        <input type="hidden" name="source-route" value="/waitlist" />
+        <input type="hidden" name="netlify-honeypot" />
+      </form>
+
+      <!-- Contact Form: Route /contact -->
+      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="netlify-honeypot" style="display: none;">
+        <input type="email" name="email" required />
+        <input type="text" name="name" />
+        <select name="enquiryType" required>
+          <option value="media">Media</option>
+          <option value="speaking">Speaking</option>
+          <option value="events">Events</option>
+          <option value="publisher">Publisher</option>
+          <option value="general">General</option>
+        </select>
+        <textarea name="message" required></textarea>
+        <input type="hidden" name="source-route" value="/contact" />
+        <input type="hidden" name="netlify-honeypot" />
+      </form>
+
       <script type="module" src="/src/main.tsx"></script>
-      
+
     </body>
   </html>
   
