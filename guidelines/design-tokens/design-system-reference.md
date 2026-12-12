@@ -45,14 +45,14 @@ These are the 8 foundational neon colors used throughout the site:
 
 | Color Name | Hex Code | CSS Variable | Description |
 |---|---|---|---|
-| **Neon Green** | `#39FF14` | `--wp--preset--color--neon-green` | Electric Lime — classic high-visibility glow |
-| **Neon Pink** | `#FF10F0` | `--wp--preset--color--neon-pink` | Hot pink with strong violet undertone |
-| **Neon Blue** | `#1F51FF` | `--wp--preset--color--neon-blue` | Vivid electric cerulean |
-| **Neon Yellow** | `#FFFF00` | `--wp--preset--color--neon-yellow` | Pure digital yellow (Laser Yellow) |
-| **Neon Orange** | `#FF5F1F` | `--wp--preset--color--neon-orange` | Bright punchy orange |
-| **Neon Purple** | `#BE00FE` | `--wp--preset--color--neon-purple` | Deep electric violet |
-| **Neon Cyan** | `#00F7FF` | `--wp--preset--color--neon-cyan` | Electric aqua |
-| **Neon Red** | `#FF3131` | `--wp--preset--color--neon-red` | Vibrant hot red |
+| **Neon Green** | `#39FF14` | `--color-neon-green` | Electric Lime — classic high-visibility glow |
+| **Neon Pink** | `#FF10F0` | `--color-neon-pink` | Hot pink with strong violet undertone |
+| **Neon Blue** | `#1F51FF` | `--color-neon-blue` | Vivid electric cerulean |
+| **Neon Yellow** | `#FFFF00` | `--color-neon-yellow` | Pure digital yellow (Laser Yellow) |
+| **Neon Orange** | `#FF5F1F` | `--color-neon-orange` | Bright punchy orange |
+| **Neon Purple** | `#BE00FE` | `--color-neon-purple` | Deep electric violet |
+| **Neon Cyan** | `#00F7FF` | `--color-neon-cyan` | Electric aqua |
+| **Neon Red** | `#FF3131` | `--color-neon-red` | Vibrant hot red |
 
 ---
 
@@ -212,9 +212,9 @@ Lime `#94EC0E`, Sporty Pink `#FA0098`
 
 | Background | Hex Code | CSS Variable | Use Case |
 |---|---|---|---|
-| **Pure Black** | `#000000` | `--wp--preset--color--black` | Maximum contrast, OLED-friendly |
-| **Atomic Black** | `#0F0F0F` | `--wp--preset--color--atomic-black` | Primary dark background |
-| **Charcoal** | `#333333` | `--wp--preset--color--charcoal` | Secondary dark surfaces |
+| **Pure Black** | `#000000` | `--color-deepest-dark` | Maximum contrast, OLED-friendly |
+| **Atomic Black** | `#0F0F0F` | `--color-deepest-dark` | Primary dark background |
+| **Charcoal** | `#333333` | `--color-dark-purple` | Secondary dark surfaces |
 | **Neutral 900** | `#1A1A1A` | `--wp--preset--color--neutral-900` | Card backgrounds |
 
 ---
@@ -672,12 +672,12 @@ context.
 
 ```css
 .component {
-  background: var(--wp--preset--color--atomic-black);
+  background: var(--color-deepest-dark);
   color: var(--wp--preset--color--neutral-100);
 }
 
 body.light-mode .component {
-  background: var(--wp--preset--color--white);
+  background: var(--color-warm-cream);
   color: var(--wp--preset--color--neutral-900);
 }
 
@@ -737,18 +737,18 @@ body.light-mode .component {
 
 ```css
 /* Core Neon Colors */
-var(--wp--preset--color--neon-green)
-var(--wp--preset--color--neon-pink)
-var(--wp--preset--color--neon-blue)
-var(--wp--preset--color--neon-yellow)
-var(--wp--preset--color--neon-orange)
-var(--wp--preset--color--neon-purple)
-var(--wp--preset--color--neon-cyan)
-var(--wp--preset--color--neon-red)
+var(--color-neon-green)
+var(--color-neon-pink)
+var(--color-neon-blue)
+var(--color-neon-yellow)
+var(--color-neon-orange)
+var(--color-neon-purple)
+var(--color-neon-cyan)
+var(--color-neon-red)
 
 /* Backgrounds */
-var(--wp--preset--color--atomic-black)
-var(--wp--preset--color--charcoal)
+var(--color-deepest-dark)
+var(--color-dark-purple)
 var(--wp--preset--color--neutral-900)
 
 /* Gradients */
