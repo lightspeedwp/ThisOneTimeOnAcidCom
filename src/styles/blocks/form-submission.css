@@ -1,0 +1,402 @@
+/* ───────────────────────────────────────────────────────────────
+   FORM SUBMISSION STATUS COMPONENT STYLES
+   ────────────────────────────────────────────────────────────────
+
+   Design System: Spec 010 CSS Token Modernization
+   BEM Naming: .form-submission__element --modifier-name
+   Responsive: 320px (mobile), 768px (tablet), 1024px (desktop), 1366px (large)
+   Theme: Light/dark mode support via CSS custom properties
+   A11y: WCAG 2.2 AA/AAA, minimum 44×44px touch targets, 6:1 focus contrast
+*/
+
+/* ═══════════════════════════════════════════════════════════════
+   BASE COMPONENT STYLES
+   ═══════════════════════════════════════════════════════════════ */
+
+.form-submission {
+  margin: var(--spacing-md) 0;
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  transition: all var(--transition-speed-normal) var(--transition-timing-function);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   STATE: PENDING (LOADING)
+   ═══════════════════════════════════════════════════════════════ */
+
+.form-submission--state-pending {
+  background-color: var(--color-background-info);
+  border: 1px solid var(--color-border-info);
+  color: var(--color-text-primary);
+}
+
+.form-submission__loading {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.form-submission__spinner {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-border-light);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: form-submission-spin 1s linear infinite;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .form-submission__spinner {
+    animation: none;
+    border-top-color: var(--color-border-light);
+  }
+}
+
+@keyframes form-submission-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.form-submission__message {
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-primary);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   STATE: SUCCESS
+   ═══════════════════════════════════════════════════════════════ */
+
+.form-submission--state-success {
+  background-color: var(--color-background-success);
+  border: 1px solid var(--color-border-success);
+  color: var(--color-text-primary);
+}
+
+.form-submission__success {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+}
+
+.form-submission--state-success .form-submission__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border-radius: 50%;
+  background-color: var(--color-success);
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  flex-shrink: 0;
+}
+
+.form-submission--state-success .form-submission__message {
+  color: var(--color-text-primary);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   STATE: ERROR
+   ═══════════════════════════════════════════════════════════════ */
+
+.form-submission--state-error {
+  background-color: var(--color-background-error);
+  border: 1px solid var(--color-border-error);
+  color: var(--color-text-primary);
+}
+
+.form-submission__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+}
+
+.form-submission--state-error .form-submission__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border-radius: 50%;
+  background-color: var(--color-error);
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  flex-shrink: 0;
+}
+
+.form-submission__error-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.form-submission--state-error .form-submission__message {
+  color: var(--color-text-primary);
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RETRY BUTTON
+   ═══════════════════════════════════════════════════════════════ */
+
+.form-submission__retry-button {
+  display: inline-block;
+  padding: var(--spacing-sm) var(--spacing-md);
+  margin-top: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-inverse);
+  background-color: var(--color-primary);
+  border: 1px solid transparent;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-speed-fast) var(--transition-timing-function);
+
+  /* Minimum touch target */
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-submission__retry-button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.form-submission__retry-button:active {
+  background-color: var(--color-primary-active);
+}
+
+/* Focus indicator: 6:1 contrast minimum */
+.form-submission__retry-button:focus {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.form-submission__retry-button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Disabled state */
+.form-submission__retry-button:disabled {
+  background-color: var(--color-background-disabled);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE: TABLET (768px+)
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (min-width: 768px) {
+  .form-submission {
+    padding: var(--spacing-lg);
+  }
+
+  .form-submission__message {
+    font-size: var(--font-size-base);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE: DESKTOP (1024px+)
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (min-width: 1024px) {
+  .form-submission {
+    margin: var(--spacing-lg) 0;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE: LARGE SCREENS (1366px+)
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (min-width: 1366px) {
+  .form-submission {
+    padding: var(--spacing-xl);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DARK MODE THEME OVERRIDES
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (prefers-color-scheme: dark) {
+  .form-submission {
+    background-color: var(--color-background-primary-dark);
+  }
+
+  .form-submission--state-pending {
+    background-color: var(--color-background-info-dark);
+    border-color: var(--color-border-info-dark);
+    color: var(--color-text-primary-dark);
+  }
+
+  .form-submission--state-success {
+    background-color: var(--color-background-success-dark);
+    border-color: var(--color-border-success-dark);
+    color: var(--color-text-primary-dark);
+  }
+
+  .form-submission--state-success .form-submission__message {
+    color: var(--color-text-primary-dark);
+  }
+
+  .form-submission--state-error {
+    background-color: var(--color-background-error-dark);
+    border-color: var(--color-border-error-dark);
+    color: var(--color-text-primary-dark);
+  }
+
+  .form-submission--state-error .form-submission__message {
+    color: var(--color-text-primary-dark);
+  }
+
+  .form-submission__message {
+    color: var(--color-text-primary-dark);
+  }
+
+  .form-submission__spinner {
+    border-color: var(--color-border-light-dark);
+    border-top-color: var(--color-primary-dark);
+  }
+
+  .form-submission__retry-button {
+    background-color: var(--color-primary-dark);
+    color: var(--color-text-inverse-dark);
+  }
+
+  .form-submission__retry-button:hover {
+    background-color: var(--color-primary-hover-dark);
+  }
+
+  .form-submission__retry-button:active {
+    background-color: var(--color-primary-active-dark);
+  }
+
+  .form-submission__retry-button:focus,
+  .form-submission__retry-button:focus-visible {
+    outline-color: var(--color-focus-ring-dark);
+  }
+
+  .form-submission__retry-button:disabled {
+    background-color: var(--color-background-disabled-dark);
+    color: var(--color-text-disabled-dark);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LIGHT MODE THEME OVERRIDES (Explicit)
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (prefers-color-scheme: light) {
+  .form-submission {
+    background-color: var(--color-background-primary);
+  }
+
+  .form-submission--state-pending {
+    background-color: var(--color-background-info);
+    border-color: var(--color-border-info);
+    color: var(--color-text-primary);
+  }
+
+  .form-submission--state-success {
+    background-color: var(--color-background-success);
+    border-color: var(--color-border-success);
+    color: var(--color-text-primary);
+  }
+
+  .form-submission--state-success .form-submission__message {
+    color: var(--color-text-primary);
+  }
+
+  .form-submission--state-error {
+    background-color: var(--color-background-error);
+    border-color: var(--color-border-error);
+    color: var(--color-text-primary);
+  }
+
+  .form-submission--state-error .form-submission__message {
+    color: var(--color-text-primary);
+  }
+
+  .form-submission__message {
+    color: var(--color-text-primary);
+  }
+
+  .form-submission__spinner {
+    border-color: var(--color-border-light);
+    border-top-color: var(--color-primary);
+  }
+
+  .form-submission__retry-button {
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+  }
+
+  .form-submission__retry-button:hover {
+    background-color: var(--color-primary-hover);
+  }
+
+  .form-submission__retry-button:active {
+    background-color: var(--color-primary-active);
+  }
+
+  .form-submission__retry-button:focus,
+  .form-submission__retry-button:focus-visible {
+    outline-color: var(--color-focus-ring);
+  }
+
+  .form-submission__retry-button:disabled {
+    background-color: var(--color-background-disabled);
+    color: var(--color-text-disabled);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PRINT STYLES
+   ═══════════════════════════════════════════════════════════════ */
+
+@media print {
+  .form-submission {
+    page-break-inside: avoid;
+    border: 1px solid #000;
+  }
+
+  .form-submission__spinner {
+    display: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   UTILITY: SCREEN READER ONLY TEXT
+   ═══════════════════════════════════════════════════════════════ */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
